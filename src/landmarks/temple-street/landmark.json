@@ -7,7 +7,7 @@
   "year": 2010,
   "builder": "buildTempleStreet",
   "order": 560,
-  "props": ["garden", "roadside", "street"],
+  "props": ["cladding", "garden", "roadside", "rooms", "street", "weather"],
   "coordinates": [114.1697374, 22.3055204],
   "pinCoordinates": [114.16973, 22.30554],
   "heading": 15.57,

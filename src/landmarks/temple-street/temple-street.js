@@ -11,10 +11,11 @@ window.buildTempleStreet=detail=>{
   const {T,far,hk,pi,glass,metal,mat,emit,box,tube,beam,face,slab,edge,body,base,roof,ground,done}=kit;
   const atlas=detail==="mapExterior";
 
-  // Calibrated aged archway palette from 2013–2025 Jordan Rd & Temple St photographs (01, 03, 46, 64, 65)
-  const archRed=mat(0xa43f42,.52,.04);         // authentic medium weathered brick-vermilion (磚朱紅 — crisp black couplet contrast!)
-  const archRedDark=mat(0x7e292e,.58,.04);     // shaded brick-vermilion recesses & drop caps
-  const roofJade=mat(0x23624d,.20,.14);        // glazed antique jade-viridian ceramic roof tiles
+  // Calibrated aged archway palette from 2024–2025 dated photos (01.jpg, 04.jpg, 46.jpg):
+  // muted darker wine-red pillars (偏暗酒紅) & dusty greyish-dark jade ceramic roof tiles (偏灰暗綠)
+  const archRed=mat(0x7c4a4c,.56,.04);         // weathered muted wine-red lacquer (low chroma matching 01.jpg & 04.jpg!)
+  const archRedDark=mat(0x5c3337,.62,.04);     // shaded deeper wine-red recesses & drop caps
+  const roofJade=mat(0x52665e,.32,.08);        // dusty greyish-dark jade glazed ceramic roof tiles (matches 01.jpg #667368!)
   const roofWhite=mat(0xdad5c8,.84,.01);       // weathered warm off-white plaster eaves soffits
   const plinthStone=mat(0xc6bfb0,.84,.02);     // weathered warm-grey granite drum column plinths
   const plaqueBlack=mat(0x23262a,.64,.08);     // matte charcoal-slate plaque body
@@ -23,13 +24,13 @@ window.buildTempleStreet=detail=>{
   const friezeIvory=mat(0xe2dccb,.22,.08);     // glossy Shiwan ceramic glaze base
 
   // Flanking building palettes calibrated from 2017–2025 photos (04, 10, 30, 39, 40, 41, 50)
-  const siu1fPink=mat(0xd4b6c0,.88,.02);       // 韶興大廈 1/F dusty-pink peeling stucco wall
+  const siu1fPink=mat(0xd8bcc6,.88,.02);       // 韶興大廈 1/F dusty-pink peeling stucco wall
   const siuPink=mat(0xd2b4bf,.86,.02);         // 韶興大廈 upper dusty-pink spandrel bands
   const siuGrey=mat(0x8e969e,.86,.02);         // 韶興大廈 medium cool blue-grey spandrel bands
   const siuPale=mat(0xcaccc8,.86,.02);         // 韶興大廈 pale off-white/grey spandrel bands
   const siuTrim=mat(0xb4b8bb,.84,.02);         // 韶興大廈 projecting eyebrow slabs & drips
-  const doublesetWall=mat(0x8f887d,.86,.02);   // 德寶城商業中心 small vertical beige-grey ceramic tiles
-  const doublesetTeal=mat(0x4a7f86,.58,.08);   // 德寶城商業中心 twin teal-blue ceramic tiled columns
+  const doublesetWall=mat(0xb6b2a9,.82,.02);   // 德寶城商業中心 light greyish-white small vertical ceramic tiles (04.jpg!)
+  const doublesetTeal=mat(0x52828e,.58,.08);   // 德寶城商業中心 twin teal-blue ceramic tiled columns
   const plantGrey=mat(0x9a9b99,.86,.02);       // 227 植麗素商業中心 weathered pale grey plaster
   const tongWeathered=mat(0x8a7e72,.90,.02);   // 225 weathered dark taupe-brown Kowloon tong lau
   const tongPink=mat(0xb89c94,.88,.02);        // 223 faded dusty-terracotta/ochre 7F tong lau (30.jpg, 40.jpg)
@@ -46,29 +47,29 @@ window.buildTempleStreet=detail=>{
   const galvSteel=metal(0x9aa2a8,.36);         // railings, AC cages, lamp poles, sign trusses
   const rustySteel=mat(0x6e5e54,.76,.38);      // weathered corrugated canopies & rusty AC brackets
   const acWhite=mat(0xd4d6d2,.64,.10);         // window/split AC outer casings
-  const shopBrightWall=mat(0xd4d2ca,.82,.02);  // bright recessed shop interior side walls & ceilings
+  const shopBrightWall=mat(0x9a9890,.86,.02);  // shaded recessed shop interior side walls & ceilings (never stark white!)
   const shopDark=mat(0x3a4048,.84,.04);        // shaded recessed shop reveals (never pitch black!)
-  const shopFloor=mat(0xa8a69e,.76,.04);       // bright light-tiled shop interior floor
+  const shopFloor=mat(0x8e8c86,.78,.04);       // realistic shaded tiled shop interior floor
   const winGlass=glass("windows",0x1c2b37,.40,48,2.9);
   const officeGlass=glass("office",0x243d50,.28,56,2.9); // Doubleset blue-grey reflective office glazing
   const shopGlass=glass("shopfront",0x8ab4c8,.14,6,2.4);
 
   // Streetscape & night-market palette
-  const redBrick=mat(far?0x684239:0x865045,.92,.01);   // weathered Temple St herringbone brick carriageway
-  const walkBrick=mat(far?0x70493f:0x8e594d,.92,.01);  // weathered terracotta sidewalk pavers
-  const jordanConc=mat(far?0x45494d:0x6e706e,.94,.01); // Jordan Road concrete carriageway
+  const redBrick=mat(far?0x724b41:0x965e52,.92,.01);   // weathered Temple St herringbone brick carriageway
+  const walkBrick=mat(far?0x7a5146:0x9b6558,.92,.01);  // weathered terracotta sidewalk pavers
+  const jordanConc=mat(far?0x585752:0x969286,.94,.01); // Jordan Road weathered warm-grey concrete carriageway (04.jpg!)
   const kerbGrey=mat(0x8f918e,.88,.02);        // HK granite kerb blocks
   const laneConc=mat(0x6a6c6c,.92,.01);        // grounded perimeter pavement concrete
   const yellowPaint=mat(0xd4a82e,.76,.02);     // curb yellow lines & pedestrian barrier plates
   const whitePaint=mat(0xe0e2e0,.74,.02);      // road Give Way markings
   const stallBurgundy=mat(0x612227,.60,.16);   // 食聚廟街 maroon corrugated wavy-tile food stall roofs
   const stainless=metal(0xbec6cc,.36);         // food stall brushed stainless steel prep counters
-  const warmShop=mat(0xfff1d4,.30,0,{emissive:0xffdfa4,emissiveIntensity:.72});
+  const warmShop=mat(0xdfd3bc,.42,0,{emissive:0xffdfa4,emissiveIntensity:.34});
   const stallGlow=mat(0xfff6dc,.22,0,{emissive:0xffdf94,emissiveIntensity:.95});
-  // Soft translucent oblate silk lantern materials (brightly backlit at night!)
-  const lanternPurple=mat(0x8e54bc,.42,.04,{emissive:0x7e42b4,emissiveIntensity:.42});
-  const lanternGold=mat(0xf2ba3c,.38,.04,{emissive:0xf4a824,emissiveIntensity:.46});
-  const lanternRed=mat(0xd83b36,.40,.04,{emissive:0xd42c24,emissiveIntensity:.44});
+  // Soft translucent nearly-spherical ribbed silk lantern materials (subtle daylight shading so vertical ribs pop; brightly backlit at night!)
+  const lanternPurple=mat(0x6e4e8e,.50,.04,{emissive:0x604086,emissiveIntensity:.09});
+  const lanternGold=mat(0xd6a846,.46,.04,{emissive:0xd89c28,emissiveIntensity:.11});
+  const lanternRed=mat(0xc24840,.48,.04,{emissive:0xc63628,emissiveIntensity:.10});
   const signRed=mat(0xc22228,.48,.06);
   const signBlue=mat(0x1656a8,.44,.06);
 
@@ -105,50 +106,57 @@ window.buildTempleStreet=detail=>{
       tube(base,plinthStone,cx,0.06,0,0.60,0.12,0.62,14);
     }
   }
+  // Inner square hanging posts rise cleanly ALL THE WAY up into the white soffit (01.jpg!), with small side bracket ears
   for(const px of [-1.79,1.79]){
-    box(body,archRed,px,6.92,0,0.38,3.62,0.38);
-    box(body,archRedDark,px,5.08,0,0.46,0.10,0.46);
-    box(body,archRedDark,px,5.16,0,0.42,0.07,0.42);
+    box(body,archRed,px,7.03,0,0.36,3.86,0.36);
+    box(body,archRedDark,px,5.08,0,0.44,0.10,0.44);
+    box(body,archRedDark,px,5.16,0,0.40,0.07,0.40);
+    // Compact curved inner bracket ear hugging the rising post (matches 01.jpg!)
+    const inDir=px<0?1:-1;
+    box(body,archRed,px+inDir*0.26,8.46,0,0.20,0.20,0.28);
+    box(body,archRedDark,px+inDir*0.30,8.58,0,0.12,0.10,0.32);
   }
   box(body,archRed,0,5.55,0,5.88,0.22,0.42);
   box(body,archRedDark,0,5.42,0,5.88,0.06,0.34);
   box(body,archRed,0,6.50,0,5.88,0.14,0.36);
-  box(body,archRed,0,7.94,0,3.88,0.60,0.44);
-  box(body,archRedDark,0,7.62,0,3.96,0.07,0.48);
-  box(body,archRedDark,0,8.26,0,3.96,0.07,0.48);
+  // Sleeker upper main crossbeam (y = 7.66..8.16 -> leaves wide 0.76 m open sky zone under central soffit per 01.jpg!)
+  box(body,archRed,0,7.91,0,3.86,0.50,0.40);
+  box(body,archRedDark,0,7.65,0,3.92,0.06,0.44);
+  box(body,archRedDark,0,8.17,0,3.92,0.06,0.44);
   for(const sx of [-2.36,2.36]) box(body,archRed,sx,6.88,0,1.08,0.62,0.38);
 
-  // Recessed plaque core (sits cleanly above real 0.23 m pierced gap at y = 6.57..6.69 m!)
-  box(body,plaqueBlack,0,7.15,0,3.18,0.92,0.26);
+  // Recessed plaque core (depth 0.18 -> +/-0.09 leaves 48 mm clear behind plaqueTex at +/-0.138, zero flicker!)
+  box(body,plaqueBlack,0,7.15,0,3.18,0.92,0.18);
   box(body,goldTrim,0,7.62,0,3.26,0.045,0.30);
   box(body,goldTrim,0,6.68,0,3.26,0.045,0.30);
   box(body,goldTrim,-1.60,7.15,0,0.045,0.94,0.30);
   box(body,goldTrim, 1.60,7.15,0,0.045,0.94,0.30);
 
-  // Frieze backing beams (central sculpted 3D Shiwan ceramic relief mounts cleanly on +Z/-Z in close/!)
-  box(body,friezeIvory,0,6.05,0,3.20,0.80,0.34);
-  for(const sx of [-2.36,2.36]) box(body,friezeIvory,sx,6.05,0,0.82,0.80,0.34);
+  // Frieze backing beams (depth 0.24 -> +/-0.12 leaves 50 mm clear behind 3D Shiwan frieze at +/-0.17, zero flicker!)
+  box(body,friezeIvory,0,6.05,0,3.20,0.80,0.24);
+  for(const sx of [-2.36,2.36]) box(body,friezeIvory,sx,6.05,0,0.82,0.80,0.24);
 
   if(far){
-    for(const dx of [-1.42,-0.56,0.56,1.42]) box(body,archRed,dx,8.56,0,0.30,0.64,0.50);
+    for(const dx of [-0.58,0.58]) box(body,archRed,dx,8.56,0,0.22,0.74,0.34);
   }
-  box(roof,roofWhite,0,8.94,0,4.54,0.18,1.86);
-  box(roof,roofWhite,0,9.13,0,4.88,0.22,2.14);
+  // Sleek stepped central white plaster soffit (0.24 m thick x 1.50 m deep -> wide sky visible between dougong from street level!)
+  box(roof,roofWhite,0,8.995,0,4.00,0.11,1.36);
+  box(roof,roofWhite,0,9.115,0,4.22,0.13,1.50);
   for(const sx of [-3.10,3.10]){
-    box(roof,roofWhite,sx,7.38,0,2.10,0.15,1.56);
-    box(roof,roofWhite,sx,7.54,0,2.30,0.17,1.76);
+    box(roof,roofWhite,sx,7.42,0,2.04,0.12,1.34);
+    box(roof,roofWhite,sx,7.54,0,2.24,0.12,1.48);
   }
   if(far){
-    box(roof,roofJade,0,9.40,0,5.20,0.28,2.40);
-    box(roof,roofJade,0,9.68,0,4.68,0.28,1.64);
-    box(roof,roofJade,0,9.94,0,4.16,0.26,0.88);
-    box(roof,roofJade,0,10.12,0,4.10,0.16,0.24);
-    for(const sx of [-2.12,2.12]) box(roof,roofJade,sx,10.34,0,0.34,0.36,0.20);
+    box(roof,roofJade,0,9.34,0,4.62,0.28,1.80);
+    box(roof,roofJade,0,9.62,0,4.18,0.28,1.26);
+    box(roof,roofJade,0,9.88,0,3.74,0.26,0.70);
+    box(roof,roofJade,0,10.06,0,3.62,0.16,0.20);
+    for(const sx of [-1.80,1.80]) box(roof,roofJade,sx,10.26,0,0.30,0.34,0.18);
     for(const sx of [-3.10,3.10]){
-      box(roof,roofJade,sx,7.74,0,2.46,0.24,1.94);
-      box(roof,roofJade,sx,7.96,0,2.08,0.22,1.26);
-      box(roof,roofJade,sx,8.16,0,1.76,0.20,0.62);
-      box(roof,roofJade,sx+(sx>0?0.78:-0.78),8.56,0,0.32,0.44,0.20);
+      box(roof,roofJade,sx,7.72,0,2.42,0.24,1.68);
+      box(roof,roofJade,sx,7.94,0,2.04,0.22,1.12);
+      box(roof,roofJade,sx,8.14,0,1.72,0.20,0.54);
+      box(roof,roofJade,sx+(sx>0?0.76:-0.76),8.48,0,0.30,0.38,0.18);
     }
   }
 
@@ -201,21 +209,21 @@ window.buildTempleStreet=detail=>{
   function buildRecessedShop(e,uCenter,bayW,gfH,depth,info){
     const pierW=0.32,clearW=bayW-pierW,openH=info.openH??2.96;
     const fasTop=info.fasTop??gfH;
-    // Bright light-tiled walkable floor & brightly lit interior ceiling (NEVER pitch-black caves!)
-    e.panel(base,shopFloor,uCenter,0.08,-depth*0.5,clearW,0.16,depth);
+    // Walkable shop floor at top y=0.18 (40 mm threshold step above y=0.14 sidewalk -> zero z-fighting!)
+    e.panel(base,shopFloor,uCenter,0.09,-depth*0.5,clearW,0.18,depth);
     e.panel(base,shopBrightWall,uCenter,openH+0.08,-depth*0.5,clearW,0.16,depth);
-    // Bright side interior walls (detailed shelf/wall panels applied on top in close/details.js!)
+    // Shaded side interior walls (sideTex panels sit 45 mm inward in close/details.js -> zero flicker!)
     e.panel(base,shopBrightWall,uCenter-clearW/2+0.06,openH/2,-depth*0.5,0.12,openH,depth);
     e.panel(base,shopBrightWall,uCenter+clearW/2-0.06,openH/2,-depth*0.5,0.12,openH,depth);
-    // Bright recessed interior back wall (preserves exact depth for spatial Probe 4!)
-    e.panel(base,info.backMat||warmShop,uCenter,openH*0.52,-depth+0.10,clearW-0.16,openH-0.20,0.16);
+    // Recessed interior back wall (front at -depth+0.10 -> 100 mm clear behind intTex at -depth+0.20 -> zero flicker, Probe 4 exact!)
+    e.panel(base,info.backMat||warmShop,uCenter,openH*0.52,far?-depth+0.10:-depth+0.05,clearW-0.16,openH-0.20,far?0.16:0.10);
     // Structural piers flanking shopfront
     e.panel(body,info.pierMat||darkConcrete,uCenter-bayW/2,gfH/2,-0.20,pierW,gfH,0.44);
     e.panel(body,info.pierMat||darkConcrete,uCenter+bayW/2,gfH/2,-0.20,pierW,gfH,0.44);
-    // Upper signboard fascia band (y = openH .. fasTop)
+    // Upper signboard fascia backing box (front at t=+0.15 -> 45 mm clear behind fascia plane at t=+0.195 -> zero flicker!)
     const fasH=fasTop-openH;
     if(fasH>0.12){
-      e.panel(body,info.fasciaMat||darkSteel,uCenter,openH+fasH/2,0.08,bayW+0.02,fasH,0.22);
+      e.panel(body,info.fasciaMat||darkSteel,uCenter,openH+fasH/2,0.06,bayW+0.02,fasH,0.18);
     }
     // Optional glazed mezzanine / clerestory band above fascia (Siu Hing G/F under 1/F soffit)
     if(fasTop<gfH-0.15){
@@ -230,9 +238,10 @@ window.buildTempleStreet=detail=>{
     const span=u1-u0,uc=(u0+u1)*0.5;
     const gMat=opts.glassMat||winGlass;
     e.panel(body,gMat,uc,yBot+winH*0.5,-recess,span,winH,0.06);
-    e.panel(body,opts.sillMat||siuTrim,uc,yBot-0.04,-recess*0.42,span+0.08,0.08,recess+0.08);
+    // Projecting window sill offset cleanly vertically & proud of spandrel (zero coplanar flicker!)
+    e.panel(body,opts.sillMat||siuTrim,uc,yBot-0.015,-recess*0.30,span+0.08,0.08,recess+0.12);
     if(opts.headMat){
-      e.panel(body,opts.headMat,uc,yBot+winH+0.05,-recess*0.42,span+0.08,0.10,recess+0.10);
+      e.panel(body,opts.headMat,uc,yBot+winH+0.06,-recess*0.30,span+0.08,0.10,recess+0.12);
     }
     if(!far){
       windowBays.push({e,u0,u1,yBot,winH,recess,...opts});
@@ -395,20 +404,22 @@ window.buildTempleStreet=detail=>{
     buildRecessedShop(eSiuW,5.20,5.38,gfH,2.75,{id:"hingyip_w",openH:2.84,fasTop:3.58,fasciaMat:mat(0xa64e26,.48,.08)});
 
     // Recessed G/F shops along Jordan Road (South face, z = z1, x = cx .. x1, w = 10.97 m)
+    // Wing Lung Dispensary fascia noticeably TALLER & WIDER than China Mobile per 45.jpg!
     const eSiuS=edge([cx,z1],[x1,z1]);
-    const bwS=eSiuS.w/3;
-    buildRecessedShop(eSiuS,-eSiuS.w/2+bwS*0.5,bwS,gfH,2.75,{id:"hingyip_s",openH:2.84,fasTop:3.58,fasciaMat:mat(0xa64e26,.48,.08)});
-    buildRecessedShop(eSiuS,0,bwS,gfH,2.75,{id:"chinamobile",openH:2.90,fasTop:3.62,fasciaMat:mat(0x0b7ec2,.38,.10)});
-    buildRecessedShop(eSiuS,eSiuS.w/2-bwS*0.5,bwS,gfH,2.75,{id:"winglung",openH:2.90,fasTop:3.68,fasciaMat:mat(0x104794,.38,.10)});
+    const wHing=3.45,wCM=3.52,wWing=eSiuS.w-wHing-wCM; // 3.45 + 3.52 + 4.00 = 10.97 m
+    buildRecessedShop(eSiuS,-eSiuS.w/2+wHing*0.5,wHing,gfH,2.75,{id:"hingyip_s",openH:2.84,fasTop:3.56,fasciaMat:mat(0xa64e26,.48,.08)});
+    buildRecessedShop(eSiuS,-eSiuS.w/2+wHing+wCM*0.5,wCM,gfH,2.75,{id:"chinamobile",openH:2.86,fasTop:3.56,fasciaMat:mat(0x0b7ec2,.38,.10)});
+    // Wing Lung Dispensary fascia ~2x taller & bigger than China Mobile per 45.jpg (1.88 m tall vs 0.70 m!)
+    buildRecessedShop(eSiuS, eSiuS.w/2-wWing*0.5,wWing,gfH,2.75,{id:"winglung",openH:2.70,fasTop:4.58,fasciaMat:mat(0x104794,.38,.10)});
 
     // Curved SW corner G/F recessed shopfront (`興業集團找換匯款公司` — transparent glazed corner + bronze mullions in close/!)
     curvedBand(body,mat(0xa64e26,.48,.08),cx,cz,R-0.28,R+0.04,2.84,3.58,pi*0.5,pi,far?8:16);
     curvedBand(body,winGlass,cx,cz,R-0.64,R-0.56,3.58,gfH,pi*0.5,pi,far?6:12);
-    curvedBand(base,shopBrightWall,cx,cz,R-1.68,R-1.52,0.16,2.84,pi*0.52,pi*0.98,far?6:12);
+    curvedBand(base,shopBrightWall,cx,cz,R-1.68,R-1.52,0.18,2.84,pi*0.52,pi*0.98,far?6:12);
     curvedBand(base,shopBrightWall,cx,cz,0.0,R-0.28,2.78,2.86,pi*0.5,pi,far?6:12);
-    curvedBand(base,mat(0xdcd3c4,.74,.04),cx,cz,R-0.68,R-0.46,0.16,0.96,pi*0.52,pi*0.98,far?6:12);
+    curvedBand(base,mat(0xdcd3c4,.74,.04),cx,cz,R-0.68,R-0.46,0.18,0.96,pi*0.52,pi*0.98,far?6:12);
     if(far) curvedBand(base,shopGlass,cx,cz,R-0.62,R-0.56,0.96,2.84,pi*0.54,pi*0.96,6);
-    curvedBand(base,shopFloor,cx,cz,0.0,R+0.04,0.0,0.16,pi*0.5,pi,far?6:12);
+    curvedBand(base,shopFloor,cx,cz,0.0,R+0.04,0.0,0.18,pi*0.5,pi,far?6:12);
 
     // East ground-floor attached party/lane wall — grounded masonry + plinth skirting (ZERO floating metal gates!)
     const eSiuE=edge([x1,z1],[x1,z0]);
@@ -466,10 +477,12 @@ window.buildTempleStreet=detail=>{
         curvedBand(body,siuTrim,cx,cz,R-0.14,R+0.24,yf+2.58,yf+flH,pi*0.5,pi,8);
       }
       for(const [ed,sId,nCols] of [[eSiuW,200,8],[eSiuS,300,6],[eSiuE,400,6]]){
-        ed.panel(body,bMat,0,yf+0.54,-rec*0.5,ed.w+0.04,1.08,rec+0.08);
-        ed.panel(body,siuTrim,0,yf+flH-0.08,0.14,ed.w+0.12,0.17,0.34);
-        ed.panel(body,bMat,-ed.w/2+0.26,yf+flH*0.5,-rec*0.5,0.52,flH,rec+0.06);
-        ed.panel(body,bMat, ed.w/2-0.26,yf+flH*0.5,-rec*0.5,0.52,flH,rec+0.06);
+        // Spandrel sits cleanly between eyebrow top (yf) and sill bottom (yf+1.04) -> zero coplanar flicker!
+        ed.panel(body,bMat,0,yf+0.54,-rec*0.5,ed.w+0.04,1.00,rec+0.08);
+        ed.panel(body,siuTrim,0,yf+flH-0.08,0.15,ed.w+0.12,0.16,0.36);
+        const pierH=flH-1.20;
+        ed.panel(body,bMat,-ed.w/2+0.26,yf+1.04+pierH*0.5,-rec*0.5,0.52,pierH,rec+0.08);
+        ed.panel(body,bMat, ed.w/2-0.26,yf+1.04+pierH*0.5,-rec*0.5,0.52,pierH,rec+0.08);
         addRecessedStrip(ed,-ed.w/2+0.52,ed.w/2-0.52,yf+1.08,1.50,rec,{
           kind:ed===eSiuE?"rear":"siu-upper",cols:nCols,seed:sId+f*7,sillMat:siuTrim,
           acRate:ed===eSiuE?0.30:0.58,grilles:ed===eSiuW&&f<6,laundry:f>=2&&ed!==eSiuE
@@ -639,9 +652,14 @@ window.buildTempleStreet=detail=>{
   box(ground,kerbGrey,-12.00,0.08,4.36,13.40,0.18,0.18);
   box(ground,kerbGrey, 12.05,0.08,4.36,16.70,0.18,0.18);
 
+  // Jordan Road concrete carriageway core (z = 4.36 .. 14.50 in both map & viewer; extended & faded out in close/materials.js!)
   if(far){
-    box(ground,jordanConc,-0.20,-0.08,5.20,39.00,0.14,1.65);
+    box(ground,jordanConc,-0.20,-0.08,9.43,40.00,0.14,10.14);
     box(ground,yellowPaint,-0.80,0.015,-16.2,0.11,0.015,24.0);
+  }else{
+    // Solid opaque Jordan Road north carriageway (atlas fits building width -17.4..+20.2 so E/W wings fade smoothly into map!)
+    const jW=atlas?37.60:40.80,jCx=atlas?1.40:0.40;
+    box(ground,jordanConc,jCx,-0.07,9.43,jW,0.14,10.14);
   }
 
   // ============================================================================
@@ -674,11 +692,11 @@ window.buildTempleStreet=detail=>{
   root.userData.setPreviewView=view=>{
     const isNight=view==="night";
     hk.strength.value=isNight?0.14:1.0;
-    warmShop.emissiveIntensity=isNight?1.35:0.72;
+    warmShop.emissiveIntensity=isNight?1.10:0.34;
     stallGlow.emissiveIntensity=isNight?2.20:0.95;
-    lanternPurple.emissiveIntensity=isNight?2.25:0.42;
-    lanternGold.emissiveIntensity=isNight?2.45:0.46;
-    lanternRed.emissiveIntensity=isNight?2.30:0.44;
+    lanternPurple.emissiveIntensity=isNight?2.25:0.09;
+    lanternGold.emissiveIntensity=isNight?2.45:0.11;
+    lanternRed.emissiveIntensity=isNight?2.30:0.10;
     closeCtrl?.setNight(isNight);
   };
 

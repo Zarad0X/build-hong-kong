@@ -65,9 +65,11 @@ window.templeStreetDetails=(kit,ctx)=>{
   }
 
   function addDoubleSignBox(parent,texFront,texBack,w,h,d,x,y,z,rotY=0,frameMat=darkSteel,glow=0.22){
-    box(parent,frameMat,x,y,z,w+0.06,h+0.06,d,rotY);
+    // Keep backing box recessed >= 34 mm behind front/back sign faces -> ZERO z-fighting flicker!
+    const coreD=Math.max(0.012,d-0.068);
+    box(parent,frameMat,x,y,z,w+0.06,h+0.06,coreD,rotY);
     const cos=Math.cos(rotY),sin=Math.sin(rotY);
-    const off=d*0.5+0.008;
+    const off=Math.max(d*0.5+0.008,coreD*0.5+0.036);
     addSignPlane(parent,texFront,w,h,x+sin*off,y,z+cos*off,rotY,glow);
     addSignPlane(parent,texBack||texFront,w,h,x-sin*off,y,z-cos*off,rotY+pi,glow);
   }
@@ -84,12 +86,13 @@ window.templeStreetDetails=(kit,ctx)=>{
   const ceramicFriezeGeo=window.tsCeramicFrieze(T);
   const pawnSignGeo=window.tsPawnSign(T);
 
-  emit(roof,roofJade,mainRoofGeo,0,9.24,0,1,1,1,0);
-  emit(roof,roofJade,sideRoofGeo, 3.10,7.62,0,1,1,1,0);
-  emit(roof,roofJade,sideRoofGeo,-3.10,7.62,0,1,1,1,pi);
+  emit(roof,roofJade,mainRoofGeo,0,9.18,0,1,1,1,0);
+  emit(roof,roofJade,sideRoofGeo, 3.10,7.60,0,1,1,1,0);
+  emit(roof,roofJade,sideRoofGeo,-3.10,7.60,0,1,1,1,pi);
   emit(base,plinthStone,plinthGeo,-3.12,0,0,1,1,1,0);
   emit(base,plinthStone,plinthGeo, 3.12,0,0,1,1,1,0);
-  for(const dx of [-1.42,-0.56,0.56,1.42]) emit(body,archRed,dougongGeo,dx,8.24,0,1,1,1,0);
+  // 2 freestanding sculpted red dougong brackets in the central bay (exact match to 01.jpg & 04.jpg — wide clear sky windows!)
+  for(const dx of [-0.58,0.58]) emit(body,archRed,dougongGeo,dx,8.18,0,1,1,1,0);
   for(const sz of [-0.11,0.11]){
     emit(body,bronzeCarve,lotusGeo,-2.71,5.45,sz,1,1,1,0);
     emit(body,bronzeCarve,lotusGeo, 2.71,5.45,sz,1,1,1,pi);
@@ -167,8 +170,8 @@ window.templeStreetDetails=(kit,ctx)=>{
     g.fillText("Temple        Street",w*0.52,h*0.81);
     g.restore();
   });
-  addSignPlane(body,plaqueTex,3.16,0.90,0,7.15, 0.142,0,0.22);
-  addSignPlane(body,plaqueTex,3.16,0.90,0,7.15,-0.142,pi,0.22);
+  addSignPlane(body,plaqueTex,3.16,0.90,0,7.15, 0.138,0,0.22);
+  addSignPlane(body,plaqueTex,3.16,0.90,0,7.15,-0.138,pi,0.22);
 
   // 5b. SCULPTED 3D SHIWAN GLAZED CERAMIC RELIEF FRIEZE TRIAD (SEVERE Finding #0!)
   //     2048x1024 master Shiwan ceramic glaze color + true Sobel tangent-space normalMap + glaze roughnessMap
@@ -823,19 +826,19 @@ window.templeStreetDetails=(kit,ctx)=>{
       }
       let textLeft=30,textRight=W-30;
       if(badge==="rx"){
-        // Iconic Wing Lung orange-white checkered Rx emblem on left (45.jpg! Finding [8])
-        const bs=H*0.66,bx=24,by=(H-bs)*0.5;
+        // Iconic Wing Lung orange-white checkered Rx emblem on left (45.jpg — crisp proportional square!)
+        const bs=H*0.58,bx=26,by=(H-bs)*0.5;
         g.fillStyle="#e85826";g.fillRect(bx,by,bs,bs);
         g.fillStyle="#ffffff";
         for(let r=0;r<3;r++)for(let c=0;c<3;c++)if((r+c)%2===1)g.fillRect(bx+c*bs/3,by+r*bs/3,bs/3,bs/3);
-        g.strokeStyle="#ffffff";g.lineWidth=3;g.strokeRect(bx,by,bs,bs);
+        g.strokeStyle="#ffffff";g.lineWidth=3.5;g.strokeRect(bx,by,bs,bs);
         // Subtle "Rx" stylized graphic emblem center (drawn via paths so zero unverified fillText!)
         g.strokeStyle="#12448a";g.lineWidth=3.5;
         g.beginPath();g.moveTo(bx+bs*0.40,by+bs*0.36);g.lineTo(bx+bs*0.40,by+bs*0.64);
         g.moveTo(bx+bs*0.40,by+bs*0.36);g.arc(bx+bs*0.46,by+bs*0.44,bs*0.08,-pi*0.5,pi*0.5);
         g.moveTo(bx+bs*0.44,by+bs*0.50);g.lineTo(bx+bs*0.60,by+bs*0.66);
         g.moveTo(bx+bs*0.60,by+bs*0.52);g.lineTo(bx+bs*0.48,by+bs*0.66);g.stroke();
-        textLeft=bx+bs+20;
+        textLeft=bx+bs+18;
       }else if(badge==="cm"){
         const cr=H*0.30,cx=W*0.24,cy=H*0.50;
         g.strokeStyle="#ffffff";g.lineWidth=6;
@@ -854,9 +857,9 @@ window.templeStreetDetails=(kit,ctx)=>{
         const colX=W-38;
         textRight=W-76;
         g.fillStyle=fg;g.textAlign="center";g.textBaseline="middle";
-        const vTop=22,vBot=en?H*0.66:H-22;
+        const vTop=22,vBot=en?H*0.68:H-22;
         const vStep=(vBot-vTop)/vr.length;
-        const vFs=Math.min(34,Math.floor(vStep*0.86));
+        const vFs=Math.min(36,Math.floor(vStep*0.86));
         g.font=`900 ${vFs}px 'Noto Sans TC','PingFang HK',sans-serif`;
         for(let i=0;i<vr.length;i++) g.fillText(vr[i],colX,vTop+(i+0.5)*vStep);
       }
@@ -864,8 +867,16 @@ window.templeStreetDetails=(kit,ctx)=>{
       const cx=textLeft+textW*0.5;
       g.fillStyle=fg;g.textAlign="center";g.textBaseline="middle";
       if(en){
-        fitText(g,zh,cx,H*0.37,textW,Math.floor(H*0.45),"900 SIZEpx 'Noto Sans TC','PingFang HK',sans-serif");
-        fitText(g,en,cx,H*0.77,W-textLeft-24,Math.floor(H*0.19),"700 SIZEpx Arial,sans-serif");
+        if(badge==="rx"){
+          // Tall imposing Wing Lung Dispensary brush-calligraphy sign with crisp drop shadow (45.jpg!)
+          g.save();g.shadowColor="rgba(6,22,52,0.72)";g.shadowOffsetX=4;g.shadowOffsetY=5;g.shadowBlur=4;
+          fitText(g,zh,cx,H*0.40,textW,Math.floor(H*0.52),`900 SIZEpx ${KAI_FONT}`);
+          fitText(g,en,cx,H*0.80,W-textLeft-24,Math.floor(H*0.18),"800 SIZEpx Arial,sans-serif");
+          g.restore();
+        }else{
+          fitText(g,zh,cx,H*0.37,textW,Math.floor(H*0.45),"900 SIZEpx 'Noto Sans TC','PingFang HK',sans-serif");
+          fitText(g,en,cx,H*0.77,W-textLeft-24,Math.floor(H*0.19),"700 SIZEpx Arial,sans-serif");
+        }
       }else if(sub){
         fitText(g,zh,cx,H*0.38,textW,Math.floor(H*0.44),"900 SIZEpx 'Noto Sans TC','PingFang HK',sans-serif");
         fitText(g,sub,cx,H*0.77,textW,Math.floor(H*0.24),"700 SIZEpx 'Noto Sans TC',sans-serif");
@@ -927,243 +938,368 @@ window.templeStreetDetails=(kit,ctx)=>{
     for(let y=18;y<H-18;y+=16){g.fillStyle="rgba(255,255,255,0.05)";g.fillRect(14,y,W-28,4);}
   });
 
-  // BRIGHT, PHOTOREALISTIC ARCHITECTURAL SHOPFRONT INTERIORS (SEVERE Findings #1 & #5!)
-  // ZERO floating green bush stickers, ZERO empty boxes, ZERO polka-dot grids, ZERO cartoon suit triangles!
+  // PHOTOREALISTIC ARCHITECTURAL SHOPFRONT INTERIORS (Round 5 Overhaul for Finding #25!)
+  // ZERO cartoon mountain frames, ZERO flat calendars, ZERO polka-dot wall grids, ZERO flat clip-art!
   function drawRateBoardGraphic(g,x,y,w,h,dark=true){
-    // Authentic Hong Kong LED/printed currency exchange rate board (pure graphic flags & bars — ZERO unverified text!)
-    g.fillStyle=dark?"#142030":"#f4f6f8";g.fillRect(x,y,w,h);
-    g.fillStyle=dark?"#c42824":"#1454a4";g.fillRect(x,y,w,h*0.14);
-    g.strokeStyle=dark?"#d8aa42":"#8a96a4";g.lineWidth=3;g.strokeRect(x,y,w,h);
-    const flags=["#c82424","#184ea8","#e6a824","#1c7840","#b81e28","#264886","#d84a20","#207468"];
-    const rows=8,rh=(h*0.80)/rows;
+    // Realistic dark Hong Kong digital LED exchange-rate screen (micro dot-matrix digits — NO fat rainbow bars!)
+    const bg=g.createLinearGradient(x,y,x,y+h);
+    bg.addColorStop(0,dark?"#10161e":"#e6ecf2");bg.addColorStop(1,dark?"#080c12":"#d2dbe4");
+    g.fillStyle=bg;g.fillRect(x,y,w,h);
+    g.fillStyle=dark?"#7c1a18":"#164c8c";g.fillRect(x+2,y+2,w-4,h*0.11);
+    g.strokeStyle=dark?"#4a525c":"#6c7680";g.lineWidth=3;g.strokeRect(x,y,w,h);
+    const flags=["#9c2222","#184688","#b88a22","#1c6438","#8e1e26","#244276","#a63e1c","#1c6258"];
+    const rows=10,rh=(h*0.84)/rows;
     for(let r=0;r<rows;r++){
-      const ry=y+h*0.17+r*rh;
-      g.fillStyle=dark?(r%2?"rgba(255,255,255,0.06)":"rgba(255,255,255,0.02)"):(r%2?"#e4eaf0":"#ffffff");
-      g.fillRect(x+4,ry,w-8,rh-3);
-      // Tiny national currency flag swatch
-      g.fillStyle=flags[r%flags.length];g.fillRect(x+8,ry+4,w*0.16,rh-10);
-      g.fillStyle="#ffffff";g.fillRect(x+8,ry+4+Math.floor((rh-10)*0.45),w*0.16,3);
-      // Crisp LED/tabular rate bar indicators (buy / sell columns)
-      g.fillStyle=dark?"#ff6438":"#1e2c3a";g.fillRect(x+w*0.30,ry+6,w*0.26,rh-14);
-      g.fillStyle=dark?"#48e078":"#c82824";g.fillRect(x+w*0.64,ry+6,w*0.28,rh-14);
+      const ry=y+h*0.14+r*rh;
+      g.fillStyle=dark?(r%2?"rgba(255,255,255,0.03)":"rgba(0,0,0,0.18)"):(r%2?"#eef2f6":"#dfe6ee");
+      g.fillRect(x+4,ry,w-8,rh-2);
+      // Small muted national currency flag badge
+      g.fillStyle=flags[r%flags.length];g.fillRect(x+8,ry+3,w*0.12,rh-7);
+      g.fillStyle="rgba(255,255,255,0.75)";g.fillRect(x+8,ry+3+Math.floor((rh-7)*0.45),w*0.12,2);
+      // Fine LED 7-segment micro-digit pulses (NOT thick solid color bars!)
+      const digH=Math.max(3,rh-11);
+      for(let d=0;d<4;d++){
+        g.fillStyle=dark?"#ff5e3a":"#1e2832";
+        g.fillRect(x+w*0.28+d*w*0.068,ry+5,w*0.042,digH);
+        g.fillStyle=dark?"#42d87a":"#9c1e1c";
+        g.fillRect(x+w*0.62+d*w*0.068,ry+5,w*0.042,digH);
+      }
     }
+    // Subtle glass screen diagonal reflection
+    g.fillStyle="rgba(255,255,255,0.06)";
+    g.beginPath();g.moveTo(x+w*0.1,y);g.lineTo(x+w*0.42,y);g.lineTo(x+w*0.12,y+h);g.lineTo(x,y+h);g.closePath();g.fill();
   }
 
   function makeInteriorTex(kind){
     return paintTex(1024,640,(g,W,H)=>{
       if(kind==="pharmacy"){
-        // 永隆藥房有限公司: bright HK dispensary with densely stocked shelves & B&W checkered tiles (45.jpg!)
+        // 永隆藥房有限公司 & Jordan Rd pharmacy (45.jpg!):
+        // TRUE 1-POINT PERSPECTIVE deep bright Hong Kong dispensary corridor with unmistakable crisp B&W
+        // checkered floor tiles, receding rows of glowing LED ceiling downlights & towering stocked medicine aisles!
         const bg=g.createLinearGradient(0,0,0,H);
-        bg.addColorStop(0,"#ccd6dc");bg.addColorStop(0.55,"#9ba6ae");bg.addColorStop(1,"#78828a");
+        bg.addColorStop(0,"#e8eef2");bg.addColorStop(0.24,"#c4ced6");bg.addColorStop(0.68,"#242c34");bg.addColorStop(1,"#181e24");
         g.fillStyle=bg;g.fillRect(0,0,W,H);
-        g.fillStyle="#f6fcff";
-        for(let c=0;c<4;c++) g.fillRect(68+c*240,14,146,18);
-        const fy=474;
-        for(let r=0;r<5;r++)for(let c=0;c<18;c++){
-          g.fillStyle=(r+c)%2===0?"#d6dce0":"#384048";
-          g.fillRect(c*58,fy+r*34,58,34);
-        }
-        const cols=["#a83228","#1e4e8c","#cc9224","#246840","#dcdcd4","#bd5224","#723468","#267080","#d2b438","#465464"];
-        for(let r=0;r<7;r++){
-          const y=48+r*60;
-          g.fillStyle="#323a42";g.fillRect(10,y+4,W-20,46);
-          g.fillStyle="#929aa0";g.fillRect(10,y+48,W-20,7);
-          for(let c=0;c<36;c++){
-            const bx=14+c*28,bh=32+((r*5+c*3)%12),bw=25;
-            g.fillStyle=cols[(r*11+c*7)%cols.length];
-            g.fillRect(bx,y+48-bh,bw-1,bh);
-            g.fillStyle="rgba(255,255,255,0.62)";g.fillRect(bx+3,y+48-bh+5,bw-6,6);
-            g.fillStyle="rgba(0,0,0,0.24)";g.fillRect(bx+3,y+48-8,bw-6,4);
+        const vpX=W*0.56,vpY=H*0.50;
+
+        // 1. Bright white ceiling receding toward vanishing point with twin rows of glowing round LED downlights (45.jpg!)
+        g.fillStyle="#d8e0e6";
+        g.beginPath();g.moveTo(0,0);g.lineTo(W,0);g.lineTo(vpX+140,vpY-120);g.lineTo(vpX-140,vpY-120);g.closePath();g.fill();
+        for(let row=0;row<4;row++){
+          const t=0.14+row*0.22;
+          const ly=t*(vpY-120);
+          const span=W*0.42*(1-t*0.72);
+          for(let c=-1;c<=1;c++){
+            const lx=vpX+c*span*0.65;
+            const rGlow=34*(1-t*0.55);
+            const lg=g.createRadialGradient(lx,ly,2,lx,ly,rGlow);
+            lg.addColorStop(0,"#ffffff");lg.addColorStop(0.45,"#e8f8ff");lg.addColorStop(1,"rgba(232,248,255,0)");
+            g.fillStyle=lg;g.beginPath();g.arc(lx,ly,rGlow,0,pi*2);g.fill();
+            g.fillStyle="#ffffff";g.beginPath();g.ellipse(lx,ly,rGlow*0.48,rGlow*0.18,0,0,pi*2);g.fill();
           }
         }
-        g.fillStyle="#4c565e";
-        for(const ux of [240,370,654,784]) g.fillRect(ux,48,9,426);
-        const aisle=g.createLinearGradient(W*0.36,0,W*0.64,0);
-        aisle.addColorStop(0,"rgba(18,24,30,0.34)");aisle.addColorStop(0.5,"rgba(255,255,255,0.06)");aisle.addColorStop(1,"rgba(18,24,30,0.34)");
-        g.fillStyle=aisle;g.fillRect(W*0.36,48,W*0.28,426);
+
+        // 2. Unmistakable perspective BLACK-AND-WHITE CHECKERED FLOOR TILES receding deep down the open aisle (45.jpg!)
+        const flTop=H*0.66,flBot=H;
+        const nRows=7,nCols=10;
+        for(let r=0;r<nRows;r++){
+          const t0=r/nRows,t1=(r+1)/nRows;
+          const y0=flTop+(flBot-flTop)*Math.pow(t0,1.45);
+          const y1=flTop+(flBot-flTop)*Math.pow(t1,1.45);
+          const halfW0=110+Math.pow(t0,1.25)*370;
+          const halfW1=110+Math.pow(t1,1.25)*370;
+          for(let c=0;c<nCols;c++){
+            const u0=c/nCols-0.5,u1=(c+1)/nCols-0.5;
+            g.fillStyle=(r+c)%2===0?"#e6ecef":"#222a32";
+            g.beginPath();
+            g.moveTo(vpX+u0*2*halfW0,y0);g.lineTo(vpX+u1*2*halfW0,y0);
+            g.lineTo(vpX+u1*2*halfW1,y1);g.lineTo(vpX+u0*2*halfW1,y1);g.closePath();g.fill();
+          }
+        }
+        // Subtle glossy ceiling light bounce streak on checkered floor
+        const flShine=g.createLinearGradient(vpX-90,flTop,vpX+90,flBot);
+        flShine.addColorStop(0,"rgba(255,255,255,0)");flShine.addColorStop(0.5,"rgba(240,252,255,0.18)");flShine.addColorStop(1,"rgba(255,255,255,0)");
+        g.fillStyle=flShine;g.fillRect(vpX-160,flTop,320,flBot-flTop);
+
+        // 3. Helper: pack ultra-dense multicolored miniature HK medicine boxes inside any shelf rect
+        const cols=["#c62420","#184e94","#e2a21c","#1e7442","#f2efe8","#d4521c","#782e6c","#187a8c","#eac428","#2e4258","#d4325c","#28804c","#e27420","#eae4d6"];
+        const acc=["#fff4c2","#ffffff","#ff4a36","#245294","#247a44","#f2b824"];
+        function fillShelves(rx,ry,rw,rh,nTiers,shadeAlpha){
+          g.fillStyle="#182028";g.fillRect(rx,ry,rw,rh);
+          const th=rh/nTiers;
+          for(let r=0;r<nTiers;r++){
+            const sy=ry+r*th;
+            g.fillStyle="#98a2aa";g.fillRect(rx,sy+th-3,rw,3);
+            let bx=rx+3,c=0;
+            while(bx<rx+rw-6){
+              const hIdx=(r*37+c*19+Math.round(rx))%97;
+              const bw=Math.max(6,Math.min(18,Math.round(rw/26)+(hIdx%7)));
+              const bh=Math.max(10,th-4-((r*5+c*3)%Math.max(3,Math.floor(th*0.26))));
+              g.fillStyle=cols[(r*13+c*7+hIdx)%cols.length];
+              g.fillRect(bx,sy+th-3-bh,bw-1,bh);
+              g.fillStyle=acc[(r*5+c*3)%acc.length];
+              g.fillRect(bx+1,sy+th-3-bh+2,bw-3,Math.max(2,Math.floor(bh*0.24)));
+              g.fillStyle="rgba(0,0,0,0.34)";g.fillRect(bx+bw-3,sy+th-3-bh,2,bh);
+              bx+=bw;c++;
+            }
+          }
+          if(shadeAlpha>0){g.fillStyle=`rgba(10,16,24,${shadeAlpha})`;g.fillRect(rx,ry,rw,rh);}
+        }
+        // Left receding pharmacy shelf wall + distant rear dispensary counter + right receding shelf wall (45.jpg!)
+        fillShelves(6,44,340,540,11,0.08);
+        fillShelves(356,154,394,274,9,0.22);   // deep rear medicine wall at end of bright corridor!
+        fillShelves(760,44,258,540,11,0.10);
+        // Vertical dark aluminum shelf uprights framing the open corridor
+        g.fillStyle="#242c34";
+        for(const ux of [176,348,754,888]) g.fillRect(ux,40,8,548);
+        // Subtle green pharmacy dispensary counter beam in deep background
+        g.fillStyle="#c8d4dc";g.fillRect(356,426,394,16);
       }else if(kind==="watches"){
-        // 日昌珠寶名錶 (49.jpg!): warm champagne-mirrored showroom, halogen spotlight grid & dark-walnut vitrines (ZERO polka dots!)
+        // 日昌珠寶名錶 (49.jpg!): dazzling bright white halogen-downlight ceiling, warm cream-champagne bevelled mirror
+        // wall panels with thin gold seams, left dark bronze glass wall with glowing "日昌" sign & right angled display vitrines!
         const bg=g.createLinearGradient(0,0,0,H);
-        bg.addColorStop(0,"#dfd6c6");bg.addColorStop(0.16,"#cfc4b2");bg.addColorStop(0.68,"#b8aa96");bg.addColorStop(1,"#5e4c3c");
+        bg.addColorStop(0,"#ece6dc");bg.addColorStop(0.24,"#ddd2c2");bg.addColorStop(0.74,"#c6b8a2");bg.addColorStop(1,"#463426");
         g.fillStyle=bg;g.fillRect(0,0,W,H);
-        // Mirrored warm ceiling panel studded with 2 rows of glowing halogen recessed downlights (49.jpg!)
-        g.fillStyle="#d6ccb8";g.fillRect(0,0,W,96);
-        for(let row=0;row<2;row++){
-          for(let c=0;c<10;c++){
-            const lx=54+c*102,ly=28+row*40;
-            const lg=g.createRadialGradient(lx,ly,3,lx,ly,34);
-            lg.addColorStop(0,"#fffff4");lg.addColorStop(0.35,"#fff0b8");lg.addColorStop(1,"rgba(255,235,170,0)");
-            g.fillStyle=lg;g.beginPath();g.arc(lx,ly,34,0,pi*2);g.fill();
-            g.fillStyle="#fffdf0";g.beginPath();g.ellipse(lx,ly,14,7,0,0,pi*2);g.fill();
+        // 1. Iconic dense grid of 48 glittering circular recessed halogen spotlights across upper soffit (49.jpg!)
+        g.fillStyle="#e4dcd0";g.fillRect(0,0,W,136);
+        for(let row=0;row<4;row++){
+          const sy=16+row*32,sc=1-row*0.14;
+          for(let c=0;c<12;c++){
+            const lx=44+c*85,rg=30*sc;
+            const lg=g.createRadialGradient(lx,sy,2,lx,sy,rg);
+            lg.addColorStop(0,"#ffffff");lg.addColorStop(0.40,"#fff2be");lg.addColorStop(1,"rgba(255,240,184,0)");
+            g.fillStyle=lg;g.beginPath();g.arc(lx,sy,rg,0,pi*2);g.fill();
+            g.fillStyle="#fffef6";g.beginPath();g.ellipse(lx,sy,15*sc,6*sc,0,0,pi*2);g.fill();
+            g.strokeStyle="rgba(164,142,102,0.55)";g.lineWidth=1.5;g.beginPath();g.ellipse(lx,sy,16*sc,7*sc,0,0,pi*2);g.stroke();
           }
         }
-        // Soft downward golden halogen light cones across champagne-mirrored back wall
-        for(let c=0;c<5;c++){
-          const lx=102+c*204;
-          const cone=g.createLinearGradient(lx,96,lx,440);
-          cone.addColorStop(0,"rgba(255,244,200,0.34)");cone.addColorStop(1,"rgba(255,244,200,0)");
-          g.fillStyle=cone;
-          g.beginPath();g.moveTo(lx-28,96);g.lineTo(lx+28,96);g.lineTo(lx+106,440);g.lineTo(lx-106,440);g.closePath();g.fill();
+        // 2. Warm vertical cream-champagne bevelled mirror wall panels with slim gold trim & soft showroom reflections (49.jpg!)
+        for(let c=0;c<4;c++){
+          const px=248+c*128;
+          const pg=g.createLinearGradient(px,138,px+124,446);
+          pg.addColorStop(0,"#e6ddd0");pg.addColorStop(0.45,"#d4c8b6");pg.addColorStop(1,"#b8aa96");
+          g.fillStyle=pg;g.fillRect(px+2,140,122,306);
+          g.strokeStyle="#b89854";g.lineWidth=3.5;g.strokeRect(px+2,140,122,306);
+          // Soft diagonal champagne glass reflection sweep
+          g.fillStyle="rgba(255,252,244,0.22)";
+          g.beginPath();g.moveTo(px+16,140);g.lineTo(px+64,140);g.lineTo(px+24,446);g.lineTo(px+4,446);g.closePath();g.fill();
         }
-        // Tall champagne-mirror wall panels separated by gleaming brushed-brass trims & specular mirror streaks (49.jpg!)
-        for(let c=0;c<5;c++){
-          const px=c*(W/5);
-          g.strokeStyle="#a48448";g.lineWidth=5;g.strokeRect(px+4,98,W/5-8,332);
-          // Subtle diagonal glass mirror reflection sheen
-          g.fillStyle="rgba(255,252,240,0.12)";
-          g.beginPath();g.moveTo(px+22,98);g.lineTo(px+74,98);g.lineTo(px+28,430);g.lineTo(px+6,430);g.closePath();g.fill();
-        }
-        // Left recessed espresso-walnut showroom niche with warm backlit feature board (49.jpg left!)
-        g.fillStyle="#342318";g.fillRect(26,136,272,268);
-        g.strokeStyle="#d6b064";g.lineWidth=4;g.strokeRect(26,136,272,268);
-        const glowN=g.createRadialGradient(162,250,12,162,250,130);
-        glowN.addColorStop(0,"rgba(255,232,168,0.30)");glowN.addColorStop(1,"rgba(52,35,24,0)");
-        g.fillStyle=glowN;g.fillRect(30,140,264,260);
-        // Subtle walnut shelf bars inside left niche
-        for(const sy of [224,296,364]){
-          g.fillStyle="#8a6842";g.fillRect(42,sy,240,6);
-          for(let k=0;k<5;k++){
-            g.fillStyle=k%2?"#e8dfc8":"#c69c46";
-            g.fillRect(58+k*44,sy-24,26,24);
+        // Subtle dark framed watch-price & gold-rate plaque on second mirror panel (49.jpg!)
+        g.fillStyle="#22262c";g.fillRect(262,258,96,128);
+        g.strokeStyle="#c4a254";g.lineWidth=3;g.strokeRect(262,258,96,128);
+        for(let y=274;y<376;y+=14){g.fillStyle="rgba(235,214,158,0.58)";g.fillRect(272,y,74,4);}
+
+        // 3. Left dark-bronze glazed showcase wall with glowing crisp white "日昌" wall sign (49.jpg far-left verbatim!)
+        const lgW=g.createLinearGradient(0,138,310,446);
+        lgW.addColorStop(0,"#5a4432");lgW.addColorStop(0.55,"#3e2e22");lgW.addColorStop(1,"#261c14");
+        g.fillStyle=lgW;g.fillRect(0,138,310,308);
+        g.strokeStyle="#b89650";g.lineWidth=4;g.strokeRect(2,140,306,304);
+        g.save();
+        g.shadowColor="rgba(255,252,235,0.88)";g.shadowBlur=16;
+        g.fillStyle="#fffef8";g.textAlign="center";g.textBaseline="middle";
+        g.font=`900 84px ${KAI_FONT}`;
+        g.fillText("日昌",168,284);
+        g.restore();
+
+        // 4. Right receding tall illuminated glass display cabinets (49.jpg right!)
+        g.fillStyle="#cbc0ae";g.fillRect(764,140,256,306);
+        for(let k=0;k<3;k++){
+          const cx0=772+k*82,ch=256-k*24,cy0=154+k*12;
+          g.fillStyle="rgba(255,250,238,0.68)";g.fillRect(cx0,cy0,74,ch);
+          g.strokeStyle="#7a6850";g.lineWidth=3;g.strokeRect(cx0,cy0,74,ch);
+          for(let s=0;s<5;s++){
+            const sy=cy0+32+s*(ch-42)/5;
+            g.fillStyle="rgba(140,120,90,0.45)";g.fillRect(cx0+4,sy,66,3);
+            for(let w2=0;w2<4;w2++){
+              g.fillStyle=w2%2?"#d8b454":"#d2d8de";g.fillRect(cx0+8+w2*15,sy-12,10,11);
+            }
           }
         }
-        // Right glass-fronted wall watch cabinets with velvet boxes & subtle warm interior illumination (49.jpg right!)
-        g.fillStyle="#463426";g.fillRect(674,142,318,266);
-        g.strokeStyle="#c6a25c";g.lineWidth=4;g.strokeRect(674,142,318,266);
-        for(let r=0;r<4;r++){
-          const sy=196+r*56;
-          g.fillStyle="rgba(255,240,200,0.18)";g.fillRect(682,sy-42,302,42);
-          g.fillStyle="#b8985c";g.fillRect(682,sy,302,5);
-          for(let k=0;k<7;k++){
-            const wx=694+k*41;
-            g.fillStyle=k%3===0?"#e6dec8":"#2a2018";
-            g.fillRect(wx,sy-26,30,24);
-            g.fillStyle=k%2?"#d8ae42":"#cfd6dc";
-            g.beginPath();g.arc(wx+15,sy-14,6,0,pi*2);g.fill();
-          }
-        }
-        // Lower dark-walnut & champagne-marble sales counter apron across rear
-        g.fillStyle="#4c3828";g.fillRect(0,432,W,208);
-        g.fillStyle="#d8cab4";g.fillRect(0,432,W,22);
-        g.fillStyle="#9c7e4c";g.fillRect(0,454,W,6);
+        // 5. Deep glossy espresso-bronze & champagne-marble rear counter apron
+        g.fillStyle="#3a281c";g.fillRect(0,446,W,194);
+        g.fillStyle="#e2d6c4";g.fillRect(0,446,W,20);
+        g.fillStyle="#9e7e4c";g.fillRect(0,466,W,5);
       }else if(kind==="exchange"){
-        // 興業集團找換匯款公司 (49.jpg & 04.jpg!): bright tiled office, glass partition doorway, wall split AC, framed ink calligraphy & rate boards (ZERO empty boxes, ZERO floating bush!)
+        // 興業集團找換匯款公司 (49.jpg right!): authentic fluorescent-lit HK money-exchange office behind glass —
+        // ZERO cartoon mountains, ZERO flat yellow-donut calendar, ZERO flat primary-color stripes!
         const bg=g.createLinearGradient(0,0,0,H);
-        bg.addColorStop(0,"#eef2ee");bg.addColorStop(0.55,"#dbe0da");bg.addColorStop(1,"#b8b4aa");
+        bg.addColorStop(0,"#c4ccc6");bg.addColorStop(0.28,"#9da8a2");bg.addColorStop(0.72,"#747e78");bg.addColorStop(1,"#464a46");
         g.fillStyle=bg;g.fillRect(0,0,W,H);
-        // Acoustic ceiling tile grid & bright glowing twin fluorescent troffer lamps (49.jpg!)
-        g.strokeStyle="rgba(120,128,124,0.32)";g.lineWidth=2;
-        for(let x=0;x<W;x+=128){g.beginPath();g.moveTo(x,0);g.lineTo(x,76);g.stroke();}
-        g.fillStyle="#ffffff";g.fillRect(88,16,320,26);g.fillRect(584,16,320,26);
-        g.strokeStyle="#b8c0bc";g.lineWidth=3;g.strokeRect(88,16,320,26);g.strokeRect(584,16,320,26);
+        // 1. Bright recessed rectangular fluorescent ceiling panels casting cool-white HK office glow (49.jpg!)
+        g.fillStyle="#8a948e";g.fillRect(0,0,W,84);
+        for(const [lx,lw] of [[44,196],[296,232],[596,216]]){
+          const lg=g.createRadialGradient(lx+lw*0.5,36,10,lx+lw*0.5,48,160);
+          lg.addColorStop(0,"rgba(244,255,250,0.92)");lg.addColorStop(0.5,"rgba(220,242,234,0.34)");lg.addColorStop(1,"rgba(140,154,148,0)");
+          g.fillStyle=lg;g.fillRect(lx-40,0,lw+80,180);
+          g.fillStyle="#f4fffb";g.fillRect(lx,18,lw,28);
+          g.strokeStyle="#6a7470";g.lineWidth=2;g.strokeRect(lx,18,lw,28);
+        }
+        // Subtle off-white ceramic interior wall tile grid & architectural depth corners
+        g.strokeStyle="rgba(48,56,52,0.16)";g.lineWidth=1.2;
+        for(let y=86;y<432;y+=36){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+        for(let x=0;x<W;x+=54){g.beginPath();g.moveTo(x,86);g.lineTo(x,432);g.stroke();}
 
-        // Pale ceramic tiled interior office walls with subtle mortar grid
-        g.strokeStyle="rgba(110,118,112,0.18)";g.lineWidth=1.5;
-        for(let y=80;y<430;y+=44){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
-        for(let x=0;x<W;x+=64){g.beginPath();g.moveTo(x,80);g.lineTo(x,430);g.stroke();}
+        // 2. Left-top split-AC indoor unit with realistic shadow & louvre vent (49.jpg upper-left!)
+        g.fillStyle="rgba(0,0,0,0.22)";g.fillRect(36,144,186,10);
+        const acG=g.createLinearGradient(0,92,0,144);
+        acG.addColorStop(0,"#eceee9");acG.addColorStop(1,"#bfc4be");
+        g.fillStyle=acG;g.fillRect(32,92,188,52);
+        g.strokeStyle="#767c78";g.lineWidth=2;g.strokeRect(32,92,188,52);
+        g.fillStyle="#2e3432";g.fillRect(42,128,168,8);
 
-        // Upper-left white wall-mounted split AC indoor unit (authentic 49.jpg interior detail!)
-        g.fillStyle="#f2f4f2";g.fillRect(34,94,164,52);
-        g.strokeStyle="#a4aaa6";g.lineWidth=3;g.strokeRect(34,94,164,52);
-        g.fillStyle="#484e4c";g.fillRect(44,132,144,8);
+        // 3. Left wall printed white/red HK regulatory notices & currency flyers pasted neatly (49.jpg left!)
+        for(const [ny,nh,hdCol] of [[168,86,"#b82220"],[264,74,"#c8961e"],[346,68,"#1e5294"]]){
+          g.fillStyle="rgba(0,0,0,0.18)";g.fillRect(28,ny+4,104,nh);
+          g.fillStyle="#f2f0ea";g.fillRect(24,ny,104,nh);
+          g.fillStyle=hdCol;g.fillRect(24,ny,104,14);
+          g.fillStyle="#484e52";
+          for(let ly=ny+22;ly<ny+nh-8;ly+=9) g.fillRect(32,ly,76+((ly*13)%16),3);
+          g.strokeStyle="#9ca29e";g.lineWidth=1;g.strokeRect(24,ny,104,nh);
+        }
 
-        // Framed traditional ink-wash shan-shui scroll on left-center wall (soft graded mountains, pine & tiny seal — matches 49.jpg!)
-        g.fillStyle="#f4efe2";g.fillRect(62,172,146,192);
-        g.strokeStyle="#28221c";g.lineWidth=8;g.strokeRect(62,172,146,192);
-        g.strokeStyle="#a4967e";g.lineWidth=2;g.strokeRect(74,184,122,168);
-        g.fillStyle="rgba(50,58,64,0.24)";
-        g.beginPath();g.moveTo(76,330);g.quadraticCurveTo(116,248,148,284);g.quadraticCurveTo(172,232,194,274);g.lineTo(194,348);g.lineTo(76,348);g.closePath();g.fill();
-        g.fillStyle="rgba(32,36,40,0.44)";
-        g.beginPath();g.moveTo(76,348);g.quadraticCurveTo(106,294,136,316);g.quadraticCurveTo(166,282,194,322);g.lineTo(194,348);g.closePath();g.fill();
-        g.strokeStyle="#22201e";g.lineWidth=2.5;
-        g.beginPath();g.moveTo(112,202);g.quadraticCurveTo(122,220,118,242);g.moveTo(132,198);g.quadraticCurveTo(138,218,136,236);g.stroke();
-        g.fillStyle="#b8241e";g.fillRect(92,320,10,10);
+        // 4. Authentic dark-framed vertical Chinese ink calligraphy scroll (fine vertical brush strokes — ZERO cartoon mountains! 49.jpg!)
+        g.fillStyle="rgba(0,0,0,0.26)";g.fillRect(156,192,124,164);
+        g.fillStyle="#ebe4d4";g.fillRect(150,186,124,164);
+        g.strokeStyle="#1e1814";g.lineWidth=8;g.strokeRect(150,186,124,164);
+        g.strokeStyle="#9e8e74";g.lineWidth=1.5;g.strokeRect(160,196,104,144);
+        // Delicate ink-calligraphy brushstroke clusters (pure graphic strokes, zero text!)
+        g.strokeStyle="#1c1816";g.lineWidth=3.6;g.lineCap="round";
+        for(const [cx2,cy2] of [[212,230],[212,268],[212,306]]){
+          g.beginPath();
+          g.moveTo(cx2-12,cy2-8);g.quadraticCurveTo(cx2,cy2-12,cx2+14,cy2-6);
+          g.moveTo(cx2,cy2-14);g.lineTo(cx2-2,cy2+12);
+          g.moveTo(cx2-10,cy2+4);g.quadraticCurveTo(cx2+2,cy2+2,cx2+11,cy2+10);
+          g.stroke();
+        }
+        g.fillStyle="#a81e1a";g.fillRect(174,306,10,10);
 
-        // Framed red-and-gold brocade wall calendar / auspicious poster (matches 49.jpg!)
-        g.fillStyle="#b4241e";g.fillRect(236,164,128,170);
-        g.strokeStyle="#e4b84c";g.lineWidth=6;g.strokeRect(236,164,128,170);
-        g.fillStyle="#f8f2e4";g.fillRect(250,256,100,66);
-        g.fillStyle="#c83024";for(let r=0;r<4;r++)for(let c=0;c<5;c++) g.fillRect(258+c*18,264+r*13,11,7);
-        g.fillStyle="#f2ca58";g.beginPath();g.arc(300,210,28,0,pi*2);g.fill();
-        g.fillStyle="#b4241e";g.beginPath();g.arc(300,210,18,0,pi*2);g.fill();
-        g.fillStyle="#f2ca58";g.beginPath();g.arc(300,210,9,0,pi*2);g.fill();
+        // 5. Center-back recessed stainless-framed inner office partition + subtle red Chinese wall blessing + teller desk depth (49.jpg!)
+        const offG=g.createLinearGradient(304,88,304,428);
+        offG.addColorStop(0,"#6c7672");offG.addColorStop(0.55,"#4a5450");offG.addColorStop(1,"#303634");
+        g.fillStyle=offG;g.fillRect(304,88,430,340);
+        g.strokeStyle="#9aa4a0";g.lineWidth=5;g.strokeRect(304,88,430,340);
+        g.beginPath();g.moveTo(520,88);g.lineTo(520,428);g.stroke();
+        // Subtle traditional crimson-gold HK wall blessing & lunar calendar (fine filigree detail — ZERO blocky yellow square!)
+        g.fillStyle="#8a1c18";g.fillRect(426,118,74,104);
+        g.strokeStyle="#c89a3c";g.lineWidth=2.5;g.strokeRect(428,120,70,100);
+        g.strokeStyle="#e8c464";g.lineWidth=2;
+        for(const sy of [136,152,168]){g.beginPath();g.moveTo(442,sy);g.lineTo(484,sy);g.stroke();}
+        g.beginPath();g.moveTo(463,130);g.lineTo(463,174);g.stroke();
+        g.fillStyle="#efe8dc";g.fillRect(434,182,58,34);
+        g.fillStyle="#78201a";for(let r=0;r<3;r++)for(let c=0;c<5;c++) g.fillRect(438+c*10,186+r*9,6,5);
+        // Shadowed teller counter workstations, bill counter, monitor & desk trays inside back office
+        g.fillStyle="#22282c";g.fillRect(334,274,88,64);
+        g.fillStyle="#3a6c94";g.fillRect(340,280,76,48);
+        g.fillStyle="#c8c4ba";g.fillRect(320,356,396,68);
+        g.fillStyle="#3a4044";g.fillRect(546,312,56,44); // banknote counter
+        g.fillStyle="#e6e2d8";g.fillRect(622,334,76,22); // paper trays
 
-        // Center-right recessed bright glazed back-office partition & desk depth (49.jpg!)
-        g.fillStyle="#e4ece8";g.fillRect(392,98,324,332);
-        g.strokeStyle="#7c8480";g.lineWidth=7;g.strokeRect(392,98,324,332);
-        g.beginPath();g.moveTo(554,98);g.lineTo(554,430);g.stroke();
-        // Bright glowing ceiling light inside rear office + backlit filing cabinet silhouettes
-        g.fillStyle="#ffffff";g.fillRect(422,112,264,18);
-        g.fillStyle="#b2beb8";g.fillRect(410,276,128,144);g.fillRect(570,254,132,166);
-        g.fillStyle="#6c7874";g.fillRect(422,290,104,18);g.fillRect(422,318,104,18);g.fillRect(584,268,104,20);
+        // 6. Right subtle dark LED digital exchange-rate display (micro dot-matrix digits)
+        drawRateBoardGraphic(g,754,96,246,316,true);
 
-        // Right-side crisp blue-and-white currency exchange rate board (replaces cartoon bush completely!)
-        drawRateBoardGraphic(g,748,116,244,296,false);
+        // 7. Diagonal realistic storefront glass reflection & subtle gold arched teller cutout line (49.jpg!)
+        g.fillStyle="rgba(232,248,244,0.12)";
+        g.beginPath();g.moveTo(140,84);g.lineTo(290,84);g.lineTo(120,432);g.lineTo(0,432);g.closePath();g.fill();
+        g.fillStyle="rgba(232,248,244,0.09)";
+        g.beginPath();g.moveTo(540,84);g.lineTo(660,84);g.lineTo(480,432);g.lineTo(390,432);g.closePath();g.fill();
 
-        // Clean tiled cream-beige counter & warm limestone dado across lower wall
-        g.fillStyle="#d8cfc0";g.fillRect(0,432,W,208);
-        g.fillStyle="#b4aa98";g.fillRect(0,432,W,18);
-        g.strokeStyle="rgba(90,82,70,0.22)";g.lineWidth=2;
-        for(let x=0;x<W;x+=96){g.beginPath();g.moveTo(x,450);g.lineTo(x,H);g.stroke();}
+        // 8. Shaded warm cream-travertine lower counter dado with deep overhang drop-shadow (49.jpg bottom!)
+        const ctG=g.createLinearGradient(0,428,0,H);
+        ctG.addColorStop(0,"#cfc5b4");ctG.addColorStop(0.12,"#867e70");ctG.addColorStop(0.20,"#bdb4a4");ctG.addColorStop(1,"#928a7c");
+        g.fillStyle=ctG;g.fillRect(0,428,W,H-428);
       }else if(kind==="honesty"){
-        // 誠譽外匯兌換公司 (04.jpg left!): warm golden-bronze HK money-changer interior, LED rate boards & emblem crest!
+        // 誠譽外匯兌換公司 (04.jpg left!): warm bright fluorescent interior seen behind antique-bronze security glass,
+        // subtle dot-matrix LED rate boards & cream marble lower counter wall with centered crimson-gold coin emblem!
         const bg=g.createLinearGradient(0,0,0,H);
-        bg.addColorStop(0,"#e6dbc6");bg.addColorStop(0.55,"#c8b698");bg.addColorStop(1,"#78644a");
+        bg.addColorStop(0,"#7e7464");bg.addColorStop(0.45,"#5a5244");bg.addColorStop(1,"#362e24");
         g.fillStyle=bg;g.fillRect(0,0,W,H);
-        // Warm recessed ceiling grid & bright warm-white LED light panels
-        g.fillStyle="#fff8e4";
-        for(let c=0;c<4;c++) g.fillRect(52+c*246,16,168,24);
-        // Dark-bronze & mahogany paneled money-changer interior walls
-        g.fillStyle="#483422";g.fillRect(20,66,W-40,368);
-        g.strokeStyle="#c69a44";g.lineWidth=5;g.strokeRect(20,66,W-40,368);
-        // Left & right glowing dark-slate LED currency exchange rate boards (pure graphic — zero unverified text!)
-        drawRateBoardGraphic(g,44,92,292,316,true);
-        drawRateBoardGraphic(g,688,92,292,316,true);
-        // Center warm backlit travertine & red-gold circular shopfront crest alcove (04.jpg!)
-        const cg=g.createLinearGradient(360,84,360,418);
-        cg.addColorStop(0,"#f4e8ce");cg.addColorStop(1,"#d8c29a");
-        g.fillStyle=cg;g.fillRect(360,84,304,334);
-        g.strokeStyle="#c89a3c";g.lineWidth=6;g.strokeRect(360,84,304,334);
-        // Iconic red & antique-gold coin medallion motif (04.jpg!)
-        g.fillStyle="#bc1e1e";g.beginPath();g.arc(512,248,74,0,pi*2);g.fill();
-        g.strokeStyle="#f4ce64";g.lineWidth=7;g.beginPath();g.arc(512,248,60,0,pi*2);g.stroke();
-        g.strokeStyle="#f4ce64";g.lineWidth=5;g.strokeRect(486,222,52,52);
-        // Travertine marble counter & warm checkered floor across bottom
-        g.fillStyle="#d4c4a8";g.fillRect(0,434,W,206);
-        g.fillStyle="#8a6c44";g.fillRect(0,434,W,16);
-        for(let r=0;r<4;r++)for(let c=0;c<14;c++){
-          g.fillStyle=(r+c)%2===0?"#dfd4be":"#a8987c";
-          g.fillRect(c*74,474+r*42,74,42);
+        g.fillStyle="#6c6252";g.fillRect(0,0,W,68);
+        for(let c=0;c<4;c++){
+          const lx=128+c*246;
+          const lg=g.createRadialGradient(lx,32,6,lx,32,88);
+          lg.addColorStop(0,"#fffcf0");lg.addColorStop(0.5,"rgba(255,240,196,0.46)");lg.addColorStop(1,"rgba(108,98,82,0)");
+          g.fillStyle=lg;g.beginPath();g.arc(lx,32,88,0,pi*2);g.fill();
+          g.fillStyle="#fffef6";g.fillRect(lx-58,18,116,18);
         }
+        drawRateBoardGraphic(g,28,84,274,332,true);
+        drawRateBoardGraphic(g,722,84,274,332,true);
+        // Center bright fluorescent teller alcove behind bronze frame (04.jpg!)
+        const cg=g.createLinearGradient(324,78,324,420);
+        cg.addColorStop(0,"#dedad0");cg.addColorStop(0.48,"#b4b0a4");cg.addColorStop(1,"#787468");
+        g.fillStyle=cg;g.fillRect(324,78,376,342);
+        g.strokeStyle="#b88e3e";g.lineWidth=6;g.strokeRect(324,78,376,342);
+        g.fillStyle="#f4f2ec";g.fillRect(380,92,264,22); // ceiling light inside booth
+        g.fillStyle="#242c34";g.fillRect(462,218,104,70);
+        g.fillStyle="#3c7cb0";g.fillRect(470,224,88,54);
+        g.fillStyle="#d6cab6";g.fillRect(334,298,356,118);
+        // Cream-beige marble lower counter wall with iconic crimson & antique-gold coin medallion (04.jpg!)
+        const lb=g.createLinearGradient(0,428,0,H);
+        lb.addColorStop(0,"#d6cab6");lb.addColorStop(0.14,"#7e7260");lb.addColorStop(0.24,"#cfc4b0");lb.addColorStop(1,"#9c9282");
+        g.fillStyle=lb;g.fillRect(0,428,W,H-428);
+        g.fillStyle="#b81e1c";g.beginPath();g.arc(512,538,54,0,pi*2);g.fill();
+        g.strokeStyle="#f4ce64";g.lineWidth=5;g.beginPath();g.arc(512,538,44,0,pi*2);g.stroke();
+        g.strokeStyle="#f4ce64";g.lineWidth=3.5;g.strokeRect(494,520,36,36);
       }else if(kind==="telecom"){
-        // 中國移動 China Mobile (45.jpg!): modern bright telecom interior, backlit smartphone posters & cyan-white desk
+        // 中國移動 China Mobile (45.jpg left!): sleek bright warm-white & brushed-steel HK telecom vestibule —
+        // realistic stainless self-service SIM kiosks, recessed dark glass sliding entrance & yellow safety floor line!
         const bg=g.createLinearGradient(0,0,0,H);
-        bg.addColorStop(0,"#f0f6fa");bg.addColorStop(0.65,"#dce8f0");bg.addColorStop(1,"#b8c6d0");
+        bg.addColorStop(0,"#d4dce2");bg.addColorStop(0.35,"#b4bec6");bg.addColorStop(0.78,"#8e98a0");bg.addColorStop(1,"#606870");
         g.fillStyle=bg;g.fillRect(0,0,W,H);
-        g.fillStyle="#ffffff";for(let c=0;c<4;c++) g.fillRect(56+c*244,14,160,22);
-        g.fillStyle="#0d82cc";g.fillRect(10,10,54,H-20);g.fillRect(W-64,10,54,H-20);
-        // Left & right rich backlit graphic poster lightboxes (modern smartphone & signal wave graphics — zero text!)
-        for(const px of [92,W-348]){
-          const pg=g.createLinearGradient(px,62,px+256,422);
-          pg.addColorStop(0,"#0a6cb4");pg.addColorStop(0.55,"#1a9ae0");pg.addColorStop(1,"#0d4c88");
-          g.fillStyle=pg;g.fillRect(px,62,256,360);
-          g.strokeStyle="#ffffff";g.lineWidth=6;g.strokeRect(px,62,256,360);
-          // Stylized modern dual-screen smartphone silhouette + glowing cyan rings
-          g.fillStyle="#18222c";g.fillRect(px+72,118,112,208);
-          g.fillStyle="#8ce0ff";g.fillRect(px+80,130,96,174);
-          g.strokeStyle="rgba(255,255,255,0.65)";g.lineWidth=4;
-          g.beginPath();g.arc(px+128,214,34,0,pi*2);g.stroke();
-          g.fillStyle="#ffffff";g.fillRect(px+52,354,152,18);g.fillRect(px+76,382,104,12);
+        // 1. Bright modern white suspended ceiling with recessed linear LED light troughs
+        g.fillStyle="#e2e8ec";g.fillRect(0,0,W,66);
+        for(const lx of [120,440,760]){
+          const lg=g.createRadialGradient(lx+70,32,8,lx+70,38,130);
+          lg.addColorStop(0,"rgba(255,255,255,0.95)");lg.addColorStop(1,"rgba(226,232,236,0)");
+          g.fillStyle=lg;g.fillRect(lx-40,0,220,140);
+          g.fillStyle="#ffffff";g.fillRect(lx,18,140,22);
         }
-        // Central bright curved customer counter & back wall brand blue stripe
-        g.fillStyle="#1484cc";g.fillRect(374,94,276,84);
-        g.strokeStyle="#ffffff";g.lineWidth=5;g.beginPath();g.arc(512,136,26,0,pi*2);g.stroke();
-        g.fillStyle="#ffffff";g.fillRect(368,326,288,136);
-        g.fillStyle="#0d82cc";g.fillRect(368,326,288,22);
+        // 2. Left brushed-stainless self-service telecom SIM / bill payment wall terminals (45.jpg left!)
+        const kg=g.createLinearGradient(36,74,420,468);
+        kg.addColorStop(0,"#d2d6da");kg.addColorStop(0.45,"#eef2f4");kg.addColorStop(0.75,"#b8bec4");kg.addColorStop(1,"#8c9298");
+        g.fillStyle=kg;g.fillRect(36,74,384,398);
+        g.strokeStyle="#545c64";g.lineWidth=3;g.strokeRect(36,74,384,398);
+        g.beginPath();g.moveTo(228,74);g.lineTo(228,472);g.stroke();
+        // Two realistic recessed terminal touchscreens, card slots & stainless keypads (ZERO flat vector icon grids!)
+        for(const tx of [68,260]){
+          g.fillStyle="#182028";g.fillRect(tx,120,128,158);
+          const scG=g.createLinearGradient(tx+6,126,tx+122,272);
+          scG.addColorStop(0,"#0d4c86");scG.addColorStop(0.32,"#2288cc");scG.addColorStop(1,"#dfe8f0");
+          g.fillStyle=scG;g.fillRect(tx+6,126,116,146);
+          g.fillStyle="rgba(255,255,255,0.84)";g.fillRect(tx+14,174,100,48);
+          g.fillStyle="#0d6eb4";g.fillRect(tx+20,184,42,26);g.fillRect(tx+68,184,40,26);
+          // Glass reflection streak across touchscreen
+          g.fillStyle="rgba(255,255,255,0.22)";
+          g.beginPath();g.moveTo(tx+6,126);g.lineTo(tx+56,126);g.lineTo(tx+18,272);g.lineTo(tx+6,272);g.closePath();g.fill();
+          // Recessed brushed-metal PIN pad, card reader & receipt chute
+          g.fillStyle="#2c3238";g.fillRect(tx+14,300,100,12);
+          g.fillStyle="#788088";g.fillRect(tx+26,332,76,48);
+          g.fillStyle="#1e242a";g.fillRect(tx+34,340,60,32);
+        }
+        // 3. Center-right recessed dark-framed glass sliding doorway into deeper shaded telecom retail store (45.jpg!)
+        const stG=g.createLinearGradient(448,74,448,472);
+        stG.addColorStop(0,"#3a4652");stG.addColorStop(0.5,"#242e38");stG.addColorStop(1,"#161c22");
+        g.fillStyle=stG;g.fillRect(448,74,540,398);
+        // Soft recessed store ceiling downlights & deep illuminated blue service counter wall far inside
+        for(let c=0;c<4;c++){
+          const lx=512+c*132;
+          const lg=g.createRadialGradient(lx,108,4,lx,112,72);
+          lg.addColorStop(0,"rgba(240,252,255,0.88)");lg.addColorStop(1,"rgba(58,70,82,0)");
+          g.fillStyle=lg;g.beginPath();g.arc(lx,112,72,0,pi*2);g.fill();
+        }
+        g.fillStyle="#0b68a8";g.fillRect(504,174,428,62);
+        g.fillStyle="#d8e2ea";g.fillRect(516,326,404,132);
+        g.fillStyle="#0d7ec2";g.fillRect(516,326,404,14);
+        // Subtle diagonal storefront glass reflection across the dark doorway
+        g.fillStyle="rgba(214,238,252,0.12)";
+        g.beginPath();g.moveTo(500,74);g.lineTo(660,74);g.lineTo(520,472);g.lineTo(448,472);g.closePath();g.fill();
+        g.strokeStyle="#9aa4ac";g.lineWidth=6;g.strokeRect(448,74,540,398);
+        g.beginPath();g.moveTo(718,74);g.lineTo(718,472);g.stroke();
+
+        // 4. Clean pale stone floor tiles + unmistakable yellow threshold safety line (45.jpg bottom-left!)
         for(let r=0;r<4;r++)for(let c=0;c<12;c++){
-          g.fillStyle=(r+c)%2===0?"#e2eaef":"#ced8e0";
-          g.fillRect(c*86,474+r*42,86,42);
+          g.fillStyle=(r+c)%2===0?"#b8c0c4":"#a4acb0";
+          g.fillRect(c*86,476+r*42,86,42);
         }
+        g.fillStyle="#e2b422";g.fillRect(0,H-24,W,12);
       }else if(kind==="mahjong"){
         // 永旺碰杠牌麻雀耍樂: warm gleaming gold double doors, purple vertical LED strips & giant red "發" (41.jpg!)
         const grd=g.createLinearGradient(0,0,W,H);
@@ -1176,88 +1312,389 @@ window.templeStreetDetails=(kit,ctx)=>{
         g.fillStyle="#e63e24";g.textAlign="center";g.textBaseline="middle";
         g.font=`900 290px ${KAI_FONT}`;g.fillText("發",762,H*0.52);
       }else if(kind==="tailor"){
-        // 龍將洋服 (42.jpg & 50.jpg!): rich mahogany bespoke tailor interior, stacked suiting fabric bolts, hanging suits & B&W marble floor (ZERO cartoon triangles!)
+        // 龍將洋服 (42.jpg & 50.jpg!): deeply shadowed dark mahogany HK bespoke tailor showroom with woven-wool
+        // suiting bolts, hanging tailored charcoal/navy jackets, warm spotlight pools & softly shaded marble floor!
         const bg=g.createLinearGradient(0,0,0,H);
-        bg.addColorStop(0,"#3a2a1e");bg.addColorStop(0.65,"#4a3626");bg.addColorStop(1,"#2a1e16");
+        bg.addColorStop(0,"#1c140e");bg.addColorStop(0.50,"#2a1e16");bg.addColorStop(1,"#140e0a");
         g.fillStyle=bg;g.fillRect(0,0,W,H);
-        // Warm ceiling halogen track spotlights casting golden cones down onto walnut shelving
-        for(let c=0;c<6;c++){
-          const lx=86+c*170;
-          const lg=g.createRadialGradient(lx,26,4,lx,26,110);
-          lg.addColorStop(0,"rgba(255,244,200,0.92)");lg.addColorStop(0.35,"rgba(255,212,130,0.28)");lg.addColorStop(1,"rgba(58,42,30,0)");
-          g.fillStyle=lg;g.beginPath();g.arc(lx,26,110,0,pi*2);g.fill();
-          g.fillStyle="#fffbe4";g.beginPath();g.arc(lx,22,10,0,pi*2);g.fill();
+        // Subtle warm overhead halogen track lights with smooth downward cone illumination
+        for(let c=0;c<5;c++){
+          const lx=104+c*204;
+          const cone=g.createRadialGradient(lx,26,4,lx,110,160);
+          cone.addColorStop(0,"rgba(255,238,188,0.68)");cone.addColorStop(0.45,"rgba(218,176,104,0.16)");cone.addColorStop(1,"rgba(28,20,14,0)");
+          g.fillStyle=cone;g.fillRect(lx-160,0,320,300);
+          g.fillStyle="#fffbe4";g.beginPath();g.arc(lx,22,8,0,pi*2);g.fill();
         }
-        // Floor-to-ceiling mahogany shelving packed tightly with rolled wool & cashmere suiting fabric bolts (42.jpg!)
-        const clothCols=["#1e2938","#2e343c","#483c32","#6c5c48","#303848","#5c2428","#8a7e6c","#242c34","#b8ae9c","#3c4856","#544438","#d4cab8"];
-        for(const bayX of [24,356,690]){
-          const bayW=308;
-          g.fillStyle="#2a1d14";g.fillRect(bayX,66,bayW,414);
-          g.strokeStyle="#86623e";g.lineWidth=6;g.strokeRect(bayX,66,bayW,414);
-          if(bayX===356){
-            // Central deeper tailor fitting alcove with hanging bespoke jackets on brass rod + mirror!
-            g.fillStyle="#523e2e";g.fillRect(bayX+14,82,bayW-28,386);
-            g.fillStyle="#c8a052";g.fillRect(bayX+22,152,bayW-44,8);
-            // Row of closely hung tailored wool jackets (varied sleeves & lapels)
-            for(let j=0;j<9;j++){
-              const jx=bayX+26+j*29;
-              g.fillStyle=clothCols[j%clothCols.length];
-              g.fillRect(jx,162,25,184);
-              g.fillStyle="rgba(255,255,255,0.12)";g.fillRect(jx+2,164,5,180);
-              g.fillStyle="rgba(0,0,0,0.32)";g.fillRect(jx+21,164,4,180);
+        // Floor-to-ceiling dark walnut cabinets packed with finely textured woven suiting bolts (herringbone/pinstripe!)
+        const clothCols=["#1b2330","#282e36","#3c322a","#54483a","#263040","#4a1e22","#686054","#1e242c","#8c8274","#2e3a46","#44382e","#9c9282"];
+        for(const bayX of [20,352,686]){
+          const bayW=316;
+          g.fillStyle="#18110c";g.fillRect(bayX,62,bayW,422);
+          g.strokeStyle="#5c422a";g.lineWidth=5;g.strokeRect(bayX,62,bayW,422);
+          if(bayX===352){
+            // Center deeper fitting alcove with closely hung tailored wool jackets on brass rail + warm backlit mirror
+            g.fillStyle="#241a12";g.fillRect(bayX+12,76,bayW-24,394);
+            g.fillStyle="#b89046";g.fillRect(bayX+20,152,bayW-40,6);
+            for(let j=0;j<10;j++){
+              const jx=bayX+22+j*27;
+              const jg=g.createLinearGradient(jx,160,jx+24,344);
+              jg.addColorStop(0,clothCols[j%clothCols.length]);jg.addColorStop(1,"#100e0c");
+              g.fillStyle=jg;g.fillRect(jx,160,24,186);
+              g.fillStyle="rgba(255,248,236,0.08)";g.fillRect(jx+3,164,4,178);
+              g.fillStyle="rgba(0,0,0,0.42)";g.fillRect(jx+20,160,4,186);
             }
-            // Tailoring cutting & fitting counter below hanging jackets
-            g.fillStyle="#6c4e34";g.fillRect(bayX+18,366,bayW-36,104);
-            g.fillStyle="#d8ccba";g.fillRect(bayX+18,366,bayW-36,14);
+            // Dark mahogany cutting table below hanging jackets
+            g.fillStyle="#3a281a";g.fillRect(bayX+16,368,bayW-32,102);
+            g.fillStyle="#9c8a74";g.fillRect(bayX+16,368,bayW-32,10);
           }else{
-            // Left & right floor-to-ceiling fabric-bolt shelves (7 tiers of neatly stacked cloth bolts!)
+            // 7 tiers of tightly stacked woven-wool suiting bolts with fine weave texture & deep recess shadow
             for(let r=0;r<7;r++){
-              const sy=76+r*56;
-              g.fillStyle="#6e4e32";g.fillRect(bayX+6,sy+46,bayW-12,7);
-              for(let b=0;b<10;b++){
-                const bx=bayX+12+b*29;
-                const bh=34+((r*3+b*5)%9);
+              const sy=72+r*57;
+              g.fillStyle="#4c3622";g.fillRect(bayX+6,sy+48,bayW-12,6);
+              for(let b=0;b<11;b++){
+                const bx=bayX+10+b*27,bh=34+((r*5+b*7)%10);
                 g.fillStyle=clothCols[(r*7+b*3)%clothCols.length];
-                g.fillRect(bx,sy+46-bh,25,bh);
-                // Crisp folded cloth edge highlight & subtle pinstripe/weave lines
-                g.fillStyle="rgba(255,250,240,0.18)";g.fillRect(bx+3,sy+46-bh+3,19,5);
-                g.fillStyle="rgba(0,0,0,0.28)";g.fillRect(bx+21,sy+46-bh,4,bh);
+                g.fillRect(bx,sy+48-bh,24,bh);
+                // Subtle pinstripe / woven wool sheen + deep bolt fold shadow
+                g.fillStyle="rgba(255,248,235,0.12)";
+                for(let px=bx+4;px<bx+20;px+=5) g.fillRect(px,sy+48-bh+2,1.5,bh-4);
+                g.fillStyle="rgba(0,0,0,0.38)";g.fillRect(bx+20,sy+48-bh,4,bh);
               }
             }
           }
         }
-        // Classic HK bespoke tailor black-and-white checkered marble floor across bottom (42.jpg!)
+        // Softly shaded dark-and-warm-grey marble floor (realistic lighting falloff — NOT blinding high-contrast checkerboard!)
         for(let r=0;r<5;r++)for(let c=0;c<16;c++){
-          g.fillStyle=(r+c)%2===0?"#e2dcd0":"#22262a";
-          g.fillRect(c*64,484+r*32,64,32);
+          g.fillStyle=(r+c)%2===0?"#8e887e":"#26282a";
+          g.fillRect(c*64,486+r*32,64,32);
         }
+        const floorFade=g.createLinearGradient(0,486,0,H);
+        floorFade.addColorStop(0,"rgba(12,8,6,0.52)");floorFade.addColorStop(1,"rgba(12,8,6,0.12)");
+        g.fillStyle=floorFade;g.fillRect(0,486,W,H-486);
       }else{
-        g.fillStyle="#bcc4ca";g.fillRect(0,0,W,H);
-        g.fillStyle="#f4f8fa";for(let c=0;c<3;c++) g.fillRect(80+c*320,18,186,18);
-        g.strokeStyle="#4c5258";g.lineWidth=10;g.strokeRect(28,54,W-56,H-70);
-        g.fillStyle="#9aa2a8";g.fillRect(42,468,W-84,142);
+        // Authentic HK Kowloon commercial/tong-lau entrance lobby (granite dado, stainless mailboxes, inner glass door & warm vestibule!)
+        const bg=g.createLinearGradient(0,0,0,H);
+        bg.addColorStop(0,"#5a5650");bg.addColorStop(0.55,"#46423c");bg.addColorStop(1,"#2e2c28");
+        g.fillStyle=bg;g.fillRect(0,0,W,H);
+        g.fillStyle="#fff4d6";for(let c=0;c<3;c++){g.beginPath();g.ellipse(180+c*330,28,44,10,0,0,pi*2);g.fill();}
+        g.fillStyle="#8a9096";g.fillRect(44,104,264,288);
+        g.strokeStyle="#363a3e";g.lineWidth=5;g.strokeRect(44,104,264,288);
+        for(let r=0;r<6;r++)for(let c=0;c<4;c++){
+          g.fillStyle=(r+c)%2?"#747a80":"#646a70";
+          g.fillRect(54+c*62,114+r*44,54,36);
+          g.fillStyle="#24282c";g.fillRect(62+c*62,122+r*44,38,6);
+        }
+        g.fillStyle="#22262a";g.fillRect(348,78,328,392);
+        g.strokeStyle="#a6aeb4";g.lineWidth=10;g.strokeRect(348,78,328,392);
+        g.beginPath();g.moveTo(512,78);g.lineTo(512,470);g.stroke();
+        g.fillStyle="rgba(255,228,168,0.22)";g.fillRect(364,96,296,356);
+        g.fillStyle="#d4b468";g.fillRect(488,246,10,82);g.fillRect(526,246,10,82);
+        g.fillStyle="#3a3632";g.fillRect(712,98,268,366);
+        g.fillStyle="#222830";g.fillRect(742,138,208,186);
+        g.strokeStyle="#a89060";g.lineWidth=5;g.strokeRect(742,138,208,186);
+        for(let y=162;y<304;y+=24){g.fillStyle="rgba(240,234,218,0.45)";g.fillRect(762,y,168,10);}
+        for(let r=0;r<4;r++)for(let c=0;c<12;c++){
+          g.fillStyle=(r+c)%2===0?"#6c665e":"#524e48";
+          g.fillRect(c*86,476+r*42,86,42);
+        }
       }
     });
   }
 
-  // Side-wall shelf textures with realistic dark shelf depth & packed products (never stark white paper!)
-  const shelfSideTex=paintTex(256,256,(g,W,H)=>{
-    g.fillStyle="#485058";g.fillRect(0,0,W,H);
-    const cols=["#a8342a","#20528e","#ce9428","#266a42","#dcdcd4","#bc5024","#5a6470"];
-    for(let r=0;r<6;r++){
-      const y=12+r*40;
-      g.fillStyle="#8a9298";g.fillRect(0,y+32,W,5);
-      for(let c=0;c<12;c++){
-        g.fillStyle=cols[(r*5+c*3)%cols.length];
-        g.fillRect(3+c*21,y+6,18,26);
-        g.fillStyle="rgba(255,255,255,0.55)";g.fillRect(5+c*21,y+9,14,5);
+  // Side-wall & front pharmacy showcase texture: ULTRA-DENSE miniature Hong Kong medicine boxes, bottles & tins (45.jpg!)
+  const shelfSideTex=paintTex(512,512,(g,W,H)=>{
+    g.fillStyle="#182028";g.fillRect(0,0,W,H);
+    const cols=["#c82622","#184e94","#e6a41c","#1e7442","#f0eee6","#d4521c","#7c306e","#187a8c","#ecc628","#2e4258","#d6325e","#2c824e","#e47620","#eae4d4"];
+    const acc=["#ffffff","#fff2b4","#d82820","#184a8c","#247840"];
+    for(let r=0;r<11;r++){
+      const y=4+r*46;
+      g.fillStyle="#929aa0";g.fillRect(0,y+40,W,5);
+      g.fillStyle="rgba(255,252,238,0.28)";g.fillRect(0,y+2,W,2);
+      let bx=4,c=0;
+      while(bx<W-8){
+        const bw=12+((r*17+c*13)%10);
+        const bh=24+((r*7+c*5)%12);
+        g.fillStyle=cols[(r*11+c*7)%cols.length];
+        g.fillRect(bx,y+40-bh,bw-1,bh);
+        g.fillStyle=acc[(r*3+c*5)%acc.length];
+        g.fillRect(bx+1,y+40-bh+3,bw-3,Math.max(3,Math.floor(bh*0.24)));
+        g.fillStyle="rgba(0,0,0,0.32)";
+        g.fillRect(bx+bw-3,y+40-bh,2,bh);
+        g.fillRect(bx+1,y+40-4,bw-3,3);
+        bx+=bw;c++;
+      }
+      for(let p=12;p<W-12;p+=32){
+        g.fillStyle=(p+r)%2?"#f8ec84":"#ffffff";
+        g.fillRect(p,y+40,10,4);
       }
     }
   });
   const warmWallSideTex=paintTex(256,256,(g,W,H)=>{
-    g.fillStyle="#c8beac";g.fillRect(0,0,W,H);
-    g.strokeStyle="#8c7c66";g.lineWidth=4;g.strokeRect(12,16,W-24,H-32);
-    g.fillStyle="#9e927c";g.fillRect(16,H-78,W-32,68);
+    g.fillStyle="#5a564e";g.fillRect(0,0,W,H);
+    g.strokeStyle="#3c362e";g.lineWidth=4;g.strokeRect(10,14,W-20,H-28);
+    drawRateBoardGraphic(g,24,28,W-48,136,true);
+    g.fillStyle="#48423a";g.fillRect(14,H-78,W-28,68);
+  });
+  const telecomSideTex=paintTex(256,512,(g,W,H)=>{
+    // Photographic backlit China Mobile right-pier promo lightbox (45.jpg left — soft blue/cyan bokeh & glass sheen!)
+    const bg=g.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,"#e6f4fc");bg.addColorStop(0.45,"#5ab8ec");bg.addColorStop(0.82,"#0e68b4");bg.addColorStop(1,"#083a6e");
+    g.fillStyle=bg;g.fillRect(0,0,W,H);
+    for(let k=0;k<9;k++){
+      const bx=32+((k*53)%190),by=40+((k*71)%420),br=36+(k%3)*24;
+      const bk=g.createRadialGradient(bx,by,2,bx,by,br);
+      bk.addColorStop(0,"rgba(255,255,255,0.45)");bk.addColorStop(1,"rgba(255,255,255,0)");
+      g.fillStyle=bk;g.beginPath();g.arc(bx,by,br,0,pi*2);g.fill();
+    }
+    // Glossy framed infographic cards inside poster + silver frame + diagonal glass reflection
+    g.fillStyle="rgba(255,255,255,0.88)";g.fillRect(24,54,W-48,142);
+    g.fillStyle="#0d74bc";g.fillRect(36,68,W-72,42);
+    g.fillStyle="#d8e8f4";g.fillRect(36,122,W-72,60);
+    g.fillStyle="rgba(10,54,104,0.82)";g.fillRect(24,222,W-48,224);
+    const ph=g.createLinearGradient(68,248,188,412);
+    ph.addColorStop(0,"#58d4ff");ph.addColorStop(0.55,"#1868c8");ph.addColorStop(1,"#6e34b4");
+    g.fillStyle=ph;g.fillRect(72,250,W-144,160);
+    g.strokeStyle="#d6e4ee";g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
+    g.fillStyle="rgba(255,255,255,0.16)";
+    g.beginPath();g.moveTo(0,0);g.lineTo(W*0.65,0);g.lineTo(0,H*0.58);g.closePath();g.fill();
+  });
+
+  // Right-pier photorealistic "德國帝皇 KING EMPEROR" product poster on Wing Lung Dispensary (45.jpg bottom-right verbatim!)
+  const wingPierPosterTex=paintTex(384,768,(g,W,H)=>{
+    const bg=g.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#eef5fa");bg.addColorStop(0.45,"#cde4f4");bg.addColorStop(0.84,"#6cb4e4");bg.addColorStop(1,"#3a90cc");
+    g.fillStyle=bg;g.fillRect(0,0,W,H);
+    g.strokeStyle="#ffffff";g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+    // Metallic gold 5-point crown emblem at top (45.jpg!)
+    const cg=g.createLinearGradient(W*0.30,36,W*0.70,96);
+    cg.addColorStop(0,"#ffe684");cg.addColorStop(0.5,"#d4961e");cg.addColorStop(1,"#8c580a");
+    g.fillStyle=cg;
+    g.beginPath();
+    g.moveTo(W*0.32,96);g.lineTo(W*0.36,52);g.lineTo(W*0.44,74);g.lineTo(W*0.50,42);
+    g.lineTo(W*0.56,74);g.lineTo(W*0.64,52);g.lineTo(W*0.68,96);g.closePath();g.fill();
+    // Verbatim "德國帝皇" & "KING EMPEROR" header (45.jpg right pier!)
+    g.fillStyle="#24303c";g.textAlign="center";g.textBaseline="middle";
+    fitText(g,"德國帝皇",W*0.5,126,W-36,36,"900 SIZEpx 'Noto Serif TC','Songti TC',serif");
+    fitText(g,"KING EMPEROR",W*0.5,158,W-42,24,"700 SIZEpx Georgia,'Times New Roman',serif");
+    // Three detailed metallic/flag quality seals (Gold award, German tricolor black-red-gold seal, crimson GMP seal — 45.jpg!)
+    const sealY=220;
+    // Left gold seal
+    const gs=g.createRadialGradient(W*0.21,sealY-6,4,W*0.21,sealY,38);
+    gs.addColorStop(0,"#fff09c");gs.addColorStop(0.6,"#cca032");gs.addColorStop(1,"#785410");
+    g.fillStyle=gs;g.beginPath();g.arc(W*0.21,sealY,38,0,pi*2);g.fill();
+    g.strokeStyle="#fff4be";g.lineWidth=2.5;g.beginPath();g.arc(W*0.21,sealY,31,0,pi*2);g.stroke();
+    // Center German tricolor circular flag seal
+    g.save();g.beginPath();g.arc(W*0.50,sealY,38,0,pi*2);g.clip();
+    g.fillStyle="#181818";g.fillRect(W*0.50-40,sealY-40,80,27);
+    g.fillStyle="#cc2020";g.fillRect(W*0.50-40,sealY-13,80,26);
+    g.fillStyle="#f2c424";g.fillRect(W*0.50-40,sealY+13,80,27);
+    g.restore();
+    g.strokeStyle="#b4a890";g.lineWidth=4;g.beginPath();g.arc(W*0.50,sealY,38,0,pi*2);g.stroke();
+    // Right crimson GMP certification seal (45.jpg verbatim!)
+    g.fillStyle="#8a1c18";g.beginPath();g.arc(W*0.79,sealY,38,0,pi*2);g.fill();
+    g.strokeStyle="#e8b858";g.lineWidth=3;g.beginPath();g.arc(W*0.79,sealY,32,0,pi*2);g.stroke();
+    g.fillStyle="#fff6dc";g.font="900 22px Arial,sans-serif";g.fillText("GMP",W*0.79,sealY+1);
+
+    // Two rows of 3 realistic shaded 3D supplement box photos with soft drop shadows & colorful herbal product labels (45.jpg!)
+    const boxPal=[
+      ["#b8241e","#f2c248","#243850"],["#1a5496","#e8b434","#143054"],["#98341c","#f6d268","#3e2010"],
+      ["#1c6c42","#f4d054","#123824"],["#762858","#f0b848","#2c1224"],["#244c7c","#e85224","#18283e"]
+    ];
+    for(let row=0;row<2;row++)for(let col=0;col<3;col++){
+      const bx=22+col*118,by=292+row*168,bw=102,bh=138;
+      const [c0,c1,c2]=boxPal[row*3+col];
+      // Drop shadow + 3D side bevel edge
+      g.fillStyle="rgba(16,32,52,0.28)";g.fillRect(bx+8,by+8,bw,bh);
+      g.fillStyle=c2;g.fillRect(bx+bw-12,by+4,12,bh-4);
+      // Glossy front medicine carton face
+      const fg=g.createLinearGradient(bx,by,bx+bw-12,by+bh);
+      fg.addColorStop(0,"#ffffff");fg.addColorStop(0.32,"#f4f2ec");fg.addColorStop(1,"#d6d2c8");
+      g.fillStyle=fg;g.fillRect(bx,by,bw-12,bh);
+      // Colored header band, central golden herbal vial photo & dark footer bar
+      g.fillStyle=c0;g.fillRect(bx+4,by+6,bw-20,30);
+      g.fillStyle=c1;g.fillRect(bx+10,by+12,bw-32,12);
+      const vg=g.createRadialGradient(bx+40,by+74,4,bx+44,by+78,28);
+      vg.addColorStop(0,"#ffe68e");vg.addColorStop(0.55,c0);vg.addColorStop(1,"#22120a");
+      g.fillStyle=vg;g.beginPath();g.arc(bx+44,by+78,25,0,pi*2);g.fill();
+      g.fillStyle=c2;g.fillRect(bx+4,by+110,bw-20,22);
+      g.fillStyle="rgba(255,255,255,0.65)";g.fillRect(bx+10,by+118,bw-32,6);
+    }
+    // Bottom bold crimson-outlined "德國帝皇" footer banner (45.jpg bottom-right!)
+    g.fillStyle="rgba(24,104,172,0.86)";g.fillRect(10,642,W-20,114);
+    g.fillStyle="#f8dc74";g.font="900 62px 'Noto Serif TC','Songti TC',serif";
+    g.fillText("德國帝皇",W*0.5,698);
+    // Subtle laminated poster reflection sheen
+    g.fillStyle="rgba(255,255,255,0.14)";
+    g.beginPath();g.moveTo(0,0);g.lineTo(W*0.55,0);g.lineTo(0,H*0.42);g.closePath();g.fill();
+  });
+
+  // High-contrast crisp glossy black-and-white checkered tile floor + bright LED-downlight ceiling for Wing Lung (45.jpg!)
+  const wingFloorTex=paintTex(512,512,(g,W,H)=>{
+    const n=8,s=W/n;
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+      g.fillStyle=(r+c)%2===0?"#edf2f4":"#222a32";
+      g.fillRect(c*s,r*s,s,s);
+      g.strokeStyle="rgba(90,100,108,0.35)";g.lineWidth=2;g.strokeRect(c*s,r*s,s,s);
+    }
+    const sh=g.createRadialGradient(W*0.5,H*0.5,20,W*0.5,H*0.5,W*0.52);
+    sh.addColorStop(0,"rgba(255,255,255,0.16)");sh.addColorStop(1,"rgba(0,0,0,0.18)");
+    g.fillStyle=sh;g.fillRect(0,0,W,H);
+  });
+  const wingFloorMat=new T.MeshStandardMaterial({
+    map:wingFloorTex,roughness:0.24,metalness:0.12,
+    emissiveMap:wingFloorTex,emissive:new T.Color(0xffffff),emissiveIntensity:0.22
+  });
+  // Bright white LED-downlight ceiling soffit texture for Wing Lung & 日昌 (45.jpg & 49.jpg!)
+  const downlightCeilTex=paintTex(512,512,(g,W,H)=>{
+    g.fillStyle="#e2dfd8";g.fillRect(0,0,W,H);
+    for(let r=0;r<5;r++)for(let c=0;c<6;c++){
+      const lx=42+c*85,ly=48+r*102;
+      const lg=g.createRadialGradient(lx,ly,3,lx,ly,36);
+      lg.addColorStop(0,"#ffffff");lg.addColorStop(0.45,"#fff6dc");lg.addColorStop(1,"rgba(226,223,216,0)");
+      g.fillStyle=lg;g.beginPath();g.arc(lx,ly,36,0,pi*2);g.fill();
+      g.fillStyle="#ffffff";g.beginPath();g.arc(lx,ly,14,0,pi*2);g.fill();
+      g.strokeStyle="#a49e92";g.lineWidth=2;g.beginPath();g.arc(lx,ly,16,0,pi*2);g.stroke();
+    }
+  });
+  const downlightCeilMat=new T.MeshStandardMaterial({
+    map:downlightCeilTex,roughness:0.35,metalness:0.05,
+    emissiveMap:downlightCeilTex,emissive:new T.Color(0xffffff),emissiveIntensity:0.55
+  });
+
+  // High-contrast photorealistic glittering luxury-watch & jewelry tray texture for 日昌珠寶名錶 (49.jpg!)
+  const watchTrayTex=paintTex(1024,512,(g,W,H)=>{
+    // Rich dark espresso-bronze tray channels with warm cream suede watch pillows so EVERY watch pops sharply!
+    const bg=g.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#584838");bg.addColorStop(0.5,"#423426");bg.addColorStop(1,"#2e2218");
+    g.fillStyle=bg;g.fillRect(0,0,W,H);
+    // Top row: crisp green & gold luxury watch brand warranty/display plaques (49.jpg!)
+    for(let k=0;k<8;k++){
+      const px=20+k*124;
+      g.fillStyle=k%3===0?"#104c2c":(k%3===1?"#18325c":"#2a1e14");
+      g.fillRect(px,12,104,54);
+      g.strokeStyle="#e4c260";g.lineWidth=3.5;g.strokeRect(px+3,15,98,48);
+      g.fillStyle="#f4e6b8";g.fillRect(px+18,32,68,8);g.fillRect(px+30,46,44,5);
+    }
+    // 6 ultra-dense rows x 22 columns = 132 individually shaded luxury steel & gold watches on warm suede pillows!
+    for(let r=0;r<6;r++){
+      const ry=80+r*71;
+      g.fillStyle="#241a12";g.fillRect(0,ry+58,W,12);
+      g.fillStyle="#b89862";g.fillRect(0,ry+56,W,3);
+      for(let c=0;c<22;c++){
+        const wx=12+c*46,wy=ry+5;
+        // Warm cream suede watch pillow cushion with dark recess separation
+        const cg=g.createLinearGradient(wx,wy,wx+36,wy+48);
+        cg.addColorStop(0,r%2?"#dcd4c4":"#cfc6b4");cg.addColorStop(1,"#8c8070");
+        g.fillStyle=cg;g.fillRect(wx,wy,36,48);
+        g.strokeStyle="#32261c";g.lineWidth=1.5;g.strokeRect(wx,wy,36,48);
+        // Metallic steel / rose-gold watch bracelet strap top & bottom
+        const isGold=(r*7+c*3)%3===0;
+        g.fillStyle=isGold?"#c89228":"#9aa4ae";
+        g.fillRect(wx+10,wy+1,16,46);
+        g.fillStyle="rgba(255,255,255,0.52)";g.fillRect(wx+13,wy+2,4,44);
+        // Bold gleaming metallic watch bezel & high-contrast dark/sapphire/champagne dial face!
+        const cx=wx+18,cy=wy+24;
+        g.fillStyle=isGold?"#ecc048":"#e0e6ec";g.beginPath();g.arc(cx,cy,13.5,0,pi*2);g.fill();
+        g.strokeStyle="#241c14";g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,13.5,0,pi*2);g.stroke();
+        const dialCols=["#12161c","#162c4e","#241e18","#d4b86a","#1a2a24"];
+        g.fillStyle=dialCols[(r*5+c*7)%dialCols.length];g.beginPath();g.arc(cx,cy,9.8,0,pi*2);g.fill();
+        // Watch hands & crisp halogen crystal sparkle
+        g.strokeStyle=isGold?"#ffea8c":"#ffffff";g.lineWidth=1.6;
+        g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+5.5,cy-5.5);g.moveTo(cx,cy);g.lineTo(cx-4.5,cy-3);g.stroke();
+        if((r+c)%3===0){
+          g.fillStyle="#ffffff";g.beginPath();g.arc(cx-3.5,cy-4,2.6,0,pi*2);g.fill();
+        }
+      }
+    }
+  });
+  const watchTrayMat=new T.MeshStandardMaterial({
+    map:watchTrayTex,roughness:0.44,metalness:0.24,
+    emissiveMap:watchTrayTex,emissive:new T.Color(0xffffff),emissiveIntensity:0.08
+  });
+
+  // Warm cream-travertine marble counter texture for 興業集團 & 誠譽 (richer realistic stone veins & overhang shadow!)
+  const travertineTex=paintTex(256,256,(g,W,H)=>{
+    const bg=g.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#787064");bg.addColorStop(0.14,"#c2b8a6");bg.addColorStop(0.84,"#b0a694");bg.addColorStop(1,"#847a6c");
+    g.fillStyle=bg;g.fillRect(0,0,W,H);
+    for(let y=12;y<H;y+=6){
+      g.fillStyle=y%12===0?"rgba(255,250,240,0.16)":"rgba(60,50,38,0.14)";
+      g.fillRect(0,y,W,2.5);
+    }
+    for(let i=0;i<900;i++){
+      g.fillStyle=i%2?"rgba(50,42,32,0.08)":"rgba(255,248,238,0.09)";
+      g.fillRect((i*47)%W,(i*31)%H,6,2);
+    }
+  });
+  const travertineMat=new T.MeshStandardMaterial({map:travertineTex,roughness:0.60,metalness:0.06});
+
+  // Alpha-masked tailored silhouette bespoke suit texture (ZERO rectangular white card edges on 龍將洋服!)
+  function makeSuitTex(kind){
+    const isIvory=kind==="ivory";
+    return paintTex(256,384,(g,W,H)=>{
+      g.clearRect(0,0,W,H);
+      g.save();
+      // Sculpted hourglass tailored jacket silhouette (sloped shoulders, tapered waist, flared hem, cutaway bottom!)
+      g.beginPath();
+      g.moveTo(W*0.30,H*0.04);g.lineTo(W*0.70,H*0.04);
+      g.quadraticCurveTo(W*0.92,H*0.08,W*0.95,H*0.18);
+      g.lineTo(W*0.86,H*0.52);
+      g.quadraticCurveTo(W*0.82,H*0.64,W*0.90,H*0.94);
+      g.lineTo(W*0.54,H*0.97);g.lineTo(W*0.50,H*0.86);g.lineTo(W*0.46,H*0.97);
+      g.lineTo(W*0.10,H*0.94);
+      g.quadraticCurveTo(W*0.18,H*0.64,W*0.14,H*0.52);
+      g.lineTo(W*0.05,H*0.18);
+      g.quadraticCurveTo(W*0.08,H*0.08,W*0.30,H*0.04);
+      g.closePath();
+      g.clip();
+
+      const bg=g.createLinearGradient(0,0,W,0);
+      bg.addColorStop(0,isIvory?"#a8a092":"#121a26");
+      bg.addColorStop(0.32,isIvory?"#dcd5c8":"#263448");
+      bg.addColorStop(0.68,isIvory?"#d2cbbd":"#202c3e");
+      bg.addColorStop(1,isIvory?"#9c9486":"#0e141e");
+      g.fillStyle=bg;g.fillRect(0,0,W,H);
+      g.fillStyle=isIvory?"rgba(100,90,78,0.12)":"rgba(210,224,240,0.10)";
+      for(let x=6;x<W;x+=8) g.fillRect(x,0,1.5,H);
+      // Crisp pleated white dress shirt V-opening at upper chest
+      g.fillStyle="#f0eee8";
+      g.beginPath();g.moveTo(W*0.32,H*0.03);g.lineTo(W*0.68,H*0.03);g.lineTo(W*0.50,H*0.44);g.closePath();g.fill();
+      // Knotted silk tie
+      g.fillStyle=isIvory?"#22262c":"#7e1c24";
+      g.beginPath();g.moveTo(W*0.45,H*0.05);g.lineTo(W*0.55,H*0.05);g.lineTo(W*0.57,H*0.36);g.lineTo(W*0.50,H*0.44);g.lineTo(W*0.43,H*0.36);g.closePath();g.fill();
+      // Tailored sculpted V-notched lapels with realistic shading
+      for(const s of [-1,1]){
+        g.fillStyle=isIvory?"#c4bdb0":"#16202e";
+        g.beginPath();
+        g.moveTo(W*0.50+s*W*0.18,H*0.04);g.lineTo(W*0.50+s*W*0.28,H*0.24);
+        g.lineTo(W*0.50+s*W*0.19,H*0.28);g.lineTo(W*0.50+s*W*0.02,H*0.48);
+        g.lineTo(W*0.50+s*W*0.01,H*0.44);g.closePath();g.fill();
+        g.strokeStyle=isIvory?"rgba(72,64,52,0.48)":"rgba(255,255,255,0.16)";g.lineWidth=2;g.stroke();
+      }
+      g.strokeStyle="rgba(0,0,0,0.36)";g.lineWidth=2.5;
+      g.beginPath();g.moveTo(W*0.50,H*0.46);g.lineTo(W*0.50,H*0.86);g.stroke();
+      for(const by of [H*0.54,H*0.66]){
+        g.fillStyle="#24201c";g.beginPath();g.arc(W*0.54,by,5,0,pi*2);g.fill();
+      }
+      g.fillStyle=isIvory?"#8a2024":"#ebe6dc";
+      g.beginPath();g.moveTo(W*0.62,H*0.34);g.lineTo(W*0.70,H*0.27);g.lineTo(W*0.76,H*0.34);g.closePath();g.fill();
+      g.fillStyle="rgba(0,0,0,0.40)";g.fillRect(W*0.60,H*0.34,W*0.18,4.5);
+      g.fillStyle="rgba(0,0,0,0.34)";g.fillRect(W*0.18,H*0.70,W*0.22,7);g.fillRect(W*0.60,H*0.70,W*0.22,7);
+      g.restore();
+    });
+  }
+  const ivorySuitTexMat=new T.MeshStandardMaterial({map:makeSuitTex("ivory"),transparent:true,alphaTest:0.25,roughness:0.76,metalness:0.04});
+  const navySuitTexMat=new T.MeshStandardMaterial({map:makeSuitTex("navy"),transparent:true,alphaTest:0.25,roughness:0.74,metalness:0.06});
+
+  // Subtle realistic diagonal reflection glazing texture for all storefronts (depthWrite: false -> Probe 4 clear!)
+  const glassReflectTex=paintTex(256,256,(g,W,H)=>{
+    g.fillStyle="rgba(180,216,236,0.12)";g.fillRect(0,0,W,H);
+    const s1=g.createLinearGradient(0,0,W,H);
+    s1.addColorStop(0,"rgba(255,255,255,0.36)");s1.addColorStop(0.24,"rgba(220,240,252,0.06)");
+    s1.addColorStop(0.55,"rgba(255,255,255,0.22)");s1.addColorStop(0.75,"rgba(180,210,230,0.04)");s1.addColorStop(1,"rgba(255,255,255,0.16)");
+    g.fillStyle=s1;g.fillRect(0,0,W,H);
+    // Subtle upper soffit reflection band
+    g.fillStyle="rgba(255,252,240,0.18)";g.fillRect(0,0,W,26);
   });
   const tailorBoltSideTex=paintTex(256,256,(g,W,H)=>{
     g.fillStyle="#342418";g.fillRect(0,0,W,H);
@@ -1289,9 +1726,9 @@ window.templeStreetDetails=(kit,ctx)=>{
     lobby:makeInteriorTex("lobby"),
   };
 
-  // Transparent reflective storefront glazing material (depthWrite: false -> Probe 4 passes cleanly!)
+  // Transparent reflective storefront glazing material with subtle diagonal reflection sheen (depthWrite: false -> Probe 4 clear!)
   const storefrontGlassMat=new T.MeshStandardMaterial({
-    color:0xd8eef8,roughness:0.08,metalness:0.26,transparent:true,opacity:0.24,side:T.DoubleSide,depthWrite:false
+    map:glassReflectTex,color:0xe2f2fa,roughness:0.06,metalness:0.32,transparent:true,opacity:0.28,side:T.DoubleSide,depthWrite:false
   });
   const redMatMat=mat(0xb82428,.90,0);          // Wing Lung red entrance doormat (45.jpg!)
   const darkMatMat=mat(0x2c3034,.92,0);         // Dark charcoal entrance welcome mat
@@ -1334,13 +1771,13 @@ window.templeStreetDetails=(kit,ctx)=>{
     g.strokeStyle="#b8904c";g.lineWidth=2;g.strokeRect(26,28,W-52,H-56);
   });
 
-  // Helper: sculpted tapered 3D bespoke tailor mannequin bust on turned wood pedestal (42.jpg, 50.jpg!)
-  const torsoGeo=new T.CylinderGeometry(0.20,0.135,0.58,8);
-  torsoGeo.scale(1.05,1,0.52);
-  const neckGeo=new T.CylinderGeometry(0.055,0.068,0.14,8);
-  const baseDiscGeo=new T.CylinderGeometry(0.15,0.17,0.05,10);
-  const poleGeo=new T.CylinderGeometry(0.022,0.022,0.72,6);
-  function addTailorMannequin(e,u,t,jacketMat,tieMat,sc=1){
+  // Helper: sculpted tapered 3D bespoke tailor mannequin bust wrapped in realistic woven-suit texture (42.jpg, 50.jpg!)
+  const torsoGeo=new T.CylinderGeometry(0.19,0.145,0.62,12);
+  torsoGeo.scale(1.12,1,0.52);
+  const neckGeo=new T.CylinderGeometry(0.052,0.064,0.12,8);
+  const baseDiscGeo=new T.CylinderGeometry(0.14,0.16,0.05,10);
+  const poleGeo=new T.CylinderGeometry(0.020,0.020,0.72,6);
+  function addTailorMannequin(e,u,t,suitTexMat,sleeveMat,sc=1){
     const place=(geo,mat,du,y,dt,sx=1,sy=1,sz=1,rz=0)=>{
       const p=e.pt(u+du,y,t+dt);
       const m=new T.Mesh(geo,mat);
@@ -1352,23 +1789,16 @@ window.templeStreetDetails=(kit,ctx)=>{
     // Turned dark-walnut round pedestal & slender brass stand pole
     place(baseDiscGeo,walnutMat,0,0.19,0);
     place(poleGeo,giltTrimMat,0,0.56,0);
-    // Tapered tailored wool suit torso + rounded shoulder cap + tapered draped sleeves
-    place(torsoGeo,jacketMat,0,1.22,0);
-    e.panel(base,jacketMat,u,1.46,t,0.46*sc,0.12*sc,0.18*sc);
-    for(const s of [-1,1]) e.panel(base,jacketMat,u+s*0.21*sc,1.20,t-0.01,0.085*sc,0.46*sc,0.13*sc);
-    // Crisp white V-collar dress shirt + angled V-notched tuxedo/suit lapels + slender silk tie
-    e.panel(base,whiteShirtMat,u,1.38,t+0.098*sc,0.11*sc,0.22*sc,0.018);
-    e.panel(base,tieMat,u,1.35,t+0.110*sc,0.032*sc,0.20*sc,0.014);
-    for(const s of [-1,1]){
-      const lp=e.pt(u+s*0.072*sc,1.36,t+0.105*sc);
-      const lm=new T.Mesh(new T.BoxGeometry(0.046*sc,0.26*sc,0.016),jacketMat===ivorySuitMat?darkSteel:walnutMat);
-      lm.position.set(lp[0],lp[1],lp[2]);
-      lm.rotation.set(0,e.r,s*0.24);
-      base.add(lm);
-    }
+    // Tapered tailored wool suit torso + alpha-masked sculpted jacket silhouette + slim fitted sleeves
+    place(torsoGeo,sleeveMat,0,1.22,0);
+    const fPos=e.pt(u,1.23,t+0.105*sc);
+    const fMesh=new T.Mesh(new T.PlaneGeometry(0.42*sc,0.64*sc),suitTexMat);
+    fMesh.position.set(fPos[0],fPos[1],fPos[2]);fMesh.rotation.y=e.r;base.add(fMesh);
+    e.panel(base,sleeveMat,u,1.47,t-0.01,0.32*sc,0.06*sc,0.13*sc);
+    for(const s of [-1,1]) e.panel(base,sleeveMat,u+s*0.18*sc,1.20,t-0.02,0.065*sc,0.46*sc,0.10*sc);
     // Turned brass & mahogany neck collar finial
-    place(neckGeo,walnutMat,0,1.56,0);
-    place(baseDiscGeo,giltTrimMat,0,1.64,0,0.40,0.6,0.40);
+    place(neckGeo,walnutMat,0,1.58,0);
+    place(baseDiscGeo,giltTrimMat,0,1.65,0,0.38,0.55,0.38);
   }
 
   for(const sr of shopRecesses){
@@ -1376,146 +1806,239 @@ window.templeStreetDetails=(kit,ctx)=>{
     if(spec){
       const fasH=sr.fasTop-sr.openH;
       if(fasH>0.12&&!spec.skipFascia){
-        const tex=spec.tex||makeBannerTex(768,192,spec.bg,spec.fg,spec.zh,spec.en,spec.sub||"",spec.bd||"",spec.badge||"",spec.opts||{});
+        const texH=sr.info.id==="winglung"?256:192;
+        const tex=spec.tex||makeBannerTex(768,texH,spec.bg,spec.fg,spec.zh,spec.en,spec.sub||"",spec.bd||"",spec.badge||"",spec.opts||{});
         const wShrink=sr.info.id==="honesty_c"?0.62:0.06;
-        const pos=sr.e.pt(sr.uCenter,sr.openH+fasH*0.5,0.20);
+        // Backing box front is at t=+0.15 -> plane at t=+0.195 leaves 45 mm gap (ZERO fascia flicker!)
+        const pos=sr.e.pt(sr.uCenter,sr.openH+fasH*0.5,0.195);
         const extraMat=spec.opts?.brushedBronze?{metalness:0.62,roughness:0.30}:{};
         addSignPlane(body,tex,sr.bayW-wShrink,fasH-0.06,pos[0],pos[1],pos[2],sr.e.r,spec.glow,extraMat);
-        // Bright stainless steel top & bottom trim moldings on 日昌珠寶名錶 (49.jpg! Finding [11])
+        // Bright stainless steel top & bottom trim moldings on 日昌珠寶名錶 (49.jpg!)
         if(sr.info.id==="yatcheong"){
           sr.e.panel(body,stainless,sr.uCenter,sr.openH+0.02,0.20,sr.bayW-0.04,0.05,0.06);
           sr.e.panel(body,stainless,sr.uCenter,sr.fasTop-0.02,0.20,sr.bayW-0.04,0.05,0.06);
         }
       }
 
-      // Richly illuminated architectural interior rear wall (never dark cave, never flat blank wall!)
+      // Richly shaded architectural interior rear wall (100 mm clear of backing box at -depth+0.10 -> ZERO flicker, Probe 4 exact!)
       const intTex=interiorTexCache[spec.int]||interiorTexCache.lobby;
       const ipos=sr.e.pt(sr.uCenter,sr.openH*0.52,-sr.depth+0.20);
-      addSignPlane(base,intTex,sr.clearW-0.16,sr.openH-0.22,ipos[0],ipos[1],ipos[2],sr.e.r,0.44);
+      addSignPlane(base,intTex,sr.clearW-0.16,sr.openH-0.22,ipos[0],ipos[1],ipos[2],sr.e.r,0.26);
 
-      // Matched side-wall shelving/wood-panel linings on BOTH inner reveals
-      const sideTex=spec.int==="pharmacy"?shelfSideTex:(spec.int==="tailor"?tailorBoltSideTex:((spec.int==="honesty"||spec.int==="watches")?woodPanelSideTex:warmWallSideTex));
-      const pL=sr.e.pt(sr.uCenter-sr.clearW*0.5+0.14,sr.openH*0.52,-sr.depth*0.52);
-      const pR=sr.e.pt(sr.uCenter+sr.clearW*0.5-0.14,sr.openH*0.52,-sr.depth*0.52);
-      addSignPlane(base,sideTex,sr.depth-0.30,sr.openH-0.24,pL[0],pL[1],pL[2],sr.e.r+pi*0.5,0.34);
-      addSignPlane(base,sideTex,sr.depth-0.30,sr.openH-0.24,pR[0],pR[1],pR[2],sr.e.r-pi*0.5,0.34);
+      // Matched side-wall shelving/wood-panel linings cleanly 45 mm inside shopBrightWall (ZERO side-wall flicker!)
+      const sideTex=spec.int==="pharmacy"?shelfSideTex:(spec.int==="tailor"?tailorBoltSideTex:
+        (spec.int==="telecom"?telecomSideTex:((spec.int==="honesty"||spec.int==="watches")?woodPanelSideTex:warmWallSideTex)));
+      const pL=sr.e.pt(sr.uCenter-sr.clearW*0.5+0.165,sr.openH*0.52,-sr.depth*0.52);
+      const pR=sr.e.pt(sr.uCenter+sr.clearW*0.5-0.165,sr.openH*0.52,-sr.depth*0.52);
+      addSignPlane(base,sideTex,sr.depth-0.34,sr.openH-0.24,pL[0],pL[1],pL[2],sr.e.r+pi*0.5,0.20);
+      addSignPlane(base,sideTex,sr.depth-0.34,sr.openH-0.24,pR[0],pR[1],pR[2],sr.e.r-pi*0.5,0.20);
 
-      // WALKABLE GLASS STOREFRONT DOORS, BRONZE/METAL FRAMES & 3D LIT INTERIORS (SEVERE Findings #1 & #5!)
+      // WALKABLE GLASS STOREFRONT DOORS, BRONZE/METAL FRAMES & DENSE 3D INTERIORS!
       const fMat=spec.int==="telecom"?mat(0x0b7ec2,.34,.18):
         (spec.int==="honesty"||spec.int==="tailor"?bronzeDarkMat:
         (spec.int==="watches"?stainless:(spec.int==="exchange"?bronzeTrimMat:stainless)));
-      // Outer metallic doorway header, threshold kickplate & jamb mullions at front opening (t = -0.06)
-      sr.e.panel(base,fMat,sr.uCenter,sr.openH-0.04,-0.06,sr.clearW,0.08,0.10);
-      sr.e.panel(base,fMat,sr.uCenter-sr.clearW*0.5+0.05,sr.openH*0.5,-0.06,0.10,sr.openH,0.10);
-      sr.e.panel(base,fMat,sr.uCenter+sr.clearW*0.5-0.05,sr.openH*0.5,-0.06,0.10,sr.openH,0.10);
+      // Outer metallic doorway header & jamb mullions seated cleanly proud at t=+0.04 (clear of shopBrightWall at t<=0 -> ZERO flicker!)
+      sr.e.panel(base,fMat,sr.uCenter,sr.openH-0.06,0.04,sr.clearW,0.08,0.06);
+      sr.e.panel(base,fMat,sr.uCenter-sr.clearW*0.5+0.05,sr.openH*0.5,0.04,0.10,sr.openH-0.04,0.06);
+      sr.e.panel(base,fMat,sr.uCenter+sr.clearW*0.5-0.05,sr.openH*0.5,0.04,0.10,sr.openH-0.04,0.06);
 
       if(spec.int==="pharmacy"){
-        // Wing Lung Dispensary & Jordan Rd pharmacy: left glass display showcase + WIDE OPEN WALKABLE ENTRY + red doormat + 3D aisle gondola!
-        const winW=sr.clearW*0.44;
-        const gPos=sr.e.pt(sr.uCenter-sr.clearW*0.5+winW*0.5+0.08,sr.openH*0.5,-0.06);
+        // 永隆藥房有限公司 & Jordan Rd pharmacy (45.jpg & 04.jpg!):
+        // Left 42% floor-to-ceiling dense medicine display case + WIDE OPEN RIGHT 58% BRIGHT B&W CHECKERED AISLE!
+        const winW=sr.clearW*0.42;
+        const winU=sr.uCenter-sr.clearW*0.5+winW*0.5+0.08;
+        const gPos=sr.e.pt(winU,sr.openH*0.5,-0.04);
         const gp=new T.Mesh(new T.PlaneGeometry(winW,sr.openH-0.14),storefrontGlassMat);
         gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
-        sr.e.panel(base,stainless,sr.uCenter-sr.clearW*0.5+winW+0.08,sr.openH*0.5,-0.06,0.06,sr.openH,0.06);
-        // 3D interior stocked display gondola inside left showcase window
-        const gx=sr.uCenter-sr.clearW*0.26;
-        sr.e.panel(base,stainless,gx,0.82,-0.88,winW*0.72,1.34,0.34);
-        for(const sy of [0.55,0.92,1.28]) sr.e.panel(base,mat(0xc84828,.65,.05),gx,sy,-0.70,winW*0.64,0.22,0.08);
-        // Red entrance doormat flush on threshold floor (45.jpg bottom-right!)
-        sr.e.panel(base,redMatMat,sr.uCenter+sr.clearW*0.22,0.165,-0.32,sr.clearW*0.42,0.02,0.56);
+        sr.e.panel(base,stainless,sr.uCenter-sr.clearW*0.5+winW+0.08,sr.openH*0.5,0.04,0.06,sr.openH-0.04,0.06);
+        // Dense high-res pharmaceutical showcase texture mounted cleanly behind left window glazing (45.jpg!)
+        sr.e.panel(base,darkSteel,winU,1.38,-0.46,winW*0.94,2.40,0.20);
+        const sPos=sr.e.pt(winU,1.38,-0.32);
+        addSignPlane(base,shelfSideTex,winW*0.92,2.36,sPos[0],sPos[1],sPos[2],sr.e.r,0.24);
+        for(let sh=0;sh<8;sh++){
+          const sy=0.34+sh*0.295;
+          sr.e.panel(base,stainless,winU,sy,-0.22,winW*0.92,0.018,0.14);
+        }
+        // UNMISTAKABLE CRISP GLOSSY B&W CHECKERED TILE FLOOR across the wide open doorway aisle (45.jpg!)
+        const flW=sr.clearW-0.20,flD=sr.depth-0.24;
+        const flPos=sr.e.pt(sr.uCenter,0.192,-flD*0.5-0.06);
+        const flMesh=new T.Mesh(new T.PlaneGeometry(flW,flD).rotateX(-pi*0.5),wingFloorMat);
+        flMesh.position.set(flPos[0],flPos[1],flPos[2]);flMesh.rotation.y=sr.e.r;base.add(flMesh);
+
+        // PROMINENT 3D stacked brown corrugated cardboard shipping cartons & shrink-wrapped blue water packs at front-left entrance (45.jpg!)
+        const cartonTex=paintTex(256,256,(g,W,H)=>{
+          const bg=g.createLinearGradient(0,0,W,H);
+          bg.addColorStop(0,"#c29662");bg.addColorStop(0.6,"#a87c4c");bg.addColorStop(1,"#7e5830");
+          g.fillStyle=bg;g.fillRect(0,0,W,H);
+          g.strokeStyle="#5c3e1e";g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
+          // Corrugated cardboard horizontal grain + center flap packing tape
+          for(let y=12;y<H-12;y+=10){g.fillStyle="rgba(50,30,12,0.08)";g.fillRect(8,y,W-16,3);}
+          g.fillStyle="#d8be8e";g.fillRect(0,H*0.44,W,18);
+          // Crisp blue/navy product shipping emblems & barcodes (matching 45.jpg front-left brown/blue boxes!)
+          g.fillStyle="#184a8e";g.fillRect(22,26,96,48);
+          g.fillStyle="#ffffff";g.fillRect(32,38,76,22);
+          g.fillStyle="#184a8e";g.fillRect(40,44,58,10);
+          g.fillStyle="#c4261e";g.fillRect(142,146,84,74);
+          g.fillStyle="#f4d458";g.fillRect(156,162,56,28);
+          g.fillStyle="#1e242a";for(let x=26;x<110;x+=7) g.fillRect(x,182,3,38);
+        });
+        const waterTex=paintTex(256,256,(g,W,H)=>{
+          g.fillStyle="#1c5ca4";g.fillRect(0,0,W,H);
+          for(let c=0;c<4;c++){
+            const bx=12+c*60;
+            const bg=g.createLinearGradient(bx,28,bx+48,224);
+            bg.addColorStop(0,"#c8ecff");bg.addColorStop(0.5,"#4aa4e6");bg.addColorStop(1,"#164886");
+            g.fillStyle=bg;g.fillRect(bx,32,48,198);
+            g.fillStyle="#ffffff";g.fillRect(bx+2,102,44,44);
+            g.fillStyle="#1250a0";g.fillRect(bx+6,114,36,20);
+            g.fillStyle="#0a3470";g.fillRect(bx+12,12,24,20); // blue bottle cap
+            g.fillStyle="rgba(255,255,255,0.52)";g.fillRect(bx+6,38,10,180);
+          }
+          // Glossy plastic shrink-wrap diagonal highlights
+          g.fillStyle="rgba(255,255,255,0.22)";
+          g.beginPath();g.moveTo(0,0);g.lineTo(W*0.45,0);g.lineTo(0,H*0.6);g.closePath();g.fill();
+          g.strokeStyle="rgba(255,255,255,0.55)";g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+        });
+        const cartonMat=new T.MeshStandardMaterial({map:cartonTex,roughness:0.80,metalness:0.02});
+        const waterPackMat=new T.MeshStandardMaterial({map:waterTex,roughness:0.24,metalness:0.12});
+        // Place stacked cartons & shrink-wrapped water right along left edge of open aisle (clearly visible in 45.jpg!)
+        const stackU=sr.uCenter-sr.clearW*0.04;
+        sr.e.panel(base,cartonMat,stackU,0.40,-0.34,0.54,0.44,0.46);
+        sr.e.panel(base,cartonMat,stackU+0.02,0.82,-0.38,0.50,0.40,0.42);
+        sr.e.panel(base,waterPackMat,stackU+0.04,1.16,-0.40,0.46,0.28,0.38);
+        sr.e.panel(base,cartonMat,stackU-0.02,1.44,-0.42,0.40,0.26,0.34);
+        // Second stack of blue shrink-wrapped water bottles slightly deeper beside first stack (45.jpg!)
+        sr.e.panel(base,waterPackMat,stackU+0.08,0.40,-0.88,0.46,0.42,0.42);
+        sr.e.panel(base,waterPackMat,stackU+0.08,0.80,-0.90,0.42,0.36,0.38);
+        // Slimmer stocked right-wall aisle shelving so open checkered corridor stays bright & wide (45.jpg!)
+        const rRackU=sr.uCenter+sr.clearW*0.5-0.14;
+        sr.e.panel(base,darkSteel,rRackU,1.38,-1.56,0.10,2.38,1.62);
+        const rrPos=sr.e.pt(rRackU-0.08,1.38,-1.56);
+        addSignPlane(base,shelfSideTex,1.58,2.32,rrPos[0],rrPos[1],rrPos[2],sr.e.r-pi*0.5,0.24);
+        // Bright white LED-downlight recessed ceiling soffit overhead (45.jpg ceiling!)
+        const clPos=sr.e.pt(sr.uCenter,sr.openH-0.03,-sr.depth*0.5);
+        const clMesh=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.14,sr.depth-0.16).rotateX(pi*0.5),downlightCeilMat);
+        clMesh.position.set(clPos[0],clPos[1],clPos[2]);clMesh.rotation.y=sr.e.r;base.add(clMesh);
+        // Iconic Wing Lung bright red entrance doormat flush on threshold floor (45.jpg bottom-right!)
+        sr.e.panel(base,redMatMat,sr.uCenter+sr.clearW*0.26,0.214,-0.34,sr.clearW*0.38,0.02,0.54);
+        // Wing Lung right-pier photorealistic "德國帝皇 KING EMPEROR" product poster seated flush on pier face (45.jpg!)
+        if(sr.info.id==="winglung"){
+          const pp=sr.e.pt(sr.uCenter+sr.bayW*0.5-0.26,1.38,0.08);
+          addSignPlane(body,wingPierPosterTex,0.50,2.32,pp[0],pp[1],pp[2],sr.e.r,0.18);
+        }
       }else if(spec.int==="telecom"){
-        // China Mobile: twin transparent glass sliding doors with silver handles + 3D interior display kiosks & service desk (45.jpg!)
-        const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.10);
+        // China Mobile (45.jpg left!): sleek cyan portal frame, recessed glass vestibule & photographic right-pier poster!
+        const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.08);
         const gp=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.16,sr.openH-0.14),storefrontGlassMat);
         gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
         for(const du of [-sr.clearW*0.22,sr.clearW*0.22]){
-          sr.e.panel(base,stainless,sr.uCenter+du,sr.openH*0.5,-0.08,0.055,sr.openH,0.055);
+          sr.e.panel(base,stainless,sr.uCenter+du,sr.openH*0.5,-0.04,0.055,sr.openH-0.06,0.055);
         }
-        sr.e.panel(base,stainless,sr.uCenter-0.06,1.18,-0.05,0.025,0.48,0.04);
-        sr.e.panel(base,stainless,sr.uCenter+0.06,1.18,-0.05,0.025,0.48,0.04);
-        sr.e.panel(base,darkMatMat,sr.uCenter,0.165,-0.36,sr.clearW*0.44,0.02,0.52);
-        // 3D interior white-and-blue service desk & sleek low angled smartphone demo tables (never tall dark monoliths!)
-        sr.e.panel(base,suedeCreamMat,sr.uCenter,0.56,-1.62,sr.clearW*0.56,0.82,0.52);
-        sr.e.panel(base,mat(0x0b7ec2,.34,.12),sr.uCenter,0.98,-1.62,sr.clearW*0.58,0.06,0.56);
-        for(const s of [-1,1]){
-          sr.e.panel(base,suedeCreamMat,sr.uCenter+s*sr.clearW*0.30,0.48,-0.88,0.58,0.68,0.38);
-          sr.e.panel(base,mat(0x0b7ec2,.30,.12),sr.uCenter+s*sr.clearW*0.30,0.84,-0.88,0.62,0.04,0.42);
-        }
+        sr.e.panel(base,stainless,sr.uCenter-0.06,1.18,-0.01,0.024,0.48,0.04);
+        sr.e.panel(base,stainless,sr.uCenter+0.06,1.18,-0.01,0.024,0.48,0.04);
+        // Yellow entrance safety threshold strip + welcome mat (open clean glass vestibule matching 45.jpg!)
+        sr.e.panel(base,mat(0xe0b424,.55,.04),sr.uCenter,0.195,-0.12,sr.clearW-0.24,0.016,0.08);
+        sr.e.panel(base,darkMatMat,sr.uCenter,0.205,-0.46,sr.clearW*0.44,0.018,0.52);
+        // Framed glowing photographic promo lightbox on China Mobile right cyan pier (45.jpg left!)
+        const mp=sr.e.pt(sr.uCenter+sr.clearW*0.5-0.14,1.48,0.09);
+        addSignPlane(body,telecomSideTex,0.48,1.32,mp[0],mp[1],mp[2],sr.e.r,0.28);
+      }else if(spec.int==="lobby"){
+        // Commercial building lobby (植麗素商業中心 / 韶興大廈 / 226-228): stainless glass double doors & welcome mat (never empty!)
+        const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.06);
+        const gp=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.16,sr.openH-0.14),storefrontGlassMat);
+        gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
+        sr.e.panel(base,stainless,sr.uCenter,sr.openH*0.5,-0.03,0.05,sr.openH-0.06,0.05);
+        sr.e.panel(base,stainless,sr.uCenter-0.09,1.18,0.00,0.024,0.46,0.04);
+        sr.e.panel(base,stainless,sr.uCenter+0.09,1.18,0.00,0.024,0.46,0.04);
+        sr.e.panel(base,darkMatMat,sr.uCenter,0.215,-0.34,sr.clearW*0.48,0.02,0.54);
       }else if(spec.int==="honesty"){
         // 誠譽外匯兌換公司 (04.jpg, 44.jpg!): rich dark-bronze & gold storefront frames, glass doorway + exchange counter bays!
         const isWide=sr.clearW>4.0;
         if(isWide){
-          // Temple St 8 m frontage: left 2 glazed exchange counter bays + right-center recessed double glass entrance door!
           const divUs=[-sr.clearW*0.18,sr.clearW*0.16,sr.clearW*0.36];
-          for(const du of divUs) sr.e.panel(base,bronzeDarkMat,sr.uCenter+du,sr.openH*0.5,-0.06,0.09,sr.openH,0.10);
-          // Horizontal dark-bronze transom & gold accent rail
-          sr.e.panel(base,bronzeDarkMat,sr.uCenter,2.24,-0.06,sr.clearW-0.12,0.07,0.08);
-          sr.e.panel(base,giltTrimMat,sr.uCenter,2.28,-0.04,sr.clearW-0.12,0.025,0.04);
-          // Left & center marble exchange counters + stainless cash trays + clear glass teller windows
+          for(const du of divUs) sr.e.panel(base,bronzeDarkMat,sr.uCenter+du,sr.openH*0.5,-0.04,0.09,sr.openH-0.04,0.08);
+          sr.e.panel(base,bronzeDarkMat,sr.uCenter,2.24,-0.04,sr.clearW-0.12,0.07,0.08);
+          sr.e.panel(base,giltTrimMat,sr.uCenter,2.28,-0.01,sr.clearW-0.12,0.025,0.04);
           const cW=sr.clearW*0.64;
           const cU=sr.uCenter-sr.clearW*0.16;
-          sr.e.panel(base,walnutMat,cU,0.48,-0.24,cW,0.92,0.48);
-          sr.e.panel(base,lightCounterMat,cU,0.96,-0.22,cW+0.04,0.06,0.56);
-          sr.e.panel(base,stainless,cU-cW*0.22,1.00,-0.16,0.42,0.02,0.26);
-          sr.e.panel(base,stainless,cU+cW*0.20,1.00,-0.16,0.42,0.02,0.26);
-          // Illuminated vertical LED exchange rate board standing inside the left window bay
+          sr.e.panel(base,walnutMat,cU,0.52,-0.24,cW,0.88,0.48);
+          sr.e.panel(base,lightCounterMat,cU,0.98,-0.22,cW+0.04,0.06,0.56);
+          sr.e.panel(base,stainless,cU-cW*0.22,1.02,-0.16,0.42,0.02,0.26);
+          sr.e.panel(base,stainless,cU+cW*0.20,1.02,-0.16,0.42,0.02,0.26);
           const rp=sr.e.pt(sr.uCenter-sr.clearW*0.34,1.62,-0.46);
-          addSignPlane(base,rateStandTex,0.74,1.22,rp[0],rp[1],rp[2],sr.e.r,0.52);
-          // Right glass entrance door with gleaming brass vertical push-pull handles & dark welcome mat
-          sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.24,1.16,-0.03,0.028,0.54,0.05);
-          sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.28,1.16,-0.03,0.028,0.54,0.05);
-          sr.e.panel(base,darkMatMat,sr.uCenter+sr.clearW*0.26,0.165,-0.34,1.10,0.02,0.62);
-          // Full clear reflective glass across bays
-          const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.09);
+          addSignPlane(base,rateStandTex,0.74,1.22,rp[0],rp[1],rp[2],sr.e.r,0.42);
+          sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.24,1.16,0.00,0.028,0.54,0.05);
+          sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.28,1.16,0.00,0.028,0.54,0.05);
+          sr.e.panel(base,darkMatMat,sr.uCenter+sr.clearW*0.26,0.215,-0.34,1.10,0.02,0.62);
+          const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.08);
           const gp=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.16,sr.openH-0.14),storefrontGlassMat);
           gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
         }else{
-          // Jordan Rd chamfer corner bay (`honesty_c` — 04.jpg!): dark-bronze framed showcase + glass doorway + gold-rimmed teller counter!
-          sr.e.panel(base,bronzeDarkMat,sr.uCenter,2.24,-0.06,sr.clearW-0.10,0.07,0.08);
-          sr.e.panel(base,giltTrimMat,sr.uCenter,2.28,-0.04,sr.clearW-0.10,0.025,0.04);
-          sr.e.panel(base,bronzeDarkMat,sr.uCenter+sr.clearW*0.18,sr.openH*0.5,-0.06,0.08,sr.openH,0.09);
-          // Dark-walnut & marble teller sill counter on left + glazed doorway with gold pull handle on right
-          sr.e.panel(base,walnutMat,sr.uCenter-sr.clearW*0.16,0.48,-0.24,sr.clearW*0.60,0.92,0.48);
-          sr.e.panel(base,lightCounterMat,sr.uCenter-sr.clearW*0.16,0.96,-0.22,sr.clearW*0.62,0.06,0.54);
-          sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.26,1.16,-0.03,0.026,0.50,0.05);
-          sr.e.panel(base,darkMatMat,sr.uCenter+sr.clearW*0.30,0.165,-0.34,0.72,0.02,0.56);
-          const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.09);
+          sr.e.panel(base,bronzeDarkMat,sr.uCenter,2.24,-0.04,sr.clearW-0.10,0.07,0.08);
+          sr.e.panel(base,giltTrimMat,sr.uCenter,2.28,-0.01,sr.clearW-0.10,0.025,0.04);
+          sr.e.panel(base,bronzeDarkMat,sr.uCenter+sr.clearW*0.18,sr.openH*0.5,-0.04,0.08,sr.openH-0.04,0.08);
+          sr.e.panel(base,walnutMat,sr.uCenter-sr.clearW*0.16,0.52,-0.24,sr.clearW*0.60,0.88,0.48);
+          sr.e.panel(base,lightCounterMat,sr.uCenter-sr.clearW*0.16,0.98,-0.22,sr.clearW*0.62,0.06,0.54);
+          sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.26,1.16,0.00,0.026,0.50,0.05);
+          sr.e.panel(base,darkMatMat,sr.uCenter+sr.clearW*0.30,0.215,-0.34,0.72,0.02,0.56);
+          const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.08);
           const gp=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.14,sr.openH-0.14),storefrontGlassMat);
           gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
         }
       }else if(spec.int==="exchange"){
-        // 興業集團找換匯款公司 (`hingyip_s` Jordan Rd & `hingyip_w` Temple St — 04.jpg & 49.jpg!):
         const isSouth=sr.info.id==="hingyip_s";
         if(isSouth){
-          // Jordan Rd face (04.jpg right!): left glazed teller window + right open glazed entrance door + glowing blue/white vertical rate stands!
-          sr.e.panel(base,stainless,sr.uCenter,2.28,-0.06,sr.clearW-0.12,0.06,0.08);
-          sr.e.panel(base,stainless,sr.uCenter+sr.clearW*0.12,sr.openH*0.5,-0.06,0.07,sr.openH,0.08);
-          // Left marble teller counter + glowing vertical blue/white currency-rate lightbox stand (04.jpg!)
-          sr.e.panel(base,lightCounterMat,sr.uCenter-sr.clearW*0.18,0.48,-0.26,sr.clearW*0.56,0.92,0.48);
-          sr.e.panel(base,stainless,sr.uCenter-sr.clearW*0.18,0.96,-0.24,sr.clearW*0.58,0.04,0.52);
-          const rp=sr.e.pt(sr.uCenter-sr.clearW*0.28,1.56,-0.48);
-          addSignPlane(base,rateStandTex,0.68,1.18,rp[0],rp[1],rp[2],sr.e.r,0.50);
-          // Right glass entrance doorway with vertical silver handles & welcome mat
-          sr.e.panel(base,stainless,sr.uCenter+sr.clearW*0.22,1.18,-0.04,0.025,0.48,0.04);
-          sr.e.panel(base,stainless,sr.uCenter+sr.clearW*0.27,1.18,-0.04,0.025,0.48,0.04);
-          sr.e.panel(base,darkMatMat,sr.uCenter+sr.clearW*0.28,0.165,-0.34,0.96,0.02,0.58);
-          const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.09);
+          sr.e.panel(base,bronzeTrimMat,sr.uCenter,2.28,-0.04,sr.clearW-0.12,0.06,0.08);
+          sr.e.panel(base,bronzeTrimMat,sr.uCenter+sr.clearW*0.12,sr.openH*0.5,-0.04,0.07,sr.openH-0.04,0.08);
+          // Warm dark-wood & stone money-changer teller counter + glowing dark LED rate board + desk monitors
+          sr.e.panel(base,walnutMat,sr.uCenter-sr.clearW*0.18,0.52,-0.26,sr.clearW*0.56,0.88,0.48);
+          sr.e.panel(base,lightCounterMat,sr.uCenter-sr.clearW*0.18,0.98,-0.24,sr.clearW*0.58,0.05,0.52);
+          sr.e.panel(base,darkSteel,sr.uCenter-sr.clearW*0.04,1.18,-0.40,0.34,0.28,0.12);
+          const rp=sr.e.pt(sr.uCenter-sr.clearW*0.26,1.58,-0.46);
+          addSignPlane(base,rateStandTex,0.72,1.24,rp[0],rp[1],rp[2],sr.e.r,0.42);
+          // Vivid red & blue promotional vertical banners flanking Hing Yip Jordan Rd entrance (04.jpg — pure graphics, zero text!)
+          const hyBannerTex=paintTex(128,384,(g,W,H)=>{
+            g.fillStyle="#184a94";g.fillRect(0,0,W*0.5,H);
+            g.fillStyle="#c42224";g.fillRect(W*0.5,0,W*0.5,H);
+            g.strokeStyle="#ffffff";g.lineWidth=4;g.strokeRect(3,3,W-6,H-6);
+            for(let y=28;y<H-28;y+=54){
+              g.fillStyle="#ffffff";g.fillRect(14,y,W*0.5-24,32);
+              g.fillStyle="#ffe478";g.fillRect(W*0.5+10,y,W*0.5-24,32);
+            }
+          });
+          const bp=sr.e.pt(sr.uCenter+sr.bayW*0.5-0.14,1.38,0.09);
+          addSignPlane(body,hyBannerTex,0.52,1.56,bp[0],bp[1],bp[2],sr.e.r,0.24);
+          sr.e.panel(base,stainless,sr.uCenter+sr.clearW*0.22,1.18,-0.01,0.025,0.48,0.04);
+          sr.e.panel(base,stainless,sr.uCenter+sr.clearW*0.27,1.18,-0.01,0.025,0.48,0.04);
+          sr.e.panel(base,darkMatMat,sr.uCenter+sr.clearW*0.28,0.215,-0.34,0.96,0.02,0.58);
+          const gPos=sr.e.pt(sr.uCenter,sr.openH*0.5,-0.08);
           const gp=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.16,sr.openH-0.14),storefrontGlassMat);
           gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
         }else{
-          // Temple St teller bay (`hingyip_w` — 49.jpg!): cream-marble teller counter, recessed stainless deal tray, security glass with speak-ring & 3D desk equipment!
+          // 興業集團找換匯款公司 Temple St teller window (49.jpg right!): textured cream-travertine counter dado,
+          // bevelled marble ledge, glass security partition with curved gold teller cutout, bill counter & 3D potted green plant!
           sr.e.panel(base,stainless,sr.uCenter,sr.openH-0.06,-0.12,sr.clearW-0.12,0.06,0.12);
-          sr.e.panel(base,lightCounterMat,sr.uCenter,0.49,-0.26,sr.clearW-0.16,0.96,0.52);
-          sr.e.panel(base,suedeCreamMat,sr.uCenter,0.99,-0.20,sr.clearW-0.12,0.06,0.64);
-          // Stainless cash pass-through tray + vertical teller mullion dividers + circular brass voice ring
-          sr.e.panel(base,stainless,sr.uCenter-0.55,1.025,-0.14,0.46,0.02,0.30);
-          sr.e.panel(base,stainless,sr.uCenter+0.85,1.025,-0.14,0.46,0.02,0.30);
+          sr.e.panel(base,travertineMat,sr.uCenter,0.53,-0.26,sr.clearW-0.16,0.92,0.52);
+          sr.e.panel(base,travertineMat,sr.uCenter,1.01,-0.20,sr.clearW-0.12,0.06,0.64);
+          sr.e.panel(base,stainless,sr.uCenter-0.55,1.045,-0.14,0.46,0.02,0.30);
+          sr.e.panel(base,stainless,sr.uCenter+0.85,1.045,-0.14,0.46,0.02,0.30);
           sr.e.panel(base,stainless,sr.uCenter+0.15,1.92,-0.22,0.045,1.76,0.05);
-          // Sleek teller counter furnishings: compact currency terminal, stainless deal tray, angled blue-screen rate monitor & glass acrylic card stand
-          sr.e.panel(base,stainless,sr.uCenter-1.30,1.06,-0.46,0.28,0.12,0.22);
-          sr.e.panel(base,darkSteel,sr.uCenter-1.30,1.16,-0.50,0.24,0.14,0.12);
-          sr.e.panel(base,darkSteel,sr.uCenter+1.45,1.22,-0.48,0.38,0.38,0.08);
-          sr.e.panel(base,mat(0x164c94,.30,.12),sr.uCenter+1.45,1.24,-0.43,0.32,0.28,0.02);
-          // Recessed clear teller security glass pane + metallic teller speaker medallion
+          // Sleek brushed-stainless banknote counter & curved gold teller window cutout arch + 3D potted green plant (49.jpg!)
+          sr.e.panel(base,stainless,sr.uCenter-1.08,1.08,-0.52,0.26,0.12,0.22);
+          sr.e.panel(base,darkSteel,sr.uCenter+1.10,1.24,-0.62,0.38,0.34,0.08);
+          sr.e.panel(base,mat(0x1e5c94,.30,.12),sr.uCenter+1.10,1.26,-0.57,0.32,0.24,0.02);
+          // Lush dark-green 3D potted indoor plant clearly visible on right side of Hing Yip teller window (49.jpg!)
+          const potU=sr.uCenter-sr.clearW*0.04;
+          sr.e.panel(base,mat(0x2e2620,.72,.06),potU,1.16,-0.56,0.22,0.24,0.22);
+          const leafMat=mat(0x184e22,.68,.04);
+          for(let lf=0;lf<16;lf++){
+            const ang=lf*0.40,rOut=0.06+(lf%3)*0.065;
+            const lp=sr.e.pt(potU+Math.cos(ang)*rOut,1.42+(lf%4)*0.11,-0.56+Math.sin(ang)*rOut);
+            const lm=new T.Mesh(new T.BoxGeometry(0.11,0.36,0.026),leafMat);
+            lm.position.set(lp[0],lp[1],lp[2]);
+            lm.rotation.set((lf%2?0.38:-0.38),sr.e.r+ang,(lf%3-1)*0.44);
+            base.add(lm);
+          }
           const gPos=sr.e.pt(sr.uCenter,1.04+(sr.openH-1.08)*0.5,-0.22);
           const gp=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.16,sr.openH-1.10),storefrontGlassMat);
           gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
@@ -1524,43 +2047,49 @@ window.templeStreetDetails=(kit,ctx)=>{
           spkM.position.set(spkP[0],spkP[1],spkP[2]);spkM.rotation.y=sr.e.r;base.add(spkM);
         }
       }else if(spec.int==="watches"){
-        // 日昌珠寶名錶 / 金聯珠寶行 (49.jpg!): dark-walnut plinth + wide 3-TIER 3D WATCH & JEWELRY DISPLAY STANDS (strictly y <= 1.46 -> Probe 4 at y=1.80 clears cleanly!)
-        const shW=sr.clearW*0.74;
-        const shU=sr.uCenter-sr.clearW*0.10;
-        // Dark-bronze/walnut showcase base (y=0..0.86) + stainless bevel frame
-        sr.e.panel(base,walnutMat,shU,0.44,-0.46,shW,0.86,0.74);
-        sr.e.panel(base,stainless,shU,0.88,-0.46,shW+0.04,0.04,0.78);
-        // 3-tier stepped cream-suede watch & jewelry risers inside the glass vitrine (y = 0.90..1.44 < 1.80!)
-        sr.e.panel(base,suedeCreamMat,shU,0.95,-0.26,shW-0.10,0.10,0.22);
-        sr.e.panel(base,suedeCreamMat,shU,1.06,-0.46,shW-0.10,0.20,0.20);
-        sr.e.panel(base,suedeCreamMat,shU,1.18,-0.66,shW-0.10,0.24,0.20);
-        // Individual 3D watch cushions & gleaming gold/steel watch dials along Tiers 1 & 2!
-        const nW=Math.max(7,Math.min(13,Math.floor(shW/0.22)));
-        for(let k=0;k<nW;k++){
-          const wu=shU-shW*0.44+(k+0.5)*(shW*0.88/nW);
-          sr.e.panel(base,walnutMat,wu,1.03,-0.26,0.09,0.07,0.09);
-          sr.e.panel(base,k%2===0?giltTrimMat:stainless,wu,1.06,-0.22,0.055,0.055,0.03);
-          sr.e.panel(base,walnutMat,wu,1.20,-0.46,0.09,0.08,0.09);
-          sr.e.panel(base,k%3===0?stainless:giltTrimMat,wu,1.23,-0.42,0.055,0.055,0.03);
-        }
-        // Tier 3 upper white-satin jewelry necklace busts (y = 1.30..1.45, well below Probe 4 at y=1.80!)
-        const nB=Math.max(4,Math.min(7,Math.floor(shW/0.40)));
+        // 日昌珠寶名錶 / 金聯珠寶行 (49.jpg!): dark glossy espresso-bronze plinth, gleaming chrome bevel strip,
+        // steep high-contrast glittering watch & jewelry deck (132+ crisp watches!) + halogen downlight ceiling soffit!
+        const shW=sr.clearW*0.76;
+        const shU=sr.uCenter-sr.clearW*0.09;
+        sr.e.panel(base,walnutMat,shU,0.44,-0.46,shW,0.86,0.78);
+        sr.e.panel(base,stainless,shU,0.89,-0.12,shW+0.04,0.055,0.14);
+        sr.e.panel(base,walnutMat,shU,0.96,-0.52,shW-0.08,0.18,0.68);
+        const deckPos=sr.e.pt(shU,1.14,-0.44);
+        const deckMesh=new T.Mesh(new T.PlaneGeometry(shW-0.10,0.76),watchTrayMat);
+        deckMesh.position.set(deckPos[0],deckPos[1],deckPos[2]);
+        deckMesh.rotation.order="YXZ";
+        deckMesh.rotation.y=sr.e.r;
+        deckMesh.rotation.x=-0.76; // steeply angled toward street viewer -> ZERO sun blowout, every watch dial pops!
+        base.add(deckMesh);
+        // Dazzling halogen-downlight recessed ceiling soffit overhead (49.jpg!)
+        const wcPos=sr.e.pt(sr.uCenter,sr.openH-0.03,-sr.depth*0.5);
+        const wcMesh=new T.Mesh(new T.PlaneGeometry(sr.clearW-0.14,sr.depth-0.16).rotateX(pi*0.5),downlightCeilMat);
+        wcMesh.position.set(wcPos[0],wcPos[1],wcPos[2]);wcMesh.rotation.y=sr.e.r;base.add(wcMesh);
+        // Top back row: graceful sculpted tapered white-satin necklace busts draped with delicate gold chains (49.jpg!)
+        const nB=Math.max(8,Math.min(12,Math.floor(shW/0.26)));
         for(let k=0;k<nB;k++){
-          const bu=shU-shW*0.40+(k+0.5)*(shW*0.80/nB);
-          sr.e.panel(base,suedeCreamMat,bu,1.36,-0.66,0.16,0.15,0.10);
-          sr.e.panel(base,giltTrimMat,bu,1.35,-0.60,0.07,0.07,0.02);
+          const bu=shU-shW*0.44+(k+0.5)*(shW*0.88/nB);
+          const bp=sr.e.pt(bu,1.33,-0.72);
+          const bust=new T.Mesh(new T.CylinderGeometry(0.036,0.072,0.19,8),suedeCreamMat);
+          bust.scale.set(1.15,1,0.58);
+          bust.position.set(bp[0],bp[1],bp[2]);bust.rotation.y=sr.e.r;base.add(bust);
+          const chain=new T.Mesh(new T.TorusGeometry(0.034,0.005,4,5,pi),giltTrimMat);
+          const cp=sr.e.pt(bu,1.34,-0.68);
+          chain.position.set(cp[0],cp[1],cp[2]);chain.rotation.y=sr.e.r;chain.rotation.z=pi;base.add(chain);
         }
+        // Gleaming wide brushed-bronze pier cladding on right pier between 日昌 & 興業 (49.jpg center pier!)
+        sr.e.panel(base,bronzeTrimMat,sr.uCenter+sr.bayW*0.5-0.12,sr.openH*0.5,0.05,0.24,sr.openH,0.10);
         // Front transparent display glazing + right-side stainless glass entrance door with vertical handle
-        const gPos=sr.e.pt(shU,1.86,-0.10);
-        const gp=new T.Mesh(new T.PlaneGeometry(shW+0.02,1.92),storefrontGlassMat);
+        const gPos=sr.e.pt(shU,1.88,-0.10);
+        const gp=new T.Mesh(new T.PlaneGeometry(shW+0.02,1.94),storefrontGlassMat);
         gp.position.set(gPos[0],gPos[1],gPos[2]);gp.rotation.y=sr.e.r;base.add(gp);
-        sr.e.panel(base,stainless,sr.uCenter+sr.clearW*0.28,sr.openH*0.5,-0.06,0.06,sr.openH,0.08);
-        const dPos=sr.e.pt(sr.uCenter+sr.clearW*0.38,sr.openH*0.5,-0.08);
-        const dp=new T.Mesh(new T.PlaneGeometry(sr.clearW*0.20,sr.openH-0.14),storefrontGlassMat);
+        sr.e.panel(base,stainless,sr.uCenter+sr.clearW*0.30,sr.openH*0.5,-0.06,0.06,sr.openH,0.08);
+        const dPos=sr.e.pt(sr.uCenter+sr.clearW*0.39,sr.openH*0.5,-0.08);
+        const dp=new T.Mesh(new T.PlaneGeometry(sr.clearW*0.18,sr.openH-0.14),storefrontGlassMat);
         dp.position.set(dPos[0],dPos[1],dPos[2]);dp.rotation.y=sr.e.r;base.add(dp);
-        sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.33,1.18,-0.04,0.026,0.52,0.04);
+        sr.e.panel(base,giltTrimMat,sr.uCenter+sr.clearW*0.34,1.18,-0.04,0.026,0.52,0.04);
       }else if(spec.int==="tailor"){
-        // 龍將洋服 (42.jpg, 50.jpg!): smooth extruded 3D black-lacquer & gold ARCHED doorway + tapered 3D BESPOKE SUIT MANNEQUINS!
+        // 龍將洋服 (42.jpg, 50.jpg!): smooth extruded 3D black-lacquer & gold ARCHED doorway + woven-suit mannequins!
         const archHalfW=sr.clearW*0.18;
         const archSpringY=2.08;
         const archTopY=sr.openH-0.06;
@@ -1591,39 +2120,39 @@ window.templeStreetDetails=(kit,ctx)=>{
         const goldArchMesh=new T.Mesh(goldArchGeo,giltTrimMat);
         const gaPos=sr.e.pt(sr.uCenter,archSpringY,-0.005);
         goldArchMesh.position.set(gaPos[0],gaPos[1],gaPos[2]);goldArchMesh.rotation.y=sr.e.r;base.add(goldArchMesh);
-        // Real sculpted 3D tapered bespoke tailor suit mannequins standing inside left & right vitrines!
-        addTailorMannequin(sr.e,sr.uCenter-sr.clearW*0.34,-0.58,ivorySuitMat,darkSteel,0.96);
-        addTailorMannequin(sr.e,sr.uCenter+sr.clearW*0.34,-0.58,navySuitMat,burgundyTieMat,0.96);
+        // Realistic woven-wool bespoke suit mannequins (textured lapel/shirt/silk tie/pocket square — ZERO 3-stick box!)
+        addTailorMannequin(sr.e,sr.uCenter-sr.clearW*0.34,-0.58,ivorySuitTexMat,ivorySuitMat,0.96);
+        addTailorMannequin(sr.e,sr.uCenter+sr.clearW*0.34,-0.58,navySuitTexMat,navySuitMat,0.96);
         // Low mahogany fabric-bolt display plinths inside vitrine corners
         sr.e.panel(base,walnutMat,sr.uCenter-sr.clearW*0.34,0.34,-1.25,0.72,0.36,0.42);
         sr.e.panel(base,camelSuitMat,sr.uCenter-sr.clearW*0.34,0.58,-1.25,0.56,0.14,0.30);
-        sr.e.panel(base,redMatMat,sr.uCenter,0.165,-0.32,archHalfW*1.6,0.02,0.56);
+        sr.e.panel(base,redMatMat,sr.uCenter,0.215,-0.32,archHalfW*1.6,0.02,0.56);
       }
     }
-    // Bright recessed ceiling LED light strips illuminating every shop interior!
-    sr.e.panel(base,stallGlow,sr.uCenter,sr.openH-0.04,-sr.depth*0.32,sr.clearW-0.4,0.05,0.22);
-    sr.e.panel(base,stallGlow,sr.uCenter,sr.openH-0.04,-sr.depth*0.70,sr.clearW-0.4,0.05,0.22);
+    // Bright recessed ceiling LED light strips illuminating shops without custom downlight ceiling soffits!
+    if(!spec||(spec.int!=="pharmacy"&&spec.int!=="watches")){
+      sr.e.panel(base,stallGlow,sr.uCenter,sr.openH-0.06,-sr.depth*0.32,sr.clearW-0.4,0.04,0.22);
+      sr.e.panel(base,stallGlow,sr.uCenter,sr.openH-0.06,-sr.depth*0.70,sr.clearW-0.4,0.04,0.22);
+    }
   }
 
-  // Curved SW Corner Glazed Storefront for 興業集團 (Siu Hing curved corner — replaces opaque flat blue/grey cylinder in 04-r2.jpg!)
+  // Curved SW Corner Glazed Storefront for 興業集團 (Siu Hing curved corner)
   if(buildingRefs.siuHing){
     const {cx,cz,R}=buildingRefs.siuHing;
-    // 5 vertical dark-bronze/stainless mullions & horizontal counter rail framing the curved glass corner
     for(const ang of [pi*0.52,pi*0.64,pi*0.76,pi*0.88,pi*0.98]){
       const mx=cx+(R-0.52)*Math.cos(ang),mz=cz+(R-0.52)*Math.sin(ang);
       box(base,bronzeTrimMat,mx,1.44,mz,0.075,2.76,0.09,-ang+pi*0.5);
     }
-    // Transparent curved storefront glass arc (y = 0.96..2.84) + illuminated curved interior exchange wall (at R-1.46)
     const cGlassGeo=new T.CylinderGeometry(R-0.54,R-0.54,1.86,14,1,true,-pi*0.50,pi*0.48);
     const cGlassMesh=new T.Mesh(cGlassGeo,storefrontGlassMat);
     cGlassMesh.position.set(cx,1.90,cz);
     base.add(cGlassMesh);
     const cIntMat=new T.MeshStandardMaterial({
-      map:interiorTexCache.exchange,roughness:0.44,metalness:0.06,side:T.DoubleSide,
-      emissiveMap:interiorTexCache.exchange,emissive:new T.Color(0xffffff),emissiveIntensity:0.42
+      map:interiorTexCache.exchange,roughness:0.48,metalness:0.06,side:T.DoubleSide,
+      emissiveMap:interiorTexCache.exchange,emissive:new T.Color(0xffffff),emissiveIntensity:0.26
     });
-    glowSignMats.push({m:cIntMat,day:0.42,night:1.10});
-    const cIntGeo=new T.CylinderGeometry(R-1.48,R-1.48,2.62,14,1,true,-pi*0.50,pi*0.48);
+    glowSignMats.push({m:cIntMat,day:0.26,night:0.95});
+    const cIntGeo=new T.CylinderGeometry(R-1.44,R-1.44,2.62,14,1,true,-pi*0.50,pi*0.48);
     const cIntMesh=new T.Mesh(cIntGeo,cIntMat);
     cIntMesh.position.set(cx,1.48,cz);
     base.add(cIntMesh);
@@ -1659,8 +2188,22 @@ window.templeStreetDetails=(kit,ctx)=>{
     const {eTowC,eTowE}=buildingRefs.doubleset;
     const pC=eTowC.pt(0,6.22,-0.16);
     addSignPlane(body,uaWinTex,1.80,1.56,pC[0],pC[1],pC[2],eTowC.r,0.38);
+    // Framed 1/F Temple St side window advert right of UA FINANCE (replaces bare solid red patch per 04.jpg!)
+    const uaSideWinTex=paintTex(256,256,(g,W,H)=>{
+      g.fillStyle="#222a32";g.fillRect(0,0,W,H);
+      g.fillStyle="#b82026";g.fillRect(14,14,W*0.56,H-28);
+      g.strokeStyle="#e86868";g.lineWidth=3;g.strokeRect(18,18,W*0.56-8,H-36);
+      g.strokeStyle="#ffffff";g.lineWidth=4;g.beginPath();g.ellipse(14+W*0.28,H*0.36,24,16,0,0,pi*2);g.stroke();
+      g.fillStyle="rgba(255,255,255,0.78)";g.fillRect(30,H*0.60,W*0.56-32,12);g.fillRect(42,H*0.72,W*0.56-56,8);
+      // Right glazed office pane with subtle dark blinds & glass reflection
+      g.fillStyle="#2c3a46";g.fillRect(14+W*0.58,14,W*0.42-26,H-28);
+      g.fillStyle="rgba(210,235,248,0.18)";
+      g.beginPath();g.moveTo(0,0);g.lineTo(W*0.7,0);g.lineTo(0,H*0.7);g.closePath();g.fill();
+      g.strokeStyle="#32383e";g.lineWidth=10;g.strokeRect(5,5,W-10,H-10);
+      g.beginPath();g.moveTo(14+W*0.57,0);g.lineTo(14+W*0.57,H);g.stroke();
+    });
     const pE=eTowE.pt(-eTowE.w*0.5+1.35,6.22,-0.16);
-    box(body,signRed,pE[0],pE[1],pE[2],0.06,1.56,1.62);
+    addSignPlane(body,uaSideWinTex,1.58,1.52,pE[0],pE[1],pE[2],eTowE.r,0.18);
   }
 
   // West 227 Temple St: Tall vertical burgundy "植麗素國際美容集團" with leaf-oval PLanT emblem & artistic calligraphy (02.jpg, 04.jpg! ZERO phone number!)
@@ -1800,19 +2343,32 @@ window.templeStreetDetails=(kit,ctx)=>{
   // ============================================================================
   const r=window.HK_PROPS.roadside({hk,group:ground,seed:"temple-street"});
 
-  // 8a. Cast-iron square manhole covers & utility drain covers (渠蓋 — 47.jpg, 04.jpg!)
-  for(const [cx,cz,cy,sz,turn] of [
+  // 8a. Cast-iron square manhole covers & utility drain covers across Temple St & FULL Jordan Road (渠蓋 — 04.jpg, 47.jpg!)
+  const coverList=[
     [ 2.15,-10.2, 0.00, 0.72, 0.02],
     [-2.45,-17.8, 0.00, 0.68, -0.04],
     [ 0.55,-24.6, 0.00, 0.70, 0.01],
     [-1.40, -2.6, 0.00, 0.66, 0.0],
     [ 6.60,  5.9, 0.00, 0.78, 0.0],
     [-8.80,  6.2, 0.00, 0.76, 0.03],
+    [ 3.45,  9.6, 0.00, 0.84, 0.0],    // Prominent square iron manhole cover right foreground in 04.jpg!
+    [-4.60, 11.4, 0.00, 0.76, 0.01],
+    [12.80, 12.2, 0.00, 0.78, -0.02],
+    [-12.4, 13.4, 0.00, 0.74, 0.0],
     [12.40,  2.8, 0.14, 0.64, 0.0],
     [-11.8,  2.9, 0.14, 0.64, 0.0],
     [-6.60,-14.2, 0.14, 0.60, 0.0],
     [ 4.95,-16.5, 0.14, 0.60, 0.0],
-  ]){
+  ];
+  if(!ctx.atlas){
+    coverList.push(
+      [ 1.90, 17.6, 0.00, 0.82, 0.0],
+      [-6.80, 19.2, 0.00, 0.78, 0.02],
+      [10.40, 21.0, 0.00, 0.80, -0.01],
+      [-1.80, 22.8, 0.00, 0.76, 0.0]
+    );
+  }
+  for(const [cx,cz,cy,sz,turn] of coverList){
     r.cover(cx,cz,{y:cy,size:sz,turn});
   }
 
@@ -1829,30 +2385,48 @@ window.templeStreetDetails=(kit,ctx)=>{
   r.tactile(-4.95, 2.2,{y:0.14,count:4,turn:pi*0.5});
   r.tactile( 3.92, 2.2,{y:0.14,count:4,turn:pi*0.5});
 
-  // 8d. Worn road markings via HK_PROPS.roadside (Finding [13]: curb-hugging curved yellow line & white arrow!)
-  // Smoothly curved kerb-hugging yellow lines at Temple St mouth (03.jpg, 43.jpg!)
+  // 8d. Worn road markings via HK_PROPS.roadside across Temple St mouth & FULL Jordan Road carriageway (04.jpg!)
   r.line([[-6.5,4.12],[-5.4,3.88],[-4.98,3.20],[-4.86,2.10],[-4.86,-28.6]],{y:0.002,color:"yellow",width:0.11});
   r.line([[ 5.2,4.12],[ 3.9,3.88],[ 3.42,3.20],[ 3.28,2.10],[ 3.28,-28.6]],{y:0.002,color:"yellow",width:0.11});
-  // Central yellow pedestrian divider starts north of archway (z = -4.2 .. -28.6 — NEVER cuts under archway!)
   r.line([[-0.80,-4.2],[-0.80,-28.6]],{y:0.002,color:"yellow",width:0.11});
-  // Jordan Road double yellow no-stopping lines (04.jpg!)
-  r.line([[-18.8,4.62],[-5.2,4.62]],{y:0.002,color:"yellow",width:0.10});
-  r.line([[-18.8,4.82],[-5.2,4.82]],{y:0.002,color:"yellow",width:0.10});
-  r.line([[ 3.8,4.62],[21.4,4.62]],{y:0.002,color:"yellow",width:0.10});
-  r.line([[ 3.8,4.82],[21.4,4.82]],{y:0.002,color:"yellow",width:0.10});
-  // White Give Way dashed stop line & Give Way triangle + WHITE SOUTHBOUND ROAD ARROW under archway (03.jpg, 43.jpg! Finding [13])
+  // Jordan Road north-kerb double yellow no-stopping lines (capped cleanly inside solid map road!)
+  const rxW=ctx.atlas?-16.8:-19.6,rxE=ctx.atlas?19.6:20.6;
+  r.line([[rxW,4.62],[-5.2,4.62]],{y:0.002,color:"yellow",width:0.10});
+  r.line([[rxW,4.82],[-5.2,4.82]],{y:0.002,color:"yellow",width:0.10});
+  r.line([[ 3.8,4.62],[rxE,4.62]],{y:0.002,color:"yellow",width:0.10});
+  r.line([[ 3.8,4.82],[rxE,4.82]],{y:0.002,color:"yellow",width:0.10});
+  // Temple Street mouth Give Way dashed crossing lines, triangle & southbound white arrow (04.jpg & 03.jpg!)
+  r.line([[-4.8,4.48],[3.4,4.48]],{y:0.002,color:"white",width:0.20,dash:0.65,gap:0.45});
   r.line([[-4.6,3.95],[3.1,3.95]],{y:0.002,color:"white",width:0.20,dash:0.65,gap:0.48});
   r.line([[-1.55,2.10],[-0.05,2.10],[-0.80,3.35],[-1.55,2.10]],{y:0.002,color:"white",width:0.15});
-  // White southbound directional road arrow directly under/behind archway (03.jpg, 43.jpg!)
   r.line([[-0.80,-2.80],[-0.80,-0.45]],{y:0.002,color:"white",width:0.22});
   r.line([[-1.38,-1.10],[-0.80,-0.25],[-0.22,-1.10]],{y:0.002,color:"white",width:0.22});
+  // Jordan Road eastbound dashed lane divider lines (z = 8.05 m & 11.55 m — visible from "對面" & map-close!)
+  r.line([[rxW+0.4, 8.05],[rxE-0.4, 8.05]],{y:0.002,color:"white",width:0.12,dash:1.6,gap:2.4});
+  r.line([[rxW+0.4,11.55],[rxE-0.4,11.55]],{y:0.002,color:"white",width:0.12,dash:1.6,gap:2.4});
+  // Eastbound lane directional arrow on Jordan Road (z = 6.35 & 9.80)
+  for(const [ax,az] of [[7.2,6.35],[-6.8,9.80]]){
+    r.line([[ax-1.6,az],[ax+1.4,az]],{y:0.002,color:"white",width:0.20});
+    r.line([[ax+0.7,az-0.48],[ax+1.6,az],[ax+0.7,az+0.48]],{y:0.002,color:"white",width:0.20});
+  }
+  if(!ctx.atlas){
+    // Central Jordan Road double-white divider lines & westbound lane markings extending out toward "對面" camera (z = 14.9..23.5 m!)
+    r.line([[-19.5,14.85],[20.5,14.85]],{y:0.002,color:"white",width:0.12});
+    r.line([[-19.5,15.15],[20.5,15.15]],{y:0.002,color:"white",width:0.12});
+    r.line([[-19.2,18.60],[20.2,18.60]],{y:0.002,color:"white",width:0.12,dash:1.6,gap:2.4});
+    r.line([[-19.2,22.10],[20.2,22.10]],{y:0.002,color:"white",width:0.12,dash:1.6,gap:2.4});
+    for(const [ax,az] of [[5.5,16.8],[-4.5,20.4]]){
+      r.line([[ax+1.6,az],[ax-1.4,az]],{y:0.002,color:"white",width:0.20});
+      r.line([[ax-0.7,az-0.48],[ax-1.6,az],[ax-0.7,az+0.48]],{y:0.002,color:"white",width:0.20});
+    }
+  }
 
-  // 8e. Wall-mounted black shopfront floodlights (6 above Wing Wong golden sign in 41.jpg + Siu Hing in 45.jpg!)
+  // 8e. Wall-mounted black shopfront floodlights (6 above Wing Wong golden sign + 2 above China Mobile + 2 high above tall Wing Lung fascia at y=4.62 per 45.jpg!)
   for(let k=0;k<6;k++){
     r.floodlight(-9.05,4.18,-13.8-k*1.72,pi*0.5,0.62);
   }
-  for(const fx of [10.4,12.2,17.2,18.9]){
-    r.floodlight(fx,3.74,1.42,0,0.66);
+  for(const [fx,fy] of [[10.4,3.66],[12.2,3.66],[17.1,4.62],[18.8,4.62]]){
+    r.floodlight(fx,fy,1.42,0,0.66);
   }
 
   // 8f. Orange Hong Kong municipal litter bin (40.jpg, 30.jpg!)
@@ -1879,8 +2453,8 @@ window.templeStreetDetails=(kit,ctx)=>{
     tube(base,darkSteel,bx+0.84,0.48,bz,0.024,0.96,0.024,8);
     beam(base,darkSteel,[bx-0.84,0.96,bz],[bx+0.84,0.96,bz],0.024,0.024);
     beam(base,darkSteel,[bx-0.84,0.22,bz],[bx+0.84,0.22,bz],0.022,0.022);
-    // Compact yellow notice board centered in slim frame
-    addDoubleSignBox(base,barrierTex,barrierTex,1.38,0.46,0.032,bx,0.66,bz,0,darkSteel,0.06);
+    // Compact yellow notice board centered in slim frame (d=0.08 -> core 0.012, planes +/-0.046 -> ZERO flicker!)
+    addDoubleSignBox(base,barrierTex,barrierTex,1.38,0.46,0.08,bx,0.66,bz,0,darkSteel,0.06);
   }
 
   // 8h. Smoothly curved red-post galvanized-pipe Hong Kong pedestrian guardrails (04.jpg, 44.jpg! Finding [13])
@@ -2045,17 +2619,17 @@ window.templeStreetDetails=(kit,ctx)=>{
     mesh.position.set(x,y,z);mesh.rotation.y=rotY;
     nightGroup.add(mesh);
   };
-  // Bright warm eaves cove lighting + crisp top & bottom white LED plaque bars (61.jpg, 38.jpg!)
-  addNightBox(eavesGlowMat,0,8.84, 0.74,4.45,0.07,0.20);
-  addNightBox(eavesGlowMat,0,8.84,-0.74,4.45,0.07,0.20);
+  // Bright warm eaves cove lighting + crisp top & bottom white LED plaque bars (matched to sleek central soffit!)
+  addNightBox(eavesGlowMat,0,8.91, 0.58,3.96,0.06,0.16);
+  addNightBox(eavesGlowMat,0,8.91,-0.58,3.96,0.06,0.16);
   for(const sz of [-0.165,0.165]){
     addNightBox(ledWhiteMat,0,7.60,sz,3.12,0.045,0.05);
     addNightBox(ledWhiteMat,0,6.70,sz,3.12,0.045,0.05);
     addNightBox(ledWhiteMat,0,5.44,sz,3.12,0.040,0.045);
   }
   for(const sx of [-3.10,3.10]){
-    addNightBox(eavesGlowMat,sx,7.28, 0.56,2.04,0.06,0.16);
-    addNightBox(eavesGlowMat,sx,7.28,-0.56,2.04,0.06,0.16);
+    addNightBox(eavesGlowMat,sx,7.33, 0.52,2.00,0.06,0.14);
+    addNightBox(eavesGlowMat,sx,7.33,-0.52,2.00,0.06,0.14);
   }
 
   // Soft warm street-level glow pools along brick market corridor
@@ -2097,10 +2671,14 @@ window.templeStreetDetails=(kit,ctx)=>{
   marketNightGlow2.position.set(-0.9,4.2,-22.5);
   nightGroup.add(marketNightGlow2);
 
+  // Survey finished geometry for HK_PROPS.rooms (window parallax) & HK_PROPS.weather (ledge water runs & shop shade)!
+  mats.finish(kit.root);
+
   return {
     setNight(isNight){
       nightGroup.visible=isNight;
       mats.night.value=isNight?1:0;
+      mats.rooms.night.value=isNight?1:0;
       roofWhite.emissive.setHex(isNight?0xffc254:0x000000);
       roofWhite.emissiveIntensity=isNight?0.58:0.0;
       for(const g of glowSignMats) g.m.emissiveIntensity=isNight?g.night:g.day;

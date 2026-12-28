@@ -1,6 +1,7 @@
-// Temple Street close-tier procedural GLSL finishes, HK_PROPS.street integration,
-// per-pane realistic upper window glass shaders, aged archway finishes, and smooth
-// perimeter road/sidewalk alpha-feathering & map-dusk blending.
+// Temple Street close-tier procedural finishes, HK_PROPS.cladding (Doubleset light grey-white tiles),
+// HK_PROPS.weather (authentic ledge water runs, plaster peel, mould, dust & shop-recess dusk shade),
+// HK_PROPS.rooms (3D parallax interiors behind upper windows), HK_PROPS.street brushed steel,
+// and full-width Jordan Road concrete carriageway fading smoothly outward!
 window.templeStreetMaterials=(kit,ctx)=>{
   const {T,hk,ground}=kit;
   const {
@@ -13,9 +14,12 @@ window.templeStreetMaterials=(kit,ctx)=>{
   }=ctx;
 
   const street=window.HK_PROPS.street({hk,detail:atlas?"mapExterior":"viewer"});
+  const clad=window.HK_PROPS.cladding({hk,across:16,roofs:36,seed:"temple-street"});
+  const aged=window.HK_PROPS.weather({hk,ground:0,seed:2025});
+  const rooms=window.HK_PROPS.rooms({hk,seed:"temple-street"});
   const night={value:0};
 
-  // Shared fast hash & smooth value noise in GLSL (carefully parenthesized, zero -- hazards!)
+  // Shared fast hash & smooth value noise in GLSL
   const NOISE=`
     uniform float tsNight;
     float tsH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
@@ -28,202 +32,161 @@ window.templeStreetMaterials=(kit,ctx)=>{
   const shade=(m,key,body,extra="")=>hk.shader(m,"ts-"+key,body,{tsNight:night},NOISE+extra);
 
   // --------------------------------------------------------------------------
-  // 1. ARCHWAY FINISHES (Aged crimson lacquer, jade kiln glaze, weathered granite plinth)
+  // 1. ARCHWAY FINISHES (Muted wine-red pillars, dusty greyish-dark jade tiles, HK_PROPS.weather)
   // --------------------------------------------------------------------------
   shade(roofJade,"jade-glaze",`
-    vec2 q=vec2(hkPos.x*4.4,hkPos.z*4.4+hkPos.y*2.8);
-    float kiln=(tsV(q*1.8)-.5)*.20+(tsV(q*9.5)-.5)*.08;
-    float course=sin(hkPos.z*18.+hkPos.y*12.)*.05;
-    float rib=sin(hkPos.x*26.)*.08;
-    float edgeAO=smoothstep(.12,.45,fract(hkPos.y*2.4));
-    outgoingLight*=(1.02+kiln+rib+course)*(.92+.12*edgeAO);
+    vec2 q=vec2(hkPos.x*5.2,hkPos.z*5.2+hkPos.y*3.4);
+    float kiln=(tsV(q*1.8)-.5)*.22+(tsV(q*10.5)-.5)*.12;
+    float course=sin(hkPos.z*20.+hkPos.y*14.)*.06;
+    float rib=sin(hkPos.x*28.)*.11;
+    float edgeAO=smoothstep(.10,.45,fract(hkPos.y*2.6));
+    outgoingLight*=(1.04+kiln+rib+course)*(.90+.14*edgeAO);
   `);
+  aged(roofJade,"tile",{broad:.18,top:.54,grain:.08});
+
   shade(archRed,"lacquer-aged",`
     vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);float fw=tsFw(q),near=1.-smoothstep(.003,.024,fw);
-    float fade=(tsV(vec2(q.x*3.5,q.y*1.4))-.5)*.12+(tsV(q*12.)-.5)*.06*near;
-    // Fine vertical weather checking / rain wear + dusty splash near plinth base (01.jpg, 46.jpg, 64.jpg!)
-    float crack=1.-smoothstep(0.,.012,abs(tsV(vec2(q.x*22.,q.y*2.4))-.5));
-    float baseDirt=exp(-max(hkPos.y-.92,0.)*2.4)*.14;
-    float topShadow=exp(-max(7.2-hkPos.y,0.)*1.8)*.08;
-    outgoingLight*=(1.02+fade-baseDirt-topShadow-crack*.06*near);
+    float fade=(tsV(vec2(q.x*3.2,q.y*1.2))-.5)*.18+(tsV(q*11.)-.5)*.08*near;
+    float patchS=smoothstep(.52,.82,tsV(vec2(q.x*1.6,q.y*0.8)+4.2))*.12;
+    float baseDirt=exp(-max(hkPos.y-.92,0.)*2.2)*.16;
+    outgoingLight*=(1.04+fade-patchS-baseDirt);
   `);
-  shade(archRedDark,"lacquer-dark",`outgoingLight*=.92+.12*tsV(hkPos.xy*4.+hkPos.z*2.);`);
-  shade(roofWhite,"soffit-plaster",`
-    vec2 q=hkPos.xz+hkPos.y*.3;
-    float grime=smoothstep(.45,.82,tsV(q*3.8));
-    outgoingLight*=.90+.10*tsV(q*2.2)-.12*grime;
-  `);
-  shade(plinthStone,"plinth-stone",`
-    vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);float near=1.-smoothstep(.004,.025,tsFw(q));
-    float spk=(tsH(floor(q*150.))-.5)*.14*near+(tsV(q*6.5)-.5)*.14;
-    float foot=exp(-max(hkPos.y,0.)*3.8)*.34;
-    outgoingLight*=.92+spk-foot;
-  `);
+  aged(archRed,"paint",{broad:.14,patch:.10,runs:.38,foot:.40,top:.26});
+  aged(archRedDark,"paint",{broad:.12,runs:.34,foot:.34,top:.25});
+  aged(roofWhite,"plaster",{broad:.10,runs:.36,mould:.12,foot:.08});
+  aged(plinthStone,"stone",{broad:.12,runs:.52,foot:.62,top:.38,salt:.06});
+
   shade(plaqueBlack,"plaque-slate",`outgoingLight*=.94+.10*tsV(hkPos.xy*12.);`);
   shade(bronzeCarve,"bronze-carve",`outgoingLight*=.90+.18*tsV(hkPos.xy*10.+hkPos.z*6.);`);
   shade(friezeIvory,"frieze-ivory",`outgoingLight*=.94+.10*tsV(hkPos.xy*8.);`);
 
-  // Subtle ribbed silk-lantern weave shader + warm glowing silk falloff at night
-  for(const [lm,key] of [[lanternPurple,"lan-pur"],[lanternGold,"lan-gld"],[lanternRed,"lan-red"]]){
+  // Crisp 18-rib vertical silk texture & dark bronze cap rings mapped via lantern.py's seamless meridian UV!
+  function makeLanternSilkTex(lightHex,midHex,ribHex){
+    const c=document.createElement("canvas");
+    c.width=128;c.height=128;
+    const g=c.getContext("2d");
+    // Horizontal X = u_rib (0 = deep recessed bamboo rib valley, 1 = convex stretched silk pleat crest!)
+    const grd=g.createLinearGradient(0,0,128,0);
+    grd.addColorStop(0.00,ribHex);
+    grd.addColorStop(0.18,midHex);
+    grd.addColorStop(0.65,lightHex);
+    grd.addColorStop(1.00,lightHex);
+    g.fillStyle=grd;g.fillRect(0,0,128,128);
+    // Subtle silk horizontal weave threads & gentle vertical shading toward poles
+    for(let y=0;y<128;y+=4){
+      g.fillStyle=y%8===0?"rgba(255,255,255,0.05)":"rgba(0,0,0,0.06)";
+      g.fillRect(0,y,128,2);
+    }
+    const vg=g.createLinearGradient(0,0,0,128);
+    vg.addColorStop(0.00,"rgba(0,0,0,0.34)");
+    vg.addColorStop(0.16,"rgba(0,0,0,0.04)");
+    vg.addColorStop(0.50,"rgba(255,255,255,0.10)");
+    vg.addColorStop(0.84,"rgba(0,0,0,0.04)");
+    vg.addColorStop(1.00,"rgba(0,0,0,0.34)");
+    g.fillStyle=vg;g.fillRect(0,0,128,128);
+    // Dark antique bronze/black top & bottom collar caps (V < 0.08 or V > 0.86 -> matches 01.jpg & 47.jpg!)
+    g.fillStyle="#241e1a";g.fillRect(0,0,128,18);g.fillRect(0,116,128,12);
+    g.fillStyle="#9c7e42";g.fillRect(0,18,128,3);g.fillRect(0,113,128,3);
+    const tex=new T.CanvasTexture(c);
+    tex.colorSpace=T.SRGBColorSpace;
+    tex.wrapS=T.ClampToEdgeWrapping;tex.wrapT=T.ClampToEdgeWrapping;
+    return tex;
+  }
+  const lanTexSpecs=[
+    [lanternPurple,"lan-pur","#9b76c2","#6e4b96","#34204c"],
+    [lanternGold,  "lan-gld","#f0c868","#cca03e","#6c4e18"],
+    [lanternRed,   "lan-red","#de6a60","#b83f38","#5a1c18"],
+  ];
+  for(const [lm,key,hi,mid,rib] of lanTexSpecs){
+    const t=makeLanternSilkTex(hi,mid,rib);
+    lm.color.setHex(0xffffff);
+    lm.map=t;
+    lm.emissiveMap=t;
+    lm.needsUpdate=true;
     shade(lm,key,`
-      float silk=sin((hkPos.x+hkPos.z)*60.)*.06+sin(hkPos.y*48.)*.05;
-      float glowCore=smoothstep(.16,0.,abs(fract(hkPos.y*2.5)-.5));
-      outgoingLight*=1.+silk+tsNight*.35*glowCore;
+      float glowCore=smoothstep(.24,0.,abs(fract(hkPos.y*2.2)-.5));
+      outgoingLight*=1.+tsNight*.42*glowCore;
     `);
   }
 
   // --------------------------------------------------------------------------
-  // 2. REALISTIC PER-PANE UPPER WINDOW GLASS SHADERS (Finding [10] — NO flat sky stickers!)
+  // 2. UPPER BUILDING GLAZING: HK_PROPS.rooms + HK_PROPS.cladding.glass (dark slate Doubleset!)
   // --------------------------------------------------------------------------
-  // Doubleset blue-grey office glazing: per-pane reflection jitter + recessed floor slabs + blinds
-  shade(officeGlass,"office-panes",`
+  rooms(officeGlass,"office",{
+    lit:.16,mirror:.14,depth:6.5,cell:[2.6,2.9],
+    glass:[.24,.30,.34],wall:[.32,.34,.36],floor:[.16,.18,.20],power:.16
+  });
+  clad.glass(officeGlass,{sky:"#788d98",town:"#243038",pane:[1.65,1.65],mirror:.42,tilt:.35,bow:.55});
+  rooms(winGlass,"home",{
+    lit:.16,mirror:.24,depth:3.8,cell:[2.4,2.8],
+    glass:[.82,.88,.88],wall:[.70,.68,.62],power:.26
+  });
+  rooms(greenGlass,"home",{
+    lit:.14,mirror:.22,depth:3.6,cell:[2.2,2.6],
+    glass:[.54,.84,.72],wall:[.66,.66,.62],power:.24
+  });
+
+  // --------------------------------------------------------------------------
+  // 3. FLANKING BUILDINGS: HK_PROPS.cladding (Doubleset light grey-white tiles!)
+  //    + HK_PROPS.weather (authentic ledge water streaks, patches, peel & mould!)
+  // --------------------------------------------------------------------------
+  // 3a. Doubleset Commercial Centre (04.jpg left!): light greyish-white small vertical tiles + heavy runs, patches & mould!
+  clad.tile(doublesetWall,{
+    color:"#b4b0a7",grout:"#56524a",size:[48,112],joint:5.5,
+    vary:.13,patches:.34,patch:"#d0ccc2",second:"#9a968c",share:.32,gloss:.10
+  });
+  aged(doublesetWall,"plaster",{
+    broad:.24,patch:.38,grain:.08,runs:1.0,foot:.54,top:.48,mould:.56,salt:.08
+  });
+
+  // 3b. Doubleset Twin Teal-Blue Tiled Columns (04.jpg — weathered dusty muted teal with grime runs & repaired patches!)
+  clad.tile(doublesetTeal,{
+    color:"#547c86",grout:"#304850",size:[92,140],joint:6,
+    vary:.12,patches:.26,patch:"#6d929c",second:"#456a74",share:.26,gloss:.14
+  });
+  aged(doublesetTeal,"plaster",{
+    broad:.20,patch:.28,runs:.88,foot:.44,mould:.36
+  });
+
+  // 3c. Siu Hing 1/F dusty-pink peeling stucco + rust drips beneath green windows (04.jpg right!)
+  shade(siu1fPink,"siu1f-rust",`
     vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);
-    float flY=fract((hkPos.y-4.35)/2.92);
-    vec2 cell=vec2(floor(q.x/1.55),floor((hkPos.y-4.35)/2.92));
-    float paneH=tsH(cell+3.7);
-    // Visible dark ceiling plenum & floor slab inside top/bottom of each office ribbon window (04.jpg, 39.jpg!)
-    float slabBand=smoothstep(.44,.38,flY)+smoothstep(.88,.94,flY);
-    // Horizontal venetian blind slats in ~45% of office bays
-    float hasBlind=step(.48,tsH(cell+11.2));
-    float blindDrop=step(flY,.45+.40*tsH(cell+19.4));
-    float slats=(.78+.22*sin(hkPos.y*52.))*hasBlind*blindDrop;
-    // Per-pane reflectance variation (prevents uniform flat reflection band across whole facade!)
-    float reflVar=.68+.54*paneH;
-    vec3 intTint=mix(vec3(.07,.10,.13),vec3(.24,.28,.30),slats*.65);
-    outgoingLight=mix(outgoingLight*reflVar,intTint,clamp(.38+.42*slabBand+.24*hasBlind*(1.-blindDrop),0.,.82));
-  `);
-
-  // Siu Hing & Tong Lau residential casement windows: varied room darkness, drawn curtains & ajar tilt!
-  for(const [gm,key,baseTint] of [
-    [winGlass,"res-panes","vec3(.08,.11,.13)"],
-    [greenGlass,"green-panes","vec3(.08,.22,.17)"]
-  ]){
-    shade(gm,key,`
-      vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);
-      vec2 cell=vec2(floor(q.x/0.72),floor(hkPos.y/2.76));
-      float h1=tsH(cell+2.1),h2=tsH(cell+17.3);
-      float openSash=step(.82,h1); // ~18% casement sashes slightly open -> darker reflection break!
-      float curt=step(.42,h2)*(1.-openSash);
-      float fold=.86+.14*sin(q.x*34.+h2*6.);
-      vec3 room=mix(${baseTint},vec3(.30,.29,.26)*fold,curt*.62);
-      float refl=(.62+.65*h1)*(1.-.55*openSash);
-      outgoingLight=mix(outgoingLight*refl,room,clamp(.44+.36*openSash+.18*curt,0.,.88));
-    `);
-  }
-
-  // --------------------------------------------------------------------------
-  // 3. FLANKING BUILDING WEATHERING SHADERS (Matched to 04.jpg, 10.jpg, 30.jpg, 39.jpg, 41.jpg)
-  // --------------------------------------------------------------------------
-  // 3a. Siu Hing 1/F dusty-pink peeling plaster exposing rough grey concrete + rust streaks (04.jpg! Finding [15])
-  shade(siu1fPink,"siu1f-peel",`
-    vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);float fw=tsFw(q),near=1.-smoothstep(.004,.025,fw);
-    float grit=(tsV(q*28.)-.5)*.16*near+(tsV(q*5.)-.5)*.12;
-    // Prominent large irregular peeling pink-paint patches exposing raw grey substrate (04.jpg SW curve!)
-    float patchN=tsV(q*vec2(.65,.80)+3.1)*.58+tsV(q*2.6+7.)*.42;
-    float peeled=smoothstep(.54,.61,patchN)*smoothstep(5.30,5.85,hkPos.y)*smoothstep(7.80,7.05,hkPos.y);
-    float peelEdge=smoothstep(.51,.55,patchN)*(1.-smoothstep(.55,.61,patchN))*smoothstep(5.30,5.85,hkPos.y);
-    // Bold vertical rust-orange water streaks pouring beneath 1/F green windows (04.jpg!)
     float rx=tsV(vec2(q.x*3.4,1.4))*.58+tsV(vec2(q.x*14.,hkPos.y*.55))*.42;
-    float rust=smoothstep(.44,.70,rx)*smoothstep(4.40,5.05,hkPos.y)*smoothstep(6.25,5.40,hkPos.y);
+    float rust=smoothstep(.46,.72,rx)*smoothstep(4.40,5.05,hkPos.y)*smoothstep(6.25,5.40,hkPos.y);
     float rustSpot=exp(-pow((hkPos.x-11.6)*.85,2.))*smoothstep(4.35,5.15,hkPos.y)*smoothstep(6.10,5.30,hkPos.y)*(.62+.38*tsV(q*11.));
-    float rain=smoothstep(.45,.78,tsV(vec2(q.x*6.0,2.1))*.55+tsV(vec2(q.x*18.,hkPos.y*.45))*.45);
-    float drip=exp(-max(7.85-hkPos.y,0.)*2.2)*rain;
     ${HOLD}
-    vec3 c=diffuseColor.rgb*(1.+grit);
-    c=mix(c,vec3(.30,.29,.27)*(.82+.28*tsV(q*12.)),peeled*.90);
-    c*=1.-.22*peelEdge;
-    c=mix(c,vec3(.34,.15,.05)*(.78+.34*tsV(q*10.)),clamp(rust*.82+rustSpot*.90,0.,.94));
-    c*=1.-.30*drip-.18*rain*smoothstep(5.8,4.6,hkPos.y);
+    vec3 c=mix(diffuseColor.rgb,vec3(.38,.17,.06)*(.78+.34*tsV(q*10.)),clamp(rust*.76+rustSpot*.88,0.,.92));
     outgoingLight=c*lum0;
   `);
+  aged(siu1fPink,"plaster",{
+    broad:.18,patch:.24,runs:.96,mould:.28,foot:.30,peel:.44,under:"#8a857c"
+  });
 
-  // 3b. Siu Hing upper alternating dusty-pink, cool grey & pale off-white concrete with heavy rain runs
-  for(const [m,key,runStr] of [[siuPink,"siu-pink",.42],[siuGrey,"siu-grey",.46],[siuPale,"siu-pale",.44],[siuTrim,"siu-trim",.38]]){
-    shade(m,key,`
-      vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);float fw=tsFw(q),near=1.-smoothstep(.005,.03,fw);
-      float g1=tsV(q*2.2),g2=tsV(q*9.),g3=tsV(q*34.)*near;
-      float c1=tsV(vec2(q.x*5.2,2.3)),c2=tsV(vec2(q.x*16.,hkPos.y*.42));
-      float streak=smoothstep(.44,.80,c1*.58+c2*.42);
-      float fl=fract((hkPos.y-7.85)/2.76);
-      float underSlab=exp(-max(1.-fl,0.)*6.5);
-      float sillRun=exp(-max(fl-.38,0.)*9.)*step(.38,fl);
-      float rustTop=smoothstep(22.,38.,hkPos.y)*smoothstep(-5.,-17.,hkPos.z)*smoothstep(.50,.82,tsV(q*1.1+4.));
-      // Subtle plaster horizontal expansion score lines on lower party wall (y < 4.35)
-      float joint=step(hkPos.y,4.35)*tsLine(abs(fract(hkPos.y/1.10)-.5)*1.10,.015,fw)*.25;
-      ${HOLD}
-      vec3 c=diffuseColor.rgb*(.90+.16*g1+.08*(g2-.5)+.09*(g3-.5));
-      c*=1.-${runStr.toFixed(2)}*streak*(.45+.55*max(underSlab,sillRun))-joint;
-      c=mix(c,c*vec3(.78,.56,.36),rustTop*.52);
-      outgoingLight=c*lum0;
-    `);
-  }
-
-  // 3c. Doubleset small vertical beige-grey ceramic mosaic tiles (~55x115 mm) + soot runs (04.jpg, 39.jpg!)
-  shade(doublesetWall,"doubleset-tiles",`
-    vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);float fw=tsFw(q),near=1.-smoothstep(.003,.022,fw);
-    vec2 S=vec2(.055,.115),g=q/S,id=floor(g),f=fract(g),d=min(f,1.-f)*S;
-    float h=tsH(id);
-    float grout=tsLine(min(d.x,d.y),.006,fw)*near;
-    float seam=tsLine(abs(fract((hkPos.y-4.35)/2.92)-.5)*2.92,.024,fw);
-    float r1=tsV(vec2(q.x*3.4,1.7)),r2=tsV(vec2(q.x*13.,hkPos.y*.38));
-    float grime=smoothstep(.38,.80,r1*.55+r2*.45);
-    float underSill=exp(-max(fract((hkPos.y-4.35)/2.92)-.36,0.)*7.)*step(.36,fract((hkPos.y-4.35)/2.92));
-    ${HOLD}
-    vec3 c=diffuseColor.rgb*(.86+.20*h*near+.14*(tsV(q*.9)-.5));
-    c*=1.-.38*grout-.35*seam;
-    c*=1.-.34*grime*(.42+.58*underSill);
-    outgoingLight=c*lum0;
-  `);
-
-  // 3d. Doubleset Twin Teal-Blue Ceramic Tiled Columns with weathered patched tiles (04.jpg!)
-  shade(doublesetTeal,"doubleset-teal",`
-    vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);float fw=tsFw(q),near=1.-smoothstep(.003,.022,fw);
-    vec2 S=vec2(.095,.145),g=q/S,id=floor(g),f=fract(g),d=min(f,1.-f)*S;
-    float h=tsH(id),grout=tsLine(min(d.x,d.y),.007,fw)*near;
-    float patch1=step(.88,tsH(floor(q/vec2(.48,.62))+9.));
-    float rain=smoothstep(.45,.82,tsV(vec2(q.x*4.5,hkPos.y*.4)));
-    ${HOLD}
-    vec3 c=diffuseColor.rgb*(.88+.22*h*near);
-    c=mix(c,vec3(.24,.44,.58),patch1*.55);
-    c*=1.-.32*grout-.24*rain;
-    outgoingLight=c*lum0;
-  `);
+  // 3d. Siu Hing upper alternating dusty-pink, cool grey & pale bands + eyebrow trim
+  aged(siuPink,"plaster",{broad:.16,patch:.20,runs:.88,mould:.26,foot:.22});
+  aged(siuGrey,"plaster",{broad:.16,patch:.18,runs:.90,mould:.28,foot:.22});
+  aged(siuPale,"plaster",{broad:.16,patch:.20,runs:.92,mould:.26,foot:.36});
+  aged(siuTrim,"concrete",{broad:.14,patch:.12,runs:.78,mould:.24,top:.58});
 
   // 3e. Varied Kowloon Tong Lau stucco & plaster weathering (227, 225, 223, 221, 228, 226)
-  for(const [m,key,grimeStr,peelStr] of [
-    [plantGrey,"plant-stucco",.46,.18],
-    [tongWeathered,"tong225-stucco",.56,.34],
-    [tongPink,"tong223-stucco",.48,.28],
-    [tongMint,"tong221-stucco",.44,.24],
-    [tong226,"tong228-stucco",.48,.26],
-    [tongEastGreen,"tong226-stucco",.46,.24],
-    [darkConcrete,"dark-conc",.34,.10],
-    [roofPent,"roof-pent",.36,.12],
-    [roofGreenPent,"roof-green",.32,.10],
-  ]){
-    shade(m,key,`
-      vec2 q=vec2(hkPos.x+hkPos.z,hkPos.y);float fw=tsFw(q),near=1.-smoothstep(.005,.03,fw);
-      float g1=tsV(q*1.6),g2=tsV(q*7.5),g3=tsV(q*32.)*near;
-      float r1=tsV(vec2(q.x*4.4,3.1)),r2=tsV(vec2(q.x*15.,hkPos.y*.36));
-      float streak=smoothstep(.40,.78,r1*.55+r2*.45);
-      float fl=fract((hkPos.y-4.2)/3.15);
-      float ledge=exp(-max(1.-fl,0.)*5.5);
-      float peel=smoothstep(.64,.72,tsV(q*1.3+5.)*.6+tsV(q*4.5)*.4)*${peelStr.toFixed(2)};
-      float joint=step(hkPos.y,4.3)*tsLine(abs(fract(hkPos.y/1.1)-.5)*1.1,.014,fw)*.22;
-      ${HOLD}
-      vec3 c=diffuseColor.rgb*(.86+.20*g1+.10*(g2-.5)+.08*(g3-.5));
-      c=mix(c,c*.74,peel);
-      c*=1.-${grimeStr.toFixed(2)}*streak*(.45+.55*ledge)-joint;
-      outgoingLight=c*lum0;
-    `);
-  }
+  aged(plantGrey,"plaster",{broad:.18,patch:.22,runs:.90,mould:.30,foot:.40});
+  aged(tongWeathered,"plaster",{broad:.22,patch:.26,runs:.96,mould:.40,peel:.24,under:"#68625a",foot:.45});
+  aged(tongPink,"plaster",{broad:.20,patch:.24,runs:.92,mould:.34,peel:.20,under:"#887c74",foot:.42});
+  aged(tongMint,"plaster",{broad:.18,patch:.22,runs:.88,mould:.30,peel:.16,under:"#7d867e",foot:.40});
+  aged(tong226,"plaster",{broad:.20,patch:.24,runs:.92,mould:.34,foot:.42});
+  aged(tongEastGreen,"plaster",{broad:.18,patch:.22,runs:.88,mould:.30,foot:.40});
+  aged(darkConcrete,"concrete",{broad:.16,runs:.72,mould:.26,foot:.42,top:.52});
+  aged(roofPent,"concrete",{broad:.16,patch:.16,runs:.78,mould:.32,top:.62});
+  aged(roofGreenPent,"plaster",{broad:.16,patch:.14,runs:.74,mould:.28,top:.58});
 
-  // Rooftop tar/concrete weathering, metallic parts & stall canopies
+  // 3f. Rooftop tar/concrete weathering, metallic parts & shaded shop interiors
   shade(roofDeck,"roof-deck",`
     vec2 q=hkPos.xz;float a=tsV(q*.45),b=tsV(q*2.6),puddle=smoothstep(.58,.82,tsV(q*.28+4.));
     vec2 j=abs(fract(q/2.4)-.5)*2.4;float seam=tsLine(min(j.x,j.y),.018,tsFw(q));
     outgoingLight*=(.82+.28*a+.10*(b-.5))*(1.-.22*puddle)*(1.-.28*seam);
   `);
+  aged(roofDeck,"concrete",{broad:.16,top:.68,mould:.34,runs:0,foot:0});
+
   shade(stallBurgundy,"stall-roof",`
     vec2 q=hkPos.xz;float wear=tsV(q*3.2)*.14+tsV(q*14.)*.06;
     outgoingLight*=.90+wear;
@@ -240,30 +203,37 @@ window.templeStreetMaterials=(kit,ctx)=>{
     float grime=smoothstep(.45,.82,tsV(q*4.2));
     outgoingLight*=.96-.24*grime;
   `);
-  shade(shopBrightWall,"shop-wall-b",`outgoingLight*=.94+.10*tsV(hkPos.xy*3.+hkPos.z*2.);`);
+
+  // Shop interior walls & checkered floor: realistic covered-recess dusk shade via HK_PROPS.weather "shade"!
+  shade(shopBrightWall,"shop-wall-b",`outgoingLight*=.92+.10*tsV(hkPos.xy*3.+hkPos.z*2.);`);
+  aged(shopBrightWall,"shade");
   shade(shopFloor,"shop-floor",`
     vec2 q=hkPos.xz/0.38,f=fract(q),d=min(f,1.-f)*0.38;
     float chk=mod(floor(q.x)+floor(q.y),2.);
-    outgoingLight*=(.84+.24*chk)*(1.-.28*tsLine(min(d.x,d.y),.006,tsFw(hkPos.xz)));
+    outgoingLight*=(.72+.36*chk)*(1.-.30*tsLine(min(d.x,d.y),.006,tsFw(hkPos.xz)));
   `);
+  aged(shopFloor,"shade");
+
   shade(laneConc,"lane-conc",`
     vec2 w=hkPos.xz;float fw=tsFw(w);
     vec2 j=abs(fract(w/2.2)-.5)*2.2;
     float seam=tsLine(min(j.x,j.y),.014,fw);
     outgoingLight*=(.84+.22*tsV(w*.7)+.08*tsV(w*5.))*(1.-.28*seam);
   `);
+  aged(laneConc,"concrete",{broad:.12,top:.45,runs:0,foot:0});
+
   shade(kerbGrey,"kerb-granite",`
     vec2 q=hkPos.xz;float fw=tsFw(q),near=1.-smoothstep(.003,.02,fw);
     float j=abs(fract((q.x+q.y)/.90)-.5)*.90;
     float dirt=exp(-max(hkPos.y+.02,0.)*6.)*.26;
     outgoingLight*=(.82+.18*tsH(vec2(floor((q.x+q.y)/.90),2.))+.12*near*(tsH(floor(q*140.))-.5))*(1.-.42*tsLine(.45-j,.012,fw))-dirt*.2;
   `);
-  // Brushed stainless steel for food stall counters & hoods via HK_PROPS.street!
-  street.steel(stainless,{tint:[0.62,0.63,0.64],blur:0.10,wave:0.03,grain:0.50,key:"ts-stall-steel"});
+  // Darker brushed kitchen stainless steel for food stall counters & hoods via HK_PROPS.street!
+  street.steel(stainless,{tint:[0.45,0.47,0.49],blur:0.12,wave:0.04,grain:0.65,key:"ts-stall-steel"});
 
   // --------------------------------------------------------------------------
-  // 4. WEATHERED HERRINGBONE BRICK CARRIAGEWAY, TERRACOTTA SIDEWALK & JORDAN RD
-  //    PLUS SMOOTH PERIMETER ALPHA-FEATHERED & MAP-BLENDED STREET APRONS
+  // 4. WEATHERED HERRINGBONE BRICK CARRIAGEWAY, TERRACOTTA SIDEWALK & FULL
+  //    JORDAN ROAD CONCRETE CARRIAGEWAY WITH EXPANSION JOINTS, PATCHES & FADE!
   // --------------------------------------------------------------------------
   const HERRINGBONE_BODY=`
     vec2 w=hkPos.xz;float fw=tsFw(w),near=1.-smoothstep(.004,.032,fw);
@@ -295,7 +265,7 @@ window.templeStreetMaterials=(kit,ctx)=>{
     float gum=step(.984,tsH(floor(w*6.5)))*(1.-smoothstep(.018,.042,length(fract(w*6.5)-.5)/6.5))*near;
     c=mix(c,vec3(.24,.23,.22),gum*.55);
     ${HOLD}
-    outgoingLight=c*lum0*1.16;
+    outgoingLight=c*lum0*1.32;
     if(tsNight>.5)outgoingLight+=c*vec3(1.15,.82,.50)*.34;
   `;
 
@@ -313,63 +283,90 @@ window.templeStreetMaterials=(kit,ctx)=>{
     float gum=step(.982,tsH(floor(w*6.0)))*(1.-smoothstep(.018,.040,length(fract(w*6.0)-.5)/6.0))*near;
     c=mix(c,vec3(.25,.24,.22),gum*.55);
     ${HOLD}
-    outgoingLight=c*lum0*1.12;
+    outgoingLight=c*lum0*1.20;
     if(tsNight>.5)outgoingLight+=c*vec3(.95,.70,.44)*.24;
   `;
 
+  // Authentic Hong Kong Jordan Road jointed warm sandy-grey weathered concrete slabs (04.jpg #c1bcad, chroma ~8!):
+  // 4.8 m x 3.5 m slabs, crisp dark bituminous expansion joints, west-lane dark asphalt repair patch,
+  // tyre tracks, fine micro-aggregate & kerbside gutter darkening!
   const JORDAN_ROAD_BODY=`
     vec2 w=hkPos.xz;float fw=tsFw(w),near=1.-smoothstep(.004,.028,fw);
-    vec2 S=vec2(4.6,3.4),g=vec2(w.x/S.x+.25,(w.y-4.36)/S.y),r=abs(fract(g+.5)-.5)*S;
-    float n1=tsV(w*.45),n2=tsV(w*2.1+6.),h=tsH(floor(g));
-    vec3 c=vec3(.195,.192,.184)*(.80+.28*n1+.12*n2)*(.92+.14*h);
-    c*=1.-.54*tsLine(min(r.x,r.y),.024,fw);
-    float patchA=smoothstep(.52,.80,tsV(w*vec2(.16,.38)+2.5))*step(.62,tsH(floor(w/vec2(7.5,3.2))+4.));
-    c=mix(c,vec3(.095,.094,.092)*(.88+.22*n2),patchA*.68);
-    float lane=abs(fract((w.y-4.36)/3.4)-.5);
-    c*=1.-.18*smoothstep(.15,.0,abs(lane-.20))-.16*smoothstep(.12,.0,lane)*n2;
-    c*=1.-.38*exp(-max(w.y-4.36,0.)*3.6);
-    float crack=abs(tsV(w*vec2(.9,1.1)+tsV(w*3.)*.32)-.5);
-    c*=1.-.30*(1.-smoothstep(.0,.007+fw*.3,crack))*near*step(.45,tsV(w*.35+20.));
-    c*=1.+near*.22*(tsH(floor(w*160.))-.5);
+    vec2 S=vec2(4.8,3.5),g=vec2((w.x+1.2)/S.x,(w.y-4.36)/S.y),r=abs(fract(g+.5)-.5)*S;
+    float n1=tsV(w*.38),n2=tsV(w*1.9+6.),h=tsH(floor(g));
+    vec3 c=vec3(.288,.272,.232)*(.82+.26*n1+.12*n2)*(.92+.14*h);
+    // Crisp dark bituminous concrete expansion joints (分縫 — 04.jpg!)
+    c*=1.-.70*tsLine(min(r.x,r.y),.030,fw);
+    // Authentic dark tarmac/asphalt repair patches (including prominent west-lane patch in 04.jpg foreground-left!)
+    float westPatch=smoothstep(-1.5,-3.2,w.x)*smoothstep(6.2,7.4,w.y)*smoothstep(14.8,13.0,w.y)*smoothstep(.36,.62,tsV(w*.32+1.2));
+    float patchA=smoothstep(.54,.78,tsV(w*vec2(.16,.34)+2.5))*step(.64,tsH(floor(w/vec2(7.8,3.5))+4.));
+    c=mix(c,vec3(.096,.094,.088)*(.86+.24*n2),clamp(westPatch*.78+patchA*.64,0.,.82));
+    // Wheel tracks & oil wear along eastbound/westbound Jordan Road lanes
+    float lane=abs(fract((w.y-4.36)/3.5)-.5);
+    c*=1.-.18*smoothstep(.16,.0,abs(lane-.21))-.16*smoothstep(.12,.0,lane)*n2;
+    c*=1.-.36*exp(-max(w.y-4.36,0.)*3.4);
+    float crack=abs(tsV(w*vec2(.85,1.05)+tsV(w*3.)*.32)-.5);
+    c*=1.-.32*(1.-smoothstep(.0,.008+fw*.3,crack))*near*step(.44,tsV(w*.32+20.));
+    c*=1.+near*.22*(tsH(floor(w*150.))-.5);
     ${HOLD}
-    outgoingLight=c*lum0*1.02;
-    if(tsNight>.5)outgoingLight+=c*vec3(.78,.64,.46)*.36;
+    outgoingLight=c*lum0*1.12;
+    if(tsNight>.5)outgoingLight+=c*vec3(.78,.64,.46)*.34;
   `;
 
   shade(redBrick,"brick-road",HERRINGBONE_BODY);
   shade(walkBrick,"brick-walk",SIDEWALK_BODY);
-  shade(jordanConc,"jordan-road",JORDAN_ROAD_BODY);
+  // In map view (atlas), gently soften Jordan Road concrete E/W ends toward dark map asphalt so lateral wings blend seamlessly!
+  const MAP_EW_BLEND=atlas?`
+    float ewFade=max(smoothstep(-14.6,-17.4,hkPos.x),smoothstep(17.4,20.2,hkPos.x));
+    outgoingLight=mix(outgoingLight,vec3(.026,.044,.054),ewFade*.62);
+  `:"";
+  shade(jordanConc,"jordan-road",JORDAN_ROAD_BODY+MAP_EW_BLEND);
 
-  // Smooth perimeter feathered boundary paving (eliminates blue sky floor voids & feathers cleanly into map!)
-  const zSouthMax=atlas?7.8:10.4;
+  // Full Jordan Road south extension in viewer (so "對面" camera at z=27 stands on real concrete Jordan Road!),
+  // then seamlessly feathered out into empty ground / dark map asphalt!
+  const zSolidEnd=atlas?14.5:24.8;
+  const zSouthMax=atlas?21.5:33.0;
   const zNorthMin=atlas?-32.4:-35.0;
-  const xWestMin=atlas?-20.2:-24.0;
-  const xEastMax=atlas?23.2:26.0;
+  const xSolidW=atlas?-17.4:-20.0;
+  const xSolidE=atlas?20.2:20.8;
+  const xWestMin=atlas?-23.8:-28.5;
+  const xEastMax=atlas?26.6:30.0;
+
+  // Viewer-only solid opaque Jordan Road continuation (z = 14.50 .. 24.80 m, seamlessly butts against core slab at 14.50!)
+  if(!atlas){
+    const extLen=zSolidEnd-14.50;
+    const extMesh=new T.Mesh(new T.BoxGeometry(40.80,0.14,extLen),jordanConc);
+    extMesh.position.set(0.40,-0.07,14.50+extLen*0.5);
+    extMesh.receiveShadow=true;
+    extMesh.name="studio_only_road_extension";
+    ground.add(extMesh);
+  }
 
   const EDGE_FN=`
     float tsPerimAlpha(vec3 p){
-      float aW=smoothstep((${xWestMin.toFixed(1)}),(${(xWestMin+3.2).toFixed(1)}),p.x);
-      float aE=1.-smoothstep(${(xEastMax-3.2).toFixed(1)},${xEastMax.toFixed(1)},p.x);
+      float aW=smoothstep((${xWestMin.toFixed(1)}),(${xSolidW.toFixed(1)}),p.x);
+      float aE=1.-smoothstep(${xSolidE.toFixed(1)},${xEastMax.toFixed(1)},p.x);
       float aN=smoothstep((${zNorthMin.toFixed(1)}),(${(zNorthMin+3.4).toFixed(1)}),p.z);
-      float aS=1.-smoothstep(${(zSouthMax-(atlas?2.8:3.2)).toFixed(1)},${zSouthMax.toFixed(1)},p.z);
+      float aS=1.-smoothstep(${zSolidEnd.toFixed(1)},${zSouthMax.toFixed(1)},p.z);
       return aW*aE*aN*aS;
     }
   `;
   const DUSK_BLEND=atlas?`
     float mEdge=1.-tsPerimAlpha(hkPos);
-    outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),clamp(mEdge*1.55+.34*smoothstep(4.4,6.5,hkPos.z),0.,1.)*.98);
+    outgoingLight=mix(outgoingLight,vec3(.014,.032,.041),clamp(mEdge*1.45+.28*smoothstep(13.5,19.5,hkPos.z),0.,1.)*.98);
   `:"";
 
   function makeFadeMat(baseHex,key,body){
     const m=new T.MeshStandardMaterial({
-      color:baseHex,roughness:.94,metalness:0,transparent:true,depthWrite:false
+      color:baseHex,roughness:.94,metalness:0,transparent:true,depthWrite:false,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
     });
     m.userData.quiet="studio_only_road_extension";
     shade(m,key,body+DUSK_BLEND+`diffuseColor.a*=tsPerimAlpha(hkPos);`,EDGE_FN);
     return m;
   }
 
-  const fadeRoadMat=makeFadeMat(0x6e706e,"fade-jordan",JORDAN_ROAD_BODY);
+  const fadeRoadMat=makeFadeMat(0x848580,"fade-jordan",JORDAN_ROAD_BODY);
   const fadeBrickMat=makeFadeMat(0x865045,"fade-brick-n",HERRINGBONE_BODY);
   const fadeWalkMat=makeFadeMat(0x8e594d,"fade-walk",SIDEWALK_BODY);
 
@@ -381,17 +378,24 @@ window.templeStreetMaterials=(kit,ctx)=>{
     ground.add(mesh);
   }
 
-  // South Jordan Road feathered concrete apron
-  const roadLen=zSouthMax-4.36;
-  addApron(fadeRoadMat,xEastMax-xWestMin,roadLen,(xWestMin+xEastMax)*0.5,0.002,4.36+roadLen*0.5);
-  // North Temple Street & outer perimeter feathered aprons (NO sky floor void at 61°/331°/106°/286°!)
+  // South Jordan Road feathered concrete fade beyond solid carriageway (z = zSolidEnd .. zSouthMax)
+  const southFadeLen=zSouthMax-zSolidEnd;
+  addApron(fadeRoadMat,xEastMax-xWestMin,southFadeLen,(xWestMin+xEastMax)*0.5,0.001,zSolidEnd+southFadeLen*0.5);
+  // West & East Jordan Road lateral feathered concrete wings beside solid carriageway (z = 4.36 .. zSolidEnd)
+  const westWingW=xSolidW-xWestMin;
+  if(westWingW>0.2) addApron(fadeRoadMat,westWingW,zSolidEnd-4.36,xWestMin+westWingW*0.5,0.001,4.36+(zSolidEnd-4.36)*0.5);
+  const eastWingW=xEastMax-xSolidE;
+  if(eastWingW>0.2) addApron(fadeRoadMat,eastWingW,zSolidEnd-4.36,xSolidE+eastWingW*0.5,0.001,4.36+(zSolidEnd-4.36)*0.5);
+
+  // North Temple Street & outer perimeter feathered aprons (NO sky floor void on +X/-X/-Z!)
   const northLen=-29.20-zNorthMin;
   addApron(fadeBrickMat,8.90,northLen,-0.80,0.002,-29.20-northLen*0.5);
   addApron(fadeWalkMat,4.00,northLen,-7.25,0.141,-29.20-northLen*0.5);
   addApron(fadeWalkMat,3.00,northLen, 5.15,0.141,-29.20-northLen*0.5);
   // Outer west & east concrete boundary aprons skirting outer party walls smoothly
-  addApron(fadeRoadMat,-17.1-xWestMin,34.0-zNorthMin-29.2+34.0,(xWestMin-17.1)*0.5,0.001,-13.5);
-  addApron(fadeRoadMat,xEastMax-20.1,34.0-zNorthMin-29.2+34.0,(20.1+xEastMax)*0.5,0.001,-13.5);
+  const sideLen=4.36-zNorthMin;
+  addApron(fadeRoadMat,-19.8-xWestMin,sideLen,(xWestMin-19.8)*0.5,0.001,zNorthMin+sideLen*0.5);
+  addApron(fadeRoadMat,xEastMax-22.2,sideLen,(22.2+xEastMax)*0.5,0.001,zNorthMin+sideLen*0.5);
   // North outer boundary concrete aprons behind 221 & 226
   addApron(fadeRoadMat,12.0,northLen,-14.0,0.001,-29.20-northLen*0.5);
   addApron(fadeRoadMat,15.0,northLen, 14.0,0.001,-29.20-northLen*0.5);
@@ -401,5 +405,10 @@ window.templeStreetMaterials=(kit,ctx)=>{
   const eastW=xEastMax-20.40;
   if(eastW>0.2) addApron(fadeWalkMat,eastW,2.86,20.40+eastW*0.5,0.141,2.92);
 
-  return {street,night,shade,NOISE,HOLD};
+  function finish(root){
+    rooms.finish(root);
+    aged.finish(root);
+  }
+
+  return {street,clad,aged,rooms,finish,night,shade,NOISE,HOLD};
 };

@@ -111,10 +111,11 @@ window.templeStreetBuildings=(kit,ctx,mats,helpers)=>{
     const h=(isSplit?0.58:0.38)*scale;
     const d=(isSplit?0.34:0.46)*scale;
     const tone=0.78+0.24*r();
-    // Weathered off-white sheet-metal outer casing
-    eInst(e,acWhite,u,y+h*0.5,tBase+d*0.5,w,h,d,tone);
-    // Detailed circular-fan / louvre front grille plate (NEVER a plain black block!)
-    eInst(e,isSplit?acSplitFrontMat:acWinFrontMat,u,y+h*0.5,tBase+d+0.012,w*0.96,h*0.94,0.022,tone);
+    // Weathered off-white sheet-metal outer casing recessed 32 mm behind grille front -> ZERO z-fighting!
+    const bodyD=Math.max(0.16,d-0.034);
+    eInst(e,acWhite,u,y+h*0.5,tBase+bodyD*0.5,w,h,bodyD,tone);
+    // Detailed circular-fan / louvre front grille plate cleanly proud of casing (gap >= 34 mm!)
+    eInst(e,isSplit?acSplitFrontMat:acWinFrontMat,u,y+h*0.5,tBase+d-0.011,w*0.96,h*0.94,0.022,tone);
     // Galvanized angle-iron L-support brackets & diagonal bracing struts
     for(const du of [-w*0.36,w*0.36]){
       eInst(e,galvSteel,u+du,y-0.02,tBase+d*0.50,0.036,0.040,d+0.08,0.88);
@@ -158,18 +159,7 @@ window.templeStreetBuildings=(kit,ctx,mats,helpers)=>{
       eInst(e,frameMat,mu,yBot+winH*0.5,frameT,major?0.052:0.028,winH-0.06,major?0.068:0.046);
     }
 
-    // Varied interior curtains/blinds/dark rooms seated behind glass
-    for(let c=0;c<cols;c++){
-      const cu=u0+(c+0.5)*(span/cols);
-      const cw=(span/cols)*0.86;
-      const h=((seed*23+c*13)%10);
-      if(h<5){
-        const dropH=winH*(0.45+0.42*(h/4));
-        eInst(e,curtainMat,cu,yBot+winH-dropH*0.5-0.04,-recess-0.05,cw,dropH,0.03,0.72+0.35*(h/5));
-      }else if(h<8){
-        eInst(e,darkIntMat,cu,yBot+winH*0.5,-recess-0.06,cw,winH-0.08,0.03,0.85+0.25*r());
-      }
-    }
+    // (Interior curtains, blinds & room depth now rendered in 3D parallax via HK_PROPS.rooms!)
 
     // Corrugated sheet-metal rain canopies projecting above 223 & 225 Tong Lau windows (41.jpg, 30.jpg!)
     if(canopy){
@@ -241,37 +231,37 @@ window.templeStreetBuildings=(kit,ctx,mats,helpers)=>{
     placeAC(eSiuW,0.4,3.62,-0.16,true,1.15);
     placeAC(eSiuW,0.4,4.22,-0.16,true,1.10);
 
-    // Above 中國移動 & 永隆藥房 on Jordan Rd (45.jpg — twin prominent circular-fan split condensers!)
-    for(const [u,y,sc] of [[-1.6,3.65,1.15],[1.6,3.70,1.22],[3.15,3.70,1.22],[4.6,3.70,1.05]]){
+    // Above 中國移動 & tall 永隆藥房 on Jordan Rd (45.jpg — twin big split condensers right above tall blue Wing Lung fascia at y=4.62!)
+    for(const [u,y,sc] of [[-1.3,3.64,1.14],[0.4,3.64,1.12],[2.35,4.62,1.26],[3.95,4.62,1.26]]){
       placeAC(eSiuS,u,y,-0.12,true,sc);
     }
 
-    // 2b. Curved SW corner window ACs on 1/F..13/F (exact 12 upper curved floors!)
+    // 2b. Curved SW corner window ACs on 1/F..13/F (38 mm body + proud grille -> zero flicker!)
     {
       const ang=pi*0.84;
-      const ax=cx+(R+0.20)*Math.cos(ang),az=cz+(R+0.20)*Math.sin(ang);
-      addInst(body,unitBox,acWhite,ax,gfH+2.42,az,0.56,0.36,0.42,-ang+pi*0.5,0,0,0.88);
-      addInst(body,unitBox,acWinFrontMat,ax+Math.cos(ang)*0.22,gfH+2.42,az+Math.sin(ang)*0.22,0.52,0.34,0.03,-ang+pi*0.5);
+      const ax=cx+(R+0.18)*Math.cos(ang),az=cz+(R+0.18)*Math.sin(ang);
+      addInst(body,unitBox,acWhite,ax,gfH+2.42,az,0.56,0.36,0.36,-ang+pi*0.5,0,0,0.88);
+      addInst(body,unitBox,acWinFrontMat,ax+Math.cos(ang)*0.215,gfH+2.42,az+Math.sin(ang)*0.215,0.52,0.34,0.03,-ang+pi*0.5);
     }
     for(let f=0;f<upperFloors;f++){
       const yf=gfH+f1H+f*flH;
       for(const ang of [pi*0.56,pi*0.72,pi*0.92]){
         if(((f*7+Math.round(ang*10))%3)===0){
-          const ax=cx+(R+0.12)*Math.cos(ang),az=cz+(R+0.12)*Math.sin(ang);
+          const ax=cx+(R+0.10)*Math.cos(ang),az=cz+(R+0.10)*Math.sin(ang);
           const ay=yf+1.16+(f%2)*1.02;
-          addInst(body,unitBox,acWhite,ax,ay,az,0.54,0.36,0.42,-ang+pi*0.5,0,0,0.78+0.2*r());
-          addInst(body,unitBox,acWinFrontMat,ax+Math.cos(ang)*0.21,ay,az+Math.sin(ang)*0.21,0.50,0.32,0.03,-ang+pi*0.5);
+          addInst(body,unitBox,acWhite,ax,ay,az,0.54,0.36,0.36,-ang+pi*0.5,0,0,0.78+0.2*r());
+          addInst(body,unitBox,acWinFrontMat,ax+Math.cos(ang)*0.215,ay,az+Math.sin(ang)*0.215,0.50,0.32,0.03,-ang+pi*0.5);
         }
       }
     }
 
-    // 2c. Exterior vertical drainage downpipes strictly on SOLID piers between windows
+    // 2c. Exterior vertical drainage downpipes strictly on SOLID piers (offset to t=0.12 -> zero spandrel flicker!)
     for(const u of [-7.55,-4.40,-1.00,2.20,5.30]){
-      const p=eSiuW.pt(u,totH*0.5+2.1,0.09);
+      const p=eSiuW.pt(u,totH*0.5+2.1,0.12);
       addInst(body,unitCyl,pipeGrey,p[0],p[1],p[2],0.085,totH-4.2,0.085);
     }
     for(const u of [-5.15,-1.75,0.82,5.15]){
-      const p=eSiuS.pt(u,totH*0.5+2.1,0.09);
+      const p=eSiuS.pt(u,totH*0.5+2.1,0.12);
       addInst(body,unitCyl,pipeGrey,p[0],p[1],p[2],0.085,totH-4.2,0.085);
     }
 
@@ -322,8 +312,8 @@ window.templeStreetBuildings=(kit,ctx,mats,helpers)=>{
       const uAC=eTowW.w*0.5-1.10;
       placeAC(eTowW,uAC,yf+0.30,0.08,true,1.16);
       placeAC(eTowW,uAC,yf+1.22,0.08,true,1.08);
-      eInst(eTowW,darkSteel,uAC-1.25,yf+1.55,0.03,0.68,0.82,0.08);
-      eInst(eTowW,acWinFrontMat,uAC-1.25,yf+1.55,0.05,0.56,0.70,0.04);
+      eInst(eTowW,darkSteel,uAC-1.25,yf+1.55,0.02,0.68,0.82,0.06);
+      eInst(eTowW,acWinFrontMat,uAC-1.25,yf+1.55,0.085,0.56,0.70,0.03);
       eInst(eTowW,rustySteel,uAC,yf+0.22,0.42,1.55,0.05,0.76,0.86);
       if(f%2===1){
         eInst(eTowW,galvSteel,uAC,yf+0.68,0.78,1.55,0.04,0.04,0.85);

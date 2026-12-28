@@ -140,6 +140,7 @@ window.buildScienceMuseum=function buildScienceMuseum(detail){
     window.scienceMuseumPiazza?.(L);
     window.scienceMuseumPlanting?.(L);
     flush();
+    L.aged?.finish(root);
     setNight=on=>mats.setNight(on);
   }else{
     buildDistant();
@@ -169,12 +170,12 @@ window.buildScienceMuseum=function buildScienceMuseum(detail){
       darkGranite:mat(0x433e3a,.78,.04),
       chrome:mat(0xdde4e9,.20,.65),
       silverPaint:mat(0xd0d6da,.42,.26),
-      portalGlass:mat(0x2d4852,.18,.26,{transparent:true,opacity:.76}),
+      portalGlass:mat(0x142622,.12,.30,{transparent:true,opacity:.88}),
       lobbyGlass:mat(0x3a5c68,.20,.20),
       skylightGlass:mat(0x52788c,.22,.20),
       upperPave:mat(0x7d7670,.90,.02),
-      forecourtPave:mat(0x8e4e3d,.90,.02),
-      piazzaBrick:mat(0xb86d52,.82,.02),
+      forecourtPave:mat(0x7c544e,.90,.02),
+      piazzaBrick:mat(0x8a6358,.82,.02),
       graniteStep:mat(0xa8a7a1,.86,.02),
       whiteTile:mat(0xdcd6cc,.78,.02),
       podiumShadow:mat(0x283238,.94,.01),
@@ -303,21 +304,22 @@ window.buildScienceMuseum=function buildScienceMuseum(detail){
     box(ground,M.forecourtPave,56.5,-.04,14.0,25.0,.08,68.0);
     box(ground,M.mapApron,8.0,-.08,18.0,114.0,.14,88.0);
 
-    // Distant perimeter Banyans (HK_PROPS.tree) + wide thin Phoenix Tree + tall pale Paperbarks + avenue trees
+    // Distant perimeter Banyans (HK_PROPS.tree) + wide domed 22 m Phoenix Tree + tall HK_PROPS.grove Paperbarks + avenue trees
     const P=window.HK_PROPS;
     for(const [tx,ty,tz,h,sp,sd] of [[68.2,0,49.5,13.2,14.0,63],[69.5,0,22.5,12.6,13.2,79]]){
       const tr=P.tree({species:"banyan",height:h,spread:sp,seed:sd},"map");
       tr.position.set(tx,ty,tz);trees.add(tr);
     }
     const crownGeo=new T.IcosahedronGeometry(1,0);
-    // Wide thin umbrella Phoenix Tree in SW Forecourt
-    cyl(trees,M.bark,60.2,2.2,5.5,.26,3.8,.16,6,[0,0,.22]);
-    emit(trees,M.limeFoliage,crownGeo,60.1,5.8,5.5,7.4,1.3,7.4,60);
-    // Tall pale-bark Paperbarks surrounding the open Lower Piazza
-    for(const [tx,tz,h,r] of [[48.0,22.8,18.6,4.6],[52.4,22.4,19.0,4.8],[61.6,33.8,20.0,5.0],[61.6,40.6,19.6,4.8],[55.2,49.4,19.0,4.8]]){
-      cyl(trees,M.paleBark,tx,h*.36,tz,.28,h*.72,.14,6);
-      emit(trees,M.foliage,crownGeo,tx,h*.72,tz,r,r*.82,r,tx);
+    // Wide, tall domed 22.2 m (2.4x planter diameter) Phoenix Tree with strongly curved trunk in SW Forecourt
+    cyl(trees,M.bark,59.7,2.6,5.8,.30,4.8,.20,6,[.14,0,.34]);
+    emit(trees,M.limeFoliage,crownGeo,59.9,9.0,5.6,11.0,4.0,11.0,60);
+    // Tall pale-bark Paperbarks surrounding the open Lower Piazza via HK_PROPS.grove("map")
+    const gMap=P.grove({group:trees,seed:"science-museum-pb"},"map");
+    for(const [tx,tz,h,sp,sd] of [[48.0,22.8,18.6,8.8,11],[52.4,22.4,19.0,9.0,33],[61.6,33.8,20.0,9.8,77],[61.6,40.6,19.6,9.6,88],[55.2,49.4,19.0,9.4,121]]){
+      gMap.tree(tx,0,tz,h,{kind:"paperbark",spread:sp,tint:[.92,1.02,.84],seed:sd});
     }
+    gMap.plant("science-museum-pb");
     for(const [tx,ty,tz,h,r] of [
       [-11.5,Y1+1.2,42.6,8.8,3.8],
       [-43.5,.5,-22.8,12.4,3.6],[-36.2,.5,-22.8,13.0,3.8],[-28.8,.5,-22.8,12.6,3.6],

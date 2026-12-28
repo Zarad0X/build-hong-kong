@@ -114,105 +114,132 @@ window.scienceMuseumPlanting=L=>{
   }
 
   // ---- 2A. SW FORECOURT ICONIC PHOENIX TREE (Delonix regia, 06.jpg & 12.jpg!) ----
-  // Dramatic gnarled S-curved dark trunk + wide spreading dark boughs clearly visible beneath & through a
-  // VERY WIDE (~16 m), VERY THIN (~1.0 m), AIRY, LIGHT-FILTERING lacy yellow-green umbrella canopy!
-  // (ZERO solid opaque green pancake disc!)
+  // Strongly S-curved gnarled trunk (sweeping (-X, -Z) so its dramatic bend reads clearly from 06.jpg, 12.jpg & SW views!)
+  // + 3 gnarled organically crooked spreading primary boughs with staggered natural forks (ZERO straight umbrella spokes!)
+  // + grand ~22 m wide (2.4x planter diameter!) x ~13.8 m tall billowing vaulted dome with HIGH clear underside (>= 5.4 m!)
+  // so white-tile circular bench & stainless "香港科學館 / 香港歷史博物館" sign ring are 100% unobstructed in 06.jpg & 12.jpg!
   {
     const FX=60.5,FZ=5.5,FY=0.44;
-    const darkBark=[.30,.25,.20];
-    // Sculpted gnarled S-curved dark trunk rising gracefully out of circular white-tile bench planter (06.jpg, 12.jpg!)
-    const trunk=quadBez(V(FX+.24,FY-.14,FZ-.12),V(FX-1.08,FY+1.82,FZ+.44),V(FX-.45,FY+3.38,FZ+.14),12);
-    k.limb(trunk,.31,.19,12,darkBark,.85);
-    const fork=trunk[trunk.length-1];
-
-    // Helper: delicate feathery light-filtering pinnate spray (SMALLER 0.72..1.05 m cards for lacy airy foliage!)
-    const addSpray=(p,outDir,sz,lit,tilt=.10)=>{
-      const jit=V(r()-.5,r()-.5,r()-.5);
-      const up=V(outDir.x,tilt,outDir.z).addScaledVector(jit,.42).normalize();
-      const face=V(jit.z*.38,1,jit.x*.38);
-      face.addScaledVector(up,-face.dot(up)).normalize();
-      const normal=V(outDir.x*.24,.96,outDir.z*.24).normalize();
-      k.card(p,face,up,sz,sz*1.04,"pinnate",normal,[1.38*lit,1.46*lit,.42*lit],r);
+    const phoenixBark=[.50,.45,.39]; // Weathered pale grey-brown Phoenix bark (12.jpg & 06.jpg!)
+    const sCurve=(p0,p1,p2,p3,n)=>Array.from({length:n+1},(_,i)=>{
+      const t=i/n,mt=1-t;
+      return V(
+        mt*mt*mt*p0.x+3*mt*mt*t*p1.x+3*mt*t*t*p2.x+t*t*t*p3.x,
+        mt*mt*mt*p0.y+3*mt*mt*t*p1.y+3*mt*t*t*p2.y+t*t*t*p3.y,
+        mt*mt*mt*p0.z+3*mt*mt*t*p1.z+3*mt*t*t*p2.z+t*t*t*p3.z
+      );
+    });
+    // Dramatic 3D S-curved gnarled trunk leaning (-X, -Z) -> perpendicular to 06.jpg, 12.jpg AND [84,10,10]!
+    const trunk=sCurve(
+      V(FX+.45,FY-.14,FZ+.52),
+      V(FX-1.65,FY+1.75,FZ-1.55),
+      V(FX-.75,FY+3.40,FZ-.75),
+      V(FX+.08,FY+4.65,FZ+.02),
+      20
+    );
+    k.limb(trunk,.42,.25,12,phoenixBark,.86);
+    const fork=trunk[trunk.length-1]; // ~[60.58, 5.09, 5.52]
+    const cx=FX,cz=FZ;
+    const R_DOME=9.3;
+    // Wide, airy, flatter spreading Phoenix umbrella (apex 11.6 m, rim 7.65 m, tight tapered underside >= 7.15 m everywhere!)
+    // Matches 06.jpg, 12.jpg & view-lecture.png: ZERO low droopers, ZERO stray detached edge leaves, clear vaulted opening!
+    const domeRoofAt=dist=>11.6-3.95*Math.pow(Math.min(1,dist/R_DOME),1.75);
+    const domeBottomAt=dist=>{
+      const u=Math.min(1,dist/R_DOME);
+      const thick=1.95*(1-.74*Math.pow(u,1.25)); // Smoothly tapers to 0.50 m thin lacy edge at rim -> ZERO dangling edge strays!
+      return Math.max(7.15,domeRoofAt(dist)-thick);
     };
 
-    // 7 asymmetric wide-reaching gnarled dark main boughs sweeping 6.2..8.2 m outward (16 m total umbrella span!)
-    // EVERY spray is tightly anchored directly onto dark secondary/tertiary twigs (ZERO detached floating sky cards!)
-    const primaryLimbs=[
-      [0.12,7.6,1.65],[1.02,6.8,1.95],[1.88,8.0,1.55],[2.78,7.4,1.80],
-      [3.68,6.6,1.90],[4.58,7.8,1.50],[5.45,7.0,1.75],
+    // Helper: fine lacy light-filtering pinnate spray STRICTLY clamped inside [domeBottomAt, domeRoofAt] & dist <= R_DOME (ZERO floating cards!)
+    const addSpray=(p,outDir,sz,lit,tilt=.06)=>{
+      const dist=Math.hypot(p.x-cx,p.z-cz);
+      if(dist>R_DOME-.12)return;
+      const loY=domeBottomAt(dist),hiY=domeRoofAt(dist)+.24;
+      if(p.y<loY||p.y>hiY)return;
+      const jit=V(r()-.5,r()-.5,r()-.5);
+      const up=V(outDir.x,tilt,outDir.z).addScaledVector(jit,.40).normalize();
+      const face=V(outDir.x*.34+jit.z*.38,1.0,outDir.z*.34+jit.x*.38);
+      face.addScaledVector(up,-face.dot(up)).normalize();
+      const normal=V(outDir.x*.36,.93,outDir.z*.36).normalize();
+      const topMix=Math.min(1,Math.max(0,(p.y-7.1)/4.5));
+      const cR=(2.42+2.18*topMix)*lit,cG=(2.04+1.22*topMix)*lit,cB=(1.40+1.32*topMix)*lit;
+      k.card(p,face,up,sz,sz*1.02,"pinnate",normal,[cR,cG,cB],r);
+    };
+
+    // 3 gnarled asymmetric main boughs with organic crooked elbows splitting into staggered forks (ZERO straight umbrella spokes!)
+    // Kept strictly tucked beneath dome roof & <= 7.4 m reach so ZERO dark sticks poke out of the lush spreading umbrella!
+    const mainBoughs=[
+      {ang:0.35,reach:7.2,rise:2.7,bend:.50},
+      {ang:2.42,reach:7.4,rise:3.0,bend:-.46},
+      {ang:4.50,reach:7.0,rise:2.6,bend:.44},
     ];
-    for(const [ang,reach,rise] of primaryLimbs){
-      const ca=Math.cos(ang),sa=Math.sin(ang);
-      const mid=fork.clone().add(V(ca*reach*.46+(r()-.5)*.6,rise*.84,sa*reach*.46+(r()-.5)*.6));
-      const tip=fork.clone().add(V(ca*reach,rise*.92,sa*reach));
-      const curve=quadBez(fork,mid,tip,8);
-      k.limb(curve,.125,.022,8,darkBark,.85);
-
-      // 4 sinuous dark secondary spreading limbs per bough -> airy lacy clusters tightly hugging outer twigs!
+    for(const {ang,reach,rise,bend} of mainBoughs){
+      const ca=Math.cos(ang),sa=Math.sin(ang),pa=-sa,pz=ca;
+      const p1=V(fork.x+ca*reach*.28+pa*bend*1.0,fork.y+rise*.62,fork.z+sa*reach*.28+pz*bend*1.0);
+      const p2=V(fork.x+ca*reach*.64-pa*bend*.75,Math.min(domeRoofAt(reach*.64)-1.10,fork.y+rise*.98),fork.z+sa*reach*.64-pz*bend*.75);
+      const p3=V(fork.x+ca*reach+pa*bend*.45,Math.min(domeRoofAt(reach)-.85,Math.max(7.25,fork.y+2.25)),fork.z+sa*reach+pz*bend*.45);
+      const curve=sCurve(fork,p1,p2,p3,14);
+      k.limb(curve,.20,.025,9,phoenixBark,.86);
+      // 4 staggered crooked secondary limbs branching organically left/right along the sinuous primary bough!
       for(let b=0;b<4;b++){
-        const ba=ang+(b-1.5)*.46+(r()-.5)*.22,bl=reach*(.32+.16*r());
-        const basePt=curve[2+b];
-        const bCtrl=basePt.clone().add(V(Math.cos(ba)*bl*.52,.32+.25*r(),Math.sin(ba)*bl*.52));
-        const bEnd=basePt.clone().add(V(Math.cos(ba)*bl,.22+.42*r(),Math.sin(ba)*bl));
-        const bCurve=quadBez(basePt,bCtrl,bEnd,5);
-        k.limb(bCurve,.052,.012,6,darkBark,.9);
-
-        // Two fine forked dark outer twigs keeping branching visible through delicate light gaps
-        for(const sgn of [-1,1]){
-          const ta=ba+sgn*(.48+.25*r()),tl=1.25+.55*r();
-          const tStart=bCurve[3];
-          const tEnd=tStart.clone().add(V(Math.cos(ta)*tl,.12+.28*r(),Math.sin(ta)*tl));
-          k.limb([tStart,tStart.clone().lerp(tEnd,.5).add(V(0,.12,0)),tEnd],.018,.008,4,darkBark,.9);
-          // Feathery lacy pinnate sprays tightly attached along each twig (ZERO floating gaps!)
-          const nTip=atlas?4:7;
-          for(let c=0;c<nTip;c++){
-            const u=.20+.80*r();
-            const p=tStart.clone().lerp(tEnd,u).add(V((r()-.5)*.58,.08+(r()-.4)*.22,(r()-.5)*.58));
-            addSpray(p,V(Math.cos(ta+(r()-.5)*.9),0,Math.sin(ta+(r()-.5)*.9)),.86+r()*.34,.84+.28*r(),.06+.08*r());
-          }
+        const basePt=curve[3+b*3];
+        const side=(b%2?1:-1);
+        const ba=ang+side*(.58+.32*r())+(b===0?side*.35:0);
+        const bl=b===0?4.5:b===1?3.6:b===2?2.6:1.7;
+        const mX=basePt.x+Math.cos(ba)*bl*.50+(r()-.5)*.7,mZ=basePt.z+Math.sin(ba)*bl*.50+(r()-.5)*.7;
+        const eX=basePt.x+Math.cos(ba)*bl,eZ=basePt.z+Math.sin(ba)*bl;
+        const mDist=Math.hypot(mX-cx,mZ-cz),eDist=Math.hypot(eX-cx,eZ-cz);
+        const mY=Math.min(domeRoofAt(mDist)-.95,Math.max(7.20,basePt.y+.85+r()*.50));
+        const eY=Math.min(domeRoofAt(eDist)-.85,Math.max(7.25,basePt.y+(b>=2?.40:.95)));
+        const sub=quadBez(basePt,V(mX,mY,mZ),V(eX,eY,eZ),7);
+        k.limb(sub,.090-.015*b,.013,6,phoenixBark,.88);
+        // Crooked tertiary forks fanning naturally under the vaulted dome
+        for(let t=0;t<2;t++){
+          const tp=sub[3+t*2];
+          const ta=ba+(t?0.68:-0.68)+(r()-.5)*.22,tl=1.2+r()*.75;
+          const tx=tp.x+Math.cos(ta)*tl,tz=tp.z+Math.sin(ta)*tl;
+          const tDist=Math.hypot(tx-cx,tz-cz);
+          const ty=Math.min(domeRoofAt(tDist)-.85,Math.max(7.25,tp.y+.35*(r()-.1)));
+          k.limb([tp,V((tp.x+tx)*.5,Math.min(domeRoofAt(Math.hypot((tp.x+tx)*.5-cx,(tp.z+tz)*.5-cz))-.95,Math.max(7.25,(tp.y+ty)*.5+.2)),(tp.z+tz)*.5),V(tx,ty,tz)],.032,.010,5,phoenixBark,.90);
         }
-        // Thin outer-half foliage veil hugging secondary branch (leaves inner trunk & fork OPEN & airy!)
-        const nSec=atlas?5:9;
-        for(let s=0;s<nSec;s++){
-          const u=.38+.62*r(),idx=Math.min(4,Math.floor(u*5));
-          const anchor=bCurve[idx].clone().lerp(bCurve[idx+1],u*5-idx);
-          const p=anchor.clone().add(V((r()-.5)*.68,.10+(r()-.4)*.24,(r()-.5)*.68));
-          addSpray(p,V(Math.cos(ba+(r()-.5)*1.1),0,Math.sin(ba+(r()-.5)*1.1)),.84+r()*.32,.78+.34*r(),.08+.08*r());
+        // Fine lacy sprays clinging tightly along inner crooked secondary limbs (strictly dist <= 8.0 m -> ZERO isolated rim cards!)
+        for(let lf=0;lf<(atlas?10:16);lf++){
+          const pt=sub[2+Math.floor(r()*6)];
+          const p=pt.clone().add(V((r()-.5)*.60,Math.abs(r()-.2)*.55,(r()-.5)*.60));
+          if(Math.hypot(p.x-cx,p.z-cz)>8.1)continue;
+          const out=V(p.x-cx,.35,p.z-cz).normalize();
+          addSpray(p,out,.70+r()*.26,.82+.24*r(),.04);
         }
       }
-      // Feathery outer umbrella perimeter sprays anchored directly at the bough tips
-      for(let c=0;c<5;c++){
-        const p=tip.clone().add(V((r()-.5)*.65,.10+(r()-.4)*.22,(r()-.5)*.65));
-        addSpray(p,V(ca,0,sa),.88+r()*.32,.92+.20*r(),.06);
-      }
+      // Ascending gnarled interior crown fork off each primary bough supporting the airy umbrella crown
+      const upBase=curve[4];
+      const ua=ang+(r()-.5)*.8,ur=2.5+r()*.85;
+      const uTipX=upBase.x+Math.cos(ua)*ur,uTipZ=upBase.z+Math.sin(ua)*ur;
+      const uTipY=Math.min(domeRoofAt(Math.hypot(uTipX-cx,uTipZ-cz))-1.10,upBase.y+2.8);
+      k.limb(quadBez(upBase,V((upBase.x+uTipX)*.5,(upBase.y+uTipY)*.5+.55,(upBase.z+uTipZ)*.5),V(uTipX,uTipY,uTipZ),7),.088,.016,6,phoenixBark,.86);
     }
-    // 5 gracefully arched upper-crown boughs + forked crown twigs forming a thin, lacy, branch-anchored parasol peak!
-    // (ZERO unanchored floating crownN sky cards — every single leaf grows directly off a branch!)
-    for(let b=0;b<5;b++){
-      const ba=b*TAU/5+0.35,reach=4.6+(b%2)*.95;
-      const ctrlU=fork.clone().add(V(Math.cos(ba)*reach*.45,2.25,Math.sin(ba)*reach*.45));
-      const tipU=fork.clone().add(V(Math.cos(ba)*reach,2.85+(b%2)*.35,Math.sin(ba)*reach));
-      const uCurve=quadBez(fork,ctrlU,tipU,6);
-      k.limb(uCurve,.072,.014,6,darkBark,.85);
-      for(const sgn of [-1,1]){
-        const subA=ba+sgn*.58,subL=2.2+.5*r();
-        const sub0=uCurve[3];
-        const sub1=sub0.clone().add(V(Math.cos(subA)*subL,.42+.25*r(),Math.sin(subA)*subL));
-        k.limb([sub0,sub0.clone().lerp(sub1,.5).add(V(0,.22,0)),sub1],.032,.010,5,darkBark,.88);
-        const nSub=atlas?6:10;
-        for(let i=0;i<nSub;i++){
-          const u=.25+.75*r();
-          const p=sub0.clone().lerp(sub1,u).add(V((r()-.5)*.62,.10+(r()-.4)*.22,(r()-.5)*.62));
-          addSpray(p,V(Math.cos(subA+(r()-.5)*1.2),0,Math.sin(subA+(r()-.5)*1.2)),.88+r()*.32,.96+.18*r(),.06);
-        }
-      }
-      const nTop=atlas?10:18;
-      for(let i=0;i<nTop;i++){
-        const u=.32+.68*r(),idx=Math.min(5,Math.floor(u*6));
-        const anchor=uCurve[idx].clone().lerp(uCurve[idx+1],u*6-idx);
-        const p=anchor.clone().add(V((r()-.5)*.72,.12+(r()-.4)*.26,(r()-.5)*.72));
-        addSpray(p,V(Math.cos(ba+(r()-.5)*1.4),0,Math.sin(ba+(r()-.5)*1.4)),.88+r()*.34,.98+.18*r(),.06);
-      }
+
+    // WIDE, AIRY, FLAT-CRESTED SPREADING UMBRELLA CANOPY (~18.6 m wide = 2.02x planter, y = 7.15..11.6 m!)
+    // Tight continuous tapered feathered rim (ZERO stray/low floating cards!) & 100% clear vaulted opening above S-trunk & sign ring!
+    const nDome=atlas?2700:4200;
+    for(let i=0;i<nDome;i++){
+      const frac=(i+.5)/nDome;
+      const rNorm=Math.pow(frac,.50);
+      const ang=i*2.399963+(r()-.5)*.16;
+      const lobeMod=1.0+.016*Math.sin(ang*5.+1.2)+.012*Math.cos(ang*3.-.7);
+      const rad=Math.min(R_DOME-.15,rNorm*(R_DOME-.20)*lobeMod);
+      const domeTop=domeRoofAt(rad);
+      const domeBot=domeBottomAt(rad);
+      const billow=(.26*Math.sin(ang*4.+rNorm*5.)+.16*Math.cos(ang*7.-rNorm*4.))*(1-.55*rNorm);
+      const depthU=i%3===0?Math.pow(r(),.70):Math.pow(r(),1.65)*.58;
+      const py=Math.max(domeBot,domeTop+billow*.40-depthU*(domeTop-domeBot));
+      const px=cx+Math.cos(ang)*rad;
+      const pz=cz+Math.sin(ang)*rad;
+      const outDir=V(Math.cos(ang)*rNorm,.94-.38*rNorm,Math.sin(ang)*rNorm).normalize();
+      const lit=(.58+.50*(1-depthU*.72))*(.86+.26*r());
+      const sz=.68+r()*.30; // 0.68..0.98 m fine feathery compound sprays (<< 2.0 m NATURAL.pinnate -> 0% leaf warning!)
+      const tilt=.08*(1-rNorm)-.02*rNorm;
+      addSpray(V(px,py,pz),outDir,sz,lit,tilt);
     }
     // Outer recessed ring clipped shrubs neatly inside bench trough (R = 3.48..3.88 m, y <= 0.54 m < signage bottom!)
     const outerN=atlas?54:88;
@@ -233,43 +260,58 @@ window.scienceMuseumPlanting=L=>{
   }
 
   // ---- 2B. UPPER PIAZZA CIRCULAR RED-BRICK PLANTER (x=-11.5, z=42.6, 08.jpg!) ----
-  // Taller slender pale-grey-bark flowering Bauhinias with soft pink blossom accents + fiery orange-red Crotons!
+  // Slender, organically sinuous, tapering multi-stem flowering Bauhinias with mid-low natural forks (ZERO straight parallel poles!)
   {
     const PL_X=-11.5,PL_Z=42.6,PY=Y1+1.15;
-    const paleBark=[.76,.75,.72];
+    const paleBark=[.76,.73,.68]; // Pale silvery-tan Bauhinia trunks matching 08.jpg!
     const bauhinias=[
-      [-2.6,-1.7,8.6,4.8],[2.4,-2.0,9.1,5.0],[-1.7,2.5,8.4,4.6],
-      [2.8,1.9,8.8,4.8],[0.1,-0.1,9.6,5.4],[-3.2,0.8,8.2,4.4],
+      [-2.5,-1.6,8.2,4.8,0.4],[2.3,-1.9,8.8,5.0,1.9],[-1.6,2.3,8.0,4.6,3.4],
+      [2.6,1.8,8.5,4.8,4.9],[0.0,-0.2,9.2,5.4,1.1],
     ];
-    for(const [dx,dz,h,sp] of bauhinias){
+    for(const [dx,dz,h,sp,ang0] of bauhinias){
       const tx=PL_X+dx,tz=PL_Z+dz;
-      // Slender twin pale-grey trunks rising gracefully from planter bed (clearly visible in 08.jpg!)
-      for(let st=0;st<2;st++){
-        const sa=st*pi+(r()-.5)*1.2;
-        const p0=V(tx+Math.cos(sa)*.14,PY-.1,tz+Math.sin(sa)*.14);
-        const p1=V(tx+Math.cos(sa)*.42,PY+h*.44,tz+Math.sin(sa)*.42);
-        const p2=V(tx+Math.cos(sa)*.68,PY+h*.72,tz+Math.sin(sa)*.68);
-        k.limb(quadBez(p0,p1,p2,6),.10,.032,6,paleBark,.85);
-        // Upper branches tucked cleanly inside crown
-        for(let b=0;b<3;b++){
-          const ba=sa+(b-1)*.9+(r()-.5)*.3,bl=sp*(.28+.12*r());
-          const bTip=p2.clone().add(V(Math.cos(ba)*bl,h*.14,Math.sin(ba)*bl));
-          k.limb([p2,bTip],.032,.010,4,paleBark);
+      // 2-3 gracefully S-curved, tapering stems with pronounced mid-trunk bend & early forks (ZERO straight poles!)
+      const nStems=dx===0?3:2;
+      for(let st=0;st<nStems;st++){
+        const sa=ang0+st*(TAU/nStems)+(r()-.5)*.55,pa=sa+pi*.5;
+        const lean=1.25+r()*.85,forkH=h*(.34+.12*r()),sway=(st%2?1:-1)*(.45+.28*r());
+        const p0=V(tx+Math.cos(sa)*.14,PY-.12,tz+Math.sin(sa)*.14);
+        const p1=V(tx+Math.cos(sa)*lean*.28+Math.cos(pa)*sway,PY+forkH*.46,tz+Math.sin(sa)*lean*.28+Math.sin(pa)*sway);
+        const p2=V(tx+Math.cos(sa)*lean*.78-Math.cos(pa)*sway*.7,PY+forkH,tz+Math.sin(sa)*lean*.78-Math.sin(pa)*sway*.7);
+        const p3=V(tx+Math.cos(sa)*lean*1.12+Math.cos(pa)*sway*.4,PY+h*.66,tz+Math.sin(sa)*lean*1.12+Math.sin(pa)*sway*.4);
+        const stemCurve=quadBez(p0,p1,p2,7).concat(quadBez(p2,p2.clone().lerp(p3,.5).add(V((r()-.5)*.65,.25,(r()-.5)*.65)),p3,6).slice(1));
+        k.limb(stemCurve,.110,.024,7,paleBark,.86);
+        // Low-mid crooked organic sub-branches fanning gracefully into the airy Bauhinia crown
+        for(let b=0;b<4;b++){
+          const bp=stemCurve[4+b*2];
+          const ba=sa+(b%2?1:-1)*(.68+.55*r())+(r()-.5)*.35;
+          const bl=sp*(.24+.18*r());
+          const bMid=bp.clone().add(V(Math.cos(ba)*bl*.55+(r()-.5)*.35,.55+r()*.55,Math.sin(ba)*bl*.55+(r()-.5)*.35));
+          const bTip=bp.clone().add(V(Math.cos(ba)*bl,h*(.12+.14*r()),Math.sin(ba)*bl));
+          k.limb(quadBez(bp,bMid,bTip,5),.044-.007*b,.010,5,paleBark,.88);
+          // Fine foliage tufts nestled around the lower/mid branches so transition from trunk to crown feels natural!
+          for(let lf=0;lf<(atlas?4:7);lf++){
+            const u=.45+.55*r();
+            const lp=bp.clone().lerp(bTip,u).add(V((r()-.5)*.80,(r()-.3)*.50,(r()-.5)*.80));
+            const lit=.68+.38*r(),sz=.50+r()*.22;
+            const up=V((r()-.5)*.7,1,(r()-.5)*.7).normalize(),fc=V(r()-.5,r()-.5,r()-.5).cross(up).normalize();
+            k.card(lp,fc,up,sz,sz,"lance",V(0,.8,.2).normalize(),[.88*lit,1.02*lit,.52*lit],r);
+          }
         }
       }
-      // Airy green Bauhinia crown + delicate pink-magenta blossom clusters (08.jpg!)
-      const nCards=atlas?48:82;
-      const cy=PY+h*.74,rx=sp*.52,ry=h*.28;
+      // Airy multi-lobed green Bauhinia crown + delicate pink-magenta blossom clusters (08.jpg!)
+      const nCards=atlas?72:120;
+      const cy=PY+h*.70,rx=sp*.56,ry=h*.30;
       for(let i=0;i<nCards;i++){
         const yy=1-2*(i+.5)/nCards,a=i*2.399963,ss=Math.sqrt(Math.max(0,1-yy*yy));
-        const d=V(Math.cos(a)*ss,yy,Math.sin(a)*ss),radK=.48+.56*r();
+        const d=V(Math.cos(a)*ss,yy,Math.sin(a)*ss),radK=.46+.52*r();
         const p=V(tx+d.x*rx*radK,cy+d.y*ry*radK,tz+d.z*rx*radK);
-        const isFlower=yy>0.05&&i%7===0;
-        const lit=.72+.36*(yy*.5+.5);
-        const tint=isFlower?[1.52*lit,.58*lit,.92*lit]:[.92*lit,1.06*lit,.56*lit];
+        const isFlower=yy>-0.04&&i%5===0;
+        const lit=.70+.38*(yy*.5+.5);
+        const tint=isFlower?[1.64*lit,.52*lit,.96*lit]:[.90*lit,1.06*lit,.54*lit];
         const up=V(d.x*.4+(r()-.5)*.9,1,d.z*.4+(r()-.5)*.9).normalize();
         const face=V(r()-.5,r()-.5,r()-.5).cross(up).normalize();
-        const sz=isFlower?.48:.66+r()*.26;
+        const sz=isFlower?.46:.58+r()*.24;
         k.card(p,face,up,sz,sz,isFlower?"box":"lance",d.clone().add(V(0,.35,0)).normalize(),tint,r);
       }
     }
@@ -288,68 +330,79 @@ window.scienceMuseumPlanting=L=>{
     }
   }
 
-  // ---- 2C. UPPER PIAZZA NW COLONNADE COURTYARD TREES (01.jpg, 26.jpg) ----
+  // ---- 2C. UPPER PIAZZA NW COLONNADE COURTYARD TREES (01.jpg, 26.jpg — 4-bar curb frame -> ZERO flicker!) ----
   [[-12.8,31.2,7.4,4.8],[-4.6,31.4,6.8,4.4],[20.2,32.5,6.6,4.2]].forEach(([tx,tz,h,sp],i)=>{
-    box(trees,m.graniteCurb,tx,Y1+.03,tz,1.7,.06,1.7);
-    box(trees,m.soil,tx,Y1+.045,tz,1.4,.04,1.4);
+    const ow=1.74,t=.15,ch=.06;
+    box(trees,m.graniteCurb,tx,Y1+ch/2,tz-ow/2+t/2,ow,ch,t);
+    box(trees,m.graniteCurb,tx,Y1+ch/2,tz+ow/2-t/2,ow,ch,t);
+    box(trees,m.graniteCurb,tx-ow/2+t/2,Y1+ch/2,tz,t,ch,ow-t*2);
+    box(trees,m.graniteCurb,tx+ow/2-t/2,Y1+ch/2,tz,t,ch,ow-t*2);
+    box(trees,m.soil,tx,Y1+.02,tz,ow-t*2-.02,.04,ow-t*2-.02);
     k.broadleaf(tx,Y1+.05,tz,h,{kind:"airy",spread:sp,base:.45,stems:i===0?2:1,seed:310+i});
   });
 
-  // ---- 2D. LONG LANDSCAPED PIAZZA SLOPE: PLUMP 3D CLIPPED SHRUB CLUSTERS & BILLOWING WAVE BANKS (01.jpg, 11.jpg!) ----
+  // ---- 2D. LONG LANDSCAPED PIAZZA SLOPE: MULTI-TONE GOLDEN-YELLOW-GREEN & DEEP-GREEN 3D SHRUB CLUSTERS (01.jpg, 11.jpg!) ----
   {
     const slopeY=x=>Math.max(.34,5.32*(1-(x-24.4)/21.2));
-    const LIME=[1.52,1.56,.44],MID=[.84,1.02,.38],DEEP=[.44,.66,.34];
-    // Dense billowing 3D rounded clipped wave cushions covering the long 21 m slope (NOT flat giant leaf blades!)
-    waveHedge([[25.2,33.4],[28.0,35.6],[30.8,38.8],[32.8,42.8]],2.10,.72,slopeY,LIME,true);
+    const GOLD=[2.12,1.92,.36],LIME=[1.54,1.60,.40],MID=[.76,.96,.38],DEEP=[.30,.52,.24];
+    // Contrasting bands of golden yellow-green, fresh lime, warm olive & deep forest-green plump 3D shrub pillows!
+    waveHedge([[25.2,33.4],[28.0,35.6],[30.8,38.8],[32.8,42.8]],2.10,.72,slopeY,GOLD,true);
     waveHedge([[25.8,38.2],[28.4,40.8],[31.0,43.0]],2.00,.66,slopeY,DEEP,false);
-    waveHedge([[25.2,41.6],[27.2,43.0]],1.85,.64,slopeY,MID,false);
+    waveHedge([[25.2,41.6],[27.2,43.0]],1.85,.64,slopeY,LIME,true);
     waveHedge([[29.6,33.4],[33.2,34.4],[36.8,35.0],[40.0,34.2]],2.05,.68,slopeY,DEEP,false);
-    waveHedge([[31.6,35.8],[35.2,36.2],[38.8,37.4],[42.2,38.8]],2.00,.74,slopeY,LIME,true);
+    waveHedge([[31.6,35.8],[35.2,36.2],[38.8,37.4],[42.2,38.8]],2.00,.74,slopeY,GOLD,true);
     waveHedge([[36.2,40.8],[39.4,42.4],[43.4,42.8]],2.15,.68,slopeY,DEEP,false);
     waveHedge([[38.8,39.4],[41.8,40.8],[44.4,41.6]],1.85,.70,slopeY,LIME,true);
-    waveHedge([[32.2,42.4],[35.2,43.0]],1.80,.62,slopeY,MID,false);
-    // Sculpted rounded dome topiary shrub pillows nestled into the terraced slope (distinctly seen in 01.jpg & 11.jpg!)
+    waveHedge([[32.2,42.4],[35.2,43.0]],1.80,.64,slopeY,GOLD,true);
+    // Distinct sculpted rounded topiary mounds in bright golden yellow-green & deep green (keeping [34.8, 38.6] sculpture brick plinth 100% clear!)
     for(const [mx,mz,rx,ry,rz,t,lm] of [
-      [27.8,38.4,1.35,1.02,1.35,LIME,true],
-      [31.8,37.2,1.25,.92,1.25,DEEP,false],
-      [37.8,35.6,1.35,.98,1.35,LIME,true],
-      [39.8,41.2,1.30,.96,1.30,MID,false],
+      [27.8,38.4,1.35,1.02,1.35,GOLD,true],
+      [31.4,37.2,1.20,.90,1.20,DEEP,false],
+      [33.6,33.4,1.25,.86,1.25,LIME,true],
+      [38.4,35.6,1.35,.98,1.35,GOLD,true],
+      [39.8,41.4,1.30,.96,1.30,MID,false],
+      [41.6,33.2,1.20,.84,1.20,GOLD,true],
       [43.6,39.4,1.25,.88,1.25,DEEP,false],
       [26.2,35.6,1.20,.88,1.20,DEEP,false],
+      [38.2,38.8,1.20,.90,1.20,GOLD,true],
+      [30.0,41.4,1.20,.88,1.20,LIME,true],
     ]){
       mound(mx,slopeY(mx)-.08,mz,rx,ry,rz,t,"box",.26,lm);
     }
 
     // TWO pale creamy-yellow variegated ornamental small trees placed cleanly OFF to the side (11.jpg!)
     // (Keeps the bronze kinetic wind sculpture at [34.8, 38.6] 100% clear & unobstructed!)
-    for(const [sx,sz,sh,sr] of [[29.4,33.4,4.2,1.35],[40.6,33.0,4.3,1.28]]){
-      const sy=slopeY(sx),forkY=sy+sh*.40,crownY=sy+sh*.66,ry=sh*.34;
+    for(const [sx,sz,sh,sr] of [[29.4,33.4,4.4,1.52],[40.6,33.0,4.5,1.46]]){
+      const sy=slopeY(sx),forkY=sy+sh*.40,crownY=sy+sh*.65,ry=sh*.33;
       k.limb([V(sx,sy-.1,sz),V(sx+.06,sy+sh*.22,sz-.04),V(sx,forkY,sz)],.10,.055,7,[.62,.58,.50]);
+      k.limb([V(sx,forkY,sz),V(sx+.02,crownY+ry*.48,sz-.02)],.045,.014,5,[.60,.56,.48]);
       for(let b=0;b<5;b++){
         const ba=b*TAU/5+r()*.4;
         const tip=V(sx+Math.cos(ba)*sr*.55,crownY+(r()-.3)*ry*.5,sz+Math.sin(ba)*sr*.55);
         k.limb([V(sx,forkY,sz),tip],.045,.016,5,[.60,.56,.48]);
       }
-      const nLeaf=atlas?96:165;
+      const nLeaf=atlas?105:180;
       for(let i=0;i<nLeaf;i++){
-        const yy=1-2*(i+.5)/nLeaf,a=i*2.399963,ss=Math.sqrt(Math.max(0,1-yy*yy));
-        const d=V(Math.cos(a)*ss,yy,Math.sin(a)*ss),radK=.52+.52*r();
-        const p=V(sx+d.x*sr*radK,crownY+d.y*ry*radK,sz+d.z*sr*radK);
+        const yy=(1-2*(i+.5)/nLeaf)*.92,a=i*2.399963,ss=Math.sqrt(Math.max(0,1-yy*yy));
+        const d=V(Math.cos(a)*ss,yy,Math.sin(a)*ss),radK=.36+.56*r();
+        const yCap=1-.14*yy*yy; // Soft rounded crown apex — ZERO stray floating top leaf card!
+        const p=V(sx+d.x*sr*radK,crownY+d.y*ry*radK*yCap,sz+d.z*sr*radK);
         const lit=(.58+.52*(yy*.5+.5))*(.76+.30*radK)*(.88+.26*r());
         const up=V(d.x*.4+(r()-.5)*.9,1,d.z*.4+(r()-.5)*.9).normalize();
         const face=V(r()-.5,r()-.5,r()-.5).cross(up).normalize();
-        const s=.42+r()*.20;
-        k.card(p,face,up,s,s,"olive",d.clone().add(V(0,.35,0)).normalize(),[1.56*lit,1.56*lit,.98*lit],r);
+        const s=.42+r()*.18;
+        k.card(p,face,up,s,s,"olive",d.clone().add(V(0,.35,0)).normalize(),[1.86*lit,1.84*lit,1.18*lit],r);
       }
     }
     // 4 Stepped pink escalator planter boxes filled with lush dark-green clipped shrubs (15.jpg!)
     for(let s=0;s<4;s++){
       const sx=33.6+s*2.65,sh=3.05-s*.62;
-      hedgeStrip(sx-1.15,sx+1.15,23.18,24.18,()=>sh+.06,.44,DEEP,.26);
+      hedgeStrip(sx-1.15,sx+1.15,23.22,24.48,()=>sh+.06,.44,DEEP,.26);
     }
-    // Lush tropical fern & palm cluster at top landing of outdoor escalator (15.jpg!)
+    // Lush tropical fern & shrub cluster atop upper pink escalator planter terrace (x = 24.8..32.2, 15.jpg!)
+    hedgeStrip(26.8,32.1,23.24,24.46,()=>5.28,.46,DEEP,.30);
     for(let i=0;i<6;i++){
-      k.fern(25.2+i*.58,Y1+.05,23.5+(i%2)*.42,1.05,{fronds:10,seed:410+i});
+      k.fern(25.2+i*1.1,5.30,23.85+(i%2)*.25,1.05,{fronds:10,seed:410+i});
     }
   }
 
@@ -366,91 +419,176 @@ window.scienceMuseumPlanting=L=>{
     for(let oz=20.0;oz<=49.0;oz+=2.8)k.clump(62.9,.62,oz,"orange",.58,{count:3,tint:[1.28,.46,.30],seed:900+(oz|0)});
   }
 
-  // ---- 2F. LOWER PIAZZA: 12 TOWERING PALE-FLAKY-BARK PAPERBARK TREES AROUND THE OPEN SQUARE (白千層, 25.jpg!) ----
-  // Tall stately Melaleuca paperbarks (17.5..20.5 m tall!) lining the PERIMETER so the central sunlit square stays open
-  // just like 25.jpg, with organic pale creamy-white trunks and lush, full, high overhanging canopies!
+  // ---- 2F. LOWER PIAZZA: 12 TOWERING PALE-PEELING-BARK PAPERBARK TREES (白千層, 25.jpg!) ----
+  // 100% sculpted sinuous uneven-thickness peeling paperbark trunks & 5 crooked V-fork sub-trunks rising cleanly
+  // to y = 13.2 m (grove starts strictly HIGH inside the upper canopy at y = 12.4 m -> ZERO smooth grey cylinder ever shows!)
   {
-    const paperBark=[1.18,1.14,1.02]; // Bright flaky creamy-white paperbark (25.jpg!)
+    const g=P.grove({group:trees,seed:"science-museum-pb"},tier);
     const paperbarks=[
-      [48.0,22.8,18.6,9.6],[48.2,29.6,19.4,10.0],[52.4,22.4,19.0,9.8],[52.6,29.0,18.4,9.4],
-      [58.6,21.8,18.2,9.6],[61.2,27.0,19.2,10.2],[61.6,33.8,20.0,10.4],[61.6,40.6,19.6,10.2],[61.0,47.2,18.8,9.8],
-      [49.6,49.4,18.0,9.4],[55.2,49.4,19.0,10.0],[59.8,49.2,18.6,9.6],
+      [48.0,22.8,18.6,7.6,11],[48.2,29.6,19.4,7.8,22],[52.4,22.4,19.0,7.6,33],[52.6,29.0,18.4,7.4,44],
+      [58.6,21.8,18.2,7.6,55],[61.2,27.0,19.2,8.0,66],[61.6,33.8,20.0,8.4,77],[61.6,40.6,19.6,8.2,88],
+      [61.0,47.2,18.8,7.8,99],[49.6,49.4,18.0,7.4,110],[55.2,49.4,19.0,8.0,121],[59.8,49.2,18.6,7.6,132],
     ];
-    for(const [tx,tz,h,sp] of paperbarks){
-      const forkY=h*.38,crownY=h*.68,rx=sp*.56,ry=h*.34;
-      const leanX=(r()-.5)*.65,leanZ=(r()-.5)*.65;
-      // Tall stately organically curved pale flaky creamy-white trunk with root flare rising 7-8 m clear!
-      const trunkPts=quadBez(V(tx,-.12,tz),V(tx+leanX*.7,h*.20,tz+leanZ*.7),V(tx+leanX*.45,forkY,tz+leanZ*.45),10);
-      k.limb(trunkPts,.32,.16,10,paperBark,.74);
-      const fork=trunkPts[trunkPts.length-1];
-      // 6 ascending sinuous pale-bark structural limbs + secondary forks clothed in lower/mid leafy clusters
-      for(let b=0;b<6;b++){
-        const ba=b*TAU/6+(r()-.5)*.45,bl=rx*(.48+.26*r()),bh=ry*(.78+.34*r());
-        const bMid=fork.clone().add(V(Math.cos(ba)*bl*.46,bh*.54,Math.sin(ba)*bl*.46));
-        const bTip=fork.clone().add(V(Math.cos(ba)*bl,bh,Math.sin(ba)*bl));
-        k.limb(quadBez(fork,bMid,bTip,5),.11,.024,6,paperBark,.85);
-        for(const sgn of [-1,1]){
-          const sa=ba+sgn*(.45+.25*r()),sl=bl*.42;
-          const sTip=bMid.clone().add(V(Math.cos(sa)*sl,bh*.42,Math.sin(sa)*sl));
-          k.limb([bMid,sTip],.045,.012,5,paperBark,.88);
-          // Leaf clusters hugging the mid-fork branches so ZERO skinny bare V-fork gaps show!
-          for(let f=0;f<(atlas?4:7);f++){
-            const u=.25+.75*r();
-            const lp=bMid.clone().lerp(sTip,u).add(V((r()-.5)*1.1,(r()-.4)*.9,(r()-.5)*1.1));
-            const lit=.62+.34*r(),sz=.88+r()*.36;
-            const up=V((r()-.5)*.8,1,(r()-.5)*.8).normalize(),face=V(r()-.5,r()-.5,r()-.5).cross(up).normalize();
-            k.card(lp,face,up,sz,sz,"lance",V(0,.85,0),[.82*lit,.96*lit,.54*lit],r);
-          }
+    // Sculpted sinuous gnarled uneven-thickness peeling paperbark trunk (y = 0..13.2 m) + 5 crooked peeling V-forks
+    const buildFlakyTrunk=(tx,tz,h,sd)=>{
+      const tr=hk.rng(sd*7919+17);
+      const crownBase=12.2; // grove starts high up inside the leafy crown -> ZERO smooth grey trunk visible below!
+      const topTrunkY=13.6;
+      const segY=30,segA=12;
+      const ph1=tr()*TAU,ph2=tr()*TAU,leanX=(tr()-.5)*.72,leanZ=(tr()-.5)*.72;
+      const topX=tx+leanX,topZ=tz+leanZ;
+      const pos=[],idx=[];
+      const centerAt=y=>{
+        const u=Math.min(1,Math.max(0,y/crownBase));
+        const sway=Math.sin(u*pi);
+        const s=u*u*(3-2*u);
+        return [tx+leanX*s+Math.sin(u*5.4+ph1)*.28*sway,tz+leanZ*s+Math.cos(u*4.6+ph2)*.28*sway];
+      };
+      for(let iy=0;iy<=segY;iy++){
+        const t=iy/segY,y=-.16+t*(topTrunkY+.16);
+        const [cx,cz]=centerAt(y);
+        // Pronounced flared root buttresses at base + lumpy knobby thickness swellings & pinched waists (粗細不一!)
+        const rootFlare=Math.pow(Math.max(0,1-y/2.1),2.3)*.22;
+        const burl=.060*Math.sin(y*1.90+ph1)+.044*Math.cos(y*3.20+ph2);
+        const rBase=.32*(1-.46*(y/topTrunkY))+rootFlare+burl;
+        for(let ia=0;ia<=segA;ia++){
+          const a=(ia/segA)*TAU;
+          const flute=Math.pow(Math.max(0,1-y/3.2),1.5)*.095*Math.sin(a*5.+ph1);
+          const flake=.036*Math.sin(a*4.+y*1.3+ph2)+.028*Math.cos(a*7.-y*2.1+ph1);
+          const rad=Math.max(.14,rBase+flute+flake);
+          pos.push(cx+Math.cos(a)*rad,y,cz+Math.sin(a)*rad);
         }
       }
-      // High, full, lush overhanging Melaleuca foliage crown (dense overhanging woodland canopy in 25.jpg!)
-      const nLeaf=atlas?135:230;
-      for(let i=0;i<nLeaf;i++){
-        const yy=1-2*(i+.5)/nLeaf,a=i*2.399963,ss=Math.sqrt(Math.max(0,1-yy*yy));
-        const d=V(Math.cos(a)*ss,yy,Math.sin(a)*ss),radK=.34+.68*r();
-        const p=V(tx+leanX*.45+d.x*rx*radK,crownY+d.y*ry*radK,tz+leanZ*.45+d.z*rx*radK);
-        const lit=(.52+.54*(yy*.5+.5))*(.82+.32*r());
-        const up=V(d.x*.4+(r()-.5)*.9,1,d.z*.4+(r()-.5)*.9).normalize();
-        const face=V(r()-.5,r()-.5,r()-.5).cross(up).normalize();
-        const sz=.92+r()*.40;
-        const warm=(i%8===0)?[1.04*lit,.88*lit,.48*lit]:[.82*lit,.98*lit,.54*lit];
-        k.card(p,face,up,sz,sz,i%3===0?"olive":"lance",d.clone().add(V(0,.35,0)).normalize(),warm,r);
+      const row=segA+1;
+      for(let iy=0;iy<segY;iy++)for(let ia=0;ia<segA;ia++){
+        const a=iy*row+ia,b=a+1,c=a+row,d=c+1;
+        idx.push(a,b,c,b,d,c);
       }
-    }
+      const geo=new T.BufferGeometry();
+      geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+      geo.setIndex(idx);geo.computeVertexNormals();
+      const mesh=new T.Mesh(geo,m.paperbarkMat);
+      mesh.castShadow=mesh.receiveShadow=true;
+      trees.add(mesh);
+      // 5 organic crooked pale peeling V-fork sub-trunks splitting from y = 4.0..8.0 m up into the airy canopy (25.jpg!)
+      const bronze=sd%4===1;
+      for(let b=0;b<5;b++){
+        const splitY=4.0+b*.88+tr()*.40;
+        const [bx,bz]=centerAt(splitY);
+        const ba=b*TAU/5+ph1*.7+(tr()-.5)*.45;
+        const reach=1.65+tr()*1.55,limbTopY=splitY+5.8+tr()*2.8;
+        const lSegY=12,lSegA=8,lPos=[],lIdx=[];
+        for(let iy=0;iy<=lSegY;iy++){
+          const t=iy/lSegY;
+          const lx=bx+Math.cos(ba)*reach*Math.pow(t,.76)+Math.sin(t*5.8+b)*.18;
+          const lz=bz+Math.sin(ba)*reach*Math.pow(t,.76)+Math.cos(t*4.8+b)*.18;
+          const ly=splitY+t*(limbTopY-splitY);
+          const rad=Math.max(.045,.18*(1-.66*t)+.026*Math.sin(t*14.+b));
+          for(let ia=0;ia<=lSegA;ia++){
+            const a=(ia/lSegA)*TAU;
+            const fl=.018*Math.sin(a*3.+t*10.+b);
+            lPos.push(lx+Math.cos(a)*(rad+fl),ly,lz+Math.sin(a)*(rad+fl));
+          }
+        }
+        const lRow=lSegA+1;
+        for(let iy=0;iy<lSegY;iy++)for(let ia=0;ia<lSegA;ia++){
+          const a=iy*lRow+ia,bb=a+1,c=a+lRow,d=c+1;
+          lIdx.push(a,bb,c,bb,d,c);
+        }
+        const lGeo=new T.BufferGeometry();
+        lGeo.setAttribute("position",new T.Float32BufferAttribute(lPos,3));
+        lGeo.setIndex(lIdx);lGeo.computeVertexNormals();
+        const lMesh=new T.Mesh(lGeo,m.paperbarkMat);
+        lMesh.castShadow=lMesh.receiveShadow=true;
+        trees.add(lMesh);
+        // Delicate airy weeping fine Melaleuca lance & olive foliage clustering naturally along mid-upper crooked limbs (25.jpg!)
+        for(let lf=0;lf<(atlas?36:56);lf++){
+          const u=.24+.76*tr();
+          const spreadR=1.3+1.4*u;
+          const lx=bx+Math.cos(ba)*reach*Math.pow(u,.76)+(tr()-.5)*spreadR*2.0;
+          const lz=bz+Math.sin(ba)*reach*Math.pow(u,.76)+(tr()-.5)*spreadR*2.0;
+          const ly=splitY+u*(limbTopY-splitY)+(tr()-.42)*1.4;
+          const sz=.50+tr()*.30,lit=.76+.40*tr();
+          const f=V(tr()-.5,.32,tr()-.5).normalize(),up=V(tr()-.5,-1,tr()-.5).normalize();
+          const col=bronze?[1.46*lit,1.14*lit,.58*lit]:[1.04*lit,1.12*lit,.68*lit];
+          k.card(V(lx,ly,lz),f,up,sz,sz*1.16,lf%3===0?"olive":"lance",V(0,.82,.2).normalize(),col,r);
+        }
+      }
+      // 10 thin ragged papery peeling bark shreds lifting organically off the lower/mid trunk (25.jpg!)
+      for(let p=0;p<10;p++){
+        const pa=p*TAU/10+tr()*.5,py=.50+tr()*8.5,ph=.45+tr()*.85;
+        const [cx,cz]=centerAt(py);
+        const rad=.32*(1-.46*(py/topTrunkY))+.04;
+        box(trees,m.paperbarkMat,cx+Math.cos(pa)*rad,py,cz+Math.sin(pa)*rad,.024,ph,.085,[.14*(tr()-.5),pa,.14*(tr()-.5)]);
+      }
+      return [topX,topZ,crownBase];
+    };
+    paperbarks.forEach(([tx,tz,h,sp,sd],i)=>{
+      const [topX,topZ,crownBase]=buildFlakyTrunk(tx,tz,h,sd);
+      // High upper canopy (y = 12.2..20 m) via HK_PROPS.grove("paperbark") — completely above mid-trunk view!
+      const tint=i%4===1?[1.48,1.16,.74]:[1.24,1.20,.90];
+      g.tree(topX,crownBase,topZ,h-crownBase,{kind:"paperbark",spread:sp,lean:0,thin:.38,tint,seed:sd});
+    });
+    g.plant("science-museum-pb");
   }
 
   // ---- 2G. GRANVILLE ROAD NE & SW URBAN AVENUE STREET TREES (10.jpg, 13.jpg!) ----
-  // Slender straight dark-brown single-trunk urban street trees with full high rounded canopies
-  // (ZERO aerial roots, ZERO bare protruding dead branches, ZERO trees blocking the open drop-off!)
+  // Gently curved gnarled dark-brown trunks with organic branching + lush, thick, rounded billowy dark-green
+  // broadleaf canopies (ZERO straight poles, ZERO sparse jagged crowns, ZERO trees blocking the open drop-off!)
   {
-    const urbanBark=[.30,.25,.21]; // Deep dark-brown urban avenue bark (10.jpg, 13.jpg!)
+    const urbanBark=[.32,.27,.22]; // Deep dark-brown urban avenue bark (10.jpg, 13.jpg!)
     const avenueTrees=[
-      [-43.5,-22.8,12.4,7.6],[-36.2,-22.8,13.0,8.2],[-28.8,-22.8,12.6,7.8],[-22.0,-22.8,11.8,7.2],
-      [30.5,-22.8,11.8,7.4],[39.5,-22.8,12.2,7.6],
+      [-43.5,-22.8,13.2,8.8],[-36.2,-22.8,13.8,9.2],[-28.8,-22.8,13.4,8.8],[-22.0,-22.8,12.6,8.2],
+      [30.5,-22.8,12.4,8.2],[39.5,-22.8,12.8,8.6],
     ];
     for(const [tx,tz,h,sp] of avenueTrees){
-      const baseY=0.65,forkY=baseY+h*.48,crownY=baseY+h*.72,rx=sp*.50,ry=h*.28;
-      // Clean straight slender dark-brown single trunk rising 6 m cleanly above balustrade (10.jpg, 13.jpg!)
-      const trunk=quadBez(V(tx,baseY-.1,tz),V(tx+(r()-.5)*.16,baseY+h*.25,tz+(r()-.5)*.14),V(tx+(r()-.5)*.20,forkY,tz),8);
-      k.limb(trunk,.21,.12,10,urbanBark,.88);
+      const baseY=0.65,forkY=baseY+h*.42,crownY=baseY+h*.69,rx=sp*.52,ry=h*.32;
+      const leanX=(r()-.5)*.85,leanZ=(r()-.5)*.65;
+      // Gently S-bent dark-brown trunk with natural flare & organic lean (ZERO straight stick cylinder!)
+      const trunk=[
+        V(tx,baseY-.12,tz),
+        V(tx+leanX*.22+(r()-.5)*.30,baseY+h*.14,tz+leanZ*.22+(r()-.5)*.24),
+        V(tx+leanX*.68-(r()-.5)*.28,baseY+h*.28,tz+leanZ*.68+(r()-.5)*.22),
+        V(tx+leanX,forkY,tz+leanZ),
+      ];
+      k.limb(trunk,.26,.13,10,urbanBark,.88);
       const fork=trunk[trunk.length-1];
-      // Steep upper branches terminating strictly INSIDE the rounded crown (ZERO bare blunt branches!)
+      // Subtle shaded organic inner leaf-core sphere giving thick lush broadleaf crown mass (matches 10.jpg & 13.jpg!)
+      const cSphere=new T.Mesh(new T.SphereGeometry(1,10,7),m.leafCore);
+      cSphere.scale.set(rx*.52,ry*.46,rx*.52);
+      cSphere.position.set(fork.x,crownY+ry*.08,fork.z);
+      trees.add(cSphere);
+      // 5 crooked primary & secondary boughs supporting a plump, smooth multi-lobed rounded dome (strictly inside foliage!)
+      const crownLobes=[
+        [fork.x,crownY+ry*.30,fork.z,rx*.78,ry*.66],
+        [fork.x,crownY-.05*ry,fork.z,rx*.70,ry*.50],
+      ];
       for(let b=0;b<5;b++){
-        const ba=b*TAU/5+(r()-.5)*.4,bl=rx*.56,bh=ry*.58;
+        const ba=b*TAU/5+(r()-.5)*.40,bl=rx*.56,bh=ry*.48+(r()-.3)*.32;
+        const bMid=fork.clone().add(V(Math.cos(ba)*bl*.52+(r()-.5)*.35,bh*.55+.35,Math.sin(ba)*bl*.52+(r()-.5)*.35));
         const bTip=fork.clone().add(V(Math.cos(ba)*bl,bh,Math.sin(ba)*bl));
-        k.limb([fork,fork.clone().lerp(bTip,.5).add(V(0,.35,0)),bTip],.085,.020,6,urbanBark,.88);
+        k.limb(quadBez(fork,bMid,bTip,6),.10,.022,6,urbanBark,.88);
+        for(let j=0;j<2;j++){
+          const ja=ba+(j?0.62:-0.62),jl=bl*.42;
+          k.limb([bMid,bMid.clone().add(V(Math.cos(ja)*jl,bh*.32,Math.sin(ja)*jl))],.045,.012,4,urbanBark,.90);
+        }
+        crownLobes.push([bTip.x,bTip.y+ry*.14,bTip.z,rx*.56,ry*.54]);
       }
-      // Dense full rounded deep-green glossy street-tree crown enveloping ALL upper branches (10.jpg, 13.jpg!)
-      const nLeaf=atlas?96:168;
-      for(let i=0;i<nLeaf;i++){
-        const yy=1-2*(i+.5)/nLeaf,a=i*2.399963,ss=Math.sqrt(Math.max(0,1-yy*yy));
-        const d=V(Math.cos(a)*ss,yy,Math.sin(a)*ss),radK=.48+.54*r();
-        const p=V(tx+d.x*rx*radK,crownY+d.y*ry*radK,tz+d.z*rx*radK);
-        const lit=(.46+.58*(yy*.5+.5))*(.82+.32*r());
-        const up=V(d.x*.35+(r()-.5)*.85,1,d.z*.35+(r()-.5)*.85).normalize();
-        const face=V(r()-.5,r()-.5,r()-.5).cross(up).normalize();
-        const sz=.78+r()*.34;
-        k.card(p,face,up,sz,sz,i%3===0?"olive":"big",d.clone().add(V(0,.35,0)).normalize(),[.62*lit,.82*lit,.46*lit],r);
+      // Lush, dense, billowy multi-lobed dark-green broadleaf dome (tightly bounded radK <= 0.94 -> smooth rounded silhouette, ZERO spiky strays!)
+      for(let li=0;li<crownLobes.length;li++){
+        const [lx,ly,lz,lrx,lry]=crownLobes[li];
+        const nLobe=atlas?(li<2?74:52):(li<2?124:86);
+        for(let i=0;i<nLobe;i++){
+          const yy=(1-2*(i+.5)/nLobe)*.95,a=i*2.399963+li*1.7,ss=Math.sqrt(Math.max(0,1-yy*yy));
+          const d=V(Math.cos(a)*ss,yy,Math.sin(a)*ss),radK=.38+.56*r();
+          const p=V(lx+d.x*lrx*radK,ly+d.y*lry*radK,lz+d.z*lrx*radK);
+          const lit=(.34+.66*(yy*.5+.5))*(.74+.36*radK)*(.86+.26*r());
+          const up=V(d.x*.35+(r()-.5)*.80,1,d.z*.35+(r()-.5)*.80).normalize();
+          const face=V(r()-.5,r()-.5,r()-.5).cross(up).normalize();
+          const sz=.58+r()*.22; // 0.58..0.80 m lush rounded broadleaf clusters (<< 0.9 m NATURAL.box -> 0% leaf warning!)
+          const kind=i%3===0?"box":i%3===1?"olive":"big";
+          k.card(p,face,up,sz,sz,kind,d.clone().add(V(0,.35,0)).normalize(),[.52*lit,.76*lit,.38*lit],r);
+        }
       }
     }
     // Continuous lush dark-green shrubs ONLY behind NE & SW balustrade segments (open drop-off is 100% clear!)

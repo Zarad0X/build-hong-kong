@@ -16,24 +16,33 @@ window.scienceMuseumPiazza=L=>{
   // 1. UPPER PIAZZA DECK (Y = 5.50 m) DROPPING SMOOTHLY TO STREET LEVEL (Y = 0) & FADING OUT!
   //    ZERO floating slab edge, ZERO black podium cliff wall, ZERO visible underside!
   // =========================================================================
-  // Flush top surface of flat Upper Piazza (x = -26.5..25.0, z = 20.1..52.3, y = Y1)
+  // Flush top surface of flat Upper Piazza (x = -26.5..24.42, z = 20.1..52.88, y = Y1)
+  // Stops cleanly at x = 24.42 right where Step 0 of the Grand Staircase begins (ZERO overlap on top treads!)
   {
-    const flatDeck=new T.Mesh(new T.PlaneGeometry(51.5,32.2,1,1).rotateX(-pi/2),m.upperPave);
-    flatDeck.position.set(-0.75,Y1,36.2);
+    const flatDeck=new T.Mesh(new T.PlaneGeometry(50.92,32.78,1,1).rotateX(-pi/2),m.upperPave);
+    flatDeck.position.set(-1.04,Y1,36.49);
     flatDeck.receiveShadow=true;
     piazza.add(flatDeck);
     // Fully enclosed structural foundation strictly underneath flat Upper Piazza (z = 20.2..36.0, invisible externally!)
     // Keeps standing-height 318° rays grounded ON the flat Upper Piazza (y=7.1 m) instead of ducking under the deck!
     box(piazza,m.podiumShadow,-0.5,Y1/2-.06,28.1,48.0,Y1-.12,15.8);
-    // Crisp granite coping rim strictly along NE edge above the NE colonnade (z = 20.1..52.3)
-    box(piazza,m.graniteCurb,-26.55,Y1+.08,36.2,.32,.18,32.2);
+    // Crisp granite coping rim strictly along NE edge above the NE colonnade (z = 20.1..52.88)
+    box(piazza,m.graniteCurb,-26.55,Y1+.08,36.49,.32,.18,32.78);
   }
-  // Seamless continuous NW sloped ground mesh dropping gently from Y=5.50 (z=52.3) -> street Y=0.00 (z=60.8)
-  // across the full NW width AND matching the north grand staircase descent on +X (25.0..45.6)
+  // Seamless continuous NW sloped ground mesh starting STRICTLY AT the outer face of the left brick cheek wall (z0 = 52.88 -> z1 = 60.8)
+  // Follows the exact stepped outer staircase profile along x = 24.4..45.6 strictly outside z = 52.88 -> ZERO stair/cheek clipping!
   {
-    const xs=[-26.5,-20,-12,-4,4,12,20,25.0,27.5,30.0,32.5,35.5,38.5,41.5,45.6];
-    const z0=52.3,z1=60.8,nz=14;
-    const stairH=x=>x<=25.0?Y1:Y1*Math.max(0,1-(x-25.0)/20.6);
+    const xs=[-26.5,-20,-12,-4,4,12,20,24.4,27.2,30.0,32.0,34.8,37.6,39.6,42.4,45.2,46.4];
+    const z0=52.88,z1=60.8,nz=14;
+    const stairH=x=>{
+      if(x<=24.4)return Y1;
+      if(x<=30.0)return 5.50-(x-24.4)/5.6*(5.50-3.68);
+      if(x<=32.0)return 3.68;
+      if(x<=37.6)return 3.68-(x-32.0)/5.6*(3.68-1.84);
+      if(x<=39.6)return 1.84;
+      if(x<=45.2)return 1.84-(x-39.6)/5.6*1.84;
+      return 0;
+    };
     const pos=[],idx=[];
     for(let iz=0;iz<=nz;iz++){
       const tz=iz/nz,z=z0+(z1-z0)*tz;
@@ -81,11 +90,13 @@ window.scienceMuseumPiazza=L=>{
   }
 
   // ---- NE Edge of Upper Piazza (x = -26.5): Clean G/F service colonnade + exterior stair to street ----
-  box(piazza,m.gfConcrete,-24.6,Y1/2,36.2,3.4,Y1-.08,31.9);
+  box(piazza,m.gfConcrete,-24.75,Y1/2,36.55,3.55,Y1-.08,32.9);
   for(let cz=24.0;cz<=50.0;cz+=5.2)box(piazza,m.frameBlue,-26.35,Y1/2,cz,.52,Y1,.52);
+  // Corner closure pier cleanly sealing NE colonnade wall into the NW sloped cheek at z = 52.85 (ZERO standing crack!)
+  box(piazza,m.frameBlue,-26.35,Y1/2,52.82,.54,Y1,.54);
   for(const sz of [31.8,37.0,42.2]){
-    box(piazza,m.windowGlass,-26.25,2.25,sz,.12,3.1,3.2);
-    box(piazza,m.darkFrame,-26.32,2.25,sz,.08,3.1,.08);
+    box(piazza,m.windowGlass,-26.36,2.25,sz,.12,3.1,3.2);
+    box(piazza,m.darkFrame,-26.44,2.25,sz,.06,3.1,.08);
   }
   // Low stainless safety rail strictly along the NE side drop-off (x = -26.52, NOT along shared NW plaza!)
   rod(piazza,m.brushedSteel,[-26.52,Y1+1.02,24.6],[-26.52,Y1+1.02,52.2],.036,6);
@@ -196,12 +207,23 @@ window.scienceMuseumPiazza=L=>{
         box(piazza,m.brushedAlum,px,py+1.62,pz,.14,3.10,.14);
       }
     }
-    // 4) FOUR STEPPED PINK-TILED PLANTER TIERS along outer side of escalator wall (15.jpg right!)
+    // 4) FOUR STEPPED PINK-TILED PLANTER TIERS + UPPER LANDING PLANTER TERRACE (closes site hole at x=30.7, z=24.1 & matches 15.jpg!)
+    // Helper: 4 perimeter coping bars framing recessed soil cleanly (ZERO soil/curb Z-fighting!)
+    const rimCurb=(cx,yTop,cz,w,d,t=.14,h=.08)=>{
+      box(piazza,m.graniteCurb,cx,yTop-h/2,cz-d/2+t/2,w,h,t);
+      box(piazza,m.graniteCurb,cx,yTop-h/2,cz+d/2-t/2,w,h,t);
+      box(piazza,m.graniteCurb,cx-w/2+t/2,yTop-h/2,cz,t,h,d-t*2);
+      box(piazza,m.graniteCurb,cx+w/2-t/2,yTop-h/2,cz,t,h,d-t*2);
+    };
+    // Tall pink-tiled upper planter terrace closing x = 24.5..32.5, z = 23.02..24.68 (seen carrying top palms/ferns in 15.jpg!)
+    box(piazza,m.pinkCurved,28.5,2.62,23.85,8.0,5.24,1.66);
+    rimCurb(28.5,5.32,23.85,8.06,1.72,.14,.08);
+    box(piazza,m.soil,28.5,5.24,23.85,7.72,.08,1.38);
     for(let s=0;s<4;s++){
       const sx=33.6+s*2.65,sh=3.05-s*.62;
-      box(piazza,m.pinkCurved,sx,sh/2,23.68,2.55,sh,1.25);
-      box(piazza,m.graniteCurb,sx,sh+.04,23.68,2.60,.08,1.30);
-      box(piazza,m.soil,sx,sh+.06,23.68,2.30,.05,.98);
+      box(piazza,m.pinkCurved,sx,sh/2,23.85,2.62,sh,1.64);
+      rimCurb(sx,sh+.08,23.85,2.68,1.70,.14,.08);
+      box(piazza,m.soil,sx,sh+.01,23.85,2.34,.08,1.36);
     }
   }
 
@@ -214,6 +236,7 @@ window.scienceMuseumPiazza=L=>{
       {x0:32.0,x1:37.6,y0:3.68,y1:1.84,steps:12},
       {x0:39.6,x1:45.2,y0:1.84,y1:0.00,steps:12},
     ];
+    box(piazza,m.graniteStep,24.46,5.48/2,zCenter,.08,5.48,width);
     box(piazza,m.graniteStep,31.0,3.68/2,zCenter,2.05,3.68,width);
     box(piazza,m.graniteStep,38.6,1.84/2,zCenter,2.05,1.84,width);
     for(const fl of flights){
@@ -242,16 +265,75 @@ window.scienceMuseumPiazza=L=>{
   slopeShape.lineTo(24.4,5.32);slopeShape.lineTo(23.8,5.32);slopeShape.closePath();
   addMesh(piazza,new T.ExtrudeGeometry(slopeShape,{depth:11.4,bevelEnabled:false}),m.grass,0,0,32.40);
 
-  // Bold wide warm orange-red tiled stepped brick curbs descending flight-by-flight alongside EVERY flight & landing (11.jpg, 01.jpg!)
-  for(const wallZ of [31.75,44.45]){
-    const wShape=new T.Shape();
-    wShape.moveTo(23.4,0);wShape.lineTo(46.5,0);wShape.lineTo(46.5,0.88);
-    wShape.lineTo(45.2,0.88);wShape.lineTo(39.6,2.54);wShape.lineTo(37.6,2.54);
-    wShape.lineTo(32.0,4.38);wShape.lineTo(30.0,4.38);wShape.lineTo(24.4,6.18);
-    wShape.lineTo(23.4,6.18);wShape.closePath();
-    addMesh(piazza,new T.ExtrudeGeometry(wShape,{depth:1.28,bevelEnabled:false}),m.piazzaBrick,0,0,wallZ-.64);
+  // Bold wide MUTED REDDISH-BROWN tiled stepped brick curbs with INWARD-SLOPING TOP COPING (11.jpg, 25.jpg!)
+  // Stepping down flight-by-flight & landing-by-landing alongside EVERY staircase flight!
+  {
+    const prof=[[23.4,6.18],[24.4,6.18],[30.0,4.38],[32.0,4.38],[37.6,2.54],[39.6,2.54],[45.2,0.88],[46.5,0.88]];
+    const pushQ=(pos,idx,a,b,c,d)=>{const i0=pos.length/3;pos.push(...a,...b,...c,...d);idx.push(i0,i0+1,i0+2,i0,i0+2,i0+3);};
+    for(const [zOut,zIn,isSouth] of [[31.11,32.39,true],[45.09,43.81,false]]){
+      const pos=[],idx=[];
+      const yInAt=y=>Math.max(.32,y-.44);
+      for(let i=0;i<prof.length-1;i++){
+        const [x0,yo0]=prof[i],[x1,yo1]=prof[i+1],yi0=yInAt(yo0),yi1=yInAt(yo1);
+        if(isSouth){
+          // Inward-sloping top face (high stair side zOut -> slopes down 0.44 m toward garden zIn!)
+          pushQ(pos,idx,[x0,yo0,zOut],[x0,yi0,zIn],[x1,yi1,zIn],[x1,yo1,zOut]);
+          // Outer stair-side vertical face (-Z) & inner garden-side vertical face (+Z)
+          pushQ(pos,idx,[x0,0,zOut],[x0,yo0,zOut],[x1,yo1,zOut],[x1,0,zOut]);
+          pushQ(pos,idx,[x0,0,zIn],[x1,0,zIn],[x1,yi1,zIn],[x0,yi0,zIn]);
+        }else{
+          // Inward-sloping top face (high stair side zOut -> slopes down 0.44 m toward garden zIn!)
+          pushQ(pos,idx,[x0,yi0,zIn],[x0,yo0,zOut],[x1,yo1,zOut],[x1,yi1,zIn]);
+          // Outer stair-side vertical face (+Z) & inner garden-side vertical face (-Z)
+          pushQ(pos,idx,[x0,0,zOut],[x1,0,zOut],[x1,yo1,zOut],[x0,yo0,zOut]);
+          pushQ(pos,idx,[x0,0,zIn],[x0,yi0,zIn],[x1,yi1,zIn],[x1,0,zIn]);
+        }
+      }
+      // End caps at top (x=23.4) & bottom (x=46.5)
+      const [xa,ya]=prof[0],[xb,yb]=prof[prof.length-1];
+      if(isSouth){
+        pushQ(pos,idx,[xa,0,zIn],[xa,yInAt(ya),zIn],[xa,ya,zOut],[xa,0,zOut]);
+        pushQ(pos,idx,[xb,0,zOut],[xb,yb,zOut],[xb,yInAt(yb),zIn],[xb,0,zIn]);
+      }else{
+        pushQ(pos,idx,[xa,0,zOut],[xa,ya,zOut],[xa,yInAt(ya),zIn],[xa,0,zIn]);
+        pushQ(pos,idx,[xb,0,zIn],[xb,yInAt(yb),zIn],[xb,yb,zOut],[xb,0,zOut]);
+      }
+      const cg=new T.BufferGeometry();
+      cg.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+      cg.setIndex(idx);cg.computeVertexNormals();
+      const cm=new T.Mesh(cg,m.piazzaBrick);cm.castShadow=cm.receiveShadow=true;
+      piazza.add(cm);
+    }
+    // Bottom wrap curb at x = 45.35..46.55 also sloping inward toward the planted slope (25.jpg foreground!)
+    const bPos=[],bIdx=[];
+    pushQ(bPos,bIdx,[45.35,.48,31.11],[45.35,.48,45.09],[46.55,.88,45.09],[46.55,.88,31.11]);
+    pushQ(bPos,bIdx,[46.55,0,31.11],[46.55,.88,31.11],[46.55,.88,45.09],[46.55,0,45.09]);
+    pushQ(bPos,bIdx,[45.35,0,45.09],[45.35,.48,45.09],[45.35,.48,31.11],[45.35,0,31.11]);
+    const bg=new T.BufferGeometry();
+    bg.setAttribute("position",new T.Float32BufferAttribute(bPos,3));
+    bg.setIndex(bIdx);bg.computeVertexNormals();
+    const bm=new T.Mesh(bg,m.piazzaBrick);bm.castShadow=bm.receiveShadow=true;
+    piazza.add(bm);
+
+    // Clean stepped brick LEFT cheek wall framing the North Grand Staircase (z = 52.26..52.88, x = 23.8..45.8!)
+    // Separates every stair tread & handrail cleanly from the NW transition slope (ZERO diagonal slope clipping!)
+    const nPos=[],nIdx=[];
+    const zNIn=52.26,zNOut=52.88;
+    const nProf=[[23.8,6.18],[24.4,6.18],[30.0,4.38],[32.0,4.38],[37.6,2.54],[39.6,2.54],[45.2,0.88],[45.8,0.88]];
+    for(let i=0;i<nProf.length-1;i++){
+      const [x0,y0]=nProf[i],[x1,y1]=nProf[i+1];
+      pushQ(nPos,nIdx,[x0,y0,zNIn],[x0,y0,zNOut],[x1,y1,zNOut],[x1,y1,zNIn]);
+      pushQ(nPos,nIdx,[x0,0,zNIn],[x0,y0,zNIn],[x1,y1,zNIn],[x1,0,zNIn]);
+      pushQ(nPos,nIdx,[x0,0,zNOut],[x1,0,zNOut],[x1,y1,zNOut],[x0,y0,zNOut]);
+    }
+    pushQ(nPos,nIdx,[23.8,0,zNOut],[23.8,6.18,zNOut],[23.8,6.18,zNIn],[23.8,0,zNIn]);
+    pushQ(nPos,nIdx,[45.8,0,zNIn],[45.8,0.88,zNIn],[45.8,0.88,zNOut],[45.8,0,zNOut]);
+    const ng=new T.BufferGeometry();
+    ng.setAttribute("position",new T.Float32BufferAttribute(nPos,3));
+    ng.setIndex(nIdx);ng.computeVertexNormals();
+    const nm=new T.Mesh(ng,m.piazzaBrick);nm.castShadow=nm.receiveShadow=true;
+    piazza.add(nm);
   }
-  box(piazza,m.piazzaBrick,46.0,.44,38.1,1.15,.88,13.9);
   // Wooden bench & terracotta planter rim in Upper Piazza foreground (26.jpg bottom-right!)
   box(piazza,m.woodBench,22.6,Y1+.44,35.6,.58,.08,2.4);
   box(piazza,m.woodBench,22.85,Y1+.76,35.6,.08,.45,2.4);
@@ -264,11 +346,12 @@ window.scienceMuseumPiazza=L=>{
     cyl(nightGroup,m.nightGlow,bx,by+.80,bz,.115,.16,undefined,8);
   }
 
-  // ---- BLENDER SCULPTURE #1: Slender Dark-Bronze 3-Blade Kinetic Wind Sculpture (11.jpg!) ----
-  const SC1_X=34.8,SC1_Z=38.6,SC1_Y=2.82;
-  box(piazza,m.piazzaBrick,SC1_X,SC1_Y/2,SC1_Z,2.55,SC1_Y,2.55);
-  box(piazza,m.copperBronze,SC1_X,SC1_Y+.08,SC1_Z,2.70,.14,2.70);
-  addMesh(piazza,window.makeSciencePiazzaSculpture(T),m.copperBronze,SC1_X,SC1_Y+.15,SC1_Z,0.35);
+  // ---- BLENDER SCULPTURE #1: Slender Dark-Bronze 3-Blade Kinetic Wind Sculpture on Raised Square Brick Plinth (11.jpg!) ----
+  const SC1_X=34.8,SC1_Z=38.6,SC1_Y=3.48;
+  box(piazza,m.piazzaBrick,SC1_X,SC1_Y/2,SC1_Z,2.85,SC1_Y,2.85);
+  box(piazza,m.copperBronze,SC1_X,SC1_Y+.09,SC1_Z,3.02,.18,3.02);
+  box(piazza,m.darkFrame,SC1_X,SC1_Y+.22,SC1_Z,.68,.10,.68);
+  addMesh(piazza,window.makeSciencePiazzaSculpture(T),m.copperBronze,SC1_X,SC1_Y+.22,SC1_Z,0.35);
 
   // ---- BLENDER SCULPTURE #2: Sculpted Curved-Ribbed White Wave Shell (11.jpg bottom-left, 25.jpg!) ----
   const SC2_X=43.2,SC2_Z=35.4,SC2_Y=0.72;
@@ -305,14 +388,18 @@ window.scienceMuseumPiazza=L=>{
     box(piazza,m.piazzaBrick,62.9,.29,34.5,1.10,.58,32.5);
     box(piazza,m.soil,62.9,.59,34.5,.85,.04,32.1);
   }
-  // Square recessed granite-framed tree pits for the 12 towering Paperbark trees surrounding the OPEN Lower Piazza (25.jpg!)
+  // Square recessed granite-framed tree pits for the 12 towering Paperbark trees (4 perimeter curb bars -> ZERO flicker!)
   for(const [tx,tz] of [
     [48.0,22.8],[48.2,29.6],[52.4,22.4],[52.6,29.0],
     [58.6,21.8],[61.2,27.0],[61.6,33.8],[61.6,40.6],[61.0,47.2],
     [49.6,49.4],[55.2,49.4],[59.8,49.2]
   ]){
-    box(piazza,m.graniteCurb,tx,.03,tz,2.05,.06,2.05);
-    box(piazza,m.soil,tx,.045,tz,1.68,.04,1.68);
+    const ow=2.08,t=.18,h=.06;
+    box(piazza,m.graniteCurb,tx,h/2,tz-ow/2+t/2,ow,h,t);
+    box(piazza,m.graniteCurb,tx,h/2,tz+ow/2-t/2,ow,h,t);
+    box(piazza,m.graniteCurb,tx-ow/2+t/2,h/2,tz,t,h,ow-t*2);
+    box(piazza,m.graniteCurb,tx+ow/2-t/2,h/2,tz,t,h,ow-t*2);
+    box(piazza,m.soil,tx,.02,tz,ow-t*2-.02,.04,ow-t*2-.02);
   }
 
   // ---- SW Forecourt Circular White-Small-Tile Bench Planter + Curved Brushed Stainless Inner Wall (06.jpg, 12.jpg!) ----
@@ -441,15 +528,17 @@ window.scienceMuseumPiazza=L=>{
     return mesh;
   }
   const padOut=atlas?0:7.5;
-  // 1) Lower Piazza (z = 19.5..56.5, x = 44.5..70.5): pale-grey fine grid + dark bands + pink diagonal stripes (25.jpg!)
-  groundPlane(m.lowerPave,26.0+padOut,37.0+padOut*.5,57.5+padOut*.4,0.00,38.0+padOut*.2,false);
+  // 1) Lower Piazza (z = 19.5..61.8, x = 44.5..70.5): pale-grey fine grid + dark bands + pink diagonal stripes (25.jpg!)
+  groundPlane(m.lowerPave,26.0+padOut,42.3+padOut*.4,57.5+padOut*.4,0.00,40.65+padOut*.2,false);
   // 2) SW Forecourt (z = -19.8..19.6, x = 45.5..71.5): rich warm terracotta RED-BRICK diamond grid + dark-grey criss-cross bands (06.jpg, 12.jpg!)
   groundPlane(m.forecourtPave,26.0+padOut,39.5,58.5+padOut*.4,0.002,-0.1,false);
   // 2b) SW Curved Lecture Hall & Colonnade crisp cool-grey fine-tile ground paving (x = 19.0..45.5, z = -20.6..+20.6)
-  //     Cleanly meets the terracotta Forecourt at x = 45.5 with ZERO overlap/Z-fighting & ZERO sky-blue void!
+  //     Cleanly meets the Forecourt at x = 45.5 with ZERO overlap/Z-fighting & ZERO sky-blue void!
   box(ground,m.colonnadePave,32.25,-0.04,0.0,26.5,.08,41.2);
-  // 3) NE Carpark & building service yard (extends smoothly to foot of NW slope at z = 59.5 so NE corner fades cleanly!)
-  groundPlane(m.neCarpark,72.0+padOut,80.2,-15.5-padOut*.3,0.00,19.4,false);
+  // 2c) Continuous ground sub-base beneath Piazza Stairs, Escalator & Slope (x = 24.2..46.2, z = 20.1..52.5 -> ZERO site holes!)
+  box(ground,m.graniteStep,35.2,-0.07,36.3,22.0,.10,32.4);
+  // 3) NE Carpark & building service yard (extends smoothly under NW fade skirt at z = 61.8 so ZERO crack at z = 57.7!)
+  groundPlane(m.neCarpark,72.0+padOut,82.6,-15.5-padOut*.3,0.00,20.6,false);
   // 4) Open paved Granville Road drop-off apron & brick sidewalk (z = -15.2..-26.4, y = 0.08..0.14 m)
   // Wide open drop-off apron across central Granville Rd (-19.2..+26.0) connecting seamlessly to colonnade!
   groundPlane(m.sidewalk,45.5,11.2,3.4,0.06,-20.8,false);
@@ -457,9 +546,18 @@ window.scienceMuseumPiazza=L=>{
   groundPlane(m.sidewalk,31.0+padOut*.5,6.4,-34.7-padOut*.25,0.14,-23.25,false);
   groundPlane(m.sidewalk,24.0,6.4,37.5,0.14,-23.25,false);
   // Granite kerb edge stepping down cleanly to Granville Road asphalt (wide flush dropped kerb at drop-off!)
-  box(ground,m.graniteCurb,-34.5,.07,-26.38,29.5,.14,.22);
-  box(ground,m.graniteCurb,3.4,.03,-26.38,46.0,.06,.24);
-  box(ground,m.graniteCurb,36.8,.07,-26.38,20.5,.14,.22);
+  box(ground,m.graniteCurb,-34.5,.05,-26.38,29.5,.18,.22);
+  box(ground,m.graniteCurb,3.4,.01,-26.38,46.0,.10,.24);
+  box(ground,m.graniteCurb,36.8,.05,-26.38,20.5,.18,.22);
+  // Solid sidewalk step-riser kerbs closing ALL perimeter edges of the y=0.14/0.06 sidewalks down to y=-0.04 (ZERO street-level cracks!)
+  box(ground,m.graniteCurb,-19.22,.05,-23.25,.20,.18,6.50);
+  box(ground,m.graniteCurb,25.52,.05,-23.25,.20,.18,6.50);
+  box(ground,m.graniteCurb,-34.7-padOut*.25,.05,-20.05,31.2+padOut*.5,.18,.20);
+  box(ground,m.graniteCurb,37.5,.05,-20.05,24.2,.18,.20);
+  box(ground,m.graniteCurb,-50.15-padOut*.5,.05,-23.25,.22,.18,6.50);
+  box(ground,m.graniteCurb,49.45,.05,-23.25,.22,.18,6.50);
+  // Continuous opaque subterranean base slab beneath main building & Granville Rd perimeter (top at y=-0.03 -> ZERO flicker, ZERO sky cracks!)
+  box(ground,m.podiumShadow,2.0,-0.08,-4.0,104.0,.10,48.0);
   // 5) Granville Road 2-lane worn asphalt carriageway + SW Forecourt driveway link (y = 0.0 m, feathered!)
   const roadDepth=atlas?7.5:13.5;
   groundPlane(m.road,120.0+padOut*1.6,roadDepth,8.0,-0.01,-26.4-roadDepth/2,true);

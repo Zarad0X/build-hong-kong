@@ -26,17 +26,17 @@ window.scienceMuseumMaterials=L=>{
       // NW 1/F covered colonnade (y: 5.4..9.0, z: 19.3..26.3, x: -30..28)
       if(p.y>5.35&&p.y<9.15&&p.z>18.8&&p.z<26.2&&p.x>(-30.)&&p.x<28.){
         float d=min(26.1-p.z,min(p.z-19.2,9.0-p.y));
-        k*=mix(1.,.66,smoothstep(.0,3.2,d));
+        k*=mix(1.,.82,smoothstep(.0,3.2,d));
       }
       // SE Granville Road G/F deep recessed drop-off colonnade (y: 0..5.0, z: -20.2..-14.8)
       if(p.y<5.05&&p.z>(-20.4)&&p.z<(-14.6)&&p.x>(-20.)&&p.x<24.){
         float d=max(0.,p.z-(-20.1));
-        k*=mix(1.,.56,smoothstep(.0,3.8,d));
+        k*=mix(1.,.76,smoothstep(.0,3.8,d));
       }
       // SW curved wing G/F open colonnade (y: 0..5.1, x: 27..45)
       if(p.y<5.15&&p.x>27.&&p.x<45.2&&abs(p.z)<20.){
         float d=min(44.8-p.x,19.8-abs(p.z));
-        k*=mix(1.,.74,smoothstep(.0,2.8,d));
+        k*=mix(1.,.86,smoothstep(.0,2.8,d));
       }
       return k;
     }
@@ -93,22 +93,22 @@ window.scienceMuseumMaterials=L=>{
         float zc=hkPos.z>0.?11.0:(-11.0);
         q=vec2(atan(hkPos.z-zc,hkPos.x-35.8)*8.1,hkPos.y);
       }`:""}
-      float fw=smFine(q),near=1.-smoothstep(.004,.028,fw),mid=1.-smoothstep(.025,.16,fw);
+      float fw=smFine(q),near=1.-smoothstep(.004,.028,fw),mid=1.-smoothstep(.05,.30,fw);
       // 2.25 m architectural panel expansion joints
       vec2 pSize=vec2(2.25,2.25);
       vec2 pg=q/pSize+vec2(.0,.05),pid=floor(pg);
       vec2 pr=min(fract(pg),1.-fract(pg))*pSize;
       float pHash=hsHash(pid+floor(n.xz*2.)*13.);
-      float pJoint=(1.-smoothstep(.005,.012+fw*.85,min(pr.x,pr.y)))*min(1.,.022/fw+.16);
-      // Crisp 15 cm glazed ceramic square tile grid + per-tile tonal variation
+      float pJoint=(1.-smoothstep(.005,.012+fw*.85,min(pr.x,pr.y)))*min(1.,.028/fw+.20);
+      // Crisp 15 cm glazed ceramic square tile grid + kiln-fired per-tile tonal variation (visible at plaza range: 26.jpg!)
       vec2 tg=q/.152,tid=floor(tg);
       vec2 tr=min(fract(tg),1.-fract(tg))*.152;
       float tHash=hsHash(tid+31.);
-      float tJoint=(1.-smoothstep(.0025,.006+fw*.7,min(tr.x,tr.y)))*min(1.,.012/fw)*mid;
+      float tJoint=(1.-smoothstep(.003,.008+fw*.85,min(tr.x,tr.y)))*clamp(.038/fw,.24,1.)*mid;
       // Richer per-panel & per-tile micro-variation + subtle HK humidity mottling
-      vec3 tone=mix(vec3(.93,.93,.94),vec3(1.06,1.03,1.01),pHash);
-      tone*=.94+.10*hsValue(q*.26+5.);
-      tone*=1.+mid*.07*(tHash-.5);
+      vec3 tone=mix(vec3(.92,.92,.93),vec3(1.07,1.03,1.01),pHash);
+      tone*=.92+.14*hsValue(q*.26+5.);
+      tone*=1.+mid*.14*(tHash-.5);
       // Rainwater streaks dripping below horizontal spandrel beams
       float drip=0.;
       float s1=hsValue(vec2(q.x*3.7,4.)),s2=hsValue(vec2(q.x*11.,q.y*.35));
@@ -119,8 +119,8 @@ window.scienceMuseumMaterials=L=>{
         if(d>0.&&d<2.6)drip=max(drip,wet*(1.-smoothstep(0.,.35+1.5*s1,d)));
       }
       tone=mix(tone,tone*vec3(.76,.75,.74),drip*.42*step(abs(n.y),.6));
-      float jointMask=clamp(max(pJoint*.76,tJoint*.38),0.,1.);
-      tone*=1.-jointMask*.56;
+      float jointMask=clamp(max(pJoint*.82,tJoint*.64),0.,1.);
+      tone*=1.-jointMask*.62;
       ${HOLD}
       outgoingLight*=tone*smDay(hkPos,n);
       float fres=pow(1.-abs(dot(n,ray)),4.);
@@ -130,10 +130,10 @@ window.scienceMuseumMaterials=L=>{
     return mat;
   };
 
-  m.pinkWall=makeTileWall("pink",0xc8999d,.18,false);
-  m.blushWall=makeTileWall("blush",0xdcd0d3,.17,false);
-  m.sePinkWall=makeTileWall("se-pink",0xb88186,.18,false);
-  m.pinkCurved=makeTileWall("curved",0xc4959a,.18,true);
+  m.pinkWall=makeTileWall("pink",0xc39da0,.18,false);
+  m.blushWall=makeTileWall("blush",0xdcd2d5,.17,false);
+  m.sePinkWall=makeTileWall("se-pink",0xb88589,.18,false);
+  m.pinkCurved=makeTileWall("curved",0xc0989c,.18,true);
 
   // =========================================================================
   // 2. WEATHERED HK SLATE-BLUE CONCRETE BEAMS & PILASTERS
@@ -175,8 +175,8 @@ window.scienceMuseumMaterials=L=>{
     return mat;
   };
 
-  m.steelBlue=makeConcreteFrame("steel-blue",0x637d8b,.68);
-  m.frameBlue=makeConcreteFrame("frame-blue",0xb0bec6,.44);
+  m.steelBlue=makeConcreteFrame("steel-blue",0x849aa8,.66);
+  m.frameBlue=makeConcreteFrame("frame-blue",0xb8c5cd,.40);
 
   // =========================================================================
   // 3. ROOFTOP SMOOTH PINK CONE, SILVER-GREY SPIRE CAP & HEMISPHERICAL DOME
@@ -230,47 +230,49 @@ window.scienceMuseumMaterials=L=>{
 
   // =========================================================================
   // 4. LIQUID MIRROR-POLISHED & BRUSHED STAINLESS STEEL, SATIN ALUMINUM, BRONZE
-  //    High-contrast smooth continuous urban+sky reflection (ZERO flat white washout,
-  //    ZERO hard-edged hsStreet zebra strips or cylinder sawtooth tears!).
+  //    Crisp high-contrast mirror chrome reflecting blue sky, clouds & TST East towers (27.jpg!)
   // =========================================================================
-  const makeMirrorSteel=(key,tintCol,baseHex,rough=.12,side=T.FrontSide)=>{
-    const mat=std(baseHex,rough,.94,{side});
-    shade(mat,"mirror-v4-"+key,`
+  const makeMirrorSteel=(key,tintCol,baseHex,rough=.03,side=T.FrontSide)=>{
+    const mat=std(baseHex,rough,.99,{side});
+    shade(mat,"mirror-v6-"+key,`
       vec3 n=smN,ray=hsRay();
       if(!gl_FrontFacing)n=-n;
       vec3 r=reflect(ray,n);
-      // Smooth continuous azimuth & elevation reflection bands (real liquid-chrome contrast, ZERO step-edges!)
+      // High-contrast liquid mirror stainless steel reflecting TST East glass towers, dark mullions & bright sky clouds (27.jpg!)
       vec2 az=r.xz/max(length(r.xz),.04);
       float ang=atan(az.y,az.x);
-      // Tall TST East urban skyline silhouette reaching r.y ~ 0.68 so upward views (27.jpg!) catch dark towers & bright sky
-      float bldgH=.36+.24*sin(ang*2.0+.5)+.16*cos(ang*3.0-1.2)+.10*sin(ang*5.0+1.8);
-      float bldgShade=.5+.5*sin(ang*3.0+1.4)*cos(ang*2.0-.4);
-      float windowWave=.5+.5*sin(r.y*24.+ang*3.5);
-      // Deep glossy architectural building reflections (dark charcoal-slate + subtle foliage reflection)
-      vec3 darkBldg=mix(vec3(.05,.07,.09),vec3(.21,.24,.27),bldgShade)*(.80+.26*windowWave);
-      vec3 foliage=vec3(.07,.13,.07)*(.7+.5*hsValue(az*2.5+4.));
-      darkBldg=mix(darkBldg,foliage,(1.-smoothstep(-.05,.20,r.y))*(.35+.45*hsValue(az*1.8+9.)));
-      // Crisp sky & sunlit cloud ribbons reflecting cleanly without clipping to flat white
-      float cloud=smoothstep(.38,.80,hsValue(r.xz*1.4/(.35+abs(r.y))+3.));
-      vec3 skyCol=mix(vec3(.66,.76,.86),vec3(.26,.46,.70),smoothstep(.08,.85,max(r.y,0.)));
-      skyCol=mix(skyCol,vec3(.96,.98,1.00),cloud*.60);
-      // Smooth urban horizon transition & dark reflective ground bounce below horizon
-      vec3 gndCol=mix(vec3(.08,.09,.10),vec3(.19,.18,.17),smoothstep(-.7,-.04,r.y));
-      vec3 above=mix(darkBldg,skyCol,smoothstep(bldgH-.09,bldgH+.11,r.y));
-      vec3 mir=mix(gndCol,above,smoothstep(-.08,.06,r.y));
-      // Silky gliding specular sun highlight ribbon along curved chrome
+      float bldgH=.42+.24*sin(ang*3.0+.6)+.16*cos(ang*5.0-1.1)+.08*sin(ang*7.0+1.4);
+      // Alternating crisp dark urban glass facades & gleaming bright reflective curtain-wall bands (27.jpg!)
+      float facet=.5+.5*sin(ang*6.0+1.2);
+      float winH=smoothstep(.62,.90,abs(sin(r.y*36.+ang*2.0)));
+      float winV=smoothstep(.68,.92,abs(sin(ang*28.)));
+      vec3 darkTower=mix(vec3(.022,.034,.044),vec3(.24,.30,.36),smoothstep(.15,.85,facet))*(1.-.55*winH-.42*winV);
+      vec3 brightStrip=mix(vec3(.68,.80,.92),vec3(.92,.96,1.00),smoothstep(.55,.95,facet))*(1.-.32*winH);
+      vec3 bldg=mix(darkTower,brightStrip,smoothstep(.58,.86,sin(ang*9.0+.4)*cos(ang*4.0-.6)*.5+.5));
+      // Deep glossy olive-dark tree canopy & plaza reflections along lower horizon
+      vec3 foliage=vec3(.032,.068,.032)*(.65+.55*hsValue(az*3.2+4.));
+      bldg=mix(bldg,foliage,(1.-smoothstep(-.06,.16,r.y))*(.50+.45*hsValue(az*2.0+9.)));
+      // Bright crisp blue sky & luminous white clouds reflecting cleanly on upper chrome curve (27.jpg!)
+      float cloud=smoothstep(.32,.74,hsValue(r.xz*1.6/(.30+abs(r.y))+3.));
+      vec3 skyCol=mix(vec3(.54,.72,.90),vec3(.14,.38,.74),smoothstep(.06,.82,max(r.y,0.)));
+      skyCol=mix(skyCol,vec3(1.00,1.00,1.02),cloud*.84);
+      // Dark high-contrast glossy piazza/roof reflection below horizon
+      vec3 gndCol=mix(vec3(.025,.032,.038),vec3(.12,.14,.16),smoothstep(-.60,-.02,r.y))*(.78+.44*smoothstep(.6,.9,abs(sin(ang*18.))));
+      vec3 above=mix(bldg,skyCol,smoothstep(bldgH-.03,bldgH+.04,r.y));
+      vec3 mir=mix(gndCol,above,smoothstep(-.03,.03,r.y));
+      // Razor-sharp gleaming chrome specular highlights along curved stainless ring
       vec3 sunDir=normalize(vec3(-.38,.70,.60));
       vec3 rimDir=normalize(vec3(.55,.45,-.65));
-      float spec=pow(max(dot(r,sunDir),0.),28.)*.70+pow(max(dot(r,rimDir),0.),18.)*.28;
-      float fres=pow(1.-abs(dot(n,ray)),3.0);
+      float spec=pow(max(dot(r,sunDir),0.),52.)*1.25+pow(max(dot(r,rimDir),0.),30.)*.52;
+      float fres=pow(1.-abs(dot(n,ray)),2.4);
       vec3 tint=vec3(${tintCol[0].toFixed(2)},${tintCol[1].toFixed(2)},${tintCol[2].toFixed(2)});
-      outgoingLight=(mir*mix(tint,vec3(.96),fres*.50)+vec3(spec)*tint)*hkStrength*(1.-.78*smNight)+diffuseColor.rgb*.03;
+      outgoingLight=(mir*mix(tint,vec3(1.00),fres*.68)+vec3(spec)*tint)*hkStrength*(1.-.76*smNight)+diffuseColor.rgb*.015;
       ${NIGHT}`);
     return mat;
   };
-  m.mirrorSteel=makeMirrorSteel("front",[.82,.85,.89],0xc6d0d8,.12,T.FrontSide);
-  m.mirrorSteelDouble=makeMirrorSteel("double",[.82,.85,.89],0xc6d0d8,.12,T.DoubleSide);
-  m.mirrorDarkSteel=makeMirrorSteel("dark",[.44,.40,.38],0x423c38,.14,T.DoubleSide);
+  m.mirrorSteel=makeMirrorSteel("front",[.88,.92,.96],0xd6e0e8,.03,T.FrontSide);
+  m.mirrorSteelDouble=makeMirrorSteel("double",[.88,.92,.96],0xd6e0e8,.03,T.DoubleSide);
+  m.mirrorDarkSteel=makeMirrorSteel("dark",[.44,.40,.38],0x423c38,.06,T.DoubleSide);
 
   // Rich brushed stainless steel (linear-calibrated brushed metallic midtone + gliding anisotropic reflection
   // + fine horizontal brushed grain so circular Forecourt sign ring reads unmistakably as brushed stainless!)
@@ -375,32 +377,52 @@ window.scienceMuseumMaterials=L=>{
   // =========================================================================
   // 5. ARCHITECTURAL GLAZING WITH SHARP REFLECTIONS & CLEAR INTERIOR VISIBILITY
   // =========================================================================
-  // 7-Column NW Portal Curtain Wall: deep cool charcoal-teal glass with crisp sky/cloud/city
-  // mirror reflections + per-pane tilt while subtly revealing the white space-frame behind (26.jpg, 27.jpg!)
-  m.portalGlass=std(0x1e323a,.10,.28,{transparent:true,opacity:.74});
-  shade(m.portalGlass,"portal-glass-v2",`
+  // 7-Column NW Portal Curtain Wall: DEEP DARK mirror-reflective smoky charcoal-olive glass reflecting
+  // natural dark-olive plaza tree canopies across lower/mid panes & crisp TST East towers/sky above (26.jpg, 27.jpg!)
+  m.portalGlass=std(0x0d1210,.06,.38,{transparent:true,opacity:.92});
+  shade(m.portalGlass,"portal-glass-v5",`
     vec3 n=smN,ray=hsRay();
     vec2 q=smFace(hkPos,n);
     vec2 pane=floor(q/vec2(1.38,1.11));
     float ph=hsHash(pane+9.),ph2=hsHash(pane+23.);
-    vec3 pn=normalize(n+vec3((ph-.5)*.032,(ph2-.5)*.018,(ph-.5)*.024));
+    vec3 pn=normalize(n+vec3((ph-.5)*.052,(ph2-.5)*.032,(ph-.5)*.036));
     vec3 r=reflect(ray,pn);
-    vec3 mir=hsStreet(hkPos,r);
-    float fres=pow(1.-abs(dot(pn,ray)),2.6);
-    vec3 tint=vec3(.76,.88,.92)*(.86+.26*ph);
-    outgoingLight=mix(diffuseColor.rgb*.25,mir*tint,clamp(.60+.35*fres,0.,.95))*hkStrength*(1.-.78*smNight)+vec3(.12,.14,.16)*smNight;
-    diffuseColor.a=clamp(.58+.34*fres,0.,.90);`);
+    // Crisp TST East commercial glass-tower facade grid & bright pale overcast sky reflection on upper panes (26.jpg!)
+    float az=atan(r.x,max(abs(r.z),.08));
+    float winH=smoothstep(.70,.92,abs(sin(r.y*42.+ph*1.4)));
+    float winV=smoothstep(.76,.94,abs(sin(az*32.)));
+    float towerSil=.26+.18*sin(az*3.2+1.1)+.08*cos(az*6.5-.4);
+    vec3 towerCol=mix(vec3(.06,.075,.078),vec3(.26,.29,.30),smoothstep(-.12,.40,r.y))*(1.-.42*winH-.28*winV);
+    vec3 skyCol=mix(vec3(.30,.35,.37),vec3(.52,.56,.58),smoothstep(.12,.72,r.y));
+    float cloud=smoothstep(.40,.82,hsValue(r.xz*1.8/(.35+abs(r.y))+2.));
+    skyCol=mix(skyCol,vec3(.64,.67,.68),cloud*.48);
+    vec3 upperRef=mix(towerCol,skyCol,smoothstep(towerSil-.06,towerSil+.10,r.y));
+    // Natural muted dark charcoal-olive TREE CANOPY silhouettes & dappled sky breaks across lower/mid panes (26.jpg!)
+    vec2 tq=vec2(az*3.8+hkPos.x*.09,r.y*4.2);
+    float crown1=hsValue(tq*1.8+vec2(2.4,1.1));
+    float crown2=hsValue(tq*5.8+vec2(7.1,3.3));
+    float crown3=hsValue(tq*14.5);
+    float treeMask=smoothstep(.30,.68,crown1*.52+crown2*.48)*(1.-smoothstep(.02,.38,r.y+.18*crown1))*smoothstep(-.48,-.10,r.y);
+    vec3 treeCol=mix(vec3(.028,.042,.028),vec3(.092,.118,.070),smoothstep(.28,.80,crown2*.52+crown3*.48));
+    vec3 mir=mix(upperRef,treeCol,treeMask*.84);
+    // Neutral smoky charcoal-olive mirror glass by day (matches 26.jpg #474d45!) + warm amber lobby glow by night!
+    float fres=pow(1.-abs(dot(pn,ray)),2.2);
+    vec3 tint=vec3(.86,.89,.86)*(.80+.36*ph);
+    float lowerGlow=1.-smoothstep(7.5,13.1,hkPos.y);
+    vec3 nightLit=vec3(.58,.40,.18)*(.45+.55*lowerGlow)*(.85+.25*ph);
+    outgoingLight=mix(vec3(.018,.024,.022),mir*tint,clamp(.74+.24*fres,0.,.97))*hkStrength*(1.-.82*smNight)+nightLit*smNight;
+    diffuseColor.a=clamp(.87+.11*fres,0.,.97);`);
 
   // Clear lightly-reflective architectural glass for Cylindrical Stairwell Towers,
-  // Portal rear space-frame canopy, Escalator balustrades & Pavilion glass pyramids (01.jpg, 26.jpg!)
-  m.stairGlass=std(0x4b6a76,.14,.16,{transparent:true,opacity:.36,depthWrite:false});
-  shade(m.stairGlass,"stair-glass",`
+  // Portal rear space-frame canopy, Escalator balustrades & Pavilion glass pyramids (01.jpg, 26.jpg, 27.jpg!)
+  m.stairGlass=std(0x3a5460,.10,.18,{transparent:true,opacity:.24,depthWrite:false});
+  shade(m.stairGlass,"stair-glass-v2",`
     vec3 n=smN,ray=hsRay();vec2 q=smFace(hkPos,n);
     float ph=hsHash(floor(q/vec2(1.4,2.0)));
-    vec3 mir=hsSoft(hkPos,reflect(ray,n),.06)*vec3(.82,.92,.98)*(.88+.22*ph);
-    float fres=pow(1.-abs(dot(n,ray)),3.2);
-    outgoingLight=mix(diffuseColor.rgb*.30,mir,clamp(.35+.55*fres,0.,.88))*hkStrength*(1.-.75*smNight);
-    diffuseColor.a=clamp(.26+.48*fres,0.,.76);`);
+    vec3 mir=hsSoft(hkPos,reflect(ray,n),.06)*vec3(.68,.78,.86)*(.86+.22*ph);
+    float fres=pow(1.-abs(dot(n,ray)),3.4);
+    outgoingLight=mix(diffuseColor.rgb*.24,mir,clamp(.28+.56*fres,0.,.84))*hkStrength*(1.-.75*smNight);
+    diffuseColor.a=clamp(.16+.44*fres,0.,.68);`);
 
   // Clear entrance lobby glazing (reveals warm lit interiors & door frames day & night!)
   m.lobbyGlass=std(0x2d4a56,.14,.16,{transparent:true,opacity:.32,depthWrite:false});
@@ -499,29 +521,57 @@ window.scienceMuseumMaterials=L=>{
     tone*=1.-.18*exp(-max(hkPos.y,0.)*2.4);
     ${HOLD}outgoingLight*=tone*smDay(hkPos,n);${NIGHT}`);
 
-  // Warm illuminated interior lobby walls, floor & downlight ceiling (bright in day & glowing at night!)
-  m.lobbyWall=std(0xeadfc8,.64,.02);
-  shade(m.lobbyWall,"lobby-wall-v2",`
+  // Authentic HK Science Museum 1/F Main Lobby interior finishes (16.jpg & 26.jpg!):
+  // Deep charcoal-slate interior wall with subtle warm ambient bounce (eliminates bright empty grey box in 318°!)
+  m.lobbyWall=std(0x3a3e46,.76,.04);
+  shade(m.lobbyWall,"lobby-wall-v3",`
     vec3 n=smN;vec2 q=smFace(hkPos,n);
-    float panel=1.-smoothstep(.004,.014,abs(fract(q.x/1.5)-.5)*1.5);
-    vec3 lit=diffuseColor.rgb*(.88+.16*hsValue(q*.8))*(1.-.12*panel);
-    outgoingLight=lit*mix(vec3(1.10,1.06,.96),vec3(1.52,1.34,.98),smNight);`);
+    float panel=1.-smoothstep(.005,.018,abs(fract(q.x/1.8)-.5)*1.8);
+    float band=1.-smoothstep(.005,.016,abs(fract(q.y/1.2)-.5)*1.2);
+    // Depth-graded recessed lobby wall: darker high near grid ceiling, warm-lit mid band near counters & signage
+    float warmPool=exp(-pow((hkPos.y-7.4)*.45,2.));
+    vec3 dayCol=diffuseColor.rgb*(.72+.20*hsValue(q*.9))*(1.-.18*max(panel,band*.7));
+    dayCol=mix(dayCol,dayCol*vec3(1.48,1.34,1.12),warmPool*.45);
+    vec3 nightCol=mix(vec3(.24,.20,.16),vec3(1.18,.88,.50),.55+.45*warmPool)*(1.-.16*panel);
+    outgoingLight=mix(dayCol*.62,nightCol,smNight);`);
 
-  m.lobbyFloor=std(0x646c76,.66,.05);
-  shade(m.lobbyFloor,"lobby-floor",`
+  // Warm illuminated interior alcove wall (for Resource Centre glazed partition visible inside main lobby: 16.jpg!)
+  m.lobbyWarmRoom=std(0xd8c89c,.62,.02);
+  shade(m.lobbyWarmRoom,"lobby-warm-room",`
+    vec3 n=smN;vec2 q=smFace(hkPos,n);
+    float shelf=1.-smoothstep(.02,.06,abs(fract(q.y/.42)-.5)*.42);
+    float books=hsHash(floor(vec2(q.x*5.5,q.y/.42)));
+    vec3 base=diffuseColor.rgb*(.82+.22*books)*(1.-.28*shelf);
+    outgoingLight=base*mix(vec3(.88,.84,.68),vec3(1.65,1.38,.86),smNight);`);
+
+  // Deep slate-blue-grey museum carpet floor with subtle teal curved entrance path (16.jpg!)
+  m.lobbyFloor=std(0x2c3240,.88,.02);
+  shade(m.lobbyFloor,"lobby-floor-v2",`
     vec2 q=hkPos.xz;
     vec2 r=min(fract(q/.6),1.-fract(q/.6))*.6;
-    float j=1.-smoothstep(.003,.01,min(r.x,r.y));
-    vec3 c=diffuseColor.rgb*(.92+.20*hsValue(q*1.8))*(1.-.16*j);
-    outgoingLight=c*mix(vec3(.96,.96,.98),vec3(1.25,1.14,.94),smNight);`);
+    float j=1.-smoothstep(.003,.012,min(r.x,r.y));
+    float pathZone=smoothstep(14.0,17.2,q.y)*smoothstep(6.0,11.0,q.x)*(1.-smoothstep(15.5,19.5,q.x));
+    vec3 carpet=mix(vec3(.048,.056,.082),vec3(.078,.112,.110),pathZone)*(.88+.24*hsValue(q*2.2))*(1.-.14*j);
+    // Warm reflected downlight pools across the deep blue carpet (visible day & bright at night!)
+    vec2 g=fract(q/vec2(2.2,2.2))-.5;
+    float spot=exp(-dot(g,g)*9.0);
+    vec3 dayLit=carpet*(.90+.45*spot)+vec3(.05,.045,.035)*spot;
+    vec3 nightLit=carpet*1.8+vec3(.32,.24,.13)*(.35+.85*spot);
+    outgoingLight=mix(dayLit,nightLit,smNight);`);
 
-  m.lobbyCeiling=std(0xf2e8cf,.48,.02);
-  shade(m.lobbyCeiling,"lobby-ceiling",`
+  // Dark charcoal-black exposed-grid lobby ceiling studded with glowing rows of warm recessed spotlights (16.jpg!)
+  m.lobbyCeiling=std(0x14171c,.84,.08);
+  shade(m.lobbyCeiling,"lobby-ceiling-v2",`
     vec2 q=hkPos.xz;
-    vec2 g=fract(q/vec2(2.0,2.2))-.5;
-    float lamp=1.-smoothstep(.12,.24,length(g));
-    vec3 base=vec3(.40,.41,.42);
-    outgoingLight=mix(base,vec3(1.65,1.48,1.14)*mix(.92,1.50,smNight),lamp);`);
+    // Crisp dark architectural ceiling grid beams + bright linear warm-white recessed downlight arrays (16.jpg!)
+    float beamX=1.-smoothstep(.04,.09,abs(fract(q.x/2.2)-.5)*2.2);
+    float beamZ=1.-smoothstep(.04,.09,abs(fract(q.y/1.8)-.5)*1.8);
+    vec2 lg=fract(q/vec2(1.45,1.80))-.5;
+    float lamp=1.-smoothstep(.07,.16,length(lg));
+    float halo=exp(-dot(lg,lg)*12.0);
+    vec3 gridCol=mix(vec3(.018,.020,.024),vec3(.055,.060,.068),max(beamX,beamZ));
+    vec3 bulb=vec3(1.95,1.68,1.18)*mix(1.05,1.75,smNight);
+    outgoingLight=mix(gridCol+vec3(.20,.16,.10)*halo*mix(.7,1.5,smNight),bulb,lamp);`);
 
   // Weathered main waterproof roof membrane & ochre NE mechanical roof deck
   m.roofDeck=std(0xc8c6bf,.88,.02);
@@ -625,18 +675,20 @@ window.scienceMuseumMaterials=L=>{
     // Subtle dusty-pink diagonal inlay bands crossing the central open square (25.jpg!)
     float diag=abs(fract((q.x+q.y-72.)/9.5)-.5)*9.5;
     float inPink=(1.-smoothstep(.85,1.05+fw,diag))*step(47.5,q.x)*step(q.x,61.5)*step(24.,q.y)*step(q.y,47.);
-    // Crisp 15 cm fine square pavers
+    // Crisp 15 cm fine square pavers with authentic warm pale-grey sunlit stone, broad weathering blotches & sharp tile grout (25.jpg #cdc5b7!)
     vec2 tg=q/.155,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.155;
     float th=hsHash(tid+17.);
-    float grout=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.014/fw+.10);
-    vec3 greyCol=mix(vec3(.40,.41,.41),vec3(.48,.48,.47),th)*(.90+.16*hsValue(q*.42));
-    vec3 pinkCol=mix(vec3(.48,.34,.32),vec3(.55,.40,.38),th)*(.92+.14*hsValue(q*.42));
-    vec3 bandCol=vec3(.20,.21,.22)*(.86+.24*hsValue(q*1.5));
+    float grout=(1.-smoothstep(.0035,.010+fw*.85,min(tr.x,tr.y)))*clamp(.034/fw,.28,1.);
+    float mottle=hsValue(q*.22+2.)*.48+hsValue(q*.95+7.)*.34+hsValue(q*3.8+3.)*.18;
+    float stain=smoothstep(.38,.86,hsValue(q*.36+11.)*.6+hsValue(q*1.5+4.)*.4);
+    vec3 greyCol=mix(vec3(.36,.35,.32),vec3(.59,.56,.51),th)*(.72+.50*mottle);
+    vec3 pinkCol=mix(vec3(.44,.32,.30),vec3(.56,.41,.38),th)*(.76+.42*mottle);
+    vec3 bandCol=vec3(.19,.20,.20)*(.82+.32*hsValue(q*1.5));
     vec3 c=mix(greyCol,pinkCol,inPink*.78);
     c=mix(c,bandCol,inBand);
-    c*=1.-.38*grout*(1.-inBand*.5);
-    c*=1.+near*.14*(hsHash(floor(q*160.))-.5);
-    c*=1.-.18*smoothstep(.54,.84,hsValue(q*.85+4.));
+    c*=1.-.54*grout*(1.-inBand*.45);
+    c*=1.+near*.20*(hsHash(floor(q*160.))-.5);
+    c*=1.-.34*stain;
     float light=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
     outgoingLight=c*light*.96*smDay(hkPos,vec3(0.,1.,0.));
     if(smNight>.5)outgoingLight+=c*smNightGlow(hkPos,vec3(0.,1.,0.))*.95;`;
@@ -644,38 +696,43 @@ window.scienceMuseumMaterials=L=>{
   m.lowerPave=std(0xb8b6b0,.88,.02,{transparent:true,depthWrite:false});
   shade(m.lowerPave,"lower-pave",LOWER_PAVE_BODY+DUSK+"diffuseColor.a=smEdge(hkPos);");
 
-  // (C) SW Forecourt Paving (06.jpg & 12.jpg: rich warm terracotta RED-BRICK diamond grid + bold dark-grey criss-cross bands!)
+  // (C) SW Forecourt Paving (06.jpg & 12.jpg: DARKER MUTED RED-BRICK concentrated around the circular planter,
+  //     switching cleanly across the dark-grey diagonal bands into COOL PALE-GREY SMALL TILES outside!)
   const FORECOURT_PAVE_BODY=`
     vec2 q=hkPos.xz;float fw=smFine(q),near=1.-smoothstep(.003,.020,fw);
     vec2 rel=q-vec2(60.5,5.5);
     // 45-degree rotated diamond grid centered on the Phoenix Tree circular bench planter!
     vec2 rq=vec2(rel.x*.7071-rel.y*.7071,rel.x*.7071+rel.y*.7071);
-    float cell=3.85,bw=.44;
+    float cell=3.85,bw=.42;
     vec2 cf=fract(rq/cell);
     vec2 db=min(cf,1.-cf)*cell;
     float inBand=1.-smoothstep(bw*.5-fw*.5,bw*.5+fw*.5,min(db.x,db.y));
-    // Cool-grey colonnade rim ONLY immediately beneath SW colonnade (x < 46.2) & driveway apron (z < -13.6)
-    float greyZone=max(1.-smoothstep(45.6,46.2,q.x),1.-smoothstep(-14.2,-13.4,q.y));
-    // Fine 15 cm red-brick square tiles aligned with the diamond grid!
+    // Red-brick zone strictly concentrated right around the circular planter (~2 diamonds = 4x4 carpet snapped to dark-grey bands!)
+    // Outside this central diamond carpet -> crisp pale cool-grey small square tiles on ALL sides (exact match to 06.jpg, 12.jpg & aerial!)
+    float inDiamond=step(abs(rq.x),cell*2.0)*step(abs(rq.y),cell*2.0);
+    float notOuter=step(50.8,q.x)*step(-8.2,q.y);
+    float brickMask=inDiamond*notOuter;
+    // Fine 15 cm square tiles aligned with the diamond grid!
     vec2 tg=rq/.155,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.155;
     float th=hsHash(tid+29.);
-    float grout=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.014/fw+.10);
-    // Linear-calibrated rich warm terracotta red-brick (sRGB ~#9e5b48..#b46d57, NOT pale grey-white!)
-    vec3 terraCol=mix(vec3(.30,.104,.068),vec3(.40,.146,.096),th)*(.90+.18*hsValue(q*.48));
-    vec3 greyCol=mix(vec3(.34,.35,.36),vec3(.41,.42,.42),th)*(.90+.16*hsValue(q*.48));
+    float grout=(1.-smoothstep(.003,.0075+fw*.75,min(tr.x,tr.y)))*clamp(.028/fw,.22,1.);
+    // Darker dusty weathered red-brick (earthy muted chroma matching 12.jpg #a1887f & 06.jpg -> ZERO bright orange!)
+    vec3 terraCol=mix(vec3(.200,.132,.118),vec3(.264,.174,.154),th)*(.88+.22*hsValue(q*.48));
+    // Pale cool-grey small square pavers outside the central red-brick diamond carpet (12.jpg left/bottom & 06.jpg!)
+    vec3 greyCol=mix(vec3(.34,.35,.36),vec3(.44,.45,.45),th)*(.88+.20*hsValue(q*.48));
     // Bold deep charcoal-slate diagonal criss-cross stone bands (06.jpg, 12.jpg!)
-    vec3 bandCol=vec3(.065,.072,.078)*(.86+.26*hsValue(q*1.6));
-    vec3 c=mix(terraCol,greyCol,greyZone);
+    vec3 bandCol=vec3(.068,.074,.080)*(.86+.26*hsValue(q*1.6));
+    vec3 c=mix(greyCol,terraCol,brickMask);
     c=mix(c,bandCol,inBand);
-    c*=1.-.42*grout*(1.-inBand*.45);
+    c*=1.-.48*grout*(1.-inBand*.45);
     c*=1.+near*.14*(hsHash(floor(q*160.))-.5);
     c*=1.-.18*smoothstep(.54,.84,hsValue(q*.9+9.));
     float light=dot(outgoingLight,vec3(.30,.55,.15))/max(dot(diffuseColor.rgb,vec3(.30,.55,.15)),.01);
     outgoingLight=c*light*.96*smDay(hkPos,vec3(0.,1.,0.));
     if(smNight>.5)outgoingLight+=c*smNightGlow(hkPos,vec3(0.,1.,0.))*.95;`;
 
-  m.forecourtPave=std(0x9e5e4b,.88,.02,{transparent:true,depthWrite:false});
-  shade(m.forecourtPave,"forecourt-pave",FORECOURT_PAVE_BODY+DUSK+"diffuseColor.a=smEdge(hkPos);");
+  m.forecourtPave=std(0x885c56,.88,.02,{transparent:true,depthWrite:false});
+  shade(m.forecourtPave,"forecourt-pave-v2",FORECOURT_PAVE_BODY+DUSK+"diffuseColor.a=smEdge(hkPos);");
 
   // Crisp cool-grey fine-tile colonnade paving strictly beneath SW curved Lecture Hall wall (06.jpg far left!)
   m.colonnadePave=std(0x9ea0a2,.88,.02);
@@ -689,16 +746,23 @@ window.scienceMuseumMaterials=L=>{
     outgoingLight=c*light*.96*smDay(hkPos,vec3(0.,1.,0.));
     if(smNight>.5)outgoingLight+=c*smNightGlow(hkPos,vec3(0.,1.,0.))*.95;`);
 
-  // Warm orange-red terracotta square wall tiles (stepped stair retaining walls & Upper Piazza planter: 11.jpg, 01.jpg!)
-  m.piazzaBrick=std(0xc07052,.80,.03);
-  shade(m.piazzaBrick,"piazza-brick",`
-    vec3 n=smN;vec2 q=smFace(hkPos,n);float fw=smFine(q),near=1.-smoothstep(.003,.020,fw);
-    vec2 tg=q/.16,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.16;
+  // Earthy muted reddish-brown small square wall tiles (inward-sloping stepped stair curbs & Upper Piazza circular planter: 11.jpg, 08.jpg, 25.jpg!)
+  // Uses polar cylindrical wrap around the Upper Piazza circular sloped planter (-11.5, 42.6) so courses run strictly HORIZONTAL (ZERO diagonal skew!)
+  m.piazzaBrick=std(0xae8c73,.84,.03);
+  shade(m.piazzaBrick,"piazza-brick-v7",`
+    vec3 n=smN;
+    vec2 pd=hkPos.xz-vec2(-11.5,42.6);
+    float pr=length(pd);
+    bool isCircPlanter=(pr>5.6&&pr<8.6&&hkPos.y>5.40&&hkPos.y<6.72);
+    vec2 q=isCircPlanter?vec2(atan(pd.y,pd.x)*7.25,(hkPos.y-5.5)*1.42):smFace(hkPos,n);
+    float fw=isCircPlanter?max(length(fwidth(hkPos.xz)),1e-4):smFine(q);
+    float near=1.-smoothstep(.003,.024,fw);
+    vec2 tg=q/.142,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.142;
     float th=hsHash(tid+23.);
-    float j=(1.-smoothstep(.0025,.0065+fw*.7,min(tr.x,tr.y)))*min(1.,.014/fw+.10);
-    vec3 tone=mix(vec3(.88,.82,.78),vec3(1.12,1.02,.94),th)*(.92+.14*hsValue(q*.9));
-    tone*=1.-.46*j+near*.08*(hsHash(floor(q*150.))-.5);
-    if(n.y>.5)tone*=vec3(1.08,1.04,1.00);
+    float j=(1.-smoothstep(.003,.009+fw*.85,min(tr.x,tr.y)))*clamp(.032/fw,.26,1.);
+    vec3 tone=mix(vec3(.78,.76,.74),vec3(1.18,1.10,1.00),th)*(.82+.34*hsValue(q*.75));
+    tone*=1.-.62*j+near*.14*(hsHash(floor(q*150.))-.5);
+    if(n.y>.35&&!isCircPlanter)tone*=vec3(1.18,1.14,1.06);
     ${HOLD}outgoingLight*=tone*smDay(hkPos,n);${NIGHT}`);
 
   // Crisp small 10 cm ivory-white ceramic tiles for SW Forecourt circular bench planter (06.jpg, 12.jpg!)
@@ -807,12 +871,31 @@ window.scienceMuseumMaterials=L=>{
     vec3 tone=mix(lush,dry,smoothstep(.30,.78,a*.65+b*.35))*(.86+.28*c);
     ${HOLD}outgoingLight*=tone;${NIGHT}`);
 
-  m.leafCore=std(0x283e1f,.95,.01);
+  m.leafCore=std(0x263c1c,.95,.01);
   shade(m.leafCore,"leaf-core",`
     vec2 q=hkPos.xz;outgoingLight*=.62+.55*hsValue(q*3.5)+.35*(hsHash(floor(q*24.))-.5);`);
-  m.leafCoreLime=std(0x7c9830,.95,.01);
+  m.leafCoreLime=std(0x8ea42e,.95,.01);
   shade(m.leafCoreLime,"leaf-core-lime",`
-    vec2 q=hkPos.xz;outgoingLight*=.72+.48*hsValue(q*3.5)+.28*(hsHash(floor(q*24.))-.5);`);
+    vec2 q=hkPos.xz;outgoingLight*=.74+.48*hsValue(q*3.5)+.28*(hsHash(floor(q*24.))-.5);`);
+
+  // High-contrast layered peeling Melaleuca paperbark trunk material (warm parchment flakes, golden-tan strips & dark brown fissures: 25.jpg!)
+  m.paperbarkMat=std(0xd0c1a8,.94,.01);
+  shade(m.paperbarkMat,"paperbark-flaky-v2",`
+    vec3 n=smN;
+    vec2 q=vec2(atan(n.z,n.x)*1.6+hkPos.x*.65+hkPos.z*.65,hkPos.y);
+    float strip1=hsValue(vec2(q.x*16.,q.y*1.4));
+    float strip2=hsValue(vec2(q.x*34.+4.,q.y*3.8+strip1*2.2));
+    float shred=abs(fract(q.x*7.5+strip1*1.8)-.5)*2.;
+    float peelEdge=smoothstep(.38,.66,shred);
+    float crack=smoothstep(.46,.80,hsValue(vec2(q.x*22.,q.y*2.2+9.)))*peelEdge;
+    vec3 cream=vec3(1.16,1.10,.98);
+    vec3 buff=vec3(.74,.58,.40);
+    vec3 innerBark=vec3(.20,.13,.08);
+    vec3 tone=mix(buff,cream,smoothstep(.26,.70,strip1*.55+strip2*.45));
+    tone=mix(tone,innerBark,crack*.92);
+    tone*=.80+.34*hsValue(vec2(q.x*48.,q.y*11.));
+    tone*=mix(.66,1.05,smoothstep(0.,1.1,hkPos.y));
+    ${HOLD}outgoingLight*=tone;${NIGHT}`);
 
   m.soil=std(0x46392b,.96,.01);
   shade(m.soil,"soil",`
@@ -834,6 +917,31 @@ window.scienceMuseumMaterials=L=>{
   m.nightGlow=new T.MeshBasicMaterial({color:0xffe4b0,transparent:true,opacity:.85,depthWrite:false});
   m.nightConeGlow=new T.MeshBasicMaterial({color:0xffd4c8,transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide});
   m.nightBeam=new T.MeshBasicMaterial({color:0xa8deff,transparent:true,opacity:.42,depthWrite:false});
+
+  // =========================================================================
+  // 8. SHARED HK_PROPS.weather LAYER (ledge rain-runs, foot splash, mottling & covered shade!)
+  // =========================================================================
+  if(window.HK_PROPS?.weather){
+    const aged=window.HK_PROPS.weather({hk,ground:0,seed:"science-museum"});
+    for(const mat of [m.pinkWall,m.blushWall,m.sePinkWall]){
+      aged(mat,"brick",{runs:.24,foot:.14,broad:.09,patch:.03,grain:.07,salt:0,top:.14,hold:.35});
+    }
+    aged(m.steelBlue,"concrete",{runs:.54,foot:.18,broad:.14,patch:.06,grain:.07,salt:.08,top:.32,hold:.55});
+    aged(m.frameBlue,"concrete",{runs:.28,foot:.14,broad:.07,patch:.03,grain:.05,salt:.03,top:.24,hold:.55});
+    aged(m.gfConcrete,"concrete",{runs:.28,foot:.35,broad:.10,patch:.04,grain:.07,salt:.04,top:.25,hold:.65});
+    aged(m.darkGranite,"stone",{runs:.18,foot:.26,broad:.07,grain:.05,top:.20,hold:.60});
+    aged(m.gfGreyTile,"stone",{runs:.14,foot:.22,broad:.07,grain:.05,top:.18,hold:.55});
+    aged(m.roofDeck,"tile",{broad:.14,top:.46,grain:.05,hold:.65});
+    aged(m.neRoofDeck,"tile",{broad:.16,top:.50,grain:.05,hold:.65});
+    aged(m.piazzaBrick,"brick",{runs:.16,foot:0,broad:.08,patch:.02,grain:.08,salt:.04,top:.16,hold:.55,ground:-30});
+    aged(m.balusterBase,"brick",{runs:.16,foot:.26,broad:.08,grain:.06,salt:.05,top:.18,hold:.60});
+    aged(m.graniteStep,"stone",{runs:.08,foot:0,broad:.09,grain:.07,top:.18,hold:.60,ground:-30});
+    aged(m.graniteCurb,"stone",{runs:.10,foot:0,broad:.08,grain:.06,top:.18,hold:.60,ground:-30});
+    aged(m.whiteTile,"stone",{runs:.06,foot:.12,broad:.04,grain:.05,top:.10,hold:.55});
+    aged(m.upperPave,"stone",{runs:0,foot:0,broad:.08,grain:.07,top:.14,hold:0,ground:-30});
+    aged(m.colonnadePave,"stone",{runs:0,foot:0,broad:.08,grain:.07,top:.14,hold:.50});
+    L.aged=aged;
+  }
 
   return{setNight(on){night.value=on?1:0;}};
 };

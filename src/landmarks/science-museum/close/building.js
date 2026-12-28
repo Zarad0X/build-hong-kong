@@ -55,22 +55,60 @@ window.scienceMuseumBuilding=L=>{
   box(building,m.lobbyWall,2.25,13.6,-.5,39.6,17.2,29.0);
   box(building,m.roofDeck,2.25,YROOF-.35,0,40.5,.70,40.2);
 
-  // ---- NW (+Z = +20.1) 1/F MAIN ENTRANCE LOBBY, PINK WALL & DISPLAY CASES (26.jpg, 08.jpg!) ----
-  box(building,m.lobbyFloor,2.25,Y1+.06,16.5,40.0,.14,7.2);
-  box(building,m.lobbyCeiling,2.25,Y1+4.65,16.5,40.0,.14,7.2);
-  box(building,m.lobbyWall,2.25,Y1+2.35,12.9,40.0,4.6,.30);
-  for(let lx=-14;lx<=19;lx+=6.5){
-    cyl(building,m.frameBlue,lx,Y1+2.35,17.4,.32,4.55,undefined,14);
+  // ---- NW (+Z = +20.1) 1/F MAIN ENTRANCE LOBBY, DEEP CHARCOAL CEILING, DOWNLIGHTS, COUNTERS, BANNERS & RESOURCE CENTRE (16.jpg, 26.jpg!) ----
+  // Deep architectural lobby shell (z = 10.6..20.0) with dark exposed-grid ceiling, slate-blue carpet & recessed walls
+  box(building,m.lobbyFloor,2.25,Y1+.06,15.3,40.0,.14,9.6);
+  box(building,m.lobbyCeiling,2.25,Y1+4.65,15.3,40.0,.14,9.6);
+  box(building,m.lobbyWall,2.25,Y1+2.35,10.5,40.0,4.6,.32);
+  // Exposed dark architectural ceiling beams & glowing warm-white recessed spotlight rows visible through entrance doors (16.jpg!)
+  for(let cz=11.6;cz<=19.2;cz+=1.90){
+    box(building,m.darkFrame,10.5,Y1+4.52,cz,25.0,.14,.14);
+    for(let lx=1.5;lx<=21.5;lx+=2.2){
+      cyl(building,m.warmLamp,lx,Y1+4.48,cz,.12,.05,undefined,8);
+    }
   }
-  // Ticketing / Information desk & illuminated interior display panels visible through glass
-  box(building,m.gfGreyTile,-8.0,Y1+.58,15.8,6.8,1.16,1.2);
+  // Structural lobby columns standing on carpet up to dark ceiling grid
+  for(let lx=-14;lx<=19;lx+=6.5){
+    cyl(building,m.darkFrame,lx,Y1+2.35,17.2,.30,4.55,undefined,14);
+  }
+  // Information / Reception & Ticketing Counters anchored firmly to lobby floor (visible right through front glass & doors!)
+  box(building,m.darkGranite,-8.0,Y1+.58,15.8,6.8,1.16,1.2);
   box(building,m.brushedSteel,-8.0,Y1+1.18,15.8,7.0,.06,1.3);
-  box(building,m.lobbyWall,7.2,Y1+2.35,15.2,.25,4.5,3.8);
+  // Main central-right reception & enquiry desk inside entrance bay (x = 15.8..20.8, z = 14.8, visible in 318° & view-portal!)
+  box(building,m.darkGranite,18.2,Y1+.58,14.8,5.2,1.16,1.25);
+  box(building,m.brushedSteel,18.2,Y1+1.19,14.8,5.4,.07,1.38);
+  box(building,m.lobbyWarmRoom,18.2,Y1+2.10,13.6,4.8,1.65,.12);
+  box(building,m.darkFrame,18.2,Y1+1.25,13.6,4.9,2.40,.08);
+  // Warm illuminated glazed Resource Centre partition on inner left side of main lobby (x = 5.4..8.4, z = 11.2..16.2, matches 16.jpg!)
+  box(building,m.lobbyWarmRoom,6.2,Y1+2.05,13.6,2.4,3.8,4.6);
+  box(building,m.brushedSteel,6.9,Y1+4.05,13.6,3.2,.56,5.2);
+  box(building,m.stairGlass,7.55,Y1+1.95,13.6,.08,3.7,5.0);
+  for(let rz=11.4;rz<=15.8;rz+=1.1)box(building,m.darkFrame,7.60,Y1+1.95,rz,.06,3.7,.06);
+  // Floor-standing architectural lobby exhibition display kiosks / information panels (attached to floor -> ZERO floating!)
   for(let bi=0;bi<3;bi++){
-    const bp=new T.Mesh(new T.PlaneGeometry(1.4,2.2),bannerMats[bi]);
-    bp.position.set(8.2+bi*3.4,Y1+2.8,16.4);
+    const px=8.6+bi*3.0;
+    box(building,m.brushedSteel,px,Y1+2.40,10.74,1.68,2.48,.08);
+    box(building,m.darkFrame,px,Y1+1.22,10.74,.20,2.44,.12);
+    const bp=new T.Mesh(new T.PlaneGeometry(1.52,2.30),bannerMats[bi]);
+    bp.position.set(px,Y1+2.40,10.80);
     building.add(bp);
   }
+  // 4 colourful hanging vertical exhibition banners suspended cleanly by twin steel ceiling rods from Y1+4.65 (16.jpg! ZERO floating!)
+  for(let bi=0;bi<4;bi++){
+    const bx=8.2+bi*2.35,bz=15.4+(bi%2)*1.5;
+    box(building,m.brushedSteel,bx,Y1+3.95,bz,1.32,.05,.05);
+    box(building,m.brushedSteel,bx,Y1+2.15,bz,1.32,.05,.05);
+    for(const ox of [-.58,.58])box(building,m.brushedSteel,bx+ox,Y1+4.32,bz,.03,.76,.03);
+    const hb=new T.Mesh(new T.PlaneGeometry(1.24,1.76),bannerMats[(bi+1)%4]);
+    hb.position.set(bx,Y1+3.05,bz);
+    building.add(hb);
+  }
+  // Interior queue stanchions & barrier rails inside main entrance lobby (16.jpg right!)
+  for(let qx=13.4;qx<=16.4;qx+=1.0){
+    cyl(building,m.brushedSteel,qx,Y1+.48,17.6,.028,.96,undefined,8);
+    cyl(building,m.darkFrame,qx,Y1+.03,17.6,.14,.06,undefined,8);
+  }
+  box(building,m.darkFrame,14.9,Y1+.82,17.6,3.0,.03,.03);
 
   // NW 1/F Facade Plane (z = 19.75):
   // Left & Left-Pavilion back wall (-18.0..-6.0 and -1.8..+4.4 behind left pavilion at x=1.5!):
@@ -80,19 +118,19 @@ window.scienceMuseumBuilding=L=>{
   box(building,m.pinkWall,-6.4,Y1+2.35,19.72,3.4,4.7,.36);
   // Pink-tiled back wall directly behind the left pavilion (x = -1.2..+4.2, replaces black box in 26-r1.jpg!)
   box(building,m.pinkWall,1.5,Y1+2.35,19.72,5.4,4.7,.36);
-  // Twin glass-fronted brushed-steel exhibition display cases set in the pink wall (clearly seen in 26.jpg!)
+  // Twin glass-fronted brushed-steel exhibition display cases set in the pink wall (cleanly stepped >= 3.5 cm -> ZERO flicker!)
   for(const [dx,piIdx] of [[0.45,0],[2.35,1]]){
-    box(building,m.brushedSteel,dx,Y1+2.20,19.93,1.55,1.45,.12);
-    box(building,m.lobbyWall,dx,Y1+2.20,19.95,1.38,1.28,.06);
+    box(building,m.brushedSteel,dx,Y1+2.20,19.91,1.55,1.45,.08);
+    box(building,m.lobbyWall,dx,Y1+2.20,19.975,1.38,1.28,.04);
     const dp=new T.Mesh(new T.PlaneGeometry(1.22,1.12),bannerMats[piIdx]);
-    dp.position.set(dx,Y1+2.20,20.00);
+    dp.position.set(dx,Y1+2.20,20.035);
     building.add(dp);
-    box(building,m.stairGlass,dx,Y1+2.20,20.02,1.40,1.30,.02);
+    box(building,m.stairGlass,dx,Y1+2.20,20.06,1.40,1.30,.02);
   }
-  // Framed notice board inset in far-left pink bay (-15.2)
-  box(building,m.brushedSteel,-15.2,Y1+2.20,19.93,3.0,1.65,.10);
-  box(building,m.lobbyWall,-15.2,Y1+2.20,19.96,2.8,1.48,.06);
-  box(building,m.stairGlass,-15.2,Y1+2.20,20.00,2.82,1.50,.02);
+  // Framed notice board inset in far-left pink bay (-15.2, cleanly stepped -> ZERO flicker!)
+  box(building,m.brushedSteel,-15.2,Y1+2.20,19.91,3.0,1.65,.08);
+  box(building,m.lobbyWall,-15.2,Y1+2.20,19.975,2.8,1.48,.04);
+  box(building,m.stairGlass,-15.2,Y1+2.20,20.03,2.82,1.50,.02);
 
   // Clear illuminated glazed lobby bays (-4.7..-1.2 & +4.2..+22.5) with frames & automatic doors
   box(building,m.lobbyGlass,-2.95,Y1+2.35,19.72,3.5,4.7,.12);
@@ -122,9 +160,9 @@ window.scienceMuseumBuilding=L=>{
   }
   box(building,m.blushWall,2.25,13.48,19.85,40.4,4.52,.45);
   box(building,m.pinkWall,2.25,19.12,19.85,40.4,4.46,.45);
-  // Solid pale slate-blue VERTICAL STRUCTURAL PILASTERS dividing NW facade bays flush with beams (01.jpg, 26.jpg!)
+  // Solid pale slate-blue VERTICAL STRUCTURAL PILASTERS protruding cleanly proud of beams (01.jpg, 26.jpg, ZERO flicker!)
   for(const vx of [-11.5,-3.2,5.0,13.5]){
-    box(building,m.frameBlue,vx,14.1,19.96,.82,17.2,.78);
+    box(building,m.frameBlue,vx,14.20,20.02,.82,17.40,.80);
   }
   // Roof safety guardrail
   box(building,m.brushedSteel,2.25,YROOF+.96,19.95,40.4,.055,.055);
@@ -208,7 +246,7 @@ window.scienceMuseumBuilding=L=>{
   for(const pz of [19.85,-19.85]){
     box(building,m.frameBlue,-20.25,27.0,pz,4.72,1.18,1.05);
     for(const fy of [5.25,10.75,16.30,22.05]){
-      box(building,m.frameBlue,-20.25,fy,pz,4.72,1.10,.92);
+      box(building,m.frameBlue,-20.25,fy,pz,3.60,1.10,.92);
     }
   }
   // NW clear recessed stairwell glazing inside NE portal frame revealing internal slabs!
@@ -239,8 +277,8 @@ window.scienceMuseumBuilding=L=>{
   box(building,m.frameBlue,25.0,27.55,19.85,5.25,1.25,1.08);
   box(building,m.frameBlue,25.0,26.8,-19.85,5.25,1.15,1.08);
   for(const fy of [5.25,10.75,16.30,22.05]){
-    box(building,m.frameBlue,25.0,fy,19.85,5.25,1.12,.92);
-    box(building,m.frameBlue,25.0,fy,-19.85,5.25,1.12,.92);
+    box(building,m.frameBlue,25.0,fy,19.85,4.20,1.12,.92);
+    box(building,m.frameBlue,25.0,fy,-19.85,4.20,1.12,.92);
   }
   // CLEAR Cylindrical Glass Stairwell Drum revealing REAL WHITE HORIZONTAL FLOOR SLABS inside (01.jpg, 26.jpg!)
   // Inner recessed stairwell core wall & real floor slabs + stair landings visible through m.stairGlass!
@@ -288,11 +326,11 @@ window.scienceMuseumBuilding=L=>{
   box(building,m.gfConcrete,-33.85,10.5,0,21.4,21.0,38.0);
   box(building,m.neRoofDeck,-33.85,21.55,0,22.7,.70,40.0);
 
-  // NW (+Z) of NE wing: authentic light concrete & glazed ground/1F bays
-  box(building,m.gfConcrete,-33.85,2.45,19.45,22.6,4.9,1.2);
+  // NW (+Z) of NE wing: authentic light concrete & glazed ground/1F bays (stepped clear -> ZERO flicker!)
+  box(building,m.gfConcrete,-33.85,2.45,19.35,22.6,4.9,1.10);
   box(building,m.pinkWall,-38.0,2.45,19.95,12.0,4.6,.24);
-  box(building,m.windowGlass,-38.0,2.60,20.10,8.4,2.4,.10);
-  for(let wx=-42.0;wx<=-34.0;wx+=1.6)box(building,m.darkFrame,wx,2.60,20.16,.06,2.4,.10);
+  box(building,m.windowGlass,-38.0,2.60,20.12,8.4,2.4,.10);
+  for(let wx=-42.0;wx<=-34.0;wx+=1.6)box(building,m.darkFrame,wx,2.60,20.18,.06,2.4,.10);
   box(building,m.lobbyWall,-27.2,2.30,18.4,5.4,4.4,.28);
   box(building,m.lobbyGlass,-27.2,2.10,19.55,4.8,4.0,.12);
   for(const dx of [-29.4,-27.2,-25.0])box(building,m.brushedSteel,dx,2.10,19.65,.06,4.0,.10);
@@ -301,12 +339,12 @@ window.scienceMuseumBuilding=L=>{
   for(let mx=-44.5;mx<=-23;mx+=2.25)box(building,m.darkFrame,mx,Y1+2.35,19.68,.08,4.7,.14);
   box(building,m.blushWall,-33.85,13.52,19.85,22.6,4.45,.45);
   box(building,m.pinkWall,-33.85,19.15,19.85,22.6,4.45,.45);
-  // NW vertical pilasters on NE wing
-  for(const vx of [-37.5,-30.0])box(building,m.frameBlue,vx,14.1,19.96,.80,17.2,.76);
+  // NW vertical pilasters on NE wing (proud of steelBlue -> ZERO flicker!)
+  for(const vx of [-37.5,-30.0])box(building,m.frameBlue,vx,14.20,20.02,.80,17.40,.80);
 
   // SE (-Z) of NE wing: SALMON-PINK TILED G/F WALL + EXACT TALL NARROW CHARCOAL LOUVERS & DOUBLE DOORS (13.jpg!!)
   box(building,m.sePinkWall,-33.85,2.45,-19.82,22.6,4.65,.48);
-  box(building,m.gfConcrete,-33.85,.28,-19.95,22.6,.56,.36);
+  box(building,m.gfConcrete,-33.85,.28,-19.90,22.6,.56,.44);
   // Exact 13.jpg arrangement along Granville Road NE pink G/F wall:
   // 1) Low wide dark-charcoal louver near SW/NE portal end (x = -26.5)
   box(building,m.darkLouver,-26.5,1.45,-20.08,2.45,2.20,.14);
@@ -333,7 +371,7 @@ window.scienceMuseumBuilding=L=>{
     for(const [by,bh] of [[10.75,1.20],[16.35,1.22],[22.05,1.45]]){
       box(building,m.steelBlue,-33.85,by,zSide+dir*.08,22.8,bh,.72);
     }
-    box(building,m.frameBlue,-44.95,11.4,zSide+dir*.10,.88,22.8,.95);
+    box(building,m.frameBlue,-45.06,11.44,zSide+dir*.10,.98,22.88,1.02);
   }
 
   // ---- NE (-X = -45.2) End Facade facing Car Park (10.jpg, Feb 2022!) ----
@@ -342,9 +380,8 @@ window.scienceMuseumBuilding=L=>{
   for(const fy of [5.25,10.78,16.35,22.05]){
     box(building,m.steelBlue,-43.8,fy,-16.5,3.2,1.22,6.6);
   }
-  // Open corner shadow well piers on SE-NE corner
-  box(building,m.frameBlue,-45.05,11.4,-19.8,.95,22.8,.98);
-  box(building,m.frameBlue,-45.05,11.4,-13.2,.95,22.8,.98);
+  // Open corner shadow well inner pier on SE-NE corner (outer corner covered cleanly by line 339 -> ZERO flicker!)
+  box(building,m.frameBlue,-45.08,11.44,-13.2,.98,22.88,1.04);
   box(building,m.windowGlass,-42.9,2.60,-16.5,.12,3.4,5.0);
   box(building,m.windowGlass,-42.9,8.10,-16.5,.12,3.4,5.0);
   box(building,m.windowGlass,-42.9,13.6,-16.5,.12,3.4,5.0);
@@ -360,9 +397,7 @@ window.scienceMuseumBuilding=L=>{
   for(const [by,bh] of [[5.25,1.20],[10.78,1.20],[16.35,1.22],[22.05,1.45]]){
     box(building,m.steelBlue,-45.02,by,3.3,.72,bh,33.6);
   }
-  for(const pz of [3.5,19.8]){
-    box(building,m.frameBlue,-45.05,11.4,pz,.92,22.8,.95);
-  }
+  box(building,m.frameBlue,-45.08,11.44,3.5,.98,22.88,1.02);
   // ONLY the single authentic recessed square grey louver opening in the lower pink band (10.jpg!)
   box(building,m.louver,-44.98,8.02,-3.2,.42,3.85,3.85);
   box(building,m.darkFrame,-45.22,9.96,-3.2,.32,.12,4.0);
@@ -371,17 +406,17 @@ window.scienceMuseumBuilding=L=>{
   box(building,m.darkFrame,-45.22,8.02,-1.24,.32,3.96,.12);
 
   // Extended dark-grey corrugated metal ground transformer enclosure with top open steel cage frame (10.jpg!)
-  box(building,m.corrugated,-47.1,1.65,-3.0,3.8,3.3,18.2);
-  box(building,m.darkFrame,-47.1,3.34,-3.0,3.95,.12,18.4);
-  // Open overhead tubular steel frame/cage atop corrugated enclosure (clearly seen in 10.jpg center!)
-  box(building,m.darkFrame,-47.1,4.08,-12.0,3.85,.10,.10);
-  box(building,m.darkFrame,-47.1,4.08,6.0,3.85,.10,.10);
+  box(building,m.corrugated,-47.15,1.65,-3.0,3.7,3.3,18.2);
+  box(building,m.darkFrame,-47.15,3.34,-3.0,3.85,.12,18.4);
+  // Open overhead tubular steel frame/cage atop corrugated enclosure (clearly seen in 10.jpg center, clear of gfConcrete!)
+  box(building,m.darkFrame,-47.18,4.08,-12.0,3.72,.10,.10);
+  box(building,m.darkFrame,-47.18,4.08,6.0,3.72,.10,.10);
   box(building,m.darkFrame,-49.0,4.08,-3.0,.10,.10,18.1);
-  box(building,m.darkFrame,-45.2,4.08,-3.0,.10,.10,18.1);
+  box(building,m.darkFrame,-45.36,4.08,-3.0,.10,.10,18.1);
   for(let tz=-12.0;tz<=6.01;tz+=2.25){
     box(building,m.darkFrame,-49.0,3.72,tz,.09,.74,.09);
-    box(building,m.darkFrame,-45.2,3.72,tz,.09,.74,.09);
-    box(building,m.darkFrame,-47.1,4.08,tz,3.85,.08,.08);
+    box(building,m.darkFrame,-45.36,3.72,tz,.09,.74,.09);
+    box(building,m.darkFrame,-47.18,4.08,tz,3.72,.08,.08);
   }
   for(const lz of [-9.0,-4.5,0.0,4.0])box(building,m.darkLouver,-49.02,1.85,lz,.10,1.5,2.2);
   // Textured concrete service annex beside enclosure (z = 11.2, gives detail at 48° close-up!)
@@ -394,10 +429,10 @@ window.scienceMuseumBuilding=L=>{
   // ---- NE Stepped Mechanical Rooftop (aerial-z19.jpg!) ----
   box(building,m.frameBlue,-42.2,23.25,0,5.2,3.1,5.4);
   box(building,m.roofDeck,-42.2,24.85,0,4.8,.16,5.0);
-  cyl(building,m.frameBlue,-43.4,22.9,17.8,2.0,2.5,2.0,18);
-  cyl(building,m.roofDeck,-43.4,24.18,17.8,1.85,.12,1.85,18);
-  cyl(building,m.frameBlue,-43.4,22.9,-17.8,2.0,2.5,2.0,18);
-  cyl(building,m.roofDeck,-43.4,24.18,-17.8,1.85,.12,1.85,18);
+  cyl(building,m.frameBlue,-43.1,22.9,17.5,1.9,2.5,1.9,18);
+  cyl(building,m.roofDeck,-43.1,24.18,17.5,1.75,.12,1.75,18);
+  cyl(building,m.frameBlue,-43.1,22.9,-17.5,1.9,2.5,1.9,18);
+  cyl(building,m.roofDeck,-43.1,24.18,-17.5,1.75,.12,1.75,18);
   for(const [cx,cz,cw,cd,fans] of [[-31.5,15.4,11.4,3.4,4],[-31.5,10.2,10.6,3.2,4],[-33.2,-14.0,13.4,3.6,5]]){
     box(building,m.corrugated,cx,22.65,cz,cw,1.7,cd);
     box(building,m.roofDark,cx,23.54,cz,cw-.4,.08,cd-.4);
@@ -452,7 +487,7 @@ window.scienceMuseumBuilding=L=>{
     const sz=-5.8+si*11.6;
     box(building,m.brushedSteel,43.18,2.15,sz,.12,2.6,2.2);
     const sp=new T.Mesh(new T.PlaneGeometry(1.9,2.35),bannerMats[(si+2)%4]);
-    sp.position.set(43.25,2.15,sz);sp.rotation.y=pi/2;
+    sp.position.set(43.285,2.15,sz);sp.rotation.y=pi/2;
     building.add(sp);
   }
   // Open G/F colonnade outer columns along SW curved edge (06.jpg left!)
@@ -517,18 +552,18 @@ window.scienceMuseumBuilding=L=>{
   // Flush horizontal slate-blue spandrel bands wrapping SW curved wing cleanly (matching 01.jpg & 06.jpg!)
   // (Removed the unverified detached 3-bay outer frame cage at x = 44.95!)
   for(const [by,bh] of [[5.25,1.15],[11.15,1.22],[16.65,1.22],[22.10,1.40]]){
-    box(building,m.steelBlue,36.1,by,19.55,17.2,bh,.92);
-    box(building,m.steelBlue,36.1,by,-19.55,17.2,bh,.92);
+    box(building,m.steelBlue,36.0,by,19.55,16.8,bh,.92);
+    box(building,m.steelBlue,36.0,by,-19.55,16.8,bh,.92);
     // Flush SW flat front horizontal spandrel bands hugging the facade at x = 44.02 (06.jpg upper left!)
     box(building,m.steelBlue,44.02,by,0,.62,bh,22.4);
   }
-  // Authentic corner structural piers ONLY at the NW/SE ends of the SW beams (01.jpg & 06.jpg top-right notch!)
-  for(const [cx,cz] of [[44.2,19.55],[44.2,-19.55],[36.2,19.55],[36.2,-19.55]]){
-    box(building,m.frameBlue,cx,11.4,cz,.90,22.8,.90);
+  // Authentic corner structural piers ONLY at the NW/SE ends of the SW beams (proud of steelBlue -> ZERO flicker!)
+  for(const [cx,cz] of [[44.22,19.55],[44.22,-19.55],[36.2,19.55],[36.2,-19.55]]){
+    box(building,m.frameBlue,cx,11.45,cz,1.06,22.90,1.06);
   }
-  // Flush vertical corner pilaster seen on far left of 06.jpg!
-  box(building,m.frameBlue,44.18,11.4,9.8,.62,22.8,.78);
-  box(building,m.frameBlue,44.18,11.4,-9.8,.62,22.8,.78);
+  // Flush vertical corner pilaster seen on far left of 06.jpg (proud of steelBlue -> ZERO flicker!)
+  box(building,m.frameBlue,44.22,11.45,9.8,.66,22.90,.82);
+  box(building,m.frameBlue,44.22,11.45,-9.8,.66,22.90,.82);
 
   // ---- SW Wing Detailed Rooftop (aerial-z19.jpg!) ----
   {
@@ -594,10 +629,10 @@ window.scienceMuseumBuilding=L=>{
     const wx=PORT_X+side*(COL_W*2.5); // +/- 3.45 m
     box(entrance,m.portalGlass,wx,Y1+3.9,PORT_Z,COL_W*2,7.80,.10);
     for(const ox of [-COL_W,0,COL_W]){
-      box(entrance,m.brushedSteel,wx+ox,Y1+3.9,PORT_Z,.06,7.84,.14);
+      box(entrance,m.darkFrame,wx+ox,Y1+3.9,PORT_Z,.045,7.84,.12);
     }
     for(let r=0;r<=7;r++){
-      box(entrance,m.brushedSteel,wx,Y1+r*1.11,PORT_Z,COL_W*2+.04,.055,.14);
+      box(entrance,m.darkFrame,wx,Y1+r*1.11,PORT_Z,COL_W*2+.04,.042,.12);
     }
     // Tapered triangular silver steel-truss side fins behind portal screen (27.jpg!)
     const sx=PORT_X+side*(COL_W*3.5+.04); // +/- 4.87 m
@@ -609,13 +644,13 @@ window.scienceMuseumBuilding=L=>{
       rod(entrance,m.silverPaint,[sx,y0,PORT_Z-.10],[sx,y0,z0],.05,8);
       rod(entrance,m.silverPaint,[sx,y0,PORT_Z-.10],[sx,y1,z1],.045,8);
     }
-    // Clean transparent glass return side panel inside truss fin
+    // Clean dark reflective glass return side panel inside truss fin
     box(entrance,m.portalGlass,sx,Y1+2.8,PORT_Z-.65,.05,5.4,1.1);
   }
   // 3 glass columns spanning over the entrance opening (-2.07..+2.07, y = Y1+4.44 .. Y1+7.80)
   box(entrance,m.portalGlass,PORT_X,Y1+6.12,PORT_Z,COL_W*3,3.36,.10);
-  for(const ox of [-COL_W*.5,COL_W*.5])box(entrance,m.brushedSteel,PORT_X+ox,Y1+6.12,PORT_Z,.06,3.38,.14);
-  for(const ry of [Y1+4.44,Y1+5.55,Y1+6.66,Y1+7.80])box(entrance,m.brushedSteel,PORT_X,ry,PORT_Z,COL_W*3+.04,.06,.14);
+  for(const ox of [-COL_W*.5,COL_W*.5])box(entrance,m.darkFrame,PORT_X+ox,Y1+6.12,PORT_Z,.045,3.38,.12);
+  for(const ry of [Y1+4.44,Y1+5.55,Y1+6.66,Y1+7.80])box(entrance,m.darkFrame,PORT_X,ry,PORT_Z,COL_W*3+.04,.045,.12);
   box(entrance,m.mirrorSteel,PORT_X,Y1+7.84,PORT_Z,COL_W*7+.14,.10,.20);
 
   // Slim Smooth Cantilevered MIRROR-POLISHED Halo Ring (NO horizontal grooves! 27.jpg!)
@@ -809,8 +844,9 @@ window.scienceMuseumBuilding=L=>{
   const coneGlowGeo=new T.ConeGeometry(4.70,11.4,28,1,true);
   addMesh(nightGroup,coneGlowGeo,m.nightConeGlow,CONE_X,YROOF+5.7,CONE_Z);
   cyl(nightGroup,m.nightGlow,DOME_X,YROOF+5.8,DOME_Z,1.9,.35,1.8,20);
-  // Illuminated lobby glass glows across NW, SW & SE Granville Road entrances (ZERO black holes in view-night!)
-  box(nightGroup,m.nightGlow,13.35,Y1+2.2,19.60,17.8,4.1,.08);
+  // Illuminated lobby glass glows across NW, SW & SE Granville Road entrances (rich warm golden night museum lobby!)
+  box(nightGroup,m.nightGlow,13.35,Y1+2.2,19.60,18.0,4.2,.08);
+  box(nightGroup,m.nightGlow,11.5,Y1+2.0,22.8,7.8,.04,5.6);
   box(nightGroup,m.nightGlow,-2.95,Y1+2.2,19.60,3.2,4.1,.08);
   box(nightGroup,m.nightGlow,-10.2,Y1+2.2,19.60,4.0,4.1,.08);
   box(nightGroup,m.nightBeam,PORT_X,RING_Y-.08,PORT_Z+.12,4.3,.14,.32);
@@ -826,8 +862,10 @@ window.scienceMuseumBuilding=L=>{
   };
   addNightLight(0xffcdb8,260,34,CONE_X+4,YROOF+5.5,CONE_Z+5);
   addNightLight(0xbbe4ff,180,28,DOME_X,YROOF+7.5,DOME_Z);
-  addNightLight(0xffe1a8,240,34,PORT_X,Y1+5.2,PORT_Z+2.5);
-  addNightLight(0xffdfb0,180,30,CAN_X,3.6,CAN_Z-4.5);
+  addNightLight(0xffd288,360,36,PORT_X,Y1+3.2,23.0);
+  addNightLight(0xffcb78,320,32,PORT_X,Y1+3.6,15.5);
+  addNightLight(0xffd894,240,32,PORT_X,Y1+5.2,PORT_Z+2.5);
+  addNightLight(0xffdfb0,220,30,CAN_X,3.6,CAN_Z-4.5);
   addNightLight(0xffda9e,150,28,-11.5,Y1+4.5,45.5);
   addNightLight(0xffd296,130,26,34.8,6.2,38.6);
   addNightLight(0xffe0aa,140,26,44.5,3.4,0);

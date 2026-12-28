@@ -323,10 +323,18 @@ test("roadside furniture is deterministic per seed, drawn as instances and close
   assert.equal(a.k.finish().length,0,"nothing is drawn twice");
   // The dashes: four of 2 m in 20 m, so four quads.
   assert.equal(a.made.find(m=>m.name==="road_paint").geometry.index.count,4*6);
+  const fresh=furnished(ctx,"a").k;fresh.line([[0,0],[4,0]]);fresh.line([[0,1],[4,1]],{wear:.3});
+  assert.equal(new Set(fresh.finish().map(m=>m.material.customProgramCacheKey())).size,2,"fresh and worn paint are two materials");
   const T=ctx.THREE,far=new T.Box3().setFromObject(a.group);
   assert(far.min.y>-.05&&far.max.y<11,"everything stands on the ground");
-  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt()].map(m=>m.customProgramCacheKey());
+  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt(),
+    a.k.bricks({joint:{}}),a.k.bricks({mix:[[.2,.1,.1,.6],[.1,.1,.1,.4]]}),a.k.bricks({accent:{color:[.5,.3,.2],near:[[0,0,0,0,2]]}}),
+    a.k.concrete(),a.k.concrete({path:true}),a.k.concrete({slab:[6,2.4]}),a.k.concrete({patch:0}),a.k.concrete({brush:.5})].map(m=>m.customProgramCacheKey());
   assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
+  for(const m of [a.k.bricks({turn:true,joint:{width:.01},mix:[[.2,.1,.1,.6],[.1,.1,.1,.4]],accent:{color:[.5,.3,.2],near:[[0,0,3,0,2],[1,1,1,1,.5]],out:1.5}}),a.k.bricks(),a.k.concrete(),a.k.concrete({path:true,from:[.2,.2,.2],to:[.3,.3,.3]})]){
+    const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
+    assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option of the concrete reaches the shader");
+  }
   const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
   assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
 });
@@ -451,6 +459,14 @@ test("cladding asks for its colours, keeps its programs apart and works on the m
     assert.ok(all[0].userData.mergeable,"the map may merge panes");
     const mixed=compile(clad.tile(std(),{color:"#808080",second:"#404040",share:.3,grout:"#a3a5a2",size:[20,20]})).uniforms;
     assert.equal(mixed.cMix.value.w,.3);assert(mixed.cRib.value.x<.3,"the second colour of a mosaic is kept as a share of the first");
+    // Sunk joints bend the normal before the lights and hand the flat one back; on the map only their shade is kept.
+    const both=m=>{const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <normal_fragment_maps>\n#include <opaque_fragment>"};m.onBeforeCompile(s);assert(!/undefined|NaN|\[object/.test(s.fragmentShader));return s;},brick={color:"#97685e",grout:"#7f5148",size:[235,76],joint:5};
+    const flat=clad.tile(std(),brick),sunk=clad.tile(std(),{...brick,relief:3.5}),english=clad.tile(std(),{...brick,relief:3.5,bond:"english"});
+    assert.equal(new Set([flat,sunk,english].map(m=>m.customProgramCacheKey())).size,3);assert.doesNotMatch(both(flat).fragmentShader,/cDeep|cFlat/,"without relief the shader is the old one");
+    for(const m of [sunk,english]){const s=both(m),near=tier==="close";assert.equal(s.uniforms.cDeep.value.x,.0035);assert.equal(s.fragmentShader.includes("cFlat=normal"),near);assert.equal(s.fragmentShader.includes("{normal=cFlat;"),near);}
+    const arch=both(clad.tile(std(),{...brick,relief:3.5,uv:true})).fragmentShader;
+    assert.match(arch,/dFdx\(vUv\)/,"a pattern laid by the UV finds which way it runs");assert.doesNotMatch(both(clad.tile(std(),{...brick,relief:3.5})).fragmentShader,/vUv/);
+    assert.throws(()=>clad.tile(std(),{...brick,relief:-1}),/`relief`/);assert.throws(()=>clad.tile(std(),{...brick,joint:0,relief:3}),/needs a `joint`/);assert.throws(()=>clad.tile(std(),{...brick,bond:"english"}),/`relief` too/);
     assert.throws(()=>clad.glass(std(),{sky:"#b9ccd6"}),/give `town`/);assert.throws(()=>clad.metal(std(),{...c,pitch:3}),/no option "pitch"/);assert.throws(()=>clad.metal(std(),{...c,ribs:{pitch:30,width:34,depth:9}}),/less than the pitch/);
     assert.throws(()=>clad.tile(std(),{color:"#b9b2a4"}),/give `grout`/);assert.throws(()=>clad.glass(all[0],c),/clad already/);
     // The colour asked for is the colour on the screen, after the viewer's film curve.

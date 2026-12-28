@@ -201,6 +201,7 @@
   }
 
   function release(old){
+    old.userData.occlusion?.dispose();
     const seen=new Set();
     old.traverse(part=>{
       if(!part.isMesh&&!part.isPoints&&!part.isLine) return;
@@ -877,6 +878,7 @@
   }
 
   function startMap() {
+    Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6});
     try {
       map=new maplibregl.Map({
         container:"map",
@@ -1065,7 +1067,7 @@
       }
       clearTimeout(clockTimer);
       model=models.get(spec.id);place=spec;
-      model.userData.setSeparation?.(0);
+      model.userData.setSeparation?.(0);model.userData.occlusion?.apart(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
       const views=viewsOf(spec);
@@ -1273,8 +1275,9 @@
     });
     return {
       open,
+      draw,
       setView,
-      setSeparation(value){model?.userData.setSeparation?.(value);renderer.shadowMap.needsUpdate=key.castShadow;draw();}
+      setSeparation(value){model?.userData.setSeparation?.(value);model?.userData.occlusion?.apart(value);renderer.shadowMap.needsUpdate=key.castShadow;draw();}
     };
   }
 

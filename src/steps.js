@@ -51,8 +51,8 @@
   const ready=value=>{done.value=value;return done;};
   window.stepsOf=(build,...given)=>build.steps?build.steps(...given):ready(build(...given));
 
-  // One queue for the page: jobs run one after another, `slice()` milliseconds after each frame. Those added with rank -1
-  // go before the others, and what is `later`, rank 1, waits until the rest is done and `slice(true)` leaves it time, but what has been begun is finished first: kits
+  // One queue for the page: jobs run one after another, `slice()` milliseconds after each frame. Those of a lower rank
+  // go before the others (streets -2, models in view as the page opens -1), and what is `later`, rank 1, waits until the rest is done and `slice(true)` leaves it time, but what has been begun is finished first: kits
   // keep things between calls, so two models are never made in turns.
   const queues=new Set();
   window.createWorkQueue=function(slice,next=run=>requestAnimationFrame(()=>setTimeout(run))){

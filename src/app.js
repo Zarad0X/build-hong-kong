@@ -704,8 +704,8 @@
           });
         });
       }
-      // Everything in view is fetched together before the first of it is built.
-      Promise.all(urgent.map(fetchScripts)).then(()=>{report();return Promise.all(urgent.map(place=>build(place)));}).then(()=>{done();later();});
+      // Everything in view is fetched together before the first of it is built, and stands before a close model is begun.
+      Promise.all(urgent.map(fetchScripts)).then(()=>{report();return Promise.all(urgent.map(place=>build(place,-1)));}).then(()=>{done();later();});
     }
     // The street layer has no pick meshes. Its metre frame is shared with
     // the inspector, independent of the active pair of high-detail buildings.
@@ -784,6 +784,9 @@
         const again=()=>{setTimeout(()=>map.triggerRepaint(),30100);return performance.now()+30000;};
         if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
           street.busy=true;
+          // The district under the middle of the screen comes first, its neighbours with the landmarks, in turn.
+          const middle=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0),x=(middle.x-origin.x)/metre,z=(middle.y-origin.y)/metre,{min,max}=street.bounds;
+          const rank=x>min.x&&x<max.x&&z>min.z&&z<max.z?-2:-1;
           // The planted beds of the surface come from the list of trees, if that arrives.
           Promise.all([window.HK_LOADER.files(street.scripts,street.id),window.HK_LOADER.files(street.planting).catch(()=>{})]).then(()=>{
             return work.add((function*(){
@@ -791,7 +794,7 @@
               parts.push(window.HK_WALKWAYS?.[street.id]&&(yield* window.stepsOf(window.buildWalkways,street.id,{box:street.box})));yield;
               parts.push(street.blocks&&(yield* window.stepsOf(window.buildStreetBlocks,street.id)));
               return parts;
-            })(),-1);
+            })(),rank);
           }).then(async parts=>{for(const part of parts)if(part)window.HK_WEAR.all(part);if(moved)await Promise.all(parts.filter(Boolean).map(part=>compiled(part)));return parts;}).then(([model,walks,city])=>{
             street.model=model;
             model.position.copy(street.point);model.scale.setScalar(street.scale);
@@ -870,6 +873,9 @@
       renderingMode:"3d",
       onAdd(host,gl){
         renderer=new T.WebGLRenderer({canvas:host.getCanvas(),context:gl,antialias:true});
+        // Solid things are drawn program by program, and then as three.js would: material by material, the nearest first.
+        const programs=[],programOf=({material})=>programs[material.id]??=renderer.properties.get(material).currentProgram?.id;
+        renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||(programOf(a)??0)-(programOf(b)??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id);
         renderer.autoClear=false;
         // Asking the graphics card for the log of every shader costs a third of a second. The tools and `npm start` do.
         renderer.debug.checkShaderErrors=!window.HK_PACKED;

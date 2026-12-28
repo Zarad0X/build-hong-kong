@@ -213,21 +213,16 @@ window.kingYinLeiLandscape = function kingYinLeiLandscape(ctx) {
     const midK = rStart.clone().lerp(rEnd, 0.5);
     const kLen = rStart.distanceTo(rEnd);
     // Dark weathered stepped concrete kerb wall separating sunken gatehouse asphalt from raised Stubbs Rd sidewalk (03.jpg left!)
-    const kBox = new T.Mesh(new T.BoxGeometry(0.46, 0.96, kLen), M.concrete);
-    kBox.position.set(midK.x, PLAT_Y + 0.46, midK.z);
+    const kBox = new T.Mesh(new T.BoxGeometry(0.46, 0.80, kLen), M.concrete);
+    kBox.position.set(midK.x, PLAT_Y + 0.40, midK.z);
     kBox.rotation.y = fG.angle;
     gGatehouse.add(kBox);
-    // Wide concrete pedestrian footpath slab (2.2 m wide) behind the tubular guard railing (03.jpg left!)
-    const kPad = new T.Mesh(new T.BoxGeometry(2.20, 0.16, kLen + 0.4), M.graniteStep);
-    const padOff = fG.pt(-4.25, PLAT_Y + 0.88, 4.65);
+    // Wide concrete pedestrian footpath slab (2.4 m wide) cleanly capping kBox with zero coplanar overlap (03.jpg left!)
+    const kPad = new T.Mesh(new T.BoxGeometry(2.40, 0.16, kLen + 0.4), M.graniteStep);
+    const padOff = fG.pt(-4.12, PLAT_Y + 0.88, 4.65);
     kPad.position.copy(padOff);
     kPad.rotation.y = fG.angle;
     gGatehouse.add(kPad);
-    // Concrete road drainage gutter along left edge of gatehouse entry ramp
-    const gutterL = new T.Mesh(new T.BoxGeometry(0.28, 0.10, kLen), M.graniteStep);
-    gutterL.position.copy(fG.pt(-2.82, PLAT_Y + 0.05, 4.65));
-    gutterL.rotation.y = fG.angle;
-    gGatehouse.add(gutterL);
     // Hong Kong tubular galvanized pedestrian guard railing along sidewalk kerb (03.jpg left!)
     rd.rail([[rStart.x, rStart.z], [rEnd.x, rEnd.z]], { y: PLAT_Y + 0.94, height: 1.04, panel: 1.85 });
     const lampPos = fG.pt(-4.55, PLAT_Y + 0.94, 2.85);

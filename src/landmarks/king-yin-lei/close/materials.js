@@ -117,68 +117,80 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
   }
 
   // -------------------------------------------------------------------------
-  // 2. MUTED WEATHERED GREY-GREEN GLAZED ROOF TILES (灰綠舊痕琉璃筒瓦 · 04/43/41/44)
-  //    Desaturated dusty sage-celadon-slate grey-green with strong tile-by-tile
-  //    tonal variation, chalky weathering, rainwater grime & silvery sky sheen.
+  // 2. GLOSSY GLAZED DEEP EMERALD / JADE-PEACOCK GREEN ROOF TILES (翡翠綠琉璃筒瓦 · 05/04/43/48/44/03)
+  //    Rich Shiwan emerald-jade ceramic glaze on BOTH barrel rolls (瓦壟) and
+  //    troughs (瓦溝), with glossy cool sky Fresnel glint & natural tile patina.
   // -------------------------------------------------------------------------
   M.greenRoof.map = null; M.greenRoof.bumpMap = null; M.greenRoof.color.set(0xffffff);
-  M.greenRoof.roughness = 0.48; M.greenRoof.metalness = 0.04; M.greenRoof.needsUpdate = true;
+  M.greenRoof.roughness = 0.24; M.greenRoof.metalness = 0.06; M.greenRoof.needsUpdate = true;
   shade(M.greenRoof, "green-roof", `
     vec3 n = KYL_N, ray = hsRay();
-    vec3 down = vec3(n.x * n.y, n.y * n.y - 1., n.z * n.y);
-    down = length(down) > .05 ? normalize(down) : vec3(0., 0., 1.);
+    vec3 rawDown = vec3(n.x * n.y, n.y * n.y - 1., n.z * n.y);
+    vec3 down = length(rawDown) > .02 ? normalize(rawDown) : vec3(0., 0., 1.);
     vec3 along = normalize(cross(n, down));
     vec2 tp = vec2(dot(hkPos, along), dot(hkPos, down));
     vec2 tileSz = vec2(.21, .28);
     vec2 g = tp / tileSz, cell = floor(g), f = fract(g);
-    float fw = kylFw(tp), near = 1. - smoothstep(.018, .095, fw);
+    float fw = max(length(fwidth(hkPos)), 1e-4), near = 1. - smoothstep(.016, .085, fw);
 
     float roll = sin(3.14159 * f.x);
-    float lap = 1. - .52 * smoothstep(.72, 1., f.y) * near;
-    float groove = smoothstep(.06, .22, f.x) * smoothstep(.06, .22, 1. - f.x);
-    float flute = mix(.76, .40 + .64 * roll, near) * mix(.64, 1.0, groove * near + (1. - near));
+    float lap = 1. - .38 * smoothstep(.74, 1., f.y) * near;
+    float groove = smoothstep(.05, .24, f.x) * smoothstep(.05, .24, 1. - f.x);
+    float flute = mix(.82, .56 + .52 * roll, near) * mix(.72, 1.0, groove * near + (1. - near));
     float hTile = hsHash(cell), hCourse = hsHash(vec2(cell.x, 5.1)), hVar = hsHash(cell + 41.3);
 
-    // Muted weathered grey-sage / slate-celadon palette matching 04.jpg, 43.jpg, 41.jpg (NEVER vivid lawn green!)
-    vec3 sageA = vec3(.056, .080, .068); // dusty weathered grey-jade
-    vec3 sageB = vec3(.092, .118, .103); // sun-faded silvery celadon-grey
-    vec3 sageC = vec3(.034, .048, .042); // aged damp slate-moss tile
-    vec3 sageD = vec3(.126, .138, .128); // chalky bleached pale grey-green tile
-    vec3 base = mix(sageA, sageB, hTile * .62 + hCourse * .38);
-    base = mix(base, sageC, smoothstep(.42, .86, hsValue(tp * .34 + 4.)));
-    base = mix(base, sageD, smoothstep(.70, .94, hVar) * .62);
+    // Authentic rich deep emerald / jade-peacock Shiwan ceramic glaze calibrated to 05/43/48/44/03.jpg (G > B > R!)
+    vec3 jadeA = vec3(.014, .068, .042); // rich deep emerald-jade glazed barrel tile
+    vec3 jadeB = vec3(.026, .098, .062); // sunlit peacock-emerald glaze
+    vec3 jadeC = vec3(.007, .038, .024); // deep shaded emerald-jade for shaded tiles & grooves (NEVER grey or cyan!)
+    vec3 jadeD = vec3(.040, .114, .074); // weathered brighter jade variation
+    vec3 base = mix(jadeA, jadeB, hTile * .60 + hCourse * .40);
+    base = mix(base, jadeC, smoothstep(.46, .88, hsValue(tp * .34 + 4.)) * .68);
+    base = mix(base, jadeD, smoothstep(.72, .95, hVar) * .50);
+    // Keep concave pan troughs (瓦溝) distinctly deep glazed emerald green rather than unglazed grey
+    base = mix(jadeC * 1.12, base, mix(.66, groove, near));
 
-    // Broad weathering blotches, chalky dust & dark vertical rainwater grime streaks down troughs
-    float dust = smoothstep(.48, .86, hsValue(tp * .48 + 13.7));
-    base = mix(base, vec3(.112, .120, .110), dust * .44);
-    float rainRun = smoothstep(.46, .84, hsValue(vec2(tp.x * 1.45, tp.y * .18) + 21.4));
-    float grime = smoothstep(.46, .84, hsValue(tp * 1.15 + 29.3)) * (1. - .35 * smoothstep(.45, .95, n.y));
-    base = mix(base, vec3(.024, .030, .026), clamp(grime * .56 + rainRun * .34, 0., .74));
+    // Subtle weathering patina & rainwater streaks tinted deep emerald so grooves stay glazed green
+    float dust = smoothstep(.56, .90, hsValue(tp * .48 + 13.7));
+    base = mix(base, vec3(.054, .094, .068), dust * .20);
+    float rainRun = smoothstep(.52, .88, hsValue(vec2(tp.x * 1.45, tp.y * .18) + 21.4));
+    float grime = smoothstep(.54, .88, hsValue(tp * 1.15 + 29.3)) * (1. - .35 * smoothstep(.45, .95, n.y));
+    base = mix(base, vec3(.006, .024, .016), clamp(grime * .36 + rainRun * .22, 0., .42));
 
-    // Curved ceramic glaze normal perturbation & cool silvery-grey sky sheen (41.jpg, 43.jpg!)
-    vec3 glazeN = normalize(n + along * (cos(3.14159 * f.x) * .48 * near));
-    vec3 refl = hsSoft(hkPos, reflect(ray, glazeN), .09 + .08 * hVar);
-    float fres = pow(1. - abs(dot(glazeN, ray)), 3.0);
+    // Curved glazed ceramic normal perturbation + glossy cool sky glint + crisp sun glaze highlight (05.jpg, 43.jpg, 48.jpg!)
+    vec3 glazeN = normalize(n + along * (cos(3.14159 * f.x) * .54 * near));
+    vec3 refl = hsSoft(hkPos, reflect(ray, glazeN), .036 + .030 * hVar);
+    float fres = pow(1. - abs(dot(glazeN, ray)), 2.5);
+    vec3 sunH = normalize(normalize(vec3(.45, .82, .35)) - ray);
+    float spec = pow(max(dot(glazeN, sunH), 0.), 42.) * (.36 + .64 * pow(max(roll, 0.), 1.2));
     float lum = kylLum(outgoingLight, diffuseColor.rgb);
-    vec3 col = base * flute * lap * lum * 1.10;
-    col += refl * vec3(.30, .33, .32) * (.04 + .24 * fres) * (.60 + .75 * hTile) * pow(max(roll, 0.), 1.4) * hkStrength * (1. - .78 * kylNight);
+    vec3 col = base * flute * lap * lum * 1.14;
+    col += (refl * vec3(.46, .58, .56) * (.11 + .46 * fres) + vec3(.72, .80, .76) * spec * .50) * (.68 + .55 * hTile) * hkStrength * (1. - .78 * kylNight);
+    // Underside of overhanging eaves reads as dark shadowed timber roof soffit boarding, not upside-down tiles!
+    if (!gl_FrontFacing || n.y < -.15) {
+      float raft = smoothstep(.16, .34, fract(tp.x / .21)) * smoothstep(.16, .34, 1. - fract(tp.x / .21));
+      vec3 soff = mix(vec3(.028, .022, .016), vec3(.068, .054, .038), mix(.55, raft, near));
+      col = soff * (.78 + .26 * hsValue(tp * 3.5)) * max(lum * .72, .35);
+    }
     outgoingLight = col;
   `);
 
-  // Matching muted weathered grey-green ceramic glaze for 3D ribs, ridges, roof beasts & Blender dragons
+  // Matching glossy emerald-jade ceramic glaze for 3D barrel ribs (瓦壟), ridges, roof beasts & Blender dragons
   const GLAZE_TRIM = `
     vec3 n = KYL_N, ray = hsRay();
     vec2 q = kylFace(hkPos, n);
     float v1 = hsValue(q * 1.8 + hkPos.y * 2.1), v2 = hsValue(q * 7.5 + 3.2);
-    vec3 base = mix(vec3(.048, .068, .058), vec3(.086, .110, .096), v1);
-    base = mix(base, vec3(.112, .124, .114), smoothstep(.58, .90, v2) * .36);
-    base *= 1. - .28 * smoothstep(.54, .88, hsValue(q * 3.4 + 9.2));
-    vec3 refl = hsSoft(hkPos, reflect(ray, n), .10);
-    float fres = pow(1. - abs(dot(n, ray)), 3.0);
-    outgoingLight = base * kylLum(outgoingLight, diffuseColor.rgb) * 1.08 + refl * vec3(.28, .31, .30) * (.035 + .22 * fres) * hkStrength * (1. - .78 * kylNight);
+    vec3 base = mix(vec3(.011, .058, .036), vec3(.026, .096, .060), v1);
+    base = mix(base, vec3(.040, .112, .072), smoothstep(.60, .90, v2) * .32);
+    base *= 1. - .18 * smoothstep(.58, .90, hsValue(q * 3.4 + 9.2));
+    vec3 refl = hsSoft(hkPos, reflect(ray, n), .038);
+    float fres = pow(1. - abs(dot(n, ray)), 2.5);
+    vec3 sunH = normalize(normalize(vec3(.45, .82, .35)) - ray);
+    float spec = pow(max(dot(n, sunH), 0.), 38.);
+    outgoingLight = base * kylLum(outgoingLight, diffuseColor.rgb) * 1.12 + (refl * vec3(.45, .56, .54) * (.11 + .44 * fres) + vec3(.70, .78, .74) * spec * .46) * hkStrength * (1. - .78 * kylNight);
   `;
   for (const [gm, key] of [[M.greenTile, "glaze-tile"], [M.greenRidge, "glaze-ridge"], [M.greenAccent, "glaze-accent"]]) {
-    gm.color.set(0xffffff); gm.roughness = 0.42; gm.metalness = 0.05; gm.needsUpdate = true;
+    gm.color.set(0xffffff); gm.roughness = 0.24; gm.metalness = 0.06; gm.needsUpdate = true;
     shade(gm, key, GLAZE_TRIM);
   }
 
@@ -213,10 +225,10 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     float rim  = (1. - smoothstep(.46, .58, length(vec2(dx, dy)))) * smoothstep(.26, .38, length(vec2(dx, dy)));
     float drip = 1. - smoothstep(.18, .34, abs(fract(u + .5) - .5) + vPos * .65);
     vec3 limeWhite = vec3(.58, .555, .505) * (.90 + .16 * hsValue(q * 5.));
-    vec3 wadangGrn = vec3(.052, .074, .062);
-    vec3 shadowGap = vec3(.048, .042, .036);
+    vec3 wadangGrn = vec3(.014, .068, .042);
+    vec3 shadowGap = vec3(.024, .030, .026);
     vec3 col = mix(limeWhite, wadangGrn, disc * .92);
-    col = mix(col, vec3(.090, .112, .100), rim * .45);
+    col = mix(col, vec3(.036, .110, .070), rim * .48);
     col = mix(col, wadangGrn * .82, drip * .78 * step(vPos, .45));
     // Deep scalloped shadow notch between circular end-tiles
     float notch = smoothstep(.78, .96, abs(dx)) * smoothstep(.35, .85, vPos);
@@ -244,12 +256,11 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
   `;
   M.terrazzo.color.set(0xffffff); M.terrazzo.roughness = 0.78;
   M.terrazzoDk.color.set(0xffffff); M.terrazzoDk.roughness = 0.84;
-  // Slightly warmer dusty rose-beige terrazzo matching columns in 05.jpg, 43.jpg, 48.jpg!
-  shade(M.terrazzo, "terrazzo", TERRAZZO(".42, .315, .248", ".66, .58, .49", ".20, .145, .115"));
-  shade(M.terrazzoDk, "terrazzo-dk", TERRAZZO(".31, .235, .185", ".52, .45, .38", ".14, .105, .085"));
+  // Warm yellow-brown / sandy buff-ochre terrazzo matching columns in 05.jpg, 06.jpg, 43.jpg (ZERO pinkish cast!)
+  shade(M.terrazzo, "terrazzo", TERRAZZO(".345, .282, .178", ".52, .455, .325", ".155, .125, .078"));
+  shade(M.terrazzoDk, "terrazzo-dk", TERRAZZO(".245, .200, .126", ".40, .345, .240", ".110, .088, .054"));
 
-  // Deeply carved / pierced warm cream-pink terrazzo balustrade panels (01.jpg, 05.jpg, 48.jpg!)
-  // Eliminates flat brown-dot panels with authentic recessed fretwork shadow voids & carved lotus/bat medallions
+  // Deeply carved / pierced warm buff-ochre terrazzo balustrade panels (01.jpg, 05.jpg, 48.jpg!)
   M.parapetPan.map = null; M.parapetPan.color.set(0xffffff); M.parapetPan.roughness = 0.82; M.parapetPan.needsUpdate = true;
   shade(M.parapetPan, "parapet-carved", `
     vec3 n = KYL_N; vec2 q = kylFace(hkPos, n);
@@ -257,37 +268,32 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     float cellW = 1.25;
     float u = fract(q.x / cellW);
     float v = fract((q.y - ${PLAT_Y.toFixed(2)} + 4.0) / .84);
-    vec3 stone = vec3(.40, .315, .250) * (.90 + .16 * hsValue(q * 2.2));
-    vec3 hi    = vec3(.52, .435, .360);
-    vec3 voidC = vec3(.052, .044, .038); // deep shadow recess through pierced terrazzo fretwork
-    // Outer molded border frame & horizontal dado bands
+    vec3 stone = vec3(.335, .275, .178) * (.90 + .16 * hsValue(q * 2.2));
+    vec3 hi    = vec3(.435, .368, .250);
+    vec3 voidC = vec3(.050, .044, .036);
     float border = max(step(u, .09) + step(.91, u), step(v, .14) + step(.86, v));
-    // Inner recessed octagon/diamond pierced openings flanking carved central lotus-scroll medallion (01.jpg, 05.jpg!)
     float du = abs(u - .5), dv = abs(v - .5);
     float centerMed = 1. - smoothstep(.11, .14, length(vec2(du * 1.45, dv * 1.85)));
     float sideSlot  = (1. - smoothstep(.16, .19, abs(du - .28) * 1.6)) * (1. - smoothstep(.20, .24, dv));
     float barCross  = min(smoothstep(.03, .055, abs(dv)), smoothstep(.025, .05, abs(du - .28)));
     float pierce    = clamp(sideSlot * barCross * (1. - border) * (1. - centerMed), 0., 1.);
-    // Recessed horizontal green-celadon glazed ceramic accent inset inside upper relief (05.jpg!)
     float celadonInset = (1. - smoothstep(.05, .07, abs(dv))) * (1. - smoothstep(.06, .08, abs(du - .28))) * (1. - border);
     vec3 col = stone;
     col = mix(col, voidC, pierce * .88);
-    col = mix(col, vec3(.22, .30, .27), celadonInset * .65);
-    col = mix(col, hi, centerMed * .45 + (1. - smoothstep(.09, .12, min(min(u, 1. - u), min(v, 1. - v)))) * .25);
-    // Weathering grit, rain runs & mossy bottom patina
+    col = mix(col, vec3(.14, .21, .21), celadonInset * .58);
+    col = mix(col, hi, centerMed * .42 + (1. - smoothstep(.09, .12, min(min(u, 1. - u), min(v, 1. - v)))) * .24);
     float dirt = smoothstep(.46, .84, hsValue(vec2(q.x * 4.5, q.y * .45) + 3.));
     col *= (1. - .20 * dirt) * (1. + near * .09 * (hsHash(floor(q * 170.)) - .5));
     outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.05;
   `);
 
-  // NW Corridor & Square Pavilion Carved Swastika-Lattice (卍字紋) Warm Terrazzo Dado (06.jpg!)
+  // NW Corridor & Square Pavilion Carved Swastika-Lattice (卍字紋) Warm Yellow-Ochre Terrazzo Dado (06.jpg!)
   M.swastikaDado.color.set(0xffffff); M.swastikaDado.roughness = 0.80; M.swastikaDado.needsUpdate = true;
   shade(M.swastikaDado, "swastika-dado", `
     vec3 n = KYL_N; vec2 q = kylFace(hkPos, n);
     float fw = kylFw(q), near = 1. - smoothstep(.003, .018, fw);
     float cell = .44;
     vec2 g = fract(vec2(q.x / cell, (q.y - ${PLAT_Y.toFixed(2)}) / cell));
-    // Crisp interlocking Chinese key-fret / swastika lattice bars (卍字紋 · 06.jpg!)
     float barW = .115;
     float outerFrame = max(step(g.x, barW) + step(1. - barW, g.x), step(g.y, barW) + step(1. - barW, g.y));
     float cx = abs(g.x - .5), cy = abs(g.y - .5);
@@ -297,11 +303,10 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     float arm3 = step(.5, g.y) * (1. - smoothstep(barW * .5, barW * .7, abs(g.x - .76)));
     float arm4 = step(g.y, .5) * (1. - smoothstep(barW * .5, barW * .7, abs(g.x - .24)));
     float raised = clamp(outerFrame + crossBar * step(barW, g.x) * step(barW, 1. - g.x) + arm1 + arm2 + arm3 + arm4, 0., 1.);
-    // Solid upper/lower dado cornice bands
     float hLocal = hkPos.y - ${PLAT_Y.toFixed(2)};
     raised = max(raised, step(hLocal, .36) + step(1.22, hLocal));
-    vec3 terBase = vec3(.41, .31, .245) * (.90 + .16 * hsValue(q * 2.4));
-    vec3 terRec  = vec3(.085, .068, .058); // deep shadow recess inside carved swastika pattern
+    vec3 terBase = vec3(.330, .268, .172) * (.90 + .16 * hsValue(q * 2.4));
+    vec3 terRec  = vec3(.078, .064, .048);
     vec3 col = mix(terRec, terBase, raised);
     col *= 1. + near * .10 * (hsHash(floor(q * 190.)) - .5);
     col *= 1. - .18 * smoothstep(.52, .86, hsValue(vec2(q.x * 4.2, q.y * .4)));
@@ -482,28 +487,28 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
   `);
 
   // -------------------------------------------------------------------------
-  // 7. PROJECTING RAFTER-TAIL EAVE TIMBER, BRACKETS, ESPRESSO WOOD & SUZHOU FRIEZE
+  // 7. DARK SHADOWED EAVE TIMBER, COMPACT DOUGONG, ESPRESSO WOOD & SUBTLE SUZHOU FRIEZE
   // -------------------------------------------------------------------------
-  M.eaveTimber.color.set(0xffffff); M.eaveTimber.roughness = 0.80; M.eaveTimber.needsUpdate = true;
+  M.eaveTimber.color.set(0xffffff); M.eaveTimber.roughness = 0.86; M.eaveTimber.needsUpdate = true;
   shade(M.eaveTimber, "eave-rafters", `
     vec3 n = KYL_N; vec2 q = kylFace(hkPos, n);
     float fw = kylFw(q), near = 1. - smoothstep(.004, .025, fw);
-    // Rhythmic projecting wood rafter-tail cadence every 0.21 m under eaves (43.jpg, 45.jpg!)
     float rafter = smoothstep(.18, .32, fract(q.x / .21)) * smoothstep(.18, .32, 1. - fract(q.x / .21));
     float grain = hsValue(vec2(q.x * 18., q.y * 4.5));
-    vec3 timber = vec3(.34, .255, .175) * (.88 + .18 * hsValue(q * 2.2) + .08 * (grain - .5));
-    vec3 shadow = vec3(.11, .082, .058);
-    vec3 c = mix(shadow, timber, mix(.70, rafter, near));
-    c *= mix(1., .76, smoothstep(.4, .95, -n.y));
-    outgoingLight = c * kylLum(outgoingLight, diffuseColor.rgb) * 1.05;
+    // Darkened shadow-umber under-eave timber matching 43.jpg (#34322e..#4d4a46 tucked in eave shadow!)
+    vec3 timber = vec3(.145, .112, .078) * (.86 + .18 * hsValue(q * 2.2) + .08 * (grain - .5));
+    vec3 shadow = vec3(.048, .038, .028);
+    vec3 c = mix(shadow, timber, mix(.66, rafter, near));
+    c *= mix(.84, .50, smoothstep(.20, .92, -n.y));
+    outgoingLight = c * kylLum(outgoingLight, diffuseColor.rgb) * .88;
   `);
 
-  M.bracketDk.color.set(0xffffff); M.bracketDk.roughness = 0.84; M.bracketDk.needsUpdate = true;
+  M.bracketDk.color.set(0xffffff); M.bracketDk.roughness = 0.88; M.bracketDk.needsUpdate = true;
   shade(M.bracketDk, "bracket-dk", `
     vec3 n = KYL_N; vec2 q = kylFace(hkPos, n);
-    vec3 c = vec3(.25, .185, .128) * (.86 + .20 * hsValue(q * 2.4));
-    c *= mix(1., .74, smoothstep(.4, .95, -n.y));
-    outgoingLight = c * kylLum(outgoingLight, diffuseColor.rgb) * 1.04;
+    vec3 c = vec3(.082, .064, .046) * (.84 + .20 * hsValue(q * 2.4));
+    c *= mix(.80, .48, smoothstep(.20, .92, -n.y));
+    outgoingLight = c * kylLum(outgoingLight, diffuseColor.rgb) * .84;
   `);
 
   M.darkWood.color.set(0x362219); M.darkWood.roughness = 0.52;
@@ -514,37 +519,59 @@ window.kingYinLeiMaterials = function kingYinLeiMaterials(ctx) {
     outgoingLight += hsSoft(hkPos, reflect(ray, n), .12) * (.04 + .18 * pow(1. - abs(dot(n, ray)), 4.)) * hkStrength * (1. - .8 * kylNight);
   `);
 
-  // Authentic Metric Suzhou Painted Architrave Friezes (蘇式彩畫額枋 · 43/45/48/05/06/07!)
-  M.frieze.map = null; M.frieze.color.set(0xffffff); M.frieze.roughness = 0.72; M.frieze.needsUpdate = true;
+  // Refined Desaturated Grey-Blue & Light-Grey Suzhou Painted Friezes (蘇式彩畫額枋 · 06.jpg, 05.jpg, 43.jpg!)
+  // Fine elongated beveled grey-blue cartouches, delicate pale-grey hairline chevrons & calm dusty taupe spacers — ZERO loud pink or giant circles!
+  M.frieze.map = null; M.frieze.color.set(0xffffff); M.frieze.roughness = 0.82; M.frieze.needsUpdate = true;
   shade(M.frieze, "suzhou-frieze", `
     vec3 n = KYL_N; vec2 q = kylFace(hkPos, n);
-    float fw = kylFw(q), near = 1. - smoothstep(.004, .032, fw);
-    float bayW = 2.05;
+    float fw = kylFw(q), near = 1. - smoothstep(.004, .028, fw);
+    float bayW = 1.52;
     float u = fract(q.x / bayW);
     float v = fract((q.y - .40) / .54);
-    vec3 jade   = vec3(.145, .325, .275); // vivid Suzhou jade-teal painted field (43.jpg, 45.jpg, 48.jpg!)
-    vec3 jadeDk = vec3(.062, .175, .150);
-    vec3 rose   = vec3(.455, .232, .218); // warm dusty rose-pink column-head medallion ground (06.jpg, 45.jpg!)
-    vec3 cream  = vec3(.72, .68, .60);    // crisp painted cream/white geometric linework
-    vec3 trimB  = vec3(.32, .25, .19);    // warm terrazzo top/bottom framing rails
+    // Calm muted palette calibrated directly to 06.jpg & 43.jpg (#677172 / #727978 grey-blue + pale ash-grey!)
+    vec3 greyBlue   = vec3(.125, .166, .176); // muted slate grey-blue painted panel field
+    vec3 greyBlueDk = vec3(.076, .106, .114); // darker slate shadow inside medallion & chevrons
+    vec3 paleGrey   = vec3(.345, .360, .354); // delicate pale ash-grey hairline borders & chevrons
+    vec3 spacerTaupe = vec3(.215, .188, .168); // quiet dusty warm grey-taupe square divider (NO loud pink!)
+    vec3 railStone  = vec3(.255, .218, .162); // warm buff-ochre terrazzo upper/lower fillets
 
-    float rail = step(v, .07) + step(.93, v);
-    float endZone = step(u, .18) + step(.82, u);
-    float medD = length(vec2((u < .5 ? u : 1. - u) - .09, (v - .5) * .36));
-    float medCircle = 1. - smoothstep(.055, .072, medD);
-    float medRing   = (1. - smoothstep(.062, .076, medD)) * smoothstep(.042, .054, medD);
-    float cu = abs(u - .5);
-    float cv = abs(v - .5);
-    float cartBorder = (1. - smoothstep(.018, .038, abs(cv - .30))) * step(cu, .29)
-                     + (1. - smoothstep(.018, .038, abs((cu - .26) * 1.3 + cv * .48 - .05))) * step(cu, .31) * step(.19, cu);
-    float zig = 1. - smoothstep(.042, .085, abs(abs(fract(u * 6.0) - .5) * .54 - cv));
-    vec3 col = mix(jade, rose, clamp(endZone, 0., 1.));
-    col = mix(col, jadeDk, medCircle * .90);
-    col = mix(col, cream, clamp(cartBorder * .92 + medRing * .98 + zig * .46 * (1. - endZone), 0., 1.));
-    col = mix(col, trimB, clamp(rail, 0., 1.));
-    float wear = .88 + .18 * hsValue(q * 2.8 + 3.) - .10 * smoothstep(.58, .88, hsValue(vec2(q.x * 6., q.y * .6)));
-    col *= wear * (1. + near * .06 * (hsHash(floor(q * 180.)) - .5));
-    outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * 1.12;
+    float rail = step(v, .08) + step(.92, v);
+    float divBand = step(u, .085) + step(.915, u);
+    // Single small restrained slate-blue circular floral rosette inside the narrow column-head divider (06.jpg!)
+    float duDiv = min(u, 1. - u);
+    float rosD = length(vec2(duDiv * (bayW / .54), v - .5));
+    float rosFill = (1. - smoothstep(.16, .195, rosD)) * divBand;
+    float rosRing = (1. - smoothstep(.175, .205, rosD)) * smoothstep(.12, .148, rosD) * divBand;
+    float rosDot  = (1. - smoothstep(.05, .075, rosD)) * divBand;
+
+    // Long horizontal panel (u in 0.085..0.915): fine triple V-chevrons (包袱人字細紋) at ends + calm central beveled cartouche (06.jpg!)
+    float pu = (u - .085) / .830; // 0..1 across panel
+    float cu = abs(pu - .5), cv = abs(v - .5);
+    float inPanel = (1. - divBand) * (1. - rail);
+    float outerBox = (1. - smoothstep(.016, .034, abs(cv - .37))) * step(cu, .475)
+                   + (1. - smoothstep(.010, .022, abs(cu - .475))) * step(cv, .375);
+    // Fine triple nested V-chevrons tucked into narrow left/right ends of panel (cu in 0.30..0.46)
+    float endChevZone = step(.30, cu) * step(cu, .465) * step(cv, .34);
+    float chevPhase = fract((cu - .30) * 18.0 + cv * 1.15);
+    float chevLine = (1. - smoothstep(.12, .28, abs(chevPhase - .5))) * endChevZone;
+    // Calm central beveled octagonal cartouche (cu <= 0.30) with delicate double pale-grey hairline outline
+    float octDist = max(cv / .31, (cu * 1.18 + cv * .48) / .385);
+    float octOut  = (1. - smoothstep(.022, .055, abs(octDist - 1.0))) * step(cu, .31);
+    float octIn   = (1. - smoothstep(.020, .050, abs(octDist - .82))) * step(cu, .27);
+    // Whisper-subtle dark scrolling floral trace inside cartouche (only visible up close, reads calm from afar!)
+    float scroll  = (1. - smoothstep(.03, .08, abs(sin(pu * 26.0) * .12 - (v - .5)))) * step(octDist, .74) * near * .38;
+
+    vec3 col = mix(greyBlue, spacerTaupe, clamp(divBand, 0., 1.));
+    col = mix(col, greyBlueDk, clamp(endChevZone * .38 + rosFill * .88 + scroll, 0., .88));
+    float fineLines = clamp(outerBox * .78 + octOut * .86 + octIn * .55 + chevLine * .72 + rosRing * .72 + rosDot * .45, 0., 1.);
+    col = mix(col, paleGrey, fineLines * inPanel + (rosRing * .65 + rosDot * .35) * divBand);
+    col = mix(col, railStone, clamp(rail, 0., 1.));
+
+    // Top eave shadow + gentle chalky weathering so it reads as a calm pale grey-blue band from the forecourt!
+    float eaveSh = mix(.74, 1.0, smoothstep(.05, .52, 1. - v));
+    float wear = .90 + .14 * hsValue(q * 2.8 + 3.) - .10 * smoothstep(.58, .88, hsValue(vec2(q.x * 6., q.y * .6)));
+    col *= eaveSh * wear * (1. + near * .05 * (hsHash(floor(q * 180.)) - .5));
+    outgoingLight = col * kylLum(outgoingLight, diffuseColor.rgb) * .94 * mix(.72, 1., kylVerandaAO(hkPos));
   `);
 
   // -------------------------------------------------------------------------

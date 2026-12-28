@@ -13,6 +13,8 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
   const M = {}, material = (key, make) => M[key] ??= make();
   const galvanised = () => material("galvanised", () => metal(0x8f9698, 0.5, 0.35));
   const post = () => material("post", () => metal(0x6f7678, 0.5, 0.4));
+  // Paint or zinc measured on a photograph, in place of the usual one.
+  const coat = (color, usual) => color ? material(`coat-${color}`, () => metal(color, .5, .3)) : usual();
   const dark = () => material("dark", () => metal(0x24272a, 0.5, 0.25, { side: T.DoubleSide }));
 
   // ---- Parts are collected by geometry and material, and drawn as instances.
@@ -45,7 +47,7 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
   // ---- Tubular pedestrian railing: 2 m panels with rounded top corners along a line of [x, z] points.
   // Leave a gap in the points where the photographs show one. The last panel is stretched a little to fit.
   // `bars` gives the older pattern: square posts, two flat rails and upright bars between them.
-  function rail(points, { y = 0, height = 1.06, panel = 2, bars = false } = {}) {
+  function rail(points, { y = 0, height = 1.06, panel = 2, bars = false, color } = {}) {
     const upright = () => {
       const bar = (x, y0, y1, w) => { const g = new T.BoxGeometry(w, y1 - y0, w); g.translate(x, (y0 + y1) / 2, 0); return g; };
       const flat = y0 => { const g = new T.BoxGeometry(1.94, .045, .016); g.translate(0, y0, 0); return g; };
@@ -58,7 +60,7 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
       const [ax, az] = points[i], [bx, bz] = points[i + 1], length = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(length / panel));
       for (let k = 0; k < n; k++) {
         const t = (k + .5) / n;
-        put(bars ? "rail-bars" : "rail", bars ? upright : make, galvanised(), at(stand(ax + (bx - ax) * t, y, az + (bz - az) * t, Math.atan2(-(bz - az), bx - ax), .02), 0, 0, 0, 0, 0, 0, length / n / 2, height / 1.06, 1), .9 + .2 * r());
+        put(bars ? "rail-bars" : "rail", bars ? upright : make, coat(color, galvanised), at(stand(ax + (bx - ax) * t, y, az + (bz - az) * t, Math.atan2(-(bz - az), bx - ax), .02), 0, 0, 0, 0, 0, 0, length / n / 2, height / 1.06, 1), .9 + .2 * r());
       }
     }
   }
@@ -85,12 +87,12 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
   }
 
   // ---- Lighting column with a short arm that reaches along `heading`.
-  function lamp(x, z, heading = 0, { y = 0, height = 9.2, reach = 1.7 } = {}) {
+  function lamp(x, z, heading = 0, { y = 0, height = 9.2, reach = 1.7, color } = {}) {
     const base = stand(x, y, z, heading, .008);
-    put("lamp-pole", () => new T.CylinderGeometry(.55, .95, 1, 14), post(), at(base, 0, height / 2, 0, 0, 0, 0, .09, height, .09));
-    put("lamp-foot", () => new T.CylinderGeometry(.12, .12, 1, 14), post(), at(base, 0, .5, 0));
-    put("lamp-arm", () => new T.CylinderGeometry(.03, .035, 1, 8).rotateX(PI / 2), post(), at(base, 0, height + .12, reach / 2, -.22, 0, 0, 1, 1, reach * 1.03));
-    put("box", box, galvanised(), at(base, 0, height + .28, reach + .3, 0, 0, 0, .26, .12, .75));
+    put("lamp-pole", () => new T.CylinderGeometry(.55, .95, 1, 14), coat(color, post), at(base, 0, height / 2, 0, 0, 0, 0, .09, height, .09));
+    put("lamp-foot", () => new T.CylinderGeometry(.12, .12, 1, 14), coat(color, post), at(base, 0, .5, 0));
+    put("lamp-arm", () => new T.CylinderGeometry(.03, .035, 1, 8).rotateX(PI / 2), coat(color, post), at(base, 0, height + .12, reach / 2, -.22, 0, 0, 1, 1, reach * 1.03));
+    put("box", box, coat(color, galvanised), at(base, 0, height + .28, reach + .3, 0, 0, 0, .26, .12, .75));
     put("lamp-glass", box, material("lamp-glass", () => metal(0xe9e4d4, .3, 0)), at(base, 0, height + .212, reach + .34, 0, 0, 0, .19, .02, .5));
   }
 
@@ -184,16 +186,17 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
   const LINE = NOISE + "float hrLine(float d,float w,float fw){return (1.-smoothstep(w*.5,w*.5+fw,d))*min(1.,w/fw+.06);}";
   // Grey asphalt: tyre tracks, reinstated trenches, cracks, oil. along: "x" or "z", the way the traffic runs.
   // path: read the wear along the strip that fade() laid, which carries its own metres, round any bend.
-  function asphalt({ along = "z", tone = 1, lane = 3.3, path = false } = {}) {
+  // wear: 1 for an old side street, near 0 for a trunk road laid lately: tracks, stains and reinstated squares.
+  function asphalt({ along = "z", tone = 1, lane = 3.3, path = false, wear = 1 } = {}) {
     const m = metal(0xffffff, .95, 0); if (path) { along = "x"; m.defines = { ...m.defines, USE_UV: "" }; }
-    hk.shader(m, `hk-asphalt-${along}-${tone}-${lane}-${phase}${path ? "-path" : ""}`, (path ? HOLD.replace("vec2 w=hkPos.xz", "vec2 w=vUv") : HOLD) + `
+    hk.shader(m, `hk-asphalt-${along}-${tone}-${lane}-${phase}${path ? "-path" : ""}-${wear}`, (path ? HOLD.replace("vec2 w=hkPos.xz", "vec2 w=vUv") : HOLD) + `
       vec2 s=w+${phase},a=${along === "x" ? "s" : "s.yx"};
       vec3 c=mix(vec3(.080,.079,.077),vec3(.124,.122,.117),hrV(s*.16)*.65+hrV(s*1.1)*.35)*${tone.toFixed(3)};
       c*=1.+near*(.34*(hrH(floor(s*140.))-.5)+.30*(hrV(s*70.)-.5));
-      float track=exp(-pow(abs(fract(${along === "x" ? "w.y" : "w.x"}/${(lane / 2).toFixed(3)})-.5)*3.2,2.));c*=mix(1.05,.87,track*.8);
-      c*=1.-.24*smoothstep(.62,.9,hrV(vec2(a.x*.35,a.y*2.6)+8.));
-      vec2 g=vec2(a.x/11.,a.y/2.7),cell=floor(g),q=fract(g);float has=step(.72,hrH(cell+5.)),far=.12+.7*hrH(cell+7.)*.9;
-      float cut=has*step(.12,q.x)*step(q.x,far+.05)*step(.14,q.y)*step(q.y,.86);c=mix(c,c*mix(.68,1.20,hrH(cell+9.)),cut);
+      float track=exp(-pow(abs(fract(${along === "x" ? "w.y" : "w.x"}/${(lane / 2).toFixed(3)})-.5)*3.2,2.));c*=mix(1.,mix(1.05,.87,track*.8),${wear.toFixed(2)});
+      c*=1.-${(.24 * wear).toFixed(3)}*smoothstep(.62,.9,hrV(vec2(a.x*.35,a.y*2.6)+8.));
+      vec2 g=vec2(a.x/11.,a.y/2.7),cell=floor(g),q=fract(g);float has=step(${(1 - .28 * wear).toFixed(3)},hrH(cell+5.)),far=.12+.7*hrH(cell+7.)*.9;
+      float cut=has*step(.12,q.x)*step(q.x,far+.05)*step(.14,q.y)*step(q.y,.86);c=mix(c,c*mix(${(1 - .32 * Math.sqrt(wear)).toFixed(3)},${(1 + .2 * Math.sqrt(wear)).toFixed(3)},hrH(cell+9.)),cut);
       float edge=min(min(abs(q.x-.12),abs(q.x-far-.05))*11.,min(abs(q.y-.14),abs(q.y-.86))*2.7);
       c*=1.-.5*hrLine(edge,.03,fw)*has*step(.115,q.x)*step(q.x,far+.055)*step(.13,q.y)*step(q.y,.87);
       float crack=abs(hrV(s*vec2(.8,.55)+hrV(s*3.)*.35)-.5);c*=1.-.42*near*(1.-smoothstep(.002,.007+fw*.5,crack))*smoothstep(.5,.7,hrV(s*.2+20.));

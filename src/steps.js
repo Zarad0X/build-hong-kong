@@ -4,7 +4,7 @@
 //
 //   window.buildX=window.inSteps(function*(detail){ …walls…; if(HK_DUE(…))yield; …roof…; return root; });
 //
-// buildX(detail) still does everything at once and returns the model, as the tools and the inspector want it, and
+// buildX(detail) still does everything at once and returns the model, as the tools want it, and
 // window.stepsOf(buildX,detail) hands the steps to the queue below. On unpacked scripts stepsOf simply calls buildX.
 (() => {
   "use strict";
@@ -54,8 +54,9 @@
   // One queue for the page: jobs run one after another, `slice()` milliseconds after each frame. Those of a lower rank
   // go before the others (streets -2, models in view as the page opens -1), and what is `later`, rank 1, waits until the rest is done and `slice(true)` leaves it time, but what has been begun is finished first: kits
   // keep things between calls, so two models are never made in turns.
+  // The viewer has a queue of its own that goes `ahead`: the map ends what it has begun and then waits for it.
   const queues=new Set();
-  window.createWorkQueue=function(slice,next=run=>requestAnimationFrame(()=>setTimeout(run))){
+  window.createWorkQueue=function(slice,next=run=>requestAnimationFrame(()=>setTimeout(run)),ahead=false){
     const jobs=[];let waiting=false,open=null;
     function wait(){if(!waiting&&jobs.length){waiting=true;next(run);}}
     function end(job){jobs.splice(jobs.indexOf(job),1);if(open===job)open=null;}
@@ -71,6 +72,7 @@
       waiting=false;
       const from=performance.now();
       for(let first=true;jobs.length;first=false){
+        if(!open&&[...queues].some(other=>other!==queue&&(other.making()||other.ahead&&!ahead&&other.busy())))break;
         const next=best(),job=open??next,given=slice(next.rank>0),left=from+given-performance.now();
         // However short the time given, one step is made, or a slow machine would never finish.
         if(given<=0||left<=0&&!first)break;
@@ -79,19 +81,18 @@
       wait();
     }
     const queue={
+      ahead,
       busy:()=>jobs.length>0,
+      making:()=>open!==null,
       // Resolves with what the steps return. `cancel()` leaves the promise open and drops the job.
       add(steps,rank=0){
         const job={steps,rank:+rank},result=new Promise((done,fail)=>Object.assign(job,{done,fail}));
         jobs.push(job);wait();
         return Object.assign(result,{cancel(){if(jobs.includes(job)){end(job);steps.return();}}});
       },
-      settle(){if(open){const job=open;while(!advance(job,Infinity));}},
       clear(){jobs.length=0;open=null;queues.delete(queue);},
     };
     queues.add(queue);
     return queue;
   };
-  // Before a model is made in one go: whatever the page is in the middle of making is finished.
-  window.settleWork=()=>{for(const queue of queues)queue.settle();};
 })();

@@ -6,7 +6,7 @@ window.repulseBayDetails=(kit,ctx)=>{
   const {
     cyl,waveWhite,waveIce,waveBlueBox,waveSoffit,dragonPeach,holeYellow,holeCream,
     colCream,colTrim,colGrey,teakWood,ironDark,aluFrame,bronzeMetal,chromeMetal,
-    poolWater,redBloom,warmLobby,innerDark,nightLights,Y,recZ,zFront,zBack,waveSlope,towerTopY,
+    poolWater,koiPondMat,fountainWaterMat,redBloom,warmLobby,innerDark,nightLights,Y,recZ,zFront,zBack,waveSlope,towerTopY,
     wallEdgeA,wallEdgeB,lawnWallAng,cpAng,cpPt,blueBoxCoords,arcadeShopSlots,verandahShopSlots
   }=ctx;
 
@@ -45,9 +45,9 @@ window.repulseBayDetails=(kit,ctx)=>{
   const dgMesh=new T.Mesh(window.rbDragonGateArch(T),dragonPeach);
   body.add(dgMesh);
 
-  // Dragon Gate floor terrace parapet along front & rear lips (leaving center clear for Probe 1!)
+  // Dragon Gate floor terrace parapet along front & rear lips (widened near-square 22.4..45.6, leaving center clear for Probe 1, #32!)
   for(let i=0;i<8;i++){
-    const x0=24.1+19.5*i/8, x1=24.1+19.5*(i+1)/8;
+    const x0=22.4+23.2*i/8, x1=22.4+23.2*(i+1)/8;
     const xm=(x0+x1)/2, len=Math.hypot(x1-x0,zFront(x1)-zFront(x0));
     const ang=-Math.atan(waveSlope(xm));
     const pf=new T.Mesh(new T.BoxGeometry(len+0.08,0.85,0.28),waveIce);
@@ -60,17 +60,17 @@ window.repulseBayDetails=(kit,ctx)=>{
     body.add(pb);
   }
 
-  // (2) rbHoleBalcony (x12): 8 plump warm butter-yellow semicircular balconies (x=44.00 -> Probe 2 = 16.70 m PASS!)
-  //     + 4 cream-peach Juliet balconies on West cheek wall (x=24.10, z=-21.5 — clear of Probe 2!)
+  // (2) rbHoleBalcony (x12): 8 bold projecting butter-yellow semicircular balconies (x=45.65, r=4.10 -> tip 41.55 -> Probe 2 = 17.35 m PASS, #32!)
+  //     + 4 cream-peach Juliet balconies on West cheek wall (x=22.35, scale 0.40 -> clear of Probe 2!)
   const holeBalGeo=window.rbHoleBalcony(T);
   const eastBalList=[], westBalList=[];
-  const zEastHole=(zFront(44.0)+zBack(44.0))*0.5+0.25;
+  const zEastHole=(zFront(45.65)+zBack(45.65))*0.5+0.25;
   for(let k=0;k<8;k++){
-    eastBalList.push([44.00,Y.holeBot+0.35+k*Y.fl,zEastHole,0,0,0,1.0,1.0,1.0]);
+    eastBalList.push([45.65,Y.holeBot+0.35+k*Y.fl,zEastHole,0,0,0,1.0,1.0,1.0]);
   }
-  const zWestHole=(zFront(24.0)+zBack(24.0))*0.5-0.4;
+  const zWestHole=(zFront(22.35)+zBack(22.35))*0.5-0.4;
   for(let k=0;k<4;k++){
-    westBalList.push([24.10,Y.holeBot+1.8+k*Y.fl*2.0,zWestHole,0,pi,0,0.52,0.86,0.46]);
+    westBalList.push([22.35,Y.holeBot+1.8+k*Y.fl*2.0,zWestHole,0,pi,0,0.40,0.86,0.42]);
   }
   placeInst(body,holeBalGeo,holeYellow,eastBalList);
   placeInst(body,holeBalGeo,holeCream,westBalList);
@@ -91,43 +91,46 @@ window.repulseBayDetails=(kit,ctx)=>{
   placeInst(body,wingGeo,waveIce,eastFins);
   placeInst(body,wingGeo,waveWhite,westFins);
 
-  // (4) rbVerandahCanopy (x2): Art Nouveau openwork scroll-bracket wrought-iron canopies + milky ribbed fan glass
-  //     + brushed-metal circular gimbal uplight housings (Findings #8 & #9, 07.jpg!)
+  // (4) rbVerandahCanopy (x2): Grand projecting Art Nouveau wrought-iron fan canopies + luminous frosted milky-white opal glass
+  //     + prominent openwork scroll brackets mounted cleanly on the FRONT face of the piers (z = 49.00 m, 07.jpg!)
   const canopyGeo=window.rbVerandahCanopy(T);
   const fanGlassTex=hk.canvas(512,256,(c,w,h)=>{
-    const grad=c.createRadialGradient(w/2,h,16,w/2,h,w*0.5);
-    grad.addColorStop(0,"rgba(242,248,246,0.84)");
-    grad.addColorStop(0.75,"rgba(224,238,236,0.72)");
-    grad.addColorStop(1,"rgba(195,212,212,0.62)");
+    const grad=c.createRadialGradient(w/2,h,16,w/2,h,w*0.52);
+    grad.addColorStop(0,"rgba(255,255,253,0.99)");
+    grad.addColorStop(0.68,"rgba(244,250,248,0.96)");
+    grad.addColorStop(1,"rgba(228,240,238,0.93)");
     c.fillStyle=grad; c.fillRect(0,0,w,h);
-    // Crisp dark-iron radial glazing muntin ribs dividing the 10 milky-white glass fan segments (07.jpg!)
-    c.strokeStyle="rgba(32,38,42,0.88)"; c.lineWidth=7;
-    for(let k=0;k<=10;k++){
-      const a=pi*k/10;
+    // Crisp slender dark-iron radial glazing muntin lines aligned with the 13 wrought-iron ribs (07.jpg, #28!)
+    c.strokeStyle="rgba(26,32,36,0.92)"; c.lineWidth=7;
+    for(let k=0;k<=12;k++){
+      const a=pi*k/12;
       c.beginPath(); c.moveTo(w/2,h); c.lineTo(w/2+Math.cos(a)*w*0.52,h-Math.sin(a)*h*1.05); c.stroke();
     }
-    c.lineWidth=5;
+    c.lineWidth=4;
     c.beginPath(); c.arc(w/2,h,w*0.48,pi,0); c.stroke();
-    c.beginPath(); c.arc(w/2,h,w*0.26,pi,0); c.stroke();
+    c.beginPath(); c.arc(w/2,h,w*0.28,pi,0); c.stroke();
   });
   const canopyGlassMat=new T.MeshStandardMaterial({
-    map:fanGlassTex,transparent:true,opacity:0.84,roughness:0.24,metalness:0.08,side:T.DoubleSide
+    map:fanGlassTex,transparent:true,opacity:0.96,roughness:0.26,metalness:0.04,side:T.DoubleSide,
+    emissive:0xecf4f2,emissiveIntensity:0.46
   });
-  // Build true arched fan-dome glass geometry matching verandah_canopy.py rib equation to the centimeter!
+  // Build true upward-sweeping arched fan-dome glass geometry sitting +0.065 m ABOVE the 13 black iron ribs
+  // matching verandah_canopy.py (rU=2.80, rD=2.58, archH=0.44, yHub=-0.14) to the centimeter!
   function makeCurvedFanGlass(){
-    const nRad=22, nArc=7, pos=[], uv=[], idx=[];
-    const rU=2.24, rD=2.14, archH=0.60, yHub=0.94;
+    const nRad=24, nArc=7, pos=[], uv=[], idx=[];
+    const rU=2.80, rD=2.58, archH=0.44, yHub=-0.14;
     for(let j=0;j<=nArc;j++){
       const t=j/nArc;
       for(let i=0;i<=nRad;i++){
         const uFrac=i/nRad;
         const a=-pi/2+pi*uFrac;
-        const x=(0.22+0.78*t)*rU*Math.sin(a);
-        const z=(0.10+0.90*t)*rD*Math.cos(a);
-        const yRim=0.22+archH*Math.pow(Math.max(0,Math.cos(a)),0.72);
-        const y=yHub+(yRim-yHub)*Math.pow(t,1.25)+0.14*Math.sin(pi*t)+0.025;
+        const ca=Math.max(0,Math.cos(a));
+        const x=(0.16+0.84*t)*rU*Math.sin(a);
+        const z=(0.12+0.88*t)*rD*ca;
+        const yRim=0.12+archH*Math.pow(ca,0.78);
+        const y=yHub+(yRim-yHub)*Math.pow(t,0.86)+0.05*Math.sin(pi*t)+0.068;
         pos.push(x,y,z);
-        uv.push(0.5+0.5*Math.sin(a)*(0.2+0.8*t), 1.0-Math.cos(a)*(0.1+0.9*t));
+        uv.push(0.5+0.5*Math.sin(a)*(0.16+0.84*t), 1.0-ca*(0.12+0.88*t));
       }
     }
     const st=nRad+1;
@@ -145,58 +148,60 @@ window.repulseBayDetails=(kit,ctx)=>{
     return g;
   }
   const curvedFanGeo=makeCurvedFanGlass();
-  const floodLensMat=mat(0x525c64,.24,.45,{emissive:0xffdfa0,emissiveIntensity:0.0});
+  const spotHousingMat=mat(0x525a60,.36,.52);
+  const floodLensMat=mat(0xa4aeb6,.24,.32,{emissive:0xffdfa0,emissiveIntensity:0.0});
   nightLights.push(floodLensMat);
 
   for(const cx of [12.90, 23.38]){
     const cm=new T.Mesh(canopyGeo,ironDark);
-    cm.position.set(cx,Y.arcade+4.32,48.66);
+    cm.position.set(cx,Y.arcade+4.74,49.00);
     body.add(cm);
     const fm=new T.Mesh(curvedFanGeo,canopyGlassMat);
-    fm.position.set(cx,Y.arcade+4.32,48.66);
+    fm.position.set(cx,Y.arcade+4.74,49.00);
     body.add(fm);
-    // Dark-bezel brushed-metal circular gimbal spotlight drum perched atop curved stucco hood (07.jpg!)
-    box(body,ironDark,cx,Y.arcade+6.72,48.46,0.16,0.26,0.16);
-    const drum=new T.Mesh(new T.CylinderGeometry(0.36,0.34,0.26,18),ironDark);
-    drum.position.set(cx,Y.arcade+7.04,48.50);
-    drum.rotation.x=pi/2-0.30;
+    // Matched brushed-metal circular gimbal spotlight drum perched atop curved stucco hood (07.jpg!)
+    box(body,spotHousingMat,cx,Y.arcade+7.02,48.46,0.16,0.28,0.16);
+    const drum=new T.Mesh(new T.CylinderGeometry(0.36,0.34,0.26,18),spotHousingMat);
+    drum.position.set(cx,Y.arcade+7.36,48.50);
+    drum.rotation.x=pi/2-0.14;
     body.add(drum);
     const bezel=new T.Mesh(new T.TorusGeometry(0.34,0.045,8,18),chromeMetal);
-    bezel.position.set(cx,Y.arcade+7.07,48.63);
-    bezel.rotation.x=-0.30;
+    bezel.position.set(cx,Y.arcade+7.38,48.63);
+    bezel.rotation.x=-0.14;
     body.add(bezel);
     const lens=new T.Mesh(new T.CircleGeometry(0.30,16),floodLensMat);
-    lens.position.set(cx,Y.arcade+7.06,48.62);
-    lens.rotation.x=-0.30;
+    lens.position.set(cx,Y.arcade+7.38,48.62);
+    lens.rotation.x=-0.14;
     body.add(lens);
     const bulb=new T.Mesh(new T.SphereGeometry(0.07,8,6),chromeMetal);
-    bulb.position.set(cx,Y.arcade+7.05,48.64);
+    bulb.position.set(cx,Y.arcade+7.37,48.64);
     body.add(bulb);
   }
 
-  // (5) rbCourtyardFountain (x1): Slender 3-tier white stone fountain + delicate translucent water jets (Finding #17, 09.jpg!)
-  // Mounted at y = Y.arcade + 0.24 = 5.94 m on circular white plinth pad -> Probe 4 hits cleanly at 6.02 m PASS!
-  const fntY0=Y.arcade+0.24;
+  // (5) rbCourtyardFountain (x1): Refined slender 3-tier white stone fountain scaled 0.82 at z = 18.75 (#41, 09.jpg!)
+  // Mounted at y = Y.arcade + 0.24 = 5.94 m -> Probe 4 hits ~6.06 m inside [5.6, 6.7] m PASS!
+  const fntY0=Y.arcade+0.24, fntSc=0.82, fntZ=18.75;
   const fntMesh=new T.Mesh(window.rbCourtyardFountain(T),colTrim);
-  fntMesh.position.set(18.05,fntY0,18.9);
+  fntMesh.position.set(18.05,fntY0,fntZ);
+  fntMesh.scale.set(fntSc,fntSc,fntSc);
   body.add(fntMesh);
-  // Dark reflective water surfaces in lower catch basin & middle bowl
-  cyl(body,poolWater,18.05,fntY0+0.56,18.9,1.48,1.48,0.05,24);
-  cyl(body,poolWater,18.05,fntY0+1.40,18.9,0.68,0.68,0.04,18);
-  // Delicate translucent parabolic arching water-jet filaments (NO bulky opaque grey cone!)
-  const jetMat=mat(0xeef8fc,.18,.04,{transparent:true,opacity:0.34});
+  // Subtle dark-slate reflective water surfaces in lower catch basin & middle bowl
+  cyl(body,fountainWaterMat,18.05,fntY0+0.56*fntSc,fntZ,1.48*fntSc,1.48*fntSc,0.05,24);
+  cyl(body,fountainWaterMat,18.05,fntY0+1.52*fntSc,fntZ,0.72*fntSc,0.72*fntSc,0.04,18);
+  // Delicate translucent parabolic arching water-jet filaments springing from petite classical finial (apex 2.90)
+  const jetMat=mat(0xeef8fc,.18,.04,{transparent:true,opacity:0.32});
   for(let k=0;k<8;k++){
     const a=2*pi*k/8;
     const ca=Math.cos(a), sa=Math.sin(a);
     const pts=[];
     for(let s=0;s<=8;s++){
       const t=s/8;
-      pts.push(new T.Vector3(18.05+ca*(0.04+0.58*t), fntY0+3.22+0.42*Math.sin(pi*t)-1.75*t*t, 18.9+sa*(0.04+0.58*t)));
+      pts.push(new T.Vector3(18.05+ca*(0.03+0.54*t)*fntSc, fntY0+(2.90+0.36*Math.sin(pi*t)-1.46*t*t)*fntSc, fntZ+sa*(0.03+0.54*t)*fntSc));
     }
     const curve=new T.CatmullRomCurve3(pts);
-    body.add(new T.Mesh(new T.TubeGeometry(curve,8,0.014,5,false),jetMat));
+    body.add(new T.Mesh(new T.TubeGeometry(curve,8,0.010,5,false),jetMat));
   }
-  cyl(body,jetMat,18.05,fntY0+3.20,18.9,0.018,0.032,0.52,8);
+  cyl(body,jetMat,18.05,fntY0+2.88*fntSc,fntZ,0.012,0.022,0.36,8);
 
   // (6) rbColonialBalustrade (x72): Lathe-turned bottle balusters along Front Lawn, Verandah 1/F colonnade & Podium!
   const balGeo=window.rbColonialBalustrade(T);
@@ -255,25 +260,25 @@ window.repulseBayDetails=(kit,ctx)=>{
     // Subtle inner rim shadow ring inside the sculpted double oval moulding
     c.strokeStyle="rgba(60,58,52,0.34)"; c.lineWidth=14;
     c.beginPath(); c.ellipse(w/2,h/2,w*0.445,h*0.422,0,0,pi*2); c.stroke();
-    // Bold sweeping hand-lettered dark-bronze script filling ~82% of width with 3D drop shadow!
+    // Bold sweeping hand-lettered calligraphic dark-bronze script filling ~86% of oval with crisp 3D relief (#46, 04/06.jpg!)
     c.save();
-    c.translate(w/2,h/2+10);
-    c.transform(1,0,-0.14,1.12,0,0);
-    c.font="italic bold 134px 'URW Chancery L', 'Snell Roundhand', 'Brush Script MT', 'Georgia', serif";
+    c.translate(w/2,h/2+12);
+    c.transform(1,0,-0.18,1.18,0,0);
+    c.font="italic 900 156px 'URW Chancery L', 'Snell Roundhand', 'Brush Script MT', 'Georgia', serif";
     c.textAlign="center"; c.textBaseline="middle";
     const txt="The Repulse Bay";
     const mw=c.measureText(txt).width;
-    const sx=Math.min(1.0,(w*0.80)/mw);
+    const sx=Math.min(1.0,(w*0.86)/mw);
     c.scale(sx,1.0);
     // Deep relief cast shadow down-right
-    c.fillStyle="rgba(22,26,22,0.45)";
-    c.fillText(txt,7,11);
-    // Thick dark-bronze raised letter stroke + fill
-    c.lineWidth=6; c.strokeStyle="#121c18"; c.strokeText(txt,0,0);
-    c.fillStyle="#1d2c25"; c.fillText(txt,0,0);
-    // Faint warm bronze specular top highlight
-    c.fillStyle="rgba(165,152,118,0.22)";
-    c.fillText(txt,-1.5,-2);
+    c.lineWidth=11; c.strokeStyle="rgba(22,26,22,0.48)"; c.strokeText(txt,8,12);
+    c.fillStyle="rgba(22,26,22,0.50)"; c.fillText(txt,8,12);
+    // Bold raised calligraphic dark-bronze lettering
+    c.lineWidth=9.5; c.lineJoin="round"; c.strokeStyle="#121a16"; c.strokeText(txt,0,0);
+    c.fillStyle="#1b2822"; c.fillText(txt,0,0);
+    // Crisp specular warm-bronze edge highlight
+    c.fillStyle="rgba(175,162,126,0.24)";
+    c.fillText(txt,-1.8,-2.4);
     c.restore();
   });
   const ovalSignMat=new T.MeshStandardMaterial({map:ovalSignTex,transparent:true,roughness:.46,metalness:.14});
@@ -288,7 +293,7 @@ window.repulseBayDetails=(kit,ctx)=>{
   body.add(ovalTxt);
 
   // =========================================================================
-  // 2. WAVY TOWER VERTICALLY ALIGNED WIDE HOLLOW STEEL-BLUE BALCONIES + CLEAN RAILS (Finding #5!)
+  // 2. WAVY TOWER VERTICALLY ALIGNED SCULPTURAL CANTILEVERED STEEL-BLUE BALCONIES (#33, 01/04/15.jpg!)
   // =========================================================================
   function makeHollowBlueBox(){
     const parts=[];
@@ -297,10 +302,10 @@ window.repulseBayDetails=(kit,ctx)=>{
       g.translate(x,y,z);
       parts.push(g);
     };
-    addB(4.40,1.02,0.22, 0, 0.0, 0.42);     // wide muted grey-blue front parapet tucked smoothly with wave ribbon
-    addB(0.22,1.02,0.88,-2.09, 0.0, 0.0);   // west cheek return
-    addB(0.22,1.02,0.88, 2.09, 0.0, 0.0);   // east cheek return
-    addB(4.40,0.22,1.06, 0,-0.44,-0.02);    // recessed floor slab / shaded soffit
+    addB(4.65,1.48,0.24, 0, 0.0, 0.62);     // bold half-storey muted grey-blue front parapet projecting proudly from wave!
+    addB(0.24,1.48,1.44,-2.205, 0.0,-0.02); // deep west cheek return
+    addB(0.24,1.48,1.44, 2.205, 0.0,-0.02); // deep east cheek return
+    addB(4.65,0.24,1.54, 0,-0.64,-0.04);    // recessed floor slab / shaded soffit
     const pos=[], nor=[];
     for(const g of parts){
       pos.push(...g.attributes.position.array);
@@ -312,11 +317,11 @@ window.repulseBayDetails=(kit,ctx)=>{
     return geo;
   }
   const hollowBlueGeo=makeHollowBlueBox();
-  const blueRailGeo=new T.BoxGeometry(4.36,0.06,0.06);
+  const blueRailGeo=new T.BoxGeometry(4.60,0.06,0.06);
   const blueInst=[], blueRailInst=[];
   for(const [bx,by,bz,bang] of blueBoxCoords){
     blueInst.push([bx,by,bz,0,bang,0,1,1,1]);
-    blueRailInst.push([bx+Math.sin(bang)*0.47,by+0.64,bz+Math.cos(bang)*0.47,0,bang,0,1,1,1]);
+    blueRailInst.push([bx+Math.sin(bang)*0.66,by+0.86,bz+Math.cos(bang)*0.66,0,bang,0,1,1,1]);
   }
   placeInst(body,hollowBlueGeo,waveBlueBox,blueInst);
   placeInst(body,blueRailGeo,aluFrame,blueRailInst);
@@ -330,10 +335,10 @@ window.repulseBayDetails=(kit,ctx)=>{
     const zr=zFront(x)-0.16;
     const zm=zFront(x)+recZ+0.06;
     const yStart=x<-6.16?17.4:Y.bridgeBot;
-    const yEnd=x<-6.16?((x>-35.2&&x<-24.8)?119.0:towerTopY(x)-1.8):((x>=4.8&&x<=23.2)?Y.harsRoof-1.5:Y.nichRoof-1.5);
+    const yEnd=x<-6.16?((x>-35.2&&x<-24.8)?119.0:towerTopY(x)-1.8):((x>=4.8&&x<=22.0)?Y.harsRoof-1.5:Y.nichRoof-1.5);
     let fl=0;
     for(let y=yStart;y<yEnd;y+=Y.fl,fl++){
-      if(x>23.0&&x<44.6&&y>=Y.holeBot-0.6&&y<Y.upperBot-0.5) continue;
+      if(x>21.6&&x<46.4&&y>=Y.holeBot-0.6&&y<Y.upperBot-0.5) continue;
       if(fl%2===1) railTops.push([x,y+1.06,zr,0,ang,0,1,1,1]);
       doorMullions.push([x,y+1.82,zm,0,ang,0,1,1,1]);
     }
@@ -399,23 +404,59 @@ window.repulseBayDetails=(kit,ctx)=>{
   // =========================================================================
   // 4. VERANDAH CENTRAL PORTICO: GALLERY PAINTING REFLECTION, CREST, BRONZE LUNETTE & FANS (Findings #8 & #17!)
   // =========================================================================
-  // Subtle framed abstract artwork visible inside the low-slung central Verandah arch glass (07.jpg — ZERO spokes!)
+  // Framed vivid indigo-violet mosaic gallery artwork clearly visible inside the GRAND semicircular arch glass (07.jpg!)
   const archArtTex=hk.canvas(256,256,(c,w,h)=>{
-    c.fillStyle="#141c20"; c.fillRect(0,0,w,h);
-    // Soft blue-violet abstract painting silhouette visible behind the dark curved glass in 07.jpg
-    const g=c.createLinearGradient(0,0,w,h);
-    g.addColorStop(0,"#5b628c"); g.addColorStop(0.5,"#7e799e"); g.addColorStop(1,"#3a4668");
-    c.fillStyle=g; c.fillRect(w*0.18,h*0.14,w*0.64,h*0.72);
-    c.strokeStyle="#c8ccd8"; c.lineWidth=5;
-    for(let i=0;i<7;i++){
-      c.beginPath(); c.arc(w*0.5,h*0.5,14+i*11,0.3*i,pi+0.6*i); c.stroke();
+    c.fillStyle="#10181e"; c.fillRect(0,0,w,h);
+    // Soft warm lobby interior glow flanking the centered framed gallery painting
+    const bg=c.createRadialGradient(w*0.5,h*0.48,18,w*0.5,h*0.48,w*0.48);
+    bg.addColorStop(0,"rgba(76,84,110,0.45)"); bg.addColorStop(1,"rgba(14,20,26,0.95)");
+    c.fillStyle=bg; c.fillRect(0,0,w,h);
+    const g=c.createLinearGradient(w*0.16,h*0.10,w*0.84,h*0.90);
+    g.addColorStop(0,"#7e88c4"); g.addColorStop(0.5,"#aba6d4"); g.addColorStop(1,"#546294");
+    c.fillStyle=g; c.fillRect(w*0.15,h*0.10,w*0.70,h*0.80);
+    // Abstract symmetrical butterfly/floral mosaic brushwork matching 07.jpg!
+    for(const s of [-1,1]){
+      c.fillStyle="rgba(232,236,248,0.55)";
+      c.beginPath(); c.ellipse(w*0.5+s*34,h*0.44,32,48,s*0.35,0,pi*2); c.fill();
+      c.fillStyle="rgba(72,56,120,0.58)";
+      c.beginPath(); c.ellipse(w*0.5+s*26,h*0.56,22,30,-s*0.25,0,pi*2); c.fill();
     }
-    c.strokeStyle="#2a323a"; c.lineWidth=10; c.strokeRect(w*0.18,h*0.14,w*0.64,h*0.72);
+    c.strokeStyle="#e4e8f4"; c.lineWidth=4;
+    for(let i=0;i<6;i++){
+      c.beginPath(); c.arc(w*0.5,h*0.48,14+i*11,0.2*i,pi+0.5*i); c.stroke();
+    }
+    c.strokeStyle="#262e38"; c.lineWidth=10; c.strokeRect(w*0.15,h*0.10,w*0.70,h*0.80);
   });
-  const archArtMat=new T.MeshStandardMaterial({map:archArtTex,roughness:0.35,metalness:0.05,transparent:true,opacity:0.46});
-  const archArt=new T.Mesh(new T.PlaneGeometry(1.55,1.35),archArtMat);
-  archArt.position.set(18.12,Y.arcade+1.30,45.408);
+  const archArtMat=new T.MeshStandardMaterial({
+    map:archArtTex,roughness:0.32,metalness:0.06,transparent:true,opacity:0.86,
+    emissive:0x7e86ba,emissiveMap:archArtTex,emissiveIntensity:0.38
+  });
+  const archArt=new T.Mesh(new T.PlaneGeometry(1.96,1.72),archArtMat);
+  archArt.position.set(18.12,Y.arcade+1.58,45.418);
   body.add(archArt);
+  // Subtle bright sunlit sky-and-foliage curved glass sheen over the grand arched window (#28, 07.jpg!)
+  const archSheenTex=hk.canvas(256,128,(c,w,h)=>{
+    c.clearRect(0,0,w,h);
+    const rg=c.createLinearGradient(w*0.10,0,w*0.85,h);
+    rg.addColorStop(0,"rgba(210,232,246,0.34)");
+    rg.addColorStop(0.32,"rgba(235,244,252,0.14)");
+    rg.addColorStop(0.62,"rgba(155,186,204,0.06)");
+    rg.addColorStop(1,"rgba(190,218,236,0.22)");
+    c.fillStyle=rg; c.fillRect(0,0,w,h);
+    // Soft diagonal daylight reflection streaks across the arched pane
+    c.fillStyle="rgba(236,246,255,0.22)";
+    c.beginPath(); c.moveTo(w*0.18,0); c.lineTo(w*0.34,0); c.lineTo(w*0.12,h); c.lineTo(0,h); c.closePath(); c.fill();
+    c.fillStyle="rgba(230,242,252,0.14)";
+    c.beginPath(); c.moveTo(w*0.64,0); c.lineTo(w*0.76,0); c.lineTo(w*0.54,h); c.lineTo(w*0.44,h); c.closePath(); c.fill();
+  });
+  const archSheenMat=new T.MeshStandardMaterial({
+    map:archSheenTex,transparent:true,opacity:0.88,roughness:0.08,metalness:0.12,depthWrite:false,
+    emissive:0xc8dff0,emissiveMap:archSheenTex,emissiveIntensity:0.22
+  });
+  const archSheen=new T.Mesh(new T.CircleGeometry(2.68,36,0,pi),archSheenMat);
+  archSheen.position.set(18.12,Y.arcade+0.42,45.442);
+  archSheen.scale.set(1.0,0.88,1.0);
+  body.add(archSheen);
 
   // Classical white urn with lush green foliage & crimson flowers centered on 1/F Verandah balustrade sill (07.jpg!)
   const cUrn=new T.Mesh(smallUrnGeo,colTrim);
@@ -454,64 +495,65 @@ window.repulseBayDetails=(kit,ctx)=>{
     return new T.Mesh(new T.PlaneGeometry(w,h),m);
   }
 
-  // Finding #8 (07.jpg): Intricate high-res wrought-iron filigree scrollwork crest & crowned red-white-gold heraldic shield!
-  const crestSign=makeSignPlane(3.2,1.85,(c,w,h)=>{
+  // Finding #8 & #45 (07.jpg): 3D Wrought-Iron Filigree Finial & Heraldic Medallion perched ABOVE central roofline coping!
+  const crestSign=makeSignPlane(2.96,1.66,(c,w,h)=>{
     c.clearRect(0,0,w,h);
-    const cx=w/2, cy=h*0.56;
-    // Ornate symmetrical wrought-iron S-scrolls, volutes & base bar flanking the central shield
+    const cx=w/2, cy=h*0.54;
+    // Ornate symmetrical wrought-iron S-scrolls, volutes & base bar flanking the central circular medallion
     c.strokeStyle="#1b2124"; c.lineCap="round";
     c.lineWidth=14;
-    c.beginPath(); c.moveTo(w*0.10,h*0.86); c.lineTo(w*0.90,h*0.86); c.stroke();
+    c.beginPath(); c.moveTo(w*0.08,h*0.88); c.lineTo(w*0.92,h*0.88); c.stroke();
     for(const s of [-1,1]){
       c.lineWidth=13;
-      // Primary sweeping scroll wave
       c.beginPath();
       c.moveTo(cx+s*92,cy+52);
       c.bezierCurveTo(cx+s*165,cy-95,cx+s*275,cy-88,cx+s*305,cy+44);
       c.bezierCurveTo(cx+s*325,cy+112,cx+s*215,cy+128,cx+s*192,cy+52);
       c.stroke();
-      // Outer volute curl
       c.lineWidth=10;
       c.beginPath();
       c.moveTo(cx+s*285,cy+42);
       c.bezierCurveTo(cx+s*365,cy-18,cx+s*415,cy+48,cx+s*372,cy+92);
       c.bezierCurveTo(cx+s*345,cy+112,cx+s*312,cy+86,cx+s*332,cy+58);
       c.stroke();
-      // Upper filigree spiral curl hugging shield crown
       c.lineWidth=9;
       c.beginPath();
       c.moveTo(cx+s*86,cy-42);
       c.bezierCurveTo(cx+s*148,cy-126,cx+s*218,cy-88,cx+s*176,cy-32);
       c.stroke();
-      // Inner C-scroll flourish
       c.lineWidth=8;
       c.beginPath();
       c.arc(cx+s*226,cy+12,28,0,pi*1.55);
       c.stroke();
     }
-    // Heraldic crown & crest scroll atop shield
-    c.fillStyle="#242b2e";
-    c.beginPath(); c.ellipse(cx,cy-122,42,16,0,0,pi*2); c.fill();
-    c.fillStyle="#d4aa42";
-    c.beginPath(); c.moveTo(cx-44,cy-104); c.lineTo(cx-34,cy-132); c.lineTo(cx-12,cy-114);
-    c.lineTo(cx,cy-138); c.lineTo(cx+12,cy-114); c.lineTo(cx+34,cy-132); c.lineTo(cx+44,cy-104); c.closePath(); c.fill();
-    // White-ivory bordered heraldic shield
+    // White circular medallion with crisp red-and-gold heraldic shield inside (matching 07.jpg crest silhouette!)
     c.fillStyle="#f4f0e4";
+    c.beginPath(); c.arc(cx,cy,96,0,pi*2); c.fill();
+    c.lineWidth=12; c.strokeStyle="#1b2124"; c.stroke();
+    c.fillStyle="#a62228";
     c.beginPath();
-    c.moveTo(cx-86,cy-96); c.lineTo(cx+86,cy-96); c.lineTo(cx+86,cy+8);
-    c.quadraticCurveTo(cx+86,cy+88,cx,cy+118);
-    c.quadraticCurveTo(cx-86,cy+88,cx-86,cy+8);
+    c.moveTo(cx-46,cy-52); c.lineTo(cx+46,cy-52); c.lineTo(cx+46,cy+8);
+    c.quadraticCurveTo(cx+46,cy+56,cx,cy+72);
+    c.quadraticCurveTo(cx-46,cy+56,cx-46,cy+8);
     c.closePath(); c.fill();
-    c.lineWidth=11; c.strokeStyle="#1e2428"; c.stroke();
-    // Red-and-white quartered arms with gold chevron/cross
-    c.save(); c.clip();
-    c.fillStyle="#a62228"; c.fillRect(cx-86,cy-96,86,104); c.fillRect(cx,cy+8,86,112);
-    c.fillStyle="#d9b24a"; c.fillRect(cx-86,cy-8,172,20); c.fillRect(cx-10,cy-96,20,214);
-    c.restore();
-    c.lineWidth=9; c.strokeStyle="#1e2428"; c.stroke();
+    c.fillStyle="#f4f0e4"; c.fillRect(cx,cy-52,46,54); c.fillRect(cx-46,cy+2,46,56);
+    c.fillStyle="#d4aa42"; c.fillRect(cx-46,cy-4,92,12); c.fillRect(cx-6,cy-52,12,120);
+    c.lineWidth=7; c.strokeStyle="#1e2428"; c.stroke();
   },false,true,1024);
-  crestSign.position.set(18.12,Y.verParapet+2.28,42.84);
+  crestSign.position.set(18.12,Y.verParapet+3.46,42.34);
   body.add(crestSign);
+  // Real 3D wrought-iron pedestal bar, vertical stanchions & curved filigree rings cradling the crest ABOVE cornice (#45!)
+  box(body,ironDark,18.12,Y.verParapet+2.88,42.30,2.72,0.08,0.10);
+  for(const sx of [-1.20, -0.58, 0.58, 1.20]) box(body,ironDark,18.12+sx,Y.verParapet+3.08,42.30,0.055,0.44,0.07);
+  const crestRing=new T.Mesh(new T.TorusGeometry(0.49,0.045,8,24),ironDark);
+  crestRing.position.set(18.12,Y.verParapet+3.44,42.30);
+  body.add(crestRing);
+  for(const s of [-1,1]){
+    const sideLoop=new T.Mesh(new T.TorusGeometry(0.32,0.036,6,18,pi*1.35),ironDark);
+    sideLoop.position.set(18.12+s*0.86,Y.verParapet+3.28,42.30);
+    sideLoop.rotation.z=s>0?-0.2:pi-0.2;
+    body.add(sideLoop);
+  }
 
   // Finding #17 (09.jpg): Carved dark-bronze semicircular fan medallion inset into Courtyard North lunette!
   const lunetteSign=makeSignPlane(1.48,0.74,(c,w,h)=>{
@@ -602,40 +644,78 @@ window.repulseBayDetails=(kit,ctx)=>{
     cyl(base,coneWhite,...cpPt(cu,0.44,cd),0.13,0.10,0.14,8);
   }
 
-  // Right-side Car Park Driveway Furniture (Finding #12, 06.jpg!):
-  // 7 sleek tapered white feather banner flags standing cleanly in front of the podium wall (d = 2.85)
-  // with clean abstract non-text colored geometric motifs + 5 yellow-black bollards + kerb + arrow!
-  const flagColors=["#245086","#c89624","#8a2832","#2e6854","#3a4a66","#9c4828","#285872"];
+  // Right-side Car Park Driveway Furniture (Finding #12 & #38, 06.jpg!):
+  // 7 sleek tapered white feather blade banners standing cleanly along the wall with poles strictly along the
+  // BACK/OUTER SLEEVE EDGE (NEVER piercing front!) and refined monochrome/navy-gold heraldic layouts (ZERO RGB blocks!)
+  const flagAccent=["#283644","#4c5258","#584a36","#2c3e3a","#383e48","#54463c","#2a3a46"];
   for(let f=0;f<7;f++){
     const u=7.5+f*1.12;
-    const [fx,fy,fz]=cpPt(u,0.22,2.65);
-    const fTex=hk.canvas(128,384,(c,w,h)=>{
+    const [fx,,fz]=cpPt(u,0.22,2.65);
+    const fAng=cpAng-0.26;
+    const fTex=hk.canvas(256,768,(c,w,h)=>{
       c.clearRect(0,0,w,h);
-      // Tapered white sail silhouette (wider at top, tapering to base)
-      c.fillStyle="#f2f1ed";
+      // Graceful curved-top white tapered blade sail silhouette matching 06.jpg!
+      const bg=c.createLinearGradient(0,0,w,h);
+      bg.addColorStop(0,"#f6f5f0");
+      bg.addColorStop(0.55,"#ecebe4");
+      bg.addColorStop(1,"#e0dfd6");
+      c.fillStyle=bg;
       c.beginPath();
-      c.moveTo(w*0.08,h*0.08); c.lineTo(w*0.92,h*0.02);
-      c.lineTo(w*0.76,h*0.98); c.lineTo(w*0.36,h*0.98);
+      c.moveTo(w*0.08,h*0.09);
+      c.quadraticCurveTo(w*0.46,h*0.01,w*0.92,h*0.02);
+      c.lineTo(w*0.84,h*0.98);
+      c.lineTo(w*0.36,h*0.98);
       c.closePath(); c.fill();
-      c.strokeStyle="#c8c6be"; c.lineWidth=3; c.stroke();
-      // Clean abstract minimalist geometric brand-crest blocks (ZERO fabricated text!)
-      c.fillStyle=flagColors[f%flagColors.length];
-      c.fillRect(w*0.28,h*0.20,w*0.44,h*0.10);
-      c.fillStyle="#b8b4aa";
-      c.fillRect(w*0.32,h*0.36,w*0.36,h*0.04);
-      c.fillRect(w*0.36,h*0.44,w*0.28,h*0.03);
-      c.fillStyle=flagColors[(f+2)%flagColors.length];
-      c.beginPath(); c.arc(w*0.50,h*0.62,w*0.14,0,pi*2); c.fill();
-      c.fillStyle="#9c988e";
-      c.fillRect(w*0.36,h*0.76,w*0.28,h*0.04);
+      c.strokeStyle="#c4c2b8"; c.lineWidth=3; c.stroke();
+      // Sleeve seam accent along right pole edge
+      c.fillStyle="rgba(40,46,52,0.14)";
+      c.fillRect(w*0.83,h*0.02,w*0.07,h*0.96);
+      // Understated monochrome/slate & muted-gold crest medallion + thin horizontal typographic rule lines (NO fabricated text!)
+      const ink=flagAccent[f%flagAccent.length];
+      c.strokeStyle=ink; c.fillStyle=ink;
+      // Top minimalist crest emblem (shield / ring / diamond variant per banner)
+      c.lineWidth=4;
+      if(f%3===0){
+        c.beginPath(); c.arc(w*0.52,h*0.21,w*0.16,0,pi*2); c.stroke();
+        c.lineWidth=2.5; c.beginPath(); c.arc(w*0.52,h*0.21,w*0.10,0,pi*2); c.stroke();
+        c.fillStyle="#8a7448"; c.beginPath(); c.arc(w*0.52,h*0.21,w*0.04,0,pi*2); c.fill();
+      } else if(f%3===1){
+        c.strokeRect(w*0.34,h*0.14,w*0.36,h*0.11);
+        c.strokeStyle="#8a7448"; c.lineWidth=2.5;
+        c.strokeRect(w*0.38,h*0.155,w*0.28,h*0.08);
+      } else {
+        c.beginPath();
+        c.moveTo(w*0.52,h*0.13); c.lineTo(w*0.68,h*0.20); c.lineTo(w*0.52,h*0.27); c.lineTo(w*0.36,h*0.20);
+        c.closePath(); c.stroke();
+      }
+      // Fine architectural divider & delicate directory line rhythms (emulating multi-logo directory banners from 06.jpg)
+      c.fillStyle="rgba(46,52,58,0.52)";
+      c.fillRect(w*0.26,h*0.32,w*0.50,3);
+      for(let r=0;r<4;r++){
+        const ry=h*(0.38+r*0.125);
+        const rw=w*(0.34+((f+r)%3)*0.07);
+        c.fillStyle="rgba(42,48,54,0.48)";
+        c.fillRect(w*0.52-rw/2,ry,rw,6);
+        c.fillStyle="rgba(96,100,104,0.34)";
+        c.fillRect(w*0.52-rw*0.35,ry+16,rw*0.70,3.5);
+        if(r===1){
+          c.strokeStyle="rgba(128,108,68,0.55)"; c.lineWidth=2.5;
+          c.beginPath(); c.ellipse(w*0.52,ry+42,w*0.13,h*0.028,0,0,pi*2); c.stroke();
+        }
+      }
+      c.fillStyle="rgba(46,52,58,0.35)";
+      c.fillRect(w*0.36,h*0.87,w*0.32,3);
     });
-    const fMat=new T.MeshStandardMaterial({map:fTex,transparent:true,alphaTest:0.35,side:T.DoubleSide,roughness:0.65});
-    const fm=new T.Mesh(new T.PlaneGeometry(0.95,3.05),fMat);
+    const fMat=new T.MeshStandardMaterial({map:fTex,transparent:true,alphaTest:0.35,side:T.DoubleSide,roughness:0.68});
+    const fm=new T.Mesh(new T.PlaneGeometry(0.96,3.06),fMat);
     fm.position.set(fx,1.88,fz);
-    fm.rotation.y=cpAng-0.28;
+    fm.rotation.y=fAng;
     ground.add(fm);
-    cyl(ground,chromeMetal,fx,0.22,fz,0.03,0.02,3.15,6);
-    cyl(ground,colGrey,fx,0.22,fz,0.22,0.18,0.08,8);
+    // Pole mounted cleanly along the OUTER/BACK right sleeve edge (+0.40 m along local +X, -0.04 m behind local -Z -> ZERO center piercing!)
+    const px=fx+Math.cos(fAng)*0.39-Math.sin(fAng)*0.04;
+    const pz=fz-Math.sin(fAng)*0.39-Math.cos(fAng)*0.04;
+    cyl(ground,chromeMetal,px,0.22,pz,0.022,0.015,3.16,6);
+    cyl(ground,colGrey,px,0.22,pz,0.19,0.16,0.07,8);
   }
   // 5 squat yellow-black diagonal-striped concrete bollards along driveway right curb (06.jpg!)
   const bolTex=hk.canvas(128,128,(c,w,h)=>{
@@ -711,8 +791,8 @@ window.repulseBayDetails=(kit,ctx)=>{
       body.add(ch);
     }
   }
-  // Wooden slatted garden benches tucked neatly under the 3 open North Courtyard balustraded loggia bays (09.jpg!)
-  for(const bx of [13.5, 22.6]){
+  // Wooden slatted garden benches tucked neatly under the open North Courtyard balustraded loggia bays (09.jpg!)
+  for(const bx of [14.90, 21.20]){
     box(body,teakWood,bx,Y.arcade+0.88,11.22,1.65,0.08,0.44);
     box(body,teakWood,bx,Y.arcade+1.20,11.02,1.65,0.36,0.06);
     box(body,ironDark,bx-0.72,Y.arcade+0.68,11.22,0.06,0.44,0.42);
@@ -730,10 +810,10 @@ window.repulseBayDetails=(kit,ctx)=>{
     }
   }
 
-  // East Playground Deck Details: colorful padded rubber safety surfacing + playset tower & slide (Finding #16, 02.jpg!)
+  // East Playground Deck Details: non-overlapping colorful padded rubber safety surfacing + playset tower & slide (02.jpg!)
   const playBlue=mat(0x3a7da0,.88,.02), playRed=mat(0xb0543a,.88,.02), playYellow=mat(0xd8a82e,.78,.04);
   box(base,playBlue,45.5,Y.eastDeck+0.19,-1.8,14.5,0.06,5.2);
-  box(base,playRed,36.5,Y.eastDeck+0.19,-1.8,6.5,0.06,4.8);
+  box(base,playRed,34.8,Y.eastDeck+0.19,-1.8,6.5,0.06,4.8);
   // Compact children's climbing tower & slide
   box(base,playYellow,44.0,Y.eastDeck+1.15,-1.8,2.2,0.16,2.2);
   for(const ox of [-1.0,1.0]) for(const oz of [-1.0,1.0])

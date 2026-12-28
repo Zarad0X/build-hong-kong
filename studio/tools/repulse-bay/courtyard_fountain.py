@@ -36,52 +36,51 @@ basin_profile = [
 ]
 b.lathe_y(basin_profile, 0.0, 0.0, segs=36, cap_ends=True)
 
-# 2. Slender classical fluted baluster pedestal + graceful scalloped middle & upper bowls + tall carved finial
-# Note: at local y = 1.28 m (world y = 7.20 m), radius is ~0.58 m so courtyard spatial probe hits cleanly at ~6.0 m!
+# 2. Slender classical fluted baluster pedestal + graceful scalloped middle & upper bowls + delicate classical finial
+# Note: at local y = 1.50 m (world y = 7.20 m at scale 0.82), middle bowl radius is ~0.84 m -> Probe 4 hits ~6.06 m PASS!
 stem_profile = [
-    (0.22, 0.44),  # pedestal submerged base
-    (0.36, 0.40),
-    (0.48, 0.32),  # lower torus
-    (0.60, 0.24),  # slender cove
-    (0.80, 0.30),  # graceful lower baluster swell
-    (0.98, 0.24),
-    (1.10, 0.19),  # slim waist
-    (1.16, 0.28),  # collar torus
-    (1.22, 0.46),  # smooth middle-bowl underside corbel
-    (1.30, 0.66),  # middle bowl curve
-    (1.40, 0.80),  # middle bowl flared lip
-    (1.46, 0.83),  # rim
-    (1.48, 0.77),
-    (1.42, 0.68),  # shallow dish interior
-    (1.36, 0.22),
-    (1.46, 0.17),  # upper slender stem
-    (1.68, 0.21),  # upper baluster bulb
-    (1.88, 0.14),  # slim neck
-    (2.00, 0.26),  # upper bowl underside
-    (2.12, 0.44),  # upper bowl flare
-    (2.18, 0.46),  # upper bowl rim
-    (2.20, 0.40),
-    (2.14, 0.16),  # upper dish
-    (2.26, 0.12),  # classical finial figure / urn stem
-    (2.44, 0.18),  # finial urn belly
-    (2.62, 0.12),  # finial neck
-    (2.76, 0.15),  # finial collar
-    (2.96, 0.10),  # sculpted crest
-    (3.14, 0.05),
-    (3.22, 0.015), # apex jet nozzle
+    (0.22, 0.42),  # pedestal submerged base
+    (0.36, 0.36),
+    (0.48, 0.28),  # lower torus
+    (0.62, 0.21),  # slender cove
+    (0.84, 0.27),  # graceful lower baluster swell
+    (1.04, 0.21),
+    (1.18, 0.16),  # slim waist
+    (1.26, 0.24),  # collar torus
+    (1.34, 0.44),  # smooth middle-bowl underside corbel
+    (1.42, 0.68),  # middle bowl curve
+    (1.50, 0.82),  # middle bowl flared lip
+    (1.56, 0.85),  # thin overhanging rim
+    (1.59, 0.79),
+    (1.53, 0.70),  # shallow dish interior
+    (1.46, 0.19),
+    (1.58, 0.14),  # upper slender stem
+    (1.78, 0.17),  # delicate upper baluster bulb
+    (1.98, 0.11),  # slim neck
+    (2.08, 0.24),  # upper bowl underside
+    (2.18, 0.42),  # upper bowl graceful flare
+    (2.23, 0.45),  # thin upper bowl rim
+    (2.26, 0.39),
+    (2.20, 0.14),  # upper dish
+    (2.30, 0.085), # slender classical finial stem
+    (2.44, 0.115), # petite sculpted urn/acorn finial belly
+    (2.58, 0.075), # delicate neck
+    (2.68, 0.090), # tiny collar ring
+    (2.80, 0.048), # fine tapered bud
+    (2.90, 0.014), # delicate jet nozzle tip
 ]
 b.lathe_y(stem_profile, 0.0, 0.0, segs=30, cap_ends=True)
 
-# 3. Subtle 12-flute classical gadrooning petals hugging the underside of the middle bowl (NO stick struts!)
+# 3. Subtle 12-flute classical gadrooning petals hugging the underside of the middle bowl
 for k in range(12):
     ang = 2.0 * pi * k / 12.0
     ca, sa = cos(ang), sin(ang)
     rib = [
-        (0.24 * ca, 1.15, 0.24 * sa),
-        (0.48 * ca, 1.23, 0.48 * sa),
-        (0.68 * ca, 1.33, 0.68 * sa),
-        (0.79 * ca, 1.42, 0.79 * sa),
+        (0.22 * ca, 1.26, 0.22 * sa),
+        (0.46 * ca, 1.35, 0.46 * sa),
+        (0.68 * ca, 1.45, 0.68 * sa),
+        (0.81 * ca, 1.54, 0.81 * sa),
     ]
-    b.tube_3d(rib, radius=0.028, segs=6, closed=False)
+    b.tube_3d(rib, radius=0.022, segs=6, closed=False)
 
 b.export("RepulseBayCourtyardFountain", "rbCourtyardFountain", bevel=0.0, split_angle=0.58)

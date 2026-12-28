@@ -44,7 +44,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
       facade.view.toLocal.copy(model.matrixWorld).invert();
       model.visible=false;
       const built=enhanced={model,facade,ready:!warm,pick:{meshes,bounds,center:bounds.getCenter(new T.Vector3())}};
-      scene.add(model);
+      scene.add(model);cache.weigh(api,window.modelBytes(model));
       dissolve(meshes,()=>mix,false);
       // Its shaders are compiled before it is first drawn, or that frame would stall.
       if(warm)warm(model,()=>built===enhanced).then(()=>{built.ready=true;repaint();});
@@ -170,7 +170,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
   }
   const api={measure,priority:()=>pixels*focus/close*(level?1.12:1),
     clockVisible:()=>!!base.userData.tick&&pixels>3,
-    update,stop,inactive:()=>level===0&&mix===0,evict(){
+    update,stop,inactive:()=>level===0&&mix===0,away:()=>base.position.distanceTo(cache.eye)/span,evict(){
     stop();
     if(!enhanced)return;
     change(0);mix=0;show();scene.remove(enhanced.model);
@@ -181,20 +181,41 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
 
 // Only inactive models may be displaced. A hidden model can still own a
 // material borrowed by the middle tier, so visibility alone is insufficient.
-window.createExteriorCache=function(release,limit=2){
-  const models=new Set(),gap=200;
+// `limit` may show at once. More stay built while they weigh less than `room` bytes together, so that turning round
+// and back does not build them again.
+window.createExteriorCache=function(release,limit=2,room=0){
+  const models=new Map(),gap=200;
   let built=-Infinity;
   function turn(){const now=performance.now();if(now-built<gap)return false;built=now;return true;}
-  const available=()=>models.size<limit||[...models].some(model=>model.inactive());
-  function touch(model){models.delete(model);models.add(model)}
+  const weight=()=>[...models.values()].reduce((sum,bytes)=>sum+bytes,0);
+  // The one that looks smallest from where the eye is goes first; what stands round the visitor stays.
+  const spare=but=>[...models.keys()].filter(model=>model!==but&&model.inactive()).sort((a,b)=>b.away()-a.away())[0];
+  const full=()=>models.size>=limit&&weight()>=room;
+  const available=()=>!full()||Boolean(spare());
+  function touch(model,bytes=models.get(model)??0){models.delete(model);models.set(model,bytes)}
+  function drop(old){if(!old)return false;old.evict();return models.delete(old);}
   function reserve(model){
-    if(models.size>=limit){
-      const old=[...models].find(m=>m.inactive());
-      if(!old)return false;
-      old.evict();models.delete(old);
-    }
+    if(full()&&!drop(spare()))return false;
     touch(model);return true;
   }
-  return {limit,gap,turn,available,reserve,release,touch,discard:model=>models.delete(model),
-    clear(){for(const model of models)model.evict();models.clear()}};
+  // Once a model stands its weight is known, and others out of use make way for it.
+  function weigh(model,bytes){
+    touch(model,bytes);
+    while(models.size>limit&&weight()>room&&drop(spare(model)));
+  }
+  return {limit,gap,eye:new window.THREE.Vector3(),turn,available,reserve,weigh,release,touch,discard:model=>models.delete(model),
+    clear(){for(const model of models.keys())model.evict();models.clear()}};
+};
+
+// What a model holds on the graphics card: its points, and its pictures with their smaller copies.
+window.modelBytes=function(model){
+  const seen=new Set();let bytes=0;
+  const list=a=>{const b=a?.array??a?.data?.array;if(b&&!seen.has(b)){seen.add(b);bytes+=b.byteLength;}};
+  model.traverse(part=>{
+    if(!part.geometry)return;
+    Object.values(part.geometry.attributes).forEach(list);list(part.geometry.index);list(part.instanceMatrix);list(part.instanceColor);
+    for(const material of [].concat(part.material))for(const map of Object.values(material))
+      if(map?.isTexture&&!seen.has(map.source)){seen.add(map.source);bytes+=(map.image?.width??0)*(map.image?.height??0)*5.3;}
+  });
+  return bytes;
 };

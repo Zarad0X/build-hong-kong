@@ -242,7 +242,16 @@
     // dense district; a phone has neither the memory nor the pixels for more than two.
     const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
     let samples=0;
-    const lods=[],cache=window.createExteriorCache(release,handheld?2:8);
+    const lods=[],cache=window.createExteriorCache(old=>{keepShaders(old);release(old);},handheld?2:8,handheld?0:(navigator.deviceMemory??8)>=8?1e9:4e8);
+    // Three.js deletes a shader with the last material that uses it, and compiling it again for the next model halts
+    // the drawing. One use too many keeps it; there are a few hundred at most, whatever is built and given up.
+    const kept=new Set();
+    function keepShaders(old){
+      old.traverse(part=>{
+        for(const material of part.material?[].concat(part.material):[])
+          for(const program of renderer.properties.get(material).programs?.values()??[])if(!kept.has(program)){kept.add(program);program.usedTimes++;}
+      });
+    }
     // Starts the shaders of a hidden model and resolves once the driver has them, at most 1.5 s later.
     // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
     function compiled(model,wanted){
@@ -758,6 +767,7 @@
         syncGround();
         siteEye.set(0,0,1,0).applyMatrix4(inverseProjection).divideScalar(siteEye.w);
         for(const view of glazed) view.eye.copy(siteEye);
+        cache.eye.copy(siteEye);
         if(ground?.visible){
           ground.userData.facade.view.eye.copy(siteEye);
           ground.userData.streetEye.copy(ground.userData.facade.view.eye);

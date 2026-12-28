@@ -4,7 +4,7 @@ import {readdir,readFile} from "node:fs/promises";
 import path from "node:path";
 import {root} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
-import {readSiteBaseline,siteProblems,siteReport} from "./site.mjs";
+import {readSiteBaseline,siteProblems,siteReport,siteWarnings} from "./site.mjs";
 
 const ctx=await atlasContext(),T=ctx.THREE;
 const slab=(w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial());m.position.set(x,y,z);return m;};
@@ -47,6 +47,18 @@ test("water and road that only the viewer shows are ground, and nothing else hid
 test("leaves may hang in the air",()=>{
   const spray=slab(3,1,3,10,5,10);spray.material.alphaTest=.5;
   assert.equal(report(slab(30,.2,30,0,-.1,0),house(),spray).floating.length,0);
+});
+
+test("from the street: a gap between two walls through the whole house, and a hall without a floor",()=>{
+  const ground=()=>slab(30,.2,30,0,-.1,0),roof=()=>slab(12,1,12,0,4,0);
+  const halves=[slab(5.8,4,12,-3.1,2,0),slab(5.8,4,12,3.1,2,0)];
+  const r=report(ground(),roof(),...halves);
+  assert.equal(r.slits.length,2);assert(r.slits.every(s=>Math.abs(s.width-.4)<.1&&Math.abs(s.at[0])<.3));assert.equal(siteWarnings("x",r).length,2);
+  assert.equal(report(ground(),roof(),...halves,slab(1,4,.2,0,2,0)).slits.length,0,"a wall behind");
+  assert.equal(report(ground(),roof(),slab(4,4,12,-4,2,0),slab(4,4,12,4,2,0)).slits.length,0,"a passage");
+  const ring=[slab(30,.2,9,0,-.1,-10.5),slab(30,.2,9,0,-.1,10.5),slab(9,.2,12,-10.5,-.1,0),slab(9,.2,12,10.5,-.1,0)],posts=()=>[[-5.8,-5.8],[5.8,-5.8],[-5.8,5.8],[5.8,5.8]].map(([x,z])=>slab(.8,4,.8,x,2,z));
+  assert.equal(report(...ring,roof(),...posts()).floorless.length,1);
+  assert.equal(report(...ring,roof(),...posts(),slab(12,.2,12,0,-.1,0)).floorless.length,0);
 });
 
 test("walls without ground beside them are reported, and an older landmark may not get worse",()=>{

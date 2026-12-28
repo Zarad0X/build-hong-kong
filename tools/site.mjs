@@ -6,6 +6,8 @@
 //   floating   a part over a metre long that touches nothing, with clear air under it: a balcony
 //              short of its wall, a stair without its landing
 //   bare foot  walls that end in the air because no ground was modelled beside them
+//   slits      a gap of up to a metre between two walls, through which one sees right through the building
+//   no floor   a place under a roof, open to the eye from the street, with nothing to stand on
 //
 //   npm run site -- <id> ...    what was found at these landmarks, with places in model metres
 //   npm run site                every landmark, one line each
@@ -22,7 +24,7 @@ import {fileURLToPath} from "node:url";
 import {loadRegistry,root} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
-export const siteRule={cell:.3,maxCells:3e7,hole:1.5,floating:1,clear:.9,barefoot:.2};
+export const siteRule={cell:.3,maxCells:3e7,hole:1.5,floating:1,clear:.9,barefoot:.2,eye:1.6,slit:1,flank:.8,floor:25};
 
 // Leaves are cards in the air by design.
 const leafy=m=>m.alphaTest>0||/leaf|leaves|foliage|葉/i.test(m.name??"");
@@ -50,7 +52,7 @@ export function siteReport(ctx,model){
       one.copy(o.geometry.boundingBox).applyMatrix4(m);
       if(one.isEmpty()||![...one.min.toArray(),...one.max.toArray()].every(Number.isFinite))continue;
       box.union(one);
-      pieces.push({geometry:o.geometry,m,line:Boolean(o.isLine),strip:!o.isLineSegments,leaf:materials.every(leafy),label:label.reverse().join("/")||o.geometry.type});
+      pieces.push({geometry:o.geometry,m,line:Boolean(o.isLine),strip:!o.isLineSegments,leaf:materials.every(leafy),glass:materials.every(m=>m.transparent),label:label.reverse().join("/")||o.geometry.type});
     }
   });
   const backdrop=[];
@@ -62,7 +64,7 @@ export function siteReport(ctx,model){
   const nx=Math.ceil(size.x/c)+12,ny=Math.ceil(size.y/c)+4,nz=Math.ceil(size.z/c)+12,layer=nx*nz;
   const x0=box.min.x-5*c,y0=box.min.y-c,z0=box.min.z-5*c;
   // Per cell: the piece that fills it, 1-based. Leaves never overwrite something solid.
-  const grid=new Uint32Array(nx*ny*nz),step=c*.5;
+  const grid=new Uint32Array(nx*ny*nz),step=c*.5,section=[],eye=siteRule.eye;
   let current=0,leaf=false;
   const put=(x,y,z)=>{const at=Math.floor((y-y0)/c)*layer+Math.floor((z-z0)/c)*nx+Math.floor((x-x0)/c);if(!grid[at]||!leaf&&pieces[grid[at]-1].leaf)grid[at]=current;};
   const row=(ax,ay,az,bx,by,bz)=>{
@@ -82,6 +84,11 @@ export function siteReport(ctx,model){
       const far=(i,j)=>Math.hypot(w[i]-w[j],w[i+1]-w[j+1],w[i+2]-w[j+2]);
       const ab=far(a,b),bd=far(b,d),da=far(d,a);
       if(bd>=ab&&bd>=da)[a,b,d]=[b,d,a];else if(da>=ab&&da>=bd)[a,b,d]=[d,a,b];
+      if(!leaf&&!piece.glass){ // where the triangle crosses eye height
+        const cut=[];
+        for(const [i,j] of [[a,b],[b,d],[d,a]])if((w[i+1]>eye)!==(w[j+1]>eye)){const s=(eye-w[i+1])/(w[j+1]-w[i+1]);cut.push(w[i]+(w[j]-w[i])*s,w[i+2]+(w[j+2]-w[i+2])*s);}
+        if(cut.length===4)section.push(cut);
+      }
       const n=Math.max(1,Math.ceil(Math.min(far(a,d),far(b,d))/step));
       for(let k=0;k<=n;k++){
         const s=k/n,l=i=>w[a+i]+(w[d+i]-w[a+i])*s,r=i=>w[b+i]+(w[d+i]-w[b+i])*s;
@@ -160,7 +167,66 @@ export function siteReport(ctx,model){
     floating.push({extent,at:[x,Math.round((bottom+c)*10)/10,z],name:[...b.names].sort((p,q)=>q[1]-p[1])[0][0]});
   }
   floating.sort((a,b)=>b.extent-a.extent);
-  return {cell:c,holes,floating,barefoot:{share:sides?bare/sides:0,metres:Math.round(sides*c)}};
+  // From the street, at eye height: what the eye reaches in a straight line.
+  const level=Math.floor((eye-y0)/c),sight=new Int32Array(layer),posts=[],column=(x,z)=>{const i=Math.floor((x-x0)/c),k=Math.floor((z-z0)/c);return i>=0&&k>=0&&i<nx&&k<nz?k*nx+i:-1;};
+  const roofed=(x,z)=>{const a=column(x,z);return a>=0&&top[a]*c+y0>eye+1;};
+  let meshes;const opaque=()=>meshes??=(()=>{const list=[];model.traverseVisible(o=>{if(o.isMesh&&[].concat(o.material).some(m=>!m.transparent&&m.visible!==false))list.push(o);});return list;})();
+  const slits=see(section,roofed,(x,z,px,pz)=>{const a=column(x,z);if(a<0||sight[a])return;const p=[px,pz].map(v=>Math.round(v*10)/10),last=posts.at(-1);if(last?.[0]!==p[0]||last[1]!==p[1])posts.push(p);sight[a]=posts.length;});
+  const bottomless=a=>sight[a]&&!covered[a]&&(foot[a]<0||foot[a]>=level+1.5/c),done=new Uint8Array(layer),floorless=[];
+  for(let start=0;start<layer;start++)if(!done[start]&&bottomless(start)){
+    let n=0,used=0,sx=0,sz=0,outside=false;const cells=[];stack[n++]=start;done[start]=1;
+    while(n){const a=stack[--n],i=a%nx,k=(a-i)/nx;if(foot[a]>=0){used++;sx+=i;sz+=k;cells.push(a);}if(!i||!k||i===nx-1||k===nz-1)outside=true;
+      for(const [b,ok] of [[a-1,i>0],[a+1,i<nx-1],[a-nx,k>0],[a+nx,k<nz-1]])if(ok&&!done[b]&&bottomless(b)){done[b]=1;stack[n++]=b;}}
+    if(outside||used*c*c<siteRule.floor)continue;
+    // Really in view: a line from the eye down to that spot on the street's level meets nothing, for most of it.
+    let clear=0,from;
+    for(let q=0;q<12;q++){
+      const a=cells[Math.floor((q+.5)*cells.length/12)],[x,z]=place(a%nx,Math.floor(a/nx)),[px,pz]=posts[sight[a]-1],to=new T.Vector3(x-px,-eye,z-pz),ray=new T.Raycaster(new T.Vector3(px,eye,pz),to.clone().normalize(),0,to.length());
+      if(!opaque().some(o=>ray.intersectObject(o,false).length)){clear++;from??=[px,pz];}
+    }
+    if(clear>=4)floorless.push({area:used*c*c,at:place(sx/used,sz/used),from});
+  }
+  return {cell:c,holes,floating,slits,floorless,barefoot:{share:sides?bare/sides:0,metres:Math.round(sides*c)}};
+}
+
+// Slits one sees through from the street. `section` is the walls cut at eye height, as [x,z,x,z]; `roofed` says whether
+// something stands above a point. From places around the building, note the nearest wall in each direction; a gap counts
+// when both its edges belong to walls, lie close together, and nothing stands in the way behind it under the roof.
+export function see(section,roofed,mark=()=>{}){
+  let ax=1e9,az=1e9,bx=-1e9,bz=-1e9;
+  for(const [p,q,r,s] of section)if(roofed(p,q)||roofed(r,s)){ax=Math.min(ax,p,r);bx=Math.max(bx,p,r);az=Math.min(az,q,s);bz=Math.max(bz,q,s);}
+  if(ax>bx)return [];
+  const N=18000,unit=2*Math.PI/N,near=new Float64Array(N),found=[],away=6,spots=[];
+  for(let x=ax-away;x<=bx+away;x+=2)spots.push([x,az-away],[x,bz+away]);
+  for(let z=az-away;z<=bz+away;z+=2)spots.push([ax-away,z],[bx+away,z]);
+  for(const [x,z] of spots){
+    near.fill(Infinity);
+    for(const [p,q,r,s] of section){
+      let a=Math.atan2(q-z,p-x),b=Math.atan2(s-z,r-x);if(b<a)[a,b]=[b,a];
+      let from=a,to=b;if(b-a>Math.PI){from=b;to=a+2*Math.PI;}
+      const dx=r-p,dz=s-q,cross=(p-x)*dz-(q-z)*dx;
+      for(let i=Math.ceil(from/unit);i<=to/unit;i++){
+        const t=i*unit,d=Math.cos(t)*dz-Math.sin(t)*dx,at=Math.abs(d)<1e-9?Math.min(Math.hypot(p-x,q-z),Math.hypot(r-x,s-z)):cross/d,k=(i%N+N)%N;
+        if(at>0&&at<near[k])near[k]=at;
+      }
+    }
+    for(let i=0;i<N;i+=6){const cos=Math.cos(i*unit),sin=Math.sin(i*unit),end=Math.min(near[i],90);for(let d=1;d<end;d+=.3)mark(x+cos*d,z+sin*d,x,z);}
+    // A wall is an unbroken run of hits at least `flank` wide.
+    const wall=(i,step)=>{let w=0,last=near[(i+N)%N];for(let k=0;k<400;k++){const d=near[((i+step*k)%N+N)%N];if(!Number.isFinite(d)||Math.abs(d-last)>1.5)break;w+=d*unit;last=d;if(w>siteRule.flank)return true;}return false;};
+    for(let i=0;i<N;i++){
+      if(Number.isFinite(near[i])||!Number.isFinite(near[(i+N-1)%N]))continue;
+      let m=0;while(m<400&&!Number.isFinite(near[(i+m)%N]))m++;
+      const l=i-1,r=i+m,dl=near[(l+N)%N],dr=near[r%N];
+      if(!Number.isFinite(dr))continue;
+      const pl=[x+Math.cos(l*unit)*dl,z+Math.sin(l*unit)*dl],pr=[x+Math.cos(r*unit)*dr,z+Math.sin(r*unit)*dr],width=Math.hypot(pl[0]-pr[0],pl[1]-pr[1]);
+      if(width>siteRule.slit||!wall(l,-1)||!wall(r,1))continue;
+      const t=(i+m/2)*unit;let under=0;for(let d=0;d<Math.min(dl,dr)+60;d+=.5)if(roofed(x+Math.cos(t)*d,z+Math.sin(t)*d))under+=.5;
+      if(under<4)continue;
+      const at=[(pl[0]+pr[0])/2,(pl[1]+pr[1])/2],same=found.find(f=>Math.hypot(f.at[0]-at[0],f.at[1]-at[1])<1);
+      if(same)same.width=Math.max(same.width,width);else found.push({at:at.map(v=>Math.round(v*10)/10),width,from:[x,z].map(v=>Math.round(v*10)/10)});
+    }
+  }
+  return found;
 }
 
 export async function readSiteBaseline(){
@@ -179,6 +245,11 @@ export function siteProblems(id,r,baseline={}){
   if(r.barefoot.share>Math.max(siteRule.barefoot,(old.barefoot??0)+.03))problems.push(`${id}: ${Math.round(r.barefoot.share*100)}% of the walls (${r.barefoot.metres} m) end in the air, with no ground beside them. Model the pavement, garden or forecourt around the building.`);
   return problems;
 }
+
+// What may be right in a real building, such as a passage, so a person looks at it. More than four slits are the columns of an open ground floor.
+export const siteWarnings=(id,r)=>[
+  ...(r.slits.length>4?[]:r.slits).map(s=>`${id}: a gap of ${Math.round(s.width*100)} cm between two walls at x ${s.at[0]}, z ${s.at[1]} shows right through the building. Look from x ${s.from[0]}, z ${s.from[1]} at eye height; if no photograph shows a passage there, make the walls meet.`),
+  ...r.floorless.slice(0,4).map(h=>`${id}: ${Math.round(h.area)} m² under a roof around x ${h.at[0]}, z ${h.at[1]} have no floor. Look from x ${h.from[0]}, z ${h.from[1]} at eye height.`)];
 
 // Every landmark takes a second or so: four processes share them.
 async function everyone(record){
@@ -205,8 +276,8 @@ async function main(){
     const ctx=await atlasContext();await ctx.HK_LOADER.load(place.id,"close");
     const report=siteReport(ctx,ctx.buildHongKongLandmark(place.id)),problems=siteProblems(place.id,report,record?{}:baseline),s=summary(report);
     if(problems.length)next[place.id]=s;
-    console.log(`${place.id.padEnd(22)} holes ${String(s.holes).padStart(3)}  floating ${String(s.floating).padStart(3)}  bare foot ${String(Math.round(s.barefoot*100)).padStart(3)}%${problems.length?record?"  recorded":"  FAIL":""}`);
-    if(!part)for(const line of problems)console.log("FAIL  "+line);
+    console.log(`${place.id.padEnd(22)} holes ${String(s.holes).padStart(3)}  floating ${String(s.floating).padStart(3)}  slits ${String(report.slits.length).padStart(2)}  no floor ${String(report.floorless.length).padStart(2)}  bare foot ${String(Math.round(s.barefoot*100)).padStart(3)}%${problems.length?record?"  recorded":"  FAIL":""}`);
+    if(!part)for(const line of [...problems.map(l=>"FAIL  "+l),...siteWarnings(place.id,report).map(l=>"warn  "+l)])console.log(line);
     if(problems.length&&!record)process.exitCode=1;
   }
   if(record)console.log(JSON.stringify(next));

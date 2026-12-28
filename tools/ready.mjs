@@ -164,6 +164,7 @@ say("","## For you to confirm","",
   "- [ ] What changed after the review is listed, and was compared with the photograph again",
   "- [ ] For Blender parts: the version, and the result of npm run hybrid -- <id> --rebuild on this machine",
   "- [ ] No third-party photographs, drawings or meshes are committed or uploaded",
+  ...(changed.some(file=>/^src\/([^/]+\.js|shared\/|districts\/)/.test(file))?["- [ ] Shared code changed: `npm run perf -- --against origin/main` and its table is pasted here"]:[]),
   ...(loose.length?["- [ ] Every loosened limit listed above has its reason"]:[]),
 );
 

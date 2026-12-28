@@ -111,6 +111,8 @@ const setup=(id,photo)=>`
         const at=[text,...rest.slice(0,2),...["a","b","c","d","e","f"].map(k=>this.getTransform()[k])].join();if(kept.word!==at)kept.words.push([sheets.get(this.canvas),String(text)]);kept.word=at;return own[name].call(this,text,...rest);
       };
     }
+    // No later frame is taken here, so the shade of the recesses has to be there in the first.
+    if(window.HK_OCCLUSION)window.HK_OCCLUSION.repaint=null;
     try{return window.buildHongKongLandmark(${JSON.stringify(id)});}finally{Object.assign(pen,own);}
   })();
   const box=new T.Box3();model.updateMatrixWorld(true);

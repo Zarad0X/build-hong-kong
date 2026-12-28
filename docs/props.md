@@ -240,7 +240,7 @@ clad.tile(lobby,{color:"#d9dedf",second:"#b5b4aa",grout:"#a3a5a2",size:[20,20],j
 | `finish`、`matte`、`vary` | （金屬）`satin`、`brushed` 橫向拉絲、`brushed-up` 直向、`polished`；`matte` 受日照和陰影影響多少；`vary` 每塊深淺 |
 | `ribs` | （金屬）`{pitch,width,depth,run,behind}` 毫米：肋的間距、肋闊、槽深；`run:"across"` 是橫肋；`behind` 是槽底多亮，0–1 |
 | `size`、`grout`、`bond`、`gloss` | （磚）一塊的闊高（毫米）、灰縫顏色、錯縫 0–1、釉面反光 |
-| `relief`、`bond:"english"` | （磚）縫凹入多深（毫米），預設 0 即平面。磚的上邊受光、縫的上半在影裏，磚邊微微不直，間中崩角；縫細過一個像素就化成平均值，地圖上只留明暗。舊紅磚 3–5，石塊 3；`grout` 填縫本身的顏色，不用再加深。`bond:"english"` 是一皮順磚、一皮丁磚，要同時有 `relief` |
+| `relief`、`bond:"english"` | （磚）縫凹入多深（毫米），預設 0 即平面。磚的上邊受光、縫的上半在影裏，磚邊微微不直，間中崩角；縫細過一個像素就化成平均值，地圖上只留明暗。舊紅磚 3–5，石塊 3；`grout` 填縫本身的顏色，不用再加深。`bond:"english"` 是一皮順磚、一皮丁磚，要同時有 `relief`。加 `uv:true` 時縫的方向跟 UV 走，磚拱一圈圈的豎磚就這樣砌（`size:[76,115]`，U 是弧長，V 向外，單位米；例子見西港城的 `turnWesternMarketArch`） |
 | `vary`、`second`、`share` | （磚）每塊深淺；紙皮石常由兩隻顏色混貼，`second` 是第二隻，`share` 是它佔多少（預設 0.4） |
 | `patches`、`patch` | （磚）補過磚的地方佔多少和補磚的顏色 |
 | `uv:true` | 用以米計的 UV 定位，給弧形的牆 |

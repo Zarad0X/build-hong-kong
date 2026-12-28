@@ -97,7 +97,7 @@ export function analyse(ctx,model){
         const surface=area*Math.cbrt(s[0]*s[1]*s[2])**2;
         largeArea+=surface;if(bare) bareArea+=surface;
         // Laid over by HK_PROPS.weather.
-        if(materials.some(m=>Object.hasOwn(m,"customProgramCacheKey")&&m.customProgramCacheKey().startsWith("hk-weather|"))) agedArea+=surface;
+        if(materials.some(m=>Object.hasOwn(m,"customProgramCacheKey")&&m.customProgramCacheKey().includes("hk-weather|"))) agedArea+=surface;
       }
     }
   });

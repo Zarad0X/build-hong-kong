@@ -90,13 +90,15 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     : "vec2 S=cSize.xy,q=bp/S;q.x+=cRib.w*mod(floor(q.y),2.);vec2 n=floor(q),mid=(n+.5)*S,f=fract(q)*S;";
   // One corner in some twenty is knocked off, and some of the upright joints are nearly filled.
   const WORN = "float filled=mix(.65,mix(.3,1.,cHash(vec2(floor(q.x+.5),n.y)+5.1)),1.-smoothstep(.2,.6,px.y/cSize.y)),chip=step(.93,cHash(n+71.))*(1.-smoothstep(.7,1.,length((f-S*step(.5,vec2(cHash(n+81.),cHash(n+83.))))/(cSize.y*vec2(.55,.32)))+.7*(cWave(bp*160.)-.5)))*(1.-smoothstep(.1,.4,px.y/cSize.y));";
-  const SUNK = (uv, english) => `{${VIEW(uv)}
+  // A pattern laid by the UV may run any way over the wall, round an arch for one: its directions are read off the surface.
+  const ROUND = uv => uv ? "{vec3 a=dFdx(hkPos),b=dFdy(hkPos);vec2 c=dFdx(vUv),d=dFdy(vUv);float k=c.x*d.y-c.y*d.x<0.?-1.:1.;tt=normalize((a*d.y-b*c.y)*k+1e-9);tu=normalize((b*c.x-a*d.x)*k+1e-9);}" : "";
+  const SUNK = (uv, english) => `{${VIEW(uv)}${ROUND(uv)}
     bp=cLaid(bp,px);${COURSES(english)}${WORN}
     vec2 w=max(px*1.2,vec2(.001)),slope=vec2(cRise(q.x*S.x,S.x,w.x)*filled,cRise(bp.y,S.y,w.y));
     float sharp=1.-smoothstep(.25,.8,max(px.x/S.x,px.y/S.y)),fine=1.-smoothstep(.003,.012,px.y);
     slope+=(vec2(cHash(n+11.),cHash(n+29.))-.5)*vec2(.03,.05)*sharp+(vec2(cWave(bp*vec2(31.,37.)),cWave(bp*vec2(23.,41.)+9.))-.5)*.12*fine+(vec2(cWave(bp*390.),cWave(bp*430.+9.))-.5)*.30*(1.-smoothstep(.0006,.0022,px.y))+chip*(vec2(cWave(bp*210.),cWave(bp*190.+3.))-.5)*1.2;
     cFlat=normal;normal=normalize((viewMatrix*vec4((sn-tt*slope.x-tu*slope.y)*mat3(hkLocal),0.)).xyz);}`;
-  const TILE = (relief, english) => (relief ? `
+  const TILE = (relief, english, uv) => (relief ? `${ROUND(uv)}
     bp=cLaid(bp,px);${COURSES(english)}${WORN}
     float sharp=1.-smoothstep(.25,.8,max(px.x/S.x,px.y/S.y)),one=cHash(n+cSide.z),two=cHash(n+57.3);` : `
     float bond=cRib.w;vec2 q=bp/cSize.xy;q.x+=bond*mod(floor(q.y),2.);vec2 n=floor(q),mid=(n+.5)*cSize.xy,f=vec2(fract(q.x),fract(q.y))*cSize.xy;
@@ -112,7 +114,7 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     float lit=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
     vec3 body=mix(outgoingLight*tone*hue,cLine*lit*mix(1.,1.25,patch_),joint);${relief ? `
     // A sunk joint sees less of the sky, and its upper part lies in the shade of the course above.
-    float lid=min(cDeep.x,.75*cSize.z);body=mix(body,body*cRib.xyz,chip*.8)*(1.-.22*joint)*(1.-.42*cRule(bp.y-.7*cSize.z+.5*lid,cSize.y,lid,px.y))*(1.-.12*chip);` : ""}
+    float lid=min(cDeep.x,.75*cSize.z);body=mix(body,body*cRib.xyz,chip*.8)*(1.-.22*joint)*(1.-.42*${uv ? "abs(tu.y)*" : ""}cRule(bp.y-.7*cSize.z+.5*lid,cSize.y,lid,px.y))${uv ? "*(1.-.42*abs(tt.y)*cRule(q.x*S.x,S.x,cSize.z,px.x))" : ""}*(1.-.12*chip);` : ""}
     // Glaze: every tile lies a little askew, so the sheen breaks up tile by tile.
     if(cMix.z>0.){vec2 tip=(vec2(one,two)-.5)*.05*sharp+(vec2(cWave(bp*vec2(2.3,.9)),cWave(bp*vec2(3.1,1.2)+40.))-.5)*.10;
       vec3 r=reflect(sv,normalize(sn+tt*tip.x+tu*tip.y));float k=cMix.z*(.35+.65*pow(1.-facing,3.))*(1.-joint);body=mix(body,cWorld(hkPos,sn,r,px,dist,vec2(.12)),k);}
@@ -171,7 +173,7 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     if (!(o.relief >= 0) || (o.relief && !o.joint)) throw new Error("HK_PROPS.cladding.tile: `relief` is how deep the joints lie, in millimetres, and needs a `joint`.");
     if (english && !o.relief) throw new Error("HK_PROPS.cladding.tile: English bond is brickwork; give its `relief` too.");
     material.color.copy(c);
-    lay(material, `tile${o.uv ? "-uv" : ""}${o.relief ? "-relief" : ""}${english ? "-english" : ""}`, VIEW(o.uv) + TILE(o.relief, english), { ...common({ ...o, sky: "#c9d3d8", town: "#6b6c69" }, [1.5, 1.5], new T.Vector3(g.r, g.g, g.b)), cUp: { value: new T.Vector3(p.r / Math.max(c.r, .01), p.g / Math.max(c.g, .01), p.b / Math.max(c.b, .01)) },
+    lay(material, `tile${o.uv ? "-uv" : ""}${o.relief ? "-relief" : ""}${english ? "-english" : ""}`, VIEW(o.uv) + TILE(o.relief, english, o.uv), { ...common({ ...o, sky: "#c9d3d8", town: "#6b6c69" }, [1.5, 1.5], new T.Vector3(g.r, g.g, g.b)), cUp: { value: new T.Vector3(p.r / Math.max(c.r, .01), p.g / Math.max(c.g, .01), p.b / Math.max(c.b, .01)) },
       cLean: v4(0, 0, 0, 0), cMix: v4(o.vary, o.patches, o.gloss, o.second ? o.share : 0), cSize: { value: new T.Vector3(o.size[0] * mm, o.size[1] * mm, o.joint * mm) }, cRib: v4(q.r / Math.max(c.r, .01), q.g / Math.max(c.g, .01), q.b / Math.max(c.b, .01), english ? 0 : o.bond), ...(o.relief && { cDeep: { value: new T.Vector2(o.relief * mm, Math.min(6, .07 * o.size[1]) * mm) } }) }, o.relief && SUNK(o.uv, english));
     mapped(material, o.uv); return material;
   }

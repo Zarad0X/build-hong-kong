@@ -456,6 +456,8 @@ test("cladding asks for its colours, keeps its programs apart and works on the m
     const flat=clad.tile(std(),brick),sunk=clad.tile(std(),{...brick,relief:3.5}),english=clad.tile(std(),{...brick,relief:3.5,bond:"english"});
     assert.equal(new Set([flat,sunk,english].map(m=>m.customProgramCacheKey())).size,3);assert.doesNotMatch(both(flat).fragmentShader,/cDeep|cFlat/,"without relief the shader is the old one");
     for(const m of [sunk,english]){const s=both(m),near=tier==="close";assert.equal(s.uniforms.cDeep.value.x,.0035);assert.equal(s.fragmentShader.includes("cFlat=normal"),near);assert.equal(s.fragmentShader.includes("{normal=cFlat;"),near);}
+    const arch=both(clad.tile(std(),{...brick,relief:3.5,uv:true})).fragmentShader;
+    assert.match(arch,/dFdx\(vUv\)/,"a pattern laid by the UV finds which way it runs");assert.doesNotMatch(both(clad.tile(std(),{...brick,relief:3.5})).fragmentShader,/vUv/);
     assert.throws(()=>clad.tile(std(),{...brick,relief:-1}),/`relief`/);assert.throws(()=>clad.tile(std(),{...brick,joint:0,relief:3}),/needs a `joint`/);assert.throws(()=>clad.tile(std(),{...brick,bond:"english"}),/`relief` too/);
     assert.throws(()=>clad.glass(std(),{sky:"#b9ccd6"}),/give `town`/);assert.throws(()=>clad.metal(std(),{...c,pitch:3}),/no option "pitch"/);assert.throws(()=>clad.metal(std(),{...c,ribs:{pitch:30,width:34,depth:9}}),/less than the pitch/);
     assert.throws(()=>clad.tile(std(),{color:"#b9b2a4"}),/give `grout`/);assert.throws(()=>clad.glass(all[0],c),/clad already/);

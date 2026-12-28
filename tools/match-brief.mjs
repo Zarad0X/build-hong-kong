@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import {access} from "node:fs/promises";
 import path from "node:path";
-import {aspects,severities} from "./match-core.mjs";
+import {asked,aspects,severities} from "./match-core.mjs";
 
 const extraLimit=8;
 const numbers=list=>list.map(n=>`#${n}`).join("、");
@@ -23,7 +23,7 @@ export function section(text,heading){
 
 // Findings the builder says are fixed, or that were left open, with their numbers in match.json.
 // With a feature sheet a later round is only about the severe ones: the rest is fixed or kept, and said so.
-export const pending=match=>(match.findings??[]).map((f,i)=>({...f,n:i+1})).filter(f=>(f.status==="addressed"||f.status==="open")&&(!match.sheet||match.round===1||f.severity==="severe"));
+export const pending=match=>(match.findings??[]).map((f,i)=>({...f,n:i+1})).filter(f=>(f.status==="addressed"||f.status==="open")&&(!match.sheet||match.round===1||asked(match,f)));
 
 export function briefText({place,match,prompt,standard,pages}){
   const first=match.round===1,review=match.reviews.find(r=>r.round===match.round),wait=pending(match);
@@ -33,6 +33,7 @@ export function briefText({place,match,prompt,standard,pages}){
     `要表現的年月：${match.state}。資料都在 \`shots/${place.id}/match/\`。`,"",
     `**先看這幾頁，多數判斷已經夠用：** ${pages.map(p=>`\`${p}\``).join("、")}。`,
     `有懷疑才開單張原圖（\`<照片>-r${match.round}.jpg\`）或用 \`npm run match -- ${place.id} --look\` 換角度，合共不超過 ${extraLimit} 張。`+
+    (first?"":"沒有列出的照片這一輪也拍了新圖，檔名一樣，引用之前先開來看。")+
     "顏色已經量好列在下面，不用自己寫程式量。不要讀工作筆記、模型原始碼和 git 記錄。","",
     section(prompt,"### 你會拿到"),""];
   out.push(section(prompt,first?"### 第一輪":"### 第二輪起，只看改過的"),"");
@@ -119,7 +120,7 @@ const there=file=>access(file).then(()=>true,()=>false);
 export async function layOut(dir,match){
   const r=match.round,out=[],wait=pending(match),pairs=[];
   for(const [file,entry] of Object.entries(match.photos)){
-    if(entry?.solved?.round!==r)continue;
+    if(entry?.solved?.round!==r||entry.solved.beside)continue;
     const name=file.replace(/\.jpg$/,"");
     if(!await there(path.join(dir,`${name}-r${r}.jpg`)))continue;
     let before;

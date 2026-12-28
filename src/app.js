@@ -35,6 +35,9 @@
   // The opening orbit runs until the visitor touches the map; links are only
   // written to the address bar after that.
   let touring=false;
+  // The middle button turns the view in jumps, between which MapLibre thinks it stands still.
+  let turning=false;
+  const moving=()=>turning||map.isMoving();
   let touched=false;
   let current=null;
   let is3D=true;
@@ -88,7 +91,10 @@
     const view=match[2]?match.slice(2).map(Number):null;
     return {place:byId.get(match[1]),view:view?.every(Number.isFinite)?view:null};
   }
-  function writeLink(){
+  // Once the view rests: Safari refuses more than a hundred of these in half a minute.
+  let linkTimer;
+  const writeLink=()=>{clearTimeout(linkTimer);linkTimer=setTimeout(()=>{if(!moving())putLink();},180);};
+  function putLink(){
     if(!ready) return;
     const centre=map.getCenter();
     const hash=`#${current?.id??""}@${centre.lng.toFixed(5)},${centre.lat.toFixed(5)},${map.getZoom().toFixed(2)},${Math.round(map.getBearing())},${Math.round(map.getPitch())}`;
@@ -283,6 +289,18 @@
       const since=performance.now();
       while(wanted()&&performance.now()-since<1500&&[...mine].some(picture=>uploads.has(picture))){map.triggerRepaint();await pause(20);}
       for(const picture of mine)uploads.delete(picture);
+      if(wanted())emptyCanvases(worn);
+    }
+    // The card has its own copy of the pictures of a finished model; the canvases they were painted on are as large again,
+    // twice over. Those are emptied, except where another model may ask for them (HK_KEPT).
+    function emptyCanvases(materials){
+      const pictures=new Map();
+      for(const material of materials)for(const picture of [...picturesOf(material),...Object.values(renderer.properties.get(material).uniforms??{}).map(u=>u?.value)]){
+        if(!(picture?.isTexture&&picture.image instanceof HTMLCanvasElement))continue;
+        const there=renderer.properties.get(picture);
+        pictures.set(picture.source,(pictures.get(picture.source)??true)&&Boolean(there.__webglTexture)&&there.__version===picture.version&&!window.HK_KEPT.has(picture));
+      }
+      for(const [{data},done] of pictures)if(done&&data.width){data.width=data.height=0;}
     }
     let moved=false;
     const uploads=new Set();
@@ -296,14 +314,14 @@
     // Until the visitor first moves it, the opening view is to be complete soon, and nothing else is begun.
     map.on("movestart",event=>{if(event.originalEvent)moved=true;});
     const laying=()=>streets.some(street=>street.busy||street.growing);
-    const work=window.createWorkQueue(later=>later&&(map.isMoving()||laying())?0:map.isMoving()?5:moved?16:40);
+    const work=window.createWorkQueue(later=>later&&(moving()&&!touring||laying())?0:moving()?5:moved?16:40);
     // Once the map rests, the close models round the visitor are made ready one by one, nearest first, so the next
     // drag or turn finds them standing. Not on a phone, nor for someone who saves data.
     let resting;
     const thrifty=handheld||navigator.connection?.saveData;
     function lookAhead(){
       if(thrifty||!cache.roomy())return;
-      if(map.isMoving()||work.busy()){resting=setTimeout(lookAhead,300);return;}
+      if(moving()||work.busy()){resting=setTimeout(lookAhead,300);return;}
       let next,most=0;
       for(const lod of lods){const wish=lod.wants();if(wish>most){most=wish;next=lod;}}
       if(next){next.ahead();map.triggerRepaint();}
@@ -374,7 +392,7 @@
       // settle left the distant model filling the screen. During a gesture only those about to be needed near
       // the middle of the view are built; the rest wait, since the slowest take a quarter of a second.
       const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,
-        busy:due=>map.isMoving()&&!touring&&!due,
+        busy:due=>moving()&&!touring&&!due,
         still,warm:compiled,work:steps=>work.add(steps),early:handheld?1:.6,
         blend:()=>samples>1};
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
@@ -656,8 +674,8 @@
         if(!rest.length) return;
         whenIdle(()=>{
           nearestFirst(rest);
-          // While the view is moving, by the visitor's hand or in the opening turn, only what is coming into sight.
-          if(map.isMoving()&&!inView(rest[0])){setTimeout(later,250);return;}
+          // While the visitor moves the view, only what is coming into sight.
+          if(moving()&&!touring&&!inView(rest[0])){setTimeout(later,250);return;}
           // The next few are fetched while this one builds, so idle time is not spent on the network.
           for(const place of rest.slice(1,4)) loader.prefetch(place.id,"map");
           const place=rest.shift();
@@ -923,7 +941,8 @@
     function finishRotation(){
       if(!drag) return;
       const pointerId=drag.id;
-      drag=undefined;
+      drag=undefined;turning=false;
+      map.triggerRepaint();if(touched)writeLink();
       container.classList.remove("is-rotating");
       if(canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
     }
@@ -932,6 +951,7 @@
       event.preventDefault();
       map.stop();
       canvas.setPointerCapture(event.pointerId);
+      turning=true;
       drag={id:event.pointerId,x:event.clientX,y:event.clientY,bearing:map.getBearing(),pitch:map.getPitch()};
       container.classList.add("is-rotating");
     });
@@ -971,6 +991,35 @@
     }
   }
 
+  // On a sharp screen whose graphics card cannot keep up, the picture is drawn with fewer pixels while it moves and with
+  // all of them as soon as it rests. Where that does not help, it is not done again.
+  const sharpness=()=>Math.min(window.devicePixelRatio||1,2);
+  function keepUp(){
+    // The middle one of the last frames, so a halt while something loads does not count.
+    const slow=32,gaps=[],middle=()=>[...gaps].sort((a,b)=>a-b)[gaps.length>>1];
+    let last=0,before=0,rest,useless=false;
+    const restore=()=>{
+      if(!before)return;
+      if(moving()){rest=setTimeout(restore,160);return;}
+      before=gaps.length=0;map.setPixelRatio(sharpness());
+    };
+    map.on("render",()=>{
+      const now=performance.now(),gap=now-last;last=now;
+      if(!moving()||touring)return;
+      if(before){clearTimeout(rest);rest=setTimeout(restore,160);}
+      if(useless||gap>250)return;
+      gaps.push(gap);
+      if(gaps.length<24)return;
+      const typical=middle();
+      if(before){if(typical>before*.88)useless=true;}
+      else if(typical>slow&&sharpness()>1.2){
+        before=typical;gaps.length=0;rest=setTimeout(restore,160);
+        setTimeout(()=>{if(before)map.setPixelRatio(Math.max(1,sharpness()*.62));});
+      }
+      if(gaps.length)gaps.shift();
+    });
+  }
+
   function startMap() {
     Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6,workers:!smallScreen()&&navigator.hardwareConcurrency>=6?2:1});
     try {
@@ -981,7 +1030,7 @@
         zoom:13.3,pitch:basePitch,bearing:baseBearing,
         minZoom:10.6,maxZoom:22,maxPitch:67,antialias:true,
         // Phones report a ratio of 3; drawing nine pixels per point costs more than it shows.
-        pixelRatio:Math.min(window.devicePixelRatio||1,2),
+        pixelRatio:sharpness(),
         // Covers Hong Kong including northern New Territories and Sai Kung (matches tools/registry.mjs bounds).
         maxBounds:[[113.79,22.14],[114.45,22.58]],
         attributionControl:false,
@@ -999,6 +1048,9 @@
     map.addControl(new maplibregl.ScaleControl({maxWidth:105,unit:"metric"}),"bottom-left");
     map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:"樓高：地政總署"}),"bottom-right");
     let vectorDataSeen=false;
+    // A phone may take the graphics card away from a page in the background, and with it the only copy of the pictures
+    // (emptyCanvases). The page is opened again at the same view; its files are all at hand.
+    map.on("webglcontextrestored",()=>{putLink();location.reload();});
     map.on("sourcedata",event=>{
       if(event.sourceId==="openmaptiles" && event.tile?.state==="loaded") vectorDataSeen=true;
     });
@@ -1027,7 +1079,7 @@
         if(touring) touring=false;
         else if(touched) writeLink();
       });
-      addMapRotation();
+      addMapRotation();keepUp();
       let opening=false;
       // A link that names a place or a camera counts as the visitor's own choice.
       if(followLink()) touched=true;
@@ -1460,7 +1512,7 @@
   for(const type of ["pointerdown","wheel","keydown"])
     document.querySelector(".atlas").addEventListener(type,endTour,{capture:true,passive:true});
   share.addEventListener("click",async()=>{
-    writeLink();
+    putLink();
     try{
       if(navigator.share&&smallScreen()) await navigator.share({title:document.title,url:location.href});
       else{

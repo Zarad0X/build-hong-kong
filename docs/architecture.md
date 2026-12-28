@@ -167,6 +167,7 @@
 - 函數接收一個參數，決定建上面三種模型的哪一種。
 - 頂層群組要命名。`scenery` 靠名稱比對，`npm run inspect` 也會列出。
 - 共用幾何與材質。地圖會把幾何和材質都相同的網格合併成一次繪製，重複構件用 `InstancedMesh`。
+- 貼圖上了顯示卡之後，地圖會清空原來的畫布（一區可以省下幾百 MB）。只給一個模型用的不用理會；自己留着給下一個模型再用的，要用 `window.HK_KEPT.keep(…)` 登記，道具庫的 `once`、`painted` 已經代勞。漏了登記，`npm test` 會指出是哪個材質。
 - 貼圖在程式裏用 canvas 繪製，不載入圖片檔。玻璃、石材等共用表面可用 [`makeHKFinishes`](../src/architectural-finishes.js)。
 - `root.userData.detailViews` 以視角 ID 為鍵，給出鏡頭。`target` 是注視點 `[x, y, z]`。`theta` 是鏡頭繞注視點所站的位置：0 在 +Z 一側回望正面，1.57 在 +X 一側，3.14 在背後。`phi` 是俯仰：0 垂直俯視，1.57 與注視點同高。帶 `distance`（米）和 `fieldOfView`（度）的是透視鏡頭；帶 `span` 和 `frameWidth` 的是正交取景，畫面至少容納上下 `span` 米、左右 `frameWidth` 米。可加 `mobile` 覆寫窄屏參數，`note`、`exposure`、`lightScale` 調說明文字與光照。
 - `root.userData.setPreviewView(id)` 在切換視角時被呼叫，可用來顯示或隱藏部件。`root.userData.tick()` 每分鐘呼叫一次，用於時鐘之類的動態部件。
@@ -209,6 +210,8 @@
 點選靠射線與非 `scenery` 的網格相交。`?map=<id>` 用登記欄位 `mapShot` 的鏡頭打開地圖特寫。地址列的 `#<id>` 會選中該地標，`#<id>@經度,緯度,縮放,方位,俯仰` 另外還原鏡頭。`?building=<id>&view=<視角>` 直接打開單體檢視。
 
 MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src/vendor/`。底圖圖磚由 OpenFreeMap 提供，資料屬 OpenStreetMap 貢獻者。
+
+高解像度螢幕（每點 1.2 個像素以上）上，如果移動時中位幀時間超過 32 毫秒，地圖會在移動期間用較少像素畫，停下 0.16 秒後回到全解像度；快的電腦不會觸發，降了也沒有改善的就不再降。
 
 ## 工具
 

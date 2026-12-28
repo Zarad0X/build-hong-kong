@@ -5,7 +5,7 @@
  * Bell Tower brass-studded arched doors, forecourt white diamond-lattice fence & calligraphic plaques. */
 window.cheKungCloseDetails = function cheKungCloseDetails(api) {
   const {
-    T, M, hk, groups, geos, inst, box, cyl, ball, beam, quad, addFace, frame, makeTex, ashlarTex, addStoneDrumBase, rand,
+    T, root, M, hk, groups, geos, inst, box, cyl, ball, beam, quad, addFace, frame, makeTex, ashlarTex, addStoneDrumBase, rand,
     anchors, v, lerp, clamp, PI, TAU,
   } = api;
   const { gGate, gCloister, gTowers, gCourt, gMain, gOld, gPlanting, gNight } = groups;
@@ -48,8 +48,8 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
       { p: gOld, f: fo, u: 0, y: 3.40, d: 4.76, w: 2.45, h: 0.68, text: "車公古廟", reverse: true, bg: "#8c816f", fg: "#f2c64c", border: "#6e6454" }
     );
     anchors.couplets.push(
-      { p: gGate, f: fg, u: 5.22, y: 2.55, d: 5.22, w: 0.64, h: 4.02, text: "萬載英靈赫濯消磨", noBorder: true },
-      { p: gGate, f: fg, u: -5.22, y: 2.55, d: 5.22, w: 0.64, h: 4.02, text: "千秋德澤昭彰蔭", noBorder: true },
+      { p: gGate, f: fg, u: 5.22, y: 2.40, d: 5.22, w: 0.66, h: 4.52, text: "萬載英靈赫濯消磨百煞", noBorder: true },
+      { p: gGate, f: fg, u: -5.22, y: 2.40, d: 5.22, w: 0.66, h: 4.52, text: "千秋德澤昭彰蔭庇群黎", noBorder: true },
       { p: gGate, f: fg, u: -4.55, y: 2.75, d: -5.21, w: 0.56, h: 3.70, text: "車轉普天下般般醜心變好", back: true, noBorder: true },
       { p: gGate, f: fg, u: 4.55, y: 2.75, d: -5.21, w: 0.56, h: 3.70, text: "公扶九約內事事改禍為祥", back: true, noBorder: true },
       { p: gOld, f: fo, u: 1.16, y: 1.58, d: 4.76, w: 0.34, h: 2.35, text: "車轉普天下般般醜心變好", bg: "#8c816f", fg: "#f2c64c", noBorder: true },
@@ -82,51 +82,232 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     gutTex.repeat.set(1, 56);
     M.gutter.color.set("#8a9096"); M.gutter.map = gutTex; M.gutter.needsUpdate = true;
 
-    const gbTex = ashlarTex([144, 142, 136], "#cfccc2", 14, 6, 18); gbTex.repeat.set(3, 2);
-    M.greyBrick.color.set("#d2d2cc"); M.greyBrick.map = gbTex; M.greyBrick.needsUpdate = true;
+    // Authentic weathered Cantonese Qing grey brickwork with rich brick-to-brick tone variation & soft grey mortar (53°)
+    const gbTex = makeTex(512, 512, (c, W, H) => {
+      c.fillStyle = "#a2a49d";
+      c.fillRect(0, 0, W, H);
+      const rows = 18, cols = 8, cw = W / cols, ch = H / rows;
+      for (let j = 0; j < rows; j++) {
+        const rowShift = Math.round((rand() - 0.5) * 10);
+        for (let i = -1; i <= cols; i++) {
+          const x = (i + (j % 2) * 0.5) * cw, y = j * ch;
+          const darkKiln = rand() < 0.14 ? -22 : 0;
+          const d = rowShift + darkKiln + Math.round((rand() - 0.5) * 34);
+          const warm = Math.round((rand() - 0.5) * 8);
+          c.fillStyle = `rgb(${clamp(124 + d + warm, 72, 178)},${clamp(126 + d, 74, 178)},${clamp(122 + d - warm, 72, 176)})`;
+          c.fillRect(x + 1.5, y + 1.4, cw - 3.0, ch - 2.8);
+          c.fillStyle = "rgba(225,224,218,0.08)";
+          c.fillRect(x + 1.5, y + 1.4, cw - 3.0, 1.5);
+        }
+      }
+      for (let p = 0; p < 14; p++) {
+        const gx = rand() * W, gy = rand() * H, gr = 24 + rand() * 54;
+        const g = c.createRadialGradient(gx, gy, 3, gx, gy, gr);
+        g.addColorStop(0, p % 2 ? "rgba(62,66,60,0.14)" : "rgba(196,198,190,0.10)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = g; c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      }
+      for (let k = 0; k < 2800; k++) {
+        c.fillStyle = k % 2 ? "rgba(44,48,44,0.12)" : "rgba(214,216,208,0.09)";
+        c.fillRect(rand() * W, rand() * H, 1.2 + rand() * 1.6, 1.2 + rand() * 1.6);
+      }
+    });
+    gbTex.repeat.set(2, 1.6);
+    M.greyBrick.color.set("#d8dad4"); M.greyBrick.map = gbTex; M.greyBrick.bumpMap = gbTex; M.greyBrick.bumpScale = 0.018; M.greyBrick.needsUpdate = true;
 
-    const bsTex = ashlarTex([196, 182, 148], "#7e725c", 12, 12, 14); bsTex.repeat.set(3, 2);
-    M.buffStep.color.set("#d6cbb4"); M.buffStep.map = bsTex; M.buffStep.needsUpdate = true;
-    M.rampTile.color.set("#ddd9ce"); M.rampTile.map = bsTex; M.rampTile.needsUpdate = true;
+    const bsTex = ashlarTex([216, 214, 208], "#b8b6ae", 12, 12, 12, 0.85); bsTex.repeat.set(3, 2);
+    M.buffStep.color.set("#e2e0d8"); M.buffStep.map = bsTex; M.buffStep.needsUpdate = true;
+    M.rampTile.color.set("#e4e2dc"); M.rampTile.map = bsTex; M.rampTile.needsUpdate = true;
 
     const sdTex = makeTex(256, 256, (c, W, H) => {
-      c.fillStyle = "#949892"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#b4b7b2"; c.fillRect(0, 0, W, H);
       for (let k = 0; k < 3200; k++) {
-        const g = k % 5 === 0 ? 194 : k % 2 ? 132 : 96;
-        c.fillStyle = `rgba(${g},${g + 1},${g - 1},0.34)`;
-        c.fillRect(rand() * W, rand() * H, 0.9 + rand() * 1.9, 0.9 + rand() * 1.9);
+        const g = k % 5 === 0 ? 216 : k % 2 ? 156 : 118;
+        c.fillStyle = `rgba(${g},${g + 1},${g - 1},0.32)`;
+        c.fillRect(rand() * W, rand() * H, 0.9 + rand() * 1.8, 0.9 + rand() * 1.8);
       }
     });
     sdTex.repeat.set(2, 2);
-    M.stoneDrum.color.set("#c8ccc6"); M.stoneDrum.map = sdTex; M.stoneDrum.bumpMap = sdTex; M.stoneDrum.bumpScale = 0.018; M.stoneDrum.needsUpdate = true;
-    M.stoneDrumDark.color.set("#6a6e6d"); M.stoneDrumDark.map = sdTex; M.stoneDrumDark.bumpMap = sdTex; M.stoneDrumDark.bumpScale = 0.022; M.stoneDrumDark.needsUpdate = true;
+    M.stoneDrum.color.set("#d6d9d4"); M.stoneDrum.map = sdTex; M.stoneDrum.bumpMap = sdTex; M.stoneDrum.bumpScale = 0.016; M.stoneDrum.needsUpdate = true;
+    M.stoneDrumDark.color.set("#949894"); M.stoneDrumDark.map = sdTex; M.stoneDrumDark.bumpMap = sdTex; M.stoneDrumDark.bumpScale = 0.018; M.stoneDrumDark.needsUpdate = true;
 
     const wgTex = makeTex(256, 256, (c, W, H) => {
-      c.fillStyle = "#52322b"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#6c4438"; c.fillRect(0, 0, W, H);
       for (let y = 0; y < H; y += 3) {
-        c.fillStyle = rand() > 0.5 ? "rgba(32,16,12,0.22)" : "rgba(116,76,64,0.15)";
+        c.fillStyle = rand() > 0.5 ? "rgba(42,22,16,0.18)" : "rgba(148,104,88,0.16)";
         c.fillRect(0, y, W, 1.6);
       }
     });
     wgTex.repeat.set(2, 2);
-    M.darkWood.color.set("#9a7e76"); M.darkWood.map = wgTex; M.darkWood.needsUpdate = true;
-    M.pavilionWood.color.set("#a87b70"); M.pavilionWood.map = wgTex; M.pavilionWood.needsUpdate = true;
+    M.darkWood.color.set("#9e827a"); M.darkWood.map = wgTex; M.darkWood.needsUpdate = true;
+    M.pavilionWood.color.set("#c89888"); M.pavilionWood.map = wgTex; M.pavilionWood.needsUpdate = true;
+    M.alcoveWood.map = wgTex; M.alcoveWood.needsUpdate = true;
+
+    // BVH-AO-driven mottled oxidized cast-bronze patina + roughness variation for Pagoda Incense Cauldron (11/31.jpg!)
+    const pagodaPatinaTex = makeTex(512, 256, (c, W, H) => {
+      const g = c.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0.00, "#242724");  // deep charcoal soot in recessed leg joints & underside eaves
+      g.addColorStop(0.28, "#4c504a");  // dark aged oxidized cast bronze
+      g.addColorStop(0.58, "#7e827a");  // weathered pewter-silver ash patina
+      g.addColorStop(0.84, "#b2b09e");  // worn metallic aged-bronze shoulder & boss highlights
+      g.addColorStop(1.00, "#dbd6be");  // burnished metallic rim & upturned eave glint
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      // Authentic mottled ash-oxidation blotches, smoky dark bronze corrosion & tarnished bronze speckles (11.jpg!)
+      for (let p = 0; p < 85; p++) {
+        const gx = rand() * W, gy = rand() * H, gr = 10 + rand() * 34;
+        const rg = c.createRadialGradient(gx, gy, 2, gx, gy, gr);
+        rg.addColorStop(0, p % 4 === 0 ? "rgba(216,214,202,0.44)"
+          : p % 4 === 1 ? "rgba(32,35,32,0.46)"
+          : p % 4 === 2 ? "rgba(138,128,96,0.34)"
+          : "rgba(166,170,160,0.36)");
+        rg.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = rg; c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      }
+      // Subtle soot darkening under canopy eaves (middle-upper height band) & fine cast-iron sand-casting pitting
+      const hg = c.createLinearGradient(0, 0, 0, H);
+      hg.addColorStop(0.0, "rgba(22,24,22,0.22)");
+      hg.addColorStop(0.42, "rgba(180,178,162,0.10)");
+      hg.addColorStop(0.70, "rgba(24,26,24,0.20)");
+      hg.addColorStop(1.0, "rgba(186,184,170,0.14)");
+      c.fillStyle = hg; c.fillRect(0, 0, W, H);
+      for (let k = 0; k < 4600; k++) {
+        c.fillStyle = k % 3 === 0 ? "rgba(26,29,26,0.28)" : k % 2 ? "rgba(224,222,210,0.22)" : "rgba(112,106,82,0.20)";
+        c.fillRect(rand() * W, rand() * H, 1.3 + rand() * 1.6, 1.3 + rand() * 1.6);
+      }
+    }, false);
+    const pagodaRoughTex = makeTex(256, 128, (c, W, H) => {
+      const g = c.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0.0, "#dcdcdc");   // matte 0.86 in dark soot recesses
+      g.addColorStop(0.55, "#9a9a9a");  // satin weathered patina 0.60
+      g.addColorStop(1.0, "#464646");   // metallic worn sheen 0.27 on eaves, rims & relief bosses
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      for (let p = 0; p < 40; p++) {
+        const gx = rand() * W, gy = rand() * H, gr = 8 + rand() * 24;
+        const rg = c.createRadialGradient(gx, gy, 1, gx, gy, gr);
+        rg.addColorStop(0, p % 2 ? "rgba(235,235,235,0.40)" : "rgba(65,65,65,0.36)");
+        rg.addColorStop(1, "rgba(0,0,0,0)");
+        c.fillStyle = rg; c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+      }
+    }, false);
+    M.pagodaBronze.color.set("#ffffff");
+    M.pagodaBronze.map = pagodaPatinaTex;
+    M.pagodaBronze.bumpMap = pagodaPatinaTex;
+    M.pagodaBronze.bumpScale = 0.034;
+    M.pagodaBronze.roughnessMap = pagodaRoughTex;
+    M.pagodaBronze.roughness = 0.78;
+    M.pagodaBronze.metalness = 0.46;
+    M.pagodaBronze.emissiveMap = pagodaPatinaTex;
+    M.pagodaBronze.emissive.set("#52544e");
+    M.pagodaBronze.emissiveIntensity = 0.24;
+    M.pagodaBronze.needsUpdate = true;
+
+    // Gleaming warm burnished hammered antique brass for pot-bellied altar censers (31.jpg!)
+    const altarBrassTex = makeTex(512, 256, (c, W, H) => {
+      const vg = c.createLinearGradient(0, H, 0, 0);
+      vg.addColorStop(0.00, "#4a3008");  // dark patinated foot base
+      vg.addColorStop(0.22, "#9a6b1c");  // shaded lower belly
+      vg.addColorStop(0.46, "#dfb044");  // rich warm antique brass belly
+      vg.addColorStop(0.64, "#ffe686");  // bright luminous curved-shoulder specular sheen
+      vg.addColorStop(0.78, "#b07d24");  // pinched waisted neck shadow
+      vg.addColorStop(0.92, "#ffef9c");  // gleaming flared rolled lip highlight
+      vg.addColorStop(1.00, "#644410");  // inner lip shadow
+      c.fillStyle = vg;
+      c.fillRect(0, 0, W, H);
+      // Horizontal brushed-lathe gleam & engraved relief frieze band around belly shoulder
+      c.strokeStyle = "rgba(72,46,10,0.42)";
+      c.lineWidth = 3;
+      c.beginPath(); c.moveTo(0, H * 0.44); c.lineTo(W, H * 0.44); c.moveTo(0, H * 0.56); c.lineTo(W, H * 0.56); c.stroke();
+      for (let i = 0; i < 16; i++) {
+        const cx = (i + 0.5) * (W / 16);
+        c.strokeStyle = "rgba(62,38,8,0.46)";
+        c.lineWidth = 2.4;
+        c.beginPath(); c.arc(cx, H * 0.50, 9.5, 0.2, PI * 1.75); c.stroke();
+        c.strokeStyle = "rgba(255,244,184,0.44)";
+        c.lineWidth = 1.4;
+        c.beginPath(); c.arc(cx - 1, H * 0.50 - 1, 8.5, PI * 0.9, PI * 1.7); c.stroke();
+      }
+      for (let k = 0; k < 2200; k++) {
+        c.fillStyle = k % 2 ? "rgba(255,246,196,0.12)" : "rgba(52,32,6,0.12)";
+        c.fillRect(rand() * W, rand() * H, 6 + rand() * 14, 1.2);
+      }
+    });
+    M.altarBrass.color.set("#ffffff");
+    M.altarBrass.map = altarBrassTex;
+    M.altarBrass.bumpMap = altarBrassTex;
+    M.altarBrass.bumpScale = 0.020;
+    M.altarBrass.emissiveMap = altarBrassTex;
+    M.altarBrass.emissive.set("#b0801e");
+    M.altarBrass.emissiveIntensity = 0.36;
+    M.altarBrass.roughness = 0.18;
+    M.altarBrass.metalness = 0.46;
+    M.altarBrass.needsUpdate = true;
 
     // Circular stamped eave drip-tile medallion texture (瓦當, 31.jpg!)
     const wadangTex = makeTex(128, 128, (c, W, H) => {
       const cx = W / 2, cy = H / 2;
-      c.fillStyle = "#53695d"; c.fillRect(0, 0, W, H);
-      c.fillStyle = "#8a9d92"; c.beginPath(); c.arc(cx, cy, 60, 0, TAU); c.fill();
-      c.fillStyle = "#314239"; c.beginPath(); c.arc(cx, cy, 48, 0, TAU); c.fill();
-      c.strokeStyle = "#8ea196"; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, 34, 0, TAU); c.stroke();
-      c.fillStyle = "#7a9084"; c.beginPath(); c.arc(cx, cy, 18, 0, TAU); c.fill();
+      c.fillStyle = "#7a918d"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#adbdb9"; c.beginPath(); c.arc(cx, cy, 60, 0, TAU); c.fill();
+      c.fillStyle = "#4d625f"; c.beginPath(); c.arc(cx, cy, 48, 0, TAU); c.fill();
+      c.strokeStyle = "#b0c0bd"; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, 34, 0, TAU); c.stroke();
+      c.fillStyle = "#9ab0ac"; c.beginPath(); c.arc(cx, cy, 18, 0, TAU); c.fill();
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * TAU;
-        c.fillStyle = "#95a89d"; c.beginPath(); c.arc(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26, 5.5, 0, TAU); c.fill();
+        c.fillStyle = "#b5c5c2"; c.beginPath(); c.arc(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26, 5.5, 0, TAU); c.fill();
       }
     }, false);
     M.wadang.map = wadangTex; M.wadang.bumpMap = wadangTex; M.wadang.bumpScale = 0.024; M.wadang.needsUpdate = true;
   }
+
+  // Shared sculpted bulbous pot-bellied bronze tripod censer & tapered pewter ash bucket geometries (31.jpg & 30.jpg!)
+  const potCenserGeo = new T.LatheGeometry([
+    new T.Vector2(0.01, 0.14),
+    new T.Vector2(0.56, 0.16),
+    new T.Vector2(0.84, 0.28),
+    new T.Vector2(1.00, 0.46),
+    new T.Vector2(1.02, 0.56),
+    new T.Vector2(0.92, 0.70),
+    new T.Vector2(0.74, 0.80),
+    new T.Vector2(0.72, 0.86),
+    new T.Vector2(0.88, 0.94),
+    new T.Vector2(0.84, 1.00),
+    new T.Vector2(0.68, 0.98),
+    new T.Vector2(0.64, 0.84),
+  ], 22);
+  const censerEarGeo = new T.TorusGeometry(0.18, 0.044, 7, 12, PI * 1.35);
+  const pewterBucketGeo = new T.LatheGeometry([
+    new T.Vector2(0.01, 0.00),
+    new T.Vector2(0.22, 0.00),
+    new T.Vector2(0.25, 0.36),
+    new T.Vector2(0.28, 0.44),
+    new T.Vector2(0.29, 0.48),
+    new T.Vector2(0.25, 0.48),
+    new T.Vector2(0.23, 0.40),
+  ], 18);
+  const pewterMat = new T.MeshStandardMaterial({
+    color: "#9ca09b", roughness: 0.52, metalness: 0.38,
+    emissive: "#484c48", emissiveIntensity: 0.18,
+  });
+  hk.satin(pewterMat, 0.44);
+  const addPotCenser = (grp, cx, baseY, cz, rScale) => {
+    const hScale = rScale * 1.18;
+    for (let lg = 0; lg < 3; lg++) {
+      const a = (lg / 3) * TAU + PI / 6;
+      const fx = cx + 0.54 * rScale * Math.cos(a);
+      const fz = cz + 0.54 * rScale * Math.sin(a);
+      cyl(grp, M.altarBrass, fx, baseY + 0.12 * hScale, fz, 0.12 * rScale, 0.24 * hScale);
+      ball(grp, M.altarBrass, fx + 0.04 * rScale * Math.cos(a), baseY + 0.05 * hScale, fz + 0.04 * rScale * Math.sin(a), 0.13 * rScale, 0.06 * hScale, 0.13 * rScale);
+    }
+    inst(grp, potCenserGeo, M.altarBrass, cx, baseY, cz, rScale, hScale, rScale);
+    cyl(grp, M.graniteDark, cx, baseY + 0.88 * hScale, cz, 0.64 * rScale, 0.06 * hScale);
+    for (const sx of [-1, 1]) {
+      const em = new T.Mesh(censerEarGeo, M.altarBrass);
+      em.position.set(cx + sx * 0.88 * rScale, baseY + 0.72 * hScale, cz);
+      em.scale.set(rScale, hScale * 0.92, rScale);
+      em.rotation.z = sx > 0 ? -0.45 : PI + 0.45;
+      grp.add(em);
+    }
+  };
 
   // Build Main Hall Interior Sanctuary (close-only — zero map script bloat, identical in mapExterior & viewer!)
   {
@@ -144,31 +325,101 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     );
     anchors.cheKung = { p: gMain, pos: v(0, hallY + 1.12, -14.8), scale: 1.0 };
 
-    quad(gMain, M.cofferWood, v(-16.8, 9.20, -3.0), v(16.8, 9.20, -3.0), v(16.8, 15.85, -11.35), v(-16.8, 15.85, -11.35), 1, 1);
-    quad(gMain, M.cofferWood, v(16.8, 9.20, -20.1), v(-16.8, 9.20, -20.1), v(-16.8, 15.85, -11.35), v(16.8, 15.85, -11.35), 1, 1);
-    box(gMain, M.timberDark, 0, 15.65, -11.35, 30.2, 0.42, 0.44);
-    for (const rx of [-11.0, -7.2, -3.6, 0.0, 3.6, 7.2, 11.0]) {
-      beam(gMain, M.timberDark, v(rx, 9.15, -3.2), v(rx, 15.72, -11.35), 0.22, 0.28);
-      beam(gMain, M.timberDark, v(rx, 9.15, -20.0), v(rx, 15.72, -11.35), 0.22, 0.28);
-    }
-    for (const sx of [-1, 1]) {
-      for (let k = 0; k < 5; k++) {
-        const tz = lerp(-15.5, -7.2, k / 4);
-        const s = 1.0 - Math.abs(tz - (-11.35)) / 8.5;
-        const ty = 9.20 + s * 6.55 - 0.14;
-        cyl(gMain, M.lampGlow, sx * 3.8, ty, tz, 0.24, 0.08);
-        cyl(gMain, M.lampGlow, sx * 7.4, ty, tz, 0.24, 0.08);
+    // Bright Warm-Honey Coffered Sloped Timber Ceiling + TWO clearly visible glowing rows of warm-white downlights (30.jpg!)
+    const ceilWoodTex = makeTex(256, 256, (c, w, h) => {
+      c.fillStyle = "#d2b28a";
+      c.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 3) {
+        c.fillStyle = rand() > 0.5 ? "rgba(96,68,38,0.16)" : "rgba(246,226,192,0.16)";
+        c.fillRect(0, y, w, 1.6);
       }
+      for (let k = 0; k < 500; k++) {
+        c.fillStyle = k % 2 ? "rgba(82,56,28,0.10)" : "rgba(250,234,204,0.10)";
+        c.fillRect(rand() * w, rand() * h, 18 + rand() * 34, 1.3);
+      }
+    });
+    ceilWoodTex.repeat.set(3, 1);
+    const beamTimber = new T.MeshStandardMaterial({ color: "#9c744c", map: ceilWoodTex, roughness: 0.72, emissive: "#604326", emissiveIntensity: 0.48 });
+    const slatTimber = new T.MeshStandardMaterial({ color: "#caa476", map: ceilWoodTex, roughness: 0.68, emissive: "#8a6640", emissiveIntensity: 0.54 });
+    const lampHaloMat = new T.MeshBasicMaterial({ color: "#ffefc8", transparent: true, opacity: 0.42, depthWrite: false, side: T.DoubleSide });
+    hk.weathered(beamTimber, 0.4, 1.6);
+    hk.weathered(slatTimber, 0.4, 1.4);
+    const ceilY0 = 8.95, ceilY1 = 13.55;
+    const zF0 = -3.4, zF1 = -8.4, zR1 = -14.3, zR0 = -19.3;
+    quad(gMain, M.cofferWood, v(-16.2, ceilY0, zF0), v(16.2, ceilY0, zF0), v(16.2, ceilY1, zF1), v(-16.2, ceilY1, zF1), 1, 1);
+    quad(gMain, M.cofferWood, v(-16.2, ceilY1, zF1), v(16.2, ceilY1, zF1), v(16.2, ceilY1, zR1), v(-16.2, ceilY1, zR1), 1, 1);
+    quad(gMain, M.cofferWood, v(16.2, ceilY0, zR0), v(-16.2, ceilY0, zR0), v(-16.2, ceilY1, zR1), v(16.2, ceilY1, zR1), 1, 1);
+
+    for (const [py, pz] of [
+      [ceilY0 - 0.16, zF0 - 0.20], [lerp(ceilY0, ceilY1, 0.35) - 0.24, lerp(zF0, zF1, 0.35)],
+      [lerp(ceilY0, ceilY1, 0.70) - 0.24, lerp(zF0, zF1, 0.70)], [ceilY1 - 0.20, zF1],
+      [ceilY1 - 0.20, lerp(zF1, zR1, 0.34)], [ceilY1 - 0.20, lerp(zF1, zR1, 0.66)], [ceilY1 - 0.20, zR1],
+      [lerp(ceilY0, ceilY1, 0.70) - 0.24, lerp(zR0, zR1, 0.70)], [lerp(ceilY0, ceilY1, 0.35) - 0.24, lerp(zR0, zR1, 0.35)],
+      [ceilY0 - 0.16, zR0 + 0.20],
+    ]) {
+      box(gMain, beamTimber, 0, py, pz, 30.2, 0.26, 0.24);
+    }
+    const rafterXs = [-14.2, -10.65, -7.1, -3.55, 0.0, 3.55, 7.1, 10.65, 14.2];
+    for (const rx of rafterXs) {
+      beam(gMain, beamTimber, v(rx, ceilY0 - 0.20, zF0), v(rx, ceilY1 - 0.20, zF1), 0.24, 0.28);
+      box(gMain, beamTimber, rx, ceilY1 - 0.20, (zF1 + zR1) / 2, 0.26, 0.26, Math.abs(zR1 - zF1));
+      beam(gMain, beamTimber, v(rx, ceilY0 - 0.20, zR0), v(rx, ceilY1 - 0.20, zR1), 0.24, 0.28);
+    }
+    for (let bi = 0; bi < rafterXs.length - 1; bi++) {
+      const x0 = rafterXs[bi] + 0.22, x1 = rafterXs[bi + 1] - 0.22;
+      for (let s = 0; s < 6; s++) {
+        const sx = lerp(x0, x1, (s + 0.5) / 6);
+        beam(gMain, slatTimber, v(sx, ceilY0 - 0.13, zF0 - 0.06), v(sx, ceilY1 - 0.13, zF1), 0.075, 0.085);
+        beam(gMain, slatTimber, v(sx, ceilY0 - 0.13, zR0 + 0.06), v(sx, ceilY1 - 0.13, zR1), 0.075, 0.085);
+      }
+      const xm = (x0 + x1) / 2, bw = x1 - x0;
+      for (const fz of [-9.2, -10.3, -11.35, -12.4, -13.5]) {
+        box(gMain, slatTimber, xm, ceilY1 - 0.10, fz, bw, 0.08, 0.08);
+      }
+    }
+    // TWO clearly visible glowing rows of warm-white circular downlights flush below rafters on crown & rear slope (30.jpg!)
+    const haloGeo = new T.CircleGeometry(0.46, 16);
+    const addDownlight = (lx, ly, lz, rotX = PI / 2) => {
+      cyl(gMain, M.charcoalBeam, lx, ly + 0.03, lz, 0.27, 0.05);
+      cyl(gMain, M.lampGlow, lx, ly, lz, 0.22, 0.06);
+      const hm = new T.Mesh(haloGeo, lampHaloMat);
+      hm.position.set(lx, ly - 0.04, lz);
+      hm.rotation.x = rotX;
+      gMain.add(hm);
+    };
+    for (const lz of [-9.45, -12.75]) {
+      for (let k = 0; k < 9; k++) {
+        addDownlight(lerp(-12.6, 12.6, k / 8), ceilY1 - 0.35, lz);
+      }
+    }
+    // Matching glowing recessed downlight rows along upper rear & front sloped coffer panels directly visible in 30.jpg!
+    const slopeTilt = Math.atan2(ceilY1 - ceilY0, Math.abs(zR1 - zR0));
+    for (const [ts, tzA, tzB, rX] of [
+      [0.64, zR0, zR1, PI / 2 - slopeTilt],
+      [0.34, zR0, zR1, PI / 2 - slopeTilt],
+      [0.64, zF0, zF1, PI / 2 + slopeTilt],
+    ]) {
+      const sy = lerp(ceilY0, ceilY1, ts) - 0.36;
+      const sz = lerp(tzA, tzB, ts);
+      for (let k = 0; k < 8; k++) {
+        addDownlight(lerp(-12.2, 12.2, k / 7), sy, sz, rX);
+      }
+    }
+    // Warm off-white plaster upper gable walls + dramatic dark-timber pitched gable framing above 2F balconies (30.jpg!)
+    for (const sx of [-1, 1]) {
       const gx = sx * 14.85;
-      const pts = sx < 0
-        ? [v(gx, 9.10, -3.0), v(gx, 9.10, -20.1), v(gx, 15.85, -11.35)]
-        : [v(gx, 9.10, -20.1), v(gx, 9.10, -3.0), v(gx, 15.85, -11.35)];
-      addFace(gMain, M.sanctuaryWall, pts, [0, 0, 1, 0, 0.5, 1]);
-      box(gMain, M.sanctuaryWall, gx - sx * 0.08, 7.65, -11.8, 0.16, 3.0, 16.4);
+      const gPts = sx < 0
+        ? [v(gx, 8.95, zF0), v(gx, 8.95, zR0), v(gx, ceilY1, zR1), v(gx, ceilY1, zF1)]
+        : [v(gx, 8.95, zR0), v(gx, 8.95, zF0), v(gx, ceilY1, zF1), v(gx, ceilY1, zR1)];
+      addFace(gMain, M.warmInnerCream, gPts, [0, 0, 1, 0, 0.75, 1, 0.25, 1]);
+      box(gMain, M.warmInnerCream, gx - sx * 0.08, 7.60, -11.8, 0.16, 2.9, 16.4);
       box(gMain, M.sanctuaryWall, sx * 22.45, hallY + 4.10, -11.35, 0.16, 8.1, 14.8);
-      box(gMain, M.darkWood, gx - sx * 0.16, 9.15, -11.35, 0.30, 0.44, 17.0);
-      beam(gMain, M.darkWood, v(gx - sx * 0.18, 9.15, -3.2), v(gx - sx * 0.18, 15.75, -11.35), 0.26, 0.28);
-      beam(gMain, M.darkWood, v(gx - sx * 0.18, 9.15, -20.0), v(gx - sx * 0.18, 15.75, -11.35), 0.26, 0.28);
+      box(gMain, M.darkWood, gx - sx * 0.16, 9.00, -11.35, 0.30, 0.44, 17.0);
+      beam(gMain, beamTimber, v(gx - sx * 0.18, ceilY0 - 0.10, zF0), v(gx - sx * 0.18, ceilY1 - 0.10, zF1), 0.28, 0.32);
+      beam(gMain, beamTimber, v(gx - sx * 0.18, ceilY0 - 0.10, zR0), v(gx - sx * 0.18, ceilY1 - 0.10, zR1), 0.28, 0.32);
+      // Dark pitched inner balcony soffit recess gable visible clearly above 2F railing in 30.jpg!
+      beam(gMain, M.darkWood, v(gx - sx * 0.22, 6.90, -5.6), v(gx - sx * 0.22, 10.65, -11.35), 0.26, 0.26);
+      beam(gMain, M.darkWood, v(gx - sx * 0.22, 6.90, -17.1), v(gx - sx * 0.22, 10.65, -11.35), 0.26, 0.26);
 
       box(gMain, M.darkWood, sx * 12.85, hallY + 4.65, -12.6, 4.1, 0.44, 14.2);
       box(gMain, M.darkWood, sx * 10.88, hallY + 5.95, -12.6, 0.14, 0.14, 14.2);
@@ -185,29 +436,39 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
       box(gMain, M.darkWood, 14.66, hallY + 6.45, wz, 0.16, 1.25, 2.45);
       box(gMain, M.daylightGlass, 14.56, hallY + 6.45, wz, 0.08, 1.02, 2.15);
     }
-    for (const wz of [-15.2, -11.4, -7.8]) {
-      box(gMain, M.darkWood, -14.66, hallY + 2.35, wz, 0.18, 4.10, 2.35);
-      box(gMain, M.daylightGlass, -14.54, hallY + 2.35, wz, 0.08, 3.78, 2.02);
-      box(gMain, M.darkWood, -14.48, hallY + 2.35, wz, 0.06, 3.78, 0.08);
-      box(gMain, M.darkWood, -14.48, hallY + 2.35, wz, 0.06, 0.08, 2.02);
+    // Narrow traditional dark-wood lattice windows on left wall with soft warm frosted glass (30.jpg — NOT glaring white!)
+    const frostedLatTex = makeTex(128, 256, (c, W, H) => {
+      c.fillStyle = "#8a8e8a";
+      c.fillRect(0, 0, W, H);
+      const gr = c.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0, "#a6aaa4");
+      gr.addColorStop(1, "#727672");
+      c.fillStyle = gr;
+      c.fillRect(0, 0, W, H);
+      c.strokeStyle = "#3c231a";
+      c.lineWidth = 6;
+      for (let x = 0; x <= W; x += W / 4) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y <= H; y += H / 10) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      c.lineWidth = 10;
+      c.strokeRect(4, 4, W - 8, H - 8);
+    }, false);
+    const frostedWinMat = new T.MeshStandardMaterial({
+      map: frostedLatTex, roughness: 0.48, metalness: 0.04,
+      emissive: "#606660", emissiveMap: frostedLatTex, emissiveIntensity: 0.26,
+    });
+    for (const wz of [-16.0, -14.3, -12.6, -10.9, -9.2, -7.5]) {
+      box(gMain, M.darkWood, -14.66, hallY + 1.85, wz, 0.16, 3.24, 0.84);
+      box(gMain, frostedWinMat, -14.54, hallY + 1.85, wz, 0.06, 2.98, 0.68);
     }
 
     box(gMain, M.carvedAltar, 0, hallY + 0.50, -11.6, 5.4, 1.00, 1.24);
     box(gMain, M.granite, 0, hallY + 1.04, -11.6, 5.65, 0.10, 1.38);
     for (const ax of [-1.55, 0, 1.55]) {
       const s = ax === 0 ? 1.0 : 0.84;
-      for (let lg = 0; lg < 3; lg++) {
-        const a = (lg / 3) * TAU + PI / 6;
-        cyl(gMain, M.bronzeDark, ax + 0.22 * s * Math.cos(a), hallY + 1.18, -11.6 + 0.22 * s * Math.sin(a), 0.055 * s, 0.18);
-      }
-      cyl(gMain, M.antiqueBronze, ax, hallY + 1.38, -11.6, 0.36 * s, 0.28 * s);
-      cyl(gMain, M.bronzeDark, ax, hallY + 1.54, -11.6, 0.32 * s, 0.06);
-      for (const sx of [-1, 1]) {
-        box(gMain, M.antiqueBronze, ax + sx * 0.38 * s, hallY + 1.48, -11.6, 0.08 * s, 0.24 * s, 0.08 * s);
-      }
+      addPotCenser(gMain, ax, hallY + 1.09, -11.6, 0.40 * s);
       for (let k = 0; k < 5; k++) {
         const a = (k / 5) * TAU + 0.4;
-        cyl(gMain, M.crimsonBright, ax + 0.14 * s * Math.cos(a), hallY + 1.72, -11.6 + 0.14 * s * Math.sin(a), 0.014, 0.42);
+        cyl(gMain, M.crimsonBright, ax + 0.14 * s * Math.cos(a), hallY + 1.66, -11.6 + 0.14 * s * Math.sin(a), 0.014, 0.42);
       }
     }
     for (const [wx, wz, wr] of [[-3.5, -7.8, 0.18], [3.5, -7.8, -0.18], [-5.2, -12.4, 0.12], [5.2, -12.4, -0.12]]) {
@@ -290,27 +551,26 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     M.warriorGranite.needsUpdate = true;
   }
 
-  // 0c. Antique glazed Shiwan ceramic (石灣古彩陶) AO ramp for Twin Ridge Dragons & Curled Chiwen (12/14/29.jpg!)
+  // 0c. Deep Antique Glazed Shiwan Stoneware (深古銅石灣陶) AO ramp for Twin Ridge Dragons & Chiwen (12/14.jpg!)
   {
     const shiwanTex = makeTex(256, 256, (c, W, H) => {
       const g = c.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0.00, "#243026");  // deep glazed jade-charcoal crevice
-      g.addColorStop(0.28, "#455c42");  // antique jade-bronze kiln shadow
-      g.addColorStop(0.58, "#8c6e3b");  // weathered bronze-ochre ceramic body
-      g.addColorStop(0.84, "#ad8945");  // antique glazed ochre-gold scale ridge
-      g.addColorStop(1.00, "#c8a962");  // kiln-glazed ridge highlight (NOT bright orange plastic!)
+      g.addColorStop(0.00, "#18201b");
+      g.addColorStop(0.30, "#313e33");
+      g.addColorStop(0.60, "#5c5036");
+      g.addColorStop(0.84, "#746440");
+      g.addColorStop(1.00, "#8d7b50");
       c.fillStyle = g;
       c.fillRect(0, 0, W, H);
-      // Subtle vertical polychrome glaze bands (jade base -> ochre body -> muted crimson/gold crest)
       const vg = c.createLinearGradient(0, H, 0, 0);
-      vg.addColorStop(0.0, "rgba(38,76,56,0.42)");
-      vg.addColorStop(0.35, "rgba(0,0,0,0)");
-      vg.addColorStop(0.85, "rgba(138,54,42,0.18)");
-      vg.addColorStop(1.0, "rgba(210,180,96,0.22)");
+      vg.addColorStop(0.0, "rgba(32,56,42,0.44)");
+      vg.addColorStop(0.45, "rgba(0,0,0,0)");
+      vg.addColorStop(0.90, "rgba(92,50,36,0.18)");
+      vg.addColorStop(1.0, "rgba(138,118,68,0.18)");
       c.fillStyle = vg;
       c.fillRect(0, 0, W, H);
       for (let k = 0; k < 1800; k++) {
-        c.fillStyle = k % 2 ? "rgba(24,32,22,0.18)" : "rgba(232,216,174,0.12)";
+        c.fillStyle = k % 2 ? "rgba(20,26,20,0.18)" : "rgba(180,168,138,0.10)";
         c.fillRect(rand() * W, rand() * H, 2, 2);
       }
     }, false);
@@ -318,187 +578,117 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     M.ridgeDragon.map = shiwanTex;
     M.ridgeDragon.bumpMap = shiwanTex;
     M.ridgeDragon.bumpScale = 0.028;
-    M.ridgeDragon.roughness = 0.40;
-    M.ridgeDragon.metalness = 0.14;
+    M.ridgeDragon.roughness = 0.46;
+    M.ridgeDragon.metalness = 0.20;
     M.ridgeDragon.needsUpdate = true;
   }
 
-  // 0d. Two Alternating 512x512 High-Relief Mythical-Beast Stone Medallions for Red Perimeter Walls (04.jpg, 143°/323°!)
-  //     Plaque 0: Carved Xuanwu Tortoise-and-Coiled-Snake (玄武龜蛇); Plaque 1: Carved Coiled Qilin/Dragon (盤龍瑞獸)
+  // 0d. Soft Low-Contrast Sculpted Pale-Grey Granite Wall Medallions (04.jpg, 143°/323° — ZERO thick black rings!)
   function makeBeastPlaqueTex(kind) {
     return makeTex(512, 512, (c, W, H) => {
-      // Dark weathered granite outer recessed bezel frame
-      c.fillStyle = "#2f332f";
+      c.fillStyle = "#9da19a";
       c.fillRect(0, 0, W, H);
-      // Rough bush-hammered pale grey-celadon chiseled square stone slab (exact match to 04.jpg!)
-      c.fillStyle = "#c8ceb8";
-      c.fillRect(24, 24, W - 48, H - 48);
-      for (let k = 0; k < 5200; k++) {
-        const px = 26 + rand() * (W - 52), py = 26 + rand() * (H - 52);
-        const s = 1.4 + rand() * 3.8;
-        c.fillStyle = k % 3 === 0 ? "rgba(62,72,50,0.34)" : k % 2 ? "rgba(242,246,226,0.32)" : "rgba(38,44,32,0.24)";
+      c.fillStyle = "#c8ccc0";
+      c.fillRect(14, 14, W - 28, H - 28);
+      for (let k = 0; k < 5600; k++) {
+        const px = 16 + rand() * (W - 32), py = 16 + rand() * (H - 32);
+        const s = 1.2 + rand() * 3.0;
+        c.fillStyle = k % 3 === 0 ? "rgba(104,110,96,0.22)" : k % 2 ? "rgba(238,240,232,0.24)" : "rgba(76,82,72,0.16)";
         c.fillRect(px, py, s, s);
       }
       const cx = W / 2, cy = H / 2;
-      // Deep undercut circular shadow pocket + sculpted carved dark-grey stone outer border ring
-      c.fillStyle = "#161915";
-      c.beginPath();
-      c.arc(cx + 9, cy + 11, 184, 0, TAU);
-      c.fill();
-      const ringGrad = c.createRadialGradient(cx - 24, cy - 24, 130, cx, cy, 186);
-      ringGrad.addColorStop(0, "#323731");
-      ringGrad.addColorStop(0.76, "#5a6056");
-      ringGrad.addColorStop(0.88, "#aab0a2");
-      ringGrad.addColorStop(0.95, "#3a3f38");
-      ringGrad.addColorStop(1, "#1a1d19");
+      // Soft recessed pale-grey carved relief cavity (NO stark black disc!)
+      c.fillStyle = "#767a72";
+      c.beginPath(); c.arc(cx + 4, cy + 5, 186, 0, TAU); c.fill();
+      const ringGrad = c.createRadialGradient(cx - 20, cy - 20, 128, cx, cy, 186);
+      ringGrad.addColorStop(0.0, "#7f847b");
+      ringGrad.addColorStop(0.76, "#9da298");
+      ringGrad.addColorStop(0.88, "#c2c6bc");
+      ringGrad.addColorStop(0.96, "#888c84");
+      ringGrad.addColorStop(1.0, "#686c64");
       c.fillStyle = ringGrad;
-      c.beginPath();
-      c.arc(cx, cy, 182, 0, TAU);
-      c.fill();
-      // Deep dark-chiseled circular cavity background
-      c.fillStyle = "#1d211c";
-      c.beginPath();
-      c.arc(cx, cy, 152, 0, TAU);
-      c.fill();
-      // Carved swirling auspicious cloud border scrolls around inner circumference
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * TAU;
-        const px = cx + Math.cos(a) * 130, py = cy + Math.sin(a) * 130;
-        c.fillStyle = "#121511";
-        c.beginPath();
-        c.arc(px + 3, py + 4, 20, 0, TAU);
-        c.fill();
-        c.fillStyle = "#6c7267";
-        c.beginPath();
-        c.arc(px, py, 18, 0, TAU);
-        c.fill();
-        c.strokeStyle = "#b8beb0";
-        c.lineWidth = 2.6;
-        c.beginPath();
-        c.arc(px - 2, py - 2, 10, 0.3, PI * 1.65);
-        c.stroke();
+      c.beginPath(); c.arc(cx, cy, 184, 0, TAU); c.fill();
+      c.fillStyle = "#848980";
+      c.beginPath(); c.arc(cx, cy, 156, 0, TAU); c.fill();
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * TAU;
+        const px = cx + Math.cos(a) * 134, py = cy + Math.sin(a) * 134;
+        c.fillStyle = "#686d64";
+        c.beginPath(); c.arc(px + 2, py + 3, 18, 0, TAU); c.fill();
+        c.fillStyle = "#a6aba2";
+        c.beginPath(); c.arc(px, py, 16, 0, TAU); c.fill();
+        c.strokeStyle = "#c4c8be";
+        c.lineWidth = 2.0;
+        c.beginPath(); c.arc(px - 1.5, py - 1.5, 9, 0.3, PI * 1.65); c.stroke();
       }
       c.lineCap = "round";
       if (kind === 0) {
-        // XUANWU (玄武): Detailed sculpted tortoise carapace with hexagonal shell plates + coiled scaly serpent!
-        // Carved clawed legs & outstretched tortoise head at top
-        for (const [lx, ly, rotA] of [[-74, -46, -0.5], [74, -46, 0.5], [-72, 68, 0.45], [72, 68, -0.45]]) {
-          c.fillStyle = "#0e100d";
-          c.beginPath();
-          c.ellipse(cx + lx + 4, cy + ly + 5, 28, 18, rotA, 0, TAU);
-          c.fill();
-          c.fillStyle = "#7e8478";
-          c.beginPath();
-          c.ellipse(cx + lx, cy + ly, 26, 16, rotA, 0, TAU);
-          c.fill();
-          c.strokeStyle = "#c4cabd";
-          c.lineWidth = 2.5;
-          c.stroke();
+        for (const [lx, ly, rotA] of [[-72, -44, -0.5], [72, -44, 0.5], [-70, 66, 0.45], [70, 66, -0.45]]) {
+          c.fillStyle = "#62675e";
+          c.beginPath(); c.ellipse(cx + lx + 3, cy + ly + 4, 26, 17, rotA, 0, TAU); c.fill();
+          c.fillStyle = "#a8ada3";
+          c.beginPath(); c.ellipse(cx + lx, cy + ly, 24, 15, rotA, 0, TAU); c.fill();
         }
-        // Tortoise carapace dome with carved dark crevices & pale chiseled hexagonal plates
-        c.fillStyle = "#0f120e";
-        c.beginPath();
-        c.ellipse(cx + 6, cy + 16, 78, 92, 0, 0, TAU);
-        c.fill();
-        c.fillStyle = "#686e63";
-        c.beginPath();
-        c.ellipse(cx, cy + 10, 74, 88, 0, 0, TAU);
-        c.fill();
-        c.strokeStyle = "#bcc2b4";
-        c.lineWidth = 6;
-        c.stroke();
-        // Hexagonal shell scute cells carved in high relief
-        for (const [hx, hy, hr] of [[0, -28, 22], [0, 10, 24], [0, 48, 20], [-38, -8, 20], [38, -8, 20], [-36, 32, 19], [36, 32, 19]]) {
-          c.fillStyle = "#252923";
-          c.beginPath();
-          c.arc(cx + hx + 2, cy + hy + 3, hr, 0, TAU);
-          c.fill();
-          c.fillStyle = "#9ca295";
-          c.beginPath();
-          c.arc(cx + hx, cy + hy, hr - 3, 0, TAU);
-          c.fill();
-          c.strokeStyle = "#333830";
-          c.lineWidth = 2.5;
-          c.stroke();
+        c.fillStyle = "#686d64";
+        c.beginPath(); c.ellipse(cx + 4, cy + 14, 74, 88, 0, 0, TAU); c.fill();
+        c.fillStyle = "#9da298";
+        c.beginPath(); c.ellipse(cx, cy + 10, 72, 84, 0, 0, TAU); c.fill();
+        for (const [hx, hy, hr] of [[0, -28, 21], [0, 10, 23], [0, 48, 19], [-36, -8, 19], [36, -8, 19], [-34, 32, 18], [34, 32, 18]]) {
+          c.fillStyle = "#6e736a";
+          c.beginPath(); c.arc(cx + hx + 2, cy + hy + 2, hr, 0, TAU); c.fill();
+          c.fillStyle = "#b4b9af";
+          c.beginPath(); c.arc(cx + hx, cy + hy, hr - 2.5, 0, TAU); c.fill();
         }
-        // Coiled scaly serpent winding dramatically across & around the tortoise shell (04.jpg!)
         const drawSerpent = (ox, oy, col, lw) => {
-          c.strokeStyle = col;
-          c.lineWidth = lw;
-          c.beginPath();
-          c.moveTo(cx - 88 + ox, cy + 84 + oy);
-          c.bezierCurveTo(cx - 122 + ox, cy + 8 + oy, cx - 54 + ox, cy - 92 + oy, cx + 16 + ox, cy - 96 + oy);
-          c.bezierCurveTo(cx + 96 + ox, cy - 98 + oy, cx + 114 + ox, cy + 4 + oy, cx + 68 + ox, cy + 62 + oy);
-          c.bezierCurveTo(cx + 22 + ox, cy + 102 + oy, cx - 44 + ox, cy + 28 + oy, cx + 8 + ox, cy - 28 + oy);
+          c.strokeStyle = col; c.lineWidth = lw; c.beginPath();
+          c.moveTo(cx - 84 + ox, cy + 80 + oy);
+          c.bezierCurveTo(cx - 118 + ox, cy + 8 + oy, cx - 52 + ox, cy - 88 + oy, cx + 16 + ox, cy - 92 + oy);
+          c.bezierCurveTo(cx + 92 + ox, cy - 94 + oy, cx + 110 + ox, cy + 4 + oy, cx + 66 + ox, cy + 60 + oy);
+          c.bezierCurveTo(cx + 22 + ox, cy + 98 + oy, cx - 42 + ox, cy + 26 + oy, cx + 8 + ox, cy - 26 + oy);
           c.stroke();
         };
-        drawSerpent(5, 6, "#0d100c", 28);
-        drawSerpent(0, 0, "#7c8277", 20);
-        drawSerpent(-2, -2, "#c8cec0", 7);
-        // Sculpted tortoise & serpent heads facing each other at top
-        c.fillStyle = "#aeb4a7";
-        c.beginPath();
-        c.ellipse(cx - 14, cy - 88, 26, 20, -0.3, 0, TAU);
-        c.ellipse(cx + 38, cy - 78, 22, 15, 0.4, 0, TAU);
-        c.fill();
-        c.strokeStyle = "#222620";
-        c.lineWidth = 3;
-        c.stroke();
+        drawSerpent(4, 5, "#60655d", 24);
+        drawSerpent(0, 0, "#a8ada3", 18);
+        drawSerpent(-2, -2, "#c8ccc2", 6);
       } else {
-        // COILED QILIN / DRAGON / PHOENIX RELIEF (瑞龍麒麟): Intricate layered coils, wing plumes & flaming pearl!
         const drawCoil = (ox, oy, col, lw) => {
-          c.strokeStyle = col;
-          c.lineWidth = lw;
-          c.beginPath();
-          c.moveTo(cx - 82 + ox, cy + 72 + oy);
-          c.bezierCurveTo(cx - 126 + ox, cy - 18 + oy, cx - 48 + ox, cy - 118 + oy, cx + 52 + ox, cy - 82 + oy);
-          c.bezierCurveTo(cx + 128 + ox, cy - 42 + oy, cx + 106 + ox, cy + 84 + oy, cx + 14 + ox, cy + 92 + oy);
-          c.bezierCurveTo(cx - 56 + ox, cy + 96 + oy, cx - 64 + ox, cy + 6 + oy, cx + 18 + ox, cy - 16 + oy);
+          c.strokeStyle = col; c.lineWidth = lw; c.beginPath();
+          c.moveTo(cx - 78 + ox, cy + 68 + oy);
+          c.bezierCurveTo(cx - 122 + ox, cy - 18 + oy, cx - 46 + ox, cy - 114 + oy, cx + 50 + ox, cy - 80 + oy);
+          c.bezierCurveTo(cx + 124 + ox, cy - 40 + oy, cx + 102 + ox, cy + 80 + oy, cx + 14 + ox, cy + 88 + oy);
+          c.bezierCurveTo(cx - 54 + ox, cy + 92 + oy, cx - 62 + ox, cy + 6 + oy, cx + 18 + ox, cy - 16 + oy);
           c.stroke();
         };
-        drawCoil(5, 6, "#0d100c", 32);
-        drawCoil(0, 0, "#7a8075", 22);
-        drawCoil(-2, -2, "#c6ccc0", 7);
-        // Carved fine cross-hatched scale ribs & feathered mane/wing plumes radiating around body
-        for (let i = 0; i < 18; i++) {
-          const a = (i / 18) * TAU;
-          const r1 = 54 + (i % 3) * 18;
-          c.strokeStyle = i % 2 ? "#c2c8ba" : "#3a3f37";
-          c.lineWidth = 3.2;
-          c.beginPath();
-          c.arc(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, 14, a - 0.9, a + 0.9);
-          c.stroke();
+        drawCoil(4, 5, "#60655d", 26);
+        drawCoil(0, 0, "#a6aba1", 19);
+        drawCoil(-2, -2, "#c6cac0", 6);
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * TAU;
+          const r1 = 52 + (i % 3) * 18;
+          c.strokeStyle = i % 2 ? "#bfc4ba" : "#70756c";
+          c.lineWidth = 2.6;
+          c.beginPath(); c.arc(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, 13, a - 0.9, a + 0.9); c.stroke();
         }
-        // Sculpted horned dragon head & central carved pearl
-        c.fillStyle = "#b2b8aa";
-        c.beginPath();
-        c.ellipse(cx + 26, cy - 22, 34, 24, -0.35, 0, TAU);
-        c.fill();
-        c.strokeStyle = "#1d211c";
-        c.lineWidth = 3.5;
-        c.stroke();
-        c.fillStyle = "#d0d6c8";
-        c.beginPath();
-        c.arc(cx - 28, cy + 16, 20, 0, TAU);
-        c.fill();
-        c.stroke();
+        c.fillStyle = "#b4b9af";
+        c.beginPath(); c.ellipse(cx + 24, cy - 20, 32, 22, -0.35, 0, TAU); c.fill();
+        c.fillStyle = "#c4c8be";
+        c.beginPath(); c.arc(cx - 26, cy + 16, 18, 0, TAU); c.fill();
       }
-      // Stone chiseled micro-grain over the carved relief for authentic granite texture
-      for (let k = 0; k < 2200; k++) {
-        c.fillStyle = k % 2 ? "rgba(18,22,16,0.16)" : "rgba(230,236,220,0.12)";
-        c.fillRect(cx - 175 + rand() * 350, cy - 175 + rand() * 350, 1.5, 1.5);
+      for (let k = 0; k < 2400; k++) {
+        c.fillStyle = k % 2 ? "rgba(68,72,66,0.14)" : "rgba(232,236,226,0.12)";
+        c.fillRect(cx - 180 + rand() * 360, cy - 180 + rand() * 360, 1.5, 1.5);
       }
     }, false);
   }
   const beastTex0 = makeBeastPlaqueTex(0);
   M.wallMedallion.map = beastTex0;
   M.wallMedallion.bumpMap = beastTex0;
-  M.wallMedallion.bumpScale = 0.056;
+  M.wallMedallion.bumpScale = 0.042;
   M.wallMedallion.needsUpdate = true;
   const beastTex1 = makeBeastPlaqueTex(1);
   M.wallMedallionAlt.map = beastTex1;
   M.wallMedallionAlt.bumpMap = beastTex1;
-  M.wallMedallionAlt.bumpScale = 0.056;
+  M.wallMedallionAlt.bumpScale = 0.042;
   M.wallMedallionAlt.needsUpdate = true;
 
   // 0e. Ornate Gilded Polychrome Cloister Relief Frieze Plaques (金框彩繪浮雕橫額, 08.jpg left!)
@@ -719,77 +909,113 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     M.oldMural.map = oldMuralTex;
     M.oldMural.needsUpdate = true;
 
+    // Light warm-honey coffered timber square-grid ceiling panels (30.jpg!)
     const cofferTex = makeTex(512, 512, (c, w, h) => {
-      c.fillStyle = "#361e10";
+      c.fillStyle = "#b89062";
       c.fillRect(0, 0, w, h);
-      for (let y = 0; y < h; y += 128) {
-        for (let x = 0; x < w; x += 128) {
-          c.fillStyle = "#6c4224";
-          c.fillRect(x + 8, y + 8, 112, 112);
-          c.fillStyle = "#4d2d17";
-          c.fillRect(x + 22, y + 22, 84, 84);
-          c.strokeStyle = "#b88246";
-          c.lineWidth = 4.5;
-          c.strokeRect(x + 24, y + 24, 80, 80);
-          c.fillStyle = "#7e502c";
-          c.fillRect(x + 38, y + 38, 52, 52);
-          c.strokeStyle = "#361e10";
-          c.lineWidth = 3;
-          c.strokeRect(x + 38, y + 38, 52, 52);
+      const cols = 4, rows = 4, cw = w / cols, ch = h / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const x = col * cw, y = r * ch;
+          c.fillStyle = "#8a623a";
+          c.fillRect(x, y, cw, ch);
+          c.fillStyle = (r + col) % 2 ? "#c9a476" : "#d4b082";
+          c.fillRect(x + 8, y + 8, cw - 16, ch - 16);
+          c.strokeStyle = "#9c7448";
+          c.lineWidth = 4;
+          c.strokeRect(x + 14, y + 14, cw - 28, ch - 28);
+          for (let sx = x + 22; sx < x + cw - 18; sx += 14) {
+            c.fillStyle = "rgba(86,58,30,0.16)";
+            c.fillRect(sx, y + 16, 2, ch - 32);
+          }
         }
       }
     });
-    cofferTex.repeat.set(6, 3);
+    cofferTex.repeat.set(8, 3);
     M.cofferWood.map = cofferTex;
     M.cofferWood.emissiveMap = cofferTex;
     M.cofferWood.needsUpdate = true;
 
+    // Pale weathered grey-beige carved granite incense altar with dense crisp low-relief scrollwork (31.jpg!)
     const carvedAltarTex = makeTex(512, 128, (c, w, h) => {
-      c.fillStyle = "#9c9588";
+      c.fillStyle = "#d4d1c8";
       c.fillRect(0, 0, w, h);
-      for (let p = 0; p < 4; p++) {
-        const px = 12 + p * 124;
-        c.fillStyle = "#7c766b";
-        c.fillRect(px, 14, 112, h - 28);
-        c.fillStyle = "#a69f92";
-        c.fillRect(px + 6, 20, 100, h - 40);
-        c.strokeStyle = "#625d54";
-        c.lineWidth = 3.5;
-        c.beginPath();
-        c.arc(px + 56, h * 0.5, 28, 0.2, PI * 1.7);
-        c.stroke();
-        c.strokeStyle = "#c8c2b4";
-        c.lineWidth = 3;
-        c.beginPath();
-        c.arc(px + 34, h * 0.52, 15, 0, PI * 1.6);
-        c.arc(px + 78, h * 0.48, 15, PI * 0.4, TAU);
-        c.stroke();
+      for (let p = 0; p < 5; p++) {
+        const px = 8 + p * 100;
+        c.fillStyle = "#b4b0a6";
+        c.fillRect(px, 12, 92, h - 24);
+        c.fillStyle = "#cbc8be";
+        c.fillRect(px + 5, 17, 82, h - 34);
+        c.strokeStyle = "#98948a";
+        c.lineWidth = 2.4;
+        for (let k = 0; k < 4; k++) {
+          const sx = px + 18 + k * 19, sy = h * 0.5 + (k % 2 ? -7 : 7);
+          c.beginPath(); c.arc(sx, sy, 12, 0.2, PI * 1.75); c.stroke();
+          c.beginPath(); c.arc(sx + 4, sy - 4, 6, 0, PI * 1.6); c.stroke();
+        }
+        c.strokeStyle = "#e4e1d8";
+        c.lineWidth = 1.6;
+        c.strokeRect(px + 8, 20, 76, h - 40);
       }
-      for (let k = 0; k < 1200; k++) {
-        c.fillStyle = k % 2 ? "rgba(48,45,40,0.12)" : "rgba(225,220,210,0.10)";
-        c.fillRect(rand() * w, rand() * h, 1.4, 1.4);
+      for (let k = 0; k < 1800; k++) {
+        c.fillStyle = k % 2 ? "rgba(82,80,74,0.09)" : "rgba(246,244,238,0.10)";
+        c.fillRect(rand() * w, rand() * h, 1.3, 1.3);
       }
     });
+    M.carvedAltar.color.set("#ffffff");
     M.carvedAltar.map = carvedAltarTex;
     M.carvedAltar.bumpMap = carvedAltarTex;
-    M.carvedAltar.bumpScale = 0.028;
+    M.carvedAltar.bumpScale = 0.024;
     M.carvedAltar.needsUpdate = true;
 
-    const cheKungGoldTex = makeTex(256, 64, (c, w, h) => {
-      const g = c.createLinearGradient(0, 0, w, 0);
-      g.addColorStop(0.00, "#462b08");
-      g.addColorStop(0.28, "#8c5c16");
-      g.addColorStop(0.58, "#d9a230");
-      g.addColorStop(0.86, "#f7ca4d");
-      g.addColorStop(1.00, "#ffe078");
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      for (let k = 0; k < 600; k++) {
-        c.fillStyle = k % 2 ? "rgba(255,244,196,0.08)" : "rgba(62,36,6,0.08)";
-        c.fillRect(rand() * w, rand() * h, 3, 2);
+    // Rich blazing warm lacquered imperial gold texture for re-sculpted asymmetric Che Kung statue (30.jpg!)
+    const cheKungGoldTex = makeTex(1024, 1024, (c, w, h) => {
+      const paintBand = (y0, bh, stops) => {
+        const g = c.createLinearGradient(0, 0, w, 0);
+        for (const [t, col] of stops) g.addColorStop(t, col);
+        c.fillStyle = g;
+        c.fillRect(0, y0, w, bh);
+      };
+      paintBand(0, 252, [[0, "#2c1603"], [0.24, "#8a560c"], [0.52, "#d89a24"], [0.80, "#f4c246"], [1, "#ffe278"]]);
+      const bg = c.createLinearGradient(0, 252, 0, 772);
+      bg.addColorStop(0.0, "#cc9022");
+      bg.addColorStop(0.5, "#e8ae30");
+      bg.addColorStop(1.0, "#c0861c");
+      c.fillStyle = bg;
+      c.fillRect(0, 252, w, 520);
+      const sw = w / 74, sh = 516 / 56;
+      for (let r = 0; r < 56; r++) {
+        const sy = 256 + r * sh;
+        const ox = (r % 2) * (sw * 0.5);
+        for (let col = -1; col <= 75; col++) {
+          const sx = col * sw + ox;
+          c.fillStyle = "rgba(62,34,4,0.82)";
+          c.beginPath(); c.arc(sx, sy + 1.4, sw * 0.50, 0.06, PI - 0.06); c.fill();
+          const sg = c.createRadialGradient(sx - 1.5, sy - 1.1, 0.7, sx, sy, sw * 0.52);
+          sg.addColorStop(0.0, "#ffe896");
+          sg.addColorStop(0.52, "#e8aa2c");
+          sg.addColorStop(1.0, "#844e0a");
+          c.fillStyle = sg;
+          c.beginPath(); c.arc(sx, sy, sw * 0.46, 0.02, PI - 0.02); c.closePath(); c.fill();
+          c.strokeStyle = "rgba(255,244,186,0.68)";
+          c.lineWidth = 1.0;
+          c.beginPath(); c.arc(sx, sy + 0.4, sw * 0.35, 0.35, PI - 0.35); c.stroke();
+        }
+      }
+      paintBand(772, 252, [[0, "#2a1403"], [0.24, "#84500c"], [0.54, "#d69822"], [0.82, "#f2bf42"], [1, "#ffdf74"]]);
+      for (let k = 0; k < 3600; k++) {
+        c.fillStyle = k % 2 ? "rgba(255,242,188,0.08)" : "rgba(48,26,4,0.08)";
+        c.fillRect(rand() * w, rand() * h, 2.2, 1.6);
       }
     }, false);
     M.cheKungGold.map = cheKungGoldTex;
+    M.cheKungGold.bumpMap = cheKungGoldTex;
+    M.cheKungGold.bumpScale = 0.028;
+    M.cheKungGold.roughness = 0.18;
+    M.cheKungGold.metalness = 0.44;
+    M.cheKungGold.emissiveMap = cheKungGoldTex;
+    M.cheKungGold.emissive.set("#b47c18");
+    M.cheKungGold.emissiveIntensity = 0.34;
     M.cheKungGold.needsUpdate = true;
   }
 
@@ -847,12 +1073,11 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     }
   }
 
-  // Open 4-pillar antique bronze pagoda censer with gleaming gilded spire jewel (11/31.jpg!)
+  // Open 4-pillar oxidized dark silver-grey bronze pagoda censer with antique brass spire jewel (11/31.jpg!)
   const cauldronGeo = window.cheKungIncenseCauldron(T);
   for (const c of anchors.cauldrons) {
-    inst(c.p, cauldronGeo, M.antiqueBronze, c.pos.x, c.pos.y, c.pos.z, c.scale, c.scale, c.scale, c.rot);
-    // Gleaming golden pearl jewel crowning the pagoda spire
-    inst(c.p, smallSphereGeo, M.brightGold, c.pos.x, c.pos.y + 3.52 * c.scale, c.pos.z, 0.14 * c.scale, 0.16 * c.scale, 0.14 * c.scale);
+    inst(c.p, cauldronGeo, M.pagodaBronze, c.pos.x, c.pos.y, c.pos.z, c.scale, c.scale, c.scale, c.rot);
+    inst(c.p, smallSphereGeo, M.altarBrass, c.pos.x, c.pos.y + 3.52 * c.scale, c.pos.z, 0.10 * c.scale, 0.13 * c.scale, 0.10 * c.scale);
     // Glowing joss sticks visible clearly inside the open 4-pillar chamber
     for (let i = 0; i < 9; i++) {
       const a = (i / 9) * TAU;
@@ -1002,7 +1227,11 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
         c.stroke();
       }
     }, false);
-    const doorMat = new T.MeshStandardMaterial({ map: archedDoorTex, roughness: 0.68, metalness: 0.16 });
+    const doorMat = new T.MeshStandardMaterial({
+      map: archedDoorTex, emissiveMap: archedDoorTex,
+      emissive: new T.Color("#9c8474"), emissiveIntensity: 0.44,
+      roughness: 0.68, metalness: 0.16,
+    });
     for (const bd of anchors.bellDoors) {
       const m = new T.Mesh(planeGeo, doorMat);
       m.position.copy(bd.f.pt(0, bd.y, bd.d));
@@ -1018,95 +1247,81 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
   // =========================================================================
   const hallY = 0.84;
 
-  // Ultra-Dense Sculpted Dark-Bronze & Burnished-Gold Cloud-and-Dragon Relief Screen behind General Che Kung (雲龍浮雕背光屏風, 30.jpg!)
+  // Deep Patinated Hammered Dark-Bronze Cloud-and-Dragon Relief Screen behind General Che Kung (雲龍浮雕背光屏風, 30.jpg!)
   {
     const screenTex = makeTex(1024, 1024, (c, W, H) => {
-      c.fillStyle = "#2b1c0e";
+      c.fillStyle = "#22180e";
       c.fillRect(0, 0, W, H);
-      // Warm deep bronze radial glow behind Che Kung's golden body
       const rg = c.createRadialGradient(W / 2, H * 0.44, 60, W / 2, H * 0.44, 540);
-      rg.addColorStop(0.0, "#6c481c");
-      rg.addColorStop(0.45, "#462d11");
-      rg.addColorStop(0.85, "#2b1a0b");
-      rg.addColorStop(1.0, "#1c1107");
+      rg.addColorStop(0.0, "#4a3418");
+      rg.addColorStop(0.45, "#322210");
+      rg.addColorStop(0.85, "#21160b");
+      rg.addColorStop(1.0, "#160e07");
       c.fillStyle = rg;
       c.fillRect(0, 0, W, H);
 
-      // Edge-to-edge dense carved interlocking ruyi auspicious cloud relief (ZERO bare black empty gaps!)
+      // Fine dense low-contrast hammered antique-bronze ruyi cloud bands so bright gilded Che Kung pops vividly (30.jpg!)
       c.lineCap = "round";
-      const rows = 11, cols = 8;
-      for (let r = 0; r < rows; r++) {
-        for (let col = 0; col < cols; col++) {
-          const cx = 64 + col * ((W - 128) / (cols - 1)) + (r % 2 ? 32 : -12) + (rand() - 0.5) * 16;
-          const cy = 62 + r * ((H - 124) / (rows - 1)) + (rand() - 0.5) * 14;
-          const rad = 42 + (r + col) % 3 * 9;
-          // Deep recessed bronze shadow undercut
-          c.fillStyle = "#180e06";
+      for (let row = 0; row < 20; row++) {
+        const yBase = 36 + row * 49;
+        const phase = (row % 2) * 52;
+        for (const [ox, oy, col, lw] of [[3, 4, "rgba(12,7,3,0.68)", 18], [0, 0, "#3f2b13", 13], [-1, -1, "#624620", 5.5], [-2, -2, "#805e2c", 2.0]]) {
+          c.strokeStyle = col;
+          c.lineWidth = lw;
           c.beginPath();
-          c.ellipse(cx + 6, cy + 7, rad * 1.18, rad * 0.72, 0, 0, TAU);
-          c.fill();
-          // Sculpted mid-bronze cloud body
-          c.fillStyle = (r + col) % 2 ? "#6e4c1e" : "#5c3e18";
-          c.beginPath();
-          c.ellipse(cx, cy, rad * 1.12, rad * 0.66, 0, 0, TAU);
-          c.fill();
-          // Layered swirling ruyi-cloud gold relief curls
-          c.strokeStyle = "#b88936";
-          c.lineWidth = 7;
-          c.beginPath();
-          c.arc(cx - rad * 0.34, cy + 2, rad * 0.44, 0.3, PI * 1.78);
-          c.stroke();
-          c.beginPath();
-          c.arc(cx + rad * 0.34, cy - 2, rad * 0.40, -0.5, PI * 1.35);
-          c.stroke();
-          c.strokeStyle = "#e6bc5c";
-          c.lineWidth = 3;
-          c.beginPath();
-          c.arc(cx, cy - 4, rad * 0.52, PI * 1.05, TAU - 0.15);
+          c.moveTo(28 + ox, yBase + oy);
+          for (let x = 84; x <= W - 28; x += 56) {
+            const cy = yBase + Math.sin((x + phase) * 0.024) * 16;
+            c.quadraticCurveTo(x - 28 + ox, cy - 14 + oy, x + ox, cy + oy);
+          }
           c.stroke();
         }
+        for (let col = 0; col < 8; col++) {
+          const cx = 76 + col * 124 + (row % 2 ? 36 : -14);
+          const cy = yBase + Math.sin((cx + phase) * 0.024) * 16;
+          for (const [dx, dy, r] of [[-14, 2, 13], [13, -2, 11], [0, -8, 15]]) {
+            c.strokeStyle = "rgba(14,8,3,0.64)";
+            c.lineWidth = 7;
+            c.beginPath(); c.arc(cx + dx + 2, cy + dy + 3, r, 0.2, PI * 1.65); c.stroke();
+            c.strokeStyle = "#593e1a";
+            c.lineWidth = 4.5;
+            c.beginPath(); c.arc(cx + dx, cy + dy, r, 0.2, PI * 1.65); c.stroke();
+            c.strokeStyle = "#8a6730";
+            c.lineWidth = 1.6;
+            c.beginPath(); c.arc(cx + dx - 1, cy + dy - 1, r * 0.88, PI * 0.9, PI * 1.75); c.stroke();
+          }
+        }
       }
-      // Twin massive heavily-scaled ascending imperial relief dragons coiling densely on both sides!
+      // Subtle sculpted hammered-bronze coiled dragon relief on flanking sides (low contrast patinated bronze!)
       for (const sx of [-1, 1]) {
         const drawDragon = (ox, oy, col, lw) => {
           c.strokeStyle = col;
           c.lineWidth = lw;
           c.beginPath();
-          c.moveTo(W / 2 + sx * 360 + ox, H - 70 + oy);
-          c.bezierCurveTo(W / 2 + sx * 190 + ox, H * 0.76 + oy, W / 2 + sx * 410 + ox, H * 0.54 + oy, W / 2 + sx * 255 + ox, H * 0.32 + oy);
-          c.bezierCurveTo(W / 2 + sx * 150 + ox, H * 0.17 + oy, W / 2 + sx * 92 + ox, H * 0.12 + oy, W / 2 + sx * 42 + ox, H * 0.15 + oy);
+          c.moveTo(W / 2 + sx * 355 + ox, H - 60 + oy);
+          c.bezierCurveTo(W / 2 + sx * 215 + ox, H * 0.76 + oy, W / 2 + sx * 385 + ox, H * 0.54 + oy, W / 2 + sx * 245 + ox, H * 0.32 + oy);
+          c.bezierCurveTo(W / 2 + sx * 155 + ox, H * 0.18 + oy, W / 2 + sx * 96 + ox, H * 0.13 + oy, W / 2 + sx * 52 + ox, H * 0.16 + oy);
           c.stroke();
         };
-        drawDragon(8, 10, "#120a04", 54);
-        drawDragon(0, 0, "#9c7228", 40);
-        drawDragon(-3, -3, "#dfba58", 18);
-        drawDragon(-5, -5, "#f8dc82", 6);
-        // Sculpted dragon dorsal flame plumes & cloud tendrils
-        for (let k = 0; k < 14; k++) {
-          const t = k / 13;
-          const dy = H - 100 - t * (H - 240);
-          const dx = W / 2 + sx * (280 + Math.sin(t * PI * 3.0) * 95);
-          c.strokeStyle = k % 2 ? "#e2b852" : "#9c6e26";
-          c.lineWidth = 5;
-          c.beginPath();
-          c.arc(dx, dy, 26, 0.2, PI * 1.6);
-          c.stroke();
-        }
+        drawDragon(6, 8, "rgba(12,7,3,0.74)", 46);
+        drawDragon(0, 0, "#4c3518", 34);
+        drawDragon(-2, -2, "#725224", 16);
+        drawDragon(-3, -3, "#967034", 5);
       }
-      // Ornate carved outer temple bronze frame border
-      c.strokeStyle = "#8a6224";
-      c.lineWidth = 24;
+      // Patinated antique bronze outer frame border
+      c.strokeStyle = "#563d1b";
+      c.lineWidth = 22;
       c.strokeRect(16, 16, W - 32, H - 32);
-      c.strokeStyle = "#e0b44e";
-      c.lineWidth = 5;
-      c.strokeRect(36, 36, W - 72, H - 72);
+      c.strokeStyle = "#8e6b32";
+      c.lineWidth = 4;
+      c.strokeRect(34, 34, W - 68, H - 68);
     }, false);
     const screenMat = new T.MeshStandardMaterial({
-      map: screenTex, bumpMap: screenTex, bumpScale: 0.068,
-      roughness: 0.36, metalness: 0.62,
-      emissive: "#543810", emissiveMap: screenTex, emissiveIntensity: 0.30,
+      map: screenTex, bumpMap: screenTex, bumpScale: 0.058,
+      roughness: 0.42, metalness: 0.56,
+      emissive: "#38240b", emissiveMap: screenTex, emissiveIntensity: 0.22,
     });
-    hk.satin(screenMat, 0.38);
+    hk.satin(screenMat, 0.32);
     const sm = new T.Mesh(planeGeo, screenMat);
     sm.position.set(0, hallY + 5.65, -16.94);
     sm.scale.set(6.5, 9.1, 1);
@@ -1143,10 +1358,17 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
       emissive: "#3b2c10", emissiveMap: muralTex, emissiveIntensity: 0.24,
     });
     const mm = new T.Mesh(planeGeo, muralMat);
-    mm.position.set(-14.62, hallY + 7.25, -10.8);
-    mm.scale.set(10.6, 2.35, 1);
+    mm.position.set(-14.60, hallY + 7.10, -11.8);
+    mm.scale.set(11.4, 1.75, 1);
     mm.rotation.y = PI / 2;
     gMain.add(mm);
+    // Crisp dark carved gold-rimmed horizontal plaque mounted clearly above the narrow left lattice windows (30.jpg!)
+    box(gMain, M.darkWood, -14.60, hallY + 3.92, -11.75, 0.12, 0.88, 10.95);
+    const mmLow = new T.Mesh(planeGeo, muralMat);
+    mmLow.position.set(-14.52, hallY + 3.92, -11.75);
+    mmLow.scale.set(10.75, 0.76, 1);
+    mmLow.rotation.y = PI / 2;
+    gMain.add(mmLow);
   }
 
   // Permanent golden prayer tablet board standing left of Che Kung altar (crisp geometric cells, no illegible miniature text)
@@ -1233,18 +1455,29 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     }
   }
 
-  // Hanging ornate crimson-and-gold palace lanterns with multiple red silk tassels inside Main Hall (30.jpg!)
-  for (const [lx, ly, lz] of [[-6.8, 8.6, -11.4], [-5.4, 9.2, -10.2], [5.8, 8.8, -11.0], [-2.2, 10.6, -9.8], [2.2, 10.6, -9.8]]) {
-    cyl(gMain, M.charcoalBeam, lx, ly + 2.4, lz, 0.024, 4.2);
-    cyl(gMain, M.lanternRed, lx, ly, lz, 0.46, 1.38);
-    cyl(gMain, M.gold, lx, ly + 0.72, lz, 0.56, 0.14);
-    cyl(gMain, M.gold, lx, ly - 0.72, lz, 0.56, 0.14);
-    // 4 hanging red silk tassels beneath each palace lantern (30.jpg!)
-    for (let t = 0; t < 4; t++) {
-      const a = (t / 4) * TAU;
-      cyl(gMain, M.lanternRed, lx + 0.34 * Math.cos(a), ly - 1.24, lz + 0.34 * Math.sin(a), 0.045, 0.92);
+  // Delicate Openwork Hexagonal Red-and-Gold Palace Lanterns with fine silk tassels (30.jpg!)
+  const hexGlowMat = new T.MeshStandardMaterial({
+    color: "#e85432", emissive: "#d84824", emissiveIntensity: 0.72,
+    transparent: true, opacity: 0.62, roughness: 0.40, depthWrite: false,
+  });
+  const hexRingGeo = new T.CylinderGeometry(1, 1, 1, 6, 1, true);
+  for (const [lx, ly, lz] of [[-7.2, 9.6, -11.4], [-4.8, 10.6, -10.0], [5.8, 9.8, -11.0], [-1.8, 11.4, -9.8], [2.2, 11.4, -9.8]]) {
+    cyl(gMain, M.charcoalBeam, lx, ly + 1.85, lz, 0.016, 2.6);
+    // Openwork 6-rib wooden red & gold frame around soft glowing translucent hexagonal core
+    inst(gMain, hexRingGeo, hexGlowMat, lx, ly, lz, 0.28, 1.04, 0.28);
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * TAU;
+      const rx = lx + 0.34 * Math.cos(a), rz = lz + 0.34 * Math.sin(a);
+      cyl(gMain, M.lanternRed, rx, ly, rz, 0.022, 1.18);
+      // Fine delicate crimson silk corner tassel + gold bead
+      inst(gMain, smallSphereGeo, M.gold, rx, ly - 0.66, rz, 0.026, 0.026, 0.026);
+      cyl(gMain, M.lanternRed, rx, ly - 1.04, rz, 0.012, 0.72);
     }
-    cyl(gMain, M.lanternRed, lx, ly - 1.40, lz, 0.065, 1.18);
+    inst(gMain, hexRingGeo, M.gold, lx, ly + 0.58, lz, 0.42, 0.12, 0.42);
+    inst(gMain, hexRingGeo, M.lanternRed, lx, ly + 0.68, lz, 0.34, 0.09, 0.34);
+    inst(gMain, hexRingGeo, M.gold, lx, ly - 0.58, lz, 0.40, 0.11, 0.40);
+    cyl(gMain, M.lanternRed, lx, ly - 1.12, lz, 0.018, 0.96);
+    inst(gMain, smallSphereGeo, M.gold, lx, ly - 0.64, lz, 0.04, 0.04, 0.04);
   }
 
   // Painted hanging traditional lanterns flanking Old Che Kung Temple doorway
@@ -1267,11 +1500,17 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     const stickQ = new T.Quaternion();
     const stickE = new T.Euler();
 
-    // Pack dense wall-to-wall forests of 44–56 burning joss sticks & thick 大龍香 per vessel (31.jpg — keeping x=0 clear for Probe 2!)
+    // Sculpted pot-bellied gleaming antique brass tripod censers & weathered pewter ash buckets + dense joss sticks (31.jpg!)
     slots.forEach((sx, iu) => {
       const isUrn = iu === 1 || iu === 4 || iu === 5 || iu === 8;
+      if (isUrn) {
+        addPotCenser(gCourt, sx, tableTopY, tz, 0.45);
+      } else {
+        inst(gCourt, pewterBucketGeo, pewterMat, sx, tableTopY, tz, 1.0, 1.0, 1.0);
+        cyl(gCourt, M.graniteDark, sx, tableTopY + 0.41, tz, 0.23, 0.04);
+      }
       const count = isUrn ? 54 : 42;
-      const rad = isUrn ? 0.34 : 0.23;
+      const rad = isUrn ? 0.30 : 0.21;
       for (let k = 0; k < count; k++) {
         const ang = (k / count) * TAU * 3.0 + iu * 0.85 + rand() * 0.35;
         const rr = Math.sqrt((k + 0.5) / count) * rad;
@@ -1318,11 +1557,14 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
       gCourt.add(sm);
     }
 
-    // Red offering notice stand & coral-red incense bins behind right side of Incense Pavilion (31.jpg right-center!)
-    box(gCourt, M.crimsonBright, 3.65, 1.38, 8.65, 0.72, 1.15, 0.08, 0.14);
-    box(gCourt, M.gold, 3.65, 1.42, 8.70, 0.58, 0.92, 0.03, 0.14);
+    // Framed deep vermilion-red temple notice stand (double-sided) & collared deep red incense bucket (11/31.jpg!)
+    box(gCourt, M.crimsonBright, 3.65, 1.38, 8.65, 0.72, 1.14, 0.07, 0.14);
+    box(gCourt, M.charcoalBeam, 3.65, 1.42, 8.65, 0.58, 0.92, 0.09, 0.14);
+    box(gCourt, M.gold, 3.65, 1.42, 8.65, 0.52, 0.86, 0.10, 0.14);
     for (const sx of [-0.30, 0.30]) box(gCourt, M.charcoalBeam, 3.65 + sx, 0.96, 8.65, 0.04, 0.86, 0.04);
-    cyl(gCourt, M.crimsonBright, 5.15, 0.92, 8.25, 0.32, 0.76);
+    cyl(gCourt, M.crimsonBright, 5.15, 0.92, 8.25, 0.30, 0.76);
+    cyl(gCourt, M.charcoalBeam, 5.15, 1.31, 8.25, 0.32, 0.05);
+    cyl(gCourt, M.graniteDark, 5.15, 0.56, 8.25, 0.31, 0.06);
     cyl(gCourt, M.granite, 4.42, 0.88, 9.15, 0.24, 0.68);
   }
 
@@ -1355,7 +1597,6 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
         }
       }
     }
-    box(gCourt, M.charcoalBeam, -21.8, 0.24, 21.8, 1.15, 0.44, 0.46);
   }
 
   // Lush dazzling 2-tier shimmering Cantonese fortune pinwheel bouquets (風車架, 32.jpg!)
@@ -1442,11 +1683,15 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
       if (ci % 2 === 0) gdn.clump(ox + 0.85, 0.02, z + 1.4, "grass", 0.68, { count: 4, seed: sd + 2 });
       if (ci % 3 === 1) gdn.fern(ox - 0.45, 0.02, z - 1.1, 0.95, { seed: sd + 5 });
     });
-    // Natural Yuen Shan rear hillside undergrowth tucked strictly behind rear wall (z <= -36, 98° unobstructed!)
-    for (let x = -34; x <= 38; x += 5.4) {
+    // Natural Yuen Shan rear hillside undergrowth behind temple wall (clear of 98° foreground!)
+    for (let x = -34; x <= 26; x += 5.4) {
       const sd = Math.round((x + 50) * 11);
-      gdn.broadleaf(x + ((sd % 5) - 2) * 0.5, 0.18, -37.6 - (sd % 5) * 1.1, 2.0 + (sd % 4) * 0.55, { kind: "shrub", spread: 2.6 + (sd % 3) * 0.6, seed: sd });
-      gdn.fern(x + 2.2, 0.12, -36.4 - (sd % 3) * 0.8, 1.25, { seed: sd + 3 });
+      gdn.broadleaf(x + ((sd % 5) - 2) * 0.5, 0.0, -37.6 - (sd % 5) * 1.1, 2.0 + (sd % 4) * 0.55, { kind: "shrub", spread: 2.6 + (sd % 3) * 0.6, seed: sd });
+      gdn.fern(x + 2.2, 0.0, -36.4 - (sd % 3) * 0.8, 1.25, { seed: sd + 3 });
+    }
+    for (const [gx, gz, sd] of [[36.8, -21.5, 141], [38.2, -24.8, 147], [36.2, -28.4, 153], [34.5, -31.8, 159], [-35.8, -28.0, 165]]) {
+      gdn.clump(gx, 0.02, gz, "grass", 0.65, { count: 4, seed: sd });
+      gdn.fern(gx + 0.9, 0.02, gz - 0.8, 0.85, { seed: sd + 2 });
     }
     gdn.plant("verges");
   }
@@ -1501,4 +1746,39 @@ window.cheKungCloseDetails = function cheKungCloseDetails(api) {
     }
     for (const sx of [-1, 1]) ball(gNight, redGlow, sx * 1.15, 2.48, -25.85, 0.42, 0.46, 0.42);
   }
+
+  // Return post-instancing hook so HK_PROPS.weather scans the finalized compound geometry cleanly
+  return () => {
+    if (!window.HK_PROPS?.weather) return;
+    const aged = window.HK_PROPS.weather({ hk, seed: "che-kung-temple" });
+    for (const m of [M.crimson, M.crimsonWall, M.crimsonGable, M.alcoveCrimson]) {
+      aged(m, "plaster", { runs: 0.03, foot: 0.12, broad: 0.015, grain: 0.14, patch: 0.01, top: 0.05, hold: 0.92 });
+    }
+    aged(M.hallColumn, "plaster", { runs: 0.04, foot: 0.16, broad: 0.03, grain: 0.24, patch: 0.02, top: 0.08, hold: 0.88 });
+    for (const m of [M.cream, M.plasterWhite]) {
+      aged(m, "plaster", { runs: 0.16, foot: 0.20, broad: 0.04, patch: 0.02, top: 0.18, hold: 0.86 });
+    }
+    for (const m of [M.warmInnerCream, M.alcoveCream, M.sanctuaryWall]) {
+      aged(m, "plaster", { runs: 0.04, foot: 0.12, broad: 0.02, patch: 0.01, top: 0.08, hold: 0.90 });
+    }
+    aged(M.greyBrick, "brick", { runs: 0.18, foot: 0.24, broad: 0.06, salt: 0.10, hold: 0.86 });
+    aged(M.flatRoof, "concrete", { runs: 0.16, foot: 0.12, broad: 0.10, top: 0.42, hold: 0.80 });
+    for (const m of [M.emeraldRoof, M.oldGreenRoof, M.emeraldTile, M.emeraldTileLight, M.emeraldTileDark, M.oldGreenTile, M.emeraldRidge, M.wadang]) {
+      aged(m, "tile", { broad: 0.02, top: 0.16, hold: 0.90 });
+    }
+    for (const m of [M.courtPave, M.terracePave]) {
+      aged(m, "stone", { runs: 0.0, foot: 0.0, broad: 0.02, top: 0.06, hold: 0.92 });
+    }
+    for (const m of [M.granite, M.graniteLight, M.graniteDark, M.pebble, M.buffStep, M.rampTile, M.carvedAltar, M.sanctuaryFloor]) {
+      aged(m, "stone", { runs: 0.10, foot: 0.14, broad: 0.04, top: 0.14, hold: 0.86 });
+    }
+    for (const m of [M.darkWood, M.pavilionWood, M.doorWood, M.timberDark, M.alcoveWood]) {
+      aged(m, "timber", { bleach: 0.12, runs: 0.14, foot: 0.18, broad: 0.08, hold: 0.82 });
+    }
+    aged(M.charcoalBeam, "paint", { runs: 0.14, foot: 0.15, broad: 0.06, hold: 0.85 });
+    for (const m of anchors.featheredPaving) {
+      aged(m, "stone", { runs: 0.0, foot: 0.0, broad: 0.10, top: 0.26, hold: 0.82 });
+    }
+    aged.finish(root);
+  };
 };

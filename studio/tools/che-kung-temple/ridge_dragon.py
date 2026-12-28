@@ -140,17 +140,16 @@ spine = [
     (0.92, 0.01, 0.82),   # upper neck crest
     (1.06, 0.00, 0.86),   # skull / brow base
 ]
-rx_body = [0.045, 0.070, 0.095, 0.118, 0.135, 0.145, 0.140, 0.150, 0.128, 0.112, 0.125]
-ry_body = [0.040, 0.062, 0.088, 0.108, 0.122, 0.130, 0.126, 0.138, 0.115, 0.102, 0.118]
-add_sweep(spine, rx_body, ry_body, segs=12, ridge_bump=0.032)
+rx_body = [0.064, 0.096, 0.128, 0.158, 0.180, 0.194, 0.186, 0.200, 0.172, 0.150, 0.168]
+ry_body = [0.056, 0.086, 0.118, 0.146, 0.165, 0.176, 0.170, 0.186, 0.156, 0.138, 0.158]
+add_sweep(spine, rx_body, ry_body, segs=12, ridge_bump=0.048)
 
-# 2. Expressive sculpted dragon head facing +X toward the flaming pearl
-#    Upper snout, flared nostrils, roaring open lower jaw, cheek whiskers, brow ridges & swept antlers
-add_ellipsoid((1.18, 0.0, 0.90), (0.17, 0.12, 0.10), (0.0, -0.15, 0.0))  # cranium
-add_ellipsoid((1.33, 0.0, 0.88), (0.14, 0.095, 0.075), (0.0, 0.18, 0.0)) # upturned snout bridge
-add_ellipsoid((1.42, 0.0, 0.92), (0.065, 0.092, 0.055), (0.0, 0.35, 0.0)) # flared nose tip
-add_ellipsoid((1.24, 0.0, 0.72), (0.15, 0.085, 0.052), (0.0, 0.28, 0.0))  # open lower jaw
-add_ellipsoid((1.14, 0.0, 0.65), (0.10, 0.070, 0.055), (0.0, -0.35, 0.0)) # goatee beard tuft
+# 2. Expressive substantial sculpted Shiwan ceramic dragon head facing +X toward pearl (12/14.jpg!)
+add_ellipsoid((1.18, 0.0, 0.90), (0.22, 0.16, 0.135), (0.0, -0.15, 0.0))  # cranium
+add_ellipsoid((1.36, 0.0, 0.88), (0.18, 0.125, 0.10), (0.0, 0.18, 0.0))  # upturned snout bridge
+add_ellipsoid((1.47, 0.0, 0.93), (0.085, 0.118, 0.075), (0.0, 0.35, 0.0)) # flared nose tip
+add_ellipsoid((1.26, 0.0, 0.70), (0.19, 0.112, 0.070), (0.0, 0.28, 0.0))  # open lower jaw
+add_ellipsoid((1.14, 0.0, 0.62), (0.13, 0.095, 0.075), (0.0, -0.35, 0.0)) # goatee beard tuft
 
 for s in (-1.0, 1.0):
     # Bulging eyes & fierce overhanging brow
@@ -229,9 +228,9 @@ add_sweep(
     segs=8,
 )
 
-# 6. Moulded ceramic ridge saddle mounting plinths beneath contact points (Z=0..0.14)
-for sx in (-0.42, 0.86):
-    add_ellipsoid((sx, 0.0, 0.07), (0.28, 0.14, 0.08), u=10, v=5)
+# 6. Substantial ceramic ridge saddle mounting plinths beneath contact points (Z=0..0.18)
+for sx in (-0.82, -0.18, 0.66):
+    add_ellipsoid((sx, 0.0, 0.09), (0.40, 0.20, 0.12), u=10, v=5)
 
 bake_ao_uv(bm, 1.28)
 dragon_mesh = bpy.data.meshes.new("CheKungRidgeDragon")
@@ -243,29 +242,29 @@ bm.free()
 #    Origin at ridge end top (Z=0), +X points inward along roof ridge, -X curls boldly outward/upward!
 # =========================================================================
 bm = bmesh.new()
-# Carved lotus-cloud base gripping ridge (+X inward)
+# Carved substantial lotus-cloud base gripping ridge (+X inward)
 add_sweep(
-    [(0.48, 0.0, 0.10), (0.22, 0.0, 0.14), (-0.06, 0.0, 0.16), (-0.34, 0.0, 0.12)],
-    [0.14, 0.18, 0.19, 0.15],
-    [0.14, 0.16, 0.17, 0.13],
+    [(0.54, 0.0, 0.12), (0.24, 0.0, 0.17), (-0.08, 0.0, 0.19), (-0.38, 0.0, 0.14)],
+    [0.18, 0.23, 0.24, 0.19],
+    [0.18, 0.21, 0.22, 0.17],
     segs=10,
 )
-# Open-mouthed dragon-fish head biting ridge (+X) arching boldly up and curling backward into bifurcated tail!
+# Hefty open-mouthed dragon-fish Chiwen biting ridge (+X) arching boldly up and curling backward!
 chiwen_spine = [
-    (0.32, 0.0, 0.22),    # jaw biting main ridge
-    (0.16, 0.0, 0.36),    # thick arched scaly neck
-    (-0.04, 0.0, 0.56),   # rising dorsal chest
-    (-0.18, 0.0, 0.80),   # high curving body
-    (-0.12, 0.0, 1.06),   # sweeping backward curl
-    (0.08, 0.0, 1.22),    # dramatic inward-curled tail crest
-    (0.24, 0.0, 1.12),    # scrolled tail curl tip
+    (0.36, 0.0, 0.24),    # jaw biting main ridge
+    (0.18, 0.0, 0.40),    # thick arched scaly neck
+    (-0.04, 0.0, 0.62),   # rising dorsal chest
+    (-0.20, 0.0, 0.88),   # high curving body
+    (-0.14, 0.0, 1.16),   # sweeping backward curl
+    (0.10, 0.0, 1.32),    # dramatic inward-curled tail crest
+    (0.28, 0.0, 1.20),    # scrolled tail curl tip
 ]
 add_sweep(
     chiwen_spine,
-    [0.18, 0.20, 0.19, 0.16, 0.13, 0.10, 0.06],
-    [0.14, 0.15, 0.13, 0.11, 0.085, 0.065, 0.045],
+    [0.24, 0.26, 0.25, 0.21, 0.17, 0.13, 0.08],
+    [0.19, 0.20, 0.18, 0.15, 0.12, 0.09, 0.06],
     segs=10,
-    ridge_bump=0.04,
+    ridge_bump=0.055,
 )
 # Flared outward-sweeping dorsal fin scroll & secondary curled tail plume
 add_sweep(

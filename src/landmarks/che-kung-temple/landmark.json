@@ -12,8 +12,8 @@
   "height": 19,
   "breadth": 80,
   "color": "#5f776a",
-  "props": ["tree", "topiary", "garden"],
-  "shape": "大圍車公廟路中軸宮殿式廟宇，朱紅折角迴廊環抱香火庭院、石將軍像、鐘鼓樓與點香亭，主殿綠瓦雙龍戲珠內奉車公金像與銅風車，後接青磚車公古廟。",
+  "props": ["tree", "topiary", "garden", "weather"],
+  "shape": "大圍車公廟路中軸宮殿式廟宇，朱紅迴廊環抱點香亭、石將軍與鐘鼓樓，綠瓦雙龍主殿奉車公金像與風車，後接青磚古廟。",
   "credit": "車公廟路七號 · 華人廟宇委員會管理 · 1994年新殿 / 二級歷史建築車公古廟",
   "builtBy": "bclz19",
   "sources": [
@@ -38,13 +38,14 @@
   ],
   "scenery": ["ck_ground","ck_planting","ck_night"],
   "shadows": true,
+  "occlusion": true,
   "viewerLight": {
     "study": true,
     "bias": 0.04,
     "reach": {"*": 66, "overview": 94, "rear": 82},
     "follow": "xz"
   },
-  "closeUp": [48,26,64],
+  "closeUp": [48,40,110],
   "azimuth": 0.52,
   "focusZoom": 16.55,
   "pinBearing": 34,

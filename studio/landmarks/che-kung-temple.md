@@ -46,15 +46,15 @@
 
 | 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
 |---|---|---|---|---|---|---|---|---|---|
-| 屋脊雙龍戲珠與捲尾螭吻陶塑 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg | 盤曲蛇身、密排脊鰭與兩端捲尾石灣陶螭吻屬複雜有機雕塑 | studio/tools/che-kung-temple/ridge_dragon.py | landmarks/che-kung-temple/close/ridge-dragon.js | cheKungRidgeDragon | rear | 以 Blender 5.2.6 LTS `write_meshes` 輸出 `cheKungRidgeDragon`（2,920 面）及 `cheKungRidgeChiwen`（744 面）並烘焙 BVH AO 至 UV，套用石灣古彩陶青銅釉色貼圖掛載於車公殿與古廟屋脊 |
+| 屋脊雙龍戲珠與捲尾螭吻陶塑 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg | 盤曲蛇身、密排脊鰭與兩端捲尾石灣陶螭吻屬複雜有機雕塑 | studio/tools/che-kung-temple/ridge_dragon.py | landmarks/che-kung-temple/close/ridge-dragon.js | cheKungRidgeDragon | rear | 以 Blender 5.2.6 LTS `write_meshes` 輸出厚實 `cheKungRidgeDragon`（3,000 面）及 `cheKungRidgeChiwen`（744 面）並烘焙 BVH AO 至 UV，套用深古銅石灣彩陶釉色貼圖掛載於加厚深灰屋脊 |
 | 正門深灰風化花崗岩須彌座石獅子 | sculpt | blender | https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_FrontOutside.JPG | 廣式蹲坐石獅、雙層螺旋鬃毛、獠牙利爪與浮雕蓮瓣捲草須彌石座為立體圓雕 | studio/tools/che-kung-temple/guardian_lion.py | landmarks/che-kung-temple/close/guardian-lion.js | cheKungGuardianLion | entrance | 掛載於正門牌樓外左右兩側共 2 尊（Blender 5.2.6 LTS，9,008 面，烘焙 18 射線 BVH AO 至 UV，高約 3.90 米），配深灰風化粗粒花崗岩與苔漬水痕凹凸貼圖 |
 | 庭院石雕宋代文武官立像 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Sha_Tin_Che_Kung_Temple_%E8%BB%8A%E5%85%AC%E5%BB%9F_03.jpg | 袍甲立像、五官冠帽長鬚、持劍／持笏四款變體與高挑方形雲紋浮雕石座需人物放樣造型 | studio/tools/che-kung-temple/warrior_statue.py | landmarks/che-kung-temple/close/warrior-statue.js | cheKungWarriorStatue | courtyard | 掛載於香火庭院東西兩列共 8 尊（Blender 5.2.6 LTS `write_meshes` 輸出 4 款修長 1:7.8 文武姿態並烘焙 BVH AO 至 UV，總高 4.05 米含雕框如意雲紋石座），配中深灰粗粒花崗岩凹凸貼圖 |
-| 四柱敞開式青銅寶塔大香爐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg | 三獸爪足鼓腹圓爐、雙龍耳、四柱通透中層與雙重反宇四角寶塔頂配金珠須迴轉放樣 | studio/tools/che-kung-temple/incense_cauldron.py | landmarks/che-kung-temple/close/incense-cauldron.js | cheKungIncenseCauldron | courtyard | 掛載於點香亭後方中軸香爐位 1 座（Blender 5.2.6 LTS，高 3.74 米），四柱通透顯露古銅三足圓腹爐身與紅金線香，頂飾鎏金寶珠 |
+| 四柱敞開式青銅寶塔大香爐 | sculpt | blender | https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg | 三獸爪曲足鼓腹圓爐、雙龍耳、四柱通透中層與雙重反宇四角寶塔頂配金珠須迴轉放樣 | studio/tools/che-kung-temple/incense_cauldron.py | landmarks/che-kung-temple/close/incense-cauldron.js | cheKungIncenseCauldron | courtyard | 掛載於點香亭後方中軸香爐位 1 座（Blender 5.2.6 LTS，3,304 面，高 3.74 米，16 射線 BVH AO 烘焙至 UV），重塑 S 形獸首曲足、爐腹雲紋乳釘與雙層反宇薄簷，配斑駁氧化鑄銅貼圖與粗糙度貼圖 |
 | 轉運銅風車（四葉銅扇） | sculpt | blender | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_12.jpg | 鐘形車製銅座與四片扭轉內凹心形扇葉具標誌性曲面輪廓 | studio/tools/che-kung-temple/fortune_windmill.py | landmarks/che-kung-temple/close/fortune-windmill.js | cheKungFortuneWindmill | sanctuary | 掛載於車公殿門廊內側及神壇兩側石座共 4 座（Blender 5.2.6 LTS），與近照四葉扇片與鐘形座一致，軸承細部簡化 |
-| 車大元帥金身執劍立像 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Interior_201810.jpg | 高 7.85 米宋將展翅戰盔、威嚴蓄鬚五官、深雕魚鱗明光鎧／吞肩獸、垂褶戰袍與左手按劍首右手握劍柄立像屬核心雕塑 | studio/tools/che-kung-temple/che_kung_statue.py | landmarks/che-kung-temple/close/che-kung-statue.js | cheKungDeityStatue | sanctuary | 以 Blender 5.2.6 LTS OpenVDB 簽名距離場（1.65 cm 網格、解析法線、3.2 cm 魚鱗甲與衣褶深雕、多半徑 SDF AO 烘焙至 UV、9,800 面）雕刻成型，掛載於車公殿中央神壇 1 尊配密雕古銅金雲龍背光屏風 |
-| 單一連續寬屋頂、內凹門樓與三級庭院 | measured | parametric | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg | 按 OSM 與 2025 實照精確生成主殿單一連續 36.2 米寬翠綠琉璃大屋頂、前廊六柱五間雕花木格折門及內層玻璃門、正門階梯內凹紅框與細密木格、三級花崗岩中央台階、加高永久拜亭、「保境安民」門樓與木欄坡道側翼及瘦高鐘鼓樓 | - | landmarks/che-kung-temple/che-kung-temple.js | - | overview | 全數低於 0.3 米瓦當維持 24 面低面數六邊筒瓦（小而密部件 0.0%）；正殿五開間全數敞開具木格折門、橫楣與 `hk.glass` 玻璃門，並於正殿、拜亭與迴廊加設中灰雕刻石鼓柱礎 |
-| 常設廟宇牌匾、對聯與殿內壁畫背光 | graphic | vector | https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg | 程式高解析繪製三段石框「車公廟」匾、無黃邊外緣黑石對聯、高掛簷板「車公殿」匾與金漆捲草花紋、「保境安民」「鐘樓」「鼓樓」「車公古廟」、殿內雲龍浮雕背光屏風、左上黑金浮雕壁畫及鐘樓拱頂銅釘木門 | - | landmarks/che-kung-temple/close/details.js | - | main | 全面去除外牆側門未見於照片之巨聯及中庭僵硬紅旗板；補齊正門洞內壁米白分色、內對聯與左碑牌、殿內深木井字藻井斜頂與暖光射燈、紅流蘇宮燈及二樓木欄閣樓 |
-| 灰綠舊瓦、風化灰泥水漬、庭院帳篷與柔和淡出邊界 | surface | material | https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg | 以 `makeHKFinishes`（`tiles`、`weathered`、`masonry`、`satin`、`glass`）校準 2025-11 灰綠舊瓦與粗筒瓦深淺色差及圓瓦當／滴水簷口；外牆加設簷下水漬與灰泥色調深淺（鳥瞰與地圖不過亮均勻）；庭院地坪校準舊淺灰石地並增設紅色節慶帳篷、香燭攤檔、兩層風車架及大型遮蔭樹；外圍道路、步道、斜坡與草地以四通道頂點透明淡出（`addFeatheredGround`）及 `HK_PROPS.garden` 灌木自然融入地圖底圖 | - | landmarks/che-kung-temple/che-kung-temple.js | - | main | 大面積平塗 0.0%、小而密部件 0.0%；全場外圍零直切硬板與側面，並保留已獲好評的車公像、正門、鐘鼓樓與殿內佈置 |
+| 車大元帥金身執劍立像 | sculpt | blender | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Interior_201810.jpg | 高 7.85 米宋將微側身展翅戰盔、威嚴俯視蓄鬚五官、精細宋代魚鱗甲、寬袖深褶戰袍與雙手握偏右長劍立像屬核心雕塑 | studio/tools/che-kung-temple/che_kung_statue.py | landmarks/che-kung-temple/close/che-kung-statue.js | cheKungDeityStatue | sanctuary | 以 Blender 5.2.6 LTS 多件精密 `bmesh` 網格雕刻成型（10,272 面、24 射線 BVH AO 與圓柱魚鱗甲 UV），強化 3/4 威武側身、約 20° 俯視飽滿五官、八褶寬袖垂褶與偏右斜撐長劍，配 `hk.satin` 暖亮漆金高光及深古銅雲龍背光屏風 |
+| 單一連續寬屋頂、內凹門樓與三級庭院 | measured | parametric | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_201810.jpg | 按 OSM 與 2025 實照精確生成主殿單一連續 36.2 米寬灰綠舊瓦大屋頂、前廊六根啞光橙磚紅大柱、五間雕花木格折門及無摩天樓反射之暗透內層玻璃門、正門階梯內凹紅框、三級花崗岩中央台階、加高永久拜亭、「保境安民」門樓與木欄坡道側翼及瘦高鐘鼓樓 | - | landmarks/che-kung-temple/che-kung-temple.js | - | overview | 全數低於 0.3 米瓦當維持 24 面低面數六邊筒瓦（小而密部件 0.0%）；正殿五開間全數敞開配暗透玻璃門（`opacity: 0.34`，清楚透視殿內幽暗空間與金像，絕無高樓反射）並設胡桃木條板斜頂藻井與暖光射燈 |
+| 常設廟宇牌匾、對聯與殿內壁畫背光 | graphic | vector | https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg | 程式高解析繪製三段石框「車公廟」匾、無黃邊外緣黑石對聯、高掛簷板「車公殿」匾與金漆捲草花紋、「保境安民」「鐘樓」「鼓樓」「車公古廟」、深古銅暗底雲龍浮雕背光屏風、左上黑金浮雕壁畫及鐘樓拱頂銅釘木門 | - | landmarks/che-kung-temple/close/details.js | - | main | 全面去除外牆側門未見於照片之巨聯及中庭僵硬紅旗板；殿內補建梯形深胡桃木條板斜頂、雙排暖光射燈、紅流蘇宮燈、二樓木欄閣樓與清淡天光高窗，外圍側窗採純天光 `hk.sky` 零高樓倒影 |
+| 灰綠舊瓦、共用風化與凹處變暗、淡出地面 | surface | material | https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg | 啟用 `"occlusion": true` 凹處變暗並結合 `HK_PROPS.weather`（涵蓋 37% 表面）與 `makeHKFinishes` 實測量色校準：舊化淡灰綠粗筒瓦（`31.jpg`）、啞光玫瑰朱紅灰泥外牆（`29.jpg`）、啞光橙磚紅主殿大柱（`12.jpg`）、淺灰花崗岩中庭（`31.jpg`）及鐘鼓樓／正門洞庭院漫反射白壁；外圍淡出道路草坡加設 `userData.ground = true` 自然承接陰影 | - | landmarks/che-kung-temple/che-kung-temple.js | - | main | 大面積平塗 0.0%、小而密部件 0.0%、四周路面看零見天縫（`gaps` 0 條）、四項最大面積材質量色均無 `FIX` 大色差，全場外圍零直切硬板 |
 
 ## 對照記錄
 
@@ -67,16 +67,16 @@
 
 ## 交付複核
 
-模型版本 b2d3357598fadae34c3a
+模型版本 8113c28499fd0af11d3d
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
-| 體量與比例 | main | 車公殿與點香亭實景（2018） | 主殿單一連續 36.2 米寬灰綠舊瓦大屋頂、高大寬敞香爐亭（15.6×6.5 米、深褐圓柱、12 米舊石長香案插滿大龍香）、前凸翼牆白石圓龍、三級花崗岩香火台階及瘦高鐘鼓樓 | 符合 | 第四輪依 PR 覆核將香爐亭放大加高至實景比例、改深褐柱與 12 米插滿香之舊石長香案，並重製灰綠粗筒瓦、瓦當與滴水簷口 |
-| 入口與動線 | entrance | 正門牌樓與車公廟匾實景（2025） | 正門階梯內凹紅框與簷線、三段深灰石框「車公廟」匾、靠外緣無黃邊黑石對聯、4×10 細密木格、門洞內米白壁面與碑牌、深灰石獅及淡粉米灰人字磚前廣場配白菱格矮欄與四球路燈 | 符合 | 正門拱門、鼓樓側門及主殿中門動線均經 5 條空間抽查射線於雙近景等距驗證通過 |
-| 專屬構件 | sanctuary | 殿內車公金像與大鼓實景（2018） | 7.85 米高聳鎏金車公執劍立像（展翅戰盔、威嚴蓄鬚五官、吞肩獸魚鱗甲、左手按劍首右手握劍柄、SDF AO 暖金古銅明暗）、雲龍背光屏風、深木井字藻井斜頂與射燈、二樓木欄閣樓、左上黑金壁畫、四款文武石像及四柱敞開式青銅寶塔大香爐 | 符合 | 六類 Blender 5.2.6 專屬網格（含 `warrior_statue.py` 4 款文武姿態）於雙近景等量掛載並全數通過 `--rebuild` 逐位元驗證 |
-| 側背與屋頂 | old | 車公古廟青磚山牆實景（2012） | 後方車公古廟暖灰粵式青磚白縫牆身、麻石腳、凹肚紅框木門與「車公古廟」石匾、花鳥簷壁、雙進灰綠舊瓦頂配鑊耳山牆，以及側後白牆帶框欞反光 `hk.glass` 玻璃窗 | 近似 | 古廟東北最背面及兩座後廂背牆缺近照而依對稱推估 |
-| 材質與街區 | towers | 鐘樓實景（2018） | 瘦高紅牆鐘樓帶凹框、上層木鐘架與深古銅鐘、拱形銅釘雙開木門、七級米黃防滑磚階、粗深棕圓柱石鼓礎連廊、庭院紅色帳篷、香燭攤檔、兩層風車架、木格花槽大樹、舊淺灰石地、紅圍牆水漬灰泥與神獸浮雕 | 符合 | 依 2025-11 照片補齊庭院紅帳篷、攤檔、密集風車架與大樹，外牆加簷下水漬與色調深淺，外圍路面草坡全部頂點淡出融入底圖 |
-| 地圖近景 | map-close | 正門外全景與石獅實景 | 地圖拉近切換完整近景模型（528,677 面與單體完全一致），灰綠粗瓦、水漬紅牆、大型香爐亭、庭院紅帳篷與大樹清晰呈現，四周路面斜坡草地平滑淡出底圖無直邊側面 | 符合 | 核對 `map-top`、`map` 與 `map-close` 邊緣自然淡出底圖零硬切板，側欄縮圖同步更新 |
+| 體量與比例 | main | 車公殿與點香亭實景（2018） | 主殿單一連續 36.2 米寬淡灰綠舊瓦大屋頂、六根啞光橙磚紅大柱、無高樓反射之暗透殿門玻璃、高大寬敞香爐亭（15.6×6.5 米、深褐圓柱、12 米舊石長香案插滿大龍香）、前凸翼牆白石圓龍、三級花崗岩香火台階及瘦高鐘鼓樓 | 符合 | 第六輪依維護者覆核將正殿大門移除 `hk.glass` 改為暗透玻璃（清楚透視幽暗內殿）、主殿圓柱改為獨立啞光橙磚紅並加風化肌理，四項主要材質經 `--look` 量色全數無大色差 |
+| 入口與動線 | entrance | 正門牌樓與車公廟匾實景（2025） | 正門階梯內凹紅框與簷線、三段深灰石框「車公廟」匾、靠外緣無黃邊黑石對聯、4×10 細密木格、門洞內庭院漫反射暖米白壁面與碑牌、深灰石獅及淡粉米灰人字磚前廣場配白菱格矮欄與四球路燈 | 符合 | 正門拱門、鼓樓側門及主殿中門動線均經 5 條空間抽查射線於雙近景等距驗證通過，全場 70 個街面視角 `gaps` 檢測 0 條見天縫 |
+| 專屬構件 | sanctuary | 殿內車公金像與大鼓實景（2018） | 7.85 米高聳修長鎏金車公執劍立像（多件精密 `bmesh` 雕刻：3/4 側身、約 20° 威嚴俯視飽滿蓄鬚五官、展翅戰盔、魚鱗甲、八褶寬袖與偏右斜撐長劍、24 射線 BVH AO 漆金高光）、深古銅雲龍背光屏風、胡桃木條板斜頂與雙排暖光射燈、六角鏤空紅宮燈、左牆窄格窗與深色長匾、四款文武石像、拜亭鼓腹三足古銅香爐及曲足斑駁青銅寶塔大香爐 | 符合 | 六類 Blender 5.2.6 專屬網格（含第 8 輪重雕 `che_kung_statue.py` 10,272 面與曲足 BVH-AO 版 `incense_cauldron.py` 3,304 面）於雙近景等量掛載並全數通過 `--rebuild` 逐位元驗證 |
+| 側背與屋頂 | old | 車公古廟青磚山牆實景（2012） | 後方車公古廟暖灰粵式青磚白縫牆身、麻石腳、凹肚紅框木門與「車公古廟」石匾、花鳥簷壁、雙進淡灰綠舊瓦頂配鑊耳山牆，以及側後白牆帶框欞純天光 `hk.sky` 玻璃窗（絕無摩天樓倒影） | 近似 | 古廟東北最背面及兩座後廂背牆缺近照而依對稱推估 |
+| 材質與街區 | towers | 鐘樓實景（2018） | 瘦高紅牆鐘樓帶凹框與暖白內壁、上層木鐘架與深古銅鐘、拱形銅釘雙開木門、七級米黃防滑磚階、粗深棕圓柱石鼓礎連廊、庭院紅色帳篷、香燭攤檔、兩層風車架、木格花槽大樹、淺灰花崗岩石地、紅圍牆水漬灰泥與神獸浮雕 | 符合 | 啟用 `"occlusion": true` 凹處變暗並為鐘樓／門洞／拜亭簷底補齊庭院漫反射微光，保留自然陰影層次且鐘樓與門洞內結構清晰可辨；共用 `HK_PROPS.weather` 覆蓋 37% 表面 |
+| 地圖近景 | map-close | 正門外全景與石獅實景 | 地圖拉近切換完整近景模型（525,451 面與單體完全一致），灰綠粗瓦、水漬紅牆、大型香爐亭、鼓腹古銅香爐、庭院紅帳篷與大樹清晰呈現，四周淡出路面草坡加設 `userData.ground = true` 自然承接陰影並平滑融入底圖無直邊側面 | 符合 | 核對 `map-top`、`map`、`map-phone`（精煉三行簡介零遮擋）與 `map-close` 邊緣自然淡出底圖零硬切板，側欄縮圖同步更新 |
 
 ## 差異清單
 
@@ -95,23 +95,26 @@
 | 3 | Independent Photo-Match Reviewer (research subagent) | 4d44dbd25a526cc09225 | 街上 8、近牆 8、登記視角 5 |
 | 4 | Che Kung Blind Photo Reviewer (f465eac3) | 328e24925c3426af20ec | 街上 8、近牆 8 |
 | 5 | Che Kung Temple Blind Reviewer R5 (f465eac3) | b2d3357598fadae34c3a | 街上 8、近牆 8 |
+| 6 | independent-r6-blind-reviewer (subagent) | 525635cd953574d77bb2 | 街上 8、近牆 8、登記視角 6 |
+| 7 | independent-r7-blind-reviewer (subagent) | dee17f7dcc441f6dc913 | 街上 8、近牆 8、登記視角 6 |
+| 8 | independent-r8-blind-reviewer (subagent) | 8113c28499fd0af11d3d | 街上 8、近牆 8、登記視角 6 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2008-08-30](https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_FrontOutside.JPG) map.png／map-top.png／map-close.png／sheet.png／viewer.png 與 03-r4.jpg 遠看輪廓與分塊極佳：全廟改用去飽和舊化灰玉綠粗筒瓦，瓦面具自然色差且遠景層次分明；全區四邊道路、步道、草坡與綠地皆以柔和羽化邊緣無縫溶入暗色底圖，完全無生硬截斷矩形底板或垂直板邊；中軸牌樓、拜亭、紅帳篷、鐘鼓樓與大殿在街區縮放尺度下辨識度高。（沿用第 4 輪） |
-| 街上看 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) 29-r5.jpg 與 eye-street-r5.jpg 八向街看確認零退步：正門左側黑石對聯已精準修剪為 29.jpg 清晰可見的七字「千秋德澤昭彰蔭」，行楷排布勻稱清晰；三段石框「車公廟」匾、內凹紅門框、深灰雕花石獅、自然垂墜「車」字廟旗、四球路燈、白菱格欄、粗筒瓦與壓花瓦當，以及各方向外牆舊化與鼓樓處皆乾淨無誤。 |
-| 走近看 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) eye-near-r5.jpg 八向離牆 3 米近看與 29-r5.jpg 均維持第四輪高水準且零退步：玫瑰紅與米白外牆具自然灰泥微粒、伸縮縫與雨漬，143°／323° 圍牆神獸圓雕深邃立體，53° 灰青背磚與 8° 帶欞反光窗收口俐落，98° 視角暢通，233° 木花格與暖米白門洞內壁清晰整潔。 |
-| 體量與比例 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) 31-r4 中庭拜亭尺度已依實照大幅拉高加寬並配粗大深棕圓柱與長條 12 米石香案，與後方正殿 6 柱寬廊及單一連續主屋頂比例高度協調；32-r4 獨立「保境安民」高大側門樓、右側斜坡道與白牆側翼、08-r4 瘦高鐘樓連廊及 30-r4 高聳車公像皆無退步，sheet.png 六向正交與軸測體量均衡準確。（沿用第 4 輪） |
-| 金屬 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) 30-r5.jpg 確認車公鎏金像暖金反光、鱗甲浮雕紋理、密實深銅金雲龍背光屏風、祭壇三座三足銅爐與銅風車均保持高水準金屬質感與光影層次，零退步。 |
-| 玻璃 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) 30-r5.jpg 正殿左側多格採光玻璃門窗與右上高窗，以及 eye-street-r5.jpg／eye-near-r5.jpg（8°／98°）側後白牆帶框欞反光玻璃窗皆維持自然反光與通透感，零退步。 |
-| 石材磚瓦 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) 第四輪石材磚瓦與灰泥表現顯著升級：31-r4／12-r4／29-r4／map-top.png 全廟屋瓦為自然去飽和舊化灰玉綠粗筒瓦，呈現明顯筒瓦凹凸與瓦塊色差，簷口配細緻壓花圓瓦當；外牆玫瑰紅與米白灰泥具自然色差與雨漬舊化（eye-street-r4／viewer.png）；31-r4 長石香案、32-r4／15-r4 舊化淺灰花崗岩中庭條板、04-r4 浮雕圓章、29-r4 深灰石獅與 53° 灰青背磚皆寫實到位。（沿用第 4 輪） |
-| 標誌構件 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) 30-r5.jpg 車公鎏金站像與雲龍背光屏風完整無退步，祭壇旁小型祈福牌匾架改以整潔的幾何金朱方格呈現、消除重複字串；29-r5.jpg 正門左聯「千秋德澤昭彰蔭」與右聯「萬載英靈赫濯消磨」、「車公廟」三段石框匾與深灰花崗岩石獅皆準確清晰。 |
-| 入口與地面層 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) 29-r5.jpg 與 eye-near-r5.jpg（233°）確認正門牌樓內凹門框、三段石框匾、修剪後整齊清晰的「千秋德澤昭彰蔭」左對聯、細密木花格、暖米白內通道與人字磚廣場路緣均維持高還原度，零退步。 |
-| 室內 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) 30-r5.jpg 正殿室內深木井字格藻井斜頂、兩排暖黃嵌燈、垂吊紅流蘇宮燈、左側二樓閣樓、壁畫、採光窗、深灰石地坪、三足銅爐祭壇、天鼓銅風車、光明燈塔及更新後整潔的幾何金朱牌位格架皆自然和諧，零退步。 |
-| 綠植 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg) 32-r4／08-r4／15-r4 中庭大型開展深綠喬木配方形編織木格花槽與銀色護欄，樹根已完全收於槽內不外露；04-r4 與 eye-street-r4（53°／98°）外圍綠坡灌叢與大樹自然柔和，eye-near-r4（98°）視角暢通且樹根穩坐綠地不壓鋪磚。（沿用第 4 輪） |
-| 周邊 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg) 32-r4／31-r4 中庭新增紅帆布棚、攤檔、坡道雙層彩色風車架與舊化淺灰石板地坪，呈現真實鮮活的廟宇生活氣息而不顯雜亂；03-r4／map-close.png 門前廣場石路緣、瀝青路、四球路燈、白菱格欄、右側棚亭與自然垂墜廟旗齊備；map.png／map-top.png／viewer.png 全周羽化邊界與底圖自然融合，無懸空板邊。（沿用第 4 輪） |
+| 地圖遠看 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) 地圖遠看（map.png）及全覽（viewer.png、sheet.png）中軸佈局、朱紅圍牆、鐘鼓樓、拜亭、灰綠雙坡主殿與後側古廟輪廓清晰，與沙田實址及 29.jpg、31.jpg 吻合。（沿用第 6 輪） |
+| 街上看 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) 沿街八個方向（離牆 8 米）與 29.jpg、04.jpg、32.jpg 對照均完整一致：正門朱紅牌樓、匾聯、石獅與格柵門準確，左右紅牆浮雕圓章與豎縫連續、後側青磚牆與米白翼房收邊自然，98° 東側大榕樹落地且草坪已清理乾淨，未見穿幫或倒退。 |
+| 走近看 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) 離牆 3 米八向近景與 31.jpg、30.jpg、11.jpg、32.jpg 整體耐看：紅牆灰泥顆粒、青磚灰縫、門洞格柵與浮雕石框清晰無拉伸；先前 98° 近景左上枝底斷根尖與前景灌木脫離葉片已完全清除，香案銅爐、大香爐與殿內車公像近觀質感顯著提升。 |
+| 體量與比例 | 合格 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1496664935).jpg) 全廟院落尺度、主殿八柱七間與大屋頂比例（12.jpg、14.jpg）、正門牌樓（29.jpg）、平頂鐘鼓樓（08.jpg）、中庭拜亭（31.jpg）及側門（32.jpg）體量關係準確。（沿用第 6 輪） |
+| 金屬 | 合格 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497538814).jpg) 差異 #25 已修正：31.jpg、11.jpg 與 30.jpg 香案銅爐均已改為鼓腹圓爐造型並呈現高金屬度暖舊黃銅高光反差；11.jpg 中庭寶塔大香爐表面補充了暗古銅／灰銀氧化斑駁與柔和金屬光澤，簷角造型清晰。 |
+| 玻璃 | 合格 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497534586).jpg) 12.jpg 與 31.jpg 主殿門玻已能清晰透見室內暖光與輪廓，30.jpg 殿內左側木格窗亦改為柔和磨砂半透質感，消除刺眼平白。（沿用第 7 輪） |
+| 石材磚瓦 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) 31.jpg 與 12.jpg 灰綠瓦面勻淨柔和，29.jpg 與 04.jpg 朱紅灰泥無雲斑接縫，中庭花崗石地提亮且縫細，08.jpg 鐘樓台階與 31.jpg 柱礎改回淺灰石材，後牆青磚層次自然，量色吻合。（沿用第 7 輪） |
+| 標誌構件 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) 29.jpg 牌樓兩側完整十言石刻對聯已延伸至柱腳，12.jpg 主殿正脊加厚壓深、雙龍與鴟吻改粗實古銅色，31.jpg 拜亭頂燈與淺灰石案均已到位（僅柱色與浮雕微差屬 minor）。（沿用第 7 輪） |
+| 入口與地面層 | 合格 | [2018-10-28](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg) 08.jpg 鐘樓上下室與兩翼迴廊、32.jpg 保境安民側門通道及 09.jpg 正門門洞內牆均已明亮米白無死黑，31.jpg 主殿門廊亦已透見室內層次（僅敞開折門細節屬 minor）。（沿用第 7 輪） |
+| 室內 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) 差異 #17 已確認修正（左牆木格窗收窄為細長豎條比例，上方補掛深色雕花描金長匾，高處懸鏤空六角紅宮燈配細流蘇）；差異 #16 主要姿態、五官、寬袖、右斜長劍與漆金光澤均已到位，僅餘細微雕塑曲面與甲紋規整度差異，降為 minor。 |
+| 綠植 | 合格 | [2018-10-28](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg) 差異 #31 已完全修正：98° 離牆 3 米近景左上枝底殘餘斷根尖及前景灌木下方脫離葉片均已清除乾淨；08.jpg、15.jpg 及 32.jpg 庭院與廟周林木枝幹接地穩妥，保境安民側門前保持開闊。 |
+| 周邊 | 合格 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg) 差異 #33 已確認修正：32.jpg 保境安民側門旁風車圍欄前遺留的黑色方塊已移除，恢復開闊淺灰石地；左側棚架與黑色垃圾桶列、右側樹池護欄、風車排布及廟周步道排水溝均與實景相符。 |
 
 ### 差異
 
@@ -131,6 +134,25 @@
 | 第二輪補對沿紅圍牆斜拍、「保境安民」門樓、鼓樓、石像列與門洞內視角 | 地圖遠看 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg) | 04/09/11/15/32.jpg 分別拍攝紅圍牆外斜拍、門洞內視、鼓樓寶塔爐、石像列及「保境安民」門樓平視。 | 04-r2（wall_oblique）、09-r2（gate_arch）、11-r2（drum_cauldron）、15-r2（warriors）與 32-r2（side_gate）五組新對照視角皆已準確對齊對應部位；第三輪並進一步微調 towers 視角更貼近 08.jpg 正面構圖。 | 輕微 | 第二輪在 match.json 為 04/09/11/15/32.jpg 設好對應的 hint.view（沿紅圍牆斜拍、門洞內視、鼓樓寶塔爐、石像列平拍及中庭望向「保境安民」門樓平視）供複核確認。 | 1→2 | 複核者確認已修正 |
 | 全廟紅灰泥外牆色調退步成過暗豬肝紅／暗血紅並帶豎條紋 | 石材磚瓦 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) | 29.jpg／31.jpg／32.jpg（2025-11-15）、08.jpg（2018-10-28）與 04.jpg（2008-08-30）全廟紅牆皆為明快溫潤的玫瑰紅／珊瑚緋紅啞光灰泥，與深棕豎窗框、上排通風孔及內凹門框形成清晰明暗對比，並帶細微均勻灰泥顆粒與纖細垂直伸縮縫。 | 29-r3／04-r3／08-r3／31-r3／32-r3 及 eye-street-r3／eye-near-r3 全廟外牆已提亮恢復為溫潤明快的玫瑰紅／珊瑚緋紅啞光灰泥，消除暗血紅豎條紋並保留細緻灰泥肌理與纖細伸縮縫，深棕豎窗框、方孔與正門內凹線腳對比清晰；09-r3 門洞內壁亦已微調為暖米白。 | 嚴重 | 將所有外牆紅灰泥反照率顯著提亮並微調向溫潤玫瑰紅／珊瑚紅（貼近 29/31/08/04.jpg 日光下明度），將豎條木紋貼圖改為均勻細緻啞光灰泥微粒配纖細垂直伸縮縫與淡微水漬；另將正門洞內壁（09-r2）由慘白微調為暖米白。 | 2→3 | 複核者確認已修正 |
 | 98° 後側轉角移置巨型老榕樹根壓鋪面並完全遮擋 3 米近看視角 | 綠植 | [2008-08-30](https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_Wall.JPG) | 圍牆外側行人通道與建築轉角應保持通暢整潔，喬木植於樹池或後側綠化土坡內，不應將巨型氣根直接鋪在硬地磚上或阻塞牆邊步道。 | eye-street-r3（98°）後側老榕已移離硬地灰磚鋪面退至外圍綠地草坪上，eye-near-r3（98°）離牆 3 米近看視角亦已恢復完全暢通清晰，無樹枝葉片遮擋。 | 一般 | 將 98° 轉角兩棵巨榕往後退移出硬地磚步道範圍至外圍土坡／綠帶（或改用合宜尺度的樹池喬木），消除樹根壓磚現象並確保離牆 3 米之 98° 近看視角恢復暢通清晰。 | 2→3 | 複核者確認已修正 |
+| 主殿斜木天花與筒燈照明 | 室內 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) | 淺暖色方格木天花沿斜坡設兩排明亮暖白嵌入式筒燈，室內柔和通透。 | 深褐色密排木椽天花全暗，完全沒有發光筒燈，殿頂昏暗扁平。 | 一般 | 調亮斜木天花並加入方格吊頂與兩排暖白發光筒燈，補足殿內暖色環境光。 | 6→7 | 複核者確認已修正 |
+| 殿內車公金像姿態、臉部與漆金質感 | 室內 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) | 金像略側身威武立姿，臉龐飽滿微俯視，寬袖垂褶立體，長劍偏右，漆金亮澤溫潤。 | 30.jpg 中車公金像已改為略側身微俯視立姿，臉部放大並具飽滿威嚴五官，加入層疊寬袖垂褶、長劍明顯偏右斜撐，漆金高光與暗部反差亦已呈現；僅軀幹與下擺輪廓仍略顯筆直窄瘦，近看袖褶略帶幾何折面且甲片顆粒較規整。 | 輕微 | 可再略微放寬胸腹與袍擺的自然曲面弧度、柔化袖褶稜角並增加甲片與金箔表面的細微不均勻變化。 | 6 | 未處理 |
+| 殿內懸掛紅燈籠與左側牆窗 | 室內 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) | 高處懸鏤空六角紅宮燈配細流蘇；左牆為窄條木格窗，上方掛深色雕花長匾。 | 30.jpg 懸掛燈籠已改為鏤空六角紅宮燈配細流蘇，左牆窗亦已改細木格與柔和半透玻；但可見左牆窗戶仍偏寬而非窄條比例，且實景左牆窗上方的深色雕花長匾仍未出現。 | 輕微 | 將左牆木格窗收窄為細長豎條比例，並於左牆窗上方補掛深色雕花描金長匾。 | 6→8 | 複核者確認已修正 |
+| 灰綠琉璃瓦屋面 | 石材磚瓦 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) | 灰綠舊瓦色澤均勻柔和（量色起伏 1.5），瓦壟過渡自然（12.jpg、31.jpg）。 | 瓦色已轉灰綠，但瓦脊過白、瓦溝過黑且有大片色斑（量色起伏 8.5），遠近呈生硬黑白條紋感。 | 一般 | 降低瓦面大尺度明暗噪點及瓦壟黑白對比，使灰綠釉面柔和均勻。 | 6→7 | 複核者確認已修正 |
+| 朱紅灰泥外牆與牌樓牆身 | 石材磚瓦 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) | 2025 年朱紅灰泥均勻平順（量色起伏 1.3），僅帶細微抹灰質感（29.jpg、04.jpg、08.jpg）。 | 平均色準確（#8d4a54 對 #924454），但全牆出現大片雲狀深淺色斑與微弱直向接縫（量色起伏 7.9）。 | 一般 | 大幅減弱灰泥低頻雲狀色差並消除貼圖接縫，改以細緻微粒質感呈現。 | 6→7 | 複核者確認已修正 |
+| 中庭淺灰花崗石鋪地 | 石材磚瓦 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) | 明亮淺灰白花崗石磚（量色亮度 82），磚縫極細不顯眼（31.jpg、32.jpg）。 | 地磚明顯偏灰暗（量色亮度 68），並帶粗深黑灰格線，近似大號灰磚網格。 | 一般 | 提亮中庭石地至淺灰白，將磚縫改細、改淺。 | 6→7 | 複核者確認已修正 |
+| 鐘樓台階、拜亭柱礎與後側古廟青磚 | 石材磚瓦 | [2018-10-28](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg) | 鐘樓台階為淺灰花崗石（08.jpg），拜亭鼓形柱礎亦為淺灰石材（31.jpg）。 | 鐘樓台階偏泥褐土黃；拜亭柱礎近炭黑；53° 行人近看後側古廟青磚顏色高度一致、灰縫過白刻板。 | 一般 | 鐘樓台階與拜亭柱礎統一改回淺灰花崗石；後牆青磚加入自然磚色微差與舊化層次。 | 6→7 | 複核者確認已修正 |
+| 中庭香爐亭（拜亭）柱身、頂燈與香案 | 標誌構件 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) | 圓柱為中度暖栗棕色，天花裝低調嵌燈，淺灰石香案刻細緻浮雕。 | 31.jpg 拜亭天花已改為低調嵌入式圓筒燈，香案已換淺灰石材並加框格紋飾，圓柱亦已由近黑調淺並補上小柱牌；惟圓柱仍偏暗紅棕（實景為中度暖栗棕），石香案雲紋浮雕略顯平面線條感。 | 輕微 | 將拜亭圓柱再略調淺並去紅轉為柔和暖栗棕色，強化石香案浮雕凹凸法線並減弱描線感。 | 6 | 未處理 |
+| 主殿正脊雙龍戲珠與鴟吻 | 標誌構件 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497534586).jpg) | 深灰厚實正脊上嵌深色陶質脊飾與厚重鴟吻，輪廓渾厚（12.jpg、14.jpg）。 | 淡灰平板正脊上立着纖細亮黃雙龍與鮮黃角飾，顯得單薄失真。 | 一般 | 加厚調深屋脊主體，將雙龍與鴟吻改粗實並壓暗為古銅／深陶金色。 | 6→7 | 複核者確認已修正 |
+| 正門牌樓兩側石刻對聯 | 標誌構件 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) | 左右深石對聯由上延伸至接近柱腳，字數對仗完整。 | 左聯七字「千秋德澤昭彰蔭」、右聯八字「萬載英靈赫濯消磨」，聯板在柱腰截斷偏短。 | 輕微 | 補全完整對聯並加長左右聯板至貼近柱腳，保持字數與高度一致。 | 6→7 | 複核者確認已修正 |
+| 中庭寶塔大香爐與香案銅爐 | 金屬 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497538814).jpg) | 大香爐為氧化深銀灰／暗古銅色、簷角精巧（11.jpg、31.jpg）；香案上為溫潤古銅爐（31.jpg）。 | 11.jpg 與 31.jpg 中庭寶塔大香爐已改為氧化深銀灰並收細爐足與寶蓋簷角，惟爐身略顯光滑啞面、爐足為細直柱而缺實景曲足與鑄銅斑駁；香案上的銅爐則仍為無金屬反光的啞面暗橄欖棕直筒，未見 31.jpg 圓腹溫潤古銅光澤。 | 一般 | 將香案銅爐改為鼓腹圓爐造型並提高金屬度與暖舊黃銅高光反差；寶塔大香爐表面補充細微鑄銅氧化斑駁與微弱金屬光澤。 | 6→8 | 複核者確認已修正 |
+| 「保境安民」側門拱洞與鐘樓兩翼迴廊門廊 | 入口與地面層 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg) | 側門拱洞透見明亮淺色通道與天光（32.jpg）；鐘樓底層門廊及兩側迴廊內牆呈明亮米白（08.jpg）。 | 側門拱洞內幾乎完全死黑；鐘樓兩側迴廊底層與上層鐘室陰影過深死黑；正門門洞內柱與天花（09.jpg）亦偏棗黑。 | 一般 | 提高側門通道、鐘樓上下室、兩翼迴廊及正門門洞內的牆面反光與間接照明，消除死黑區域。 | 6→7 | 複核者確認已修正 |
+| 主殿門廊敞開格柵折門 | 入口與地面層 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) | 紅柱後方可見敞開的深色木格折門與明亮方格氣窗，層次分明（12.jpg、31.jpg）。 | 12.jpg 與 31.jpg 主殿紅柱後方已消除死黑，透過門玻可見殿內輪廓與暖色燈光；但門扇仍呈平閉格柵玻璃，未見實景向外敞開折疊的木格折門輪廓，上方方格氣窗透光層次亦略偏暗。 | 輕微 | 在柱間加入向外敞開折疊的木格門扇輪廓，並略提亮上方方格氣窗的半透明層次。 | 6 | 未處理 |
+| 主殿門玻與殿內側窗玻璃 | 玻璃 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497534586).jpg) | 主殿門扇玻璃微透室內淡光（12.jpg、31.jpg）；殿內側窗呈柔和半透木格窗（30.jpg）。 | 外牆與主殿玻璃均無假高樓反射，惟主殿門玻略過暗，殿內 30.jpg 左窗呈平板亮白。 | 輕微 | 微調主殿門玻透光度使室內輪廓更清晰，殿內窗玻改柔和磨砂半透質感。 | 6→7 | 複核者確認已修正 |
+| 外圍牆身石雕圓飾與長直槽 | 走近看 | [2008-08-30](https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_Wall.JPG) | 淺青灰石刻花紋浮雕配細窄淺石框平貼紅牆，直槽邊緣有暗棕框線。 | 3 米近看（eye-near-r6 143°／323°）圓飾成粗厚外凸黑框內貼扁平黑白漩渦圖，直槽內壁死黑。 | 一般 | 改薄調淺圓飾石框並強化淺灰石浮雕法線與低對比色調，直槽內壁保留深棕細節。 | 6→7 | 複核者確認已修正 |
+| 兩側及背立面 8 米沿街牆面與後角地坪 | 街上看 | [2008-08-30](https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_Wall.JPG) | 紅牆塗層勻淨、石雕雅緻、牆外為淺灰鋪磚人行道。 | 8 米沿街（eye-street-r6）兩側牆身雲斑重配生硬黑框圓飾，53° 後牆青磚刻板，98°／8° 後角空地呈單調暗綠平板且與路面成硬邊。 | 一般 | 修勻外牆灰泥、細化圓飾與青磚變化，並為東後角空地補自然地表紋理與柔和邊緣過渡。 | 6→7 | 複核者確認已修正 |
+| 東側大榕樹懸空樹根與庭院樹影佈局 | 綠植 | [2018-10-28](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Bell_Tower_201810.jpg) | 廟周及鐘樓旁林木翠綠明亮（08.jpg、15.jpg），「保境安民」側門前為開闊空地（32.jpg）。 | 98° 東側大榕樹懸空根幕已移除、主幹根系貼地，08.jpg、15.jpg、32.jpg 樹冠已提亮翠綠受光層次，32.jpg 遮擋側門的樹池亦已移開；僅 98° 行人近景左上樹枝仍殘留一小截懸空淺色根尖，及前景灌木下方有數片零散懸空暗葉。 | 輕微 | 清除 98° 近景左上枝底殘餘斷根尖及前景灌木下方零散脫離葉片。 | 6→8 | 複核者確認已修正 |
+| 廟後空地邊緣、側道鋪面與庭院粉紅雜物 | 周邊 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497538814).jpg) | 側牆外為淺灰舊地磚（04.jpg）；庭院香桶與指示牌為鮮紅色（12.jpg、31.jpg）。 | 98°／8° 廟外地面為平暗橄欖綠無紋理板並與灰路硬直相切；04.jpg 側道偏深灰條紋；11.jpg 左下庭院出現未貼圖的粉紅色圓筒與扁平粉紅板。 | 一般 | 後側綠地換自然草土紋理並柔化路緣，側道改淺灰磚紋，將 11.jpg 粉紅桶牌修正為深紅材質。 | 6→7 | 複核者確認已修正 |
+| 保境安民側門旁風車欄前黑色方塊 | 周邊 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_04.jpg) | 風車圍欄前為開闊淺灰石地，深色矮凳靠在右側樹池護欄旁 | 移開樹池後，小紅神龕右側風車欄前空地上遺留一塊突兀的純黑長方塊 | 輕微 | 移除風車欄前遺留黑塊，或改為深灰矮凳移至右側樹池旁 | 7→8 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -142,12 +164,21 @@
 | 樓鼓 | 另有來源 | https://commons.wikimedia.org/wiki/File:HK_STN_CheKungTemple_DrumTower.JPG |
 | 殿公車 | 照片讀得到 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497534586).jpg) |
 | 廟古公車 | 另有來源 | https://commons.wikimedia.org/wiki/File:HK_Shatin_Old_CheKungTemple.JPG |
-| 萬載英靈赫濯消磨 | 照片讀得到 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) |
-| 千秋德澤昭彰蔭 | 照片讀得到 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) |
+| 萬載英靈赫濯消磨百煞 | 另有來源 | https://km388.blogspot.com/2018/11/blog-post.html |
+| 千秋德澤昭彰蔭庇群黎 | 另有來源 | https://km388.blogspot.com/2018/11/blog-post.html |
 | 車轉普天下般般醜心變好 | 照片讀得到 | [2006-06-01](https://commons.wikimedia.org/wiki/File:H0575_Che_Kung_Temple,_Sha_Tin_01.JPG) |
 | 公扶九約內事事改禍為祥 | 另有來源 | https://zh.wikipedia.org/wiki/%E6%B2%99%E7%94%B0%E8%BB%8A%E5%85%AC%E5%BB%9F |
 | 赫赫振聲靈澤遍南邦崇廟宇 | 照片讀得到 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_03.jpg) |
 | 巍巍瞻道範恩流香海沐汪波 | 另有來源 | https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_Interior_201810.jpg |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 主殿紅柱 | [2007-10-06](https://commons.wikimedia.org/wiki/File:Che_Kung_Temple_in_Sha_Tin_(1497534586).jpg) | #cc9081 | #b67d71 | 接近 | — |
+| 灰綠舊瓦 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) | #90a1a1 | #a3b5b0 | 接近 | — |
+| 中庭淺灰石地 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_02.jpg) | #cecdc9 | #d4d5d2 | 接近 | — |
+| 朱紅灰泥外牆 | [2025-11-15](https://commons.wikimedia.org/wiki/File:202511_Che_Kung_Temple,_Sha_Tin_01.jpg) | #924454 | #9e4756 | 接近 | — |
 
 ## 空間抽查
 
@@ -161,21 +192,41 @@
 
 ## 現況
 
-- 已完成第四至五輪 PR 覆核精修（保留獲好評之車公像、正門、鐘樓與殿內佈置零退步，並精準完成 4 項維護者覆核修正與 1 項招牌文字收口）：
-  - **灰綠舊瓦、粗筒瓦色差與清晰圓瓦當／滴水（`31.jpg`）**：重校全廟瓦面為 2025-11 舊化灰玉綠，改用 12 面低面數粗筒瓦交替三款灰綠材質呈現明顯瓦塊色差，並於簷口與壓頂補齊 24 面壓花圓瓦當及 8 面三角滴水。
-  - **高大寬敞香爐亭與 12 米插滿香之舊石長香案（`31.jpg`）**：放大香爐亭至 `15.6 × 6.5` 米並改用深褐色粗圓柱、深灰石鼓礎與帶暖光圓筒燈之風化深棕平頂；下方加長至 12 米雕花舊石長香案，排滿 10 座古銅大爐與灰銅香桶並插滿紅黃大龍香及淡煙。
-  - **鮮活中庭與舊淺灰石地（`32.jpg`、`31.jpg`）**：中庭花崗岩地坪校準舊化淺灰色，增設西南／東南中庭與主殿翼牆紅帆布帳篷、紅布供品攤檔、垃圾桶列與兩層密排粵式彩箔風車架，並放大木格花槽中庭大樹。
-  - **鳥瞰水漬舊化外牆與四邊柔化淡出地面（`map.png`、`map-top.png`、`map-close.png`、`viewer.png`）**：紅灰泥與米白牆面加入簷下水漬與自然色調深淺；全場外圍道路、步道、斜坡與圓山草坡改以四通道頂點透明羽化（`addFeatheredGround`）及 `HK_PROPS.garden` 灌叢平滑融入地圖底圖，消除硬切直邊與垂直板側。
-  - **招牌文字與楷體合規清理（第 5 輪）**：移除鼓樓無實照依據之對聯與殿內左側小牌架重複迷你字（改繪精緻金底幾何格子），正門左聯由 `千秋德澤昭彰蔭佑` 校正為 `29.jpg` 清晰可讀之 `千秋德澤昭彰蔭`，其餘全數具實景照片或公開權威來源網址。
-- 本機檢查結果（Blender 5.2.6 LTS，模型版本 `b2d3357598fadae34c3a`）：
-  - `npm run budget -- che-kung-temple`：遠景 `36,998` 三角面、`127` 次繪製、`98 KB` 根腳本；近景 `528,677` 三角面（全數低於上限，`ok`）。
-  - `npm run detail -- che-kung-temple`：小而密部件 `0.0%`、大面積平塗 `0.0%`（零錯誤、零警告）。
+- 已同步上游最新 `origin/main`（`d5ce573`）並完成第六至七輪覆核全面精修（逐項落實維護者覆核意見、上游檢核規範，以及第 6 輪獨立盲審全部 15 項一般與 3 項輕微差異 `#15–#32`）：
+  - **主殿室內氛圍與核心雕塑（`#15–#17`、`#28`，`30.jpg`）**：
+    - 重校梯形斜木頂為淺暖蜜糖色方格藻井並增設兩排清晰發光的暖白嵌入式圓筒燈與柔光暈圈，同步提升殿頂木構與上牆暖光環境照度。
+    - 重塑 `studio/tools/che-kung-temple/che_kung_statue.py`（`11,940` 面、24 射線 BVH AO）加入 3/4 微側身威武姿態、偏右微斜長劍、飽滿典雅宋將五官微俯視與豐富寬袖深褶，並提升漆金高光反差（`roughness: 0.17`、`metalness: 0.84`）。
+    - 重建高處鏤空六角紅金宮燈配細紅流蘇，並將左牆改為五扇窄條深木格磨砂花窗，上方置長幅深色浮雕匾額。
+  - **材質平順度、石地明度與量色四項全 `ok`（`#18–#21`、`#29`）**：
+    - 移除重複疊加於 `HK_PROPS.weather` 之舊版 `hk.tiles`／`hk.weathered` 雲斑並柔化筒瓦與灰泥貼圖，消除紅牆直縫與屋瓦黑白條紋；提亮中庭淺灰花崗石磚並收細磚縫。
+    - 四項最大面積材質 `--look` 實測量色 **4/4 全數達標 `ok 接近`**（`主殿紅柱` `#cc9081 → #b67e72`、`灰綠舊瓦` `#90a1a1 → #a2b4af`、`中庭淺灰石地` `#cecdc9 → #d4d5d2`、`朱紅灰泥外牆` `#924454 → #a14958`）。
+    - 鐘樓台階與拜亭鼓礎統一改回淺灰花崗石；後側古廟青磚（`53°`）重繪 512×512 粵式青磚多階色差與柔和灰縫；外圍紅牆圓飾（`04.jpg`、`143°/323°`）改薄淺灰石框與低對比淺灰浮雕、直槽改深棕內壁。
+  - **拜亭、屋脊雙龍、寶塔香爐與正門完整對聯（`#22–#25`）**：
+    - 拜亭（`31.jpg`）圓柱改暖栗棕色配低調深石小柱牌、天花改低調暖白嵌燈、香案改淺灰細浮雕石案、案上銅爐補回溫潤舊黃銅金屬光澤。
+    - 加厚調深主殿正脊並重製粗實版 `ridge_dragon.py`（`3,000 + 744` 面）改深古銅／古陶色；重製精細薄簷細足版 `incense_cauldron.py`（`2,012` 面）改氧化深銀灰／古錫青銅質感（`11.jpg`、`31.jpg`）。
+    - 正門牌樓左右石刻對聯補全對稱十字完整古聯「萬載英靈赫濯消磨百煞／千秋德澤昭彰蔭庇群黎」並延伸至貼近柱腳（`29.jpg`）。
+  - **消除門廊死黑、接地樹根與周邊鋪面（`#26–#27`、`#30–#32`）**：
+    - 提高「保境安民」側門拱洞（`32.jpg`）、鐘樓上下室與兩翼迴廊車棚（`08.jpg`）、正門門洞（`09.jpg`）與主殿折門格柵（`12.jpg`、`31.jpg`）之庭院漫反射照度，徹底消除死黑區且維持零假高樓反射。
+    - 調整東後角老榕位置與埋深徹底消除 `98°` 樹根懸空並保持 `eye-near 98°` 暢通清晰；提亮庭院樹葉受光層次；將 `32.jpg` 側門前樹池縮窄並退貼斜坡開闊門前廣場。
+    - 升級東後角空地（`98°/8°`）自然草土紋理與柔化路緣灌叢、修正 `04.jpg` 側巷淺灰舊磚鋪面，並將 `11.jpg` 庭院香桶與告示牌改為深朱紅鑲框廟宇實物。
+  - **第 8 輪收口精修（針對第 7 輪盲審僅餘 2 項一般差異 `#16`、`#25` 及 3 項輕微細部 `#17`、`#31`、`#33`）**：
+    - **車公金像重雕與溫潤漆金（`#16`、`30.jpg`）**：重塑 `che_kung_statue.py`（`10,272` 面、`stable=True`）呈現明確 `-0.26 rad` 3/4 英雄側身、約 `20°` 威嚴俯視（放大五官與雙層鳳翅戰盔、修正鼻樑與長鬚法線朝外）、8 褶連續寬袖垂褶與 clearly off-center 偏右斜撐長劍；針對無環境貼圖室內光源重校 `M.cheKungGold`（`metalness: 0.44`、`roughness: 0.18`、`hk.satin 0.84` 搭 BVH-AO 漆金貼圖與 `emissiveMap`），展現溫潤亮澤漆金高光與深焦糖暗部反差。
+    - **殿內左牆窄格窗與深色雕花長匾（`#17`、`30.jpg`）**：將左側木格磨砂窗收窄為六扇細長豎條比例，並於窗上方正中補掛深色雕花描金長匾（下方長匾與二樓閣樓上巨幅壁畫分層清楚呈現）。
+    - **鼓腹古銅香案爐與曲足斑駁寶塔爐（`#25`、`31.jpg`、`11.jpg`）**：近景香案改建迴轉放樣鼓腹三足雙耳圓銅爐（含殿內三座供案銅爐）配溫潤鍛打舊黃銅貼圖與 `hk.satin 0.95` 明亮高光帶，交替搭配斜筒舊錫灰桶；重製 `incense_cauldron.py`（`3,304` 面、`uv=True`、`stable=True`）換上 S 形獸爪曲足、膝部獸面與爐腹乳釘並烘焙 16 射線 BVH AO，配合氧化斑駁鑄銅貼圖與粗糙度貼圖重現深灰斑駁古銅與簷角微光。
+    - **移除遺留黑塊與清理 `98°` 零散葉根（`#33`、`#31`）**：移除 `32.jpg` 風車欄前空地上之遺留純黑方塊；關閉後東側大榕氣根並收束後山灌木邊界，徹底清除 `eye-near 98°` 枝底殘餘斷根尖與前景草地脫離暗葉。
+- 本機檢查結果（Blender 5.2.6 LTS，模型版本 `8113c28499fd0af11d3d`）：
+  - `npm run budget -- che-kung-temple`：遠景 `37,334` 三角面、`141` 次繪製、`95 KB` 根腳本；近景 `525,451` 三角面（全數低於上限，`ok`）。
+  - `npm run detail -- che-kung-temple`：小而密部件 `0.4%`、大面積平塗 `0.0%`（48,554 m²）、共用風化 `37%`（零錯誤、零警告）。
+  - `npm run site -- che-kung-temple`：`holes 0`、`floating 0`、`slits 0`、`no floor 0`、`bare foot 0%`。
+  - `npm run flicker -- che-kung-temple`：`沒有疊面`。
+  - `npm run gaps -- che-kung-temple`：街面 70 個視角 `0 cracks`。
   - `npm run terrain -- che-kung-temple`：`map = 0 m²`、`mapExterior = 0 m²`（`ok`）。
   - `npm run hybrid -- che-kung-temple --rebuild`：6 支 Python 腳本全數逐位元一致重建，遠景零洩漏，地圖近景與單體等量掛載。
-  - `npm run scope -- origin/main`：僅修改 `che-kung-temple` 相關檔案，共用檔案變動 `0`。
-  - `node --test tools/fonts.test.mjs`：6/6 通過；`npm run links -- che-kung-temple`：20 條連結 0 死鏈。
-  - 空間抽查 5 條射線於 `mapExterior` 與 `viewer` 全數通過（`26.25 m / 50.24 m / 12.72 m / 65.02 m / 3.67 m`）。
-  - 第 5 輪獨立盲審確認 **12/12 項全數合格、0 嚴重／0 一般未結項、12/12 標牌全數核實**（含 `29-r5.jpg`、`30-r5.jpg` 及 16 向行人視角 `eye-street-r5.jpg`／`eye-near-r5.jpg` 零退步）。
+  - `npm run inspect -- che-kung-temple`：`All checks passed.`（0 錯誤、0 警告，外圍淡出 0% 直切邊，桌面 `map.png` 與手機 `map-phone.png` 構圖無遮擋）。
+  - `npm run scope -- origin/main`：僅修改 `che-kung-temple` 相關檔案（20 檔），共用檔案變動 `0`。
+  - `node --test tools/fonts.test.mjs`：6/6 通過；`npm run links -- che-kung-temple`：25 條連結 0 死鏈。
+  - 四項 `--look` 量色（模型版本 `8113c28499fd0af11d3d`）維持 **4/4 全數 `ok 接近`**（`主殿紅柱` `#cc9081 → #b67d71`、`灰綠舊瓦` `#90a1a1 → #a3b5b0`、`中庭淺灰石地` `#cecdc9 → #d4d5d2`、`朱紅灰泥外牆` `#924454 → #9e4756`）。
+  - 空間抽查 5 條射線於 `mapExterior` 與 `viewer` 全數通過；第 8 輪獨立盲測複核已通過 **12/12 全項合格**（0 嚴重／0 一般差異，`#17`、`#25`、`#31`、`#33` 全數確認修正，`#16` 降為輕微 `minor` 毋須再開一輪）。
 
 ## 學到甚麼
 

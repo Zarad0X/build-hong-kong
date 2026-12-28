@@ -14,7 +14,8 @@ from pathlib import Path
 import math
 import bpy
 import bmesh
-from mathutils import Vector
+from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from export_mesh import write_mesh
@@ -129,40 +130,60 @@ def add_pagoda_eave_roof(z_base, r_outer, r_inner, rise, upturn, sides=4, thickn
         add_sweep(pts, [0.026, 0.022, 0.020], [0.026, 0.022, 0.020], segs=6)
 
 
-# 1. Three stout carved beast-claw tripod legs resting directly on courtyard granite (11.jpg, Z = 0.00 .. 0.85 m)
+# 1. Three graceful curved cabriole S-curve beast-claw tripod legs with sculpted lion-mask knees (11.jpg, Z = 0.00 .. 0.85 m)
+def add_boss(pos, radii, segs=8, rings=5):
+    m = Matrix.Translation(Vector(pos)) @ Matrix.Diagonal((*radii, 1.0))
+    ret = bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=1.0)
+    for v in ret["verts"]:
+        v.co = m @ v.co
+
 for k in range(3):
     ang = k * 2.0 * math.pi / 3.0 + math.pi / 6.0
     ca, sa = math.cos(ang), math.sin(ang)
+    # Cabriole S-curve: broad beast paw planted at r=0.66 -> pinched curved ankle r=0.55 -> bold bulging lion-knee r=0.75 -> tucked into belly r=0.50!
     add_sweep(
         [
-            (0.62 * ca, 0.62 * sa, 0.00),
-            (0.64 * ca, 0.64 * sa, 0.14),
-            (0.56 * ca, 0.56 * sa, 0.38),
-            (0.58 * ca, 0.58 * sa, 0.64),
-            (0.50 * ca, 0.50 * sa, 0.82),
+            (0.66 * ca, 0.66 * sa, 0.00),
+            (0.64 * ca, 0.64 * sa, 0.11),
+            (0.55 * ca, 0.55 * sa, 0.25),
+            (0.66 * ca, 0.66 * sa, 0.42),
+            (0.74 * ca, 0.74 * sa, 0.56),
+            (0.62 * ca, 0.62 * sa, 0.72),
+            (0.49 * ca, 0.49 * sa, 0.84),
         ],
-        [0.145, 0.115, 0.105, 0.135, 0.120],
-        [0.145, 0.115, 0.105, 0.135, 0.120],
-        segs=8,
+        [0.132, 0.106, 0.082, 0.104, 0.134, 0.116, 0.098],
+        [0.128, 0.102, 0.080, 0.102, 0.130, 0.112, 0.095],
+        segs=10,
     )
+    # Sculpted beast-mask knee relief boss & flared claw toe pads (11.jpg!)
+    add_boss((0.77 * ca, 0.77 * sa, 0.56), (0.115, 0.115, 0.105), segs=10, rings=6)
+    add_boss((0.69 * ca, 0.69 * sa, 0.065), (0.135, 0.135, 0.065), segs=8, rings=5)
 
-# 2. Wide, round-bellied antique bronze cauldron basin with relief bands & rolled lip (Z = 0.56 .. 1.48 m)
+# 2. Wide, round-bellied cast-bronze cauldron basin with raised relief bands & rolled lip (Z = 0.56 .. 1.48 m)
 add_lathe(
     [
         (0.28, 0.56),
-        (0.64, 0.64),
-        (0.84, 0.84),
-        (0.90, 1.02),
-        (0.86, 1.18),
-        (0.74, 1.30),
-        (0.66, 1.38),
-        (0.76, 1.44),
-        (0.74, 1.48),
+        (0.65, 0.64),
+        (0.86, 0.84),
+        (0.92, 0.96),
+        (0.95, 1.00),
+        (0.92, 1.04),
+        (0.89, 1.18),
+        (0.91, 1.22),
+        (0.84, 1.26),
+        (0.72, 1.32),
+        (0.67, 1.38),
+        (0.79, 1.44),
+        (0.77, 1.48),
         (0.58, 1.48),
         (0.54, 1.32),
     ],
-    segs=22,
+    segs=24,
 )
+# Raised decorative cast-bronze cloud/dragon bosses around belly (11.jpg!)
+for k in range(6):
+    ang = k * math.pi / 3.0
+    add_boss((0.91 * math.cos(ang), 0.91 * math.sin(ang), 1.05), (0.09, 0.09, 0.075), segs=8, rings=5)
 
 # 3. Bold twin arched S-scroll dragon-ear handles flanking the belly (Z = 0.96 .. 1.76 m)
 for s in (-1.0, 1.0):
@@ -184,11 +205,11 @@ for s in (-1.0, 1.0):
 #    Z = 1.44 .. 2.42 m
 for k in range(4):
     ang = math.pi / 4.0 + k * math.pi / 2.0
-    cx, cy = 0.64 * math.cos(ang), 0.64 * math.sin(ang)
+    cx, cy = 0.62 * math.cos(ang), 0.62 * math.sin(ang)
     add_sweep(
         [(cx, cy, 1.44), (cx, cy, 2.44)],
-        [0.036, 0.032],
-        [0.036, 0.032],
+        [0.028, 0.025],
+        [0.028, 0.025],
         segs=6,
     )
 #    Thin openwork top eaves beam ring connecting the 4 corner posts
@@ -196,21 +217,21 @@ for k in range(4):
     a0 = math.pi / 4.0 + k * math.pi / 2.0
     a1 = math.pi / 4.0 + (k + 1) * math.pi / 2.0
     add_sweep(
-        [(0.64 * math.cos(a0), 0.64 * math.sin(a0), 2.38), (0.64 * math.cos(a1), 0.64 * math.sin(a1), 2.38)],
-        [0.028, 0.028],
-        [0.034, 0.034],
+        [(0.62 * math.cos(a0), 0.62 * math.sin(a0), 2.38), (0.62 * math.cos(a1), 0.62 * math.sin(a1), 2.38)],
+        [0.022, 0.022],
+        [0.026, 0.026],
         segs=4,
     )
 
-# 5. Lower soaring upturned 4-sided bronze pagoda canopy roof (Z = 2.38 .. 2.78 m)
-add_pagoda_eave_roof(z_base=2.38, r_outer=1.22, r_inner=0.46, rise=0.38, upturn=0.18, sides=4, thickness=0.042)
+# 5. Lower delicate thin upturned 4-sided bronze pagoda canopy roof (Z = 2.38 .. 2.78 m)
+add_pagoda_eave_roof(z_base=2.38, r_outer=1.24, r_inner=0.44, rise=0.38, upturn=0.22, sides=4, thickness=0.026)
 
-# 6. Open-sided upper clerestory posts & second-tier upturned bronze pagoda canopy roof (Z = 2.74 .. 3.30 m)
+# 6. Open-sided upper clerestory posts & second-tier thin upturned bronze pagoda canopy roof (Z = 2.74 .. 3.30 m)
 for k in range(4):
     ang = math.pi / 4.0 + k * math.pi / 2.0
-    cx, cy = 0.40 * math.cos(ang), 0.40 * math.sin(ang)
-    add_sweep([(cx, cy, 2.74), (cx, cy, 3.00)], [0.026, 0.024], [0.026, 0.024], segs=6)
-add_pagoda_eave_roof(z_base=2.96, r_outer=0.78, r_inner=0.18, rise=0.34, upturn=0.14, sides=4, thickness=0.036)
+    cx, cy = 0.38 * math.cos(ang), 0.38 * math.sin(ang)
+    add_sweep([(cx, cy, 2.74), (cx, cy, 3.00)], [0.022, 0.020], [0.022, 0.020], segs=6)
+add_pagoda_eave_roof(z_base=2.96, r_outer=0.76, r_inner=0.16, rise=0.34, upturn=0.17, sides=4, thickness=0.022)
 
 # 7. Tall sculpted lotus-bud & flaming golden-jewel pagoda spire finial (Z = 3.28 .. 3.74 m)
 add_lathe(
@@ -226,6 +247,38 @@ add_lathe(
     segs=12,
 )
 
+# 8. Bake 16-ray BVH Ambient Occlusion into UV.u + normalized height into UV.v for rich cast-bronze patina!
+bm.normal_update()
+bvh = BVHTree.FromBMesh(bm)
+golden = math.pi * (3.0 - math.sqrt(5.0))
+N_RAYS = 16
+hemi = []
+for i in range(N_RAYS):
+    z = (i + 0.5) / N_RAYS
+    r = math.sqrt(max(0.0, 1.0 - z * z))
+    th = i * golden
+    hemi.append((r * math.cos(th), r * math.sin(th), z))
+uv_layer = bm.loops.layers.uv.new("UVMap")
+v_uv = {}
+for v in bm.verts:
+    n = Vector((0.0, 0.0, 1.0)) if v.normal.length < 1e-6 else v.normal.normalized()
+    ref = Vector((1.0, 0.0, 0.0)) if abs(n.x) < 0.85 else Vector((0.0, 1.0, 0.0))
+    t1 = ref.cross(n).normalized()
+    t2 = n.cross(t1).normalized()
+    orig = v.co + n * 0.010
+    occ = 0.0
+    for dx, dy, dz in hemi:
+        d = (t1 * dx + t2 * dy + n * dz).normalized()
+        hit = bvh.ray_cast(orig, d, 0.70)
+        if hit[0] is not None:
+            occ += 1.0 - 0.55 * (hit[3] / 0.70)
+    ao = 1.0 - occ / N_RAYS
+    v_uv[v] = (max(0.02, min(0.98, (ao - 0.14) / 0.82)), max(0.02, min(0.98, v.co.z / 3.74)))
+for f in bm.faces:
+    f.smooth = True
+    for loop in f.loops:
+        loop[uv_layer].uv = v_uv[loop.vert]
+
 mesh = bpy.data.meshes.new("CheKungIncenseCauldron")
 bm.to_mesh(mesh)
 bm.free()
@@ -235,5 +288,7 @@ write_mesh(
     mesh,
     "cheKungIncenseCauldron",
     out,
-    "Sha Tin Che Kung Temple open 4-pillar antique bronze pagoda cauldron (Blender 5.2.6 LTS), 0.1 mm units.",
+    "Sha Tin Che Kung Temple open 4-pillar cabriole-leg cast-bronze pagoda cauldron with BVH AO UV (Blender 5.2.6 LTS), 0.1 mm units.",
+    uv=True,
+    stable=True,
 )

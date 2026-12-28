@@ -279,7 +279,8 @@
       })(),rank);
       if(wanted())for(const material of worn)for(const program of renderer.properties.get(material).programs?.values()??[])programs.add(program);
       const from=performance.now();
-      while(wanted()&&performance.now()-from<1500&&[...programs].some(program=>!program.isReady()))await pause(20);
+      // To ask is to wait for all that was sent to the card before: seldom while the map moves.
+      while(wanted()&&performance.now()-from<1500&&[...programs].some(program=>!program.isReady()))await pause(moving()?250:20);
       await work.add((function*(){for(const program of programs){if(!wanted())return;if(program.isReady()){program.getUniforms();yield;}}})(),rank);
       if(later)return;
       // Its pictures go to the card during the next few frames, not all in the one that first shows it.
@@ -306,8 +307,31 @@
     const uploads=new Set();
     // A twin (map-batching.js) reads its pictures from the first.
     const picturesOf=material=>{const list=[];for(const key in material)if(material[key]?.isTexture)list.push(material[key]);return list;};
+    // The shade of a model is a block of up to 14 MB (occlusion.js): it goes a megabyte at a time.
+    const blocks=[];
+    window.HK_OCCLUSION.upload=(cells,by)=>by===renderer&&renderer?new Promise(done=>{blocks.push({cells,done,at:0});map.triggerRepaint();}):null;
+    function uploadBlock(block){
+      const {cells}=block,{image}=cells,gl=renderer.getContext(),one=cells.format===T.RedFormat,format=one?gl.RED:gl.RGBA,layer=image.width*image.height*(one?1:4);
+      const fresh=!block.made;if(fresh)block.made=gl.createTexture();
+      renderer.state.bindTexture(gl.TEXTURE_3D,block.made);
+      if(fresh){
+        gl.texStorage3D(gl.TEXTURE_3D,1,one?gl.R8:gl.RGBA8,image.width,image.height,image.depth);
+        for(const name of ["MIN_FILTER","MAG_FILTER"])gl.texParameteri(gl.TEXTURE_3D,gl["TEXTURE_"+name],gl.LINEAR);
+        for(const name of ["S","T","R"])gl.texParameteri(gl.TEXTURE_3D,gl["TEXTURE_WRAP_"+name],gl.CLAMP_TO_EDGE);
+      }
+      for(const [name,value] of [["UNPACK_FLIP_Y_WEBGL",false],["UNPACK_PREMULTIPLY_ALPHA_WEBGL",false],["UNPACK_ALIGNMENT",1]])gl.pixelStorei(gl[name],value);
+      const n=Math.min(image.depth-block.at,Math.max(1,Math.floor(1e6/layer)));
+      gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,block.at,image.width,image.height,n,format,gl.UNSIGNED_BYTE,image.data.subarray(block.at*layer,(block.at+n)*layer));
+      if((block.at+=n)<image.depth)return false;
+      // From here on three.js takes it for one of its own.
+      Object.assign(renderer.properties.get(cells),{__webglTexture:block.made,__webglInit:true,__version:cells.version});
+      cells.addEventListener("dispose",()=>{gl.deleteTexture(block.made);renderer.properties.remove(cells);});
+      block.done();
+      return true;
+    }
     function upload(){
       const from=performance.now();
+      if(blocks.length){if(uploadBlock(blocks[0]))blocks.shift();map.triggerRepaint();}
       for(const picture of uploads){if(performance.now()-from>(moved?3:12))return;uploads.delete(picture);renderer.initTexture(picture);}
     }
     // Everything that takes long is done here, in the pauses between frames: little of it while the map moves.
@@ -329,15 +353,23 @@
     // A landmark stands still once it is made: where its thousands of parts are is worked out once, here, and those
     // with a `tick` (the hands of a clock) again after it, in boc-map-lod.js. When all of it is out of sight three.js
     // is not even asked to look through its parts.
-    const standing=[],sight=new T.Frustum(),hidden=[];
+    const standing=[],sight=new T.Frustum(),hidden=[],extent=new T.Box3();
     function still(model){
       model.updateMatrixWorld(true);model.matrixWorldAutoUpdate=false;
-      standing.push({model,bounds:new T.Box3().setFromObject(model).expandByScalar(5)});
+      const whole={model,bounds:new T.Box3().setFromObject(model).expandByScalar(5),far:0};
+      standing.push(whole);
+      // Solid parts wholly above the ground go before the street, which then need not be worked out behind them.
+      model.traverse(part=>{
+        part.whole=whole;
+        if(!part.isMesh||part.renderOrder||[].concat(part.material).some(m=>m.transparent||!m.depthWrite||!m.depthTest||m.blending!==T.NormalBlending))return;
+        if(extent.copy(part.boundingBox??part.geometry.boundingBox).applyMatrix4(part.matrixWorld).min.y>.4)part.userData.overGround=true;
+      });
     }
     function hideUnseen(projection){
       sight.setFromProjectionMatrix(projection);
       for(let i=standing.length-1;i>=0;i--){
         const {model,bounds}=standing[i];
+        standing[i].far=bounds.distanceToPoint(siteEye);
         if(!model.parent)standing.splice(i,1);
         else if(model.visible&&!sight.intersectsBox(bounds)){model.visible=false;hidden.push(model);}
       }
@@ -873,9 +905,11 @@
       renderingMode:"3d",
       onAdd(host,gl){
         renderer=new T.WebGLRenderer({canvas:host.getCanvas(),context:gl,antialias:true});
-        // Solid things are drawn program by program, and then as three.js would: material by material, the nearest first.
+        // Solid things: before all others what stands wholly over the ground. Then the nearest model first, as it hides much
+        // of the rest, and within it program by program, material by material, where three.js goes by the material alone.
         const programs=[],programOf=({material})=>programs[material.id]??=renderer.properties.get(material).currentProgram?.id;
-        renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||(programOf(a)??0)-(programOf(b)??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id);
+        const low=({object})=>object.userData.overGround?0:1,far=({object})=>object.whole?.far??0;
+        renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||low(a)-low(b)||a.renderOrder-b.renderOrder||far(a)-far(b)||(programOf(a)??0)-(programOf(b)??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id);
         renderer.autoClear=false;
         // Asking the graphics card for the log of every shader costs a third of a second. The tools and `npm start` do.
         renderer.debug.checkShaderErrors=!window.HK_PACKED;
@@ -914,6 +948,7 @@
         clearTimeout(resting);resting=setTimeout(lookAhead,500);
         rendered=true;
         renderer.resetState();
+        renderer.clearStencil();   // the map's own marks; the street makes its own (surface.js)
         upload();
         hideUnseen(camera.projectionMatrix);
         renderer.render(scene,camera);

@@ -160,24 +160,26 @@ window.HK_OCCLUSION=(()=>{
     const T=window.THREE,empty=()=>Object.assign(new T.Data3DTexture(new Uint8Array([128,128,128,255]),1,1,1),{needsUpdate:true});
     // A cutaway takes parts away, and with them the shade they threw.
     const shade={hkOcc:{value:empty()},hkOccAt:{value:new T.Matrix4()},hkOccCell:{value:0},hkOccCut:{value:0},hkOccOn:{get value(){return shown.every(o=>o.visible)?lit:0;}},hkOccDay:{value:empty()},hkOccDayOn:{value:street?1:2}},swapped=new Map();
-    let begun=false,gone=false,whole=1,lit=0,shown=[];
-    function fill(r){
+    let begun=false,by=null,gone=false,whole=1,lit=0,shown=[];
+    async function fill(r){
       if(!r||gone)return;
       const [x,y,z]=r.size,t=new T.Data3DTexture(r.data,x,y,z);
       t.format=T.RGBAFormat;t.minFilter=t.magFilter=T.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;
-      shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;shade.hkOccCut.value=r.cut;
       const sky=new T.Data3DTexture(r.sky,...r.skySize);
       sky.format=T.RedFormat;sky.minFilter=sky.magFilter=T.LinearFilter;sky.unpackAlignment=1;sky.needsUpdate=true;
+      // On the map they go to the card a few layers a frame.
+      if(repaint&&api.upload){await Promise.all([t,sky].map(cells=>api.upload(cells,by)));if(gone){t.dispose();sky.dispose();return;}}
+      shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;shade.hkOccCut.value=r.cut;
       shade.hkOccDay.value.dispose();shade.hkOccDay.value=sky;
-      // The card has its own copy from then on. The tools may draw one model with several renderers.
-      if(repaint)for(const cells of [t,sky])cells.onUpdate=()=>{cells.image.data=null;};
+      // The numbers are kept: a prop of the pool is worn by several models, and when one of them is given up and its
+      // textures with it, the next to be drawn sends them to the card again.
       root.updateWorldMatrix(true,false);
       shade.hkOccAt.value.makeTranslation(-r.min[0],-r.min[1],-r.min[2]).premultiply(new T.Matrix4().makeScale(1/(x*r.cell),1/(y*r.cell),1/(z*r.cell))).multiply(root.matrixWorld.clone().invert());
       if(!repaint){lit=strength*whole;return;}
       const from=performance.now(),rise=()=>{const k=Math.min(1,(performance.now()-from)/600);lit=strength*k*whole;repaint();if(k<1&&!gone)requestAnimationFrame(rise);};rise();
     }
-    function begin(){
-      if(begun)return;begun=true;
+    function begin(renderer){
+      if(begun)return;begun=true;by=renderer;
       const parts=collect(root);shown=root.children.filter(o=>o.visible);
       if(repaint)behind(parts).then(fill,error=>console.warn("凹處變暗未能計算",error));else fill(bake({parts}));
     }
@@ -193,7 +195,7 @@ window.HK_OCCLUSION=(()=>{
       Object.defineProperty(m.userData,"hkBare",{value:[before??(()=>{}),()=>key],enumerable:false,configurable:true});
       m.customProgramCacheKey=()=>`hk-occlusion|${named?named.call(m):""}`;
       m.onBeforeCompile=function(s,renderer){
-        before?.call(m,s,renderer);begin();
+        before?.call(m,s,renderer);begin(renderer);
         if(!s.fragmentShader.includes("#include <aomap_fragment>"))return;
         Object.assign(s.uniforms,shade);
         s.vertexShader="uniform mat4 hkOccAt;varying vec3 hkOccPos;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
@@ -243,6 +245,6 @@ window.HK_OCCLUSION=(()=>{
     return root;
   }
   // The page sets `repaint`; the tools leave it, and get the finished shade in their first frame.
-  const api={apply,bake,collect,read,repaint:null,most:3.6e6,workers:1};
+  const api={apply,bake,collect,read,repaint:null,upload:null,most:3.6e6,workers:1};
   return api;
 })();

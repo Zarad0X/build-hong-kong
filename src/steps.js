@@ -68,9 +68,10 @@
     function run(){
       waiting=false;
       const from=performance.now();
-      while(jobs.length){
-        const next=best(),job=open??next,left=from+slice(next.rank>0)-performance.now();
-        if(left<=0)break;
+      for(let first=true;jobs.length;first=false){
+        const next=best(),job=open??next,given=slice(next.rank>0),left=from+given-performance.now();
+        // However short the time given, one step is made, or a slow machine would never finish.
+        if(given<=0||left<=0&&!first)break;
         advance(job,performance.now()+left);
       }
       wait();

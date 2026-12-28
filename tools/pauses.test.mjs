@@ -7,6 +7,8 @@ import {addPauses} from "./pauses.mjs";
 import {atlasContext,measure} from "./sandbox.mjs";
 import {loadRegistry,source} from "./registry.mjs";
 
+// A clock that never reads the same twice, as on Linux: work that waits for it to stand still would hang there only.
+let read=0;const performance={now:()=>read=Math.max(globalThis.performance.now(),read+1e-6)};
 const steps=await readFile(path.join(source,"steps.js"),"utf8");
 function page(code){
   const ctx=vm.createContext({performance});ctx.window=ctx;

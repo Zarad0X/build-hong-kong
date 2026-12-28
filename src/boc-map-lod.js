@@ -2,18 +2,20 @@
 // keeping the coarse mesh and pick list until thin metalwork is resolvable.
 // Without a queue a model is made in one go.
 const atOnce=async steps=>{while(!steps.next().done);};
-window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy,warm,blend,early=1,work=atOnce},[span,...sizes]){
+window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,busy,warm,still,blend,early=1,work=atOnce},[span,...sizes]){
   const T=window.THREE,[mid,close]=sizes.map(size=>size*early);
   const coarse={meshes:target.meshes,bounds:target.bounds,center:target.center};
   const original=base.userData.facade;
   const keys=new Map(Object.entries(original.surfaces??original).map(([name,m])=>[m,name]));
-  const surfaces=[];
+  const surfaces=[],wear=window.HK_WEAR;
   base.traverseVisible(mesh=>{
-    if(mesh.isMesh&&keys.has(mesh.material))surfaces.push({mesh,key:keys.get(mesh.material)});
+    const worn=wear.of(mesh);
+    if(mesh.isMesh&&keys.has(worn))surfaces.push({mesh,key:keys.get(worn)});
   });
   const frustum=new T.Frustum(),clip=new T.Vector4();
   const idle=window.requestIdleCallback?.bind(window)??(fn=>setTimeout(fn,16));
   const cancel=window.cancelIdleCallback?.bind(window)??clearTimeout;
+  const tick=model=>{if(model.userData.tick){model.userData.tick();model.updateMatrixWorld(true);}};
   let enhanced,making=null,level=0,pending=null,failed=false,loading=false,retryAt=0;
   // How much of the close model is showing, 0 to 1. It moves over FADE ms, so nothing changes in one frame.
   const FADE=380;
@@ -54,7 +56,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     facade.view.toLocal.copy(model.matrixWorld).invert();
     model.visible=false;
     const built=enhanced={model,facade,ready:!warm,pick:{meshes,bounds,center:bounds.getCenter(new T.Vector3())}};
-    scene.add(model);cache.weigh(api,window.modelBytes(model));
+    scene.add(model);still?.(model);cache.weigh(api,window.modelBytes(model));
     dissolve(meshes,()=>mix,false);
     // Its shaders are compiled before it is first drawn, or that frame would stall.
     if(warm)warm(model,()=>built===enhanced).then(()=>{built.ready=true;repaint();});
@@ -102,7 +104,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     // A close model that lacks one of these finishes leaves the distant one in place: a mesh
     // without a material stops the renderer, and every landmark on the map disappears.
     const finish=source.surfaces??source,own=original.surfaces??original;
-    for(const {mesh,key} of surfaces)mesh.material=finish[key]??own[key];
+    for(const {mesh,key} of surfaces)wear.dress(mesh,finish[key]??own[key]);
   }
 
   let pixels=0,focus=1,nearby=0;
@@ -152,7 +154,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     }
   }
   function update(inverse,selected){
-    if(pixels>0)base.userData.tick?.();
+    if(pixels>0)tick(base);
     if(!selected){stop();if(level)change(0);if(enhanced)step();return}
     // Scripts come down well before they are needed, also while the map is moving.
     if(!enhanced&&!loading&&!failed&&pixels>=mid*.35&&performance.now()>=retryAt&&!window.HK_LOADER.ready(target.place.id,"close"))fetchClose();
@@ -167,7 +169,7 @@ window.createLandmarkLod=function({scene,base,target,isScenery,repaint,cache,bus
     change(pixels>=(level===2?close*.82:close)?2:pixels>=(level?mid*.8:mid)?1:0);
     step();
     if(!level&&!mix)return;
-    enhanced.model.userData.tick?.();
+    tick(enhanced.model);
     const view=enhanced.facade.view;
     // MapLibre supplies a combined matrix. The camera centre is the inverse
     // image of (0,0,1,0), not the origin of Three's identity view matrix.
@@ -229,8 +231,10 @@ window.modelBytes=function(model){
   model.traverse(part=>{
     if(!part.geometry)return;
     Object.values(part.geometry.attributes).forEach(list);list(part.geometry.index);list(part.instanceMatrix);list(part.instanceColor);
-    for(const material of [].concat(part.material))for(const map of Object.values(material))
+    for(const material of [].concat(part.material))for(const key in material){
+      const map=material[key];
       if(map?.isTexture&&!seen.has(map.source)){seen.add(map.source);bytes+=(map.image?.width??0)*(map.image?.height??0)*5.3;}
+    }
   });
   return bytes;
 };

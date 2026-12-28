@@ -58,8 +58,8 @@ test("the shade of the corners is worked out by code that runs on its own",async
   root.children[0].material.onBeforeCompile({fragmentShader:"",vertexShader:"",uniforms:{}});
   const worker=vm.createContext({});let answer;worker.postMessage=r=>{answer=r;};
   vm.runInContext(sent[0],worker);
-  worker.onmessage({data:{id:1,parts:ctx.HK_OCCLUSION.collect(root),most:1e5}});
-  assert(answer.r.data.length>0);
+  worker.onmessage({data:{parts:ctx.HK_OCCLUSION.collect(root),most:1e5}});
+  assert(answer.data.length>0);
 });
 
 // The whole atlas is packed this way: each script must still parse, and a real building must come out the same.

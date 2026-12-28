@@ -235,7 +235,8 @@
   //   - a material worn by single and by instanced meshes is two programs, and each change between them a search for
   //     the right one, so each kind of mesh wears its own twin;
   //   - panes seen from both sides are drawn back first, then front, by changing their material in between. They wear
-  //     two materials instead, one for each side;
+  //     two materials instead, one for each side. A pane whose faces all look one way needs that no more than a
+  //     sheet of paper does: whatever line of sight goes through it meets only fronts or only backs;
   //   - where the numbers of a mesh lie on the card is remembered for each geometry. Two instanced meshes with one
   //     geometry would write it down again for every draw, so each has a description of its own.
   const taken=new WeakMap();
@@ -249,22 +250,39 @@
     Object.assign(other.userData,geometry.userData);
     return other;
   }
+  function oneWay(mesh){
+    const {position}=mesh.geometry.attributes,{index}=mesh.geometry,n=(index??position).count,first=new T.Vector3();
+    const corner=(to,i)=>to.fromBufferAttribute(position,index?index.getX(i):i);
+    // The way a triangle looks, as the copy `at` stands; false once two differ.
+    const agrees=(i,at)=>{
+      corner(a,i);corner(b,i+1);corner(c,i+2);if(at){a.applyMatrix4(at);b.applyMatrix4(at);c.applyMatrix4(at);}
+      const size=Math.max(b.sub(a).lengthSq(),c.sub(a).lengthSq());b.cross(c);
+      if(b.lengthSq()<1e-12*size*size)return true;
+      b.normalize();if(!first.lengthSq())first.copy(b);
+      return b.dot(first)>.999999;
+    };
+    if(!mesh.isInstancedMesh){for(let i=0;i<n;i+=3)if(!agrees(i))return false;return true;}
+    if(mesh.count*n>3000)return false;
+    for(let k=0;k<mesh.count;k++){mesh.getMatrixAt(k,scratch);for(let i=0;i<n;i+=3)if(!agrees(i,scratch))return false;}
+    return true;
+  }
   const closet=new WeakMap(),worn=new WeakMap(),halves=new WeakMap();
   const of=mesh=>{const own=worn.get(mesh);return own&&own.as===mesh.material?own.material:mesh.material;};
   function dress(mesh,material=of(mesh)){
     const {geometry}=mesh;
     if(!material?.isMaterial||!geometry?.attributes?.position){mesh.material=material;return;}
-    const pane=material.transparent&&material.side===T.DoubleSide&&!material.forceSinglePass&&!(material.transmission>0)&&!geometry.isInstancedBufferGeometry&&!Object.keys(geometry.morphAttributes).length;
-    const kind=(mesh.isInstancedMesh?1:0)+(mesh.instanceColor?2:0)+(geometry.attributes.color?.itemSize===4?4:0)+(geometry.attributes.tangent?8:0)+(pane?16:0);
+    const both=material.transparent&&material.side===T.DoubleSide&&!material.forceSinglePass&&!(material.transmission>0)&&!geometry.isInstancedBufferGeometry&&!Object.keys(geometry.morphAttributes).length;
+    const flat=both&&oneWay(mesh),pane=both&&!flat;
+    const kind=(mesh.isInstancedMesh?1:0)+(mesh.instanceColor?2:0)+(geometry.attributes.color?.itemSize===4?4:0)+(geometry.attributes.tangent?8:0)+(pane?16:0)+(flat?32:0);
     if(!closet.has(material))closet.set(material,new Map());
     const kinds=closet.get(material);
-    if(!kinds.has(kind))kinds.set(kind,pane?[twin(material,{side:T.BackSide}),twin(material,{side:T.FrontSide})]:kinds.size?twin(material,{}):material);
+    if(!kinds.has(kind))kinds.set(kind,pane?[twin(material,{side:T.BackSide}),twin(material,{side:T.FrontSide})]:flat?twin(material,{forceSinglePass:true}):kinds.size?twin(material,{}):material);
     mesh.material=kinds.get(kind);worn.set(mesh,{material,as:mesh.material});
     if(pane&&!geometry.userData.halves){
       // Both sides are all of the geometry.
       if(!halves.has(geometry)){
-        const both=again(geometry);both.clearGroups();
-        both.addGroup(0,Infinity,0);both.addGroup(0,Infinity,1);both.userData.halves=true;halves.set(geometry,both);
+        const twice=again(geometry);twice.clearGroups();
+        twice.addGroup(0,Infinity,0);twice.addGroup(0,Infinity,1);twice.userData.halves=true;halves.set(geometry,twice);
       }
       mesh.geometry=halves.get(geometry);
     }

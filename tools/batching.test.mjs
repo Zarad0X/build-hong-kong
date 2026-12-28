@@ -83,3 +83,13 @@ test("instanced meshes of one shape each have a description of their own, with t
     return {two:root.children.length===2,own:a.geometry!==b.geometry,same:a.geometry.attributes.position===b.geometry.attributes.position,stays:a.geometry===root.children[0].geometry,ids:a.material.id!==b.material.id};`);
   assert.deepEqual(made,{two:true,own:true,same:true,stays:true,ids:true});
 });
+test("a flat pane seen from both sides is drawn once, a bent one back and front",async()=>{
+  const made=await run(`
+    const root=new T.Group(),glass=new T.MeshStandardMaterial({transparent:true,opacity:.4,side:T.DoubleSide,depthWrite:false}),m=new T.Matrix4();
+    const flat=new T.Mesh(new T.PlaneGeometry(2,2,3,3),glass),bent=new T.Mesh(new T.CylinderGeometry(1,1,2,8),glass);
+    const row=new T.InstancedMesh(new T.PlaneGeometry(1,1),glass,2),ring=new T.InstancedMesh(new T.PlaneGeometry(1,1),glass,2);
+    for(let i=0;i<2;i++){row.setMatrixAt(i,m.makeTranslation(i,0,i));ring.setMatrixAt(i,m.makeRotationY(i));}
+    root.add(flat,bent,row,ring);HK_WEAR.all(root);
+    return [flat,bent,row,ring].map(o=>Array.isArray(o.material)?2:o.material.forceSinglePass?1:0).join();`);
+  assert.equal(made,"1,2,1,2");
+});

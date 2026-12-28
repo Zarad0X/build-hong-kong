@@ -124,7 +124,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     // Laid over the material's own surface: hk.masonry, hk.tiles, a painted map or a shader of its own.
     const layered = before && before.length > 0;
     if (!layered) hk.shader(material, "hk-weather", "");
-    const base = material.onBeforeCompile;
+    const base = material.onBeforeCompile, look = window.HK_LOOK.of(material);
     material.customProgramCacheKey = () => "hk-weather|" + key;
     material.userData.mergeable = true;
     material.onBeforeCompile = (s, renderer) => {
@@ -134,6 +134,8 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
       const local = /uniform\s+mat4\s+hkLocal/.test(s.fragmentShader) ? "" : "uniform mat4 hkLocal;\n";
       s.fragmentShader = local + DECL + s.fragmentShader.replace("#include <opaque_fragment>", BODY + "\n#include <opaque_fragment>");
     };
+    const { wTone, wDirt, wMore, wPeel, wStain, ...later } = own;
+    window.HK_LOOK.set(material, { wTone, wDirt, wMore, wPeel, wStain }, later, look);
     materials.add(material);
     return material;
   }
@@ -145,8 +147,8 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     const back = new T.Matrix4().copy(root.matrixWorld).invert(), m = new T.Matrix4(), one = new T.Matrix4(), v = new T.Vector3();
     const tops = [], overhead = [], undersides = new Map(), walls = [], box = new T.Box3();
     let work = 0;
-    root.traverse(o => {
-      if (!o.isMesh || !o.geometry?.attributes?.position) return;
+    const meshes = []; root.traverse(o => { if (o.isMesh && o.geometry?.attributes?.position) meshes.push(o); });
+    meshes.forEach(o => {
       const list = [].concat(o.material);
       if (list.some(x => x.transparent || x.alphaTest > 0 || x.isMeshBasicMaterial)) return;
       const p = o.geometry.attributes.position, index = o.geometry.index, count = index ? index.count : p.count, copies = o.isInstancedMesh ? o.count : 1;
@@ -308,10 +310,9 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
       const t = new T.CanvasTexture(sprite(W * COLS * part, H * rowsUsed * part, c => { c.scale(part, part); c.fillStyle = "#000"; c.fillRect(0, 0, W * COLS, H * rowsUsed); paint(c); }));
       t.generateMipmaps = false; t.minFilter = t.magFilter = filter; return t;
     };
-    const each = visit => drips.forEach(visit);
     const clip = (c, l, draw) => { c.save(); c.beginPath(); c.rect(l.ox, l.oy, W, H); c.clip(); draw(l.ox + l.u, l.oy + l.v); c.restore(); };
     // Depth in two bytes, on whole pixels: a blended edge would read as a depth of its own.
-    chart.depth.value = page(.25, c => { c.setTransform(1, 0, 0, 1, 0, 0); each(l => {
+    chart.depth.value = page(.25, c => { c.setTransform(1, 0, 0, 1, 0, 0); drips.forEach(l => {
       const n = Math.round(65535 * Math.min(1, Math.max(0, l.d))), x = Math.floor((l.ox + l.u - .1 * l.sx) / 4), y = Math.floor((l.oy + l.v) / 4), foot = Math.floor((l.oy + H) / 4);
       c.fillStyle = `rgb(${n >> 8},${n & 255},0)`;
       const left = Math.max(x, Math.ceil(l.ox / 4)), right = Math.min(Math.ceil((l.ox + l.u + l.w + .1 * l.sx) / 4), Math.floor((l.ox + W) / 4));
@@ -319,7 +320,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     }); }, T.NearestFilter);
     chart.runs.value = page(1, c => {
       c.globalCompositeOperation = "lighter";
-      each(l => clip(c, l, (x, y) => {
+      drips.forEach(l => clip(c, l, (x, y) => {
         c.globalAlpha = .8; c.drawImage(shade, x, y, l.w, .55 * l.sy);
         const drop = (at, strength, broad = 1) => {
           const w = (.09 + .34 * r() * r()) * broad * l.sx, h = (.4 + 3.4 * r() * r() * r()) * Math.min(1.2, .6 + l.short) * l.sy;

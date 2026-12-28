@@ -1,0 +1,124 @@
+{
+  "id": "boa-tower",
+  "name": "美國銀行中心",
+  "english": "Bank of America Tower",
+  "district": "金鐘",
+  "year": 1975,
+  "builder": "buildBoaTower",
+  "order": 1039,
+  "coordinates": [
+    114.1630227,
+    22.2806171
+  ],
+  "heading": 15.63,
+  "height": 137,
+  "breadth": 66,
+  "shape": "一幢白牆小窗的直身高樓，每三層一條紅色橫條，樓頂箍着一圈招牌箱；腳下是深灰花崗石平台，牆上一格格紅色米字格柵。",
+  "credit": "1975 年落成 · 原名金門大廈",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "維基百科：落成年份、舊稱",
+      "https://zh.wikipedia.org/wiki/%E7%BE%8E%E5%9C%8B%E9%8A%80%E8%A1%8C%E4%B8%AD%E5%BF%83_%28%E9%A6%99%E6%B8%AF%29"
+    ],
+    [
+      "維基共享：東南面（2025-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Bank_of_America_Tower_facade_March_2025_R12S_01.jpg"
+    ],
+    [
+      "維基共享：西南面（2025-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Bank_of_America_Tower_Lambeth_Walk_building_facades_March_2025_R12S_03.jpg"
+    ],
+    [
+      "維基共享：西南角行人天橋（2025-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Bank_of_America_Tower_Lambeth_Walk_footbridge_March_2025_R12S_03.jpg"
+    ],
+    [
+      "維基共享：北面和西面（2020-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_Harcourt_Road_footbridge_%E7%BE%8E%E5%9C%8B%E9%8A%80%E8%A1%8C%E5%A4%A7%E5%BB%88_Bank_of_America_Tower_May_2020_SS2.jpg"
+    ],
+    [
+      "維基共享：平台東南角（2010-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_%E9%A6%99%E6%B8%AF%E7%BE%8E%E5%9C%8B%E9%8A%80%E8%A1%8C%E4%B8%AD%E5%BF%83_Bank_of_America_Tower_Cotton_Tree_Drive_Summer_July-2010.JPG"
+    ],
+    [
+      "維基共享：平台西南角（2010-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_footbridge_view_%E7%90%B3%E5%AF%B6%E5%BE%91_Lambeth_Walk_%E7%BE%8E%E5%9C%8B%E9%8A%80%E8%A1%8C%E4%B8%AD%E5%BF%83_Bank_of_America_Tower_Sept-2010.JPG"
+    ],
+    [
+      "維基共享：入口（2021-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%90%B3%E5%AF%B6%E5%BE%91_Lambeth_Walk_Bank_of_America_Tower_mall_entrance_September_2021_SS2_01.jpg"
+    ],
+    [
+      "維基共享：停車場入口夜景（2007-06）",
+      "https://commons.wikimedia.org/wiki/File:HK_AM_Bank_of_America_Tower_evening_6.JPG"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "琳寳徑"
+    ],
+    [
+      "entrance",
+      "入口"
+    ],
+    [
+      "carpark",
+      "停車場入口"
+    ],
+    [
+      "bridge",
+      "行人天橋"
+    ],
+    [
+      "harbour",
+      "海港一面"
+    ],
+    [
+      "windows",
+      "窗和紅條"
+    ],
+    [
+      "podium",
+      "平台"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [
+    "boa-tower_ground"
+  ],
+  "occlusion": true,
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "roadside",
+    "street",
+    "grove"
+  ],
+  "shadows": true,
+  "closeUp": [
+    66,
+    30,
+    78
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 17.3,
+  "pinBearing": 205,
+  "short": "美銀中心",
+  "color": "#b9b4ab",
+  "viewerLight": {
+    "study": true
+  }
+}

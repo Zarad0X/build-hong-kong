@@ -172,6 +172,7 @@
 - 誰先畫由 `app.js` 排：完全高於地面的實心件最先，然後是街面（由上一層倒着畫到下一層，用模板緩衝跳過已經蓋住的），再由近到遠一座一座畫，每座裏面按着色器。被擋住的街面和樓就不用計算。做模型不用理會，只要不透明的東西不標 `transparent`，也不靠 `renderOrder` 排前後。
 - 雙面的平玻璃只畫一次，彎的或盒形的要前後各畫一次：能用平片就用平片。
 - 貼圖上了顯示卡之後，地圖會清空原來的畫布（一區可以省下幾百 MB）。只給一個模型用的不用理會；自己留着給下一個模型再用的，要用 `window.HK_KEPT.keep(…)` 登記，道具庫的 `once`、`painted` 已經代勞。漏了登記，`npm test` 會指出是哪個材質。
+- 打開單座檢視時，模型分段建造、着色器並行編譯，再在看不見的畫布上分小份預演一次，才換上去。水面倒影要多一套着色器：另做倒影的，照 `src/shared/tai-o-water.js` 把 `{target,planes}` 放在 `userData.mirror`，就會一併預先編好。
 - 貼圖在程式裏用 canvas 繪製，不載入圖片檔。玻璃、石材等共用表面可用 [`makeHKFinishes`](../src/architectural-finishes.js)。
 - `root.userData.detailViews` 以視角 ID 為鍵，給出鏡頭。`target` 是注視點 `[x, y, z]`。`theta` 是鏡頭繞注視點所站的位置：0 在 +Z 一側回望正面，1.57 在 +X 一側，3.14 在背後。`phi` 是俯仰：0 垂直俯視，1.57 與注視點同高。帶 `distance`（米）和 `fieldOfView`（度）的是透視鏡頭；帶 `span` 和 `frameWidth` 的是正交取景，畫面至少容納上下 `span` 米、左右 `frameWidth` 米。可加 `mobile` 覆寫窄屏參數，`note`、`exposure`、`lightScale` 調說明文字與光照。
 - `root.userData.setPreviewView(id)` 在切換視角時被呼叫，可用來顯示或隱藏部件。`root.userData.tick()` 每分鐘呼叫一次，用於時鐘之類的動態部件。

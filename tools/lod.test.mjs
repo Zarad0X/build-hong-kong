@@ -122,10 +122,22 @@ test("long work goes in steps: the same result, a slice a frame, and two models 
     const dropped=work.add(window.stepsOf(build,"x",50));dropped.cancel();
     const bad=work.add((function*(){throw new Error("no");})()).catch(e=>e.message);
     frame();frame();                                         // … and finished first, now at full speed
-    window.settleWork();frames.push(said.splice(0).join());  // the viewer wants the kits to itself
     while(run)frame();
     performance.now=kept;
     return JSON.stringify({whole,alone,frames,later:await later,made:await made,bad:await bad,busy:work.busy(),plain:[...(function*(){said.push(yield* window.stepsOf(x=>x+1,4));})()].length+said.pop()});
   })()`,ctx));
-  assert.deepEqual(out,{whole:6,alone:"w0,w1,w2",frames:["later0,later1","later2,later3,a0","a1,a2,a3","",""],later:8,made:8,bad:"no",busy:false,plain:5});
+  assert.deepEqual(out,{whole:6,alone:"w0,w1,w2",frames:["later0,later1","later2,later3,a0","a1,a2,a3",""],later:8,made:8,bad:"no",busy:false,plain:5});
+});
+
+test("the viewer's model goes before the map's, once the map has finished the one it is making",async()=>{
+  const ctx=await atlasContext();
+  const out=await vm.runInContext(`(async()=>{
+    const said=[],due=[],one=function*(name){for(let i=0;i<3;i++){said.push(name+i);yield;}};
+    const map=window.createWorkQueue(()=>1e-9,run=>due.push(run)),viewer=window.createWorkQueue(()=>1e-9,run=>due.push(run),true);
+    map.add(one("a"));map.add(one("b"));due.shift()();       // the map has begun a …
+    viewer.add(one("v"));
+    for(let i=0;i<40&&due.length;i++)due.shift()();
+    return said.join();
+  })()`,ctx);
+  assert.equal(out,"a0,a1,a2,v0,v1,v2,b0,b1,b2");
 });

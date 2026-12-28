@@ -259,7 +259,7 @@ async function inspect(id,quick=false){
     async function viewer(name,phone){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
       await page.goto(`${url}?building=${id}`);
-      if(!await page.waitFor(`document.getElementById("inspector").open&&document.querySelector("#model-stage canvas")`,25000)){
+      if(!await page.waitFor(`document.getElementById("inspector").open&&document.querySelector("#model-stage canvas")&&document.getElementById("model-message").hidden`,40000)){
         errors.push(`${id}: the single-model viewer did not open at ?building=${id}.`);return;
       }
       await page.settled(600);

@@ -347,6 +347,7 @@
     // They are switched by layer, leaving each generator's own visibility flags alone.
     // A part returns before it reaches the size at which it was dropped.
     const details=[],detailPoint=new T.Vector4();
+    const addDetails=(parts,whole)=>details.push({parts,copies:parts.map(({mesh})=>({mesh,sizes:mesh.userData.copySizes})).filter(one=>one.sizes),centre:whole.center,radius:whole.radius,hidden:0,scale:0});
     const dropBelow=.4,restoreAt=.5;
     function cullDetail(projection,width){
       const e=projection.elements;
@@ -357,6 +358,15 @@
         // Scale at the nearest point of the landmark, in CSS pixels per metre.
         const depth=detailPoint.w-item.radius*depthPerMetre;
         const scale=depth>1e-9?perMetre/depth:Infinity;
+        // The same for the copies within one draw, a little later; looked at again once the scale is a tenth other.
+        if(!(Math.abs(scale/item.scale-1)<.1)){
+          item.scale=scale;
+          for(const {mesh,sizes} of item.copies){
+            let low=0,high=sizes.length;
+            while(low<high){const mid=low+high>>1;if(sizes[mid]*scale*1.1>=dropBelow)low=mid+1;else high=mid;}
+            mesh.count=low;
+          }
+        }
         while(item.hidden<parts.length&&parts[item.hidden].size*scale<dropBelow) parts[item.hidden++].mesh.layers.mask=0;
         while(item.hidden>0&&parts[item.hidden-1].size*scale>=restoreAt) parts[--item.hidden].mesh.layers.mask=1;
       }
@@ -387,7 +397,7 @@
       }
       cover(model,meshes);still(model);
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
-      details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
+      addDetails(model.userData.sizedParts,whole);
       // Close exteriors are built on the way in: half of them take under 50 ms, and waiting for the view to
       // settle left the distant model filling the screen. During a gesture only those about to be needed near
       // the middle of the view are built; the rest wait, since the slowest take a quarter of a second.
@@ -732,7 +742,7 @@
         // share a few dozen materials. None of it is clickable.
         window.batchLandmarkForMap(ground,()=>true);
         const whole=new T.Box3().setFromObject(ground).getBoundingSphere(new T.Sphere());
-        details.push({parts:ground.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
+        addDetails(ground.userData.sizedParts,whole);
         ground.userData.facade.view.toLocal.copy(ground.matrixWorld).invert();
         ground.userData.alignStreet();
         map.triggerRepaint();

@@ -38,6 +38,8 @@ export function addPauses(code,name="script"){
   const tree=parse(code,{ecmaVersion:"latest"}),up=new Map(),own=new Map(),scopeOf=new Map(),fns=[],calls=[];
 
   // ---- Names: which declaration does an identifier mean? ----
+  // KINDS[kind], has(kind)&&KINDS[kind], KINDS[kind]??other
+  const chosen=e=>e?.type==="LogicalExpression"?chosen(e.right)||e.operator!=="&&"&&chosen(e.left):e?.type==="ConditionalExpression"?chosen(e.consequent)||chosen(e.alternate):e?.type==="MemberExpression"&&e.computed;
   const scope=(node,parent)=>({node,parent,names:new Map()});
   const bind=(s,pattern,what)=>{
     if(!pattern)return;
@@ -59,7 +61,7 @@ export function addPauses(code,name="script"){
     }
     if(n.type==="VariableDeclaration"){
       let to=s;if(n.kind==="var")while(to.parent&&!isFn(to.node))to=to.parent;
-      for(const d of n.declarations)bind(to,d.id,n.kind==="const"&&d.id.type==="Identifier"&&d.init&&isFn(d.init)?{fn:d.init}:{param:n.kind==="const"&&d.init?.type==="MemberExpression"&&d.init.computed});   // const make=KINDS[kind]
+      for(const d of n.declarations)bind(to,d.id,n.kind==="const"&&d.id.type==="Identifier"&&d.init&&isFn(d.init)?{fn:d.init}:{param:n.kind==="const"&&chosen(d.init)});   // const make=KINDS[kind]
     }
     if(n.type==="ClassDeclaration")bind(s,n.id,{});
     if(n.type==="CallExpression")calls.push(n);
@@ -143,7 +145,13 @@ export function addPauses(code,name="script"){
     const to=call.callee.type==="Identifier"&&meaning(call.callee)?.fn,name=to&&to.params[call.arguments.indexOf(f)];
     if(name?.type!=="Identifier")return false;
     const at=calls.filter(c=>c.callee.type==="Identifier"&&c.callee.name===name.name&&meaning(c.callee)?.param===to);
-    return at.length>0&&at.every(c=>depth(c)>0||own.get(c)!==to);
+    // Handed on, `page=paint=>sprite(w,h,c=>{…;paint(c);})`, it is called as often as what it is handed on in.
+    const once=c=>{
+      const g=own.get(c);if(depth(c)>0||!g)return false;if(g===to)return true;
+      const p=up.get(g);
+      return p?.type==="CallExpression"&&p.callee.type==="Identifier"&&p.callee!==g&&meaning(p.callee)?.fn&&meaning(p.callee).fn!==to&&!perItem(p,g)&&once(p);
+    };
+    return at.length>0&&!at.some(once);
   };
   const isWindow=f=>{const p=up.get(f);return p?.type==="AssignmentExpression"&&p.operator==="="&&p.right===f&&windowName(p.left)&&!known.test(windowName(p.left));};
   const left=/^on[A-Z]|CacheKey$/;

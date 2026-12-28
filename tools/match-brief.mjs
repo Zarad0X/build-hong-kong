@@ -41,6 +41,7 @@ export function briefText({place,match,prompt,standard,pages}){
   else out.push("嚴重度："+section(prompt,"### 第一輪").match(/`severe`[^\n]*[\s\S]*?`minor`[^\n]*/)[0].replace(/\n\s*- /g,"；"),"");
   if(wait.length)out.push("### 要核對的差異","","| 編號 | 項目 | 部位 | 照片 | 實景 | 要求的改法 |","|---|---|---|---|---|---|",
     ...wait.map(f=>`| ${f.n}${f.status==="open"?"（未改）":""} | ${f.aspect} | ${f.part} | ${f.photo} | ${f.real} | ${f.fix??""} |`),"");
+  else if(!first)out.push("### 要核對的差異","","這一輪沒有。模型大改過，請把下面的項目當作第一次看，`confirmed` 和 `open` 留空。","");
   // Cameras to start from, so that nobody has to look for them in the record.
   const cameras=[...new Set(wait.map(f=>f.photo))].map(f=>[f,match.photos?.[f]?.hint]).filter(([,h])=>h?.at&&h.to);
   if(cameras.length)out.push("### 換角度用的機位（模型座標，米）","",...cameras.map(([f,h])=>`- ${f}：${JSON.stringify({at:h.at.map(v=>Math.round(v*10)/10),to:h.to.map(v=>Math.round(v*10)/10),fov:Math.round(h.fov??60)})}`),

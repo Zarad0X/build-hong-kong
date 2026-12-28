@@ -116,8 +116,9 @@ window.HK_PROPS.cladding = function({ hk, across = 18, roofs = 40, seed = 1, exp
     // A sunk joint sees less of the sky, and its upper part lies in the shade of the course above.
     float lid=min(cDeep.x,.75*cSize.z);body=mix(body,body*cRib.xyz,chip*.8)*(1.-.22*joint)*(1.-.42*${uv ? "abs(tu.y)*" : ""}cRule(bp.y-.7*cSize.z+.5*lid,cSize.y,lid,px.y))${uv ? "*(1.-.42*abs(tt.y)*cRule(q.x*S.x,S.x,cSize.z,px.x))" : ""}*(1.-.12*chip);` : ""}
     // Glaze: every tile lies a little askew, so the sheen breaks up tile by tile.
-    if(cMix.z>0.){vec2 tip=(vec2(one,two)-.5)*.05*sharp+(vec2(cWave(bp*vec2(2.3,.9)),cWave(bp*vec2(3.1,1.2)+40.))-.5)*.10;
-      vec3 r=reflect(sv,normalize(sn+tt*tip.x+tu*tip.y));float k=cMix.z*(.35+.65*pow(1.-facing,3.))*(1.-joint);body=mix(body,cWorld(hkPos,sn,r,px,dist,vec2(.12)),k);}
+    if(cMix.z>0.){// Seen along the wall a wave is squeezed into teeth, so there the stone lies flat and the picture in it blurs.
+      float flat_=smoothstep(.15,.7,facing);vec2 tip=((vec2(one,two)-.5)*.05*sharp+(vec2(cWave(bp*vec2(2.3,.9)),cWave(bp*vec2(3.1,1.2)+40.))-.5)*.10)*mix(.02,1.,flat_);
+      vec3 r=reflect(sv,normalize(sn+tt*tip.x+tu*tip.y));float k=cMix.z*(.35+.65*pow(1.-facing,3.))*(1.-joint);body=mix(body,cWorld(hkPos,sn,r,px,dist,vec2(mix(.3,.12,flat_))),k);}
     outgoingLight=body;`;
 
   // Laid over what the material has already: rooms behind the pane, or nothing.

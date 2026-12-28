@@ -335,6 +335,7 @@ window.buildStreetFronts=function(id,eye,shown){
   };return m;},hard=surface(false);
   const mesh=(s,name,m=hard)=>{
     const g=new T.BufferGeometry(),put=(n,list,size)=>g.setAttribute(n,new T.Float32BufferAttribute(list,size));put("position",s.pos,3);put("normal",s.nor,3);put("tint",s.col,3);put("info",s.info,4);put("place",s.uv,2);g.setIndex(s.index);
+    for(const k in s)s[k].length=0;   // copied into the mesh; the materials would keep these alive
     const o=new T.Mesh(g,m);o.name=name;o.castShadow=m===hard;o.receiveShadow=true;root.add(o);return o;
   };
   const solid=mesh(big,"street-fronts"),fine=mesh(small,"street-fronts-small"),over=mesh(veil,"street-fronts-veil",surface(true));over.renderOrder=1;
@@ -344,6 +345,7 @@ window.buildStreetFronts=function(id,eye,shown){
   board.onBeforeCompile=s=>{s.uniforms.hkIn=shown;s.vertexShader="attribute vec2 glow;varying vec2 vGlow;\n"+s.vertexShader.replace("#include <project_vertex>","vGlow=glow;\n#include <project_vertex>");
     s.fragmentShader="varying vec2 vGlow;uniform float hkIn;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\nvec3 hkInk=diffuseColor.rgb;diffuseColor.rgb*=vGlow.x;").replace("#include <opaque_fragment>","outgoingLight+=hkInk*vGlow.y;\n#include <opaque_fragment>");};
   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(signs.pos,3));g.setAttribute("normal",new T.Float32BufferAttribute(signs.nor,3));g.setAttribute("uv",new T.Float32BufferAttribute(signs.uv.map((v,i)=>i%2?1+v/canvas.height:v),2));g.setAttribute("glow",new T.Float32BufferAttribute(signs.glow,2));g.setIndex(signs.index);
+  for(const k in signs)signs[k].length=0;
   const lettering=new T.Mesh(g,board);lettering.name="street-signs";lettering.receiveShadow=true;root.add(lettering);
   // Small parts are under two pixels wide beyond this distance.
   const centre=new T.Vector3(),scale=new T.Vector3();solid.geometry.computeBoundingSphere();

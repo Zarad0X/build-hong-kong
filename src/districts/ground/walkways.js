@@ -433,6 +433,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
   for(const [s,clear] of [[solid,false],[glass,true]]){
     if(!s.index.length)continue;
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(s.pos,3));g.setAttribute("color",new T.Float32BufferAttribute(s.col,3));g.setAttribute("way",new T.Float32BufferAttribute(s.way,4));g.setIndex(s.index);g.computeVertexNormals();for(const [i,...n] of s.round)g.attributes.normal.setXYZ(i,...n);
+    for(const k in s)s[k].length=0;   // copied into the mesh; the materials would keep these alive
     const o=new T.Mesh(g,material(clear));o.name=clear?"walkway-glass":"walkways";o.castShadow=o.receiveShadow=!clear;if(clear)o.renderOrder=3;root.add(o);
   }
   root.userData.show=t=>{uniforms.hkIn.value=t;root.visible=t>0;};

@@ -205,6 +205,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
   function mesh(s,solid){
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(s.pos,3));g.setAttribute("road",new T.Float32BufferAttribute(s.road,4));g.setAttribute("kind",new T.Float32BufferAttribute(s.kind,2));
     g.setAttribute("normal",new T.Float32BufferAttribute(s.pos.map((_,i)=>i%3===1?1:0),3));g.setIndex(s.index);
+    for(const k in s)s[k].length=0;   // copied into the mesh; the materials would keep these alive
     const o=new T.Mesh(g,material(solid));o.receiveShadow=true;return o;
   }
   const floor=mesh(flat,false);floor.renderOrder=-10-Math.max(0,turn)/100;floor.name="street-surface";root.add(floor);

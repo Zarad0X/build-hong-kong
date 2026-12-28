@@ -1,8 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/peak-tram/eye-of-infinity.py -- src/landmarks/peak-tram/close/eye-of-infinity.js
 Sculpt 'Eye of Infinity' (2022) by Lindy Lee at Peak Tram Central Terminus (33 Garden Road).
-10.0 m tall cast-bronze smooth elongated ovoid torus with central vertical ovoid aperture.
-High-smoothness 80x40 C-infinity mesh with uniform gentle inner-aperture normals (zero reflection ripples),
-softly rounded crown, and tapered foot descending to Z=-0.18 m into the dark mirror reflecting pool.
+10.2 m tall slender cast-bronze vertical ovoid torus (~3.35:1 height-to-width ratio) matching 10.jpg & 16.jpg:
+  - Sleek tall slender silhouette (width ~3.0 m, depth ~1.12 m, height 10.38 m from Z=-0.18 to +10.20 m)
+  - Gracefully tapered pointed almond crown & narrow tapered foot descending cleanly into the black mirror reflecting pool
+  - Narrow vertical almond inner aperture (0.50 m wide x 3.10 m tall) with C-infinity smooth normals (zero ripples)
 Metres, origin at water surface (Z=0); Blender X=depth(thickness), Y=broad face width, Z=Up.
 """
 import sys
@@ -29,23 +30,25 @@ def build_eye_of_infinity():
         cu = math.cos(u)
         su = math.sin(u)
 
-        # Plump softly rounded ovoid outer contour: Z in [-0.18, 10.00]
-        zo = 4.91 + 5.09 * cu
-        z_norm = max(0.0, min(1.0, (zo + 0.18) / 10.18))
-        width_env = 1.0 + 0.14 * (su * su) - 0.08 * cu + 0.03 * math.sin(2.0 * u)
-        yo = 1.72 * su * width_env
+        # Tall slender sculpted almond-ovoid outer contour: Z in [-0.18, 10.20] (height 10.38 m, width ~2.96 m -> 3.5:1 ratio! 10/16.jpg!)
+        zo = 5.01 + 5.19 * cu
+        z_norm = max(0.0, min(1.0, (zo + 0.18) / 10.38))
+        # Crisp gentle pointed taper toward crown (cu -> +1) and narrow pointed foot (cu -> -1) matching 10.jpg & 16.jpg!
+        taper = 1.0 - 0.18 * (cu * cu) - 0.07 * cu
+        yo = 1.44 * su * taper + 0.04 * math.sin(2.0 * u)
 
-        # Smooth rounded vertical inner aperture (Z in [3.20, 6.20], gentle curvature)
-        zi = 4.70 + 1.50 * cu
-        yi = 0.46 * su
+        # Narrow elegant vertical almond inner aperture (Z in [3.40, 6.50], max width 0.50 m! 10/16.jpg!)
+        zi = 4.95 + 1.55 * cu
+        yi = 0.25 * su * (0.80 + 0.20 * (su * su))
 
         ym = 0.5 * (yo + yi)
         zm = 0.5 * (zo + zi)
         dy = 0.5 * (yo - yi)
         dz = 0.5 * (zo - zi)
 
-        thick_env = math.sin(math.pi * (z_norm ** 0.90))
-        hx = 0.18 + 0.68 * (thick_env ** 0.62)
+        # Slender architectural blade-like cross-section depth (~1.12 m thick at waist, tapering cleanly toward pointed ends!)
+        thick_env = math.sin(math.pi * (z_norm ** 0.92))
+        hx = 0.11 + 0.45 * (thick_env ** 0.72)
 
         for j in range(nv):
             v = 2.0 * math.pi * j / nv
@@ -53,7 +56,6 @@ def build_eye_of_infinity():
             sv = math.sin(v)
             y = ym + dy * cv
             z = zm + dz * cv
-            # Pure smooth elliptical tube section with gentle uniform curvature across inner eye tunnel
             x = hx * sv
             verts.append((x, y, z))
 
@@ -96,5 +98,6 @@ write_mesh(
     obj.data,
     "peakTramEyeOfInfinity",
     out_path,
-    "Eye of Infinity (2022, Lindy Lee) ultra-smooth cast-bronze sculpture at Peak Tram Central Terminus, Blender 5.2.6 LTS, 0.1 mm units.",
+    "Eye of Infinity (2022, Lindy Lee) slender tall cast-bronze sculpture (~3.4:1 ratio) at Peak Tram Central Terminus, Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True,
 )

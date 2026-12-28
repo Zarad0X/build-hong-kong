@@ -160,7 +160,7 @@ window.buildPeakTram = function buildPeakTram(detail) {
   const mAlum = mat(far ? "#b4bec8" : "#9ca6b0", far ? 0.34 : 0.24, {metalness: far ? 0.30 : 0.74}); // Reflective silver-grey SJB aluminum (06/10/17.jpg)
   const mAlumDark = mat("#3d444c", 0.42, {metalness: 0.52});                      // Panel seams, gaskets & dark anodized trim
   const mChrome = mat("#e8eef4", 0.06, {metalness: 0.94});                        // Mirror-polished stainless steel megacolumns (06/18/19.jpg)
-  const mSplitGranite = mat(far ? "#7e8286" : "#8c9094", 0.88, {metalness: 0.04});// Rough-chiselled neutral-slate granite (02/07/11.jpg)
+  const mSplitGranite = mat(far ? "#8f959b" : "#959ba1", 0.88, {metalness: 0.03});// Cool medium-light silver-grey rough-chiselled granite (02/07/11.jpg)
   const mDarkStone = mat("#404448", 0.76, {metalness: 0.06});                     // Dark slate lobby floor, trackbed, curbs
   const mGraniteSteps = mat("#9ca0a4", 0.82);                                     // Garden Rd granite steps & flush pool ring
   const mPlazaGrey = mat("#92979c", 0.86);                                        // Medium-grey square granite sett plaza paving (02/11.jpg)
@@ -168,6 +168,7 @@ window.buildPeakTram = function buildPeakTram(detail) {
   const mWalkFade = mat("#ad695c", 0.88, {vertexColors: true, transparent: true, alphaTest: 0.015, depthWrite: true}); // Feathered NW footpath
   const mAsphalt = mat("#464b52", 0.94);                                          // Elevated flyover carriageway asphalt
   const mRoadFade = mat("#464b52", 0.94, {vertexColors: true, transparent: true, alphaTest: 0.015, depthWrite: true}); // Feathered ground roads
+  const mCorridorGround = mat("#ffffff", 0.94, {vertexColors: true, transparent: true, alphaTest: 0.015, depthWrite: true}); // Feathered under-flyover & corridor site ground
   const mConcrete = mat("#b4b7b2", 0.88);                                         // Weathered architectural concrete viaducts & flyover
   const mFlyConcrete = mat("#b4b7b2", 0.88, {transparent: true, alphaTest: 0.015, depthWrite: true}); // Flyover deck with feathered SW/NE ends
   const mFlyAsphalt = mat("#464b52", 0.94, {transparent: true, alphaTest: 0.015, depthWrite: true});  // Flyover road with feathered SW/NE ends
@@ -175,8 +176,8 @@ window.buildPeakTram = function buildPeakTram(detail) {
   const mWhiteSoffit = mat("#e8ecef", 0.36, {metalness: 0.22});                   // S-curved canopy soffit
   const mOakWood = mat(far ? "#d2b898" : "#dfc6a6", 0.62, {metalness: 0.04});     // Pale warm natural honey-ash oak boarding wall (05/13/14.jpg)
   const mSeatWood = mat("#c48f56", 0.56, {metalness: 0.04});                      // 6th-gen tram warm oak interior trim & benches
-  const mTilePlat = mat(far ? "#767a7e" : "#cfd3d7", 0.72, {metalness: 0.05});    // Platform medium-grey porcelain tiles (05/12.jpg)
-  const mYellowEdge = mat("#d2ab38", 0.64);                                       // Slim muted yellow platform warning edge & roller brackets
+  const mTilePlat = mat(far ? "#8e9398" : "#d4d3cf", 0.86, {metalness: 0.02});    // Platform calm matte warm-neutral medium grey stone tiles (05/08/12/13.jpg)
+  const mYellowEdge = mat("#ebd042", 0.56, {emissive: "#6b5a14", emissiveIntensity: far ? 0.0 : 0.28}); // Crisp safety yellow platform edge & roller brackets
   const mRedBooth = mat("#b41c22", 0.46, {metalness: 0.08});                      // Recessed red ticket booth & red gallery wash
   const mDarkInterior = mat("#15191e", 0.90);                                     // Deep recessed dark-charcoal exhibition gallery
   const mBronzeEye = mat(far ? "#222529" : "#2b2e33", 0.24, {metalness: 0.76});   // Deep satin dark patinated silicon bronze (10/16.jpg)
@@ -189,8 +190,10 @@ window.buildPeakTram = function buildPeakTram(detail) {
   const mRailWeb = mat("#4d3e33", 0.74, {metalness: 0.46});                       // Weathered iron rail web & tie plates
   const mPulleyTeal = mat("#169b78", 0.38, {metalness: 0.34});                    // Turquoise-green cable pulley housings (09.jpg!)
   const mPoolWater = mat("#0d151b", 0.03, {metalness: 0.62});                     // High-mirror dark reflecting water pool (10/16.jpg!)
-  const mHillSoil = mat("#ffffff", 0.94, {vertexColors: true, transparent: true, alphaTest: 0.015, depthWrite: true}); // Organic opaque-to-ground feathered hillside
-  const mRetainWall = mat("#7a7d79", 0.90);                                       // Weathered neutral-grey granite retaining wall
+  const mHillCore = mat("#ffffff", 0.94, {vertexColors: true});                  // Solid opaque sloped hillside mound (full shadows & occlusion!)
+  const mHillSoil = mat("#ffffff", 0.94, {vertexColors: true, transparent: true, alphaTest: 0.015, depthWrite: false}); // Flat feathered outer hillside skirt
+  const mHillBase = mat("#1f2e18", 0.96);                                         // Buried opaque earth floor sealing hillside base (site: 0 no-floor)
+  const mRetainWall = mat("#9ca2a6", 0.88);                                       // Light-medium neutral-grey split granite retaining wall
   const mLeafDark = mat("#244823", 0.92);
   const mLeafMid = mat("#33602d", 0.90);
   const mLeafBright = mat("#497938", 0.88);
@@ -373,9 +376,9 @@ window.buildPeakTram = function buildPeakTram(detail) {
   // (In close tiers, replaced by sculpted Blender 5.2.6 LTS peakTramPortalStone with real 3D rough-chiselled courses & irregular megalithic rock cheek!)
   if (far) {
     const tierSpecs = [
-      {y0: 3.04, h: 0.44, rOut: 7.30, rIn: 5.10, a0: -1.34, a1: 0.58},
-      {y0: 3.52, h: 0.54, rOut: 7.66, rIn: 5.25, a0: -1.36, a1: 0.60},
-      {y0: 4.10, h: 1.32, rOut: 8.02, rIn: 5.40, a0: -1.38, a1: 0.62},
+      {y0: 3.04, h: 0.38, rOut: 7.42, rIn: 5.10, a0: -1.34, a1: 0.56},
+      {y0: 3.42, h: 0.76, rOut: 7.68, rIn: 5.20, a0: -1.36, a1: 0.58},
+      {y0: 4.18, h: 1.30, rOut: 7.96, rIn: 5.30, a0: -1.38, a1: 0.60},
     ];
     for (const ts of tierSpecs) {
       const sh = new T.Shape();
@@ -399,10 +402,10 @@ window.buildPeakTram = function buildPeakTram(detail) {
     }
     const cheekSh = new T.Shape();
     cheekSh.moveTo(4.48, 0.0);
-    cheekSh.lineTo(8.75, 0.0);
-    cheekSh.lineTo(8.75, 5.05);
-    cheekSh.lineTo(4.65, 5.42);
-    cheekSh.lineTo(3.85, 3.12);
+    cheekSh.lineTo(10.60, 0.0);
+    cheekSh.lineTo(10.60, 7.85);
+    cheekSh.lineTo(4.24, 6.90);
+    cheekSh.lineTo(3.86, 3.04);
     cheekSh.closePath();
     const cheekGeo = new T.ExtrudeGeometry(cheekSh, {depth: 3.27, bevelEnabled: false});
     const cheekMesh = new T.Mesh(cheekGeo, mSplitGranite);
@@ -410,25 +413,19 @@ window.buildPeakTram = function buildPeakTram(detail) {
     cheekMesh.rotation.y = -0.18;
     portalRoot.add(cheekMesh);
   }
-  // Crisp recessed dark shadow reveal channels accenting all 3 curved cantilevered stone overhangs (02.jpg, 07.jpg, 11.jpg!)
-  for (const [ry, rr] of [[3.50, 7.26], [4.08, 7.62]]) {
-    const revGeo = new T.CylinderGeometry(rr, rr, 0.075, far ? 14 : 44, 1, true, -1.34, 1.94);
-    const revMesh = new T.Mesh(revGeo, mDarkStone);
-    revMesh.position.set(0, ry, -5.20);
-    portalRoot.add(revMesh);
-  }
 
   // Left corner: iconic mirror-chrome cylindrical column tucked smoothly directly under the sweeping left stone curve (02.jpg, 07.jpg!)
   addCyl(portalRoot, mChrome, -5.65, 1.56, -1.55, 0.62, 3.12);
   addBox(portalRoot, mDarkStone, -6.20, 1.56, -3.4, 0.65, 3.12, 3.6, 0.28);
 
   // Seamless curved neutral-grey split-face granite retaining wall sweeping NE behind Eye of Infinity reflecting pool (10.jpg, 11.jpg, 16.jpg!)
+  // Begins seamlessly tucked behind the rising 7.85 m right monolith cheek (far-right drop-off pushed well past 02.jpg behind sculpture!)
   const wallPts = [
-    [66.2, -1.6, 5.10],
-    [69.8, -3.1, 4.45],
-    [73.8, -3.7, 3.75],
-    [77.8, -3.5, 2.95],
-    [81.4, -2.1, 2.15],
+    [67.2, -2.0, 7.45],
+    [71.5, -3.4, 6.20],
+    [75.8, -3.8, 4.65],
+    [79.5, -3.4, 3.15],
+    [82.0, -2.0, 2.25],
   ];
   for (let i = 0; i < wallPts.length - 1; i++) {
     const [x0, z0, h0] = wallPts[i], [x1, z1, h1] = wallPts[i + 1];
@@ -438,12 +435,19 @@ window.buildPeakTram = function buildPeakTram(detail) {
     addBox(gPortal, mSplitGranite, 0.5 * (x0 + x1), hm * 0.5, 0.5 * (z0 + z1), len + 0.55, hm, 1.35, ang);
   }
 
-  // Deep recessed dark-charcoal exhibition concourse interior floor, ceiling, and back gallery wall (07.jpg, 15.jpg!)
-  addBox(portalRoot, mDarkStone, -0.3, 0.05, -5.8, 12.0, 0.10, 12.2);
-  addBox(portalRoot, mDarkInterior, -0.3, 3.30, -5.8, 12.0, 0.16, 12.2);
+  // Deep recessed exhibition concourse interior floor, warm-lit architectural upper ceiling backing, and back gallery wall (07.jpg, 15.jpg!)
+  // Ceiling slab spans x in [-4.0, +4.4], z in [-11.3, -0.3]: tucked >1.1 m INSIDE curved left stone eave (ZERO stray protrusion!) AND seals overhead void 100%!
+  const lobbyFloorMesh = new T.Mesh(new T.BoxGeometry(9.6, 0.10, 10.2), mDarkStone);
+  lobbyFloorMesh.position.set(-0.2, 0.05, -6.4);
+  portalRoot.add(lobbyFloorMesh);
+  const lobbyCeilMesh = new T.Mesh(new T.BoxGeometry(8.4, 0.14, 11.0), mDarkInterior);
+  lobbyCeilMesh.position.set(0.2, 3.32, -5.8);
+  portalRoot.add(lobbyCeilMesh);
   addBox(portalRoot, mDarkInterior, -0.3, 1.68, -11.4, 12.2, 3.35, 0.4);
-  // Inner dark charcoal side gallery walls enclosing the recessed Beating Heart exhibition hall cleanly (07.jpg, 15.jpg!)
-  addBox(portalRoot, mDarkInterior,  4.85, 1.68, -6.6, 0.35, 3.35, 9.6);
+  // Inner architectural dark-charcoal side gallery walls enclosing the recessed Beating Heart exhibition hall cleanly (07.jpg, 15.jpg!)
+  const rightJambWall = new T.Mesh(new T.BoxGeometry(0.35, 3.35, 9.6), mDarkInterior);
+  rightJambWall.position.set(4.85, 1.68, -6.6);
+  portalRoot.add(rightJambWall);
   addBox(portalRoot, mDarkInterior, -5.25, 1.68, -7.8, 0.35, 3.35, 7.6);
 
   // SOLID ENCLOSED FRONT-FACING Red Ticketing Pavilion inside left of portal (02.jpg, 07.jpg, 11.jpg!)
@@ -475,55 +479,67 @@ window.buildPeakTram = function buildPeakTram(detail) {
     addBox(boothG, mBarrierGlass,  0.74, 1.88,  0.84, 1.32, 0.92, 0.03);
   }
 
-  // Eye of Infinity COMPLETE UNBROKEN 360-DEGREE pale-grey granite reflecting pool ring + obsidian mirror water (10.jpg, 16.jpg!)
-  // True extruded elliptical ring cleanly raised to top y=+0.108 m (above plaza 0.02 & brick walk 0.07 -> ZERO clipped notches!)
+  // Eye of Infinity COMPLETE UNBROKEN 360-DEGREE sleek low granite reflecting pool rim + obsidian mirror water (02.jpg, 10.jpg, 16.jpg!)
   {
-    const rxOut = 5.36, rzOut = 4.18, rxIn = 4.42, rzIn = 3.45;
+    const rxOut = 5.36, rzOut = 4.18, rxIn = 4.62, rzIn = 3.58;
     const rSh = new T.Shape();
     rSh.absellipse(0, 0, rxOut, rzOut, 0, PI * 2, false, 0);
     const rHole = new T.Path();
     rHole.absellipse(0, 0, rxIn, rzIn, 0, PI * 2, true, 0);
     rSh.holes.push(rHole);
-    const ringGeo = new T.ExtrudeGeometry(rSh, {depth: 0.14, bevelEnabled: false, curveSegments: far ? 20 : 48});
+    const ringGeo = new T.ExtrudeGeometry(rSh, {depth: 0.10, bevelEnabled: false, curveSegments: far ? 20 : 48});
     ringGeo.rotateX(-PI / 2);
     const poolRing = new T.Mesh(ringGeo, mGraniteSteps);
-    poolRing.position.set(EYE_X, -0.032, EYE_Z); // Top surface at y = +0.108 m (100% unbroken 360 deg!)
+    poolRing.position.set(EYE_X, -0.022, EYE_Z); // Sleek low 7.8 cm flush architectural pool rim (ZERO chunky dwarf walls!)
     gPlaza.add(poolRing);
 
     const wSh = new T.Shape();
     wSh.absellipse(0, 0, rxIn + 0.04, rzIn + 0.04, 0, PI * 2, false, 0);
-    const wGeo = new T.ExtrudeGeometry(wSh, {depth: 0.08, bevelEnabled: false, curveSegments: far ? 20 : 48});
+    const wGeo = new T.ExtrudeGeometry(wSh, {depth: 0.07, bevelEnabled: false, curveSegments: far ? 20 : 48});
     wGeo.rotateX(-PI / 2);
     const poolWater = new T.Mesh(wGeo, mPoolWater);
-    poolWater.position.set(EYE_X, 0.016, EYE_Z); // Mirror water flush at y = +0.096 m inside 1.2 cm stone lip!
+    poolWater.position.set(EYE_X, 0.002, EYE_Z); // Mirror water flush at y = +0.072 m inside sleek 6 mm stone rim!
     gPlaza.add(poolWater);
   }
 
-  // Unified neat low split-face neutral-grey granite benches curving neatly along the unbroken pool ring (10.jpg!)
+  // Sleek modern outdoor light wooden-slat curved benches on slim dark-charcoal metal legs beside the open reflecting pool (02.jpg, 16.jpg!)
   for (const [bx, bz, bl, ry] of [
-    [EYE_X + 0.35, EYE_Z + 4.25, 2.85, -0.10],
-    [EYE_X - 3.05, EYE_Z + 3.40, 2.55,  0.46],
-    [EYE_X + 3.75, EYE_Z + 3.20, 2.25, -0.58],
+    [EYE_X - 3.35, EYE_Z + 4.35, 2.25,  0.44],
+    [EYE_X + 0.55, EYE_Z + 4.82, 2.30, -0.08],
   ]) {
-    addBox(gPlaza, mSplitGranite, bx, 0.25, bz, bl, 0.44, 0.64, ry);
-    if (!far) {
-      addBox(gPlaza, mGraniteSteps, bx, 0.48, bz, bl + 0.04, 0.045, 0.68, ry);
+    const bG = new T.Group();
+    bG.position.set(bx, 0.02, bz);
+    bG.rotation.y = ry;
+    gPlaza.add(bG);
+    // 5 crisp spaced light natural oak timber slats forming an open slatted seat (y = 0.45 m)
+    for (let sl = -2; sl <= 2; sl++) {
+      addBox(bG, mOakWood, 0, 0.45, sl * 0.115, bl, 0.036, 0.088);
+    }
+    // Slim dark-charcoal steel under-frame rails & 3 pairs of slim open metal legs (daylight passes cleanly beneath!)
+    addBox(bG, mCharcoal, 0, 0.405, -0.18, bl - 0.18, 0.042, 0.042);
+    addBox(bG, mCharcoal, 0, 0.405,  0.18, bl - 0.18, 0.042, 0.042);
+    for (const lx of [-bl * 0.36, 0, bl * 0.36]) {
+      addBox(bG, mCharcoal, lx, 0.405, 0, 0.045, 0.045, 0.50);
+      addBox(bG, mCharcoal, lx, 0.21, -0.21, 0.045, 0.42, 0.045, 0,  0.12, 0);
+      addBox(bG, mCharcoal, lx, 0.21,  0.21, 0.045, 0.42, 0.045, 0, -0.12, 0);
+      addBox(bG, mCharcoal, lx, 0.015, 0,    0.065, 0.03, 0.52);
     }
   }
 
-  // Far LOD simplified Eye of Infinity ovoid (close tiers mount Blender peakTramEyeOfInfinity!)
+  // Far LOD simplified slender Eye of Infinity ovoid (close tiers mount Blender peakTramEyeOfInfinity!)
   if (far) {
-    const farEye = new T.Mesh(new T.TorusGeometry(2.1, 0.68, 8, 18), mBronzeEye);
-    farEye.position.set(EYE_X, EYE_Y0 + 5.0, EYE_Z);
-    farEye.scale.set(0.55, 1.82, 0.72);
+    const farEye = new T.Mesh(new T.TorusGeometry(2.1, 0.58, 8, 18), mBronzeEye);
+    farEye.position.set(EYE_X, EYE_Y0 + 5.1, EYE_Z);
+    farEye.scale.set(0.42, 1.92, 0.56);
     farEye.rotation.y = PI * 0.5 - 0.18;
     gEye.add(farEye);
   }
 
   // =========================================================================
-  // 5. 2022 EXTENDED TERMINUS: SPIRAL-PORTAL TRAVELATOR HALL (X = -41 .. +23)
+  // 5. 2022 EXTENDED TERMINUS: SPIRAL-PORTAL TRAVELATOR HALL (X = -41 .. +26)
+  //    (Connector hall embeds cleanly into SJB SW semicircular apse -> 0 slits!)
   // =========================================================================
-  addBox(gTravelator, mWhiteClad, 14.2, 2.35, -7.2, 18.8, 4.4, 6.8, 0.22);
+  addBox(gTravelator, mWhiteClad, 15.8, 2.25, -7.0, 22.8, 4.70, 7.2, 0.22);
 
   const travLen = 47.6;
   const travCenter = {x: -18.2, y: 4.35, z: -8.35};
@@ -539,9 +555,9 @@ window.buildPeakTram = function buildPeakTram(detail) {
   addBox(travGroup, mConcrete, 0, -0.40, 0, travLen, 0.8, 7.6);
   addBox(travGroup, mWhiteClad, 0, 2.1, -3.55, travLen, 4.2, 0.45);
   addBox(travGroup, mWhiteClad, 0, 2.1,  3.55, travLen, 4.2, 0.45);
-  addBox(travGroup, mWhiteClad, 0, 4.45, -2.35, travLen, 0.42, 2.95, 0, 0.34, 0);
-  addBox(travGroup, mWhiteClad, 0, 4.45,  2.35, travLen, 0.42, 2.95, 0, -0.34, 0);
-  addBox(travGroup, mSkyGlass, 0, 4.92, 0, travLen - 1.2, 0.10, 2.45);
+  addBox(travGroup, mWhiteClad, 0, 4.74, -2.52, travLen, 0.22, 2.38, 0, -0.34, 0);
+  addBox(travGroup, mWhiteClad, 0, 4.74,  2.52, travLen, 0.22, 2.38, 0,  0.34, 0);
+  addBox(travGroup, mSkyGlass, 0, 4.96, 0, travLen - 1.2, 0.10, 2.75);
 
   // Grounded concrete foundation substructure & architectural concrete pilasters under travelator hall
   // (Clean light-grey chamfered concrete plinth collars — NO black LEGO shoeboxes sticking into empty ground!)
@@ -604,18 +620,18 @@ window.buildPeakTram = function buildPeakTram(detail) {
     gPlatform.add(platBaseG);
   }
   addBox(platGroup, mDarkStone, 0, -0.18, 0, PLAT_LEN + 1.0, 0.36, 3.2);
-  // SE Alighting Platform deck (+Z = +1.42 .. +5.45 m) with refined slim 8 cm muted safety edge (05/12.jpg!)
-  addBox(platGroup, mTilePlat, 0, 0.32, 3.52, PLAT_LEN, 0.64, 4.14);
-  addBox(platGroup, mYellowEdge, 0, 0.648, 1.50, PLAT_LEN, 0.018, 0.085);
-  // NW Boarding Platform deck (-Z = -1.42 .. -6.20 m)
-  addBox(platGroup, mTilePlat, 0, 0.32, -3.85, PLAT_LEN, 0.64, 4.65);
-  addBox(platGroup, mYellowEdge, 0, 0.648, -1.50, PLAT_LEN, 0.018, 0.085);
-  // Pale natural oak boarding back wall spanning the full waiting platform (x=-19..+8.8, 05/13.jpg!)
-  // + Full-length white architectural roof soffit cap & SW end return so NO bare wall top pokes into sky (09.jpg!)
-  addBox(platGroup, mOakWood,   -5.1, 2.85, -6.10, 27.8, 4.75, 0.45);
-  addBox(platGroup, mWhiteClad, 14.0, 2.85, -6.10, 10.6, 4.75, 0.45);
+  // SE Alighting Platform deck (+Z = +1.55 .. +5.01 m) with flush non-overlapping yellow edge (+1.435..+1.545) & outer strip (+5.21..+5.55) -> ZERO flicker!
+  addBox(platGroup, mTilePlat,   0, 0.32,  3.28, PLAT_LEN, 0.64, 3.46);
+  addBox(platGroup, mTilePlat,   0, 0.32,  5.38, PLAT_LEN, 0.64, 0.34);
+  addBox(platGroup, mYellowEdge, 0, 0.32,  1.49, PLAT_LEN, 0.64, 0.11);
+  // NW Boarding Platform deck (-Z = -1.56 .. -6.20 m) with flush non-overlapping yellow edge (-1.555..-1.445) -> ZERO flicker!
+  addBox(platGroup, mTilePlat,   0, 0.32, -3.88, PLAT_LEN, 0.64, 4.64);
+  addBox(platGroup, mYellowEdge, 0, 0.32, -1.50, PLAT_LEN, 0.64, 0.11);
+  // Pale natural oak boarding back wall stopping cleanly below white roof soffit cap (ZERO coplanar flicker with white fascia!)
+  addBox(platGroup, mOakWood,   -5.1, 2.66, -6.10, 27.8, 4.38, 0.45);
+  addBox(platGroup, mWhiteClad, 14.0, 2.66, -6.10, 10.6, 4.38, 0.45);
   addBox(platGroup, mWhiteClad,  0.0, 5.26, -4.95, PLAT_LEN + 1.2, 0.44, 3.10);
-  addBox(platGroup, mWhiteClad,  0.0, 5.18, -6.15, PLAT_LEN + 1.2, 0.72, 0.52);
+  addBox(platGroup, mWhiteClad,  0.0, 5.18, -6.28, PLAT_LEN + 1.2, 0.72, 0.34);
   addBox(platGroup, mWhiteClad, -19.0, 2.85, -5.05, 0.48, 4.95, 2.65);
   addBox(platGroup, mTilePlat, 19.5, 0.32, 0, 2.6, 0.64, 10.6);
 
@@ -672,7 +688,7 @@ window.buildPeakTram = function buildPeakTram(detail) {
 
   // Far LOD 2-car 6th-gen Peak Tram docked smoothly along the uniform-grade platform (ZERO V-kink!)
   if (far) {
-    for (const [sc, rev] of [[14.6, false], [31.3, true]]) {
+    for (const [sc, rev] of [[16.0, false], [32.7, true]]) {
       const carG = new T.Group();
       placeOnTrack(carG, sc, 0, 0.14, rev);
       gTram.add(carG);
@@ -735,20 +751,69 @@ window.buildPeakTram = function buildPeakTram(detail) {
   islMesh.position.y = -0.04;
   gPlaza.add(islMesh);
 
-  // Curved HK herringbone red-brick pedestrian sidewalk edging along Tramway Lane & Garden Road (clear of 360 deg pool ring!)
-  const brickPts = [
-    [84.8, 3.2], [81.8, 8.8], [73.8, 12.0], [62.5, 12.6], [52.0, 9.8],
-    [53.5, 7.2], [63.2, 9.8], [72.2, 9.3], [79.4, 6.7], [82.2, 2.6],
-  ];
+  // Smooth curved HK herringbone red-brick pedestrian sidewalk edging along Tramway Lane & Garden Road (24-seg smooth Catmull-Rom curve — ZERO jagged kinks! 02.jpg!)
+  const sampleSmooth2D = (ctrl, segs = 24) => {
+    const c = new T.CatmullRomCurve3(ctrl.map(([x, z]) => new T.Vector3(x, 0, z)), false, "centripetal");
+    return c.getPoints(segs).map(p => [p.x, p.z]);
+  };
+  const smoothOuterKerbPts = sampleSmooth2D([[84.8, 3.2], [81.8, 8.8], [73.8, 12.0], [62.5, 12.6], [52.0, 9.8]], far ? 12 : 24);
+  const smoothInnerKerbPts = sampleSmooth2D([[82.2, 2.6], [79.4, 6.7], [72.2, 9.3], [63.2, 9.8], [53.5, 7.2]], far ? 12 : 24);
+  const brickPts = [...smoothOuterKerbPts, ...smoothInnerKerbPts.slice().reverse()];
   const brSh = new T.Shape();
   brSh.moveTo(brickPts[0][0], -brickPts[0][1]);
   for (let i = 1; i < brickPts.length; i++) brSh.lineTo(brickPts[i][0], -brickPts[i][1]);
   brSh.closePath();
-  const brGeo = new T.ExtrudeGeometry(brSh, {depth: 0.06, bevelEnabled: false});
+  const brGeo = new T.ExtrudeGeometry(brSh, {depth: 0.045, bevelEnabled: false});
   brGeo.rotateX(-PI / 2);
   const brMesh = new T.Mesh(brGeo, mBrickRed);
-  brMesh.position.y = 0.01;
+  brMesh.position.y = 0.015; // Top at +0.060 m (4.0 cm above islMesh +0.020, 2.5 cm below smooth inner kerb -> ZERO flicker!)
   gPlaza.add(brMesh);
+
+  // CONTINUOUS FEATHERED UNDER-FLYOVER & CORRIDOR SITE GROUND (closes 520 m² hole, grounds ALL travelator/platform/flyover pier bases,
+  // and feathers 100% of outer edges cleanly into the dark Hong Kong basemap -> site: 0 holes, 0% bare foot, ~0% hard edge!)
+  {
+    const corridorGround = new T.Mesh(makeFeatheredRibbon(far ? 24 : 52, far ? 10 : 20, (fu, fv) => {
+      const wx = -88.0 + fu * 168.0; // -88 (blends into SW hillside) .. +80 (blends under NE Tramway Ln / flyover piers)
+      // Smooth corridor spine following travelator/platform/SJB + Cotton Tree Drive flyover piers
+      const tX = Math.max(0, Math.min(1, (wx + 88.0) / 168.0));
+      const zMin = -18.5 + 3.0 * smoothstep(-30.0, 30.0, wx) + 6.5 * smoothstep(35.0, 76.0, wx);
+      const zMax =  16.5 + 14.5 * smoothstep(-58.0, 55.0, wx);
+      const wz = zMin + fv * (zMax - zMin);
+      const aSW = smoothstep(-88.0, -76.0, wx);
+      const aNE = 1.0 - smoothstep(66.0, 80.0, wx);
+      const aNW = smoothstep(0.0, 0.22, fv);
+      const aSE = 1.0 - smoothstep(0.78, 1.0, fv);
+      const alpha = aSW * aNE * aNW * aSE;
+      // Approximate Cotton Tree Drive flyover z-centerline for authentic under-flyover asphalt vs HK Park verge shading
+      const zFly = -9.2 + 30.6 * Math.pow(tX, 0.78);
+      const underFly = Math.exp(-Math.pow((wz - zFly) / 7.2, 2.0));
+      const alongRoad = Math.exp(-Math.pow((wz - (-5.0 + 18.0 * tX)) / 9.5, 2.0));
+      const mottle = 0.5 + 0.5 * Math.sin(wx * 0.22 + wz * 0.31) * Math.cos(wx * 0.13 - wz * 0.19);
+      // Linear RGB weathered dark Hong Kong asphalt under Cotton Tree Drive flyover & dark mossy HK Park verge beside travelator/platform
+      const r = 0.038 + 0.024 * underFly + 0.010 * alongRoad + 0.008 * mottle;
+      const g = 0.048 + 0.014 * underFly + 0.008 * alongRoad + 0.008 * mottle;
+      const b = 0.038 + 0.026 * underFly + 0.012 * alongRoad + 0.006 * mottle;
+      return {x: wx, y: -0.075, z: wz, r, g, b, a: alpha};
+    }), mCorridorGround);
+    corridorGround.renderOrder = -2;
+    corridorGround.userData.ground = true;
+    gPlaza.add(corridorGround);
+
+    // Soft elliptical feathered road/junction collar wrapping ALL outer edges of the NE plaza tip (Garden Rd / Tramway Ln junction!)
+    const neCollar = new T.Mesh(makeFeatheredRibbon(far ? 18 : 34, far ? 10 : 18, (fu, fv) => {
+      const ang = fu * PI * 2;
+      const rad = 0.15 + fv * 0.85;
+      const rx = 21.5, rz = 17.5;
+      const wx = 73.5 + Math.cos(ang) * rx * rad;
+      const wz =  2.2 + Math.sin(ang) * rz * rad;
+      const alpha = 1.0 - smoothstep(0.60, 1.0, rad);
+      const mottle = 0.5 + 0.5 * Math.sin(wx * 0.35 + wz * 0.42);
+      return {x: wx, y: -0.085, z: wz, r: 0.056 + 0.010 * mottle, g: 0.060 + 0.010 * mottle, b: 0.066 + 0.010 * mottle, a: alpha};
+    }), mCorridorGround);
+    neCollar.renderOrder = -2;
+    neCollar.userData.ground = true;
+    gRoads.add(neCollar);
+  }
 
   // SE Tramway Lane & Entrance Junction feathered ground-flush asphalt apron (ZERO vertical box walls, ZERO hard cut edge!)
   // Inner core is 100% opaque (seals bottom-left plaza gap in 02/07/10.jpg); outer SE, SW, and NE borders smoothly alpha-feather into basemap!
@@ -768,6 +833,7 @@ window.buildPeakTram = function buildPeakTram(detail) {
     return {x: wx, y, z: wz, a: alpha};
   }), mRoadFade);
   tramwayApron.renderOrder = -1;
+  tramwayApron.userData.ground = true;
   gRoads.add(tramwayApron);
 
   // NW Garden Road feathered ground-flush asphalt ribbon (ZERO concrete slab block / grBase side wall!)
@@ -788,6 +854,7 @@ window.buildPeakTram = function buildPeakTram(detail) {
     return {x: wx, y, z: wz, a: alpha};
   }), mRoadFade);
   gardenRoad.renderOrder = -1;
+  gardenRoad.userData.ground = true;
   gRoads.add(gardenRoad);
 
   // Ground-hugging NW Garden Road herringbone red-brick pedestrian footpath (feathers smoothly at SW & NE ends, ZERO floating concrete slab!)
@@ -806,6 +873,7 @@ window.buildPeakTram = function buildPeakTram(detail) {
     return {x: wx, y, z: wz, a: alpha};
   }), mWalkFade);
   nwWalkMesh.renderOrder = -1;
+  nwWalkMesh.userData.ground = true;
   gPlaza.add(nwWalkMesh);
 
   // CONTINUOUS COTTON TREE DRIVE ELEVATED FLYOVER VIADUCT:
@@ -888,8 +956,8 @@ window.buildPeakTram = function buildPeakTram(detail) {
   //     Strictly capped < 16.0 m so terrain = 0/0!
   // =========================================================================
   const HILL_S0 = 26.0, HILL_S1 = 81.0;
-  const HILL_LAT_OFFS = [-17.5, -14.2, -11.0, -8.0, -5.2, -2.6, 0.0, 2.6, 5.2, 8.0, 11.0, 14.2, 17.5];
-  const HILL_LAT_DY   = [ -6.0,  -3.2,  -0.8,  0.2, -1.0, -1.8, -2.2, -3.0, -4.2, -5.8, -7.8, -9.4, -10.8];
+  const HILL_LAT_OFFS = [-17.5, -15.6, -13.8, -12.0, -10.2, -8.2, -5.6, -2.8, 0.0, 2.8, 5.6, 8.2, 10.2, 12.0, 13.8, 15.6, 17.5];
+  const HILL_LAT_DY   = [ -6.0,  -4.4,  -2.9,  -1.4,  -0.4,  0.2, -0.9, -1.8, -2.2, -3.1, -4.4, -6.0,  -7.3,  -8.4,  -9.3, -10.1, -10.8];
 
   function interpHillDy(dz) {
     if (dz <= HILL_LAT_OFFS[0]) return HILL_LAT_DY[0];
@@ -921,21 +989,28 @@ window.buildPeakTram = function buildPeakTram(detail) {
     const cx = p.x - p.fx * extraS, cz = p.z - p.fz * extraS;
     const cy = p.y + extraS * 0.20;
     const mask = hillMask(sc, dz);
-    // Terrain height rolls smoothly to y = 0.01 m BEFORE alpha starts fading (mask >= 0.22 is 100% solid opaque!)
-    const hMask = Math.pow(smoothstep(0.22, 1.0, mask), 0.72);
+    // Terrain height rolls smoothly to flat y = 0.015 m by mask = 0.38 BEFORE core/skirt seam at mask = 0.16!
+    // Guarantees 100% of elevated hill quads are inside opaque hillCore + hillBase (site: 0 no-floor) & skirt is dead-flat!
+    const hMask = Math.pow(smoothstep(0.38, 1.0, mask), 0.72);
     const undul = 0.30 * Math.sin(sc * 0.33 + dz * 0.41) + 0.18 * Math.cos(sc * 0.72 - dz * 0.58);
     const rawY = Math.max(0.0, cy + interpHillDy(dz) + undul) * hMask;
     const clampedY = rawY > 13.5 ? 13.5 + 2.4 * Math.tanh((rawY - 13.5) / 4.2) : rawY;
-    const vy = Math.max(0.01, clampedY);
-    const alpha = smoothstep(0.01, 0.22, mask);
+    const vy = Math.max(0.015, clampedY);
+    const alpha = smoothstep(0.01, 0.16, mask);
     return {x: cx + p.rx * dz, y: vy, z: cz + p.rz * dz, p, mask, alpha};
   }
 
   function buildSmoothHillside() {
     const segs = far ? 24 : 52;
     const verts = [];
-    const colsArr = [];
-    const indices = [];
+    const baseVerts = [];
+    const colsRgb = [];
+    const colsRgba = [];
+    const masks = [];
+    const ys = [];
+    const coreIdx = [];
+    const skirtIdx = [];
+    const baseIdx = [];
     const cols = HILL_LAT_OFFS.length;
 
     for (let i = 0; i <= segs; i++) {
@@ -944,6 +1019,9 @@ window.buildPeakTram = function buildPeakTram(detail) {
         const dz = HILL_LAT_OFFS[j];
         const hp = sampleHill(s, dz);
         verts.push(hp.x, hp.y, hp.z);
+        baseVerts.push(hp.x, -0.10, hp.z);
+        masks.push(hp.mask);
+        ys.push(hp.y);
         // Deep natural dark Victoria Peak forest-floor humus & moss coloration + smooth RGBA alpha edge feathering!
         const underTrack = Math.exp(-(dz * dz) / 10.5);
         const rocky = Math.max(0, (Math.abs(dz) - 9.0) / 6.0);
@@ -951,23 +1029,52 @@ window.buildPeakTram = function buildPeakTram(detail) {
         const r = 0.11 + 0.05 * mottle + 0.07 * rocky + 0.04 * underTrack;
         const g = 0.18 + 0.07 * mottle + 0.03 * rocky - 0.04 * underTrack;
         const b = 0.09 + 0.04 * mottle + 0.06 * rocky + 0.03 * underTrack;
-        colsArr.push(r, g, b, hp.alpha);
+        colsRgb.push(r, g, b);
+        colsRgba.push(r, g, b, hp.alpha);
       }
     }
     for (let i = 0; i < segs; i++) {
       for (let j = 0; j < cols - 1; j++) {
         const a = i * cols + j, b = (i + 1) * cols + j, c = (i + 1) * cols + j + 1, d = i * cols + j + 1;
-        indices.push(a, b, c, a, c, d);
+        const mMin = Math.min(masks[a], masks[b], masks[c], masks[d]);
+        const mMax = Math.max(masks[a], masks[b], masks[c], masks[d]);
+        const yMax = Math.max(ys[a], ys[b], ys[c], ys[d]);
+        if (mMin >= 0.16 || yMax > 0.04) {
+          coreIdx.push(a, b, c, a, c, d);
+          baseIdx.push(a, b, c, a, c, d);
+        } else if (mMax > 0.005) {
+          skirtIdx.push(a, b, c, a, c, d);
+        }
       }
     }
-    const geo = new T.BufferGeometry();
-    geo.setAttribute("position", new T.Float32BufferAttribute(verts, 3));
-    geo.setAttribute("color", new T.Float32BufferAttribute(colsArr, 4));
-    geo.setIndex(indices);
-    geo.computeVertexNormals();
-    const hillMesh = new T.Mesh(geo, mHillSoil);
-    hillMesh.renderOrder = -1;
-    gHill.add(hillMesh);
+    // 1) Solid opaque hillside earth mound (casts/receives full shadows & occlusion, zero transparent hollow tent!)
+    const coreGeo = new T.BufferGeometry();
+    coreGeo.setAttribute("position", new T.Float32BufferAttribute(verts, 3));
+    coreGeo.setAttribute("color", new T.Float32BufferAttribute(colsRgb, 3));
+    coreGeo.setIndex(coreIdx);
+    coreGeo.computeVertexNormals();
+    const hillCore = new T.Mesh(coreGeo, mHillCore);
+    hillCore.userData.ground = true;
+    gHill.add(hillCore);
+
+    // 2) Buried opaque ground floor cap strictly underneath opaque mound at y = -0.10 m (seals mound base -> site: 0 no-floor!)
+    const baseGeo = new T.BufferGeometry();
+    baseGeo.setAttribute("position", new T.Float32BufferAttribute(baseVerts, 3));
+    baseGeo.setIndex(baseIdx);
+    baseGeo.computeVertexNormals();
+    const hillBase = new T.Mesh(baseGeo, mHillBase);
+    gHill.add(hillBase);
+
+    // 3) Seamless flat feathered outer skirt (shares exact alpha=1.0 y=0.015 boundary with hillCore -> zero seam, zero flicker!)
+    const skirtGeo = new T.BufferGeometry();
+    skirtGeo.setAttribute("position", new T.Float32BufferAttribute(verts, 3));
+    skirtGeo.setAttribute("color", new T.Float32BufferAttribute(colsRgba, 4));
+    skirtGeo.setIndex(skirtIdx);
+    skirtGeo.computeVertexNormals();
+    const hillSkirt = new T.Mesh(skirtGeo, mHillSoil);
+    hillSkirt.renderOrder = -1;
+    hillSkirt.userData.ground = true;
+    gHill.add(hillSkirt);
   }
   buildSmoothHillside();
 
@@ -1043,20 +1150,22 @@ window.buildPeakTram = function buildPeakTram(detail) {
       T, root, hk, rand, far, detail,
       gTower, gPortal, gEye, gTravelator, gPlatform, gTram, gTrack, gPlaza, gRoads, gHill, gNight,
       sjbRoot, portalRoot, travGroup, platGroup, flySpan, flySegData,
-      islMesh, brMesh, nwWalkMesh, tramwayApron, gardenRoad,
+      islMesh, brMesh, nwWalkMesh, tramwayApron, gardenRoad, lobbyFloorMesh, lobbyCeilMesh, rightJambWall,
+      smoothOuterKerbPts, smoothInnerKerbPts,
       addBox, addCyl, pushInst, sampleTrack, placeOnTrack, sampleHill,
       SJB_CX, SJB_CZ, SJB_RY, SJB_L, SJB_W, SJB_R, SJB_Y_PODIUM, SJB_Y_LOBBY, SJB_Y_SHAFT0, SJB_FLOORS, SJB_FH, SJB_Y_CROWN0, SJB_Y_TOP,
       EYE_X, EYE_Z, EYE_Y0, PLAT_LEN, S_MAX,
       mAlum, mAlumDark, mChrome, mSplitGranite, mDarkStone, mGraniteSteps, mPlazaGrey, mBrickRed, mWalkFade,
-      mAsphalt, mRoadFade, mConcrete, mFlyConcrete, mFlyAsphalt, mWhiteClad, mWhiteSoffit, mOakWood, mSeatWood, mTilePlat, mYellowEdge,
+      mAsphalt, mRoadFade, mCorridorGround, mConcrete, mFlyConcrete, mFlyAsphalt, mWhiteClad, mWhiteSoffit, mOakWood, mSeatWood, mTilePlat, mYellowEdge,
       mRedBooth, mDarkInterior, mBronzeEye, mTramGreen, mTramRoof, mGoldTrim, mCharcoal, mBronzeGrate, mSteelRail, mRailWeb,
-      mPulleyTeal, mPoolWater, mHillSoil, mRetainWall, mLeafDark, mLeafMid, mLeafBright, mBougain, mTrunk,
+      mPulleyTeal, mPoolWater, mHillCore, mHillSoil, mRetainWall, mLeafDark, mLeafMid, mLeafBright, mBougain, mTrunk,
       mSjbGlass, mLobbyGlass, mSkyGlass, mTramGlass, mBarrierGlass,
       mWarmGlow, mRedGlow, mSignGlow, mTramHeadGlow, mTramGreenLight, mEyeStarGlow, mOfficeLit,
     });
   }
 
   flushBatches();
+  if (closeApi && closeApi.finishWeather) closeApi.finishWeather();
 
   // =========================================================================
   // 10. CURATED DETAIL VIEWS & DYNAMIC NIGHT MODE
@@ -1108,13 +1217,13 @@ window.buildPeakTram = function buildPeakTram(detail) {
       note: "AGC Design 自動行人道室內：白色斜縫摺紙鋁板牆、三角暖光暗槽、原木護牆與條紋天窗",
     },
     platform: {
-      target: [-56.6, 10.7, -2.0],
-      theta: 1.38,
-      phi: 1.65,
-      distance: 15.2,
+      target: [-55.6, 10.5, -2.2],
+      theta: 1.41,
+      phi: 1.63,
+      distance: 15.0,
       fieldOfView: 58,
-      mobile: {distance: 17.5, fieldOfView: 62},
-      note: "2022 年擴建登車／落車月台、S 形白色懸挑鋁天幕、紅棉路高架縱肋橋底、淺橡木牆與玻璃閘門",
+      mobile: {distance: 17.2, fieldOfView: 62},
+      note: "2022 年擴建登車／落車月台、3D 百葉白色懸挑天幕、紅棉路高架縱肋橋底、淺橡木牆與透明玻璃安全閘門",
     },
     tram: {
       target: [-80.0, 13.6, 2.55],

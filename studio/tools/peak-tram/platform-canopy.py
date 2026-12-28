@@ -1,9 +1,7 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/peak-tram/platform-canopy.py -- src/landmarks/peak-tram/close/platform-canopy.js
-Sculpt 2022 AGC Design sleek horizontal-winged S-curved cantilevered white aluminum platform canopy (5.0 m bay).
-Reference: Peak_Tram_Central_Terminus_alighting_platform_27-08-2022.jpg (05.jpg) & Peak_Tram_in_Central_Termiuns_27-08-2022.jpg (12.jpg).
-Local metres: X along platform [-2.50, +2.50], Y=0 at SE column line -> Y=+3.55 m razor-tapered horizontal cantilever wing!
-Profile: crisp concave root curve from column head -> clear S-inflection -> sleek flat-tapered horizontal wing underside
-hovering neatly below the ribbed Cotton Tree Drive concrete flyover soffit (NOT a tall barrel vault!).
+Sculpt 2022 AGC Design sleek horizontal-winged S-curved cantilevered white aluminum platform canopy (5.0 m bay)
+with continuous razor-straight LONGITUDINAL white aluminum underside louvers running uninterrupted along the tram tracks (05.jpg, 12.jpg, 13.jpg).
+Local metres: X along platform [-2.50, +2.50], Y=0 at SE column line -> Y=+3.62 m razor-tapered horizontal cantilever wing!
 """
 import sys
 sys.dont_write_bytecode = True
@@ -29,18 +27,14 @@ def cubic_bezier(p0, p1, p2, p3, t):
 def build_canopy_bay():
     bm = bmesh.new()
 
-    # Signature 2022 AGC Design S-curved horizontal cantilevered aluminum wing (05.jpg left overhead!):
-    # Distinct vertical fascia drop at column -> tight concave S-curve bend -> crisp horizontal-to-slight-upward flared wing
-    # tapering cleanly to a razor-sharp sculpted aerodynamic nose at Y=+3.55 m!
+    # Signature 2022 AGC Design S-curved horizontal cantilevered aluminum wing (05.jpg, 13.jpg):
     n_s1 = 10
     n_s2 = 12
-    n_top = 12
-    # 1. Tight concave root sweep from column head (0.0, 0.0) up & inward into convex S-shoulder (0.88, 0.72)
+    n_top = 10
     s1_pts = [
         cubic_bezier((0.00, 0.00), (0.02, 0.36), (0.28, 0.66), (0.88, 0.72), k / n_s1)
         for k in range(n_s1 + 1)
     ]
-    # 2. Classic S-inflection flattening into sleek horizontal wing soffit -> razor nose (3.55, 0.80)
     s2_pts = [
         cubic_bezier((0.88, 0.72), (1.58, 0.78), (2.55, 0.72), (3.55, 0.80), k / n_s2)
         for k in range(1, n_s2 + 1)
@@ -48,9 +42,7 @@ def build_canopy_bay():
     bot_pts = s1_pts + s2_pts
     n_bot = len(bot_pts) - 1
 
-    # Sharp razor-tapered aerodynamic wing lip (matching 05.jpg left wing tip!)
     nose_pts = [(3.62, 0.84), (3.42, 0.90)]
-    # Sleek low-profile weather roof sloping gently back to SE gutter (0.0, 0.84)
     top_pts = [
         cubic_bezier((3.42, 0.90), (2.25, 0.94), (1.05, 0.96), (0.00, 0.86), k / n_top)
         for k in range(1, n_top + 1)
@@ -60,42 +52,45 @@ def build_canopy_bay():
     profile = bot_pts + nose_pts + top_pts + back_pts
     n_p = len(profile)
 
-    # Crisp recessed aluminum cassette panel reveals every 1.25 m along X in [-2.50, +2.50]
-    x_stations = [
-        (-2.50, 0.0),
-        (-2.47, 1.0),
-        (-1.28, 1.0),
-        (-1.25, 0.0),
-        (-1.22, 1.0),
-        (-0.03, 1.0),
-        (0.00, 0.0),
-        (0.03, 1.0),
-        (1.22, 1.0),
-        (1.25, 0.0),
-        (1.28, 1.0),
-        (2.47, 1.0),
-        (2.50, 0.0),
-    ]
+    # Clean smooth continuous longitudinal shell along X [-2.50, +2.50] (ZERO jagged transverse step indents!)
+    r0 = [bm.verts.new((-2.50, py, pz)) for (py, pz) in profile]
+    r1 = [bm.verts.new(( 2.50, py, pz)) for (py, pz) in profile]
+    for k in range(n_p):
+        kn = (k + 1) % n_p
+        bm.faces.new([r0[k], r1[k], r1[kn], r0[kn]])
+    bm.faces.new(list(reversed(r0)))
+    bm.faces.new(r1)
 
-    rings = []
-    for x, flush in x_stations:
-        inset = 0.0 if flush > 0.5 else 0.015
-        ring = []
-        for idx, (py, pz) in enumerate(profile):
-            if inset > 0 and idx <= n_bot:
-                ring.append(bm.verts.new((x, py, pz + inset)))
-            else:
-                ring.append(bm.verts.new((x, py, pz)))
-        rings.append(ring)
+    # Crisp continuous LONGITUDINAL architectural aluminum louver slats running uninterrupted along X (parallel to the tram tracks! 05/13.jpg!)
+    slat_indices = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21]
+    for si in slat_indices:
+        py, pz = bot_pts[si]
+        p_prev = bot_pts[max(0, si - 1)]
+        p_next = bot_pts[min(n_bot, si + 1)]
+        ty = p_next[0] - p_prev[0]
+        tz = p_next[1] - p_prev[1]
+        tlen = max(math.hypot(ty, tz), 1e-6)
+        ty /= tlen
+        tz /= tlen
+        ny = tz
+        nz = -ty
+        if nz > 0.25:
+            ny, nz = -ny, -nz
 
-    for s in range(len(rings) - 1):
-        r0, r1 = rings[s], rings[s + 1]
-        for k in range(n_p):
-            kn = (k + 1) % n_p
-            bm.faces.new([r0[k], r1[k], r1[kn], r0[kn]])
+        hw = 0.032  # Sleek 6.4 cm longitudinal slat face
+        depth = 0.062  # Crisp 6.2 cm deep longitudinal louver relief
+        c0 = (py - ty * hw - ny * 0.012, pz - tz * hw - nz * 0.012)
+        c1 = (py + ty * hw - ny * 0.012, pz + tz * hw - nz * 0.012)
+        c2 = (py + ty * hw + ny * depth, pz + tz * hw + nz * depth)
+        c3 = (py - ty * hw + ny * depth, pz - tz * hw + nz * depth)
 
-    bm.faces.new(list(reversed(rings[0])))
-    bm.faces.new(rings[-1])
+        v0 = [bm.verts.new((-2.50, c[0], c[1])) for c in (c0, c1, c2, c3)]
+        v1 = [bm.verts.new(( 2.50, c[0], c[1])) for c in (c0, c1, c2, c3)]
+        for k in range(4):
+            kn = (k + 1) % 4
+            bm.faces.new([v0[k], v1[k], v1[kn], v0[kn]])
+        bm.faces.new([v0[3], v0[2], v0[1], v0[0]])
+        bm.faces.new([v1[0], v1[1], v1[2], v1[3]])
 
     mesh = bpy.data.meshes.new("PeakTramCanopyBay")
     bm.to_mesh(mesh)
@@ -129,5 +124,6 @@ write_mesh(
     obj.data,
     "peakTramCanopyBay",
     out_path,
-    "2022 Peak Tram Central Terminus sculpted horizontal S-curved cantilevered aluminum canopy wing, Blender 5.2.6 LTS, 0.1 mm units.",
+    "2022 Peak Tram Central Terminus sculpted horizontal S-curved cantilevered aluminum canopy wing with continuous longitudinal white louvers, Blender 5.2.6 LTS, 0.1 mm units.",
+    stable=True,
 )

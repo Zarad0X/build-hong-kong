@@ -62,7 +62,7 @@ Lining a camera up exactly, only when fine proportions or the place of a part ar
   --answer f.json  put a reviewer's answer into match.json; says what it left out
   --rough cams.json  the same for the rough model, before any detail: at least three cameras with a photograph.
                    Then write in match.json, rough.changed, what the comparison made you change
-  --since "#3 #7"  with --note, after the last review: the differences fixed since, or "只改地圖：…"
+  --since "#3 #7"  with --note, after the last review: the differences fixed since, "只改地圖：…" or "只封裂縫：…"
   --note           write the findings in shots/<id>/match.json to the 差異清單 of studio/landmarks/<id>.md`;
 
 // An automatic camera counts as a proposal only when its edges agree this well and the model
@@ -111,6 +111,8 @@ const setup=(id,photo)=>`
         const at=[text,...rest.slice(0,2),...["a","b","c","d","e","f"].map(k=>this.getTransform()[k])].join();if(kept.word!==at)kept.words.push([sheets.get(this.canvas),String(text)]);kept.word=at;return own[name].call(this,text,...rest);
       };
     }
+    // No later frame is taken here, so the shade of the recesses has to be there in the first.
+    if(window.HK_OCCLUSION)window.HK_OCCLUSION.repaint=null;
     try{return window.buildHongKongLandmark(${JSON.stringify(id)});}finally{Object.assign(pen,own);}
   })();
   const box=new T.Box3();model.updateMatrixWorld(true);
@@ -549,9 +551,9 @@ async function main(args){
       if(/^只改地圖/.test(opts.since))assert(last.viewer&&last.viewer===await viewerPrint(place),"The model in the viewer is not the one that was reviewed, so this is more than a change on the map. Name the differences fixed (#3 #7), or have it reviewed again.");
       else{
         const named=[...opts.since.matchAll(/#(\d+)/g)].map(m=>Number(m[1])),wrong=named.filter(n=>match.findings[n-1]?.status!=="addressed"),now=(await viewerState(place)).size;
-        assert(named.length,'Name the differences fixed since the review: --since "#3 #7".');
+        assert(named.length||/^只封裂縫：\S{6}/.test(opts.since),'Name the differences fixed since the review: --since "#3 #7", or the cracks npm run gaps found: --since "只封裂縫：…".');
         assert(!wrong.length,`Not marked addressed in match.json: ${wrong.map(n=>"#"+n).join(", ")}. A difference that was kept or already confirmed does not explain a changed model.`);
-        assert(!resized(last.size,now)||named.some(n=>match.findings[n-1].aspect==="massing"),`The model was ${last.size?.join(" × ")} m when it was reviewed and is ${now.join(" × ")} m now, and none of these differences is about its size. Have it reviewed again.`);
+        assert(!resized(last.size,now)||named.some(n=>match.findings[n-1].aspect==="massing"),`The model was ${last.size?.join(" × ")} m when it was reviewed and is ${now.join(" × ")} m now, and nothing named here is about its size. Have it reviewed again.`);
       }
       match.delivered={model:key,why:opts.since};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
     }
@@ -582,7 +584,11 @@ async function main(args){
       assert(await viewer.waitFor("window.HK_LOADER&&window.THREE",20000),"The atlas page did not load its scripts.");
       await viewer.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"close")`);
       return await work(viewer);
-    }finally{await viewer.close();await atlas.close();}
+    }finally{
+      // A shader that does not compile draws nothing or black, which looks like a fault of the model.
+      for(const message of new Set(viewer.errors))console.log("Page error: "+String(message).slice(0,600));
+      await viewer.close();await atlas.close();
+    }
   }
   const out=path.join(dir,"match");await mkdir(out,{recursive:true});
   const save=()=>writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
@@ -646,7 +652,10 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   const byFile=new Map(index.map(p=>[p.file,p])),names=text=>String(text).split(",").map(t=>t.trim()).filter(Boolean),solve=new Set(names(opts.solve??"").map(fileOf));
   const marked=index.some(p=>relevantOf(p)===true),wanted=[...names(opts.only??""),...names(opts.solve??"")];
   const picked=wanted.length?photosFor(match,wanted):opts.all||match.round===1?index.filter(marked?p=>relevantOf(p)===true:guess).map(p=>p.file):photosFor(match);
-  const chosen=picked.map(f=>byFile.get(f)).filter(Boolean),guessed=[];
+  // A later round shows what changed; the other photographs get a new picture too (a tenth of a second each), so that no
+  // verdict of the reviewer can rest on an older model. A camera that would have to be searched for stays as it was.
+  const beside=wanted.length||opts.all||match.round===1?[]:photosFor({...match,round:1}).filter(f=>!picked.includes(f)&&(match.photos[f].hint?.at||match.photos[f].solved?.by==="reviewer"));
+  const chosen=[...picked,...beside].map(f=>byFile.get(f)).filter(Boolean),guessed=[];
   if(!marked)console.log("No photograph is marked relevant in match.json yet. Using the ones that name this place and the newest taken beside it;\n"+
     "look at shots/"+id+"/match/contact.jpg and mark photos.<file>.relevant true or false, then run again.\n");
   // A wrong plan is the dearest mistake: everything measured on it has to be done again, and a reviewer who compares
@@ -695,6 +704,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
         if(!r.sure)guessed.push(name);
       }
       Object.assign(entry.solved,{model:key,round:match.round});
+      if(beside.includes(photo.file))entry.solved.beside=true;else delete entry.solved.beside;
       await writeFile(path.join(out,`${name}-r${match.round}.jpg`),png(picture));
       console.log(`${photo.file}  ${said}  ${((Date.now()-started)/1000).toFixed(1)} s`);
     }

@@ -52,7 +52,8 @@ export async function mapCost(ctx,place,sceneryNames){
   let drawCalls=0;
   model.traverseVisible(object=>{
     if(!(object.isMesh||object.isLine||object.isPoints)||object.layers.mask!==1) return;
-    drawCalls+=Array.isArray(object.material)?Math.max(1,object.geometry.groups.length):1;
+    // Both sides of a pane count as one, as they do when it is written.
+    drawCalls+=Array.isArray(ctx.HK_WEAR.of(object))?Math.max(1,object.geometry.groups.length):1;
   });
   let bytes=0;
   // Line endings are counted as LF, so a Windows checkout measures the same.

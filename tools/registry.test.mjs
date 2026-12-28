@@ -30,7 +30,7 @@ test("index.html loads only shared scripts; landmarks come from their folders",a
 test("no loose scripts in src/: each belongs to a landmark folder, shared/, districts/ or the page",async()=>{
   const page=await readFile(path.join(source,"index.html"),"utf8");
   const listed=new Set([...page.matchAll(/<script defer src="([^"?]+)/g)].map(match=>match[1]));
-  const loose=(await readdir(source)).filter(name=>name.endsWith(".js")&&!listed.has(name));
+  const loose=(await readdir(source)).filter(name=>name.endsWith(".js")&&!listed.has(name)&&name!=="sw.js"); // the worker of the packed site is not a script of the page
   assert.deepEqual(loose,[],"A landmark's script goes in src/landmarks/<id>/ (or close/). Code several landmarks share goes in src/shared/ and is listed in index.html, or is a prop kind in src/shared/props/.");
   for(const folder of ["shared","districts"]){
     for(const name of (await readdir(path.join(source,folder))).filter(name=>name.endsWith(".js")))

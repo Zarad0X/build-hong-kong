@@ -42,3 +42,10 @@ test("the worker keeps what has a hash or a stamp, leaves the page alone, and dr
   on.message({data:[home+"landmarks/new.map.bbbbbbbbbb.js",home,7],waitUntil:p=>{done=p;}});await done;
   assert(store.has(home+"landmarks/new.map.bbbbbbbbbb.js"));assert.equal(asked.at(-1)[1],"force-cache");
 });
+
+test("MapLibre still has what calmLabels() in app.js leans on",async()=>{
+  // With another version these may be called something else: then the map draws twenty times for once, and nobody notices.
+  const code=await readFile(path.join(source,"vendor/maplibre-gl.js"),"utf8");
+  for(const part of ["this.style._updatePlacement(this.painter.transform","this.crossTileSymbolIndex.addLayer(","this.pauseablePlacement.isDone()?this.placement.setStale()","setStale(){this.stale=!0;}","hasTransitions(t){return this.stale||","mercatorMatrix"])
+    assert(code.includes(part),`not found: ${part}`);
+});

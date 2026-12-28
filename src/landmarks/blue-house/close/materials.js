@@ -7,7 +7,7 @@
 window.blueHouseMaterials=(kit,ctx)=>{
   const {T,hk}=kit;
   const {
-    blueWall,blueDeep,blueShutter,whiteWall,rearStairWall,whiteTrim,heritageGreen,darkWood,doorMahog,railWood,warmWood,
+    blueWall,blueDeep,blueShutter,whiteWall,rearStairWall,whiteTrim,heritageGreen,yhGreen,darkWood,doorMahog,railWood,warmWood,
     ironBlue,ironGreen,ironDark,steelBridge,ironBridge,rawConcrete,stoneGranite,clayTile,clayRidge,
     greenGlaze,ceramicGlaze,yellowWall,yellowTrim,redBrick,orangeWall,ghostWall,orangeWhite,sageFrame,
     redPaint,shopGreen74,footpath,courtPaver,winGlass,stainGlass74A,atlas
@@ -21,56 +21,54 @@ window.blueHouseMaterials=(kit,ctx)=>{
     #define bhN bhNormal(inverseTransformDirection(normal,viewMatrix))
     vec2 bhFace(vec3 p,vec3 n){return abs(n.y)>.65?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x)+1e-5)),p.y);}
     float bhFine(vec2 p){return max(length(fwidth(p)),1e-4);}
-    float bhGround(vec3 p){return max(0.,.036*(p.x+1.92)+.025*(16.81-p.z));}
+    float bhGround(vec3 p){return .024*clamp(p.x+1.92,0.,17.)+.011*clamp(16.81-p.z,0.,34.);}
   `;
   // Preserve painted limewash/brick/stone hue under HemisphereLight sky fill.
   const HOLD=`float lum0=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);outgoingLight=mix(outgoingLight,diffuseColor.rgb*lum0,.82);`;
   const shade=(material,key,body,extra="",more={})=>hk.shader(material,"bh3-"+key,body,{...street.uniforms(),bhNight:night,...more},DECL+extra);
 
-  // ---- 1. Blue House vibrant weathered royal-cerulean limewash (calibrated to 59.jpg & 60.jpg 2025, 45.jpg, 51.jpg!)
+  // ---- 1. Blue House even cerulean limewash with ONLY small touch-up paint patches & narrow eave rainwater runs (01.jpg, 45.jpg, 03.jpg, 60.jpg!)
+  // ZERO large cloudy blotches — real painted limewash reads calm & uniform overall with crisp micro-stucco grain up close!
   shade(blueWall,"blue",HOLD+`
-    vec3 n=bhN;vec2 q=bhFace(hkPos,n);float fw=bhFine(q),near=1.-smoothstep(.003,.026,fw);
-    float broad=hsValue(q*.36+2.1),mid=hsValue(q*vec2(1.5,1.2)+7.3),fine=hsValue(q*11.);
-    // Hand-troweled stucco & brush-roller micro-relief clearly visible up close (45.jpg, 51.jpg!)
-    float stucco=near*((hsValue(q*44.)-.5)*.085+(hsValue(q*115.)-.5)*.055);
-    vec3 chalk=vec3(1.13,1.12,1.07),deep=vec3(.82,.87,.92);
-    vec3 c=outgoingLight*mix(deep,chalk,smoothstep(.20,.82,broad*.60+mid*.40));
-    c*=.95+.12*(mid-.5)+.06*(fine-.5)+stucco;
-    // Patchy touch-up paint blocks (clearly visible on right pier in 45.jpg & 59.jpg!)
-    float patchH=hsHash(floor(q/vec2(1.8,1.5)+3.));
-    c*=mix(1.,1.09,step(.78,patchH)*(.45+.55*mid));
-    // Darker damp/mould blotches (incl. specific weathered charcoal blotch above King Sing T-sign in 49.jpg & 51.jpg!)
-    float blotch=smoothstep(.54,.84,hsValue(q*vec2(.95,.65)+19.)*.65+hsValue(q*3.8+4.)*.35);
-    float hiBalc=smoothstep(10.5,14.8,hkPos.y)*step(14.5,hkPos.z)*step(hkPos.x,6.5);
-    c=mix(c,c*vec3(.56,.60,.64),blotch*(.22+.36*hiBalc));
-    // Authentic dark damp patch directly above King Sing T-sign & beside canopy soffit (y~3.35..3.85, 49.jpg & 51.jpg!)
-    float tStain=exp(-dot(hkPos-vec3(-2.32,3.56,15.72),hkPos-vec3(-2.32,3.56,15.72))*3.6)*(.45+.55*hsValue(q*4.5));
-    c=mix(c,c*vec3(.42,.45,.48),clamp(tStain*.76,0.,1.));
-    // Rainwater drip streaks under balconies, cornices, window hoods & parapet coping
+    vec3 n=bhN;vec2 q=bhFace(hkPos,n);float fw=bhFine(q),near=1.-smoothstep(.003,.024,fw);
+    float broad=hsValue(q*.28+2.1),mid=hsValue(q*vec2(1.9,1.7)+7.3),fine=hsValue(q*14.);
+    // Fine hand-troweled limewash plaster micro-relief visible up close (45.jpg & 51.jpg!)
+    float stucco=near*((hsValue(q*48.)-.5)*.065+(hsValue(q*125.)-.5)*.045);
+    // Calm, uniform wall tone (±3% gentle variation only — ZERO cloudy camouflage blobs!)
+    vec3 c=outgoingLight*mix(vec3(.97,.98,.99),vec3(1.03,1.02,1.01),broad);
+    c*=.99+.035*(mid-.5)+.03*(fine-.5)+stucco;
+    // Soft organic hand-rolled touch-up paint variation (domain-warped, irregular, subtle — ZERO regular grid squares or dark cloud blobs!)
+    vec2 qW=q+vec2(hsValue(q*1.6+4.1)-.5,hsValue(q*1.6+11.7)-.5)*.48;
+    float dab=smoothstep(.66,.92,hsValue(qW*1.35+3.2)*.62+hsValue(qW*2.8+9.4)*.38);
+    c*=1.+.038*dab*(.65+.35*fine);
+    // Subtle dark damp mark directly above King Sing T-sign & beside canopy soffit (49.jpg & 51.jpg, kept small & realistic!)
+    float tStain=exp(-dot(hkPos-vec3(-2.32,3.56,15.72),hkPos-vec3(-2.32,3.56,15.72))*6.5)*(.55+.45*hsValue(q*5.5));
+    c=mix(c,c*vec3(.62,.65,.68),clamp(tStain*.48,0.,1.));
+    // Narrow directional rainwater drip streaks strictly flowing down beneath eaves, cornices, balcony slabs & parapet coping (01.jpg & 45.jpg!)
     float run=0.;
-    float a=hsValue(vec2(q.x*5.2,2.7)),b=hsValue(vec2(q.x*1.6,8.1)),s=hsValue(vec2(q.x*19.,hkPos.y*.45));
-    float wet=smoothstep(.34,.75,a*.55+b*.25+s*.25),reach=.24+1.50*a*a*b;
+    float a=hsValue(vec2(q.x*9.2,2.7)),b=hsValue(vec2(q.x*3.1,8.1)),s=hsValue(vec2(q.x*26.,hkPos.y*.55));
+    float wet=smoothstep(.46,.82,a*.50+b*.20+s*.30),reach=.18+1.05*a*a*b;
     float edges[6];edges[0]=4.26;edges[1]=7.78;edges[2]=11.33;edges[3]=14.88;edges[4]=15.65;edges[5]=16.06;
     for(int i=0;i<6;i++){
       float d=edges[i]-hkPos.y;
-      if(d>0.&&d<1.95)run=max(run,wet*.74*(1.-smoothstep(0.,reach,d))+.30*exp(-d*7.0));
+      if(d>0.&&d<1.35)run=max(run,wet*.68*(1.-smoothstep(0.,reach,d))+.26*exp(-d*11.0));
     }
-    run=max(run,smoothstep(14.4,15.7,hkPos.y)*(.20+.42*wet));
-    c=mix(c,c*vec3(.52,.56,.58),clamp(run*.62*step(abs(n.y),.65),0.,1.));
-    // Ground splash grime near pavement
+    run=max(run,smoothstep(14.9,15.9,hkPos.y)*(.12+.28*wet));
+    c=mix(c,c*vec3(.62,.65,.67),clamp(run*.58*step(abs(n.y),.65),0.,1.));
+    // Gentle ground splash grime strictly along bottom 0.35 m near pavement
     float gy=hkPos.y-bhGround(hkPos);
-    float damp=exp(-max(gy,0.)*2.2)*(.50+.50*hsValue(vec2(q.x*3.5,gy*2.)));
-    c=mix(c,c*vec3(.56,.58,.56),clamp(damp*.56*step(abs(n.y),.65),0.,1.));
-    // Hairline plaster crack
-    float crack=1.-smoothstep(.0,.005+fw,abs(hsValue(q*vec2(1.1,2.0)+11.)-.5)*.32);
-    c*=1.-.10*crack*near*step(.68,hsValue(q*.55+25.));
-    c*=mix(vec3(1.),vec3(1.06,1.02,.96),smoothstep(.35,.95,-n.y));
+    float damp=exp(-max(gy,0.)*3.6)*(.55+.45*hsValue(vec2(q.x*4.5,gy*3.)));
+    c=mix(c,c*vec3(.66,.68,.66),clamp(damp*.44*step(abs(n.y),.65),0.,1.));
+    // Subtle hairline plaster crack up close
+    float crack=1.-smoothstep(.0,.004+fw,abs(hsValue(q*vec2(1.1,2.0)+11.)-.5)*.32);
+    c*=1.-.08*crack*near*step(.72,hsValue(q*.55+25.));
+    c*=mix(vec3(1.),vec3(1.04,1.02,.98),smoothstep(.35,.95,-n.y));
     outgoingLight=c;
   `);
 
-  // Painted shutters, shaded trim, No. 74 dark green fascia & muted red utility box
+  // Painted shutters, shaded trim, Yellow House deep bottle-green window frames, No. 74 dark green fascia & muted red box
   for(const [m,tag] of [
-    [blueShutter,"bshut"],[blueDeep,"bdeep"],[heritageGreen,"hgreen"],
+    [blueShutter,"bshut"],[blueDeep,"bdeep"],[heritageGreen,"hgreen"],[yhGreen,"yhgrn"],
     [shopGreen74,"sg74"],[redPaint,"redbox"],[sageFrame,"sage"]
   ]){
     shade(m,tag,HOLD+`
@@ -209,22 +207,36 @@ window.blueHouseMaterials=(kit,ctx)=>{
     outgoingLight*=.82+.24*hsValue(q*1.9+4.)+.10*(hsValue(q*14.)-.5);
     outgoingLight=mix(outgoingLight,outgoingLight*vec3(.64,.63,.58),smoothstep(.5,.9,n.y)*.45);
   `);
-  // Wah To Hospital emerald-jade glazed barrel tiles + pale buff/terracotta pan-tile troughs & lime mortar patina (01.jpg, 51.jpg!)
-  shade(greenGlaze,"glaze",`
+  // Wah To Hospital calm dark moss/jade-green glazed barrel tiles + subtle muted dusty grey-ash trough mortar wear (01.jpg, 52.jpg!)
+  shade(greenGlaze,"glaze",HOLD+`
     vec3 n=bhN,ray=hsRay();vec3 r=reflect(ray,n);
-    vec2 q=hkPos.xz+hkPos.y;
-    // Distance along canopy width u (parallel to King Sing St) to vary glaze depth between barrel crests & pan troughs
-    float uCan=dot(hkPos.xz-vec2(-3.503,12.663),vec2(.3570,.9341));
-    float tileVar=hsValue(vec2(uCan*4.2,hkPos.y*3.8));
-    float glazeMottle=hsValue(q*9.5);
-    // Warm muted terracotta/olive pan-tile trough patina peeking between deep emerald glazed barrel ribs (01.jpg & 52.jpg!)
-    float trough=smoothstep(.52,.94,n.y)*smoothstep(.42,.80,hsValue(vec2(uCan*12.,hkPos.y*5.)));
-    vec3 jadeCol=mix(vec3(.68,.92,.78),vec3(1.02,1.10,.94),tileVar*.65+glazeMottle*.35);
-    vec3 c=outgoingLight*jadeCol;
-    c=mix(c,c*vec3(.92,.82,.64),trough*.38);
-    float fres=.06+.36*pow(1.-abs(dot(n,ray)),3.8);
-    vec3 sky=hsSoft(hkPos,r,.08);
-    outgoingLight=c+sky*vec3(.38,.56,.46)*fres*hkStrength*(1.-.85*bhNight);
+    vec2 rel=hkPos.xz-vec2(-3.523,12.670);
+    // Exact local canopy coordinates: uCan along King Sing St (-3.05..+3.05), dCan outward (0.02..0.90)
+    float uCan=dot(rel,vec2(.35681,.93418));
+    float dCan=dot(rel,vec2(-.93418,.35681));
+    float sSlope=clamp((dCan-.08)/.805,0.,1.);
+    float halfW=mix(2.54,3.05,sSlope);
+    float tilePos=(uCan/halfW*.5+.5)*20.;
+    // fract(tilePos)=0.0 on barrel tile crests (idx 0..20), fract(tilePos)=0.5 in concave valleys between barrel tiles
+    float valleyDist=abs(fract(tilePos)-.5); // 0.0 in valley center, 0.5 on barrel crest
+    float isSlopeBody=smoothstep(.08,.14,dCan)*(1.-smoothstep(.82,.88,dCan))*step(abs(uCan),halfW-.01);
+    float yRoof=3.38+mix(.54,.14,sSlope)-.042*sin(3.14159*sSlope);
+    // Narrow weathered mortar crevice strictly inside the recessed valley bottom (NO bright white zebra stripes!)
+    float glazeMottle=hsValue(vec2(uCan*4.8,dCan*8.5))*.60+hsValue(vec2(uCan*13.,dCan*19.))*.40;
+    float inValley=(1.-smoothstep(.07,.22,valleyDist))*smoothstep(yRoof+.074,yRoof+.022,hkPos.y)*isSlopeBody;
+    // Subtle dusty glaze aging along bamboo-joint rings & crevice shoulders
+    float bambooJoint=smoothstep(.38,.49,abs(fract(sSlope*6.)-.5))*isSlopeBody*.12;
+    float sideDust=(1.-smoothstep(.10,.26,valleyDist))*smoothstep(.42,.80,glazeMottle)*isSlopeBody*.18;
+    float lum=dot(outgoingLight,vec3(.3,.55,.15))/max(dot(diffuseColor.rgb,vec3(.3,.55,.15)),.01);
+    // Rich calm dark moss/jade-green ceramic glaze with organic firing variation
+    vec3 inkCol=outgoingLight*mix(vec3(.78,.86,.82),vec3(1.06,1.08,.99),hsValue(vec2(uCan*3.2,dCan*4.8))*.6+glazeMottle*.4);
+    // Muted warm dusty grey-ash mortar patina in linear space (low contrast — reads weathered grey-green, NOT pure white!)
+    vec3 ashPatina=vec3(.145,.162,.150)*lum*(.82+.32*glazeMottle);
+    float patinaMix=clamp(inValley*(.40+.30*glazeMottle)+bambooJoint*(.45+.55*glazeMottle)+sideDust,0.,.62);
+    vec3 c=mix(inkCol,ashPatina,patinaMix);
+    float fres=.04+.22*pow(1.-abs(dot(n,ray)),3.8)*(1.-patinaMix*.65);
+    vec3 sky=hsSoft(hkPos,r,.12);
+    outgoingLight=c+sky*vec3(.20,.26,.24)*fres*hkStrength*(1.-.85*bhNight);
   `);
   // Polychrome Shiwan stoneware ceramic ridge ornaments (01.jpg & 52.jpg!):
   // Central dark indigo-cobalt pearl with pale celadon/cream carved lotus petals + twin compact stoneware carp beasts

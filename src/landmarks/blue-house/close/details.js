@@ -139,56 +139,62 @@ window.blueHouseDetails=(kit,ctx)=>{
     for(let i=0;i<chars.length;i++) c.fillText(chars[i],cx,y0+i*step);
   }
 
-  // --- 4A. Wah To Hospital Stone Lintel: 院醫陀華 (reads right-to-left, 01.jpg 2021 & 52.jpg 2025!) ---
-  // Unverifiable tiny right-margin inscription rendered purely as weathered stone flecks (NO unverified fillText!)
+  // --- 4A. Wah To Hospital Pinkish Granite Stone Lintel: 院醫陀華 (reads right-to-left, 01.jpg 2021 & 52.jpg 2025!) ---
+  // Warm pinkish-rose Hong Kong granite tablet (帶粉紅的麻石) framed in warm cream surround; unverifiable tiny margin marks as stone flecks!
   signPlate(base,bhKingSing,uHT,3.06,0.165,2.42,0.54,(c,W,H)=>{
-    c.fillStyle="#d4cfc2";c.fillRect(0,0,W,H);
-    c.strokeStyle="#e5e0d4";c.lineWidth=14;c.strokeRect(7,7,W-14,H-14);
-    c.fillStyle="#b8a896";c.fillRect(16,16,W-32,H-32);
+    c.fillStyle="#ddd5c8";c.fillRect(0,0,W,H);
+    c.strokeStyle="#e7e0d4";c.lineWidth=14;c.strokeRect(7,7,W-14,H-14);
+    // Distinct warm pinkish-rose weathered Hong Kong granite tablet (01.jpg!)
+    c.fillStyle="#c49d90";c.fillRect(16,16,W-32,H-32);
     const q=hk.rng(11);
-    for(let i=0;i<360;i++){
-      c.fillStyle=i%2?`rgba(78,68,56,${0.06+q()*0.09})`:`rgba(242,236,226,${0.06+q()*0.09})`;
-      c.fillRect(16+q()*(W-32),16+q()*(H-32),6+q()*18,4+q()*8);
+    for(let i=0;i<520;i++){
+      const pick=i%4;
+      c.fillStyle=pick===0?`rgba(156,102,88,${0.08+q()*0.10})`:(pick===1?`rgba(232,202,190,${0.08+q()*0.10})`:(pick===2?`rgba(182,132,118,${0.08+q()*0.10})`:`rgba(72,54,48,${0.05+q()*0.07})`));
+      c.fillRect(16+q()*(W-32),16+q()*(H-32),4+q()*14,3+q()*7);
     }
-    // Subtle dark rainwater streak across stone plaque top
-    const gr=c.createLinearGradient(0,16,0,H*0.42);
-    gr.addColorStop(0,"rgba(60,52,44,.22)");gr.addColorStop(1,"rgba(60,52,44,0)");
-    c.fillStyle=gr;c.fillRect(16,16,W-32,H*0.42);
+    // Subtle dark rainwater shading across top of pinkish granite slab
+    const gr=c.createLinearGradient(0,16,0,H*0.44);
+    gr.addColorStop(0,"rgba(76,52,46,.20)");gr.addColorStop(1,"rgba(76,52,46,0)");
+    c.fillStyle=gr;c.fillRect(16,16,W-32,H*0.44);
     // Bold traditional Kai carved calligraphy: 院 醫 陀 華 (verified verbatim in 01.jpg!)
     stampBoldText(c,W,H,g=>{
-      g.fillStyle="#1c1916";g.font=`900 80px ${KAI}`;g.textAlign="center";g.textBaseline="middle";
+      g.fillStyle="#1a1614";g.font=`900 84px ${KAI}`;g.textAlign="center";g.textBaseline="middle";
       ["院","醫","陀","華"].forEach((ch,i)=>g.fillText(ch,W*(0.175+i*0.215),H*0.53));
-    },2.6);
+    },2.8);
     // Subtle non-text weathered vertical inscription flecks on right margin & faded left colophon mark (matches 01.jpg!)
-    c.fillStyle="rgba(48,40,34,.42)";
+    c.fillStyle="rgba(48,36,32,.46)";
     for(let k=0;k<9;k++){
       c.fillRect(W*0.922+(q()-0.5)*3,H*(0.17+k*0.074),7+q()*5,5+q()*4);
       c.fillRect(W*0.928+(q()-0.5)*4,H*(0.185+k*0.074),4+q()*4,4+q()*3);
     }
-    c.fillStyle="rgba(68,54,44,.38)";
+    c.fillStyle="rgba(78,46,38,.44)";
     for(let k=0;k<3;k++) c.fillRect(W*0.048,H*(0.52+k*0.085),9,6);
   },.76,.02,0.05,768);
 
-  // --- 4B. Twin Carved Stone Column Couplets flanking Wah To Hospital with red auspicious bat-scroll capital motifs (01.jpg!) ---
+  // --- 4B. Twin Carved Stone Column Couplets flanking Wah To Hospital with warm REDDISH-BROWN ground & red bat capitals (01.jpg!) ---
   for(const cp of [
     {u:uHT-1.12,text:"香江崇永祀惠及南天"},
     {u:uHT+1.12,text:"譙縣表良醫名高東漢"},
   ]){
     signPlate(base,bhKingSing,cp.u,1.72,0.275,0.28,2.08,(c,W,H)=>{
-      c.fillStyle="#dbd4c7";c.fillRect(0,0,W,H);
-      c.strokeStyle="#782822";c.lineWidth=14;c.strokeRect(7,7,W-14,H-14);
-      c.fillStyle="#c5b8a7";c.fillRect(20,20,W-40,H-40);
+      c.fillStyle="#ddd4c6";c.fillRect(0,0,W,H);
+      // Bold deep reddish-brown / mahogany-maroon recessed border (01.jpg!)
+      c.strokeStyle="#6e231c";c.lineWidth=18;c.strokeRect(9,9,W-18,H-18);
+      // Warm weathered reddish-brown / dusty terracotta-rose stone ground (紅褐色底, 01.jpg!)
+      c.fillStyle="#ae7b6c";c.fillRect(18,18,W-36,H-36);
       const q=hk.rng(cp.u>3.45?22:23);
-      for(let i=0;i<180;i++){
-        c.fillStyle=i%2?"rgba(95,84,72,.08)":"rgba(244,238,228,.08)";
-        c.fillRect(20+q()*(W-40),20+q()*(H-40),16,12);
+      for(let i=0;i<260;i++){
+        const p=i%3;
+        c.fillStyle=p===0?`rgba(128,58,44,${0.10+q()*0.12})`:(p===1?`rgba(206,162,146,${0.09+q()*0.10})`:`rgba(94,42,32,${0.08+q()*0.10})`);
+        c.fillRect(18+q()*(W-36),18+q()*(H-36),14+q()*16,10+q()*14);
       }
+      // Richer reddish-brown inner edge vignette along the couplet tablet perimeter (01.jpg!)
+      c.strokeStyle="rgba(116,44,34,.42)";c.lineWidth=12;c.strokeRect(24,24,W-48,H-48);
       // Intricate traditional dark-red painted auspicious bat & cloud-scroll capital motif (柱頭蝙蝠卷草紋, 01.jpg!)
-      c.strokeStyle="#7a2520";c.lineWidth=5;
-      c.strokeRect(24,24,W-48,H*0.095);
-      c.fillStyle="#8a2922";
-      // Symmetrical outstretched stylized bat wings + scalloped feather lobes
-      const bx=W/2, by=H*0.072;
+      c.fillStyle="#7c2820";c.fillRect(22,22,W-44,H*0.096);
+      c.strokeStyle="#5c1a14";c.lineWidth=5;c.strokeRect(22,22,W-44,H*0.096);
+      c.fillStyle="#982c22";
+      const bx=W/2, by=H*0.070;
       c.beginPath();
       c.moveTo(bx,by-H*0.018);
       c.quadraticCurveTo(bx+W*0.18,by-H*0.036,bx+W*0.36,by-H*0.014);
@@ -198,18 +204,16 @@ window.blueHouseDetails=(kit,ctx)=>{
       c.quadraticCurveTo(bx-W*0.32,by+H*0.022,bx-W*0.36,by-H*0.014);
       c.quadraticCurveTo(bx-W*0.18,by-H*0.036,bx,by-H*0.018);
       c.closePath();c.fill();
-      // Gold-cream decorative scroll highlights inside the red bat capital motif
-      c.strokeStyle="#d6b87c";c.lineWidth=3;
+      c.strokeStyle="#e0be7c";c.lineWidth=3.5;
       for(const s of [-1,1]){
         c.beginPath();c.arc(bx+s*W*0.18,by-H*0.004,W*0.06,0,pi*1.5);c.stroke();
-        c.beginPath();c.arc(bx+s*W*0.30,by+H*0.028,W*0.04,0,pi*2);c.stroke();
+        c.beginPath();c.arc(bx+s*W*0.30,by+H*0.024,W*0.04,0,pi*2);c.stroke();
       }
-      // Subtle horizontal red separator rule below capital motif
-      c.fillStyle="#782822";c.fillRect(24,H*0.120,W-48,4);
-      // Engraved Kai calligraphy couplet text
+      c.fillStyle="#6e231c";c.fillRect(22,H*0.120,W-44,5);
+      // Engraved crisp dark-ink Kai calligraphy couplet text
       stampBoldText(c,W,H,g=>{
-        drawVertText(g,cp.text.split(""),W/2,H*0.175,H*0.925,`700 84px ${KAI}`,"#1c1814");
-      },1.8);
+        drawVertText(g,cp.text.split(""),W/2,H*0.175,H*0.925,`700 86px ${KAI}`,"#181310");
+      },2.0);
     },.74,.02,0.03);
   }
 

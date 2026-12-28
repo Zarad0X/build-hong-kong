@@ -14,20 +14,29 @@ window.blueHouseStreet=(kit,ctx)=>{
   const dKS=(x,z)=>(x+1.92)*ksN[0]+(z-16.81)*ksN[1];
 
   // Smooth outer edge feather mask in local metres:
-  // - In atlas (mapExterior): tight dark-blended feathering melting seamlessly into Wan Chai dark basemap!
-  // - In viewer: wide rounded soft vignette fade well inside road geometry bounds (ZERO rectangular slab cut!).
+  // - In atlas (mapExterior): dark-blended feathering melting seamlessly into Wan Chai dark basemap without covering opposite blocks.
+  // - In viewer: full real street width to opposite kerbs & opposite sidewalks on Stone Nullah Ln (+Z), Hing Wan St (+X) & King Sing St (-X),
+  //   including the Stone Nullah Ln NW junction bend toward [-20, 36], fading smoothly ONLY past the opposite sidewalks!
   const EDGE_FN=`
     float bhKsD(vec2 p){return (p.x+1.92)*(-0.9328)+(p.y-16.81)*(0.3604);}
     float bhEdge(vec3 pos){
       vec2 p=pos.xz;
       float ks=bhKsD(p);
       float k=1.;
-      k*=1.-smoothstep(${atlas?"19.2,23.2":"24.0,31.5"},p.y);
-      k*=1.-smoothstep(${atlas?"16.6,20.2":"19.5,24.2"},p.x);
-      k*=1.-smoothstep(${atlas?"1.8,5.2":"5.2,9.2"},ks);
-      k*=smoothstep(${atlas?"-20.0,-17.0":"-28.0,-23.0"},p.y);
-      k*=smoothstep(${atlas?"-11.2,-6.0":"-20.0,-11.5"},p.x+(p.y-16.8)*(-0.36));
-      k*=1.-smoothstep(${atlas?"17.8,22.2":"21.5,29.5"},p.x);
+      ${atlas?`
+      k*=1.-smoothstep(21.0,26.5,p.y);
+      k*=1.-smoothstep(17.4,21.0,p.x);
+      k*=1.-smoothstep(2.0,5.6,ks);
+      k*=smoothstep(-20.5,-17.5,p.y);
+      k*=smoothstep(-12.0,-6.5,p.x+(p.y-16.8)*(-0.36));
+      `:`
+      float onSNL=smoothstep(18.5,24.5,p.y);
+      k*=1.-smoothstep(37.5,45.5,p.y);
+      k*=1.-smoothstep(24.5,32.5,p.x);
+      k*=smoothstep(-32.5,-24.0,p.y);
+      // Down King Sing St (z<19): fade past opposite kerb (ks=9.5..16.5); out on Stone Nullah Ln (z>24): stay full-width along NW bend to x=-25..-34!
+      k*=mix(1.-smoothstep(9.5,16.5,ks), smoothstep(-34.0,-25.0,p.x), onSNL);
+      `}
       return clamp(k,0.,1.);
     }
   `;
@@ -85,8 +94,8 @@ window.blueHouseStreet=(kit,ctx)=>{
     else if(q.x>16.1&&q.y<19.4) uv=vec2(q.y,q.x-16.3);
     vec2 cell=vec2(4.0,3.2),g=uv/cell,id=floor(g),r=abs(fract(g+.5)-.5)*cell;
     float n1=hsValue(q*.46+3.),n2=hsValue(q*2.4+9.),h=hsHash(id);
-    // Authentic warm-grey Hong Kong concrete carriageway (toned down in atlas so dark basemap stays harmonious!)
-    vec3 c=vec3(${atlas?".098,.097,.094":".162,.156,.148"})*(.80+.28*n1+.12*(n2-.5))*(.88+.22*h);
+    // Authentic warm-grey Hong Kong concrete carriageway (calibrated brightness to 03.jpg; dark-blended in atlas!)
+    vec3 c=vec3(${atlas?".098,.097,.094":".242,.234,.224"})*(.84+.24*n1+.12*(n2-.5))*(.88+.20*h);
     // Prominent dark tar-filled concrete expansion joints clearly readable from street distance (48.jpg!)
     float joint=(1.-smoothstep(.010,.028+fw,min(r.x,r.y)))*min(1.,.042/fw+.08);
     float bevelEdge=(1.-smoothstep(.024,.065+fw,min(r.x,r.y)))*(1.-joint)*.14;
@@ -103,7 +112,7 @@ window.blueHouseStreet=(kit,ctx)=>{
     // Tyre-wear tracks along traffic lanes & dark damp kerbside gutter grit
     float lane=abs(fract(uv.y/3.2)-.5);
     c*=1.-.15*smoothstep(.15,.0,abs(lane-.22))-.12*smoothstep(.14,.0,lane)*n2;
-    float dGutter=min(min(abs(q.y-18.78),abs(q.x-16.32)),abs(ks-1.45));
+    float dGutter=min(min(min(abs(q.y-18.78),abs(q.y-31.50)),min(abs(q.x-16.32),abs(q.x-20.80))),min(abs(ks-1.45),abs(ks-6.20)));
     c*=1.-.36*exp(-dGutter*3.2);
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
     outgoingLight=c*lum*.94;
@@ -118,7 +127,7 @@ window.blueHouseStreet=(kit,ctx)=>{
     vec2 q=hkPos.xz;float fw=bhFine(q),near=1.-smoothstep(.003,.045,fw);
     vec2 s=vec2(1.25,1.25),g=q/s,id=floor(g),r=min(fract(g),1.-fract(g))*s;
     float joint=(1.-smoothstep(.004,.010+fw,min(r.x,r.y)))*min(1.,.018/fw+.05);
-    vec3 c=vec3(.168,.164,.156)*(.84+.22*hsHash(id))*(.84+.24*hsValue(q*.5+7.));
+    vec3 c=vec3(.238,.232,.222)*(.86+.20*hsHash(id))*(.86+.22*hsValue(q*.5+7.));
     c*=1.+near*.20*(hsHash(floor(q*135.))-.5);
     c*=1.-.46*joint;
     float lum=dot(outgoingLight,vec3(.333))/max(dot(diffuseColor.rgb,vec3(.333)),.01);
@@ -136,11 +145,20 @@ window.blueHouseStreet=(kit,ctx)=>{
     outgoingLight*=mix(.62,1.,smoothstep(-.12,.04,hkPos.y-bhGround(hkPos)+.14));
   `);
 
+  // Feathered opposite granite kerb material (viewer only, melts cleanly with bhEdge at street ends)
+  const oppKerbMat=feathered(0x949086,"oppkerb",HOLD+`
+    vec3 n=bhN;vec2 q=bhFace(hkPos,n);float fw=bhFine(q),near=1.-smoothstep(.003,.040,fw);
+    float j=abs(fract((hkPos.x+hkPos.z)/.90)-.5)*.90;
+    float speck=hsHash(floor(q*160.))-.5;
+    outgoingLight*=.78+.26*hsHash(vec2(floor((hkPos.x+hkPos.z)/.90),4.))+near*(.24*speck+.14*(hsValue(q*24.)-.5));
+    outgoingLight*=1.-.56*smoothstep(.435,.45+fw,j)*min(1.,.018/fw+.06);
+  `,.90);
+
   // Smooth terrain-following carriageway surface: eases smoothly to y=0.02 at outer atlas fade edges
   const roadY=(x,z)=>{
     const base=gY(x,z)-0.14;
     if(!atlas) return base;
-    const outZ=Math.max(0,(z-19.2)/4.0),outX=Math.max(0,(x-16.6)/3.6),outK=Math.max(0,(dKS(x,z)-1.8)/3.6),outB=Math.max(0,(-17.0-z)/3.0);
+    const outZ=Math.max(0,(z-21.0)/5.5),outX=Math.max(0,(x-17.4)/3.6),outK=Math.max(0,(dKS(x,z)-2.0)/3.6),outB=Math.max(0,(-17.5-z)/3.0);
     const f=Math.min(1,Math.max(outZ,outX,outK,outB));
     return base*(1-f*f)+0.02*(f*f);
   };
@@ -197,10 +215,23 @@ window.blueHouseStreet=(kit,ctx)=>{
   ];
 
   {
-    const topPts=islandLoop.map(([x,z])=>[x,gY(x,z),z]);
-    const v2=islandLoop.map(([x,z])=>new T.Vector2(x,z));
-    for(const [a,b,c] of T.ShapeUtils.triangulateShape(v2,[])){
-      face(ground,ctx.footpath,topPts[c],topPts[b],topPts[a]);
+    // Split sidewalk island strictly along the gY x=-1.92 slope hinge so every triangle sits flush on gY(x,z)
+    // and NEVER bows above the courtyard grass pavers!
+    const islandLeft=[
+      ...arcPts(-2.15,17.53,R,Math.PI*0.86,Math.PI*0.50,5),
+      [-1.92,18.78],[-1.92,-16.95],[-16.45,-17.05],[-9.95,-0.15],
+    ];
+    const islandRight=[
+      [-1.92,18.78],
+      ...arcPts(15.07,17.53,R,Math.PI*0.50,0.0,5),
+      [16.32,-16.85],[-1.92,-16.95],
+    ];
+    for(const poly of [islandLeft,islandRight]){
+      const topPts=poly.map(([x,z])=>[x,gY(x,z),z]);
+      const v2=poly.map(([x,z])=>new T.Vector2(x,z));
+      for(const [a,b,c] of T.ShapeUtils.triangulateShape(v2,[])){
+        face(ground,ctx.footpath,topPts[c],topPts[b],topPts[a]);
+      }
     }
     for(let i=0;i<islandLoop.length;i++){
       const j=(i+1)%islandLoop.length;
@@ -246,16 +277,43 @@ window.blueHouseStreet=(kit,ctx)=>{
       [...ohStrip.pt(-ohStrip.w/2,0,0.45)].map((v,k)=>k===1?yC:v));
   }
 
-  // ---- 3. Full-Width Feathered Concrete Streets
+  // ---- 3. Full-Width Feathered Concrete Streets extending cleanly across to opposite kerbs & sidewalks!
   {
-    const xL=atlas?-22:-28, xR=atlas?24:32, zB=atlas?-22:-29, zF=atlas?25:33;
-    slopedGrid(roadMat,[[xL,zB],[xR,zB],[xR,zF],[xL,zF]],18,18,roadY,true);
+    const xL=atlas?-24:-36, xR=atlas?24:36, zB=atlas?-23:-34, zF=atlas?28:48;
+    slopedGrid(roadMat,[[xL,zB],[xR,zB],[xR,zF],[xL,zF]],atlas?18:24,atlas?18:24,roadY,true);
   }
   if(!atlas){
-    slopedGrid(oppWalkMat,[[-18,28.5],[30,28.5],[30,32.6],[-18,32.6]],10,3,(x,z)=>roadY(x,z)+0.14,true);
-    slopedGrid(oppWalkMat,[[20.4,-28],[24.0,-28],[24.0,19.0],[20.4,19.0]],3,12,(x,z)=>roadY(x,z)+0.14,true);
+    // Helper: feathered opposite granite kerb riser + top cap along polyline [[x0,z0],[x1,z1]]
+    const oppKerb=(a,b,outN)=>{
+      const segs=12,kw=0.22;
+      const pos=[],idx=[];
+      for(let i=0;i<=segs;i++){
+        const f=i/segs, x=a[0]+(b[0]-a[0])*f, z=a[1]+(b[1]-a[1])*f;
+        const yb=roadY(x,z)-0.02, yt=roadY(x,z)+0.146;
+        pos.push(x,yb,z, x,yt,z, x+outN[0]*kw,yt,z+outN[1]*kw);
+      }
+      for(let i=0;i<segs;i++){
+        const k=i*3, n=(i+1)*3;
+        idx.push(k,k+1,n+1, k,n+1,n);
+        idx.push(k+1,k+2,n+2, k+1,n+2,n+1);
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+      g.setIndex(idx);g.computeVertexNormals();
+      const m=new T.Mesh(g,oppKerbMat);m.receiveShadow=true;m.name="studio_only_road_extension";ground.add(m);
+    };
+    // Stone Nullah Lane opposite sidewalk & granite kerb (z=33.5 straight section to x=-12 + smooth NW bend, staying strictly outside yellow kerb line!)
+    slopedGrid(oppWalkMat,[[-12,33.5],[34,33.5],[34,42.5],[-12,42.5]],12,4,(x,z)=>roadY(x,z)+0.14,true);
+    oppKerb([-12,33.5],[34,33.5],[0,1]);
+    slopedGrid(oppWalkMat,[[-32,48.5],[-12,33.5],[-12,42.5],[-32,55.5]],8,3,(x,z)=>roadY(x,z)+0.14,true);
+    oppKerb([-32,48.5],[-12,33.5],[0.60,0.80]);
+    // Hing Wan Street opposite sidewalk & granite kerb (x=20.8..27.5, real OSM carriageway width ~4.5 m!)
+    slopedGrid(oppWalkMat,[[20.8,-32],[27.5,-32],[27.5,19.0],[20.8,19.0]],4,14,(x,z)=>roadY(x,z)+0.14,true);
+    oppKerb([20.8,-32],[20.8,19.0],[1,0]);
+    // King Sing Street opposite sidewalk & granite kerb (dKS=6.2..10.2, neatly clear of Stone Nullah Ln junction!)
     const ksPt=(s,d)=>[-1.92+ksT[0]*s+ksN[0]*d, 16.81+ksT[1]*s+ksN[1]*d];
-    slopedGrid(oppWalkMat,[ksPt(-2,6.0),ksPt(39,6.0),ksPt(39,8.8),ksPt(-2,8.8)],10,2,(x,z)=>roadY(x,z)+0.14,true);
+    slopedGrid(oppWalkMat,[ksPt(1.5,6.2),ksPt(39,6.2),ksPt(39,10.2),ksPt(1.5,10.2)],12,3,(x,z)=>roadY(x,z)+0.14,true);
+    oppKerb(ksPt(1.5,6.2),ksPt(39,6.2),ksN);
   }
 
   // ---- 4. Official HK_PROPS.roadside Street Furniture, Tactile Paving, Grates, Covers & Markings!
@@ -278,10 +336,27 @@ window.blueHouseStreet=(kit,ctx)=>{
       r.line([[x,19.16],[x2,19.16]],{y:roadY((x+x2)/2,19.16),color:"yellow",width:0.11});
     }
     // White dashed give-way line across King Sing St mouth (48.jpg!) — strictly kept inside fade mask in atlas!
-    const dEnd=atlas?3.6:5.6;
+    const dEnd=atlas?3.6:6.0;
     const a1=[-1.92+ksT[0]*(-0.6)+ksN[0]*1.8, 16.81+ksT[1]*(-0.6)+ksN[1]*1.8];
     const b1=[-1.92+ksT[0]*(-0.6)+ksN[0]*dEnd, 16.81+ksT[1]*(-0.6)+ksN[1]*dEnd];
     r.line([a1,b1],{y:roadY((a1[0]+b1[0])/2,(a1[1]+b1[1])/2),color:"white",width:0.14,dash:0.6,gap:0.4});
+    // Opposite kerbside single yellow line along Stone Nullah Lane & Hing Wan Street in viewer (03.jpg & 60.jpg!)
+    if(!atlas){
+      for(let x=-11.5;x<=24.0;x+=3.6){
+        const x2=Math.min(25.0,x+3.6);
+        r.line([[x,33.12],[x2,33.12]],{y:roadY((x+x2)/2,33.12),color:"yellow",width:0.11});
+      }
+      // Subtle worn white dashed lane divider along Stone Nullah Lane center (z=25.2, visible in 03.jpg & 60.jpg!)
+      for(let x=-3.5;x<=22.0;x+=5.0){
+        const x2=Math.min(23.0,x+5.0);
+        r.line([[x,25.20],[x2,25.20]],{y:roadY((x+x2)/2,25.20),color:"white",width:0.12,dash:1.6,gap:3.4});
+      }
+      // Opposite yellow kerb line along Hing Wan Street (x=20.42)
+      for(let z=-24.0;z<=17.0;z+=3.6){
+        const z2=Math.min(18.0,z+3.6);
+        r.line([[20.42,z],[20.42,z2]],{y:roadY(20.42,(z+z2)/2),color:"yellow",width:0.11});
+      }
+    }
   }
 
   // 4B. Yellow tactile warning paving tiles at Hing Wan St × Stone Nullah Ln & King Sing St × Stone Nullah Ln (50.jpg!)

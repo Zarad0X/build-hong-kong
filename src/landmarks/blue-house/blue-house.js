@@ -7,20 +7,30 @@
 // Footprints derived from OSM ways 405793051, 742102542, 742102543, 742102533..541 and LandsD Z20 ortho.
 window.buildBlueHouse=detail=>{
   const kit=window.makeLandmarkParts("blue-house",detail);
-  const {T,far,hk,pi,glass,metal,mat,box,tube,beam,face,slab,edge,body,base,roof,ground,done}=kit;
+  const {T,far,hk,pi,glass,metal,mat,box,tube,beam,face,edge,body,base,roof,ground,done}=kit;
   const atlas=detail==="mapExterior";
+  // Ensure every polygon slab is wound so side-wall normals always point OUTWARD (prevents DoubleSide shadow acne!)
+  const slab=(g,m,poly,y,h)=>{
+    let area=0;
+    for(let i=0;i<poly.length;i++){
+      const [x0,z0]=poly[i],[x1,z1]=poly[(i+1)%poly.length];
+      area+=x0*z1-z0*x1;
+    }
+    return kit.slab(g,m,area>0?[...poly].reverse():poly,y,h);
+  };
 
   // Palette calibrated directly to 2018-2026 dated Wikimedia Commons photographs (59.jpg & 60.jpg 2025,
   // 03.jpg Dec 2023, 45.jpg & 01.jpg 2021, 50.jpg Jan 2026, 02.jpg Nov 2021, 47.jpg Oct 2021, 43.jpg 2019).
   // Authentic vibrant royal-cerulean limewash on Nos. 72-74 with matching blue wrought-iron balconies,
   // contrasted against No. 74A warm limestone off-white & deep pine-green ironwork.
-  const blueWall=mat(far?0x2578b0:0x277cb4,.88,.01);      // Iconic vibrant royal-cerulean limewash (72/72A/74)
+  const blueWall=mat(far?0x2796cc:0x289ed2,.88,.01);      // Iconic even cyan-cerulean limewash (72/72A/74, calibrated to 01.jpg/03.jpg/45.jpg/60.jpg)
   const blueDeep=mat(0x1b5e8c,.84,.02);                   // Shaded cerulean mullions, drip hoods & parapet recesses
   const blueShutter=mat(0x2d88c2,.78,.02);                // Vibrant royal-blue louvered timber French shutters
   const whiteWall=mat(far?0xc8c4b8:0xcfcac0,.90,.01);     // Weathered warm limestone off-white of No. 74A
   const rearStairWall=mat(0xc2beb2,.91,.01);              // Weathered grey-cream rear stairwell plaster behind zigzag stair (43.jpg!)
   const whiteTrim=mat(0xdad6cb,.84,.01);                  // Weathered off-white balcony soffits, corbels & string courses
-  const heritageGreen=mat(0x1c4a38,.78,.03);              // Deep heritage pine green shutters & shopfront (74A & Yellow House)
+  const heritageGreen=mat(0x1c4a38,.78,.03);              // Deep heritage pine green shutters & shopfront (74A)
+  const yhGreen=mat(0x165e43,.74,.03);                    // Rich deep heritage bottle-green timber window frames (Yellow House 02.jpg!)
   const darkWood=mat(0x462a1f,.80,.03);                   // Dark mahogany/walnut shopfronts, 72A/74/Yellow House doors
   const doorMahog=mat(0x52231b,.76,.04);                  // Deep reddish-brown No. 72 staircase timber door (48.jpg!)
   const railWood=mat(0x615348,.78,.04);                   // Slim weathered grey-brown balcony handrail top (59.jpg!)
@@ -34,11 +44,11 @@ window.buildBlueHouse=detail=>{
   const stoneGranite=mat(0x98938a,.90,.01);               // Granite steps, column plinths & Stone Nullah kerb
   const clayTile=mat(0x6b5a50,.90,.01);                   // Weathered brownish-grey Cantonese clay roof tiles
   const clayRidge=mat(0x787067,.88,.01);                  // Cemented Cantonese roof ridge beams & coping
-  const greenGlaze=mat(0x287856,.26,.16);                 // Variegated emerald-jade glazed barrel tiles on Wah To canopy
+  const greenGlaze=mat(0x204d3d,.38,.10);                 // Calm dark moss/jade-green glazed barrel tiles on Wah To canopy (01.jpg, 52.jpg!)
   const ceramicGlaze=mat(0x2d584d,.24,.18);               // Polychrome Shiwan ceramic ridge ornaments (tinted in materials.js!)
 
-  const yellowWall=mat(far?0xc5bca3:0xcbc2a8,.90,.01);    // Yellow House 2-8 Hing Wan St antique buff limewash
-  const yellowTrim=mat(0xd8d1bc,.84,.01);                 // Yellow House weathered cream Art Deco reliefs & pediments
+  const yellowWall=mat(far?0xd0c7b0:0xd8cfba,.90,.01);    // Yellow House 2-8 Hing Wan St antique buff limewash (calibrated to 02.jpg!)
+  const yellowTrim=mat(0xe0d9c6,.84,.01);                 // Yellow House weathered cream Art Deco reliefs & pediments
   const redBrick=mat(0x835542,.92,.01);                   // Yellow House Nos. 6 & 8 weathered Cantonese red brickwork
   const orangeWall=mat(far?0xc28a7a:0xc88e7d,.90,.01);    // Orange House 8 King Sing St faded peach-salmon render
   const ghostWall=mat(0xb2b0a8,.92,.01);                  // Orange House preserved weathered grey cement Ghost Wall
@@ -65,9 +75,11 @@ window.buildBlueHouse=detail=>{
   const softLamp=mat(0xffebc2,.28,0,{emissive:0xffd27d,emissiveIntensity:.82});
   const nightWin=mat(0xffd78c,.30,0,{emissive:0xffba52,emissiveIntensity:0.0,transparent:true,opacity:0.0,depthWrite:false});
 
-  // Realistic Wan Chai hillside datum: rises noticeably from NW corner [-1.92, 16.81] (y=0)
-  // uphill along Stone Nullah Lane (+X, ~3.6%) and Hing Wan St (-Z, ~2.5%), matching 03.jpg, 42.jpg, 50.jpg!
-  const gY=(x,z)=>Math.max(0,0.036*(x+1.92)+0.025*(16.81-z));
+  // Realistic Wan Chai hillside datum: rises gently along Stone Nullah Lane (+X, 0..0.41 m)
+  // and along Hing Wan St / King Sing St (-Z, 0..0.37 m), staying LEVEL across road widths
+  // so opposite-side pedestrian cameras (e.g. Hing Wan St y=1.6) never drop below the carriageway!
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const gY=(x,z)=>0.024*clamp(x+1.92,0,17.0)+0.011*clamp(16.81-z,0,34.0);
 
   // Shared key edges (all directed so +t points OUTWARD from building onto street/courtyard)
   const bhFront=edge([-1.92,16.81],[14.91,16.81]);          // Blue House Stone Nullah Lane front (16.83 m, +t = +Z)
@@ -140,12 +152,12 @@ window.buildBlueHouse=detail=>{
       ...Array.from({length:nSeg+1},(_,i)=>{const f=1-2*i/nSeg;return [u+f*hw,yArc(f)-0.005];}),
     ];
     edgeExtrude(body,trimMat,e,hoodPoly,wallT+0.03,wallT+0.135);
-    // 3. Smooth curved dark heritage-green timber upper arch frame hugging directly under the arch
+    // 3. Smooth curved wide deep-green timber upper arch frame hugging directly under the arch (02.jpg!)
     const framePoly=[
       ...Array.from({length:nSeg+1},(_,i)=>{const f=-1+2*i/nSeg;return [u+f*hw,yArc(f)+0.006];}),
-      ...Array.from({length:nSeg+1},(_,i)=>{const f=1-2*i/nSeg;return [u+f*(hw-0.04),yArc(f)-0.085];}),
+      ...Array.from({length:nSeg+1},(_,i)=>{const f=1-2*i/nSeg;return [u+f*(hw-0.06),yArc(f)-0.115];}),
     ];
-    edgeExtrude(body,frameMat,e,framePoly,wallT+0.015,wallT+0.075);
+    edgeExtrude(body,frameMat,e,framePoly,wallT+0.015,wallT+0.092);
   }
 
   // Helper: bold sloped concrete projecting window canopy hood (74A Hing Wan St 9 upper windows, 50.jpg Jan 2026!)
@@ -206,11 +218,11 @@ window.buildBlueHouse=detail=>{
   // Helper: pitched Lingnan clay-tile roof with ridge along X (for Blue House)
   function pitchedRoofX(x0,x1,z0,z1,yEave,yRidge,wallMat){
     const zm=(z0+z1)/2;
-    face(roof,clayTile,[x0,yEave,z0],[x1,yEave,z0],[x1,yRidge,zm],[x0,yRidge,zm]);
-    face(roof,clayTile,[x0,yRidge,zm],[x1,yRidge,zm],[x1,yEave,z1],[x0,yEave,z1]);
+    face(roof,clayTile,[x0,yEave,z0],[x0,yRidge,zm],[x1,yRidge,zm],[x1,yEave,z0]);
+    face(roof,clayTile,[x0,yRidge,zm],[x0,yEave,z1],[x1,yEave,z1],[x1,yRidge,zm]);
     box(roof,clayRidge,(x0+x1)/2,yRidge+0.06,zm,x1-x0+0.12,0.16,0.22);
-    face(roof,wallMat,[x0,yEave,z0],[x0,yRidge,zm],[x0,yEave,z1]);
-    face(roof,wallMat,[x1,yEave,z1],[x1,yRidge,zm],[x1,yEave,z0]);
+    face(roof,wallMat,[x0,yEave,z0],[x0,yEave,z1],[x0,yRidge,zm]);
+    face(roof,wallMat,[x1,yEave,z1],[x1,yEave,z0],[x1,yRidge,zm]);
     if(!far){
       const nRib=Math.max(4,Math.round((x1-x0)/0.55));
       for(let i=0;i<=nRib;i++){
@@ -300,6 +312,87 @@ window.buildBlueHouse=detail=>{
     }
   }
 
+  // Helper: authentic Yellow House multi-leaf deep bottle-green casement window (calibrated to 02.jpg!)
+  // Wide deep-green outer casing, bold horizontal transom bar, wide paired leaf stiles & fine small panes (2 cols × 3 rows per leaf!)
+  function yellowHouseWin(e,u,yBot,w,h,nLeaves,archTop=false,openLeaf=null){
+    const yc=yBot+h/2, wallT=0.0, oW=0.115, transFrac=archTop?0.70:0.72;
+    const yTrans=yBot+h*transFrac;
+    const gMat=winGlass;
+    e.panel(body,innerDark,u,yc,wallT-0.07,w-0.06,h-0.06,0.12);
+    e.panel(body,gMat,u,yc,wallT+0.018,w-0.08,h-0.08,0.024);
+    e.panel(body,yellowTrim,u,yBot-0.065,wallT+0.10,w+0.26,0.11,0.24);
+    if(archTop){
+      addSmoothArchHead(e,u,yBot,w,h,yellowWall,yellowTrim,yhGreen,wallT);
+    }else{
+      e.panel(body,yhGreen,u,yBot+h-oW/2,wallT+0.055,w,oW,0.092);
+    }
+    for(const s of [-1,1]){
+      const sideH=archTop?h-0.32:h;
+      e.panel(body,yhGreen,u+s*(w/2-oW/2),yBot+sideH/2,wallT+0.055,oW,sideH,0.092);
+    }
+    e.panel(body,yhGreen,u,yBot+oW/2,wallT+0.055,w,oW,0.092);
+    // Bold horizontal deep-green transom rail separating upper fanlight/hoppers from main casement leaves (02.jpg!)
+    e.panel(body,yhGreen,u,yTrans,wallT+0.058,w-0.06,0.105,0.088);
+    if(far){
+      for(let i=1;i<nLeaves;i++){
+        const f=-1+2*i/nLeaves;
+        const mh=archTop?(h-0.35*f*f-0.04):h-0.08;
+        e.panel(body,yhGreen,u-w/2+w*i/nLeaves,yBot+mh/2+0.02,wallT+0.058,0.10,mh,0.065);
+      }
+      return;
+    }
+    const innerW=w-2*oW, leafW=innerW/nLeaves;
+    const lowH=yTrans-yBot-oW-0.052;
+    const hiBase=yTrans+0.052;
+    // Wide paired deep-green leaf stiles between each casement leaf + fine small-pane muntins inside every leaf!
+    for(let i=0;i<nLeaves;i++){
+      const lu0=u-innerW/2+i*leafW, luMid=lu0+leafW/2;
+      // Wide leaf divider stile between adjacent leaves (paired timber meeting stiles ~11 cm wide, 02.jpg!)
+      if(i>0){
+        const f=(lu0-u)/(w/2);
+        const mh=archTop?(h-0.35*f*f-0.06):h-0.10;
+        e.panel(body,yhGreen,lu0,yBot+mh/2+0.04,wallT+0.060,0.108,mh,0.080);
+      }
+      // Subtle wider bottom rail of each leaf sitting on outer sill
+      e.panel(body,yhGreen,luMid,yBot+oW+0.028,wallT+0.054,leafW-0.06,0.056,0.064);
+      // Fine central vertical glazing bar splitting each leaf into 2 narrow small-pane columns (8 cols on 4-leaf bay!)
+      const fMid=(luMid-u)/(w/2);
+      const topYMid=archTop?(yBot+h-0.35*fMid*fMid-0.08):(yBot+h-oW);
+      const lowBarH=lowH;
+      e.panel(body,yhGreen,luMid,yBot+oW+lowBarH/2,wallT+0.054,0.040,lowBarH,0.058);
+      // Upper transom pane vertical divider bar (above thick transom bar)
+      const hiBarH=Math.max(0.18,topYMid-hiBase);
+      e.panel(body,yhGreen,luMid,hiBase+hiBarH/2,wallT+0.054,0.042,hiBarH,0.058);
+      // 2 horizontal glazing bars splitting lower leaf into 3 crisp small-pane rows!
+      for(let r=1;r<=2;r++){
+        const ry=yBot+oW+0.04+(lowH-0.04)*r/3;
+        e.panel(body,yhGreen,luMid,ry,wallT+0.054,leafW-0.08,0.038,0.056);
+      }
+    }
+    // Propped-open outward deep-green casement leaf with small-pane muntins (02.jpg!)
+    if(openLeaf){
+      const {colIdx=0,side=-1,angle=0.72}=openLeaf;
+      const lw=leafW-0.05, lh=lowH-0.02;
+      const hingeU=u-innerW/2+leafW*(colIdx+(side>0?1:0));
+      const leafGrp=new T.Group();
+      leafGrp.position.set(...e.pt(hingeU,yBot+oW,wallT+0.068));
+      leafGrp.rotation.y=e.r+side*angle;
+      const cx=-side*lw/2;
+      const addP=(mx,my,mz,sx,sy,sz,m)=>{
+        const mm=new T.Mesh(new T.BoxGeometry(sx,sy,sz),m);
+        mm.position.set(mx,my,mz);mm.castShadow=mm.receiveShadow=true;leafGrp.add(mm);
+      };
+      addP(cx,lh/2,0,lw-0.10,lh-0.10,0.014,clearShopGlass);
+      addP(cx-lw/2+0.036,lh/2,0,0.072,lh,0.052,yhGreen);
+      addP(cx+lw/2-0.036,lh/2,0,0.072,lh,0.052,yhGreen);
+      addP(cx,0.042,0,lw,0.084,0.052,yhGreen);
+      addP(cx,lh-0.036,0,lw,0.072,0.052,yhGreen);
+      addP(cx,lh/2,0,0.036,lh-0.08,0.042,yhGreen);
+      for(let r=1;r<=2;r++) addP(cx,lh*r/3,0,lw-0.08,0.034,0.042,yhGreen);
+      body.add(leafGrp);
+    }
+  }
+
   // Helper: tall louvered French balcony door with 3D folding timber shutters (Blue House 1/F-3/F!)
   function frenchDoor(e,u,yFloor,w,h,shutterMat,wallT=0,litNight=false){
     const yc=yFloor+h/2;
@@ -315,14 +408,14 @@ window.buildBlueHouse=detail=>{
     if(!far){
       for(const my of [1.34,1.76]) e.panel(body,shutterMat,u,yFloor+my,wallT+0.055,w-0.12,0.038,0.048);
       for(let i=1;i<=2;i++) e.panel(body,shutterMat,u-w/2+w*i/3,yFloor+doorH+transomH/2,wallT+0.052,0.036,transomH,0.052);
-      // Articulated louvered shutter leaves with recessed dark shadow backing & proud slatted blades
+      // Articulated louvered shutter leaves with recessed dark shadow backing & proud slatted blades (clean >3 cm separation for zero z-fighting!)
       const luvBack=shutterMat===heritageGreen?ironDark:blueDeep;
       for(const s of [-1,1]){
         const leafU=u+s*(w/2+0.15);
-        e.panel(body,shutterMat,leafU,yFloor+doorH/2,wallT+0.09,0.31,doorH-0.06,0.042);
-        e.panel(body,luvBack,leafU,yFloor+doorH/2+0.06,wallT+0.112,0.22,doorH-0.28,0.014);
+        e.panel(body,shutterMat,leafU,yFloor+doorH/2,wallT+0.072,0.31,doorH-0.06,0.030);
+        e.panel(body,luvBack,leafU,yFloor+doorH/2+0.06,wallT+0.102,0.22,doorH-0.28,0.030);
         for(let ly=0.22;ly<doorH-0.22;ly+=0.14){
-          e.panel(body,shutterMat,leafU,yFloor+ly,wallT+0.130,0.23,0.036,0.036);
+          e.panel(body,shutterMat,leafU,yFloor+ly,wallT+0.138,0.23,0.036,0.030);
         }
       }
     }
@@ -562,16 +655,18 @@ window.buildBlueHouse=detail=>{
   // Calibrated vertically to 01.jpg, 51.jpg & 52.jpg: Wah To canopy mounted at yCanopy=3.38 so green ridge (y=3.96)
   // sits cleanly 0.24 m BELOW the 1/F white string course (y=4.26) with ZERO clipping!
   const uHT=3.45;
-  const darkWalnutDoor=mat(0x281813,.80,.04);
+  const darkWalnutDoor=mat(0x4a241b,.76,.04); // Warm rich dark mahogany-brown double doors so black iron gate pops clearly in front (01.jpg!)
   const transomOpenBack=mat(0x888072,.84,.01);
-  const gateIron=metal(0x24282c,.38,.52);
-  // Deeply recessed dark espresso-walnut Wah To double doors (stop at y=2.36 so open vertical iron-bar transom shows clearly above! 01.jpg!)
+  const gateIron=metal(0x14161a,.34,.48);
+  // Deeply recessed warm dark-mahogany Wah To double doors (stop at y=2.36 so open vertical iron-bar transom shows clearly above! 01.jpg!)
   bhKingSing.panel(base,innerDark,uHT,1.48,-0.02,1.94,1.90,0.06);
   bhKingSing.panel(base,darkWalnutDoor,uHT,1.46,0.02,1.76,1.80,0.05);
   bhKingSing.panel(base,darkWood,uHT,2.37,0.045,1.84,0.06,0.08); // crisp wooden transom header bar atop double doors
   bhKingSing.panel(base,ironDark,uHT,1.46,0.05,0.035,1.78,0.025); // door center meeting seam
   const chromeMat=metal(0xbac0c4,.30,.72);
   for(const hs of [-0.07,0.07]) bhKingSing.panel(base,chromeMat,uHT+hs,1.38,0.068,0.020,0.22,0.025);
+  // Small pale door notice stickers visible on right mahogany leaf behind black iron gate (01.jpg!)
+  if(!far) bhKingSing.panel(base,mat(0xd8d2c6,.75,0),uHT+0.38,1.46,0.052,0.16,0.13,0.008);
   // OPEN VERTICAL IRON-BAR TRANSOM WINDOW above the walnut doors (y=2.39..2.79, unmistakable light aperture behind black bars, 01.jpg!)
   bhKingSing.panel(base,transomOpenBack,uHT,2.59,0.015,1.82,0.40,0.03);
   bhKingSing.panel(base,transomGlass,uHT,2.59,0.042,1.80,0.38,0.015);
@@ -604,8 +699,8 @@ window.buildBlueHouse=detail=>{
       for(let kb=-2;kb<=2;kb++) bhKingSing.panel(base,ironDark,uHT+s*1.72+kb*0.14,2.47,0.062,0.014,0.54,0.014);
     }
   }
-  // Stone lintel backing (y = 3.06 -> spans 2.78..3.34, cleanly beneath yCanopy=3.38 curved white soffit!)
-  bhKingSing.panel(base,stoneGranite,uHT,3.06,0.08,2.52,0.56,0.14);
+  // Stone lintel backing (y = 3.06 -> spans 2.78..3.34, warm pinkish-cream stone surround matching 01.jpg!)
+  bhKingSing.panel(base,whiteTrim,uHT,3.06,0.08,2.52,0.56,0.14);
   // Sculpted 3-step white corbel brackets (斗拱) WITH dark recessed ventilation lattice slots (01.jpg!)
   for(const s of [-1,1]){
     const bu=uHT+s*1.58;
@@ -627,25 +722,28 @@ window.buildBlueHouse=detail=>{
     bhKingSing.panel(base,whiteTrim,uHT+3.56,1.41,0.04,1.80,2.90,0.04);
     bhKingSing.panel(base,whiteTrim,uHT-2.66,1.41,0.04,0.86,2.90,0.04);
   }else{
-    // Upper transom dense vertical black iron security bars standing sharply in front of bright transom aperture (01.jpg!)
-    bhKingSing.panel(base,gateIron,uHT,2.78,0.11,1.86,0.040,0.04);
-    bhKingSing.panel(base,gateIron,uHT,2.40,0.11,1.86,0.036,0.036);
-    for(let b=-6;b<=6;b++) bhKingSing.panel(base,gateIron,uHT+b*0.142,2.59,0.11,0.020,0.40,0.020);
-    // 3D half-retracted black wrought-iron collapsible accordion gate (伸縮鐵閘) spanning full portal height (0.60..2.78)!
-    bhKingSing.panel(base,gateIron,uHT,0.62,0.14,1.86,0.036,0.036);
-    const gateXs=[-0.86,-0.74,-0.62,-0.50,-0.38,-0.24,0.72,0.84];
-    for(const gx of gateXs) bhKingSing.panel(base,gateIron,uHT+gx,1.69,0.14,0.022,2.14,0.026);
-    for(const yRow of [0.96,1.48,2.00,2.48]){
-      for(let i=0;i<5;i++){
+    // FULL-HEIGHT BLACK WROUGHT-IRON COLLAPSIBLE ACCORDION GATE (伸縮摺閘) CLEARLY VISIBLE FROM TOP TO BOTTOM (01.jpg!)
+    // Stands proud at t=0.16 (14 cm ahead of the warm dark-mahogany wooden double door at t=0.02!)
+    bhKingSing.panel(base,gateIron,uHT,2.78,0.16,1.88,0.044,0.048); // top track channel
+    bhKingSing.panel(base,gateIron,uHT,2.39,0.13,1.86,0.034,0.036); // transom mid rail behind gate
+    bhKingSing.panel(base,gateIron,uHT,0.60,0.16,1.88,0.042,0.048); // bottom threshold guide rail
+    // Upper transom vertical iron bars (y=2.39..2.78)
+    for(let b=-6;b<=6;b++) bhKingSing.panel(base,gateIron,uHT+b*0.142,2.59,0.125,0.020,0.40,0.020);
+    // Full-height vertical flat-iron pickets from top step (y=0.60) to lintel (y=2.78) across ENTIRE doorway:
+    // tightly bunched on left & right + evenly spaced drawn gate pickets across the center (01.jpg!)
+    const gateXs=[-0.86,-0.78,-0.70,-0.62,-0.54,-0.44,-0.28,-0.12,0.04,0.20,0.36,0.52,0.66,0.76,0.86];
+    for(const gx of gateXs) bhKingSing.panel(base,gateIron,uHT+gx,1.69,0.16,0.022,2.18,0.028);
+    // 5 full-height tiers of diamond scissor-lattice X-bars spanning y=0.62..2.76 across the ENTIRE gate width (01.jpg!)
+    for(const yRow of [0.84,1.26,1.68,2.10,2.52]){
+      for(let i=0;i<gateXs.length-1;i++){
         const x0=uHT+gateXs[i], x1=uHT+gateXs[i+1];
-        beam(base,gateIron,bhKingSing.pt(x0,yRow-0.21,0.15),bhKingSing.pt(x1,yRow+0.21,0.15),0.015,0.016);
-        beam(base,gateIron,bhKingSing.pt(x0,yRow+0.21,0.15),bhKingSing.pt(x1,yRow-0.21,0.15),0.015,0.016);
+        beam(base,gateIron,bhKingSing.pt(x0,yRow-0.20,0.172),bhKingSing.pt(x1,yRow+0.20,0.172),0.017,0.018);
+        beam(base,gateIron,bhKingSing.pt(x0,yRow+0.20,0.172),bhKingSing.pt(x1,yRow-0.20,0.172),0.017,0.018);
       }
-      beam(base,gateIron,bhKingSing.pt(uHT+0.72,yRow-0.21,0.15),bhKingSing.pt(uHT+0.84,yRow+0.21,0.15),0.015,0.016);
-      beam(base,gateIron,bhKingSing.pt(uHT+0.72,yRow+0.21,0.15),bhKingSing.pt(uHT+0.84,yRow-0.21,0.15),0.015,0.016);
     }
-    // Small dark metal intercom/box mounted on left collapsible gate jamb (visible in 01.jpg!)
-    bhKingSing.panel(base,metal(0x3a3e42,.48,.35),uHT-0.66,1.28,0.19,0.22,0.24,0.07);
+    // Small dark metal intercom/notice plaque mounted on lower-left collapsible gate jamb (visible in 01.jpg!)
+    bhKingSing.panel(base,metal(0x3a3e42,.48,.35),uHT-0.66,1.18,0.21,0.22,0.22,0.05);
+    bhKingSing.panel(base,mat(0x2c2a30,.72,.08),uHT-0.66,1.18,0.238,0.17,0.17,0.01);
   }
   // Authentic King Sing St horizontal string courses (verified 03.jpg, 51.jpg, 52.jpg, 59.jpg!):
   // Prominent white band at 1/F floor (y=4.26, cleanly 0.24 m ABOVE green canopy ridge y=3.96!) & roof eave (y=14.88).
@@ -743,22 +841,22 @@ window.buildBlueHouse=detail=>{
   // ============================================================================
   // 2. YELLOW HOUSE (黃屋 · 2-8 Hing Wan Street, 3-Storey Art Deco Tong Lau, way/742102542)
   // ============================================================================
-  const YH_LO={y0:1.04,y1:4.65,y2:8.20,y3:11.75,parapet:12.88,ridge:13.95};
-  const YH_HI={y0:1.34,y1:5.13,y2:8.68,y3:12.23,parapet:13.38,ridge:14.48};
+  const YH_LO={y0:0.56,y1:4.38,y2:7.93,y3:11.48,parapet:12.60,ridge:13.68};
+  const YH_HI={y0:0.78,y1:4.86,y2:8.41,y3:11.96,parapet:13.10,ridge:14.18};
 
   // G/F core recessed 0.90 m back from Hing Wan St front (X=13.68) so G/F shops have TRUE physical depth!
-  slab(body,yellowWall,[[13.66,1.07],[13.80,-7.39],[7.13,-7.39],[6.98,0.88]],0.62,YH_LO.y1-0.62);
-  slab(body,yellowWall,[[13.80,-7.39],[13.95,-15.85],[7.31,-16.04],[7.13,-7.39]],0.62,YH_HI.y1-0.62);
-  // East gable wall flush cream plaster from top to bottom (red brick ONLY as narrow toothed corner quoins! 02.jpg!)
-  slab(body,yellowWall,[[14.84,-15.85],[13.92,-15.83],[13.95,-15.48],[14.83,-15.50]],0.62,YH_HI.y1-0.62);
+  slab(body,yellowWall,[[13.66,1.07],[13.80,-7.39],[7.13,-7.39],[6.98,0.88]],0.28,YH_LO.y1-0.28);
+  slab(body,yellowWall,[[13.80,-7.39],[13.95,-15.85],[7.31,-16.04],[7.13,-7.39]],0.28,YH_HI.y1-0.28);
+  // East gable wall flush cream plaster from top to bottom (red brick ONLY as narrow toothed corner quoins below cream lintel! 02.jpg!)
+  slab(body,yellowWall,[[14.84,-15.85],[13.92,-15.83],[13.95,-15.48],[14.83,-15.50]],0.28,YH_HI.y1-0.28);
   // Upper storeys (1/F-2/F) flush with full OSM front line
   const yhPolyLo=[[14.49,1.07],[14.66,-7.39],[7.13,-7.39],[6.98,0.88]];
   const yhPolyHi=[[14.66,-7.39],[14.84,-15.85],[7.31,-16.04],[7.13,-7.39]];
   slab(body,yellowWall,yhPolyLo,YH_LO.y1,YH_LO.y3-YH_LO.y1);
   slab(body,yellowWall,yhPolyHi,YH_HI.y1,YH_HI.y3-YH_HI.y1);
   // Twin rear kitchen annexes protruding into courtyard
-  slab(body,yellowWall,[[7.03,-1.10],[3.10,-1.19],[3.19,-5.60],[7.09,-5.50]],0.55,YH_LO.y3-0.35-0.55);
-  slab(body,yellowWall,[[7.17,-9.53],[3.22,-9.63],[3.32,-14.04],[7.26,-13.94]],0.55,YH_HI.y3-0.35-0.55);
+  slab(body,yellowWall,[[7.03,-1.10],[3.10,-1.19],[3.19,-5.60],[7.09,-5.50]],0.28,YH_LO.y3-0.35-0.28);
+  slab(body,yellowWall,[[7.17,-9.53],[3.22,-9.63],[3.32,-14.04],[7.26,-13.94]],0.28,YH_HI.y3-0.35-0.28);
 
   // Pitched Cantonese clay-tile roofs on Yellow House (ridges parallel to Hing Wan St along Z)
   pitchedRoofZ(7.04,14.34,-7.39,0.96,YH_LO.y3-0.02,YH_LO.ridge,yellowWall,true);
@@ -767,15 +865,15 @@ window.buildBlueHouse=detail=>{
   {
     const xL=7.26,xR=14.78,xM=(xL+xR)/2,zOut=-15.96,zIn=-15.70;
     const yB=YH_HI.y3-0.04,yT=YH_HI.ridge+0.14;
-    face(roof,yellowWall,[xL,yB,zOut],[xR,yB,zOut],[xM,yT,zOut]);
-    face(roof,yellowWall,[xR,yB,zIn],[xL,yB,zIn],[xM,yT,zIn]);
+    face(roof,yellowWall,[xR,yB,zOut],[xL,yB,zOut],[xM,yT,zOut]);
+    face(roof,yellowWall,[xL,yB,zIn],[xR,yB,zIn],[xM,yT,zIn]);
     face(roof,clayRidge,[xL,yB,zOut],[xM,yT,zOut],[xM,yT,zIn],[xL,yB,zIn]);
     face(roof,clayRidge,[xM,yT,zOut],[xR,yB,zOut],[xR,yB,zIn],[xM,yT,zIn]);
     beam(roof,clayRidge,[xR,yB+0.08,zOut],[xM,yT+0.08,zOut],0.26,0.30);
     beam(roof,clayRidge,[xL,yB+0.08,zOut],[xM,yT+0.08,zOut],0.26,0.30);
     const wL=7.02,wR=14.42,wM=(wL+wR)/2,wzOut=1.02,wzIn=0.78,wyB=YH_LO.y3-0.04,wyT=YH_LO.ridge+0.10;
-    face(roof,yellowWall,[wR,wyB,wzOut],[wL,wyB,wzOut],[wM,wyT,wzOut]);
-    face(roof,yellowWall,[wL,wyB,wzIn],[wR,wyB,wzIn],[wM,wyT,wzIn]);
+    face(roof,yellowWall,[wL,wyB,wzOut],[wR,wyB,wzOut],[wM,wyT,wzOut]);
+    face(roof,yellowWall,[wR,wyB,wzIn],[wL,wyB,wzIn],[wM,wyT,wzIn]);
     face(roof,clayRidge,[wL,wyB,wzIn],[wM,wyT,wzIn],[wM,wyT,wzOut],[wL,wyB,wzOut]);
     face(roof,clayRidge,[wM,wyT,wzIn],[wR,wyB,wzIn],[wR,wyB,wzOut],[wM,wyT,wzOut]);
   }
@@ -792,17 +890,26 @@ window.buildBlueHouse=detail=>{
     for(const s of [-1,1]){
       yhFront.panel(body,yellowTrim,uBay+s*(yhBayW/2-0.18),(Y.y1+Y.parapet)/2,0.06,0.34,Y.parapet-Y.y1,0.14);
     }
-    // Deep structural G/F masonry piers framing the recessed shop bays (cream on 2-4, Cantonese red brick on 6-8!)
-    // On eastmost corner (bi===3, s===1), keep red brick strictly to front corner so east gable stays cream plaster!
+    // Deep structural G/F masonry piers framing the recessed shop bays (cream on 2-4, Cantonese red brick ONLY on vertical piers beside doors on 6-8! 02.jpg!)
+    // ABOVE the wooden door frames is continuous CREAM/BUFF PLASTER lintel beam & triangular cream pediment mouldings (ZERO red brick over doors!)
+    const yBrickTop=isEastPair?(Y.y0+2.82):(Y.y0+2.97); // stops strictly at top of dark door frame (3.60 on 6-8, 3.53 on 2-4, 02.jpg!)
     const gPierMat=isEastPair?redBrick:yellowWall;
     for(const s of [-1,1]){
       const isEastCorner=bi===3&&s===1;
       const pDepth=isEastCorner?0.42:0.92;
       const pT=isEastCorner?-0.13:-0.38;
-      yhFront.panel(body,gPierMat,uBay+s*(yhBayW/2-0.34),(Y.y0+Y.y1)/2-0.22,pT,0.72,Y.y1-Y.y0+0.44,pDepth);
+      const pierBot=Y.y0-0.30;
+      const pierTop=isEastPair?yBrickTop:Y.y1;
+      yhFront.panel(body,gPierMat,uBay+s*(yhBayW/2-0.34),(pierBot+pierTop)/2,pT,0.72,pierTop-pierBot,pDepth);
     }
-    // Header lintel beam over recessed bay
-    yhFront.panel(body,gPierMat,uBay,Y.y1-0.44,-0.38,yhBayW-(bi===3?0.22:0),0.88,0.92);
+    // Continuous CREAM-PLASTER horizontal header lintel band above all G/F doorways (flush seam between 6 & 8, ZERO gap!)
+    const lintelU=bi===3?(uBay-0.05):uBay;
+    const lintelW=bi===3?(yhBayW-0.10):yhBayW;
+    yhFront.panel(body,yellowWall,lintelU,(yBrickTop+Y.y1)/2,-0.38,lintelW,Y.y1-yBrickTop,0.92);
+    if(isEastPair){
+      // Crisp bright cream plaster bottom lintel lip capping the red-brick piers & dark doorway openings cleanly (02.jpg!)
+      yhFront.panel(body,yellowTrim,lintelU,yBrickTop+0.045,0.102,lintelW,0.09,0.036);
+    }
 
     // Distant-only simplified G/F door face (close/shops.js builds full-height centered doors + narrow barred side windows!)
     if(far){
@@ -811,8 +918,12 @@ window.buildBlueHouse=detail=>{
     }
 
     if(isEastPair){
+      // Subtle horizontal cream string moulding capping the cream plaster fascia right beneath the triangular pediment (02.jpg!)
+      yhFront.panel(body,yellowTrim,uBay,Y.y1-0.06,0.08,yhBayW-0.06,0.12,0.18);
+      // Framed textured cream-white spandrel panel behind the triangular pediment below the 1/F window sill (02.jpg!)
+      yhFront.panel(body,yellowTrim,uBay,Y.y1+0.96,0.08,3.52,0.09,0.16);
       if(far) yhFront.panel(body,yellowTrim,uBay,Y.y1+0.30,0.16,3.60,0.68,0.28);
-      else yellowPedimentSpecs.push({e:yhFront,u:uBay,y:Y.y1-0.06,t:0.02});
+      else yellowPedimentSpecs.push({e:yhFront,u:uBay,y:Y.y1-0.08,t:0.04});
     }else{
       // Nos. 2 & 4 1/F spandrel: 3 sculpted circular plaster ring-scroll medallions per bay (verified 02.jpg!)
       yhFront.panel(body,yellowTrim,uBay,Y.y1+0.02,0.10,yhBayW-0.12,0.22,0.22);
@@ -825,7 +936,7 @@ window.buildBlueHouse=detail=>{
         }
         // Three circular Art Deco ring medallions (one per compartment) matching 02.jpg!
         for(const mu of [-1.15,0.0,1.15]){
-          const cy=Y.y1+0.54, rOut=0.22, rIn=0.145;
+          const cy=Y.y1+0.54, rOut=0.22;
           const nR=12;
           for(let k=0;k<nR;k++){
             const a0=2*pi*k/nR, a1=2*pi*(k+1)/nR;
@@ -841,12 +952,12 @@ window.buildBlueHouse=detail=>{
     }
 
     const w1Top=isEastPair?Y.y1+1.06:Y.y1+0.98;
-    casementWin(yhFront,uBay,w1Top,3.28,2.10,heritageGreen,0.0,isEastPair?4:3,3,false);
+    yellowHouseWin(yhFront,uBay,w1Top,3.28,2.10,isEastPair?4:3,false,bi===2?{colIdx:1,side:-1,angle:0.55}:null);
     if(far) yhFront.panel(body,yellowTrim,uBay,Y.y2+0.44,0.06,3.55,0.82,0.10);
     else yellowSpandrelSpecs.push({e:yhFront,u:uBay,y:Y.y2+0.46,t:0.01});
-    // 2/F windows: SMOOTH SEGMENTAL ARCH on Nos. 6 & 8 + subtly propped-open dark-green casement leaves (02.jpg!)
+    // 2/F windows: SMOOTH SEGMENTAL ARCH on Nos. 6 & 8 + wide deep-green frames & fine small panes + propped-open leaves (02.jpg!)
     const openSpec=bi===2?{colIdx:0,side:-1,angle:0.82}:(bi===3?{colIdx:1,side:-1,angle:0.68}:null);
-    casementWin(yhFront,uBay,Y.y2+0.94,3.28,2.22,heritageGreen,0.0,isEastPair?4:3,3,false,yellowTrim,isEastPair,false,whiteTrim,{wallMat:yellowWall,openLeaf:openSpec});
+    yellowHouseWin(yhFront,uBay,Y.y2+0.94,3.28,2.22,isEastPair?4:3,isEastPair,openSpec);
 
     // Fluted Art Deco balustrade roof parapet + stepped central crest on Nos. 2-4 (verified 02.jpg!)
     yhFront.panel(roof,yellowWall,uBay,(Y.y3+Y.parapet)/2,-0.06,yhBayW-0.06,Y.parapet-Y.y3,0.28);
@@ -866,36 +977,39 @@ window.buildBlueHouse=detail=>{
   yhFront.panel(roof,yellowTrim,-yhFront.w/4,YH_LO.parapet+0.24,0.02,1.65,0.36,0.34);
   yhFront.panel(roof,yellowTrim,-yhFront.w/4,YH_LO.parapet+0.50,0.02,0.88,0.24,0.34);
 
-  // Authentic narrow toothed Cantonese red-brick corner quoins on Yellow House East Gable right behind downpipe (02.jpg!)
+  // Authentic narrow toothed Cantonese red-brick corner quoins on Yellow House East Gable stopping cleanly flush with front piers (02.jpg!)
   {
-    const nQ=10, qH=(YH_HI.y1-0.25)/nQ;
+    const yEastBrickTop=YH_HI.y0+2.82;
+    const nQ=8, qH=(yEastBrickTop-0.38)/nQ;
     for(let qi=0;qi<nQ;qi++){
       const qLen=(qi%2===0)?0.52:0.28;
-      yhEast.panel(body,redBrick,-yhEast.w/2+qLen/2,0.25+(qi+0.5)*qH,0.025,qLen,qH-0.01,0.08);
+      yhEast.panel(body,redBrick,-yhEast.w/2+qLen/2,0.38+(qi+0.5)*qH,0.025,qLen,qH-0.01,0.08);
     }
+    // Cream horizontal string-course cornice wrapping across East Gable right at 1/F lintel height (02.jpg!)
+    yhEast.panel(body,yellowTrim,0,YH_HI.y1-0.06,0.05,yhEast.w+0.08,0.14,0.16);
   }
   for(const du of [-yhFront.w/2+4.23,yhFront.w/2-0.20]){
     const [dx,,dz]=yhFront.pt(du,0,0.16);
-    tube(body,ironDark,dx,6.6,dz,0.055,12.2,0.055,far?6:10);
+    tube(body,ironDark,dx,6.4,dz,0.055,12.2,0.055,far?6:10);
   }
-  // Yellow House East Gable windows (cream plaster surrounding + one propped-open 2/F leaf as in 02.jpg!)
+  // Yellow House East Gable windows (wide deep-green frames + small panes + one propped-open 2/F leaf as in 02.jpg!)
   for(const wu of [-1.72,1.65]){
-    casementWin(yhEast,wu,YH_HI.y0+0.60,0.92,2.10,heritageGreen,0,2,4,false);
-    casementWin(yhEast,wu,YH_HI.y1+0.90,0.92,2.10,heritageGreen,0,2,4,false);
-    casementWin(yhEast,wu,YH_HI.y2+0.95,0.92,2.10,heritageGreen,0,2,4,false,whiteTrim,false,false,whiteTrim,{openLeaf:wu<0?{colIdx:1,side:1,angle:0.85}:null});
+    casementWin(yhEast,wu,YH_HI.y0+0.60,0.94,2.10,yhGreen,0,2,5,false,whiteTrim,false,false,yellowTrim,{thickMullion:true});
+    casementWin(yhEast,wu,YH_HI.y1+0.90,0.94,2.10,yhGreen,0,2,5,false,whiteTrim,false,false,yellowTrim,{thickMullion:true});
+    casementWin(yhEast,wu,YH_HI.y2+0.95,0.94,2.10,yhGreen,0,2,5,false,whiteTrim,false,false,yellowTrim,{thickMullion:true,openLeaf:wu<0?{colIdx:1,side:1,angle:0.85}:null});
   }
-  casementWin(yhWest,0,YH_LO.y1+1.0,1.15,1.95,heritageGreen,0,2,3,false);
-  casementWin(yhWest,0,YH_LO.y2+1.0,1.15,1.95,heritageGreen,0,2,3,false);
+  casementWin(yhWest,0,YH_LO.y1+1.0,1.15,1.95,yhGreen,0,2,4,false);
+  casementWin(yhWest,0,YH_LO.y2+1.0,1.15,1.95,yhGreen,0,2,4,false);
   const yhRear=edge([3.22,-14.04],[3.10,-1.19]);
   for(const ru of [-4.2,4.2]){
-    for(const yf of [5.0,8.55]) casementWin(yhRear,ru,yf,1.35,1.85,heritageGreen,0,2,3,false);
+    for(const yf of [5.0,8.55]) casementWin(yhRear,ru,yf,1.35,1.85,yhGreen,0,2,4,false);
   }
 
   // ============================================================================
   // 3. ORANGE HOUSE (橙屋 · 8 King Sing Street, 4-Storey 1957-58 Tenement, way/742102543)
   //    Stepped corner setback + diagonal white staircase band + framed glazed windows (47.jpg!)
   // ============================================================================
-  const OH={y0:0.48,y1:4.10,y2:7.20,y3:10.30,y4:13.40,parapet:14.22,pent:15.55};
+  const OH={y0:0.36,y1:4.10,y2:7.20,y3:10.30,y4:13.40,parapet:14.22,pent:15.55};
   const ohPoly=[[-3.69,-12.04],[-13.24,-12.21],[-14.91,-16.81],[-3.82,-16.52]];
   // G/F rear core recessed 0.90 m behind courtyard wall so Orange House shop doorway & display window have TRUE depth!
   const ohPolyGF=[[-3.69,-12.92],[-13.52,-13.10],[-14.91,-16.81],[-3.82,-16.52]];
@@ -987,12 +1101,13 @@ window.buildBlueHouse=detail=>{
   function linkBridge(a,b,levels,w=1.44,colsAtEnds=true){
     const e=edge(a,b);
     for(const y of levels){
-      e.panel(body,rawConcrete,0,y-0.09,0,e.w+0.12,0.18,w);
+      // Concrete deck inset 4 cm inside side steel channels so concrete and steel NEVER overlap coplanar faces (zero flicker!)
+      e.panel(body,rawConcrete,0,y-0.09,0,e.w+0.02,0.18,w-0.08);
       for(const s of [-1,1]){
-        // Sleeker warm bronze-grey steel edge channels & fine closely-spaced railings (43.jpg!)
-        e.panel(body,steelBridge,0,y-0.11,s*(w/2-0.02),e.w+0.12,0.18,0.06);
-        e.panel(body,ironBridge,0,y+1.04,s*(w/2-0.04),e.w+0.08,0.036,0.036);
-        e.panel(body,ironBridge,0,y+0.10,s*(w/2-0.04),e.w+0.08,0.028,0.028);
+        // Sleeker warm bronze-grey steel edge channels flanking concrete cleanly + fine closely-spaced railings (43.jpg!)
+        e.panel(body,steelBridge,0,y-0.11,s*(w/2-0.01),e.w+0.04,0.20,0.06);
+        e.panel(body,ironBridge,0,y+1.04,s*(w/2-0.04),e.w+0.04,0.036,0.036);
+        e.panel(body,ironBridge,0,y+0.10,s*(w/2-0.04),e.w+0.04,0.028,0.028);
         if(!far){
           const nP=Math.max(5,Math.round(e.w/0.18));
           for(let i=0;i<=nP;i++){
@@ -1019,23 +1134,23 @@ window.buildBlueHouse=detail=>{
   }
 
   linkBridge([-3.10,1.63],[13.57,1.92],bridgeLevels,1.46,true);
-  linkBridge([0.42,1.66],[0.36,6.16],bridgeLevels,1.32,false);
-  linkBridge([5.92,1.77],[5.87,4.58],bridgeLevels,1.32,false);
-  linkBridge([13.57,1.92],[13.49,6.49],bridgeLevels,1.38,false);
-  linkBridge([2.33,1.69],[2.59,-15.25],bridgeLevels,1.50,true);
+  linkBridge([0.41,2.40],[0.36,6.16],bridgeLevels,1.32,false);
+  linkBridge([5.91,2.50],[5.87,4.58],bridgeLevels,1.32,false);
+  linkBridge([13.56,2.66],[13.49,6.49],bridgeLevels,1.38,false);
+  linkBridge([2.34,0.92],[2.59,-14.48],bridgeLevels,1.50,true);
   linkBridge([-3.78,-15.48],[7.29,-15.16],bridgeLevels,1.44,true);
 
   // 4-Storey Fair-Faced Concrete Lift Shaft Tower (behind Orange House, verified 47.jpg!)
-  // Brushed stainless lift lobby doors with glazed vision strip & warm lobby reveal (NO black voids!)
+  // Brushed stainless lift lobby doors with glazed vision strip & warm lobby reveal (clean >3 cm separation for zero flicker!)
   const liftSteel=metal(0x889094,.34,.58);
   box(body,rawConcrete,-2.55,7.45,-14.25,2.45,14.90,2.35);
   box(roof,rawConcrete,-2.55,15.00,-14.25,2.55,0.24,2.45);
   for(const yL of [0.65,...bridgeLevels]){
     // Concrete door reveal frame + brushed stainless double lift doors facing +Z into courtyard
-    box(base,steelBridge,-2.55,yL+1.12,-13.07,1.22,2.24,0.08);
-    box(base,liftSteel,-2.84,yL+1.10,-13.03,0.52,2.12,0.04);
-    box(base,liftSteel,-2.26,yL+1.10,-13.03,0.52,2.12,0.04);
-    box(base,warmGlow,-2.55,yL+1.65,-13.025,0.26,0.72,0.045);
+    box(base,steelBridge,-2.55,yL+1.12,-13.08,1.22,2.24,0.06);
+    box(base,liftSteel,-2.84,yL+1.10,-13.01,0.52,2.12,0.04);
+    box(base,liftSteel,-2.26,yL+1.10,-13.01,0.52,2.12,0.04);
+    box(base,warmGlow,-2.55,yL+1.65,-12.97,0.26,0.72,0.03);
   }
 
   // Iconic Blue House NE Rear OPEN CANTILEVERED Fair-Faced Concrete Zigzag Staircase (verified 43.jpg!)
@@ -1089,10 +1204,12 @@ window.buildBlueHouse=detail=>{
   //    In far ("map"): tight, dark-basemap-harmonized feathered ground with ZERO hard plinth walls!
   //    In !far (mapExterior & viewer): close/street.js builds rounded kerbs & smoothly feathered streets.
   // ============================================================================
-  const courtPoly=[[-8.34,0.08],[-13.20,-12.15],[-3.69,-12.00],[1.55,-11.90],[1.40,0.35]];
-  {
-    const topC=courtPoly.map(([x,z])=>[x,gY(x,z)+0.04,z]);
-    const v2=courtPoly.map(([x,z])=>new T.Vector2(x,z));
+  // Split courtyard polygon strictly along the gY x=-1.92 slope hinge so every triangle sits flush on gY+0.045 (ZERO footpath poke-through!)
+  const courtLeft=[[-8.34,0.08],[-13.20,-12.15],[-3.69,-12.00],[-1.92,-11.97],[-1.92,0.24]];
+  const courtRight=[[-1.92,0.24],[-1.92,-11.97],[1.55,-11.90],[1.40,0.35]];
+  for(const poly of [courtLeft,courtRight]){
+    const topC=poly.map(([x,z])=>[x,gY(x,z)+0.045,z]);
+    const v2=poly.map(([x,z])=>new T.Vector2(x,z));
     for(const [a,b,c] of T.ShapeUtils.triangulateShape(v2,[])){
       face(ground,courtPaver,topC[c],topC[b],topC[a]);
     }
@@ -1118,18 +1235,17 @@ window.buildBlueHouse=detail=>{
     for(const [a,b,c] of T.ShapeUtils.triangulateShape(v2,[])){
       face(ground,farGround,topPts[c],topPts[b],topPts[a]);
     }
-    const P=window.HK_PROPS;
-    const t1=P.tree({species:"banyan",height:11.0,spread:5.4,aerialRoots:0,form:"lopsided",seed:11},"map");
-    t1.position.set(-1.30,gY(-1.30,-3.20),-3.20);ground.add(t1);
-    const t2=P.tree({species:"banyan",height:5.2,spread:3.2,aerialRoots:0,form:"dome",seed:23},"map");
-    t2.position.set(-6.45,gY(-6.45,-0.75),-0.75);ground.add(t2);
+    const gr=window.HK_PROPS.grove({group:ground,seed:"blue-house-far"},"map");
+    gr.tree(-1.35,gY(-1.35,-3.30),-3.30,12.5,{kind:"slender",spread:6.0,seed:11});
+    gr.tree(-6.45,gY(-6.45,-0.75),-0.75,5.4,{kind:"slender",spread:3.0,seed:23});
+    gr.plant("blue-house-far");
   }
 
   // ============================================================================
   // 6. CLOSE-DETAIL ASSEMBLY (mapExterior & viewer ONLY — NEVER in distant "map"!)
   // ============================================================================
   const closeCtrl=far?null:window.blueHouseDetails(kit,{
-    blueWall,blueDeep,blueShutter,whiteWall,rearStairWall,whiteTrim,heritageGreen,darkWood,doorMahog,railWood,warmWood,
+    blueWall,blueDeep,blueShutter,whiteWall,rearStairWall,whiteTrim,heritageGreen,yhGreen,darkWood,doorMahog,railWood,warmWood,
     ironBlue,ironGreen,ironDark,steelBridge,ironBridge,rawConcrete,stoneGranite,clayTile,clayRidge,
     greenGlaze,ceramicGlaze,yellowWall,yellowTrim,redBrick,orangeWall,ghostWall,orangeWhite,sageFrame,
     tarmac,footpath,courtPaver,yellowLine,redPaint,noEntryRed,shopGreen74,winGlass,stainGlass74A,

@@ -41,7 +41,7 @@
     ["roofs","金字瓦頂與屋面"],
     ["night","灣仔夜色"]
   ],
-  "props": ["tree","garden","street","roadside"],
+  "props": ["grove","garden","street","roadside"],
   "scenery": ["blue-house_ground"],
   "shadows": true,
   "closeUp": [38,30,78],

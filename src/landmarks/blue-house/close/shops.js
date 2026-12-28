@@ -122,22 +122,23 @@ window.blueHouseShops=(kit,ctx)=>{
     const yFl=yStepBase+0.26;
 
     // Left residential staircase entrance beside 72A: TRUE olive-green diamond scissor-lattice gate (45.jpg!)
+    // Clean >3.5 cm offset ahead of blueWall (t=0) for zero z-fighting!
     const uStair=uFromX(2.42);
-    bhFront.panel(base,mat(0x161b1d,.94,0),uStair,yStepBase+1.38,-0.02,0.66,2.56,0.05);
-    for(const s of [-1,1]) bhFront.panel(base,oliveGate,uStair+s*0.31,yStepBase+1.38,0.035,0.035,2.54,0.035);
-    bhFront.panel(base,oliveGate,uStair,yStepBase+2.64,0.035,0.66,0.04,0.035);
-    bhFront.panel(base,oliveGate,uStair,yStepBase+0.12,0.035,0.66,0.04,0.035);
-    for(let k=-2;k<=2;k++) bhFront.panel(base,oliveGate,uStair+k*0.12,yStepBase+1.38,0.040,0.016,2.48,0.018);
+    bhFront.panel(base,mat(0x161b1d,.94,0),uStair,yStepBase+1.38,0.032,0.66,2.56,0.024);
+    for(const s of [-1,1]) bhFront.panel(base,oliveGate,uStair+s*0.31,yStepBase+1.38,0.062,0.035,2.54,0.035);
+    bhFront.panel(base,oliveGate,uStair,yStepBase+2.64,0.062,0.66,0.04,0.035);
+    bhFront.panel(base,oliveGate,uStair,yStepBase+0.12,0.062,0.66,0.04,0.035);
+    for(let k=-2;k<=2;k++) bhFront.panel(base,oliveGate,uStair+k*0.12,yStepBase+1.38,0.066,0.016,2.48,0.018);
     // Crisscrossing diamond scissor lattice across olive collapsible gate (45.jpg!)
     for(let r=0;r<6;r++){
       const y0=yStepBase+0.24+r*0.38, y1=y0+0.36;
       for(let k=-2;k<2;k++){
         const x0=uStair+k*0.12, x1=uStair+(k+1)*0.12;
-        beam(base,oliveGate,bhFront.pt(x0,y0,0.048),bhFront.pt(x1,y1,0.048),0.011,0.012);
-        beam(base,oliveGate,bhFront.pt(x0,y1,0.048),bhFront.pt(x1,y0,0.048),0.011,0.012);
+        beam(base,oliveGate,bhFront.pt(x0,y0,0.074),bhFront.pt(x1,y1,0.074),0.011,0.012);
+        beam(base,oliveGate,bhFront.pt(x0,y1,0.074),bhFront.pt(x1,y0,0.074),0.011,0.012);
       }
     }
-    bhFront.panel(base,darkWood,uStair,3.12,0.032,0.66,0.52,0.04);
+    bhFront.panel(base,darkWood,uStair,3.12,0.056,0.66,0.52,0.04);
 
     // 2 solid grounded terrazzo entrance steps extending cleanly BELOW sloped pavement (ZERO black gap! 45.jpg!)
     const s1Top=yStepBase+0.13, s2Top=yFl;
@@ -207,9 +208,9 @@ window.blueHouseShops=(kit,ctx)=>{
         const mm=new T.Mesh(new T.BoxGeometry(w,h,d),m);
         mm.position.set(x,y,z);mm.castShadow=mm.receiveShadow=true;grp.add(mm);
       };
-      // Solid lower framed mahogany kick-panel (y = 0..1.02)
-      addB(cx,0.51,0,leafW-0.02,1.02,0.045,darkWood);
-      addB(cx,0.51,0.024,leafW-0.16,0.82,0.015,warmWood); // recessed lighter panel bevel
+      // Solid lower framed mahogany kick-panel (y = 0..1.02) with NON-OVERLAPPING recessed lighter wood panel (zero flicker!)
+      addB(cx,0.05,0,leafW-0.18,0.10,0.055,darkWood); // bottom rail
+      addB(cx,0.52,0,leafW-0.18,0.86,0.032,warmWood); // recessed warm mahogany inset panel
       // Hollow upper glazed door stiles & rails (y = 1.02..hLeaf -> TRUE transparent glass, NOT solid wood!)
       addB(0.045,hLeaf/2,0,0.09,hLeaf,0.055,darkWood);
       addB(leafW-0.045,hLeaf/2,0,0.09,hLeaf,0.055,darkWood);
@@ -602,30 +603,37 @@ window.blueHouseShops=(kit,ctx)=>{
   // ============================================================================
   {
     const yhBayW=yhFront.w/4;
+    // Rich warm walnut-brown HK timber with HOLD + vertical wood grain (02.jpg & 50.jpg — distinct from dark glass & red brick!)
+    const yhDoorWood=mat(0x623f25,.76,.03);
+    shade(yhDoorWood,"yhdwood",HOLD+`
+      vec3 n=bhN;vec2 q=bhFace(hkPos,n);float fw=bhFine(q),near=1.-smoothstep(.002,.018,fw);
+      float g1=hsValue(vec2(q.x*65.,q.y*3.2)),g2=hsValue(q*2.6+3.);
+      outgoingLight*=.88+.18*g2+near*.16*(g1-.5);
+    `);
     for(let bi=0;bi<4;bi++){
       const uBay=-yhFront.w/2+yhBayW*(bi+0.5);
       const isEast=bi>=2;
       const Y=isEast?YH_HI:YH_LO;
       const yStep=gY(...yhFront.pt(uBay,0,0.3).filter((_,i)=>i!==1));
       const yDoorBot=yStep+0.12;
-      const yDoorTop=Y.y0+2.54;
+      const yDoorTop=Y.y0+(isEast?2.40:2.52);
       const doorH=yDoorTop-yDoorBot;
-      // Grounded concrete entrance threshold step extending solidly below sloped sidewalk
-      yhFront.panel(base,stoneGranite,uBay,(yDoorBot-0.12)/2,0.24,3.04,yDoorBot+0.12,0.48);
+      // Grounded compact concrete entrance threshold step resting neatly on sloped sidewalk (24 cm thick, ZERO underground blocks!)
+      yhFront.panel(base,stoneGranite,uBay,yStep+0.01,0.24,3.04,0.24,0.48);
       // Warm recessed shop interior behind doorway & side windows
-      yhFront.panel(base,mat(0x201d1a,.94,0),uBay,Y.y0+1.50,-0.80,2.84,2.86,0.05);
-      yhFront.panel(base,warmAmberWall,uBay,Y.y0+1.88,-0.74,2.15,1.25,0.04);
+      yhFront.panel(base,mat(0x201d1a,.94,0),uBay,Y.y0+1.44,-0.80,2.84,2.74,0.05);
+      yhFront.panel(base,warmAmberWall,uBay,Y.y0+1.80,-0.74,2.15,1.20,0.04);
       yhFront.panel(base,warmWood,uBay-0.55,Y.y0+0.78,-0.54,1.15,1.02,0.34);
 
       // CENTERED FULL-HEIGHT DARK TIMBER & IRON-GRILLE ENTRANCE DOORWAY (width 1.32 m, verified 02.jpg!)
-      yhFront.panel(base,darkWood,uBay,yDoorBot+doorH/2,-0.18,1.32,doorH,0.06);
+      yhFront.panel(base,yhDoorWood,uBay,yDoorBot+doorH/2,-0.18,1.32,doorH,0.06);
       yhFront.panel(base,mat(0x28343a,.22,.08,{transparent:true,opacity:.44,depthWrite:false}),uBay,yDoorBot+doorH*0.64,-0.14,1.12,doorH*0.58,0.02);
-      for(const s of [-1,1]) yhFront.panel(base,darkWood,uBay+s*0.64,yDoorBot+doorH/2,-0.14,0.08,doorH,0.09);
-      yhFront.panel(base,darkWood,uBay,yDoorBot+doorH/2,-0.14,0.06,doorH,0.07); // center double-door seam
-      yhFront.panel(base,darkWood,uBay,yDoorBot+doorH*0.36,-0.14,1.26,0.06,0.07);
+      for(const s of [-1,1]) yhFront.panel(base,yhDoorWood,uBay+s*0.64,yDoorBot+doorH/2,-0.14,0.08,doorH,0.09);
+      yhFront.panel(base,yhDoorWood,uBay,yDoorBot+doorH/2,-0.14,0.06,doorH,0.07); // center double-door seam
+      yhFront.panel(base,yhDoorWood,uBay,yDoorBot+doorH*0.36,-0.14,1.26,0.06,0.07);
       // Horizontal/vertical black iron security grille over centered entrance door (02.jpg!)
       for(let b=-3;b<=3;b++) yhFront.panel(base,ironDark,uBay+b*0.17,yDoorBot+doorH*0.54,-0.10,0.016,doorH*0.90,0.016);
-      for(let r=0;r<5;r++) yhFront.panel(base,ironDark,uBay,yDoorBot+0.32+r*0.46,-0.10,1.22,0.016,0.016);
+      for(let r=0;r<5;r++) yhFront.panel(base,ironDark,uBay,yDoorBot+0.32+r*0.44,-0.10,1.22,0.016,0.016);
       // Folded black wrought-iron accordion gate tucked beside left jamb
       yhFront.panel(base,ironDark,uBay-0.68,yDoorBot+doorH/2,-0.04,0.14,doorH,0.08);
 
@@ -634,24 +642,24 @@ window.blueHouseShops=(kit,ctx)=>{
         const wu=uBay+s*1.04;
         const winBot=yDoorBot+0.88, winH=yDoorTop-winBot;
         // Dark wood lower wainscot panel below tall narrow side window
-        yhFront.panel(base,darkWood,wu,yDoorBot+0.44,-0.16,0.72,0.88,0.07);
+        yhFront.panel(base,yhDoorWood,wu,yDoorBot+0.44,-0.16,0.72,0.88,0.07);
         // Tall glazed side window with fine dark wood mullions & vertical black security bars
         yhFront.panel(base,mat(0x26343c,.20,.08,{transparent:true,opacity:.48,depthWrite:false}),wu,winBot+winH/2,-0.16,0.64,winH,0.02);
-        for(const ws of [-1,1]) yhFront.panel(base,darkWood,wu+ws*0.34,winBot+winH/2,-0.15,0.06,winH,0.07);
-        for(const f of [0.33,0.67]) yhFront.panel(base,darkWood,wu,winBot+winH*f,-0.15,0.66,0.036,0.06);
+        for(const ws of [-1,1]) yhFront.panel(base,yhDoorWood,wu+ws*0.34,winBot+winH/2,-0.15,0.06,winH,0.07);
+        for(const f of [0.33,0.67]) yhFront.panel(base,yhDoorWood,wu,winBot+winH*f,-0.15,0.66,0.036,0.06);
         for(let kb=-2;kb<=2;kb++) yhFront.panel(base,ironDark,wu+kb*0.13,winBot+winH/2,-0.12,0.014,winH-0.04,0.014);
       }
-      // Continuous upper timber transom header above doorway & flanking windows
-      yhFront.panel(base,darkWood,uBay,yDoorTop+0.04,-0.14,2.84,0.10,0.10);
-      yhFront.panel(base,mat(0x28363c,.22,.08,{transparent:true,opacity:.45,depthWrite:false}),uBay,yDoorTop+0.24,-0.14,2.76,0.34,0.02);
-      for(let k=-2;k<=2;k++) yhFront.panel(base,darkWood,uBay+k*0.64,yDoorTop+0.24,-0.13,0.05,0.36,0.06);
-      yhFront.panel(base,darkWood,uBay,yDoorTop+0.42,-0.14,2.86,0.10,0.10);
+      // Continuous recessed dark-charcoal upper transom tucked cleanly right beneath the bright cream plaster lintel (02.jpg!)
+      yhFront.panel(base,yhDoorWood,uBay,yDoorTop+0.04,-0.15,2.84,0.08,0.08);
+      yhFront.panel(base,mat(0x222c32,.22,.08,{transparent:true,opacity:.46,depthWrite:false}),uBay,yDoorTop+0.21,-0.16,2.76,0.30,0.02);
+      for(let k=-2;k<=2;k++) yhFront.panel(base,yhDoorWood,uBay+k*0.64,yDoorTop+0.21,-0.15,0.045,0.32,0.05);
+      yhFront.panel(base,yhDoorWood,uBay,yDoorTop+0.38,-0.16,2.86,0.06,0.06);
 
-      // Blank dark-wood gold-bordered horizontal plaque centered over Nos. 2 & 6 doorways (verified 02.jpg; zero fake text!)
+      // Blank dark-espresso gold-bordered horizontal plaque centered over Nos. 2 & 6 doorways (verified 02.jpg; zero fake text!)
       if(bi===0||bi===2){
-        yhFront.panel(base,darkWood,uBay,yDoorTop+0.24,-0.04,1.46,0.34,0.06);
-        yhFront.panel(base,altarGold,uBay,yDoorTop+0.40,-0.005,1.40,0.022,0.02);
-        yhFront.panel(base,altarGold,uBay,yDoorTop+0.08,-0.005,1.40,0.022,0.02);
+        yhFront.panel(base,yhDoorWood,uBay,yDoorTop+0.21,-0.08,1.38,0.30,0.05);
+        yhFront.panel(base,altarGold,uBay,yDoorTop+0.35,-0.05,1.32,0.018,0.016);
+        yhFront.panel(base,altarGold,uBay,yDoorTop+0.07,-0.05,1.32,0.018,0.016);
       }
       // Cream electric cabinet & stainless intercom box on No. 6 red-brick pier (02.jpg!)
       if(bi===2){
@@ -901,89 +909,76 @@ window.blueHouseShops=(kit,ctx)=>{
   }
 
   // ============================================================================
-  // 8. ALL VEGETATION VIA OFFICIAL HK_PROPS.garden (CALIBRATED TO 43.jpg, 02.jpg, 50.jpg!)
+  // 8. ALL VEGETATION VIA OFFICIAL HK_PROPS.grove & HK_PROPS.garden (CALIBRATED TO 43.jpg, 02.jpg, 50.jpg!)
   // ============================================================================
+  const gr=window.HK_PROPS.grove({group:ground,seed:"blue-house-courtyard"},"viewer");
   const g=window.HK_PROPS.garden({group:ground,seed:"blue-house-cluster"});
   const V=(x,y,z)=>new T.Vector3(x,y,z);
 
-  // 8A. Main Tall Airy Red-Brown-Trunk Courtyard Tree in courtyard center-rear (43.jpg!)
-  // Positioned at (-1.35, -3.30) with multi-forking reddish-brown trunks & FULL feathery pinnate sunlit canopy!
+  // 8A. Main Tall, Slender, Very Airy See-Through Courtyard Tree in courtyard center-rear (43.jpg!)
+  // Tall open-crowned tree (kind:"slender", height 14.8 m, thin:0.72) so forked limbs & sky shine cleanly through the lacy canopy!
   {
-    const tx=-1.35,tz=-3.30,ty=gY(tx,tz)+0.04;
+    const tx=-1.35,tz=-3.30,ty=gY(tx,tz)+0.045;
     tube(ground,stoneGranite,tx,ty+0.09,tz,0.72,0.18,0.72,14);
     tube(ground,soilDark,tx,ty+0.13,tz,0.62,0.14,0.62,12);
-    hk.contact(ground,tx,ty+0.015,tz,2.4,2.4,0.36);
-    // Tall slender multi-forking warm reddish-brown trunks reaching up to rooftop height (43.jpg!)
-    const redBark=()=>[0.56,0.35,0.26];
-    g.limb([V(tx,ty-0.05,tz),V(tx-0.08,ty+2.4,tz+0.12),V(tx-0.38,ty+5.6,tz+0.35),V(tx-0.82,ty+9.2,tz+0.50)],0.13,0.032,7,redBark,.85);
-    g.limb([V(tx+0.06,ty+1.2,tz-0.04),V(tx+0.30,ty+4.5,tz-0.32),V(tx+0.58,ty+8.0,tz-0.55),V(tx+0.78,ty+10.5,tz-0.65)],0.10,0.024,6,redBark,.85);
-    g.limb([V(tx-0.12,ty+3.4,tz+0.16),V(tx-0.95,ty+6.8,tz-0.28),V(tx-1.65,ty+9.6,tz-0.42)],0.065,0.018,5,redBark,.85);
-    // Lush, feathery, airy sunlit pinnate crown (kind:"feather" populates the full upper canopy instead of bare tips! 43.jpg!)
-    g.broadleaf(tx,ty+0.08,tz,11.8,{kind:"feather",spread:6.8,base:0.50,stems:2,seed:11});
-    // Extra airy light-green upper crown pinnate & olive sprays so top branches feel full & graceful against the sky!
-    const tr=g.near("tree-crown-11");
-    for(let k=0;k<22;k++){
-      const a=k*2.39996, rad=0.9+tr()*2.5, cy=ty+6.8+tr()*4.6;
-      const ox=Math.cos(a), oz=Math.sin(a);
-      const pos=V(tx+ox*rad,cy,tz+oz*rad);
-      const nrm=V(ox*0.45,0.88,oz*0.45).normalize();
-      const face=V(ox*0.3+(tr()-0.5)*0.6,0.45+tr()*0.4,oz*0.3+(tr()-0.5)*0.6).normalize();
-      const up=V(tr()-0.5,1,tr()-0.5).cross(face).normalize();
-      const sz=0.95+tr()*0.55;
-      g.card(pos,face,up,sz,sz,k%3?"pinnate":"olive",nrm,[0.84+tr()*0.18,0.96+tr()*0.14,0.68+tr()*0.12],tr);
-    }
+    hk.contact(ground,tx,ty+0.015,tz,2.4,2.4,0.34);
+    gr.tree(tx,ty+0.04,tz,14.8,{kind:"slender",spread:8.0,thin:0.72,lean:0.06,tint:[1.02,1.10,0.88],seed:11});
   }
 
-  // 8B. Stair-Foot Rustic Stone Planter Bed with Lush Areca Palms (散尾葵) & Slender Small Tree (43.jpg bottom-right!)
+  // 8B. Stair-Foot Rustic Stone Planter Bed with Graceful Areca Palms (棕櫚), Ferns (蕨類) & Airy Small Tree (43.jpg bottom-right!)
   {
     const tx=-6.35,tz=-0.65,ty=gY(tx,tz)+0.04;
     box(ground,stoneGranite,tx,ty+0.16,tz,2.10,0.32,1.60,0.36);
     box(ground,soilDark,tx,ty+0.28,tz,1.86,0.12,1.36,0.36);
     hk.contact(ground,tx,ty+0.015,tz,2.8,2.4,0.38);
-    g.broadleaf(tx-0.42,ty+0.22,tz+0.24,5.4,{kind:"slim",spread:3.2,base:0.46,stems:2,seed:23});
-    for(const [dx,dz,hC,sF,sd] of [
-      [0.42,-0.25,0.65,1.55,25],
-      [0.10,-0.40,0.52,1.35,26],
-      [0.62,0.18,0.45,1.25,27],
-      [-0.08,-0.10,0.38,1.10,28],
+    // Airy open-crowned young tree beside staircase landing (kind:"airy" -> sparse twigs & sky showing through!)
+    g.broadleaf(tx-0.55,ty+0.22,tz+0.32,5.8,{kind:"airy",spread:3.6,base:0.44,stems:2,seed:23});
+    // Multi-stemmed Areca / feather palm cluster (散尾葵 / 棕櫚) arching gracefully right beside lower stair flight (43.jpg!)
+    gr.palm(tx+0.44,ty+0.24,tz-0.28,1.95,{kind:"date",reach:1.75,lean:0.15,tint:[1.04,1.14,0.92],seed:25});
+    gr.palm(tx+0.06,ty+0.24,tz-0.44,1.35,{kind:"date",reach:1.45,lean:0.18,tint:[0.98,1.10,0.88],seed:26});
+    gr.palm(tx+0.64,ty+0.24,tz+0.16,1.05,{kind:"date",reach:1.25,lean:0.12,tint:[1.06,1.16,0.94],seed:27});
+    // Lush graceful ferns (蕨類) tucked around the palm bases inside the stone planter (43.jpg!)
+    for(const [dx,dz,sF,sd] of [
+      [0.32,-0.02,1.08,28],
+      [-0.14,-0.16,0.96,29],
+      [0.54,-0.40,0.92,30],
+      [0.10,0.30,0.86,32],
     ]){
-      g.limb([V(tx+dx,ty+0.20,tz+dz),V(tx+dx*1.12,ty+0.25+hC,tz+dz*1.12)],0.028,0.020,5,[0.36,0.48,0.28]);
-      g.fern(tx+dx*1.12,ty+0.25+hC,tz+dz*1.12,sF,{fronds:13,seed:sd});
+      g.fern(tx+dx,ty+0.30,tz+dz,sF,{fronds:12,seed:sd});
     }
-    g.clump(tx+0.25,ty+0.30,tz+0.32,"olive",0.58,{count:5,tint:[0.62,0.82,0.48],seed:29});
   }
 
-  // 8C. Small Slender Courtyard Tree standing in front of Yellow House mural — WITH stone tree pit kerb & shadow!
+  // 8C. Small Slender Airy Courtyard Tree standing in front of Yellow House mural — WITH stone tree pit kerb & shadow!
   {
     const tx=0.65,tz=-4.35,ty=gY(tx,tz)+0.04;
     tube(ground,stoneGranite,tx,ty+0.08,tz,0.48,0.16,0.48,12);
     tube(ground,soilDark,tx,ty+0.12,tz,0.39,0.12,0.39,10);
-    hk.contact(ground,tx,ty+0.015,tz,1.4,1.4,0.32);
-    g.broadleaf(tx,ty+0.08,tz,3.9,{kind:"slim",spread:2.5,base:0.46,stems:2,seed:31});
+    hk.contact(ground,tx,ty+0.015,tz,1.4,1.4,0.30);
+    g.broadleaf(tx,ty+0.08,tz,3.9,{kind:"airy",spread:2.5,base:0.44,stems:2,seed:31});
   }
 
-  // 8D. COMPACT VARIED-HEIGHT POTS WITH PLUM-RED CORDYLINE (紅鐵樹), BURGUNDY RUBBER PLANTS & SOFT GREEN FOLIAGE (43.jpg, 47.jpg!)
-  // Uses smooth rounded/lanceolate HK_PROPS.garden sprites ("lance", "olive", "box") on woody stems — ZERO spiky "big" star polygons!
+  // 8D. COMPACT VARIED-HEIGHT POTS WITH PREDOMINANTLY DEEP DARK-GREEN FOLIAGE (43.jpg, 47.jpg!)
+  // Glossy dark forest-green rubber plants & leafy greens with a few fresh-green strap/herb pots (ZERO bright reddish-brown shrubs!)
   {
     const potEdge=edge([-8.55,-1.05],[-12.78,-11.15]);
-    // 15 varied compact pots matching exact staggered rhythm & burgundy/green alternation of 43.jpg!
+    // 15 varied compact pots matching exact staggered rhythm & DEEP DARK-GREEN palette of 43.jpg!
     const potSpecs=[
       // [uFrac, hPot, rTop, potMat, kind, plantH, tint]
-      [0.02, 0.21, 0.115, potClay, "box",   0.26, [0.76,0.94,0.52]], // small fresh green pot
-      [0.09, 0.29, 0.145, potDark, "lance", 0.50, [0.82,0.28,0.38]], // tall burgundy rubber/cordyline
-      [0.16, 0.24, 0.125, potClay, "olive", 0.44, [1.28,0.32,0.44]], // deep plum-red cordyline
-      [0.23, 0.23, 0.135, potTan,  "olive", 0.34, [0.80,0.98,0.54]], // dusty tan pot fresh green
-      [0.30, 0.22, 0.120, potClay, "lance", 0.42, [0.74,0.26,0.36]], // dark purple-maroon cordyline
-      [0.37, 0.26, 0.132, potDark, "olive", 0.46, [1.18,0.30,0.42]], // plum-red shrub
-      [0.44, 0.25, 0.130, potClay, "lance", 0.52, [0.86,1.06,0.56]], // bright fresh green mid pot (43.jpg!)
-      [0.51, 0.23, 0.122, potClay, "olive", 0.42, [0.78,0.28,0.38]], // dark burgundy
-      [0.58, 0.24, 0.128, potDark, "lance", 0.46, [1.30,0.34,0.46]], // plum-red cordyline
-      [0.65, 0.22, 0.120, potClay, "olive", 0.40, [0.74,0.26,0.36]], // burgundy-purple
-      [0.72, 0.21, 0.116, potClay, "box",   0.28, [0.68,0.88,0.48]], // low lush green herb pot
-      [0.79, 0.27, 0.138, potDark, "lance", 0.48, [1.22,0.32,0.44]], // taller plum-red cordyline
-      [0.86, 0.23, 0.125, potTan,  "olive", 0.38, [0.76,0.94,0.52]], // fresh green leafy pot
-      [0.92, 0.25, 0.132, potClay, "lance", 0.44, [0.80,0.28,0.38]], // dark burgundy
-      [0.98, 0.20, 0.112, potClay, "box",   0.26, [0.70,0.90,0.50]], // small corner green pot
+      [0.02, 0.21, 0.115, potClay, "grass", 0.30, [0.46,0.66,0.36]], // small fresh green grassy pot
+      [0.09, 0.29, 0.145, potDark, "big",   0.54, [0.22,0.34,0.22]], // tall glossy deep dark-green rubber plant
+      [0.16, 0.24, 0.125, potClay, "big",   0.48, [0.20,0.30,0.22]], // deep charcoal-green rubber plant
+      [0.23, 0.23, 0.135, potTan,  "grass", 0.36, [0.48,0.68,0.38]], // dusty tan pot mid-green
+      [0.30, 0.22, 0.120, potClay, "olive", 0.42, [0.24,0.38,0.22]], // deep forest-green pot
+      [0.37, 0.26, 0.132, potDark, "big",   0.50, [0.22,0.36,0.23]], // dark green glossy broadleaf
+      [0.44, 0.25, 0.130, potClay, "grass", 0.46, [0.54,0.76,0.40]], // brighter green mid pot (43.jpg!)
+      [0.51, 0.23, 0.122, potClay, "big",   0.46, [0.22,0.33,0.22]], // dark glossy green
+      [0.58, 0.24, 0.128, potDark, "big",   0.50, [0.20,0.29,0.22]], // deep charcoal-green rubber plant
+      [0.65, 0.22, 0.120, potClay, "olive", 0.42, [0.25,0.40,0.24]], // dark green foliage
+      [0.72, 0.21, 0.116, potClay, "box",   0.30, [0.30,0.46,0.26]], // low lush dark-green pot
+      [0.79, 0.27, 0.138, potDark, "big",   0.52, [0.22,0.35,0.22]], // taller dark-green rubber plant
+      [0.86, 0.23, 0.125, potTan,  "olive", 0.40, [0.30,0.48,0.26]], // mid-dark leafy green pot
+      [0.92, 0.25, 0.132, potClay, "big",   0.48, [0.22,0.34,0.22]], // dark glossy green
+      [0.98, 0.20, 0.112, potClay, "box",   0.28, [0.34,0.52,0.28]], // small corner green pot
     ];
     potSpecs.forEach(([f,hP,rTop,pMat,spKind,sz,tint],i)=>{
       const u=-potEdge.w/2+potEdge.w*f;
@@ -994,33 +989,31 @@ window.blueHouseShops=(kit,ctx)=>{
       tube(ground,pMat,px,py+hP-0.018,pz,rTop*1.04,0.036,rTop*1.08,12);
       tube(ground,soilDark,px,py+hP-0.015,pz,rTop*0.92,0.018,rTop*0.92,10);
       hk.contact(ground,px,py+0.01,pz,rTop*2.8,rTop*2.8,0.30);
-      // Multi-cane slender woody stems rising naturally out of pot soil
-      const nStems=spKind==="box"?1:2+(i%2);
+      const nStems=spKind==="box"||spKind==="grass"?1:2+(i%2);
       for(let s=0;s<nStems;s++){
-        const a=i*1.7+s*2.1, off=nStems>1?0.032:0;
+        const a=i*1.7+s*2.1, off=nStems>1?0.030:0;
         g.limb([
           V(px+Math.cos(a)*off*0.5,py+hP-0.02,pz+Math.sin(a)*off*0.5),
-          V(px+Math.cos(a)*off*1.6,py+hP+sz*0.42,pz+Math.sin(a)*off*1.6),
-        ],0.011,0.006,4,[0.34,0.26,0.22]);
+          V(px+Math.cos(a)*off*1.5,py+hP+sz*0.40,pz+Math.sin(a)*off*1.5),
+        ],0.011,0.006,4,[0.26,0.28,0.20]);
       }
       g.clump(px,py+hP+0.01,pz,spKind,sz,{count:spKind==="box"?4:5,tint,wide:0.86,seed:200+i*7});
-      if(spKind!=="box"){
-        // Subtle second fuller crown layer for lush multi-leaved natural silhouette (zero star spikes!)
-        g.clump(px,py+hP+sz*0.26,pz,"olive",sz*0.74,{count:4,tint:tint.map(v=>v*0.92),wide:0.88,seed:300+i*7});
+      if(spKind==="big"||spKind==="olive"){
+        g.clump(px,py+hP+sz*0.24,pz,"olive",sz*0.72,{count:4,tint:tint.map(v=>v*0.92),wide:0.86,seed:300+i*7});
       }
     });
-    // Tall dark burgundy rubber/cordyline plant beside Orange House 3 white drainpipes & smaller pots by A-frame easels (47.jpg!)
+    // Tall dark-green glossy rubber plant beside Orange House 3 white drainpipes & smaller green pots by easels (47.jpg!)
     const [rx,,rz]=ohCourt.pt(-3.95,0,0.42);
     const ry=gY(rx,rz)+0.04;
     tube(ground,potDark,rx,ry+0.20,rz,0.14,0.40,0.19,12);
     hk.contact(ground,rx,ry+0.01,rz,0.56,0.56,0.34);
     for(let s=0;s<3;s++){
       const a=s*2.1;
-      g.limb([V(rx,ry+0.36,rz),V(rx+Math.cos(a)*0.12,ry+0.88,rz+Math.sin(a)*0.12)],0.014,0.008,4,[0.32,0.24,0.22]);
+      g.limb([V(rx,ry+0.36,rz),V(rx+Math.cos(a)*0.12,ry+0.88,rz+Math.sin(a)*0.12)],0.014,0.008,4,[0.26,0.28,0.22]);
     }
-    g.clump(rx,ry+0.38,rz,"lance",0.86,{count:6,tint:[0.78,0.28,0.36],wide:0.80,seed:140});
-    g.clump(rx,ry+0.68,rz,"olive",0.68,{count:5,tint:[0.68,0.26,0.34],wide:0.82,seed:145});
-    for(const [ou,sz,sd,tn] of [[-0.85,0.36,141,[0.66,0.84,0.48]],[2.05,0.48,142,[0.86,0.32,0.40]],[2.75,0.42,143,[0.70,0.88,0.50]]]){
+    g.clump(rx,ry+0.38,rz,"big",0.78,{count:5,tint:[0.36,0.54,0.36],wide:0.82,seed:140});
+    g.clump(rx,ry+0.68,rz,"olive",0.62,{count:5,tint:[0.40,0.58,0.36],wide:0.82,seed:145});
+    for(const [ou,sz,sd,tn] of [[-0.85,0.36,141,[0.48,0.68,0.40]],[2.05,0.46,142,[0.38,0.56,0.36]],[2.75,0.42,143,[0.52,0.72,0.42]]]){
       const [px,,pz]=ohCourt.pt(ou,0,0.38);
       const py=gY(px,pz)+0.04;
       tube(ground,potClay,px,py+0.12,pz,0.10,0.24,0.13,10);
@@ -1085,5 +1078,6 @@ window.blueHouseShops=(kit,ctx)=>{
     hk.contact(ground,px,yEC+0.015,pz,0.9,0.9,0.28);
   }
 
+  gr.plant("blue-house-grove");
   g.plant("blue-house-foliage");
 };

@@ -206,8 +206,9 @@ window.HK_OCCLUSION=(()=>{
               // Pale surfaces throw light into each other's corners, dark ones do not (Jimenez and others, 2016).
               vec3 a=2.0404*diffuseColor.rgb-.3324,b=-4.7951*diffuseColor.rgb+.6417,c=2.7552*diffuseColor.rgb+.6903;
               vec3 lit=mix(vec3(1.),max(vec3(open),((open*a+b)*open+c)*open),in_);
-              // From the street a room is far darker than the day; whoever stands in it sees it as it is.
-              float day=1.-.86*room*(1.-within);
+              // From across the street a room is far darker than the day. The eye gets used to it on the way to the
+              // door, and whoever stands inside sees it as it is.
+              float day=1.-mix(.3,.86,smoothstep(5.,20.,length(vViewPosition)))*room*(1.-within);
               reflectedLight.indirectDiffuse*=lit*day;reflectedLight.directDiffuse*=mix(vec3(1.),lit,.6)*day;
               reflectedLight.indirectSpecular*=lit*day;reflectedLight.directSpecular*=mix(vec3(1.),lit,.8)*day;
             }

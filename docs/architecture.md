@@ -23,7 +23,8 @@
 | `src/architectural-finishes.js`、`src/landmark-parts.js`、`src/map-batching.js`、`src/boc-map-lod.js` | 共用表面、構件、合批和近景切換 |
 | `src/shared/` | 幾個地標共用的輔助函數，例如九龍的街道構件、反光水面；`props/` 是樹和巴士等[共用街道道具](props.md)，按需載入，不在共用包裏 |
 | `src/districts/` | 中環和尖沙咀兩個街區，由成員地標組成 |
-| `src/districts/ground/`、`streets.js` | 地標之間的街面：瀝青、行車線、安全島、鋪地和海水。拉近到 14.6 級以上才下載，見[街面](#街面) |
+| `src/districts/ground/`、`streets.js` | 地標之間的街面：瀝青、行車線、安全島、鋪地和海水。開場的地標建好後就下載，任何縮放級都在，見[街面](#街面) |
+| `src/districts/ground/far-city.js` | 全港約 4 萬座普通樓，每座一個方盒，由 `npm run far-city` 從底圖 14 級的瓦片生成。底圖拉遠後沒有樓的資料，所以遠處用方盒；拉近、那一格的輪廓建好後才換上。**地圖上的東西不因為拉遠而隱藏，只換成較省的版本** |
 
 ## 街面
 

@@ -350,11 +350,21 @@
       for(const cell of farCells.values())if(Math.hypot(cell.x-zone.x,cell.z-zone.z)<cell.radius+reach)farQueue.add(cell);
       if(farQueue.size)map.triggerRepaint();
     }
+    // How far a point lies inside an outline; less than nothing outside it.
+    function depth(ring,x,z){
+      let near=Infinity,inside=false;
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+        const [ax,az]=ring[j],[bx,bz]=ring[i],vx=bx-ax,vz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*vx+(z-az)*vz)/(vx*vx+vz*vz||1)));
+        near=Math.min(near,Math.hypot(x-ax-vx*t,z-az-vz*t));
+        if((az>z)!==(bz>z)&&x<(ax-bx)*(z-bz)/(az-bz)+bx) inside=!inside;
+      }
+      return inside?near:-near;
+    }
     function covered(x,z){
       for(const zone of zones){
         const dx=x-zone.x,dz=z-zone.z;
         const lx=dx*zone.cos-dz*zone.sin,lz=dx*zone.sin+dz*zone.cos;
-        if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ) return true;
+        if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ&&(!zone.ring||depth(zone.ring,lx,lz)>=0)) return true;
       }
       return false;
     }
@@ -646,10 +656,10 @@
     }
     // Street surfaces between the landmarks: fetched and built when the view first comes near.
     // `blocks` is the area whose ordinary buildings are modelled too; the plain city leaves it out.
-    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,scripts,planting=[],props=[]})=>{
+    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,within,scripts,planting=[],props=[]})=>{
       const at=maplibregl.MercatorCoordinate.fromLngLat(coordinates),scale=at.meterInMercatorCoordinateUnits()/metre;
       const point=vector((at.x-origin.x)/metre,.32,(at.y-origin.y)/metre);
-      return {id,box,blocks,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
+      return {id,box,blocks,within,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
     });
     const streetEye=vector(0,0,0);
     function syncStreets(){
@@ -692,12 +702,13 @@
             if(street.blocks){
               const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
               city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);
-              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ});
+              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ,ring:street.within?.map(p=>p.map(v=>v*street.scale))});
               // The map cuts outlines a little differently: a building centred on the edge, or a tower beyond it on a podium
               // within, would keep its plain copy. Each of these clears its own place.
+              const [x0,z0,x1,z1]=street.blocks,rim=street.within??[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
               for(const r of window.HK_BLOCK_DATA[street.id]){
-                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,[x0,z0,x1,z1]=street.blocks,near=2*street.scale;
-                if(Math.min(cx-x0,x1-cx,cz-z0,z1-cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
+                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,near=2*street.scale;
+                if(depth(rim,cx,cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
               }
             }
             map.triggerRepaint();

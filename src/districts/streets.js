@@ -2,7 +2,9 @@
 // south in metres from `coordinates`; the surface fades into the map along it. `blocks` is the area
 // where the ordinary buildings are modelled as well (docs/blocks.md). `scripts` are fetched on
 // approach; `planting` holds the street trees, grown from the shared `props`, and the rest stands without
-// them; the site build packs every file named here. `paving` is what the pavements are laid with (brick, or
+// them; the site build packs every file named here. Where the ordinary buildings end along a slanting street, `within` is the
+// outline of that area inside `blocks`, corner by corner. Areas may overlap: a place belongs to the first area of this
+// list that reaches it, and a later one fills only what is left around it. `paving` is what the pavements are laid with (brick, or
 // concrete slabs when it is left out) and `kerb` how wide the kerbstones are.
 window.HK_STREETS=[
   {id:"central-west",coordinates:[114.1575,22.2864],box:[-540,-420,640,500],blocks:[-463,-300,640,434],props:["grove"],
@@ -10,10 +12,22 @@ window.HK_STREETS=[
       "districts/ground/blocks.js","districts/ground/central-west-blocks.js",
       "districts/ground/walkways.js","districts/ground/central-west-walkways.js"],
     planting:["districts/ground/trees.js","districts/ground/central-west-trees.js"]},
-  {id:"jervois",coordinates:[114.1505,22.2855],box:[-135,-140,250,133],blocks:[-120,-115,105,105],paving:"brick",kerb:.22,
+  {id:"jervois",coordinates:[114.1505,22.2855],box:[-135,-113,250,133],blocks:[-120,-115,105,105],paving:"brick",kerb:.22,
     scripts:["districts/ground/surface.js","districts/ground/jervois.js",
       "districts/ground/blocks.js","districts/ground/jervois-blocks.js",
       "districts/ground/fronts.js","districts/ground/jervois-fronts.js"]},
+  {id:"sheung-wan",coordinates:[114.1502,22.2864],box:[-400,-470,360,378],blocks:[-376,-460,380,330],
+    within:[[-376,-335],[60,-335],[60,-460],[380,-460],[380,-300],[289,-300],[289,330],[234,323],[-105,162],[-130,166],[-172,158],[-244,152],[-300,106],[-376,72]],props:["grove"],
+    scripts:["districts/ground/surface.js","districts/ground/sheung-wan.js",
+      "districts/ground/blocks.js","districts/ground/sheung-wan-blocks.js","districts/ground/walkways.js","districts/ground/sheung-wan-walkways.js",
+      "districts/ground/fronts.js","districts/ground/sheung-wan-fronts.js"],
+    planting:["districts/ground/trees.js","districts/ground/sheung-wan-trees.js"]},
+  {id:"admiralty",coordinates:[114.1646,22.2807],box:[-512,-520,526,510],blocks:[-442,-430,456,440],props:["grove"],
+    scripts:["districts/ground/surface.js","districts/ground/admiralty.js",
+      "districts/ground/blocks.js","districts/ground/admiralty-blocks.js",
+      "districts/ground/walkways.js","districts/ground/admiralty-walkways.js",
+      "districts/ground/fronts.js","districts/ground/admiralty-fronts.js"],
+    planting:["districts/ground/trees.js","districts/ground/admiralty-trees.js"]},
 ];
 // The ordinary city from afar, fetched once the opening view stands.
 window.HK_FAR_SCRIPTS=["districts/ground/far-city.js"];

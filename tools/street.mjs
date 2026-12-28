@@ -87,11 +87,14 @@ export function groundProblems({across=[]}={},{at,streets,buildings,stands},note
   for(const name of new Set(stands.map(([kind])=>named[kind]??kind)))if(!seen.includes(name))out.push(`${name}: no row of the feature sheet has a dated photograph of it.`);
   return [...new Set(out)];
 }
-// The same for an area of the atlas: nothing to check without fronts of its own.
+// A camera inside a building looks through its walls and shows their upper edges as bars in the sky.
+export const indoors=(views,blocks)=>Object.entries(views).flatMap(([name,{eye:[x,y,z]}])=>blocks.filter(r=>{const ring=r[8][0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]);return y>=r[1]&&y<r[2]&&inside(ring,x,z)&&beside({line:[...ring,ring[0]].map(([a,b])=>[a,0,b])},x,z)>.6;}).slice(0,1).map(r=>`${name}: the camera stands inside building ${r[0]}; move it to where the photographer stood.`));
+// The same for an area of the atlas; furniture is checked where an area has fronts of its own.
 export async function areaProblems(spec,note){
   const ctx=await atlasContext(),{id,box,scripts,blocks}=ctx.HK_STREETS.find(s=>s.id===spec.district);
-  if(!scripts.some(f=>f.endsWith("-fronts.js")))return [];
-  await ctx.HK_LOADER.files(scripts);const own=ctx.HK_STREET_FRONTS[id],[tx,tz]=own.along,at=(s,d)=>[own.origin[0]+s*tx+d*tz,own.origin[1]+s*tz-d*tx];
+  await ctx.HK_LOADER.files(scripts);const boxed=indoors(spec.views,ctx.HK_BLOCK_DATA?.[id]??[]);
+  if(boxed.length||!scripts.some(f=>f.endsWith("-fronts.js")))return boxed;
+  const own=ctx.HK_STREET_FRONTS[id],[tx,tz]=own.along,at=(s,d)=>[own.origin[0]+s*tx+d*tz,own.origin[1]+s*tz-d*tx];
   const buildings=ctx.HK_BLOCK_DATA[id].filter(r=>r[1]===0).map(r=>r[8][0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]));let stands;
   ctx.buildStreetBlocks(id).traverse(o=>{stands??=o.userData.stands;});
   return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets,buildings,stands},note);

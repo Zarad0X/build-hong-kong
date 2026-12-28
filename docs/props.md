@@ -29,7 +29,8 @@
 | `garden.js`、`garden-plants.js` | `HK_PROPS.garden`：松、喬木、灌木、花、蕨和修剪綠球；只有近景 | 遠景層只有一行提示，植物在近景層 |
 | `grove.js`、`grove-leaves.js` | `HK_PROPS.grove`：棕櫚、街樹、疏冠老樹、灌木叢和地被；遠景和近景都有 | 遠景層是 `grove.js`，葉片圖集在近景層 |
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
-| `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
+| `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、混凝土車路、磚鋪行人路；只有近景 | 同上 |
+| `escalator.js`、`escalator-parts.js` | `HK_PROPS.escalator({hk,rise,angle,step,flights,gap,directions,balustrade,light,…})`：扶手電梯，原點在下層梳齒正中，+X 向上；長度由升高和角度得出，不合理的數值會報錯。要同時列出 `street`；尺寸出處和估計部分寫在檔案開頭 | 遠景層只有 `HK_PROPS.escalator.plan({rise,…})`：長度、上層樓板由哪裏開始、淨空和樓板開口；模型在近景層 |
 | `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
@@ -37,8 +38,10 @@
 | `taxi.js`、`taxi-parts.js` | `HK_PROPS.taxi`：市區紅、新界綠、大嶼山藍的士 | 遠景層是 `taxi.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `minibus.js`、`minibus-parts.js` | `HK_PROPS.minibus`：紅頂、綠頂公共小型巴士 | 遠景層是 `minibus.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `tram.js`、`tram-parts.js` | `HK_PROPS.tram`：港島雙層電車 | 遠景層是 `tram.js`（車殼、漆面、號碼箱、集電桿）；燈、玻璃、轉向架、兩層車廂在近景層 |
-| `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
+| `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪，另有港澳線高速船 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
+
+新地標的扶手電梯一律用 `HK_PROPS.escalator`，不要自己畫。
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
 
@@ -199,16 +202,17 @@ r.finish("street");
 
 | 方法 | 是甚麼 |
 |---|---|
-| `rail([[x,z],…],{y,height,panel,bars})` | 圓角鋼管護欄，每格約 2 米。`bars:true` 換成連續的直條欄杆。照片裏有缺口的地方分兩次放 |
-| `signal(x,z,heading,{show,pedestrian,pushButton})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換 |
-| `lamp(x,z,heading,{height,reach})` | 街燈柱，燈臂伸向 `heading` |
+| `rail([[x,z],…],{y,height,panel,bars,color})` | 圓角鋼管護欄，每格約 2 米。`bars:true` 換成連續的直條欄杆。照片裏有缺口的地方分兩次放；`color` 是照片量到的顏色，不填是舊鍍鋅，`lamp` 同 |
+| `signal(x,z,heading,{show,pedestrian,pushButton,vehicle,height})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換；`pedestrian:{turn,scale,up}` 把行人燈轉到燈柱另一面、放大或改高度，`vehicle:false` 只留行人燈，`height` 是柱高（預設 3.5 米） |
+| `lamp(x,z,heading,{height,reach,color})` | 街燈柱，燈臂伸向 `heading` |
 | `floodlight(x,y,z,heading)` | 牆上的小投光燈，`heading` 是離牆的方向 |
-| `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水）和垃圾桶 |
-| `line([[x,z],…],{color,width,dash,gap})` | 磨損的路面標線，`white` 或 `yellow` |
+| `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水，或照片量到的顏色）和垃圾桶 |
+| `line([[x,z],…],{color,width,dash,gap,wear})` | 磨損的路面標線，`white` 或 `yellow`；`wear` 由 0（新髹）到 1（預設，舊街） |
 | `cover(x,z,{size,turn})`、`grate(x,z,{turn})`、`tactile(x,z,{count,turn})` | 渠蓋、集水溝格柵、一排黃色觸覺磚 |
-| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
-| `asphalt({along,tone,lane})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向 |
-| `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
+| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`concrete`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
+| `asphalt({along,tone,lane,wear})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向；`wear` 由 1（預設，舊橫街）到近 0（新鋪的主幹道），多數大路 0.3 左右 |
+| `concrete({from,to,slab,patch,brush,along,path})` | 混凝土車路，逐板澆成：板與板深淺不一，順橫向掃紋，有縫、裂痕和補過的方角；`slab` 是板的長和闊（米），`patch` 是補過的板的比例。`path:true` 時按 UV 的米數鋪，縫會跟着電車軌轉彎 |
+| `bricks({from,to,size,turn,mix,joint,accent,patch})` | 磚鋪行人路：色差、香口膠、用偏紅的新磚補過的一塊塊（`patch` 是比例，灰磚或石板用 0）；`from`、`to` 是線性顏色的範圍，或用 `mix:[[r,g,b,比例],…]` 混幾種磚；`joint:{color,width}` 令磚縫在平視時仍然清楚；`accent:{color,near:[[x,z,X,Z,半徑],…],out}` 在某處外圍鋪另一種磚，`out` 米內逐塊減少 |
 
 地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
 
@@ -237,6 +241,7 @@ clad.tile(lobby,{color:"#d9dedf",second:"#b5b4aa",grout:"#a3a5a2",size:[20,20],j
 | `finish`、`matte`、`vary` | （金屬）`satin`、`brushed` 橫向拉絲、`brushed-up` 直向、`polished`；`matte` 受日照和陰影影響多少；`vary` 每塊深淺 |
 | `ribs` | （金屬）`{pitch,width,depth,run,behind}` 毫米：肋的間距、肋闊、槽深；`run:"across"` 是橫肋；`behind` 是槽底多亮，0–1 |
 | `size`、`grout`、`bond`、`gloss` | （磚）一塊的闊高（毫米）、灰縫顏色、錯縫 0–1、釉面反光 |
+| `relief`、`bond:"english"` | （磚）縫凹入多深（毫米），預設 0 即平面。磚的上邊受光、縫的上半在影裏，磚邊微微不直，間中崩角；縫細過一個像素就化成平均值，地圖上只留明暗。舊紅磚 3–5，石塊 3；`grout` 填縫本身的顏色，不用再加深。`bond:"english"` 是一皮順磚、一皮丁磚，要同時有 `relief`。加 `uv:true` 時縫的方向跟 UV 走，磚拱一圈圈的豎磚就這樣砌（`size:[76,115]`，U 是弧長，V 向外，單位米；例子見西港城的 `turnWesternMarketArch`） |
 | `vary`、`second`、`share` | （磚）每塊深淺；紙皮石常由兩隻顏色混貼，`second` 是第二隻，`share` 是它佔多少（預設 0.4） |
 | `patches`、`patch` | （磚）補過磚的地方佔多少和補磚的顏色 |
 | `uv:true` | 用以米計的 UV 定位，給弧形的牆 |
@@ -398,8 +403,9 @@ const boat=P.ferry({model:"lamma",name:["SEA STAR","海鈴"],seed:1},detail);boa
 
 | 參數 | 意思 | 沒傳時 |
 |---|---|---|
-| `model` | `lamma`（南丫、坪洲線雙體船，28 米）、`bay`（愉景灣雙體船，35 米）、`swift`（長洲、梅窩高速船，30 米）、`triple`（長洲、梅窩普通渡輪，65 米） | 種子 |
+| `model` | `lamma`（南丫、坪洲線雙體船，28 米）、`bay`（愉景灣雙體船，35 米）、`swift`（長洲、梅窩高速船，30 米）、`triple`（長洲、梅窩普通渡輪，65 米）、`jet`（港澳線高速雙體船，47.5 米） | 種子，在前四款裏選；`jet` 要指名 |
 | `name` | 船名，一個字串或 `[英文, 中文]` | 照片裏見過的幾個。`SEA STAR`、`SEA SILVER`、`SEA SUPERB`、`DiscoveryBay 3`、`FIRST FERRY XI`、`XIN FEI` 會連帶畫上照片裏的牌照號碼和載客人數 |
+| `hull` | 只給 `jet`：`red`（紅身白艙，後頂有護架）、`blue`（全藍，後頂兩側有鰭板）、`white`（深藍身白艙），或 `{hull,house,roof,boot,mast,bar}` 自訂顏色；`bar` 選護架或鰭板 | `blue` |
 | `dirt` | 鏽水、水線污跡 0–1 | 0.2–0.8 |
 
 **在哪裏用**：只放在照片拍到同一款船停泊的泊位，並在筆記寫明日期。船名是船上真有的；營辦商標誌不畫。地標自己畫水面，把船放在水面的高度。
@@ -417,7 +423,7 @@ const boat=P.ferry({model:"lamma",name:["SEA STAR","海鈴"],seed:1},detail);boa
 | 的士 | 約 430 | 約 1.9 萬 |
 | 小巴 | 約 240 | 約 1.5 萬 |
 | 電車 | 120 | 約 1.0–1.6 萬，隨乘客 |
-| 渡輪 | 234–904 | 約 0.5–1.2 萬，隨船款 |
+| 渡輪 | 234–910 | 約 0.5–1.2 萬，隨船款 |
 
 `npm test`（`tools/props.test.mjs`）檢查決定性、不同種子確實不同、明確參數被保留、按需載入（共用包裏沒有道具，載入樹不會載入巴士）、Blender 樹幹能解碼、頂部沒有高出分叉的根條、主枝接口以外的部分都在接口半徑內，管狀體的面朝外（用單面材質時看得到近側的壁），以及這些上限（樹 800 / 42,000，修剪街樹 600 / 18,000，盆栽 200 / 3,000，巴士 800 / 40,000）。近景的細節主要在葉片貼圖、樹皮和樹幹的形狀，不在面數。它也檢查 `bus-*.js`：每個檔案不超過 400 KB，每個工廠能載入，座標有限，法線是單位長度，UV 在 0–1 內；修剪植物的高、寬、冠底符合傳入的值，枝條不穿出樹冠，而且不會載入老榕樹；老榕樹的輸出和記錄的數值一致（有意改榕樹時，看過 gallery 再更新）；以及只載入巴士的遠景層時，遠景巴士照樣能建，近景會報錯說要載入近景層。
 
@@ -502,7 +508,7 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 
 ## 渡輪
 
-**船款**：四款都停泊在中環二至五號碼頭。`lamma` 長 28 米、闊 8 米（[港九小輪船隊頁](https://hkkf.com.hk/en/?p=9644)）；`triple` 長 65 米（[ShipSpotting 上新光的記錄](https://www.shipspotting.com/photos/3426548)）。
+**船款**：首四款都停泊在中環二至五號碼頭；`jet` 停泊在上環港澳碼頭，全長 47.5 米（[海事新聞](https://www.seatrade-maritime.com/asia/australian-built-ferries-depart-tasmania)），闊 11.8 米是按照片比例推斷，紅、藍兩款是同一廠的同型船，`white` 借用藍船的外形。`lamma` 長 28 米、闊 8 米（[港九小輪船隊頁](https://hkkf.com.hk/en/?p=9644)）；`triple` 長 65 米（[ShipSpotting 上新光的記錄](https://www.shipspotting.com/photos/3426548)）。
 
 **來源**（Wikimedia Commons，只在本地參考，不提交）：
 
@@ -514,6 +520,8 @@ BLENDER_BIN=/path/to/blender npm run props -- rebuild   # 在臨時資料夾重�
 - [愉景灣 3 號，2017-03-07](https://commons.wikimedia.org/wiki/File:Discovery_Bay_Ferry_Discovery_Bay_3.jpg)，側面窗位和船頭
 - [新輝拾壹，2022-08-06](https://commons.wikimedia.org/wiki/File:09_06_August_2022_1347_Sun_Ferry_First_Ferry_XI_I.jpg)，高速船左舷、船名
 - [新輝拾壹船尾，2022-08-06](https://commons.wikimedia.org/wiki/File:11_06_August_2022_1348_Sun_Ferry_First_Ferry_XI_III.jpg)，船尾甲板
+- [紅色高速船，2008-11-16](https://commons.wikimedia.org/wiki/File:20081116-TurboJET_Universal_MK_2011.jpg)，側面，窗帶、護架和船門的位置按它量；[2019-08-30](https://commons.wikimedia.org/wiki/File:UNIVERSAL_MK_2011_Hong_Kong_Island_to_Macau%28Outer_Harbour%29_30-08-2019.jpg)，船頭
+- [藍色高速船，2014-01-25](https://commons.wikimedia.org/wiki/File:%E9%87%91%E5%85%89%E9%A3%9B%E8%88%AA_Austal_48m_%27The_Plaza%27.jpg)和[2025-11-05](https://commons.wikimedia.org/wiki/File:Cotai_Water_Jet_Di_Moda_Square.jpg)，側面；[2023-05-06](https://commons.wikimedia.org/wiki/File:The_Plaza_Cotai_Water_Jet_Hong_Kong_Island_to_Macau%28Taipa%29_06-05-2023.jpg)，前甲板和頂篷
 - [新飛，2024-01-01](https://commons.wikimedia.org/wiki/File:01012024_134039_XIN_FEI.jpg)，三層渡輪右舷：窗位、煙囪、前後桅
 - [新飛，2023-01-02](https://commons.wikimedia.org/wiki/File:02_01_2023_15_20_19_Xin_Fei_1986_-_2.jpg)，前甲板：低舷牆、弧形收口、淺綠絞盤、藍橙箱、圓角窗
 - [新飛，2024-12-07](https://commons.wikimedia.org/wiki/File:07122024_1416_XIN_FEI_2.jpg)，船頭和駕駛室

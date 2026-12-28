@@ -9,6 +9,9 @@ window.buildMidlevelsEscalator=detail=>{
   const kit=window.makeLandmarkParts("midlevels-escalator",detail);
   const {T,far,hk,glass,metal,mat,box,tube,face,body,base,roof,ground,done}=kit;
   const flatMap=(detail==="map"||detail==="mapExterior");
+  const neighbour=new T.Group();
+  neighbour.name="midlevels-escalator_neighbour";
+  kit.root.add(neighbour);
   const OX=2.5, OZ=225.5;
   const Lx=x=>x+OX, Lz=z=>z+OZ;
 
@@ -60,8 +63,9 @@ window.buildMidlevelsEscalator=detail=>{
     return 0;
   };
   const gY=z=>flatMap?0.0:gYHill(z);
-  // Lower Central podium (z >= -55, 0..11.3 m) grounded cleanly to 
-  const slabBot=z=>flatMap?0.0:(z>=-55.0?0.0:Math.max(0.0,gYHill(z)-5.8));
+  // Lower Central podium (z >= -55, 0..11.3 m) grounded cleanly to y=0; upper hillside (z <= -55) is a closed 5.8 m thick ribbon!
+  const slabBotUpper=z=>flatMap?0.0:Math.max(0.0,gYHill(z)-5.8);
+  const slabBot=(z,upper=false)=>flatMap?0.0:(upper?slabBotUpper(z):(z>=-55.0?0.0:slabBotUpper(z)));
   const deckYMain=z=>{
     if(flatMap) return 5.65;
     if(z>=37.7) return 9.05;
@@ -391,8 +395,8 @@ window.buildMidlevelsEscalator=detail=>{
     parent.add(im);
   };
 
-  function slopedQuad(grp,m,x0,x1,z0,z1,dy=0,useBot=false){
-    const fn=useBot?slabBot:gY;
+  function slopedQuad(grp,m,x0,x1,z0,z1,dy=0,useBot=false,upper=false){
+    const fn=useBot?(z=>slabBot(z,upper)):gY;
     if(flatMap){
       if(useBot) return;
       bFace(grp,m,[x0,dy,z0],[x0,dy,z1],[x1,dy,z1],[x1,dy,z0]); // +Y upward normal!
@@ -425,8 +429,8 @@ window.buildMidlevelsEscalator=detail=>{
     geo.setIndex(idx);geo.computeVertexNormals();
     grp.add(new T.Mesh(geo,m));
   }
-  // Clean 2.6 m sculpted granite terrace rim (NEVER drops 135 m str
-  function rimWall(grp,m,x0,z0,x1,z1,dy=0){
+  // Clean 5.8 m sculpted granite terrace rim (NEVER drops 135 m straight down!)
+  function rimWall(grp,m,x0,z0,x1,z1,dy=0,upper=false){
     if(flatMap) return;
     const cuts=[0];
     if(Math.abs(z1-z0)>0.05){
@@ -441,7 +445,7 @@ window.buildMidlevelsEscalator=detail=>{
       const xa=x0+(x1-x0)*t0,za=z0+(z1-z0)*t0;
       const xb=x0+(x1-x0)*t1,zb=z0+(z1-z0)*t1;
       const ytA=gY(za)+dy,ytB=gY(zb)+dy;
-      const ybA=slabBot(za),ybB=slabBot(zb);
+      const ybA=slabBot(za,upper),ybB=slabBot(zb,upper);
       if(ytA-ybA>0.02||ytB-ybB>0.02) bFace(grp,m,[xa,ybA,za],[xb,ybB,zb],[xb,ytB,zb],[xa,ytA,za]);
     }
   }
@@ -497,129 +501,136 @@ window.buildMidlevelsEscalator=detail=>{
     bFace(ground,m,v[0],v[3],v[2],v[1]); // +Y upward normal!
   };
 
-  // 4. CORRIDOR PAVING & GROUNDED CENTRAL PODIUM + 5.8 m CLOSED HIL
+  // 4. CORRIDOR PAVING & GROUNDED CENTRAL PODIUM + 5.8 m CLOSED HILLSIDE RIBBON
+  // On flatMap (map / mapExterior), hug ONLY the narrow escalator street corridor so central-west OSM buildings stand cleanly beside it!
   const TERRAIN_ZONES=flatMap?[
-    [-25.0, 21.8,  53.5, 113.0],  // 100QRC & Stanley St (tight map footprint clear of cm!)
-    [-24.8, 21.0, -27.0,  53.5],  // Wellington St & Cochrane St core
-    [-36.0, 26.2, -55.0, -27.0],  // Lyndhurst Terrace bend
-    [-36.2, 18.2, -86.0, -55.0],  // Upper Cochrane & Hollywood Rd (+10m clear of Tai Kwun!)
-    [-25.5, 20.0,-106.0, -86.0],  // Hollywood Rd / Shelley St transition
-    [-24.0, 17.5,-276.0,-106.0],  // SoHo Shelley St (tight corridor hug)
-    [-24.0, 17.5,-412.0,-276.0],  // Upper Shelley St
-    [-24.0, 32.0,-494.0,-412.0],  // Mosque Junction & Peel St
-    [-37.5, 26.0,-564.0,-494.0],  // Robinson Rd & Conduit Rd Terminus
+    [ -8.8,  8.2,  47.0, 113.0],  // QRC, Stanley St & Lower Cochrane St street corridor (strictly off central-west buildings!)
+    [ -8.6,  8.0, -32.0,  47.0],  // Wellington St & Cochrane St corridor
+    [-20.5,  8.0, -52.0, -32.0],  // Lyndhurst Terrace bend corridor
+    [-36.2, -5.5, -86.0, -52.0],  // Upper Cochrane & Hollywood Rd (+10m clear of Tai Kwun!)
+    [-24.5,  4.0,-106.0, -86.0],  // Hollywood Rd / Shelley St transition
+    [-11.5,  4.0,-276.0,-106.0],  // SoHo Shelley St street corridor
+    [-11.5,  4.0,-412.0,-276.0],  // Upper Shelley St corridor
+    [-10.0, 32.0,-494.0,-412.0],  // Mosque Junction & Peel St
+    [-37.5, 25.5,-564.0,-494.0],  // Robinson Rd & Conduit Rd Terminus
   ]:[
     [-25.5, 22.0,  53.5, 113.2],  // 100QRC, Stanley St & full QRC carriageway (scenery ground strictly < 113.88 clear of cm!)
     [-25.5, 26.5, -27.0,  53.5],  // Wellington St & Cochrane St core
-    [-37.0, 26.5, -55.0, -27.0],  // Lyndhurst Terrace bend + east street closure (closes 11-r3 sky gap!)
+    [-37.2, 26.5, -55.0, -27.0],  // Lyndhurst Terrace bend + east street closure (flush with Zone 3!)
     [-37.2, 19.0, -86.0, -55.0],  // Upper Cochrane & Hollywood Rd north (+9.9 m clear of Tai Kwun!)
-    [-26.5, 21.0,-106.0, -86.0],  // Hollywood Rd / Shelley St transition (+20.6 m clear of Tai Kwun!)
-    [-26.5, 21.0,-276.0,-106.0],  // SoHo Shelley St
+    [-37.2, 21.0,-142.0, -86.0],  // Hollywood Rd -> Lower Shelley St (encloses 7T/Holly corner cleanly from -Z!)
+    [-26.5, 21.0,-276.0,-142.0],  // SoHo Shelley St
     [-26.5, 21.0,-412.0,-276.0],  // Upper Shelley St
     [-25.5, 38.0,-494.0,-412.0],  // Mosque Junction & Peel St
     [-38.2, 30.0,-564.0,-494.0],  // Robinson Rd & Conduit Rd Terminus
   ];
   for(let i=0;i<TERRAIN_ZONES.length;i++){
     const [x0,x1,z0,z1]=TERRAIN_ZONES[i];
+    const isUpper=(!flatMap&&z1<=-55.0);
     // On flatMap, blend outer base cleanly into dark basemap (ZERO bright cut-slab halo!)
     const zMat=flatMap?mapBaseMat:((z1<=-275.0)?retainStone:granite);
-    slopedQuad(ground,zMat,x0,x1,z0,z1,0.0,false);
+    slopedQuad(ground,zMat,x0,x1,z0,z1,0.0,false,isUpper);
     if(!flatMap){
-      slopedQuad(ground,zMat,x0,x1,z0,z1,0.0,true);
-      rimWall(ground,retainStone,x1,z1,x1,z0,0.0);
-      rimWall(ground,retainStone,x0,z0,x0,z1,0.0);
-      if(i===0) rimWall(ground,retainStone,x0,z1,x1,z1,0.0);
-      if(i===TERRAIN_ZONES.length-1) rimWall(ground,retainStone,x1,z0,x0,z0,0.0);
+      // Single uniform dark-grey closed underside shell across the entire slope!
+      slopedQuad(ground,retainStone,x0,x1,z0,z1,0.0,true,isUpper);
+      rimWall(ground,retainStone,x1,z1,x1,z0,0.0,isUpper);
+      rimWall(ground,retainStone,x0,z0,x0,z1,0.0,isUpper);
+      if(i===0) rimWall(ground,retainStone,x0,z1,x1,z1,0.0,isUpper);
+      if(i===TERRAIN_ZONES.length-1) rimWall(ground,retainStone,x1,z0,x0,z0,0.0,isUpper);
       if(i>0){
-        const [px0,px1]=TERRAIN_ZONES[i-1];
-        if(x0<px0) rimWall(ground,retainStone,x0,z1,px0,z1,0.0);
-        if(px0<x0) rimWall(ground,retainStone,px0,z1,x0,z1,0.0);
-        if(x1>px1) rimWall(ground,retainStone,px1,z1,x1,z1,0.0);
-        if(px1>x1) rimWall(ground,retainStone,x1,z1,px1,z1,0.0);
+        const [px0,px1,,pz1]=TERRAIN_ZONES[i-1];
+        const prevUpper=(pz1<=-55.0);
+        // Correct outward normals on every step junction (+Z when uphill sticks out, -Z when downhill sticks out!)
+        if(x0<px0) rimWall(ground,retainStone,x0,z1,px0,z1,0.0,isUpper);
+        if(px0<x0) rimWall(ground,retainStone,x0,z1,px0,z1,0.0,prevUpper);
+        if(x1>px1) rimWall(ground,retainStone,px1,z1,x1,z1,0.0,isUpper);
+        if(px1>x1) rimWall(ground,retainStone,px1,z1,x1,z1,0.0,prevUpper);
+        // Close the vertical podium step at z = -55.0 (y = 0 .. slabBotUpper(-55)) facing -Z cleanly!
+        if(!prevUpper&&isUpper){
+          const yStep=slabBotUpper(z1);
+          const ox0=Math.max(px0,x0), ox1=Math.min(px1,x1);
+          if(ox1>ox0&&yStep>0.02) bFace(ground,retainStone,[ox1,0.0,z1],[ox0,0.0,z1],[ox0,yStep,z1],[ox1,yStep,z1]);
+        }
       }
     }
   }
-  // Sculpted ashlar granite retaining terrace wall at z = -55 + gro
+  // Viewer-only Queen's Road Central foreground road & Conduit Rd parapet (ZERO underground hollow apron at z = -55!)
   if(!flatMap){
-    const y55=gY(-55.0);
-    bBox(ground,retainStone,-9.0,y55*0.5,-55.0,56.0,y55,0.60);
-    bBox(ground,granite,-9.0,0.45,-55.32,56.2,0.90,0.34);     // granite plinth curb at base
-    bBox(ground,granite,-9.0,4.20,-55.32,56.2,0.30,0.38);     // mid-height stringcourse cornice band
-    bBox(ground,granite,-9.0,y55+0.12,-55.0,56.4,0.28,0.85);  // top terrace coping
-    for(let px=-34.0;px<=16.0;px+=5.0){
-      bBox(ground,granite,px,y55*0.5,-55.42,0.82,y55,0.52);   // proud stone pilasters
-      bBox(ground,kerbDark,px+2.5,2.30,-55.34,3.4,2.60,0.12); // recessed stone drainage bay panel
-    }
-    // Grounded granite apron directly under the z=-55 retaining wal
-    bBox(ground,granite,-9.0,0.06,-60.5,56.0,0.12,11.0);
-    hk.contact(ground,Lx(-9.0),0.13,Lz(-55.6),56.0,1.4,0.45);
-    // Standalone viewer-only Queen's Road Central foreground road &
     uvSlopedQuad(ground,asphalt,-25.5,22.0,113.2,118.2,0.03,4.2,4.2);
     slopedQuad(ground,granite,-25.5,22.0,118.2,122.2,0.14);
-    // Right-edge granite parapet closing Conduit Rd terminus edge i
+    // Right-edge granite parapet closing Conduit Rd terminus edge in viewer
     bBox(ground,retainStone,-38.0,gY(-562.2)+0.60,-562.2,0.45,1.20,4.0);
     bBox(ground,granite,-38.0,gY(-562.2)+1.24,-562.2,0.56,0.14,4.1);
   }
 
-  // --- Zone-Authentic Worn HK Asphalt Carriageways, Interlocking B
-  // Cross streets cleanly interrupt longitudinal sidewalks & slopes
-  uvSlopedQuad(ground,asphalt,-25.5,22.0,107.8,112.4,0.04,4.2,4.2); // Full QRC asphalt carriageway (29.jpg!)
-  slopedQuad(ground,brickPave,-25.5,22.0,112.4,113.2,0.14);         // Opposite QRC brick sidewalk
-  uvSlopedQuad(ground,asphalt,-25.5,22.0,72.0,79.0,0.06,4.0,4.0);   // Stanley St dark worn asphalt (33_cochrane_2025_02.jpg!)
-  bBox(ground,kerbGranite,-14.0,gY(72.0)+0.10,71.9,16.0,0.16,0.24);
-  bBox(ground,kerbGranite, 13.0,gY(72.0)+0.10,71.9,14.0,0.16,0.24);
-  uvSlopedQuad(ground,asphalt,-25.5,26.5,39.2,46.8,0.06,4.0,4.0);   // Wellington St
-  slopedQuad(ground,brickPave,-25.5,26.5,37.4,39.2,0.14);
-  slopedQuad(ground,brickPave,-25.5,26.5,46.8,48.4,0.14);
-  uvSlopedQuad(ground,asphaltZ,2.1,7.8,79.0,107.8,0.05,3.8,4.0);    // Worn Cochrane St Z-direction asphalt (north of Stanley)
-  uvSlopedQuad(ground,asphaltZ,2.1,7.8,46.8,72.0,0.05,3.8,4.0);     // Worn Cochrane St Z-direction asphalt (Stanley to Wellington)
-  uvSlopedQuad(ground,asphaltZ,2.1,7.8,-29.0,39.2,0.05,3.8,4.0);
-  // Crisp raised granite sidewalk kerbs along Cochrane St east & we
+  // --- Zone-Authentic Worn HK Asphalt Carriageways, Interlocking Brick Sidewalks & Cross Streets ---
+  // On flatMap, clip street overlays tightly to TERRAIN_ZONES corridor width so zero overhang/flicker!
+  const mxA=flatMap?-8.8:-25.5, mxB=flatMap?8.2:22.0, mxC=flatMap?8.0:26.5;
+  const mxS0=flatMap?-11.5:-26.5, mxS1=flatMap?4.0:21.0;
+  uvSlopedQuad(ground,asphalt,mxA,mxB,107.8,112.4,0.045,4.2,4.2); // Full QRC asphalt carriageway (29.jpg!)
+  slopedQuad(ground,brickPave,mxA,mxB,112.4,113.0,0.13);          // Opposite QRC brick sidewalk
+  uvSlopedQuad(ground,asphalt,mxA,mxB,72.0,79.0,0.045,4.0,4.0);   // Stanley St dark worn asphalt (33_cochrane_2025_02.jpg!)
+  if(!flatMap){
+    bBox(ground,kerbGranite,-14.0,gY(72.0)+0.10,71.9,16.0,0.16,0.24);
+    bBox(ground,kerbGranite, 13.0,gY(72.0)+0.10,71.9,14.0,0.16,0.24);
+  }
+  uvSlopedQuad(ground,asphalt,mxA,mxC,39.2,46.8,0.045,4.0,4.0);   // Wellington St
+  slopedQuad(ground,brickPave,mxA,mxC,37.4,39.2,0.13);
+  slopedQuad(ground,brickPave,mxA,mxC,46.8,48.4,0.13);
+  uvSlopedQuad(ground,asphaltZ,2.1,7.8,79.0,107.8,0.045,3.8,4.0); // Worn Cochrane St Z-direction asphalt (north of Stanley)
+  uvSlopedQuad(ground,asphaltZ,2.1,7.8,48.4,72.0,0.045,3.8,4.0);  // Worn Cochrane St Z-direction asphalt (Stanley to Wellington)
+  uvSlopedQuad(ground,asphaltZ,2.1,7.8,-29.0,37.4,0.045,3.8,4.0);
+  // Crisp raised granite sidewalk kerbs along Cochrane St east & west
   spanBox(ground,kerbGranite,2.05,gY(107.8)+0.09,107.8,2.05,gY(79.0)+0.09,79.0,0.24,0.16);
   spanBox(ground,kerbGranite,2.05,gY(72.0)+0.09,72.0,2.05,gY(48.4)+0.09,48.4,0.24,0.16);
   spanBox(ground,kerbGranite,2.05,gY(37.4)+0.09,37.4,2.05,gY(-26.0)+0.09,-26.0,0.24,0.16);
   spanBox(ground,kerbGranite,7.85,gY(107.8)+0.09,107.8,7.85,gY(79.0)+0.09,79.0,0.24,0.16);
   spanBox(ground,kerbGranite,7.85,gY(72.0)+0.09,72.0,7.85,gY(48.4)+0.09,48.4,0.24,0.16);
-  // Interlocking worn brick Cochrane St pedestrian walkway (broken 
+  // Interlocking worn brick Cochrane St pedestrian walkway (strictly disjoint from cross-street asphalt!)
   uvSlopedQuad(ground,brickPave,-8.4,2.0,79.0,107.8,0.13,5.2,3.8);
   uvSlopedQuad(ground,brickPave,-8.4,2.0,48.4,72.0,0.13,5.2,3.8);
   uvSlopedQuad(ground,boxPave,-8.4,2.0,-26.0,37.4,0.13,3.2,3.2);
-  uvSlopedQuad(ground,asphalt,4.5,26.5,-32.5,-26.8,0.06,4.0,4.0);   // Gage St
-  // Lyndhurst Terrace weathered dark asphalt carriageway + foregrou
-  lQuad([[-37.0,-25.0],[-37.0,-31.6],[26.5,-43.2],[26.5,-36.2]],0.06,asphalt);
-  uvSlopedQuad(ground,asphalt,-16.0,12.0,-49.2,-37.5,0.065,3.8,3.8);
-  lQuad([[-37.0,-23.0],[-37.0,-25.0],[26.5,-36.2],[26.5,-34.2]],0.16,redSidewalk);
-  lQuad([[-37.0,-31.6],[-37.0,-33.8],[26.5,-45.4],[26.5,-43.2]],0.16,redSidewalk);
-  lQuad([[-16.5,-44.5],[-36.8,-81.5],[-29.2,-85.0],[-7.8,-44.5]],0.06,boxPave);
-  lQuad([[-37.0,-78.8],[-37.0,-85.8],[21.0,-105.0],[21.0,-97.0]],0.06,asphalt); // Hollywood Road
-  // SoHo Shelley Street dark broom-swept weathered concrete pedestr
-  uvSlopedQuad(ground,concreteRd,-10.5,2.5,-161.5,-104.0,0.07,3.4,3.4);
-  uvSlopedQuad(ground,concreteRd,-10.5,2.5,-226.5,-168.0,0.07,3.4,3.4);
-  uvSlopedQuad(ground,concreteRd,-10.5,2.5,-261.0,-234.0,0.07,3.4,3.4);
-  uvSlopedQuad(ground,boxPave,-10.5,2.5,-406.5,-275.0,0.07,3.2,3.2);
-  uvSlopedQuad(ground,asphalt,-26.5,21.0,-168.0,-161.5,0.06,4.0,4.0); // Staunton St
-  uvSlopedQuad(ground,asphalt,-26.5,21.0,-234.0,-226.5,0.06,4.0,4.0); // Elgin St pure worn asphalt (39/40/43!)
-  slopedQuad(ground,brickPave,-26.5,21.0,-226.5,-224.8,0.14);
-  slopedQuad(ground,brickPave,-26.5,21.0,-236.0,-234.0,0.14);
-  bBox(ground,kerbGranite,-6.0,gY(-226.5)+0.10,-226.4,18.0,0.16,0.26);
-  bBox(ground,kerbGranite,-6.0,gY(-234.0)+0.10,-234.1,18.0,0.16,0.26);
-  uvSlopedQuad(ground,asphalt,-26.5,21.0,-275.0,-261.0,0.07,4.0,4.0); // Caine Rd pure continuous worn asphalt (32_caine_shelley.jpg!)
-  slopedQuad(ground,brickPave,-26.5,21.0,-261.0,-258.5,0.15);         // Caine Rd north brick sidewalk (32!)
-  slopedQuad(ground,brickPave,-26.5,21.0,-277.8,-275.0,0.15);         // Caine Rd south brick sidewalk (32!)
-  bBox(ground,kerbGranite,-3.0,gY(-261.0)+0.10,-261.0,46.0,0.16,0.26);
-  bBox(ground,kerbGranite,-3.0,gY(-275.0)+0.10,-275.0,46.0,0.16,0.26);
-  uvSlopedQuad(ground,concreteRd,-4.0,21.0,-347.5,-342.0,0.06,3.4,3.4);// Rednaxela Terrace
-  uvSlopedQuad(ground,asphalt,-26.5,21.0,-413.5,-406.5,0.05,4.0,4.0); // Mosque St
-  uvSlopedQuad(ground,asphalt,-25.5,38.0,-450.0,-441.0,0.05,4.0,4.0); // Mosque Junction / Peel St
-  // Gently curved Robinson Road arterial carriageway + raised grani
-  lQuad([[-38.2,-495.5],[-38.2,-504.4],[-6.0,-505.8],[-6.0,-496.5]],0.05,asphalt);
-  lQuad([[-6.0,-496.5],[-6.0,-505.8],[30.0,-504.0],[30.0,-494.2]],0.05,asphalt);
-  // Raised north & south granite sidewalks along Robinson Rd (exitS
-  slopedQuad(ground,granite,-38.2,30.0,-507.6,-504.6,0.18);
-  slopedQuad(ground,granite,-38.2,30.0,-496.2,-493.8,0.16);
-  uvSlopedQuad(ground,asphalt,-38.2,30.0,-564.0,-559.5,0.05,4.0,4.0); // Conduit Rd carriageway (19.jpg!)
-  slopedQuad(ground,granite,-38.2,30.0,-564.0,-563.1,0.14);           // Opposite Conduit Rd kerb
-  lQuad([[-22.0,-506.0],[-37.8,-558.5],[-30.2,-558.5],[-14.0,-506.0]],0.08,boxPave);
+  if(!flatMap){
+    uvSlopedQuad(ground,asphalt,4.5,26.5,-32.5,-26.8,0.045,4.0,4.0); // Gage St
+    lQuad([[-37.0,-25.0],[-37.0,-31.6],[26.5,-43.2],[26.5,-36.2]],0.045,asphalt);
+    uvSlopedQuad(ground,asphalt,-16.0,12.0,-49.2,-37.5,0.045,3.8,3.8);
+    lQuad([[-37.0,-23.0],[-37.0,-25.0],[26.5,-36.2],[26.5,-34.2]],0.14,redSidewalk);
+    lQuad([[-37.0,-31.6],[-37.0,-33.8],[26.5,-45.4],[26.5,-43.2]],0.14,redSidewalk);
+    lQuad([[-16.5,-44.5],[-36.8,-81.5],[-29.2,-85.0],[-7.8,-44.5]],0.08,boxPave);
+    lQuad([[-37.0,-78.8],[-37.0,-85.8],[21.0,-105.0],[21.0,-97.0]],0.045,asphalt); // Hollywood Road
+  }else{
+    lQuad([[-19.0,-32.0],[-19.0,-44.0],[8.0,-44.0],[8.0,-32.0]],0.045,asphalt);
+    lQuad([[-16.5,-44.5],[-35.8,-81.5],[-29.2,-85.0],[-8.0,-44.5]],0.08,boxPave);
+    lQuad([[-35.8,-79.0],[-35.8,-85.5],[4.0,-104.5],[4.0,-97.5]],0.045,asphalt);
+  }
+  // SoHo Shelley Street dark broom-swept weathered concrete pedestrian slope (disjoint from cross streets!)
+  uvSlopedQuad(ground,concreteRd,-10.5,2.5,-161.5,-106.0,0.09,3.4,3.4);
+  uvSlopedQuad(ground,concreteRd,-10.5,2.5,-224.8,-168.0,0.09,3.4,3.4);
+  uvSlopedQuad(ground,concreteRd,-10.5,2.5,-258.5,-236.0,0.09,3.4,3.4);
+  uvSlopedQuad(ground,boxPave,-10.5,2.5,-406.5,-277.8,0.09,3.2,3.2);
+  uvSlopedQuad(ground,asphalt,mxS0,mxS1,-168.0,-161.5,0.045,4.0,4.0); // Staunton St
+  uvSlopedQuad(ground,asphalt,mxS0,mxS1,-234.0,-226.5,0.045,4.0,4.0); // Elgin St
+  slopedQuad(ground,brickPave,mxS0,mxS1,-226.5,-224.8,0.13);
+  slopedQuad(ground,brickPave,mxS0,mxS1,-236.0,-234.0,0.13);
+  bBox(ground,kerbGranite,-6.0,gY(-226.5)+0.10,-226.4,flatMap?13.0:18.0,0.16,0.26);
+  bBox(ground,kerbGranite,-6.0,gY(-234.0)+0.10,-234.1,flatMap?13.0:18.0,0.16,0.26);
+  uvSlopedQuad(ground,asphalt,mxS0,mxS1,-275.0,-261.0,0.045,4.0,4.0); // Caine Rd
+  slopedQuad(ground,brickPave,mxS0,mxS1,-261.0,-258.5,0.13);
+  slopedQuad(ground,brickPave,mxS0,mxS1,-277.8,-275.0,0.13);
+  bBox(ground,kerbGranite,-3.5,gY(-261.0)+0.10,-261.0,flatMap?15.0:46.0,0.16,0.26);
+  bBox(ground,kerbGranite,-3.5,gY(-275.0)+0.10,-275.0,flatMap?15.0:46.0,0.16,0.26);
+  if(!flatMap) uvSlopedQuad(ground,concreteRd,-4.0,21.0,-347.5,-342.0,0.09,3.4,3.4); // Rednaxela Terrace
+  uvSlopedQuad(ground,asphalt,mxS0,mxS1,-412.0,-406.5,0.045,4.0,4.0); // Mosque St
+  uvSlopedQuad(ground,asphalt,flatMap?-10.0:-25.5,flatMap?32.0:38.0,-450.0,-441.0,0.045,4.0,4.0); // Mosque Junction / Peel St
+  // Gently curved Robinson Road arterial carriageway + raised granite sidewalks
+  const robX1=flatMap?25.5:30.0;
+  lQuad([[-37.5,-496.2],[-37.5,-504.4],[-6.0,-504.6],[-6.0,-496.5]],0.045,asphalt);
+  lQuad([[-6.0,-496.5],[-6.0,-504.6],[robX1,-504.0],[robX1,-496.2]],0.045,asphalt);
+  slopedQuad(ground,granite,-37.5,robX1,-507.6,-504.6,0.14);
+  slopedQuad(ground,granite,-37.5,robX1,-496.2,-494.0,0.14);
+  uvSlopedQuad(ground,asphalt,-37.5,robX1,-563.1,-559.5,0.045,4.0,4.0); // Conduit Rd carriageway (19.jpg!)
+  slopedQuad(ground,granite,-37.5,robX1,-564.0,-563.1,0.14);           // Opposite Conduit Rd kerb
+  lQuad([[-22.0,-507.8],[-37.5,-559.3],[-30.2,-559.3],[-14.0,-507.8]],0.09,boxPave);
 
   // Robinson Road granite retaining wall & pocket rest terrace (vie
   if(!flatMap){
@@ -628,12 +639,12 @@ window.buildMidlevelsEscalator=detail=>{
     bBox(ground,retainStone,19.5,gY(-494.0)+2.6,-492.0,11.5,5.8,10.5);
     bBox(ground,brickPave,19.5,gY(-494.0)+5.58,-492.0,11.2,0.16,10.2);
   }else{
-    bBox(ground,retainStone,-10.0,0.55,-507.8,54.0,1.10,1.4);
-    bBox(ground,granite,-10.0,1.15,-507.8,54.4,0.18,1.6);
-    bBox(ground,retainStone,19.5,0.12,-492.0,11.5,0.24,10.5);
-    bBox(ground,brickPave,19.5,0.26,-492.0,11.2,0.08,10.2);
-    bBox(ground,granite,-35.0,0.45,-558.6,6.8,0.90,4.2);
-    for(let s=0;s<4;s++) bBox(ground,granite,-35.0,0.11+s*0.22,-561.2+s*0.28,6.8,0.22,0.34);
+    bBox(ground,retainStone,-10.0,0.53,-507.8,54.0,1.14,1.4);
+    bBox(ground,granite,-10.0,1.17,-507.8,54.4,0.18,1.6);
+    bBox(ground,retainStone,19.5,0.10,-492.0,11.5,0.28,10.5);
+    bBox(ground,brickPave,19.5,0.28,-492.0,11.2,0.08,10.2);
+    bBox(ground,granite,-35.0,0.43,-558.6,6.8,0.94,4.2);
+    for(let s=0;s<4;s++) bBox(ground,granite,-35.0,0.09+s*0.22,-561.2+s*0.28,6.8,0.26,0.34);
   }
 
   // 5. FULL 800 m CONTINUOUS ESCALATOR, TRAVELATOR, VIADUCT & CANOP
@@ -678,12 +689,12 @@ window.buildMidlevelsEscalator=detail=>{
     const yaw=Math.atan2(dx,dz),pitch=-Math.atan2(dy,horiz);
 
     if(kind==="cross"){
-      // Align Elgin St & Staunton St zebra stripes cleanly within c
+      // Align Elgin St & Staunton St zebra stripes cleanly within carriageway (0.04 m proud of asphalt, ZERO z-fighting!)
       const xm=(x0+x1)/2, za=Math.max(z0,z1)-0.55, zb=Math.min(z0,z1)+0.55;
       const nBars=(ref==="Elgn")?7:5, xSpan=(ref==="Elgn")?7.2:4.6, xStart=(ref==="Elgn")?-9.4:xm-xSpan/2;
       for(let i=0;i<nBars;i++){
         const bx=xStart+(nBars>1?xSpan*(i/(nBars-1)):0);
-        spanBox(ground,whiteTile,bx,gY(za)+0.08,za,bx,gY(zb)+0.08,zb,0.48,0.03);
+        spanBox(ground,whiteTile,bx,gY(za)+0.09,za,bx,gY(zb)+0.09,zb,0.48,0.03);
       }
       continue;
     }
@@ -699,7 +710,7 @@ window.buildMidlevelsEscalator=detail=>{
     if(isViaduct){
       // Lower weathered concrete box girder (UV-mapped sides for ra
       spanBox(body,gMat,x0,y0-0.43,z0,x1,y1-0.43,z1,halfW*2,0.86);
-      spanBox(body,soffitGrey,x0,y0-0.87,z0,x1,y1-0.87,z1,halfW*2-0.18,0.04);
+      spanBox(body,soffitGrey,x0,y0-0.89,z0,x1,y1-0.89,z1,halfW*2-0.18,0.05);
       for(const side of [-1,1]){
         const ox=side*rx*(halfW+0.015),oz=side*rz*(halfW+0.015);
         spanBox(body,stripeMat,x0+ox,y0-0.20,z0+oz,x1+ox,y1-0.20,z1+oz,0.045,0.09);
@@ -754,15 +765,15 @@ window.buildMidlevelsEscalator=detail=>{
       }
     }
 
-    // Deck surface: bridge walkway vs dual-lane viaduct (escalator 
+    // Deck surface: bridge walkway vs dual-lane viaduct (disjoint border strips — ZERO tileWalk/tileTerra z-fighting!)
     if(kind==="bridge"){
-      spanBox(body,tileWalk,x0,y0+0.02,z0,x1,y1+0.02,z1,halfW*2-0.42,0.04);
+      spanBox(body,tileWalk,x0,y0+0.02,z0,x1,y1+0.02,z1,halfW*2-1.16,0.04);
       for(const side of [-1,1]){
-        spanBox(body,tileTerra,x0+side*rx*(halfW-0.41),y0+0.03,z0+side*rz*(halfW-0.41),x1+side*rx*(halfW-0.41),y1+0.03,z1+side*rz*(halfW-0.41),0.32,0.04);
+        spanBox(body,tileTerra,x0+side*rx*(halfW-0.41),y0+0.02,z0+side*rz*(halfW-0.41),x1+side*rx*(halfW-0.41),y1+0.02,z1+side*rz*(halfW-0.41),0.30,0.04);
       }
     }else if(isViaduct){
-      spanBox(body,tileWalk,x0+rx*0.95,y0+0.03,z0+rz*0.95,x1+rx*0.95,y1+0.03,z1+rz*0.95,1.76,0.06);
-      spanBox(body,tileTerra,x0+rx*1.68,y0+0.045,z0+rz*1.68,x1+rx*1.68,y1+0.045,z1+rz*1.68,0.28,0.05);
+      spanBox(body,tileWalk,x0+rx*0.80,y0+0.03,z0+rz*0.80,x1+rx*0.80,y1+0.03,z1+rz*0.80,1.44,0.06);
+      spanBox(body,tileTerra,x0+rx*1.68,y0+0.03,z0+rz*1.68,x1+rx*1.68,y1+0.03,z1+rz*1.68,0.28,0.06);
       // Parallel continuous stepped pedestrian staircase treads bes
       if(!far&&Math.abs(dy)>1.8){
         const nW=Math.min(48,Math.max(14,Math.round(horiz*0.72)));
@@ -831,8 +842,8 @@ window.buildMidlevelsEscalator=detail=>{
   const yQrcHub=spanByRef["QRC"][4];
   {
     const hx=0.0, hy=yQrcHub, hz=106.6, rad=3.95;
-    bCyl(body,girderGrey,hx,hy-0.86,hz,hx,hy,hz,rad,far?8:16);
-    bCyl(body,tileWalk,hx,hy,hz,hx,hy+0.05,hz,rad-0.12,far?8:16);
+    bCyl(body,girderGrey,hx,hy-0.84,hz,hx,hy-0.02,hz,rad,far?8:16);
+    bCyl(body,tileWalk,hx,hy+0.02,hz,hx,hy+0.08,hz,rad-0.12,far?8:16);
     pushMat(batchRingsCentral,hx,hy+2.74,hz,0,0,0,rad+0.08,0.22,rad+0.08);
     pushMat(batchDomes,hx,hy+2.74,hz,0,0,0,rad/2.04,0.44*(rad/2.04),rad/2.04);
     for(let k=0;k<8;k++){
@@ -858,8 +869,8 @@ window.buildMidlevelsEscalator=detail=>{
   for(const [hx,hy,hz,zone,rad] of hubNodes){
     const gm=zone==="mid"?girderWarm:girderGrey;
     const sc=rad/2.04;
-    bCyl(body,gm,hx,hy-0.86,hz,hx,hy,hz,rad+0.06,far?8:16);
-    bCyl(body,tileWalk,hx,hy,hz,hx,hy+0.04,hz,rad-0.06,far?8:16);
+    bCyl(body,gm,hx,hy-0.84,hz,hx,hy-0.02,hz,rad+0.06,far?8:16);
+    bCyl(body,tileWalk,hx,hy+0.02,hz,hx,hy+0.08,hz,rad-0.06,far?8:16);
     // Clean corner hub dome ONLY — NO circular hoop ring cutting in
     pushMat(batchDomes,hx,hy+2.65,hz,0,0,0,sc,0.28*sc,sc);
   }
@@ -930,8 +941,8 @@ window.buildMidlevelsEscalator=detail=>{
     const gm=steel2021?canopyEaves:(zone==="mid"?girderWarm:girderGrey);
     const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz),rx=-dz/len,rz=dx/len;
     const ys1=steel2021?-0.02:Math.max(0.24,y1-0.28);
-    spanBox(body,steel2021?whiteTile:gm,x0,y0-0.38,z0,x1,ys1,z1,2.20,0.48);
-    if(flatMap) bBox(body,gm,x1,0.12,z1,2.24,0.24,1.20);
+    spanBox(body,steel2021?whiteTile:gm,x0,y0-0.38,z0,x1,ys1,z1,steel2021?1.90:2.20,0.48);
+    if(flatMap) bBox(body,gm,x1,0.10,z1,2.24,0.28,1.20);
     for(const side of [-1,1]){
       const ox=side*rx*1.04,oz=side*rz*1.04;
       spanBox(body,steelSatin,x0+ox,y0+1.02,z0+oz,x1+ox,y1+1.06,z1+oz,0.07,0.07);
@@ -980,10 +991,10 @@ window.buildMidlevelsEscalator=detail=>{
   spanBox(body,canopyEaves,-0.6,yQrcDeck+2.54,109.9,2.6,yQrcDeck+2.54,109.9,0.20,0.32);
   bCyl(base,pierTile,1.5,0.0,108.6,1.5,yQrcDeck-0.80,108.6,0.44,far?8:20);
   hk.contact(ground,Lx(1.5),0.03,Lz(108.6),1.8,1.8,0.46);
-  // Grounded concrete waist pier & granite bottom landing plinth so
-  bBox(base,pierConcrete,5.8,1.12,108.6,0.82,2.24,1.86);
-  bBox(body,granite,9.1,0.12,108.6,1.55,0.24,2.40);
-  bBox(body,granite,9.7,0.06,108.6,0.85,0.12,2.40);
+  // Grounded concrete waist pier & granite bottom landing plinth (sunk 0.04 m below y=0 to avoid coplanar mapBaseMat flicker!)
+  bBox(base,pierConcrete,5.8,1.10,108.6,0.82,2.28,1.86);
+  bBox(body,granite,9.1,0.10,108.6,1.55,0.28,2.40);
+  bBox(body,granite,9.7,0.04,108.6,0.85,0.16,2.40);
   hk.contact(ground,Lx(5.8),0.03,Lz(108.6),1.6,2.4,0.45);
   hk.contact(ground,Lx(9.2),0.03,Lz(108.6),2.4,2.8,0.44);
   // Wellington St & Caine Rd south-sidewalk side landings
@@ -1009,26 +1020,69 @@ window.buildMidlevelsEscalator=detail=>{
     hk.contact(ground,Lx(-14.6),yElBot+0.03,Lz(-42.2),3.2,3.2,0.48);
   }
 
-  // 8. VARIED HONG KONG SKYLINE (3-5F Tong Lau + Tall Slender Mid-L
+  // 8. VARIED HONG KONG SKYLINE (VIEWER-ONLY neighbour group so live atlas map uses central-west OSM blocks with ZERO overlap!)
+  function addSlopedBox(grp,m,x0,x1,z0,z1,yb0,yb1,yt){
+    // Closed 6-face hexahedron with flat roof yt and slope-following base (strictly INSIDE the 5.8 m hillside shell — ZERO -Z protrusions!)
+    const ax=Lx(x0), bx=Lx(x1), az=Lz(z0), bz=Lz(z1), w=x1-x0, d=z1-z0;
+    const pos=[], uvs=[];
+    const quad=(p0,p1,p2,p3,u0,v0,u1,v1,u2,v2,u3,v3)=>{
+      pos.push(...p0,...p1,...p2, ...p0,...p2,...p3);
+      uvs.push(u0,v0,u1,v1,u2,v2, u0,v0,u2,v2,u3,v3);
+    };
+    const A=[ax,yb0,az], B=[bx,yb0,az], C=[bx,yt,az], D=[ax,yt,az];
+    const E=[ax,yb1,bz], F=[bx,yb1,bz], G=[bx,yt,bz], H=[ax,yt,bz];
+    quad(B,A,D,C, 0,yb0, w,yb0, w,yt, 0,yt);
+    quad(E,F,G,H, 0,yb1, w,yb1, w,yt, 0,yt);
+    quad(A,E,H,D, 0,yb0, d,yb1, d,yt, 0,yt);
+    quad(F,B,C,G, 0,yb1, d,yb0, d,yt, 0,yt);
+    quad(H,G,C,D, 0,0, w,0, w,d, 0,d);
+    quad(A,B,F,E, 0,0, w,0, w,d, 0,d);
+    const geo=new T.BufferGeometry();
+    geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+    geo.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));
+    geo.computeVertexNormals();
+    grp.add(new T.Mesh(geo,m));
+  }
   function buildBlock(x0,x1,z0,z1,yBase,h,wallMat,roofMat,parapetH=0.85,addRoofGear=false){
     const w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2,yTop=yBase+h;
-    // Ground cleanly inside the 5.8 m solid hillside slab — NEVER p
-    const yBot=flatMap?0.0:Math.max(0.0,Math.min(yBase,gY(z0),gY(z1))-0.4),hTot=yTop-yBot;
-    bBox(body,wallMat,cx,yBot+hTot/2,cz,w,hTot,d);
-    bBox(roof,roofMat,cx,yTop+0.05,cz,Math.max(0.5,w-0.45),0.10,Math.max(0.5,d-0.45));
+    if(!flatMap&&z0<-55.0){
+      const g0=gY(z0), g1=gY(z1);
+      if(yBase>Math.max(g0,g1)+1.0){
+        // Setback upper tower anchored 0.5 m inside its podium — NEVER plunges through the hillside shell!
+        const yBot=yBase-0.5, hTot=yTop-yBot;
+        bBox(neighbour,wallMat,cx,yBot+hTot/2,cz,w,hTot,d);
+      }else{
+        let extraDip=0;
+        for(const b of Z_BREAKS){
+          if(b>z0&&b<z1){
+            const t=(b-z0)/(z1-z0), lin=g0+(g1-g0)*t;
+            extraDip=Math.max(extraDip,lin-gY(b));
+          }
+        }
+        const pad=Math.min(3.5,0.55+extraDip);
+        const yb0=Math.max(slabBotUpper(z0)+0.9,g0-pad);
+        const yb1=Math.max(slabBotUpper(z1)+0.9,g1-pad);
+        addSlopedBox(neighbour,wallMat,x0,x1,z0,z1,yb0,yb1,yTop);
+      }
+    }else{
+      // Lower Central grounded podium (z >= -55): grounded cleanly to slab without piercing y=0
+      const yBot=flatMap?0.0:Math.max(0.0,Math.min(yBase,gY(z0),gY(z1))-0.4),hTot=yTop-yBot;
+      bBox(neighbour,wallMat,cx,yBot+hTot/2,cz,w,hTot,d);
+    }
+    bBox(neighbour,roofMat,cx,yTop+0.05,cz,Math.max(0.5,w-0.45),0.10,Math.max(0.5,d-0.45));
     const pt=0.26;
-    bBox(roof,wallMat,cx,yTop+parapetH/2,cz+d/2-pt/2,w,parapetH,pt);
-    bBox(roof,wallMat,cx,yTop+parapetH/2,cz-d/2+pt/2,w,parapetH,pt);
-    bBox(roof,wallMat,cx-w/2+pt/2,yTop+parapetH/2,cz,pt,parapetH,d);
-    bBox(roof,wallMat,cx+w/2-pt/2,yTop+parapetH/2,cz,pt,parapetH,d);
+    bBox(neighbour,wallMat,cx,yTop+parapetH/2,cz+d/2-pt/2,w,parapetH,pt);
+    bBox(neighbour,wallMat,cx,yTop+parapetH/2,cz-d/2+pt/2,w,parapetH,pt);
+    bBox(neighbour,wallMat,cx-w/2+pt/2,yTop+parapetH/2,cz,pt,parapetH,d);
+    bBox(neighbour,wallMat,cx+w/2-pt/2,yTop+parapetH/2,cz,pt,parapetH,d);
     if(!far){
-      bBox(roof,concreteHood,cx,yTop+parapetH+0.06,cz+d/2-pt/2,w+0.08,0.10,pt+0.08);
-      bBox(roof,concreteHood,cx,yTop+parapetH+0.06,cz-d/2+pt/2,w+0.08,0.10,pt+0.08);
+      bBox(neighbour,concreteHood,cx,yTop+parapetH+0.06,cz+d/2-pt/2,w+0.08,0.10,pt+0.08);
+      bBox(neighbour,concreteHood,cx,yTop+parapetH+0.06,cz-d/2+pt/2,w+0.08,0.10,pt+0.08);
       if(addRoofGear&&w>5.5&&d>6.5){
         const bw=Math.min(4.2,w*0.36),bd=Math.min(4.6,d*0.32),bh=2.5;
-        bBox(roof,wallMat,cx-w*0.16,yTop+bh/2,cz-d*0.12,bw,bh,bd);
-        bBox(roof,roofDark,cx-w*0.16,yTop+bh+0.06,cz-d*0.12,bw+0.14,0.12,bd+0.14);
-        bBox(roof,acWhite,cx+w*0.20,yTop+0.80,cz+d*0.14,1.6,1.5,1.2); // rooftop water tank / chiller!
+        bBox(neighbour,wallMat,cx-w*0.16,yTop+bh/2,cz-d*0.12,bw,bh,bd);
+        bBox(neighbour,roofDark,cx-w*0.16,yTop+bh+0.06,cz-d*0.12,bw+0.14,0.12,bd+0.14);
+        bBox(neighbour,acWhite,cx+w*0.20,yTop+0.80,cz+d*0.14,1.6,1.5,1.2); // rooftop water tank / chiller!
       }
     }
     return {cx,cz,w,d,yBase,yTop};
@@ -1171,8 +1225,8 @@ window.buildMidlevelsEscalator=detail=>{
     }
   }
 
-  // --- SECTION I: 100 QRC STEPPED ARCADE PODIUM & LOWER CENTRAL (0
-  {
+  // --- SECTION I: 100 QRC STEPPED ARCADE PODIUM & LOWER CENTRAL (VIEWER-ONLY neighbour group; atlas map uses central-west OSM blocks!) ---
+  if(!flatMap){
     const y100=gY(96.0);
     // 100 QRC warm-grey stone arcade colonnade + wide brushed-metal
     buildBlock(-24.8,-10.4,80.0,108.5,y100,13.5,qrcGranite,roofDark,0.85);
@@ -1247,7 +1301,8 @@ window.buildMidlevelsEscalator=detail=>{
     }
   }
 
-  // --- SECTION II: COCHRANE ST & LYNDHURST TERRACE HERO SEGMENT A 
+  // --- SECTION II: COCHRANE ST & LYNDHURST TERRACE HERO SEGMENT A (VIEWER-ONLY neighbour group!) ---
+  if(!flatMap){
   {
     const y0=gY(49.5);
     buildBlock(-20.0,-8.6,47.4,52.8,y0,16.5,plasterGrimy,roofLight,0.8);
@@ -1438,7 +1493,7 @@ window.buildMidlevelsEscalator=detail=>{
     shopFront("Z+",8.6,17.0,-39.8,yL+0.12,3.6,darkMetal,shopGlow);
     // (c) Older weathered pale-lavender upper building (2/F..7/F: yL+5.4 .. yL+28.2!) rising DIRECTLY ABOVE the 2-storey green podium!
     buildBlock(5.8,17.6,-45.4,-39.8,yL+5.4,22.8,plasterLav,roofLight,0.85,true);
-    buildBlock(7.8,17.6,-52.2,-45.4,yL,28.2,plasterLav,roofLight,0.85,false); // Grounded rear wing behind lower shops
+    buildBlock(7.8,17.6,-52.2,-45.46,yL,28.2,plasterLav,roofLight,0.85,false); // Grounded rear wing behind lower shops (0.06 m clear of sage podium!)
     // Iconic narrow purple vertical pilaster ribs & concrete horizontal floor ledges on Z- (camera face!), X-, and Z+ (42!)
     for(const fx of [6.1,9.0,12.2,15.4,17.4]){
       bBox(body,purpleFin,fx,yL+16.8,-45.48,0.30,22.6,0.24);
@@ -1458,7 +1513,7 @@ window.buildMidlevelsEscalator=detail=>{
     const yCF=gY(-51.5);
     buildBlock(-8.2,0.2,-54.5,-48.5,yCF,15.5,plasterTerra,roofLight,0.8,true); // Red-brick podium (11.jpg!)
     shopFront("X-",-54.0,-49.0,-8.2,yCF+0.12,3.6,darkMetal,shopMats[0],shopGlass,"green");
-    for(let fl=1;fl<=3;fl++) winRow("X-",-54.0,-49.0,-8.2,yCF+fl*3.4+1.1,1.6,2,true,"win");
+    for(let fl=1;fl<=3;fl++) winRow("X-",-54.0,-49.0,-8.2,yCF+fl*3.4+1.1,1.60,2,true,"win");
     // Lyndhurst east horizon commercial block (closes blank sky gap
     const yLyE=gY(-36.5);
     buildBlock(18.0,26.2,-42.5,-29.0,yLyE,24.0,plasterCream,roofLight,0.85,true);
@@ -1487,84 +1542,15 @@ window.buildMidlevelsEscalator=detail=>{
     slopedQuad(ground,uraGround,8.2,17.8,-12.0,26.5,0.03);
   }
 
-  // --- SECTION III: FOCUSED SCOPE — HOLLYWOOD RD CORNER (HERO END) + CLEAN PALE SIMPLIFIED CONTEXT MASSING ABOVE HOLLYWOOD RD (z < -106) ---
-  // Hero Detailed End Blocks along Upper Cochrane / Hollywood Rd (z = -96.5 .. -68.0)
-  const CORRIDOR_BLOCKS=[
-    [-23.5,-11.5, -84.0, -68.0, 14.5, plasterTerra, "Z-", 4, "win",   true,  0, 2], // Hollywood Rd red-brick podium (11/44!)
-    [ -4.0, 15.0, -96.5, -80.0, 13.5, plasterGrimy, "Z-", 4, "strip", true,  0, 3], // Low Hollywood weathered tong lau
-  ];
-  for(let bi=0;bi<CORRIDOR_BLOCKS.length;bi++){
-    const [x0,x1,z0,z1,h,m,shopSide,floors,gStyle,hasBal,towerH,nShops=2]=CORRIDOR_BLOCKS[bi];
-    const y0=gY((z0+z1)/2);
-    buildBlock(x0,x1,z0,z1,y0,h,m,gStyle==="tower"?roofDark:roofLight,0.85,towerH===0);
-    const fMats=[darkMetal,woodSign,woodWarm,frameMetal];
-    const aws=["green","red","none"];
-    const aStart=(shopSide==="Z-")?x0+0.6:z0+0.6, aEnd=(shopSide==="Z-")?x1-0.6:z1-0.6;
-    const fCoord=(shopSide==="X+")?x1:((shopSide==="X-")?x0:z0);
-    const bayStep=(aEnd-aStart)/nShops;
-    for(let si=0;si<nShops;si++){
-      const s0=aStart+si*bayStep+0.18, s1=aStart+(si+1)*bayStep-0.18;
-      const yShop=(shopSide==="Z-")?y0+0.15:(Math.min(y0,gY((s0+s1)*0.5))+0.12);
-      if(s1-s0>1.8) shopFront(shopSide,s0,s1,fCoord,yShop,3.5,fMats[(bi+si)%4],shopMats[(bi*2+si)%6],shopGlass,aws[(bi+si)%3]);
-    }
-    const fStep=far?Math.max(2,Math.ceil(floors/5)):1;
-    const colsX=Math.max(2,Math.min(5,Math.round((x1-x0)/3.8)));
-    const colsZ=Math.max(2,Math.min(6,Math.round((z1-z0)/3.6)));
-    for(let fl=1;fl<floors;fl+=fStep){
-      const fy=y0+fl*(h/floors)+0.75;
-      if(fy>y0+h-1.9) break;
-      const gt=(fl%3===1)?"lit":gStyle;
-      winRow("X+",z0+0.8,z1-0.8,x1,fy,1.60,colsZ,shopSide==="X+",gt,shopSide==="X+");
-      winRow("X-",z0+0.8,z1-0.8,x0,fy,1.60,colsZ,shopSide==="X-",gt,shopSide==="X-");
-      winRow("Z+",x0+0.8,x1-0.8,z1,fy,1.60,colsX,shopSide==="Z+",gStyle,shopSide==="Z+");
-      winRow("Z-",x0+0.8,x1-0.8,z0,fy,1.60,colsX,shopSide==="Z-",gStyle,shopSide==="Z-");
-      if(hasBal&&fl%2===1&&fl<floors) addBalcony("Z-",(x0+x1)/2-2.6,(x0+x1)/2+2.6,z0,fy-0.16);
-    }
-  }
-  // Clean Pale Simplified Context Massing Blocks ABOVE Hollywood Rd (z = -106 .. -556):
-  // Follows maintainer guidance — cohesive pale Mid-Levels massing silhouette with ZERO half-finished windows/clutter & ZERO empty upper corridor!
-  const ctxMats=[ctxPaleA,ctxPaleB,ctxPaleC];
-  const UPPER_CONTEXT_MASSING=[
-    // Shelley St (Hollywood Rd -> Staunton St, z=-106..-161) — strictly clear of escalator & Tai Kwun!
-    [-23.5,-10.2,-124.0,-107.0, 15.0, 0,  0], [  2.4, 17.5,-126.0,-108.0, 16.5, 1, 24],
-    [-23.5,-10.2,-142.0,-125.0, 17.5, 2, 22], [  2.4, 17.5,-144.0,-127.0, 14.5, 0,  0],
-    [-23.5,-10.2,-160.5,-143.0, 15.5, 1,  0], [  1.2, 16.5,-160.5,-149.2, 12.8, 2,  0],
-    // Shelley St (Staunton St -> Elgin St, z=-169..-225)
-    [-23.5,-10.4,-186.0,-169.0, 16.0, 0,  0], [  0.4, 16.5,-186.0,-169.5, 14.2, 1,  0],
-    [-23.5,-10.4,-204.0,-187.0, 19.5, 2, 26], [  0.4, 16.5,-204.0,-187.0, 16.8, 0,  0],
-    [-23.0,-10.0,-225.5,-205.0, 23.0, 1,  0], [ -1.4, 15.0,-225.5,-205.5, 14.8, 2,  0],
-    // Shelley St (Elgin St -> Caine Rd, z=-235..-259)
-    [-23.5,-11.5,-259.0,-235.5, 17.5, 0, 28], [ -0.2, 17.0,-259.0,-235.5, 18.2, 1,  0],
-    // Caine Rd South -> Rednaxela Terrace -> Mosque St (z=-277..-406)
-    [-23.5,-10.2,-298.0,-277.2, 19.0, 2, 26], [  2.4, 17.5,-298.0,-277.2, 17.5, 0, 22],
-    [-23.5,-10.2,-324.0,-299.5, 21.5, 1,  0], [  2.4, 17.5,-324.0,-299.5, 16.0, 2, 28],
-    [-23.5,-10.2,-341.5,-325.5, 18.0, 0,  0], [  2.4, 17.5,-341.5,-325.5, 20.5, 1,  0],
-    [-23.5, -9.2,-378.0,-349.0, 15.5, 2,  0], [  2.4, 17.5,-374.0,-349.0, 22.0, 0, 26],
-    [-23.5, -9.2,-405.5,-379.5, 19.5, 1, 24], [  2.4, 17.5,-405.5,-376.0, 17.5, 2,  0],
-    // Mosque St -> Peel St -> Mosque Junction -> North of Robinson Rd (z=-414..-492)
-    [-23.5, -6.5,-439.5,-414.5, 20.0, 0, 24], [ 14.5, 29.0,-436.0,-415.0, 22.5, 1,  0],
-    [-23.5, -5.0,-470.0,-451.5, 21.0, 2, 26], [ -4.0, 11.5,-474.0,-451.5, 18.5, 0,  0],
-    [-23.5, -8.0,-491.5,-472.0, 19.0, 1,  0], [ -6.5, 11.5,-491.5,-476.0, 24.0, 2,  0],
-    // South of Robinson Rd -> Conduit Rd Terminus (z=-510..-558 — flanks 22E/23E & closes 18/19 views cleanly!)
-    [-12.5,  6.0,-534.0,-510.5, 24.0, 0, 24], [  7.5, 25.0,-534.0,-510.5, 28.0, 1,  0],
-    [-25.5,-13.5,-556.5,-536.0, 26.0, 2,  0], [-12.0,  8.0,-556.5,-536.0, 22.0, 1, 22],
-    [  9.5, 25.0,-556.5,-536.0, 25.0, 0,  0],
-  ];
-  for(const [x0,x1,z0,z1,h,mi,tH] of UPPER_CONTEXT_MASSING){
-    const y0=gY((z0+z1)*0.5), m=ctxMats[mi];
-    buildBlock(x0,x1,z0,z1,y0,h,m,roofLight,0.75,false);
-    if(tH>0){
-      const tx0=x0+2.2, tx1=x1-2.2, tz0=z0+2.4, tz1=z1-2.4;
-      if(tx1-tx0>=4.8&&tz1-tz0>=5.2) buildBlock(tx0,tx1,tz0,tz1,y0+h,tH,ctxMats[(mi+1)%3],roofLight,0.85,false);
-    }
-  }
+  // --- SECTION III: Hollywood Rd & Upper Context Massing (viewer-only, built in close/details.js to keep map script lean!) ---
+  } // end if(!flatMap) viewer-only neighbour buildings
 
   // 8b. SHARED HK_PROPS NATURAL OPEN-BRANCHED TREES (ZERO LOLLIPOP 
   if(window.HK_PROPS){
     const P=window.HK_PROPS;
     const seat=window.mleSeatTreeInPit;
-    // 1. Natural irregular-canopy broadleaf street tree (column tru
-    bBox(ground,granite,-5.0,gY(108.4)+0.18,108.4,2.20,0.36,2.20);
+    // 1. Natural irregular-canopy broadleaf street tree (tree pit sunk 0.04 m below y=0 -> ZERO flicker!)
+    bBox(ground,granite,-5.0,gY(108.4)+0.16,108.4,2.20,0.40,2.20);
     bBox(ground,soilDark,-5.0,gY(108.4)+0.35,108.4,1.92,0.06,1.92);
     const treeQrc=P.tree({species:"banyan",height:8.8,spread:6.6,aerialRoots:0,form:"lopsided",density:0.80,seed:3},detail);
     if(seat&&!far) seat(treeQrc,0.74);
@@ -1583,8 +1569,8 @@ window.buildMidlevelsEscalator=detail=>{
     ground.add(banyanSoho);
     hk.contact(ground,Lx(-0.1),gY(-146.5)+0.03,Lz(-146.5),2.8,3.8,0.40);
 
-    // 3. Natural open-branched street tree at Cochrane St / Welling
-    bBox(ground,granite,-7.0,gY(44.0)+0.18,44.0,1.95,0.36,1.95);
+    // 3. Natural open-branched street tree at Cochrane St / Wellington (tree pit sunk 0.04 m below y=0 -> ZERO flicker!)
+    bBox(ground,granite,-7.0,gY(44.0)+0.16,44.0,1.95,0.40,1.95);
     bBox(ground,soilDark,-7.0,gY(44.0)+0.35,44.0,1.68,0.06,1.68);
     const treeCochrane=P.tree({species:"banyan",height:7.8,spread:5.8,aerialRoots:0,form:"lopsided",density:0.76,seed:31},detail);
     if(seat&&!far) seat(treeCochrane,0.68);
@@ -1600,7 +1586,14 @@ window.buildMidlevelsEscalator=detail=>{
     hk.contact(ground,Lx(22.4),robTy+0.03,Lz(-491.2),6.0,6.0,0.42);
   }
 
-  // Commit ALL instanced batches
+  // 9. CLOSE-DETAIL & 7 BLENDER SCULPTED COMPONENTS (mapExterior & viewer) + viewer-only upper context & rear facades
+  if(fine){
+    fine.build(viaductSpans,pierCoords,exitStairs,spanByRef,TERRAIN_ZONES,Z_BREAKS,slopedQuad,{
+      neighbour,ctxPaleA,ctxPaleB,ctxPaleC,shopMats,buildBlock,winRow,shopFront,addBalcony
+    });
+  }
+
+  // Commit ALL instanced batches (after fine.build so viewer-only rear/Hollywood windows batch cleanly!)
   flushIM(roof,getVaultGeo(far?6:12),polyRoof,batchVaults);
   flushIM(roof,hubDomeGeo,polyRoof,batchDomes);
   flushIM(body,unitCyl,steelSatin,batchCols.central);
@@ -1609,21 +1602,16 @@ window.buildMidlevelsEscalator=detail=>{
   flushIM(roof,unitBox,ribChampagne,batchFarRibs);
   flushIM(base,unitCyl,pierTile,batchFarPiers);
   flushIM(base,unitBox,pierConcrete,batchFarCaps);
-  flushIM(body,unitBox,winGlass,batchWin);
-  flushIM(body,unitBox,winStripGlass,batchWinStrip);
-  flushIM(body,unitBox,towerWinGlow,batchWinLit);
-  flushIM(body,unitBox,towerGlass,batchWinTower);
-  flushIM(body,unitBox,frameMetal,batchFrame);
-  flushIM(body,unitBox,concreteHood,batchHood);
-  flushIM(body,unitBox,railBronze,batchBalRail);
-  flushIM(body,unitBox,awningGreen,batchAwningG);
-  flushIM(body,unitBox,awningRed,batchAwningR);
+  flushIM(neighbour,unitBox,winGlass,batchWin);
+  flushIM(neighbour,unitBox,winStripGlass,batchWinStrip);
+  flushIM(neighbour,unitBox,towerWinGlow,batchWinLit);
+  flushIM(neighbour,unitBox,towerGlass,batchWinTower);
+  flushIM(neighbour,unitBox,frameMetal,batchFrame);
+  flushIM(neighbour,unitBox,concreteHood,batchHood);
+  flushIM(neighbour,unitBox,railBronze,batchBalRail);
+  flushIM(neighbour,unitBox,awningGreen,batchAwningG);
+  flushIM(neighbour,unitBox,awningRed,batchAwningR);
   flushIM(body,unitBox,tileWalk,batchWalkSteps);
-
-  // 9. CLOSE-DETAIL & 7 BLENDER SCULPTED COMPONENTS (mapExterior & 
-  if(fine){
-    fine.build(viaductSpans,pierCoords,exitStairs,spanByRef);
-  }
 
   // 10. CAMERA VIEWS (Including Calibrated Street-Level Eye=1.6 m P
   const nightGroup=fine?fine.nightGroup:null;

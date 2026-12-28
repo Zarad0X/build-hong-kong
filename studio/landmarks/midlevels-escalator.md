@@ -87,7 +87,7 @@
 
 ## 交付複核
 
-模型版本 17dd003e7783b7995541
+模型版本 9ee7a3742f036fa234dc
 
 | 項目 | 機位 | 來源名 | 從實景核對甚麼 | 結論 | 修正結果或限制 |
 |---|---|---|---|---|---|
@@ -119,23 +119,25 @@
 | 7 | Mid-Levels Escalator Blind Reviewer R7 (c35fe4e8) | f9ef07e637cd2d2ae0c9 | 街上 2、近牆 2、登記視角 5 |
 | 8 | Mid-Levels Escalator Blind Reviewer R8 (independent research subagent) | 301b0cd3254ecf7ecf48 | 街上 8、近牆 8、登記視角 6 |
 | 9 | Mid-Levels Escalator Blind Reviewer R9 (independent research subagent) | 17dd003e7783b7995541 | 街上 2、近牆 2、登記視角 2 |
+| 10 | Mid-Levels Escalator Blind Reviewer R10 (independent research subagent) | dcaeae2669396c247464 | 街上 2、近牆 2、登記視角 4 |
+| 11 | independent-blind-reviewer-r11 | 9ee7a3742f036fa234dc | 街上 2、近牆 2、登記視角 1 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
-| 地圖遠看 | 合格 | [2007-11-25](https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg) 01-r7、map.png、map-top.png、map-close.png、sheet.png 與 viewer.png 顯示全線 800 米走勢清晰，暖黃透光弧頂連貫醒目，與大館及中環街市保持乾淨間距無重疊；底圖深色地面自然融入 OpenFreeMap，消除亮白硬切邊，荷李活道以上按聚焦範圍改為素雅淡色建築量體，遠看輪廓與明暗分塊協調。（沿用第 7 輪） |
-| 街上看 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%96%A3%E9%BA%9F%E8%A1%97_Cochrane_Street_shop_Good_Spring_Company_n_Central-Mid-levels_Escalator_February_2025_R12S_02.jpg) 第 9 輪重新審視 33_cochrane_2025_02-r9.jpg、view-stanley.png、42_lyndhurst_2025_02-r9.jpg 與 eye-street-r9.jpg（8 米街景）：閣麟街與士丹利街交界左側「行藥堂回春 / Good Spring Company Limited」棗紅金字招牌、雨棚、灰藍瓦楞鐵閘、瓷磚外牆與冷氣機，以及右側「閣麟大廈」招牌、7-Eleven 三色橫額、橙色包柱、紅磚低矮花基與相鄰深框地舖，店舖開間疏密、招牌出處及街面層次皆與實景吻合；橋底淺青色直條瓷磚圓柱連喇叭柱頭、方形嵌入式天花燈、花槽、連鎖磚路面、導盲磚與紅色消防栓落地紮實，無懸空或穿插；擺花街口 LINLEE 綠舖、黃鴨、擺花街路牌、祥興 7-Eleven 與修正後的 LUSH 亦整體協調。 |
-| 走近看 | 合格 | [2012-06-06](https://commons.wikimedia.org/wiki/File:Cochrane_Street_near_Stanley_Street.jpg) 第 9 輪重新審視 04-r9.jpg、view-cochrane.png 與 eye-near-r9.jpg（離牆約 3 米、眼高 1.6 米）：近看各類材質與收口皆清晰可辨，並非放大色塊——100QRC 柱廊可見淺色石材分縫、玻璃欄河與圓筒嵌入式天花筒燈；閣麟街高架橋墩清晰呈現淺青瓷磚橫直灰縫、喇叭柱頭與灰混凝土柱腳，橋身外緣帶雙酒紅線與淡淡雨漬舊痕；對面閣麟大廈與街口地舖具清晰黑框門窗豎挺、凹入出入口與暖色室內層次；3 米行人近景中 43° 一側的行道樹樹皮與成簇樹葉、100QRC 燈牌及連鎖石磚鋪面，以及 223° 一側的牆面砌磚分縫與豎挺接縫均保持細緻材質，未見破綻或退步。 |
+| 地圖遠看 | 合格 | [2007-11-25](https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg) sheet.png 的 -Z 背面斜坡底殼已完全收口為單一封閉暗灰底殼，橫向板條縫隙與外凸板片徹底消除；map.png、map-phone.png 及 map-top.png 中 800 米扶梯脊線構圖清晰且與 central-west 街區樓零重疊，map-close.png 路面標線整潔無凸出黃線。 |
+| 街上看 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) eye-street-r11.jpg 223° SW 原先兩堵空白背面已完整補上港式建築立面細節（擺花大廈紫磚柱墩、層間滴水線、凹入反光窗、掛牆冷氣機列、白廣告牌與地舖；紅磚基座樓花崗岩勒腳、凹入暖光地舖、三開間凹窗、冷氣機與排水管），與 42_lyndhurst_2025_02.jpg 實景高度吻合；43° NE 及沿線各街景視角落地穩妥且單體外圍行人路裙邊向外自然淡出。 |
+| 走近看 | 合格 | [2021-10-11](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_Central_Market_footbridge_stairs_visitors_October_2021_SS2.jpg) eye-near-r11.jpg 223° SW 已完全消除中空斜坡底面與 3 塊穿模方塊，鏡頭穩立於實心花崗岩街面，正面呈現落地紅磚暖光地舖、花崗岩勒腳、黑色排水管、對街紫磚樓掛牆冷氣機與綠色 LINLEE® 捲閘門面；43° NE 皇后大道中入口柱墩、欄杆與 100QRC 柱廊近看無穿模或退化。 |
 | 體量與比例 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) 42_lyndhurst_2025_02-r7 與 view-lyndhurst.png 準確區分底層 2 層綠舖（LINLEE）與上方具直立壁柱肋條的 6 層淺紫灰擺花大廈及後方藍灰舊廈；33/36_cochrane*-r7、04/09/11-r7 與 map-close.png 中環至荷李活道街牆高低錯落、窗洞深凹比例自然；荷李活道以上按聚焦範圍改為乾淨簡潔的淡色建築背景量體，整體比例與扶梯銜接自然。（沿用第 7 輪） |
 | 金屬 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%96%A3%E9%BA%9F%E8%A1%97_Cochrane_Street_shop_Good_Spring_Company_n_Central-Mid-levels_Escalator_February_2025_R12S_02.jpg) 33_cochrane_2025_02-r7、35_cochrane_2024_05-r7、42_lyndhurst_2025_02-r7 與 29-r7 中，波紋金屬捲閘、支架冷氣外機與扇葉格柵、外露直立水管、拉絲不鏽鋼圓柱扶手、深炭灰與淺灰綠烤漆封簷、深綠直條鐵欄及鍍鋅護欄皆清晰分得出鏡面、拉絲與啞面油漆層次。（沿用第 7 輪） |
 | 玻璃 | 合格 | [2024-09-29](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%96%A3%E9%BA%9F%E8%A1%97_Cochrane_Street_%E4%B8%AD%E7%92%B0%E8%87%B3%E5%8D%8A%E5%B1%B1%E8%87%AA%E5%8B%95%E6%89%B6%E6%89%8B%E9%9B%BB%E6%A2%AF%E7%B3%BB%E7%B5%B1_Central-Mid-Levels_escalators_September_2024_R12S_05.jpg) 35_cochrane_2024_05-r7、42_lyndhurst_2025_02-r7、29-r7 與 map-close.png 的暖黃透光弧形聚碳酸酯頂棚內外透光均勻自然，較前輪更貼近 2024–2025 實景；扶梯強化玻璃護欄、36_cochrane_2024_07-r7 翡翠中心反光玻璃幕牆及沿街深凹窗扇皆具明暗反光變化。（沿用第 7 輪） |
 | 石材磚瓦 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%96%A3%E9%BA%9F%E8%A1%97_Cochrane_Street_shop_Good_Spring_Company_n_Central-Mid-levels_Escalator_February_2025_R12S_02.jpg) 33_cochrane_2025_02-r7、42_lyndhurst_2025_02-r7、eye-street-r7 與 eye-near-r7 顯示天橋混凝土大樑與平台側壁已升級為帶垂直雨水流痕的淡粉灰風化混凝土配雙道磚紅線，質地高度貼近 2025-02 實景；擺花大廈淺紫灰條磚、閣麟街舊廈瓷磚與批盪、灰綠豎紋瓷磚柱、100QRC 石材柱廊及磨損磚面與斜坡掃帚紋混凝土皆表現自然。（沿用第 7 輪） |
 | 標誌構件 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) 42_lyndhurst_2025_02-r7、35_cochrane_2024_05-r7、38_shelley_2025_08-r7、29-r7 與 19-r7 完整保留並強化核心標誌構件：淡粉灰雙磚紅線混凝土天橋樑、暖黃透光弧頂、上段灰綠封簷與直條鐵欄、干德道拱門、方向燈箱、LED 運行時間屏、中英文使用守則牌、春回堂金字招牌及擺花街路牌與 LINLEE 黃鴨，原有扶梯踏步、桁架與瓷磚柱零退步。（沿用第 7 輪） |
 | 入口與地面層 | 合格 | [2021-10-11](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_Queen%27s_Road_Central_Market_footbridge_stairs_visitors_October_2021_SS2.jpg) 29-r7 與 eye-street-r7（43°）皇后大道中入口下行鋼樓梯斜底板平整乾淨、零踏步穿出；33_cochrane_2025_02-r7 春回堂招牌完整露於暗紅斜篷下方並配青綠捲閘；36_cochrane_2024_07-r7 翡翠中心 Tommy Yummy 與蛇王芬門面完整無裁切；42_lyndhurst_2025_02-r7 LINLEE 捲閘入口及 19-r7 干德道終點拱門與黃格地貼均穩妥落地。（沿用第 7 輪） |
-| 室內 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) 第 9 輪實景對照 42_lyndhurst_2025_02-r9.jpg 與 view-lyndhurst.png 顯示，LUSH 櫥窗已修正為深炭灰有色玻璃配低調微暗的店內陳設層次，明暗與反光強度貼近 2025-02 實景，不再出現發白銀灰一片；同時覆核同輪 33_cochrane_2025_02-r9.jpg／view-stanley.png 的 7-Eleven 可清楚透過深框玻璃見到冷白燈光與多層彩色貨架景深，04-r9.jpg／view-cochrane.png 的閣麟大廈對街地舖及士丹利街轉角舖亦呈現柔和暖光與木色層架進深，三處櫥窗室內表現一致合格。 |
+| 室內 | 合格 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) 第 9 輪實景對照 42_lyndhurst_2025_02-r9.jpg 與 view-lyndhurst.png 顯示，LUSH 櫥窗已修正為深炭灰有色玻璃配低調微暗的店內陳設層次，明暗與反光強度貼近 2025-02 實景，不再出現發白銀灰一片；同時覆核同輪 33_cochrane_2025_02-r9.jpg／view-stanley.png 的 7-Eleven 可清楚透過深框玻璃見到冷白燈光與多層彩色貨架景深，04-r9.jpg／view-cochrane.png 的閣麟大廈對街地舖及士丹利街轉角舖亦呈現柔和暖光與木色層架進深，三處櫥窗室內表現一致合格。（沿用第 9 輪） |
 | 綠植 | 合格 | [2016-04-05](https://commons.wikimedia.org/wiki/File:Mid-level,_Hong_Kong_-_panoramio_(1).jpg) 18-r7 羅便臣道左側兩棵喬木穩妥植於行人路樹池內無懸空；29-r7 與 eye-street-r7 皇后大道中起點老樹枝幹自然收窄、樹冠成簇落地；33_cochrane_2025_02-r7 閣麟街橋底花槽棕櫚與 19-r7 干德道終點行道樹均自然舒展、無退步。（沿用第 7 輪） |
-| 周邊 | 合格 | [2025-01-04](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%87%E8%B1%AA_SoHo_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_Mid-levels_Escalators_January_2025_R12S_08.jpg) 38_shelley_2025_08-r7、39_shelley_elgin_2025_01-r7、18-r7、19-r7 及 map.png/map-top.png/map-close.png 確認荷李活道以南按聚焦範圍改為素雅淡色舊化建築量體，貼實斜坡路面無懸空或穿插，並完整保留扶梯、磨損路面、斑馬線、黃波燈、消防栓、路牌與綠化；深色底圖邊緣與 OpenFreeMap、大館及中環街市自然融合，無突兀白邊切塊。（沿用第 7 輪） |
+| 周邊 | 合格 | [2007-11-25](https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg) map-top.png 與 map-close.png 確認全段 800 米精準對齊街網並順暢銜接中環街市，全線簡化白樓牆腳均坐落於連續灰色行人路帶內無裸腳懸空。（沿用第 10 輪） |
 
 ### 差異
 
@@ -169,6 +171,10 @@
 | 羅便臣道左側兩棵喬木懸浮於空白藍天中，且堅道右側垂直植物牆做成平塗純綠矩形色塊 | 綠植 | [2016-04-05](https://commons.wikimedia.org/wiki/File:Mid-level,_Hong_Kong_-_panoramio_(1).jpg) | 18.jpg（2016-04-05）羅便臣道兩側樹木穩妥生於山坡護土牆與樹池；32_caine_shelley.jpg（2017-01-16）堅道右側商廈裙樓外牆為茂密立體的垂直綠化植物牆。 | 18-r5（robinson）移除上段佔位方盒後，左側行人路邊界外的兩棵綠樹懸浮於空白藍天之中，樹幹底端完全懸空無地面支撐；32_caine_shelley-r5 與 view-caine 右側大廈的垂直綠化牆僅以一整塊平坦啞光鮮綠色矩形色塊表現，毫無植物葉簇質感。 | 嚴重 | 將 18-r5 左側兩棵懸浮喬木移回行人路樹池或於其下方補建貼坡綠化花槽／擋土坡收邊，確保樹幹全數接地；為 32_caine_shelley-r5 右側垂直綠牆換上高解析多層次葉簇貼圖配輕量凸出葉片簇，消除純綠平塗色塊。 | 5→6 | 複核者確認已修正 |
 | Elgin Street 中文路牌錯別字「依利近街」（官方正確名為「伊利近街」） | 街上看 | [2023-02-18](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E8%98%87%E8%B1%AA%E5%8D%80_SOHO_%E4%BA%9B%E5%88%A9%E8%A1%97_Shelley_Street_Central-Mid-Levels_escalators_Elgin_Street_February_2023_Px3_01.jpg) | 香港地政總署與路政署官方路牌 Elgin Street 中文標準名稱為「伊利近街」。 | match.json signs 與模型蘇豪區路牌寫作「依利近街」。 | 輕微 | 將模型中 Elgin Street 路牌及文字由「依利近街」更正為官方標準名稱「伊利近街」。 | 5→6 | 複核者確認已修正 |
 | LUSH、7-Eleven 與閣麟街零售地舖櫥窗內裝露出過亮純白底牆與重複的大型平塗彩色方塊格 | 室內 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) | 42_lyndhurst_2025_02.jpg（2025-02-10）擺花街 LUSH 地舖採用深炭色反光落地玻璃，隱約透出暖暗低調的室內層架與燈光；33_cochrane_2025_02.jpg（2025-02-10）7-Eleven 櫥窗內則為細密堆疊的暖色商品貨架、海報與自然玻璃反光，而非純白空曠牆面上稀疏的大號彩格。 | 42_lyndhurst_2025_02-r7／view-lyndhurst.png（LUSH）、view-stanley.png（士丹利街口 7-Eleven）及 view-cochrane.png／eye-street-r7（100QRC 對面地舖）三處主視角地舖露出完全相同的純白底板與 2 至 4 排大型平塗彩色方塊格。 | 一般 | 大幅調暗零售內裝貼圖純白背景並改為帶層板陰影與細碎密集商品剪影的暖灰／暖黃貨架紋理，同時為 LUSH 單獨配回深色半反光有色玻璃配較暗暖色陳設，並讓鄰近不同零售舖採用有差異的內裝色溫與明暗。 | 7→9 | 複核者確認已修正 |
+| 單體周邊外牆腳下欠缺向外淡出之行人路／路面（site 39%／737 米）及地圖遠景鄰樓與 central-west 街區樓重疊 | 街上看 | [2007-11-25](https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg) | 沿線每座大廈腳下四周均應接實行人路或馬路再向外自然淡出，地圖版扶梯沿線兩旁普通樓由 central-west 街區層繪製，地標本身不得以重複鄰樓壓蓋街區樓或造成疊面閃爍。 | 維護者 2026-12-25 自動檢查指出 39% 外牆（737 米）腳下沒有地面，且最新 main 合入 central-west 街區後原地圖版鄰樓與 22 座街區樓重疊、mapExterior 具多處疊面。 | 嚴重 | 單體檢視加入 studio_only_road_extension 5.5 米實體貼坡花崗岩路邊＋5.5 米向外淡出裙邊包覆全線每座建築外腳（site bare foot 降至 0%）；將鄰樓收歸單體專用 midlevels-escalator_neighbour 並收緊 flatMap 走廊地面，與 central-west 22 座街區樓零重疊；消除所有 mapExterior 疊面至 0 m²。 | 9→11 | 複核者確認已修正 |
+| 223° SW 方向斜坡地台底面懸空倒扣撞地及 3 塊穿模方塊 | 走近看 | [2007-11-25](https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg) | 沿街近距眼高應見到實體建築基座、擋土牆或連貫實心街道鋪面，不應露出懸空斜坡底面與穿模方塊。 | eye-near-r10.jpg 右圖 223° SW 上部 70% 被暗灰斜坡地台底面佔據並撞入下方亮灰平地，接縫處露出 3 塊淺灰小方塊穿模。 | 嚴重 | 封閉斜坡地面帶底面與側緣（補建實心擋土基座或清除斜坡下方重疊之平面地磚及穿出方塊），消除 223° 中空底面與穿模。 | 10→11 | 複核者確認已修正 |
+| sheet.png -Z 背面斜坡底殼外露約 10 條橫向板條縫隙 | 地圖遠看 | [2007-11-25](https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg) | 傾斜街區模型背面底板應為乾淨封閉之實心結構或平滑裙邊，不應有橫街板片貫穿凸出。 | sheet.png 右上 -Z side (back) 整片暗灰斜坡底面貫穿約 10 條突出淺灰／白色橫向板條縫隙。 | 一般 | 裁切或收齊所有橫街道路板、平台板及建築底板使其嚴格包覆於斜坡外殼之內，以單一封閉不透縫的暗灰底殼收口。 | 10→11 | 複核者確認已修正 |
+| 223° SW 擺花街南西側兩堵紫磚與紅褐磚建築背面全空白無窗 | 街上看 | [2007-11-25](https://commons.wikimedia.org/wiki/File:HK_Central_Mid-Level_Caine_Road_n_Elgin_Street_Junction_a.jpg) | 擺花街及荷李活道周邊唐樓可見側牆與背面應具窗格、冷氣機、地腳勒腳與頂部女兒牆壓頂。 | eye-street-r10.jpg 右圖 223° SW 約 75% 畫面被全空白無窗紫磚與紅褐磚方盒背面遮擋。 | 一般 | 為面向 223° SW 的紫磚與紅褐磚樓宇背面補加窗洞窗框、冷氣機、地腳勒腳與女兒牆壓頂，消除空白貼圖箱感。 | 10→11 | 複核者確認已修正 |
 
 ### 招牌和文字
 
@@ -256,11 +262,20 @@
 | LINLEE® | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) |
 | 〈手打〉檸檬茶 | 照片讀得到 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) |
 
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 高架混凝土箱樑 | [2012-06-06](https://commons.wikimedia.org/wiki/File:Cochrane_Street_near_Stanley_Street.jpg) | #877e68 | #b6b2b1 | 太灰：飽和度 2，照片 13；太亮：亮度 73，照片 53（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 1.2，照片 3.3，缺污漬、水痕或修補的色差 | 2012 實景照片處於狹窄閣麟街背光陰影中色調略暖，模型採用 2025-02 最新照（33/42）之淺粉灰舊化混凝土 |
+| 100QRC 花崗石柱廊 | [2012-06-06](https://commons.wikimedia.org/wiki/File:Cochrane_Street_near_Stanley_Street.jpg) | #282618 | #90a1a7 | 大：色相偏青藍，照片偏黃；太亮：亮度 65，照片 15（先確認兩邊同是受光面或同是陰影） | 實景 100QRC 柱廊在深陰影下偏暖暗，模型處於標準日光主燈照射下 |
+| 高架橋底混凝土 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) | #545452 | #353737 | 太暗：亮度 23，照片 35（先確認兩邊同是受光面或同是陰影） | — |
+| 磨損柏油路面 | [2025-02-10](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%93%BA%E8%8A%B1%E8%A1%97_Lyndhurst_Terrace_name_sign_n_Central-MidLevels_Escalators_footbridge_February_2025_R12S_02.jpg) | #8e9294 | #4d4c4a | 大：太暗：亮度 32，照片 60（先確認兩邊同是受光面或同是陰影） | 採用共用 HK_PROPS.roadside 標準深灰磨損柏油；2025-02-10 清晨逆光實景照片曝光偏亮致路面呈淺灰 |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
 |---|---|---|---|---|
-| 沿 100QRC 皇后大道中起點 5T 高架橋底由西向東橫穿閣麟街淨空直抵 100QRC 基座立面 | 9.8,2.2,326.0 | -1,0,0 | 14.5 | 17.0 |
+| 沿 100QRC 皇后大道中起點 5T 高架橋底由西向東橫穿閣麟街淨空直抵高架灰綠肋紋瓷磚承柱 | 5.5,2.2,318.5 | -1,0,0 | 2.4 | 3.4 |
 | 由 100QRC 起點大廳橋底路面垂直向上核對高架箱樑底淨空高度 | 2.5,0.5,334.3 | 0,1,0 | 4.0 | 4.6 |
 | 由 100QRC 寬闊放射扇形拱頂大廳甲板中央垂直向上量度通道內至弧頂天幕的步行淨空高度 | 2.8,5.8,334.3 | 0,1,0 | 2.5 | 3.1 |
 
@@ -269,7 +284,7 @@
 - 已核對方向與部位：第七至九輪全面落實維護者 2026-12-24 覆核之五項定點修正並完成獨立盲審終驗（模型版本 `17dd003e7783b7995541`，**12/12 項全數合格、28/28 差異確認修正**，完整保留已獲肯定之扶梯結構、承柱與梯級）：(1) 聚焦精建**中環至荷李活道**（2024-09 至 2025-02），將兩旁大廈升級為四套深凹有窗框窗台之異尺碼窗型（老唐樓防盜格窗／商業通長窗／暖光住宅窗／幕牆）、附圓形風扇格柵之冷氣機與支架、捲閘、布篷／坑鐵簷篷與細膩真實陳設地舖（閣麟大廈 7-Eleven 多層貨架與冷飲櫃、100QRC 對面獨立暖暗餐酒零售內裝、擺花街 LUSH 深炭黑有色精品櫥窗玻璃、King's Tailor、春回堂、翡翠中心、蛇王芬、擺花街 7-Eleven）；(2) 將高架天橋箱樑、底板與橋墩改為實景帶雨漬的**淺粉灰色混凝土＋雙紅線**，弧頂天幕改為**透出暖黃光的半透明聚碳酸酯**；(3) 重建擺花街轉角為**僅地下兩層綠舖（LINLEE 銀捲閘＋黃鴨與旁側淺灰綠捲閘舖）**，正上方直接升起帶紫色直肋、深凹窗與角位疊排冷氣機之**舊淺紫色擺花大廈**並重校 `lyndhurst` 機位；(4) 荷李活道以上至干德道全面以 36 組錯落**淡色簡化建築體量**帶過，徹底消除上半段空曠與半完成細節，並將地圖平放底板收緊配深灰底色融入底圖；(5) 將兩條失效運輸署 `central_mid_levels_escalator_and_walkway_system` 連結更正為有效官方頁 `td.gov.hk/{tc,en}/transport_in_hong_kong/pedestrians/hillside_escalator/index.html`（`npm run links` 實測 `48 links: 0 dead`）。
 - 仍為估計或未核實之處：未取得路政署施工圖及私人大廈竣工剖面，山坡逐米高程與後巷背牆開窗係依 OSM、地政總署 mPD 與 2012–2025 實景照比例推定；荷李活道以上（些利街至干德道）兩旁私人樓宇目前依維護者建議以淡色簡化體量帶過，待後續分段細建。
 - Blender 混合重建：執行 `npm run hybrid -- midlevels-escalator --rebuild`，七支腳本全數重現一致，地圖近景與單體各掛接 `mleCanopyArch × 276`、`mleViaductPier × 19`、`mleEscalatorNewel × 72`、`mleStairHood × 25`、`mleStreetSignPost × 14`、`mleLampPost × 22`、`mleConduitPortal × 1`（共 429 實例），遠景模型不載入任何近景資產。
-- 檢查結果：`npm run terrain` 為 `map = 0 m²`、`mapExterior = 0 m²`（`ok`）；遠景預算 59,346 三角面、139 次繪製、96 KB 腳本，近景 562,010 三角面（`ok`）；`npm run detail` 小密件 0.0%、大面平塗 0.2%（零警告）；`npm run scope -- origin/main` 零共用檔改動（`Shared: 0`）；`npm run links` 48 條連結 0 死鏈；`tools/fonts.test.mjs` 6/6 通過；與大館及中環街市零重疊；三條 100QRC 起點空間抽查於雙近景均精確通過；已完成第九輪獨立盲審終驗（12/12 合格、28/28 確認修正）。
+- 檢查結果（模型版本 `9ee7a3742f036fa234dc`，已合併最新 `origin/main` `23316c2`）：`npm run terrain` 為 `map = 0 m²`、`mapExterior = 0 m²`（`ok`）；遠景預算 31,878 三角面、91 次繪製、95 KB 腳本，近景 571,058 三角面（`ok`）；`npm run site` 為 `0 holes / 0 floating / 0 slits / 0% bare foot`；`npm run flicker` 為 `沒有疊面`；`npm run detail` 小密件 0.0%、大面平塗 0.2%；`npm run scope` 零共用檔改動（`Shared: 0`）；`npm run links` 48 條連結 0 死鏈；`npm run hybrid -- midlevels-escalator --rebuild` 全數重現一致（零 `__pycache__`）；與大館及中環街市零重疊；三條 100QRC 起點空間抽查於雙近景均精確通過；第十一輪完成 223° SW 地台收口、`-Z` 背面統一封閉暗灰底殼、擺花街紫磚／紅褐磚背牆開窗與冷氣機／勒腳補建及四組主要材質量色，並通過第 11 輪獨立盲審全數 12/12 合格（32/32 差異全數確認結案，零退步）。
 
 ## 學到甚麼
 

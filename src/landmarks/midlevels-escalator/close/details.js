@@ -352,7 +352,8 @@ window.mleDetails=(kit,M)=>{
     const sm=new T.MeshStandardMaterial({
       map:tex,roughness:0.42,metalness:0.06,
       emissive:new T.Color(0xffffff),emissiveMap:tex,emissiveIntensity:emissiveStrength,
-      side:doubleSided?T.DoubleSide:T.FrontSide
+      side:doubleSided?T.DoubleSide:T.FrontSide,
+      polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2
     });
     const m=new T.Mesh(new T.PlaneGeometry(w,h),sm);
     m.position.set(raw?x:Lx(x),y,raw?z:Lz(z));
@@ -513,7 +514,169 @@ window.mleDetails=(kit,M)=>{
   nightGroup.visible=false;
   body.add(nightGroup);
 
-  function build(viaductSpans,pierCoords,exitStairs,spanByRef){
+  function build(viaductSpans,pierCoords,exitStairs,spanByRef,terrainZones,zBreaks,slopedQuad,ctxHelpers){
+    // Viewer-only 223° SW rear-wall architectural fenestration, Hollywood Rd corner & pale Mid-Levels upper context massing
+    if(!flatMap&&ctxHelpers){
+      const {neighbour,ctxPaleA,ctxPaleB,ctxPaleC,shopMats,buildBlock,winRow,shopFront,addBalcony}=ctxHelpers;
+      // 1. Lyndhurst Bldg rear wing (x=7.8..17.6, z=-52.2..-45.46) 223° SW Z- & X- plinth, recessed bays, windows, pilasters & ledges
+      const yL=gY(-41.0), yLPlBot=Math.min(yL,gY(-52.2))-0.20, yLPlTop=yL+1.15;
+      bBox(neighbour,kerbGranite,12.7,(yLPlBot+yLPlTop)*0.5,-52.28,9.95,yLPlTop-yLPlBot,0.22);
+      bBox(neighbour,kerbGranite,7.72,(yLPlBot+yLPlTop)*0.5,-48.83,0.22,yLPlTop-yLPlBot,6.90);
+      bBox(neighbour,concreteHood,12.7,yL+4.25,-52.30,10.0,0.20,0.34);
+      bBox(neighbour,concreteHood,7.70,yL+4.25,-48.83,0.34,0.20,6.85);
+      bBox(neighbour,concreteHood,12.7,yL+28.10,-52.30,10.0,0.22,0.36);
+      bBox(neighbour,concreteHood,7.70,yL+28.10,-48.83,0.36,0.22,6.85);
+      bBox(neighbour,concreteHood,7.72,yL+28.2+0.91,-48.83,0.34,0.10,6.82);
+      shopFront("Z-",8.4,12.4,-52.2,yL+0.12,3.5,darkMetal,shopMats[2],shopGlass,"none");
+      shopFront("Z-",13.0,17.0,-52.2,yL+0.12,3.5,frameMetal,shopMats[4],shopGlass,"none");
+      shopFront("X-",-51.4,-46.4,7.8,yL+0.12,3.5,darkMetal,shopMats[3],shopGlass,"none");
+      for(const fx of [8.0,11.1,14.3,17.4]) bBox(neighbour,purpleFin,fx,yL+16.3,-52.28,0.28,23.6,0.24);
+      for(const fz of [-52.0,-48.8,-45.8]) bBox(neighbour,purpleFin,7.72,yL+16.3,fz,0.24,23.6,0.28);
+      winRow("Z-",8.4,17.0,-52.2,yL+4.65,1.20,3,true,"win",true,0.74);
+      winRow("X-",-51.6,-46.2,7.8,yL+4.65,1.20,2,true,"win",true,0.72);
+      hk.contact(ground,Lx(12.7),gY(-52.2)+0.03,Lz(-52.55),10.2,0.9,0.42);
+      for(let fl=0;fl<6;fl++){
+        const fy=yL+6.6+fl*3.4;
+        bBox(neighbour,concreteHood,12.7,fy-0.22,-52.30,9.9,0.18,0.30);
+        bBox(neighbour,concreteHood,7.70,fy-0.22,-48.83,0.30,0.18,6.8);
+        winRow("Z-",8.4,17.0,-52.2,fy,1.62,fl%2===0?3:4,true,(fl===1||fl===4)?"lit":(fl%2===0?"strip":"win"),true,0.78);
+        winRow("X-",-51.5,-46.1,7.8,fy,1.58,2,true,fl%3===1?"lit":"win",true,0.74);
+      }
+      // 2. Red-brick podium (x=-8.2..0.2, z=-54.5..-48.5) 223° SW Z-, X+, Z+ plinth, recessed G/F frontages, windows & parapet
+      const yCF=gY(-51.5), yCFPlBot=Math.min(yCF,gY(-54.5))-0.20, yCFPlTop=yCF+1.05;
+      bBox(neighbour,kerbGranite,-4.0,(yCFPlBot+yCFPlTop)*0.5,-54.58,8.58,yCFPlTop-yCFPlBot,0.24);
+      bBox(neighbour,kerbGranite,0.28,(yCFPlBot+yCFPlTop)*0.5,-51.5,0.24,yCFPlTop-yCFPlBot,6.18);
+      bBox(neighbour,concreteHood,-4.0,yCF+4.10,-54.60,8.64,0.20,0.34);
+      bBox(neighbour,concreteHood,0.30,yCF+4.10,-51.5,0.34,0.20,6.24);
+      bBox(neighbour,concreteHood,-4.0,yCF+15.38,-54.60,8.68,0.24,0.38);
+      bBox(neighbour,concreteHood,0.30,yCF+15.38,-51.5,0.38,0.24,6.28);
+      bBox(neighbour,concreteHood,0.28,yCF+15.5+0.86,-51.5,0.34,0.10,6.10);
+      bBox(neighbour,concreteHood,-8.28,yCF+15.5+0.86,-51.5,0.34,0.10,6.10);
+      for(const px of [-8.18,-4.0,0.18]) bBox(neighbour,concreteHood,px,yCF+9.65,-54.56,0.26,11.2,0.18);
+      hk.contact(ground,Lx(-4.0),gY(-54.5)+0.03,Lz(-54.85),8.8,0.9,0.45);
+      shopFront("Z-",-7.7,-4.3,-54.5,yCF+0.12,3.6,darkMetal,shopMats[1],shopGlass,"none");
+      shopFront("Z-",-3.7,-0.3,-54.5,yCF+0.12,3.6,woodWarm,shopMats[0],shopGlass,"none");
+      shopFront("X+",-53.4,-49.2,0.2,yCF+0.12,3.6,darkMetal,shopMats[2],shopGlass,"none");
+      for(let fl=1;fl<=3;fl++){
+        const fy=yCF+fl*3.4+1.1;
+        bBox(neighbour,concreteHood,-4.0,fy-0.22,-54.58,8.55,0.16,0.28);
+        winRow("Z-",-7.6,-0.4,-54.5,fy,1.65,3,true,fl===2?"lit":"win",true,0.74);
+        winRow("X+",-54.0,-49.0,0.2,fy,1.60,2,true,fl===1?"lit":"win",true,0.72);
+        winRow("Z+",-7.6,-0.4,-48.5,fy,1.60,3,true,"win",true,0.72);
+      }
+      // Lyndhurst east commercial block Z- rear windows
+      const yLyE=gY(-36.5);
+      for(let fl=1;fl<=6;fl++) winRow("Z-",18.6,25.6,-42.5,yLyE+fl*3.2+1.0,1.65,2,true,fl%3===1?"lit":"win");
+      // 3. Hollywood Rd hero end blocks + clean pale Mid-Levels upper context massing (slope-clipped inside 5.8 m terrain shell!)
+      const CORRIDOR_BLOCKS=[
+        [-23.5,-11.5, -84.0, -68.0, 14.5, plasterTerra, "Z-", 4, "win",   true,  0, 2],
+        [ -4.0, 15.0, -96.5, -80.0, 13.5, plasterGrimy, "Z-", 4, "strip", true,  0, 3],
+      ];
+      for(let bi=0;bi<CORRIDOR_BLOCKS.length;bi++){
+        const [x0,x1,z0,z1,h,m,shopSide,floors,gStyle,hasBal,towerH,nShops=2]=CORRIDOR_BLOCKS[bi];
+        const y0=gY((z0+z1)/2);
+        buildBlock(x0,x1,z0,z1,y0,h,m,gStyle==="tower"?roofDark:roofLight,0.85,towerH===0);
+        const fMats=[darkMetal,woodSign,woodWarm,frameMetal], aws=["green","red","none"];
+        const aStart=(shopSide==="Z-")?x0+0.6:z0+0.6, aEnd=(shopSide==="Z-")?x1-0.6:z1-0.6;
+        const fCoord=(shopSide==="X+")?x1:((shopSide==="X-")?x0:z0);
+        const bayStep=(aEnd-aStart)/nShops;
+        for(let si=0;si<nShops;si++){
+          const s0=aStart+si*bayStep+0.18, s1=aStart+(si+1)*bayStep-0.18;
+          const yShop=(shopSide==="Z-")?y0+0.15:(Math.min(y0,gY((s0+s1)*0.5))+0.12);
+          if(s1-s0>1.8) shopFront(shopSide,s0,s1,fCoord,yShop,3.5,fMats[(bi+si)%4],shopMats[(bi*2+si)%6],shopGlass,aws[(bi+si)%3]);
+        }
+        const colsX=Math.max(2,Math.min(5,Math.round((x1-x0)/3.8)));
+        const colsZ=Math.max(2,Math.min(6,Math.round((z1-z0)/3.6)));
+        for(let fl=1;fl<floors;fl++){
+          const fy=y0+fl*(h/floors)+0.75;
+          if(fy>y0+h-1.9) break;
+          const gt=(fl%3===1)?"lit":gStyle;
+          winRow("X+",z0+0.8,z1-0.8,x1,fy,1.60,colsZ,shopSide==="X+",gt,shopSide==="X+");
+          winRow("X-",z0+0.8,z1-0.8,x0,fy,1.60,colsZ,shopSide==="X-",gt,shopSide==="X-");
+          winRow("Z+",x0+0.8,x1-0.8,z1,fy,1.60,colsX,shopSide==="Z+",gStyle,shopSide==="Z+");
+          winRow("Z-",x0+0.8,x1-0.8,z0,fy,1.60,colsX,shopSide==="Z-",gStyle,shopSide==="Z-");
+          if(hasBal&&fl%2===1&&fl<floors) addBalcony("Z-",(x0+x1)/2-2.6,(x0+x1)/2+2.6,z0,fy-0.16);
+        }
+      }
+      const ctxMats=[ctxPaleA,ctxPaleB,ctxPaleC];
+      const UPPER_CONTEXT_MASSING=[
+        [-35.0,-24.5,-124.0,-107.0, 14.5, 2,  0], [-35.0,-24.5,-140.5,-125.0, 16.5, 0,  0],
+        [-23.5,-10.2,-124.0,-107.0, 15.0, 0,  0], [  2.4, 17.5,-126.0,-108.0, 16.5, 1, 24],
+        [-23.5,-10.2,-142.0,-125.0, 17.5, 2, 22], [  2.4, 17.5,-144.0,-127.0, 14.5, 0,  0],
+        [-23.5,-10.2,-160.5,-143.0, 15.5, 1,  0], [  1.2, 16.5,-160.5,-149.2, 12.8, 2,  0],
+        [-23.5,-10.4,-186.0,-169.0, 16.0, 0,  0], [  0.4, 16.5,-186.0,-169.5, 14.2, 1,  0],
+        [-23.5,-10.4,-204.0,-187.0, 19.5, 2, 26], [  0.4, 16.5,-204.0,-187.0, 16.8, 0,  0],
+        [-23.0,-10.0,-225.5,-205.0, 23.0, 1,  0], [ -1.4, 15.0,-225.5,-205.5, 14.8, 2,  0],
+        [-23.5,-11.5,-259.0,-235.5, 17.5, 0, 28], [ -0.2, 17.0,-259.0,-235.5, 18.2, 1,  0],
+        [-23.5,-10.2,-298.0,-277.2, 19.0, 2, 26], [  2.4, 17.5,-298.0,-277.2, 17.5, 0, 22],
+        [-23.5,-10.2,-324.0,-299.5, 21.5, 1,  0], [  2.4, 17.5,-324.0,-299.5, 16.0, 2, 28],
+        [-23.5,-10.2,-341.5,-325.5, 18.0, 0,  0], [  2.4, 17.5,-341.5,-325.5, 20.5, 1,  0],
+        [-23.5, -9.2,-378.0,-349.0, 15.5, 2,  0], [  2.4, 17.5,-374.0,-349.0, 22.0, 0, 26],
+        [-23.5, -9.2,-405.5,-379.5, 19.5, 1, 24], [  2.4, 17.5,-405.5,-376.0, 17.5, 2,  0],
+        [-23.5, -6.5,-439.5,-414.5, 20.0, 0, 24], [ 14.5, 29.0,-436.0,-415.0, 22.5, 1,  0],
+        [-23.5, -5.0,-470.0,-451.5, 21.0, 2, 26], [ -4.0, 11.5,-474.0,-451.5, 18.5, 0,  0],
+        [-23.5, -8.0,-491.5,-472.0, 19.0, 1,  0], [ -6.5, 11.5,-491.5,-476.0, 24.0, 2,  0],
+        [-12.5,  6.0,-534.0,-510.5, 24.0, 0, 24], [  7.5, 25.0,-534.0,-510.5, 28.0, 1,  0],
+        [-25.5,-13.5,-556.5,-536.0, 26.0, 2,  0], [-12.0,  8.0,-556.5,-536.0, 22.0, 1, 22],
+        [  9.5, 25.0,-556.5,-536.0, 25.0, 0,  0],
+      ];
+      for(const [x0,x1,z0,z1,h,mi,tH] of UPPER_CONTEXT_MASSING){
+        const y0=gY((z0+z1)*0.5), m=ctxMats[mi];
+        buildBlock(x0,x1,z0,z1,y0,h,m,roofLight,0.75,false);
+        if(tH>0){
+          const tx0=x0+2.2, tx1=x1-2.2, tz0=z0+2.4, tz1=z1-2.4;
+          if(tx1-tx0>=4.8&&tz1-tz0>=5.2) buildBlock(tx0,tx1,tz0,tz1,y0+h,tH,ctxMats[(mi+1)%3],roofLight,0.85,false);
+        }
+      }
+    }
+    // Viewer-only surrounding pavement & road apron fading softly outward around EVERY building (ZERO bare-foot walls in site.mjs!)
+    if(!flatMap&&terrainZones&&slopedQuad){
+      const studioExt=new T.Group();
+      studioExt.name="studio_only_road_extension";
+      kit.root.add(studioExt);
+      const fadeTex=hk.canvas(64,16,(c,w,h)=>{
+        const g=c.createLinearGradient(0,0,w,0);
+        g.addColorStop(0,"rgba(148,144,136,0.92)");g.addColorStop(0.5,"rgba(148,144,136,0.42)");g.addColorStop(1,"rgba(148,144,136,0.0)");
+        c.fillStyle=g;c.fillRect(0,0,w,h);
+      });
+      const fadeMat=kit.mat(0x949088,.90,.02,{map:fadeTex,transparent:true,depthWrite:false,side:T.FrontSide});
+      const addFadeStrip=(xa0,xa1,zb0,zb1,dir)=>{
+        const cuts=[zb0,...zBreaks.filter(b=>b>zb0+0.01&&b<zb1-0.01),zb1];
+        const pos=[],uvs=[],idx=[];
+        for(let k=0;k<cuts.length-1;k++){
+          const za=cuts[k],zb=cuts[k+1],ya=gY(za)-0.03,yb=gY(zb)-0.03,base=k*4;
+          pos.push(Lx(xa0),ya,Lz(za), Lx(xa0),yb,Lz(zb), Lx(xa1),yb,Lz(zb), Lx(xa1),ya,Lz(za));
+          if(dir==="+X") uvs.push(0,0, 0,1, 1,1, 1,0);
+          else if(dir==="-X") uvs.push(1,0, 1,1, 0,1, 0,0);
+          else if(dir==="+Z") uvs.push(0,0, 1,0, 1,1, 0,1);
+          else uvs.push(1,0, 0,0, 0,1, 1,1);
+          idx.push(base,base+1,base+2, base,base+2,base+3);
+        }
+        const geo=new T.BufferGeometry();
+        geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+        geo.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));
+        geo.setIndex(idx);geo.computeVertexNormals();
+        studioExt.add(new T.Mesh(geo,fadeMat));
+      };
+      const apronW=5.5, fadeW=5.5;
+      for(const [zx0,zx1,zz0,zz1] of terrainZones){
+        slopedQuad(studioExt,granite,zx0-apronW,zx0,zz0,zz1,-0.02,false);
+        slopedQuad(studioExt,granite,zx1,zx1+apronW,zz0,zz1,-0.02,false);
+        addFadeStrip(zx0-apronW-fadeW,zx0-apronW,zz0,zz1,"-X");
+        addFadeStrip(zx1+apronW,zx1+apronW+fadeW,zz0,zz1,"+X");
+      }
+      slopedQuad(studioExt,granite,-31.0,27.5,113.2,126.5,-0.02,false);
+      addFadeStrip(-31.0,27.5,126.5,132.0,"+Z");
+      slopedQuad(studioExt,granite,-43.7,35.5,-570.0,-564.0,-0.02,false);
+      addFadeStrip(-43.7,35.5,-575.5,-570.0,"-Z");
+      for(let i=1;i<terrainZones.length;i++){
+        const [px0,px1]=terrainZones[i-1],[cx0,cx1,,cz1]=terrainZones[i];
+        const loX=Math.min(px0,cx0)-apronW, hiX=Math.max(px1,cx1)+apronW;
+        slopedQuad(studioExt,granite,loX,hiX,cz1-apronW,cz1+apronW,-0.04,false);
+      }
+      // Name child meshes so match.mjs & site.mjs both recognize viewer-only extension consistently
+      studioExt.traverse(o=>{if(o.isMesh)o.name="studio_only_road_extension";});
+    }
     // =======================================================================
     // 1. BLENDER SCULPT #1: BARREL-VAULT CANOPY ARCH RIBS (mleCanopyArch)
     // =======================================================================
@@ -783,7 +946,7 @@ window.mleDetails=(kit,M)=>{
         c.beginPath();c.moveTo(x+h-16,8);c.lineTo(x,h-8);c.stroke();
       }
     });
-    const hatchMat=new T.MeshStandardMaterial({map:hatchTex,roughness:0.84});
+    const hatchMat=new T.MeshStandardMaterial({map:hatchTex,roughness:0.84,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     const yQrc=spanByRef["QRC"][4], yWell=spanByRef["Well"][4], yLynd0=spanByRef["Lynd"][1], yLynd1=spanByRef["Lynd"][4];
     for(const [ex,ey,ez,ry,sw,sd,onSlope] of [
       [  0.0, yQrc+0.055,  106.8, 0,    4.6, 3.8, false],
@@ -815,7 +978,7 @@ window.mleDetails=(kit,M)=>{
       c.lineTo(w*0.42,104);c.lineTo(w*0.42,62);c.lineTo(w*0.28,62);c.closePath();c.fill();
     });
     ledUpTex.colorSpace=T.SRGBColorSpace;
-    const ledUpMat=new T.MeshStandardMaterial({map:ledUpTex,roughness:0.30,metalness:0.12,emissive:0xffffff,emissiveMap:ledUpTex,emissiveIntensity:0.85});
+    const ledUpMat=new T.MeshStandardMaterial({map:ledUpTex,roughness:0.30,metalness:0.12,emissive:0xffffff,emissiveMap:ledUpTex,emissiveIntensity:0.85,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     const ledStopTex=hk.canvas(256,128,(c,w,h)=>{
       c.fillStyle="#787e84";c.fillRect(0,0,w,h);
       c.fillStyle="#181c20";c.beginPath();c.roundRect(10,10,w-20,h-20,22);c.fill();
@@ -823,7 +986,7 @@ window.mleDetails=(kit,M)=>{
       c.fillStyle="#ffffff";c.fillRect(w*0.5-28,h*0.5-9,56,18);
     });
     ledStopTex.colorSpace=T.SRGBColorSpace;
-    const ledStopMat=new T.MeshStandardMaterial({map:ledStopTex,roughness:0.30,metalness:0.12,emissive:0xffffff,emissiveMap:ledStopTex,emissiveIntensity:0.85});
+    const ledStopMat=new T.MeshStandardMaterial({map:ledStopTex,roughness:0.30,metalness:0.12,emissive:0xffffff,emissiveMap:ledStopTex,emissiveIntensity:0.85,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     function addLedBox(x,y,z,rotY){
       const g=new T.Group();g.position.set(Lx(x),y,Lz(z));g.rotation.y=rotY;body.add(g);
       box(g,steelSatin,0,0,0,0.92,0.46,0.16);
@@ -858,7 +1021,7 @@ window.mleDetails=(kit,M)=>{
       c.font="700 26px 'Noto Sans TC','PingFang HK',monospace";c.fillText("自動扶梯方向：上午下行 · 10:00起上行 ↑",w/2,h*0.72);
     });
     dotMatrixTex.colorSpace=T.SRGBColorSpace;
-    const dotMatrixMat=new T.MeshStandardMaterial({map:dotMatrixTex,roughness:0.32,metalness:0.15,emissive:0xffb838,emissiveMap:dotMatrixTex,emissiveIntensity:0.95});
+    const dotMatrixMat=new T.MeshStandardMaterial({map:dotMatrixTex,roughness:0.32,metalness:0.15,emissive:0xffb838,emissiveMap:dotMatrixTex,emissiveIntensity:0.95,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     function addDotMatrixBoard(x,y,z,rotY){
       const g=new T.Group();g.position.set(Lx(x),y,Lz(z));g.rotation.y=rotY;body.add(g);
       box(g,steelSatin,0,0,0,1.52,0.38,0.14);
@@ -888,7 +1051,7 @@ window.mleDetails=(kit,M)=>{
       }
     });
     rulesTex.colorSpace=T.SRGBColorSpace;
-    const rulesMat=new T.MeshStandardMaterial({map:rulesTex,roughness:0.46,metalness:0.06});
+    const rulesMat=new T.MeshStandardMaterial({map:rulesTex,roughness:0.46,metalness:0.06,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     for(const [rx,ry,rz,rotY] of [
       [ 2.24, yQrc+1.22,               107.0,-Math.PI/2],
       [-3.60, spanByRef["11E"][1]+1.42,-145.32, 0.0],
@@ -1007,8 +1170,9 @@ window.mleDetails=(kit,M)=>{
     }
 
     // =======================================================================
-    // 10. PHOTO-VERIFIED SHOPS & ARCHITECTURAL FEATURES + BLANK SIGNS (ZERO INVENTED NAMES!)
+    // 10. PHOTO-VERIFIED SHOPS & ARCHITECTURAL FEATURES + BLANK SIGNS (VIEWER-ONLY neighbour walls; atlas map uses central-west OSM blocks!)
     // =======================================================================
+    if(!flatMap){
     // 100 QRC (04/06/29.jpg)
     const paint100Qrc=(c,w,h)=>{
       c.fillStyle="#1c252e";c.fillRect(0,0,w,h);c.fillStyle="#52b8d8";c.textAlign="center";c.textBaseline="middle";
@@ -1319,8 +1483,7 @@ window.mleDetails=(kit,M)=>{
       // Large clean pale billboard frame mounted on upper pale-lavender side wall above LINLEE (blank subtle graphic, ZERO fake text, 42!)
       bBox(body,frameMetal,5.64,yL+13.8,-42.4,0.14,6.4,4.8);
       addBlankFascia(4.5,6.0,5.54,yL+13.8,-42.4,-Math.PI/2,"#e8e6e0","#cdd1d6");
-      // Vertical stack of 4 detailed fan-grille ACs on brackets at the corner of pale-lavender Lyndhurst Bldg (42_lyndhurst_2025_02.jpg!)
-      for(let k=0;k<4;k++) bBox(body,acWhite,6.65,yL+6.2+k*1.12,-45.82,0.92,0.58,0.56);
+      // Vertical stack of 4 detailed fan-grille ACs on brackets at the corner of pale-lavender Lyndhurst Bldg (added via addAC below so brackets anchor cleanly to wall!)
       // Blank modern fascias on Lyndhurst Bldg & 34-36 Lyndhurst (ZERO invented text)
       addBlankFascia(7.4,0.92,13.0,yL+4.05,-39.68,0,"#d6d0c2","#524c44");
       const g2=new T.Group();g2.position.set(Lx(-30.4),0,Lz(-37.8));g2.rotation.y=-0.58;body.add(g2);
@@ -1340,6 +1503,7 @@ window.mleDetails=(kit,M)=>{
       [-8.2, gY(-51.5)+6.4,-51.5,-1, 1.50, 0.82, "#b42828","#f2e2c2","#d04238"],
     ];
     for(const bs of blankSigns) addBlankProjectingSign(...bs);
+    } // end if(!flatMap) neighbour shop signs
 
     // Pure geometric architectural mid-bay corridor frames (ZERO invented exhibition text!)
     [
@@ -1359,8 +1523,9 @@ window.mleDetails=(kit,M)=>{
     });
 
     // =======================================================================
-    // 11. ARCHITECTURAL CLUTTER FOR HERO CENTRAL -> HOLLYWOOD RD (DETAILED AC FAN UNITS + BRACKETS, DRAINPIPES, CORRUGATED TIN CANOPIES!)
+    // 11. ARCHITECTURAL CLUTTER FOR HERO CENTRAL -> HOLLYWOOD RD (VIEWER-ONLY neighbour facades!)
     // =======================================================================
+    if(!flatMap){
     const acList=[], acDarkList=[], brkList=[], pipeWList=[], pipeDList=[], canopyTinList=[];
     const rngC=hk.rng(202502);
     const rustTinMat=kit.mat(0x6d6860,.74,.44);hk.weathered(rustTinMat,0.6,1.8);
@@ -1413,7 +1578,12 @@ window.mleDetails=(kit,M)=>{
     for(const az of [63.4, 65.8, 68.2]) addAC(5.78,gY(64.0)+7.65,az,-1,0);
     for(let fl=1;fl<=4;fl++) for(const az of [-15.2,-12.6,-9.8,-7.2,-3.8,0.2,3.8,6.2,9.4,11.0,14.2,15.6]) addAC((az<-6?-7.85:(az<7.4?-9.18:-9.45)),gY(az)+fl*3.15+1.45,az,1,0);
     for(let fl=1;fl<=3;fl++) for(const az of [-28.5,-24.6,-20.2,-15.8,-13.6]) addAC(4.88,gY(-21.5)+fl*3.3+1.40,az,-1,0);
+    for(let k=0;k<4;k++) addAC(6.65,gY(-41.0)+6.2+k*1.12,-45.42,0,-1); // Corner stack of 4 fan-grille ACs on brackets (42_lyndhurst_2025_02.jpg!)
     for(let fl=1;fl<=5;fl++) for(const ax of [7.8,10.4,13.4,16.2]) if(rngC()<0.82) addAC(ax,gY(-41.0)+6.6+fl*3.4,-45.42,0,-1); // Pale-lavender Lyndhurst Bldg Z- ACs (42!)
+    for(let fl=0;fl<=5;fl++) for(const ax of [9.0,12.2,15.6]) if(rngC()<0.78) addAC(ax,gY(-41.0)+6.6+fl*3.4,-52.22,0,-1); // Lyndhurst rear wing 223° SW Z- ACs!
+    for(let fl=0;fl<=5;fl++) for(const az of [-50.6,-47.4]) if(rngC()<0.72) addAC(7.78,gY(-41.0)+6.6+fl*3.4,az,-1,0); // Lyndhurst rear wing X- ACs!
+    for(let fl=1;fl<=3;fl++) for(const [i,ax] of [-7.1,-3.5,-0.9].entries()) if((fl+i)%3!==0) addAC(ax+(fl%2?0.35:0),gY(-51.5)+fl*3.4+1.38,-54.52,0,-1); // Red-brick podium 223° SW Z- ACs!
+    for(let fl=1;fl<=3;fl++) for(const az of [-52.8,-50.2]) if(rngC()<0.75) addAC(0.22,gY(-51.5)+fl*3.4+1.35,az,1,0); // Red-brick podium X+ ACs!
     for(let fl=1;fl<=5;fl++) for(const ax of [7.8,10.6,13.6,16.2]) if(rngC()<0.72) addAC(ax,gY(-41.0)+6.6+fl*3.4,-39.78,0,1);
     for(let fl=1;fl<=4;fl++) for(const ax of [-18.4,-14.8,-11.2]) addAC(ax,gY(49.5)+fl*3.1+1.35,47.38,0,-1);
     for(let fl=1;fl<=3;fl++) for(const ax of [10.4,13.6,16.0]) addAC(ax,gY(34.0)+fl*3.1+1.35,41.52,0,1);
@@ -1424,6 +1594,7 @@ window.mleDetails=(kit,M)=>{
       [-9.42, 16.2, 14.2, true ], [-9.32,  7.6, 15.8, false], [-9.12,  7.1, 17.6, false], [-9.12, -5.1, 17.6, true ],
       [-7.82,-11.4, 14.8, true ], [-7.62,-16.4, 13.0, false], [ 4.82,-13.0, 14.0, true ], [ 4.82,-29.8, 14.0, false],
       [ 5.90,-45.4, 27.5, false], [17.45,-45.4, 27.5, true ], [ 6.12,-39.8, 27.5, false], [17.45,-39.8, 27.5, true ],
+      [ 8.05,-52.28,27.5, false], [17.42,-52.28,27.5, true ], [-8.08,-54.58,15.2, true ], [ 0.08,-54.58,15.2, false],
     ]){
       const yb=gY(pz);
       addDrainPipe(px,yb+0.2,yb+h,pz,wh);
@@ -1444,6 +1615,7 @@ window.mleDetails=(kit,M)=>{
     commitIM(body,new T.CylinderGeometry(1,1,1,8),pipePvcMat,pipeWList);
     commitIM(body,new T.CylinderGeometry(1,1,1,8),darkMetal,pipeDList);
     commitIM(body,new T.BoxGeometry(1,1,1),rustTinMat,canopyTinList);
+    } // end if(!flatMap) neighbour facade ACs/pipes/canopies
 
     // =======================================================================
     // 12. FEATHERED PALM PLANTERS, 16-30 LYNDHURST WEATHERED SHOPHOUSE & ROBINSON STAIR CHEEK
@@ -1481,15 +1653,15 @@ window.mleDetails=(kit,M)=>{
       const yRobG=gY(-506.0), yRobTop=spanByRef["RobS"][4]-0.1;
       for(let s=0;s<6;s++){
         const xA=-14.5+s*3.0, xB=xA+3.05, tMid=(s+0.5)/6;
-        const ySt=yRobTop*(1-tMid)+(yRobG+0.22)*tMid, hW=Math.max(0.35,ySt-yRobG-0.18);
-        bBox(body,girderWarm,(xA+xB)*0.5,yRobG+hW*0.5,-506.0,3.06,hW,2.16);
+        const ySt=yRobTop*(1-tMid)+(yRobG+0.22)*tMid, hW=Math.max(0.35,ySt-yRobG-0.14);
+        bBox(body,girderWarm,(xA+xB)*0.5,yRobG-0.04+hW*0.5,-506.0,3.06,hW,2.16);
       }
-      bBox(body,kerbGranite,3.6,yRobG+0.24,-506.0,3.2,0.48,2.45);
-      bBox(body,kerbGranite,5.6,yRobG+0.12,-506.0,1.2,0.24,2.45);
+      bBox(body,kerbGranite,3.6,yRobG+0.22,-506.0,3.2,0.52,2.45);
+      bBox(body,kerbGranite,5.6,yRobG+0.10,-506.0,1.2,0.28,2.45);
       hk.contact(ground,Lx(4.2),yRobG+0.03,Lz(-506.0),3.2,2.8,0.44);
     }
-    // 16-30 Lyndhurst Terrace weathered shophouse (Hero Segment A west closure, +11.9 m clear of Tai Kwun!)
-    {
+    // 16-30 Lyndhurst Terrace weathered shophouse (VIEWER-ONLY west closure, +11.9 m clear of Tai Kwun!)
+    if(!flatMap){
       const y16=gY(-20.0), y16Bot=flatMap?0.0:Math.max(0.0,y16-0.5), h16=22.0;
       bBox(body,plasterOchre,-27.5,(y16Bot+y16+h16)*0.5,-19.4,15.4,y16+h16-y16Bot,10.8);
       bBox(roof,roofLight,-27.5,y16+h16+0.06,-19.4,15.0,0.12,10.4);
@@ -1515,19 +1687,21 @@ window.mleDetails=(kit,M)=>{
       const rs=window.HK_PROPS.roadside({hk,group:ground,seed:"midlevels-escalator"});
       const pt=(x,z)=>[Lx(x),Lz(z)];
 
-      // Rounded-top HK tubular pedestrian guardrails (broken cleanly around EVERY pier, planter, bin & crossing!)
+      // Rounded-top HK tubular pedestrian guardrails (broken cleanly around EVERY pier, planter, bin & crossing; clipped to flatMap corridor!)
       rs.rail([pt(-3.4,110.2),pt(0.4,110.2)],{y:gY(110.2)+0.12,panel:2.2});
       rs.rail([pt(2.8,110.2),pt(6.2,110.2)],{y:gY(110.2)+0.12,panel:2.2});
-      rs.rail([pt(-16.0,71.6),pt(-6.6,71.6)],{y:gY(71.6)+0.12,panel:2.4});
-      rs.rail([pt(7.4,71.6),pt(16.0,71.6)],{y:gY(71.6)+0.12,panel:2.4});
-      rs.rail([pt(-16.5,47.2),pt(-6.0,47.2)],{y:gY(47.2)+0.12,panel:2.4});
+      rs.rail([pt(flatMap?-8.4:-16.0,71.6),pt(-6.6,71.6)],{y:gY(71.6)+0.12,panel:2.4});
+      if(!flatMap) rs.rail([pt(7.4,71.6),pt(16.0,71.6)],{y:gY(71.6)+0.12,panel:2.4});
+      rs.rail([pt(flatMap?-8.4:-16.5,47.2),pt(-6.0,47.2)],{y:gY(47.2)+0.12,panel:2.4});
       rs.rail([pt(-7.4,-47.4),pt(-2.0,-47.4)],{y:gY(-47.4)+0.12,panel:2.2});
-      rs.rail([pt(-20.0,-225.4),pt(-10.2,-225.4)],{y:gY(-225.4)+0.14,panel:2.4});
-      rs.rail([pt(1.2,-225.6),pt(10.8,-225.6)],{y:gY(-225.6)+0.14,panel:2.4});
-      rs.rail([pt(-24.0,-260.6),pt(-10.0,-260.6)],{y:gY(-260.6)+0.14,panel:2.5});
-      rs.rail([pt(1.5,-260.6),pt(17.5,-260.6)],{y:gY(-260.6)+0.14,panel:2.5});
-      rs.rail([pt(-24.0,-275.4),pt(-9.5,-275.4)],{y:gY(-275.4)+0.14,panel:2.5});
-      rs.rail([pt(2.5,-275.4),pt(17.5,-275.4)],{y:gY(-275.4)+0.14,panel:2.5});
+      if(!flatMap){
+        rs.rail([pt(-20.0,-225.4),pt(-10.2,-225.4)],{y:gY(-225.4)+0.14,panel:2.4});
+        rs.rail([pt(1.2,-225.6),pt(10.8,-225.6)],{y:gY(-225.6)+0.14,panel:2.4});
+        rs.rail([pt(-24.0,-260.6),pt(-10.0,-260.6)],{y:gY(-260.6)+0.14,panel:2.5});
+        rs.rail([pt(1.5,-260.6),pt(17.5,-260.6)],{y:gY(-260.6)+0.14,panel:2.5});
+        rs.rail([pt(-24.0,-275.4),pt(-9.5,-275.4)],{y:gY(-275.4)+0.14,panel:2.5});
+        rs.rail([pt(2.5,-275.4),pt(17.5,-275.4)],{y:gY(-275.4)+0.14,panel:2.5});
+      }
       rs.rail([pt(-16.5,-504.7),pt(13.5,-504.7)],{y:gY(-504.7)+0.16,panel:2.6});
       rs.rail([pt(-31.2,-563.2),pt(-26.5,-563.2)],{y:gY(-563.2)+0.14,panel:2.3});
 
@@ -1552,8 +1726,10 @@ window.mleDetails=(kit,M)=>{
       rs.signal(Lx(-6.4),Lz(  72.2), 0.15, {y:gY(72.2)+0.12, show:"red",  pedestrian:true});
       rs.signal(Lx(-7.4),Lz(  47.0), 0.20, {y:gY(47.0)+0.12, show:"green",pedestrian:true});
       rs.signal(Lx(-9.6),Lz( -47.2), 0.60, {y:gY(-47.2)+0.12,show:"red",  pedestrian:true});
-      rs.signal(Lx(-14.0),Lz(-260.4),1.57, {y:gY(-260.4)+0.14,show:"green",pedestrian:true}); // Caine Rd (32!)
-      rs.signal(Lx( 10.0),Lz(-275.6),-1.57,{y:gY(-275.6)+0.14,show:"red",  pedestrian:true});
+      if(!flatMap){
+        rs.signal(Lx(-14.0),Lz(-260.4),1.57, {y:gY(-260.4)+0.14,show:"green",pedestrian:true}); // Caine Rd (32!)
+        rs.signal(Lx( 10.0),Lz(-275.6),-1.57,{y:gY(-275.6)+0.14,show:"red",  pedestrian:true});
+      }
 
       // Authentic HK fire hydrants (red fresh-water & yellow salt-water — exact 33 Stanley corner & 42 LINLEE kerb!)
       rs.hydrant(Lx(-6.1), Lz( 71.2), {y:gY(71.2)+0.12, color:"red"});    // Good Spring corner hydrant (33_cochrane_2025_02.jpg!)
@@ -1562,7 +1738,7 @@ window.mleDetails=(kit,M)=>{
       rs.hydrant(Lx( 2.6), Lz(-38.6), {y:gY(-38.6)+0.14,color:"red"});    // LINLEE corner hydrant (42_lyndhurst_2025_02.jpg!)
       rs.hydrant(Lx(-8.8), Lz(-165.0),{y:gY(-165.0)+0.12,color:"red"});
       rs.hydrant(Lx(-1.4), Lz(-234.6),{y:gY(-234.6)+0.14,color:"red"});
-      rs.hydrant(Lx(-15.5),Lz(-275.4),{y:gY(-275.4)+0.14,color:"yellow"});// Caine Rd (32!)
+      if(!flatMap) rs.hydrant(Lx(-15.5),Lz(-275.4),{y:gY(-275.4)+0.14,color:"yellow"});// Caine Rd (32!)
       rs.hydrant(Lx( 11.0),Lz(-497.0),{y:gY(-497.0)+0.14,color:"red"});
 
       // HK FEHD purple litter bins, Mid-Levels orange bins + 3-colour HK recycling bin trio at Elgin St (30_soho_jetsun_8.jpg!)
@@ -1570,13 +1746,13 @@ window.mleDetails=(kit,M)=>{
         [ 3.8, 105.0,0x523670, 0.0], [ 4.2,  71.4,0x523670, 3.1], [ 3.9,  47.5,0x523670, 0.0],
         [-5.6,  22.2,0x523670, 1.5], [ 3.8, -27.5,0x523670,-1.5], [-6.6, -25.8,0x523670, 1.5],
         [-1.85,-149.4,0x523670,1.5], [-8.6,-167.0,0x523670, 1.5], [-8.6,-229.0,0x523670, 1.5],
-        [-13.5,-260.4,0x523670,3.1], [16.0,-492.0,0xd45a20,-1.5], [-37.4,-560.8,0xd45a20,0.0],
+        ...(!flatMap?[[-13.5,-260.4,0x523670,3.1]]:[]), [16.0,-492.0,0xd45a20,-1.5], [-37.4,-560.8,0xd45a20,0.0],
         // 3-colour HK recycling bins (blue paper / yellow aluminium / brown plastics) at Elgin St corner (30!)
         [ 1.2, -234.8,0x2258a8, 0.0], [ 1.85,-234.8,0xd8a620, 0.0], [ 2.50,-234.8,0x6e4428, 0.0],
       ]) rs.bin(Lx(bx),Lz(bz),hdg,{y:gY(bz)+0.12,color:col});
 
-      // Wall floodlights illuminating hero verified signs (Good Spring raised cleanly above high canopy!)
-      for(const [fx,fy,fz,hdg] of [
+      // Wall floodlights illuminating hero verified signs (VIEWER-ONLY neighbour facades!)
+      if(!flatMap) for(const [fx,fy,fz,hdg] of [
         [-6.15, gY(66.5)+5.22, 66.6, Math.PI/2], [-8.95, gY(4.8)+4.35, 4.8, Math.PI/2],
         [-11.1, gY(27.5)+5.30, 27.8, Math.PI/2],
       ]) rs.floodlight(Lx(fx),fy,Lz(fz),hdg,0.72);
@@ -1586,8 +1762,8 @@ window.mleDetails=(kit,M)=>{
         [-2.5,109.8,0.72,0], [ 4.5,109.2,0.68,0], [-4.2,75.5,0.72,0], [ 3.5,74.8,0.70,0], [ 1.8,76.8,0.65,0],
         [-3.5, 43.0,0.72,0], [ 4.2, 42.5,0.68,0], [-5.5,31.0,0.68,0], [-3.5,14.0,0.68,0], [-3.5,-8.0,0.68,0],
         [-5.2,-38.5,0.72,0.2],[ 1.2,-41.5,0.68,0.2],[-10.5,-96.0,0.70,0.3],
-        [-6.2,-164.5,0.68,0],[-12.5,-230.2,0.72,0],[ 4.5,-230.0,0.72,0],[ 8.2,-229.5,0.65,0],
-        [-14.5,-267.5,0.74,0],[-2.5,-268.2,0.72,0],[ 9.5,-267.8,0.72,0],[ 2.5,-500.5,0.72,0],
+        [-6.2,-164.5,0.68,0],...(!flatMap?[[-12.5,-230.2,0.72,0],[ 4.5,-230.0,0.72,0],[ 8.2,-229.5,0.65,0],[-14.5,-267.5,0.74,0],[ 9.5,-267.8,0.72,0]]:[]),
+        [-2.5,-268.2,0.72,0],[ 2.5,-500.5,0.72,0],
       ]) rs.cover(Lx(cx),Lz(cz),{y:gY(cz)+0.05,size:sz,turn:tr});
 
       for(const [gx,gz,tr] of [
@@ -1597,7 +1773,7 @@ window.mleDetails=(kit,M)=>{
         // Iconic 5 gully grates lined right across Elgin St zebra crossing (39/40_elgin_711_2025_01.jpg!)
         [-9.2,-227.0,0.0],[-7.4,-227.0,0.0],[-5.6,-227.0,0.0],[-3.8,-227.0,0.0],[-2.0,-227.0,0.0],
         [-8.8,-233.6,0.0],[-4.0,-233.6,0.0],[ 3.5,-233.6,0.0],
-        [-14.0,-261.4,0.0],[ 4.5,-261.4,0.0],[-10.0,-274.6,0.0],[ 8.0,-274.6,0.0],
+        ...(!flatMap?[[-14.0,-261.4,0.0],[ 4.5,-261.4,0.0],[ 8.0,-274.6,0.0]]:[]),[-10.0,-274.6,0.0],
       ]) rs.grate(Lx(gx),Lz(gz),{y:gY(gz)+0.055,turn:tr});
 
       // Yellow studded tactile paving at crossings (QRC, Stanley, Wellington, Lyndhurst, Staunton, Elgin 39/40/43, Caine 32!)
@@ -1609,18 +1785,19 @@ window.mleDetails=(kit,M)=>{
       rs.tactile(Lx(-8.8),Lz(-234.6),{y:gY(-234.6)+0.14,count:8,turn:0}); // Elgin south tactile paving (39/43!)
       rs.tactile(Lx(-9.0),Lz(-260.4),{y:gY(-260.4)+0.14,count:6,turn:0}); // Caine Rd crossing (32!)
 
-      // Worn road markings via rs.line: double yellow no-stopping lines, white centerlines, zebra bars (32/33/39/40/42/29!)
-      for(const dz of [72.4,72.65,78.4,78.65]) rs.line([pt(-22.0,dz),pt(18.0,dz)],{y:gY(dz)+0.04,color:"yellow",width:0.10});
-      for(const dz of [39.45,39.70,46.30,46.55]) rs.line([pt(-23.0,dz),pt(16.5,dz)],{y:gY(dz)+0.04,color:"yellow",width:0.10});
+      // Worn road markings via rs.line (strictly clipped to flatMap corridor width so ZERO lines protrude on map-close!)
+      const lx0=flatMap?-8.4:-22.0, lx1=flatMap?7.8:18.0;
+      for(const dz of [72.4,72.65,78.4,78.65]) rs.line([pt(lx0,dz),pt(lx1,dz)],{y:gY(dz)+0.04,color:"yellow",width:0.10});
+      for(const dz of [39.45,39.70,46.30,46.55]) rs.line([pt(flatMap?-8.4:-23.0,dz),pt(flatMap?7.8:16.5,dz)],{y:gY(dz)+0.04,color:"yellow",width:0.10});
       // QRC dashed white centerline (29.jpg!)
-      rs.line([pt(-20.0,110.5),pt(19.0,110.5)],{y:gY(110.5)+0.04,color:"white",width:0.16,dash:2.6,gap:2.8});
+      rs.line([pt(flatMap?-8.4:-20.0,110.5),pt(flatMap?7.8:19.0,110.5)],{y:gY(110.5)+0.04,color:"white",width:0.16,dash:2.6,gap:2.8});
       // Lyndhurst dashed lane centerline (11/42!)
-      rs.line([pt(-22.0,-31.2),pt(18.0,-38.4)],{y:gY(-34.8)+0.06,color:"white",width:0.16,dash:2.8,gap:2.8});
+      rs.line([pt(flatMap?-18.0:-22.0,-31.2),pt(flatMap?7.5:18.0,-38.4)],{y:gY(-34.8)+0.06,color:"white",width:0.16,dash:2.8,gap:2.8});
       // Hollywood Rd centerline
-      rs.line([pt(-26.0,-96.0),pt(16.0,-96.0)],{y:gY(-96.0)+0.05,color:"white",width:0.14,dash:3.0,gap:3.2});
+      rs.line([pt(flatMap?-24.0:-26.0,-96.0),pt(flatMap?3.6:16.0,-96.0)],{y:gY(-96.0)+0.05,color:"white",width:0.14,dash:3.0,gap:3.2});
       // Caine Rd twin solid white centerlines + double yellow kerb lines (32_caine_shelley.jpg!)
-      for(const cz of [-267.75,-268.05]) rs.line([pt(-25.0,cz),pt(19.5,cz)],{y:gY(cz)+0.05,color:"white",width:0.12});
-      for(const cz of [-261.4,-261.65,-274.35,-274.6]) rs.line([pt(-25.0,cz),pt(19.5,cz)],{y:gY(cz)+0.05,color:"yellow",width:0.10});
+      for(const cz of [-267.75,-268.05]) rs.line([pt(flatMap?-11.2:-25.0,cz),pt(flatMap?3.6:19.5,cz)],{y:gY(cz)+0.05,color:"white",width:0.12});
+      for(const cz of [-261.4,-261.65,-274.35,-274.6]) rs.line([pt(flatMap?-11.2:-25.0,cz),pt(flatMap?3.6:19.5,cz)],{y:gY(cz)+0.05,color:"yellow",width:0.10});
       // Wellington & Lyndhurst worn zebra crossing bars
       for(let i=-3;i<=3;i++) rs.line([pt(i*1.15+3.5,41.8),pt(i*1.15+3.5,44.2)],{y:gY(43.0)+0.05,color:"white",width:0.50});
       for(let i=-2;i<=2;i++) rs.line([pt(-4.8+i*1.10,-45.4),pt(-4.8+i*1.10,-47.6)],{y:gY(-46.5)+0.06,color:"white",width:0.46});
@@ -1630,8 +1807,9 @@ window.mleDetails=(kit,M)=>{
       rs.finish("midlevels-escalator_roadside");
     }
 
-    // Sloped Cochrane Z-axis double yellow lines (follow slope cleanly!) & Elgin St Belisha beacons (39/40_elgin_711_2025_01.jpg!)
-    for(const dx of [2.28,2.50,7.38,7.60]) spanBox(ground,yellowSafety,dx,gY(36.0)+0.05,36.0,dx,gY(-26.0)+0.05,-26.0,0.09,0.02);
+    // Sloped Cochrane Z-axis double yellow lines (cleanly proud of asphalt by 0.035 m — ZERO z-fighting!) & Elgin St Belisha beacons
+    const yellowLineMat=yellowSafety.clone();yellowLineMat.polygonOffset=true;yellowLineMat.polygonOffsetFactor=-2;yellowLineMat.polygonOffsetUnits=-2;
+    for(const dx of [2.28,2.50,7.38,7.60]) spanBox(ground,yellowLineMat,dx,gY(36.0)+0.06,36.0,dx,gY(-26.0)+0.06,-26.0,0.09,0.02);
     for(const [bx,bz] of [[-9.6,-226.0],[-1.8,-226.0],[-9.6,-234.5],[-1.8,-234.5]]){
       const by=gY(bz)+0.14;
       for(let k=0;k<7;k++) bCyl(body,k%2?whiteTile:innerDark,bx,by+k*0.34,bz,bx,by+(k+1)*0.34,bz,0.048,8);
@@ -1646,7 +1824,7 @@ window.mleDetails=(kit,M)=>{
       for(let x=14;x<w-10;x+=14) c.fillRect(x,10,6,h-20);
       c.fillRect(8,h/2-4,w-16,8);
     });
-    const grateMat=new T.MeshStandardMaterial({map:grateTex,roughness:0.64,metalness:0.46});
+    const grateMat=new T.MeshStandardMaterial({map:grateTex,roughness:0.64,metalness:0.46,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
     const slopeGrates=[];
     for(const [gx,gz,sx,sz] of [
       [-4.9,-142.9,2.50,0.36],[-2.5,-141.2,0.74,0.56],[-7.2,-142.0,0.60,0.46],
@@ -1697,10 +1875,12 @@ window.mleDetails=(kit,M)=>{
       const isWide=(zone==="central")||ref==="15E"||ref==="Caine"||ref==="19E"||ref==="MJct"||ref==="20E"||ref==="21E"||ref==="RobN"||ref==="RobS";
       spanBox(nightGroup,nightCanopyWash,x0,y0+2.84,z0,x1,y1+2.84,z1,isWide?1.75:1.15,0.05);
     }
-    const warmAccent=kit.mat(0xffcf70,.2,0,{emissive:0xffa830,emissiveIntensity:3.0});
-    bBox(nightGroup,warmAccent,-8.86,gY(4.8)+4.08,4.8,0.12,0.08,4.5);
-    bBox(nightGroup,warmAccent,5.4,gY(-41.0)+4.68,-39.65,5.3,0.10,0.08);
-    bBox(nightGroup,warmAccent,2.7,gY(-218.0)+4.45,-225.7,7.2,0.10,0.08);
+    if(!flatMap){
+      const warmAccent=kit.mat(0xffcf70,.2,0,{emissive:0xffa830,emissiveIntensity:3.0});
+      bBox(nightGroup,warmAccent,-8.86,gY(4.8)+4.08,4.8,0.12,0.08,4.5);
+      bBox(nightGroup,warmAccent,5.4,gY(-41.0)+4.68,-39.65,5.3,0.10,0.08);
+      bBox(nightGroup,warmAccent,2.7,gY(-218.0)+4.45,-225.7,7.2,0.10,0.08);
+    }
 
     if(!hk.atlas){
       for(const [col,inten,dist,lx,ly,lz] of [

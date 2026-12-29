@@ -16,10 +16,10 @@ window.YmcaSalisburyClose=k=>{
     for(let i=0;i<2600;i++){const v=r();c.fillStyle=v>.55?`rgba(${pale},${.05+r()*.10})`:`rgba(30,18,12,${.05+r()*.11})`;c.fillRect(r()*w,r()*h-120,1+r()*4,60+r()*r()*700);}});m.map.wrapS=m.map.wrapT=T.RepeatWrapping;m.map.repeat.set(1/3.1,1/3.1);};
   sheet(M.brown,"#654b39","150,112,84");sheet(M.band,"#7c5d53","170,132,118");
   // galvanised steel with its flowers of zinc, folded every 0.3 m (33.jpg)
-  const zinc=pic(1024,1024,(c,w,h)=>{c.fillStyle="#8b8e8c";c.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const v=112+r()*86,x=r()*w,y=r()*h,q=5+r()*15;c.fillStyle=`rgba(${v},${v+2},${v},.55)`;c.beginPath();for(let a=0;a<5;a++)c.lineTo(x+Math.cos(a*1.26+r())*q*(.5+r()*.6),y+Math.sin(a*1.26+r())*q*(.5+r()*.6));c.fill();}},.16,{roughness:.42,metalness:.25});
+  const zinc=pic(1024,1024,(c,w,h)=>{c.fillStyle="#8b8e8c";c.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const v=112+r()*86,x=r()*w,y=r()*h,q=5+r()*15;c.fillStyle=`rgba(${v},${v+2},${v},.55)`;c.beginPath();for(let a=0;a<5;a++)c.lineTo(x+Math.cos(a*1.26+r())*q*(.5+r()*.6),y+Math.sin(a*1.26+r())*q*(.5+r()*.6));c.fill();}},.5,{roughness:.5,metalness:.05});
   const paving=pic(1024,512,(c,w,h)=>{for(let j=0;j<8;j++)for(let i=0;i<8;i++){const v=r()*26-13;c.fillStyle=`rgb(${128+v},${92+v},${70+v})`;c.fillRect((i+(j%2?.5:0))*w/8,j*h/8,w/8-2,h/8-2);if(j%2&&i===7)c.fillRect(-w/16,j*h/8,w/8-2,h/8-2);}},.06);
   const old=pic(256,1024,(c,w,h)=>{c.fillStyle="#5b4030";c.fillRect(0,0,w,h);for(let i=0;i<700;i++){const v=r();c.fillStyle=v>.6?"rgba(142,104,76,.20)":"rgba(28,18,12,.26)";c.fillRect(r()*w,r()*h,1+r()*3,60+r()*420);}for(let i=0;i<26;i++){c.fillStyle="#191110";c.beginPath();c.arc(r()*w,r()*h,2+r()*3,0,7);c.fill();}},.12);
-  const ceiling=lit("#573a2b",.16),dark=lit("#211a16",.08),inner=lit("#6d5747",.12),screed=std("#8b8984",.9),sill=std("#c9cbca",.35,.35),pane=std("#dfe8e6",.05,.1,{transparent:true,opacity:.2,depthWrite:false});
+  const ceiling=lit("#573a2b",.34),dark=lit("#211a16",.08),inner=lit("#6d5747",.12),screed=std("#8b8984",.9),sill=std("#c9cbca",.35,.35),pane=std("#dfe8e6",.05,.1,{transparent:true,opacity:.2,depthWrite:false});
   Object.assign(M,{boards,zinc,paving,old,ceiling,innerDark:dark,hallWall:inner,screed,sill,pane,lampDisc:lamp,goldLine:gold});
 
   // a room seen from inside: floor, ceiling and the walls named in `on`

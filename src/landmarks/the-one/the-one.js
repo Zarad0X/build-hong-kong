@@ -47,12 +47,14 @@ window.buildTheOne=detail=>{
   const lived=(m,kind,look,glass)=>{if(rooms)rooms(m,kind,look);return clad.glass(m,glass);};
   const plate=(color,sky,town,more={})=>clad.metal(std(color,.5,.2),{sky,town,panel:[2.93,.35],joint:far?0:8,line:"#a3a6a8",matte:.6,vary:.03,uv:true,...more});
   const J=far?40:26,office={cell:[4.4,4.45],lit:.08,fill:.22,depth:7,mirror:.05,wall:[.17,.18,.19],floor:[.10,.10,.10],hang:[.9,.1,0,0]},shop={cell:[4.4,3],lit:.22,fill:.4,lamp:[1,.82,.58],panels:0,depth:5,shelves:0,mirror:.04,wall:[.30,.27,.22],floor:[.16,.14,.11]};
+  // the blue panes: over the park nothing stands in their way, on Granville Road the houses opposite show in the lowest rows
+  const pane=(roofs,sky="#34495c")=>over(clad.glass(std("#16233a",.5,.05),{sky,up:"#2059ae",town:"#1a2935",mirror:.68,pane:[STEP,.8865],joint:J,line:"#0e151f",tilt:.6,bow:.3,roofs,uv:true}),"panes","vec2 q_=floor(vUv/cPane.xy);outgoingLight*=mix(.68,1.28,cHash(q_+17.));");
   const M={
     // The mosaic's own panes: one row and one column of the pattern to a pane.
     // no two blue panes alike: tone and depth change from one to the next (2020-01, 2020-11)
-    blue:over(clad.glass(std("#16233a",.10,.1),{sky:"#34495c",up:"#2059ae",town:"#1a2935",mirror:.66,pane:[STEP,.8865],joint:J,line:"#0e151f",tilt:.6,bow:.3,roofs:46,uv:true}),"panes","vec2 q_=floor(vUv/cPane.xy);outgoingLight*=mix(.62,1.32,cHash(q_+17.));"),
-    white:clad.metal(std("#dfe3e9",.5,.15),{sky:"#c9cdce",up:"#f0f3f8",town:"#a5aaac",panel:[STEP,.8865],joint:J,line:"#5d6672",matte:.75,vary:.04,uv:true}),
-    grey:clad.metal(std("#7c818b",.5,.15),{sky:"#7d8286",up:"#949aa5",town:"#575c61",panel:[STEP,.8865],joint:J,line:"#3c434e",matte:.75,vary:.04,uv:true}),
+    blue:pane(20),blueW:pane(7,"#41698f"),
+    white:clad.metal(std("#dfe3e9",.5,.15),{sky:"#e0e4e8",up:"#f0f3f8",town:"#b4b9bc",panel:[STEP,.8865],joint:J,line:"#5d6672",matte:.75,vary:.04,uv:true}),
+    grey:clad.metal(std("#7c818b",.5,.15),{sky:"#8a9096",up:"#949aa5",town:"#5f646a",panel:[STEP,.8865],joint:J,line:"#3c434e",matte:.75,vary:.04,uv:true}),
     // On Granville Road, mostly in shade, the pale panes are bluer (2020-11).
     whiteS:clad.metal(std("#c3cddc",.5,.15),{sky:"#b3bbc1",up:"#cdd7e5",town:"#8f979e",panel:[STEP,.8865],joint:J,line:"#4d5866",matte:.7,vary:.05,uv:true}),
     greyS:clad.metal(std("#69738a",.5,.15),{sky:"#5c656f",up:"#7a859d",town:"#434a54",panel:[STEP,.8865],joint:J,line:"#353d4c",matte:.7,vary:.05,uv:true}),
@@ -61,9 +63,9 @@ window.buildTheOne=detail=>{
     silver:clad.glass(std("#9db2c2",.08,.2),{sky:"#cfe0ea",up:"#9dbcd2",town:"#8ba0ad",mirror:.8,pane:[STEP,.8865],joint:J,line:"#5f6f7a",tilt:.10,bow:.10,roofs:30,uv:true}),
     // Glass behind the white tubes and between the ledges.
     band:lived(std("#1a2836",.08,.1),"office",{...office,cell:[2.93,3.4]},{sky:"#3a5062",up:"#2a5c9e",town:"#1c2b38",mirror:.55,pane:[STEP,1.72],joint:J,line:"#111a24",tilt:.14,bow:.12,roofs:40,uv:true}),
-    open:lived(std("#33505f",.08,.1),"office",{...office,cell:[2.93,2.41]},{sky:"#54717c",up:"#4f88b2",town:"#2d454f",mirror:.6,pane:[STEP,2.41],joint:J,line:"#24363f",tilt:.12,bow:.12,roofs:30,uv:true}),
+    open:lived(std("#33505f",.08,.1),"office",{...office,cell:[2.93,2.41]},{sky:"#54717c",up:"#3b6d9c",town:"#2d454f",mirror:.6,pane:[STEP,2.41],joint:J,line:"#24363f",tilt:.12,bow:.12,roofs:30,uv:true}),
     sky:lived(std("#22384a",.08,.1),"office",{...office,cell:[2.93,2.27]},{sky:"#466473",up:"#3a78ab",town:"#263c47",mirror:.6,pane:[STEP,2.267],at:[0,80.4],joint:J,line:"#1d2e39",tilt:.12,bow:.12,roofs:20,uv:true}),
-    mirror:clad.glass(std("#5f7480",.06,.2),{sky:"#6b8087",up:"#86b9d8",town:"#475660",mirror:.82,pane:[STEP,2.359],joint:J,line:"#5b7382",tilt:.10,bow:.10,roofs:34,uv:true}),
+    mirror:clad.glass(std("#5f7480",.06,.2),{sky:"#6b8087",up:"#86b9d8",town:"#475660",mirror:.82,pane:[STEP,2.359],joint:J,line:"#4b5a62",tilt:.35,bow:.3,roofs:34,uv:true}),
     lattice:std("#e7eaec",.55,.1),ledge:plate("#d9dcdd","#eceff0","#b4b8bb"),slit:clad.metal(std("#6f7680",.6,.2),{sky:"#8d949d",town:"#5b6067",ribs:{pitch:90,width:45,depth:50,run:"across",behind:.12},matte:.6,uv:true}),vent:clad.metal(std("#8a857c",.6,.2),{sky:"#99948a",town:"#6f6b64",ribs:{pitch:140,width:70,depth:60,run:"across",behind:.3},matte:.7,uv:true}),
     // Tan stone, 1.5 by 0.75 m, open dark joints (2020-01).
     stone:clad.tile(std("#cfae97",.75),{color:"#cfae97",grout:"#8f7564",size:[1500,750],joint:far?14:12,bond:0,vary:.05,gloss:.05,uv:true}),
@@ -78,14 +80,14 @@ window.buildTheOne=detail=>{
     rail:clad.glass(std("#a9c4c6",.06,.05,{transparent:true,opacity:.34,depthWrite:false,side:T.DoubleSide}),{sky:"#c9dde0",up:"#a9c4cb",town:"#8aa5a8",mirror:.35,pane:[1.46,3],joint:far?0:24,line:"#d9e2e3",uv:true}),
     steel:std("#454a50",.55,.45),bright:std("#b6babc",.4,.5),paving:std("#8b8780",.95),timber:std("#6a5c50",.9),top:std("#a4a5a2",.95),
     // The lower storeys: grey-green frames, pale spandrels behind glass, deep blades of the louvres.
-    trim:clad.metal(std("#a9a48f",.45,.4),{sky:"#bab5a1",up:"#c6c3b4",town:"#85806d",matte:.55,uv:true}),spandrel:clad.glass(std("#a3aa9d",.2,.05),{sky:"#c3cac0",up:"#b6c0bb",town:"#8d9489",mirror:.28,pane:[STEP,5],joint:J,line:"#7b8a80",uv:true}),
+    trim:clad.metal(std("#adaba0",.45,.4),{sky:"#c1beb2",up:"#cfcdc5",town:"#8a877a",matte:.55,uv:true}),spandrel:clad.glass(std("#a3aa9d",.2,.05),{sky:"#c3cac0",up:"#b6c0bb",town:"#8d9489",mirror:.28,pane:[STEP,5],joint:J,line:"#7b8a80",uv:true}),
     blade:clad.metal(std("#8f918b",.55,.3),{sky:"#c2c0b8",up:"#d0cfca",town:"#807d74",ribs:{pitch:240,width:118,depth:170,run:"across",behind:.05},matte:.5,uv:true}),
-    black:lived(std("#12171d",.08,.1),"office",{...office,lit:.10,cell:[4.65,2.5]},{sky:"#7d93a3",up:"#3f5260",town:"#1d262e",mirror:.34,pane:[1.55,2.5],joint:J,line:"#8f988e",tilt:.12,bow:.12,roofs:60,uv:true}),
+    black:lived(std("#0d1114",.3,.1),"office",{...office,lit:.10,cell:[4.65,2.5]},{sky:"#6d7f88",up:"#2e3b43",town:"#1b2327",mirror:.30,pane:[1.55,2.5],joint:J,line:"#8f988e",tilt:.12,bow:.12,roofs:60,uv:true}),
     // The box and the bay beside it: rooms bright behind the glass, the brightest part of the front at night (2020-07, 2021-09).
     lounge:lived(std("#1a2026",.08,.1),"shop",{...shop,lit:1,cell:[4.05,3.85],shelves:0,fill:.25,wall:[.30,.31,.31],floor:[.14,.14,.14]},{sky:"#7d93a3",up:"#3f5260",town:"#1d262e",mirror:.30,pane:[1.35,2.5],joint:J,line:"#8f988e",tilt:.12,bow:.12,roofs:60,uv:true}),
     lit:lived(std("#2a2c2a",.08,.1),"shop",{...shop,cell:[3.1,2.6],lit:.85,shelves:1,wall:[.46,.38,.27],floor:[.2,.16,.12]},{sky:"#7f9295",up:"#5a6d73",town:"#2f3835",mirror:.26,pane:[1.2,2.6],joint:J,line:"#8f8a78",tilt:.12,bow:.12,roofs:60,uv:true}),
-    shut:clad.glass(std("#20272a",.08,.1),{sky:"#6d8288",up:"#516a74",town:"#2a3436",mirror:.5,pane:[STEP,2.4],joint:J,line:"#7d7867",tilt:.2,bow:.2,roofs:60,uv:true}),
-    veil:lived(std("#5a5f5c",.08,.1),"office",{...office,lit:.1,cell:[STEP,2.6],hang:[0,.15,.25,.6],cloth:["#e6e6e1","#dcdcd6","#ecece8","#d2d2ca"]},{sky:"#a9b6b8",up:"#8fa0a4",town:"#4c5653",mirror:.24,pane:[STEP,2.4],joint:J,line:"#8f8a78",tilt:.12,bow:.12,roofs:60,uv:true}),
+    shut:clad.glass(std("#3a4341",.3,.1),{sky:"#7d9093",up:"#66797e",town:"#58635f",mirror:.55,pane:[STEP,2.4],joint:J,line:"#7d7867",tilt:.2,bow:.2,roofs:60,uv:true}),
+    veil:lived(std("#5a5f5c",.08,.1),"office",{...office,lit:.1,cell:[STEP,2.6],hang:[0,.15,.25,.6],cloth:[[.88,.88,.85],[.80,.80,.76],[.92,.92,.90],[.74,.74,.70]]},{sky:"#a9b6b8",up:"#8fa0a4",town:"#4c5653",mirror:.24,pane:[STEP,2.4],joint:J,line:"#8f8a78",tilt:.12,bow:.12,roofs:60,uv:true}),
     shopfront:lived(std("#2c3230",.08,.1),"shop",{...shop,cell:[4.4,4.2],lit:.6},{sky:"#8ea3a6",up:"#667b80",town:"#3b4644",mirror:.22,pane:[1.6,4.4],joint:J,line:"#8f988e",tilt:.08,bow:.08,roofs:60,uv:true}),
     clear:lived(std("#46524f",.08,.1),"shop",shop,{sky:"#a9bcbc",up:"#7f9797",town:"#525f5c",mirror:.34,pane:[1.55,2.3],joint:J,line:"#7f8b85",tilt:.12,bow:.12,roofs:50,uv:true}),
     flute:clad.metal(std("#c3c8c8",.5,.2),{sky:"#eff2f2",up:"#f6f8f8",town:"#c3c7c7",ribs:{pitch:130,width:88,depth:40,run:"across",behind:.55},panel:[1.35,5],joint:far?40:22,line:"#6d7474",matte:.6,uv:true}),
@@ -95,7 +97,7 @@ window.buildTheOne=detail=>{
   };
 
   // ---- the mosaic, read off the photographs pane by pane. Panes of one tone lying side by side are drawn as one sheet.
-  const TONE={W:M.white,G:M.grey,B:M.blue,S:M.silver};
+  const TONE={W:M.white,G:M.grey,B:M.blue,S:M.silver},WEST={B:M.blueW};
   const SHADE={W:M.whiteS,G:M.greyS},mosaic=(g,w,rows,edges,first,tones=TONE,from=0)=>rows.forEach((row,j)=>{const x=i=>i<=0?0:Math.min(w.L,first+(i-1)*STEP),n=Math.ceil((w.L-first)/STEP)+1,tone=i=>row[i%row.length];
     for(let i=0;i<n;){let e=i+1;while(e<n&&tone(e)===tone(i))e++;const a=Math.max(from,x(i)),b=x(e),v=rows.length-j;if(b>a)w.pane(g,tones[tone(i)]??TONE[tone(i)],a,b,edges[j+1],edges[j],0,(t,y)=>[t-first+STEP*40,(v-1+(y-edges[j+1])/(edges[j]-edges[j+1]))*.8865]);i=e;}});
   const west="BGBWBWWWBWW WBBGGGBBBBW BWBBWGWWGGB BBBWBBBWBBB BBWWBBBBBBB GGGGBGGGWWG BBGBWWBGGWW BBWWWGGWWBW BGBGBBWWBBB BBBWWBBBBGB BBBBBBGGBBB GWWWWBGBWWW GWGGBBWWBBW GBBGGGWBBBG BBBBWGGGBWB BBWWBBBGBWB BBBWBWBBBBB WGGGBGGBWWW WBWWBBWWWGG GGBWWGBBBBB BWGBGGBWWBB BBBWBBBWBBB BBWBBWBBWBB WWWBWWWGWWW WBGGBBWGGGG BBWWWGGGWWW GBWBBBWWBBB BBBGGBBBBGB BBBBBWGGBBB WWBGWWWBGGW".split(" ");
@@ -104,7 +106,7 @@ window.buildTheOne=detail=>{
   const high=range(31,i=>79.8-i*.8983),low=[31.6,30.2,28.6,26.1,24.4,22.85,20.4,18.4];while(west.length<30)west.push(west[3]);
   const LEDGE=[18.2,31.7,35.5,52.85,80.05,94],Wm=wall([0,16.49],[0,0]),S=wall([0,0],[53.76,0]),IN=2.6,Se=wall([53.76,0],[53.76,IN]),X=wall([53.76,IN],[80,IN]),E=wall([80,IN],[80,26.36]);
   const ledge=(g,w,y,h=.35,out=.35)=>w.bar(g,M.ledge,0,w.L,y,y+h,-.05,out);
-  mosaic(mall,Wm,west,high,1.44);mosaic(mall,S,south,high,.33,SHADE);mosaic(mall,Wm,lowW,low,1.44);mosaic(mall,S,lowS,low,.33,SHADE);
+  mosaic(mall,Wm,west,high,1.44,WEST);mosaic(mall,S,south,high,.33,SHADE);mosaic(mall,Wm,lowW,low,1.44,WEST);mosaic(mall,S,lowS,low,.33,SHADE);
   // The two ledges at 31.7 and 35.5 go on over the lower front east of the step; above them that part of the wall stands back.
   const Xl=wall([53.76,0],[80,.35]),Xs=wall([80,.35],[102.8,-.12]),EAST=["SSWSSSGSSSWSSSSWSS","WSSSSSWSSSSSSGSSWS","SWSSSSWSSSSSWSSGSS"].flatMap((r,i)=>Array(i?2:3).fill(r));
   for(const w of [Wm,S])for(const y of LEDGE)ledge(mall,w,y);
@@ -152,8 +154,8 @@ window.buildTheOne=detail=>{
   const railing=(pts,y)=>run(pts,(w,i,s)=>{w.pane(tower,M.rail,0,w.L,y,y+1.15,-.12,(t,v)=>[t+s,v]);if(!far)w.bar(tower,M.bright,0,w.L,y+1.12,y+1.2,-.17,-.07,false);});
   const storey=(pts,y0,y1)=>run(pts,(w,i,s)=>w.pane(tower,M.tower,0,w.L,y0,y1,0,(t,y)=>[t+s,(y-y0)*4.2/(y1-y0)]));
   // Sixteenth floor: a dark wall far back, white columns up to the deck or to the glass storey over them (2011-02, 2015-01).
-  run([[5.8,16.5],[5.8,8],[20,8],[20,6],[53,6],[53,26]],w=>w.pane(garden,M.black,0,w.L,109,120));
-  for(const [a,y] of [[7.5,120.1],[14,120.1],[22.8,120.1],[31.5,113.3],[40.3,113.3],[52.4,113.3]])block(garden,M.frame,a-.66,a+.66,2.65,3.97,109,y,false,false);
+  run([[5.8,16.5],[5.8,8],[20,8],[20,6.4],[41,6.4],[41,13.8],[53.8,13.8],[53.8,15]],w=>w.pane(garden,M.black,0,w.L,109,120));
+  for(const [a,y] of [[7.5,120.1],[14,120.1],[22.8,120.1],[31.5,113.3],[40.3,113.3],[52.4,113.3]])block(garden,M.pale,a-.66,a+.66,2.65,3.97,109,y,false,false);
   storey([[25,9],[25,3],[53.8,3],[53.8,14.9]],114.4,120.1);deck([[24.6,9],[24.6,2.7],[54,2.7],[54,14.9]],113.3,114.4,14.9,M.deck);
   const B=[[.3,15.2],...turnIn(.3,.2,6),[54.4,.2],[54.4,15]];deck(B,120.1,121.9,15.2,M.lip);railing(B,121.9);
   storey([[2.6,15],...turnIn(2.6,4,4.5),[53.8,4],[53.8,14.9]],121.9,126);
@@ -183,13 +185,14 @@ window.buildTheOne=detail=>{
   const rnd=hk.rng("the-one-cloths"),mixc=(c,x0,y0,x1,y1,...q)=>{const g=c.createLinearGradient(x0,y0,x1,y1);q.forEach((v,i)=>g.addColorStop(i/(q.length-1),v));return g;},ball=(c,x,y,r,...q)=>{const g=c.createRadialGradient(x-r*.3,y-r*.35,r*.05,x,y,r);q.forEach((v,i)=>g.addColorStop(i/(q.length-1),v));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();};
   // rows of small print: blocks as long as words, no letters
   const lines=(c,x,y,w,h,n,ink)=>{c.save();c.globalAlpha*=.85;c.fillStyle=ink;for(let i=0;i<n;i++){const q=h/n*(i?.42:.62),end=x+w*(i?.55+.45*rnd():1);for(let u=x;u<end-q*.5;){const l=Math.min(end-u,q*(.8+2.2*rnd()));c.fillRect(u,y+i*h/n,l*.86,q);u+=l+q*.25;}}c.restore();};
-  function cloth(c,x,y,w,h,kind=Math.floor(rnd()*12),[a,b]=["#6d4a90","#e7e2d6"]){
+  const PALE=[["#26313c","#d8c39a"],["#e6ddd0","#8a4b3a"],["#7d2330","#ecd9c6"],["#c9b79c","#4a3a30"],["#d8dcdf","#50606c"],["#2f4a44","#dfe2d2"],["#b98463","#f3e6d6"],["#1c1a1f","#c9a15a"]];
+  function cloth(c,x,y,w,h,kind=Math.floor(rnd()*12),[a,b]=PALE[Math.floor(rnd()*PALE.length)]){
     const m=Math.min(w,h),X=f=>x+w*f,Y=f=>y+h*f,shape=(col,...q)=>{c.fillStyle=col;c.beginPath();q.forEach(([u,v],i)=>i?c.lineTo(X(u),Y(v)):c.moveTo(X(u),Y(v)));c.fill();},oval=(col,u,v,ru,rv,t=0)=>{c.fillStyle=col;c.beginPath();c.ellipse(X(u),Y(v),m*ru,m*rv,t,0,7);c.fill();};
     c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=mixc(c,x,y,x+w*.4,y+h,a,a,b);c.globalAlpha=1;c.fillRect(x,y,w,h);c.fillStyle="rgba(0,0,0,.10)";
-    if(kind===0){ // a face half in shadow, satin round the shoulders
-      ball(c,X(.62),Y(.45),m*.75,"rgba(255,240,225,.55)","rgba(255,240,225,0)");oval("#2a1a18",.62,.42,.27,.33);c.fillStyle=mixc(c,X(.62)-m*.18,0,X(.62)+m*.2,0,"#e9bd9b","#d39a78","#7d4b3a");c.beginPath();c.ellipse(X(.62),Y(.44),m*.165,m*.235,.08,0,7);c.fill();c.fillRect(X(.62)-m*.07,Y(.44)+m*.18,m*.15,m*.2);
-      oval("#2a1a18",.62,.26,.2,.1,.15);for(const q of [-.07,.07])oval("#3a2220",.62+q*m/w,.42,.028,.011);c.fillStyle="#a8323a";c.beginPath();c.ellipse(X(.62),Y(.44)+m*.12,m*.045,m*.018,0,0,7);c.fill();
-      c.fillStyle=mixc(c,x,Y(.7),x+w,Y(1),"#f2dcc6","#b98864","#f4e3cf","#a9764f");c.beginPath();c.moveTo(X(.2),Y(1));c.quadraticCurveTo(X(.42),Y(.72),X(.62)-m*.08,Y(.44)+m*.33);c.quadraticCurveTo(X(.62),Y(.44)+m*.40,X(.62)+m*.09,Y(.44)+m*.33);c.quadraticCurveTo(X(.88),Y(.74),X(1.02),Y(1));c.fill();lines(c,X(.06),Y(.16),w*.24,h*.2,3,"#fff6ea");
+    if(kind===0){ // a head against the light, satin round the shoulders
+      const hx=X(.62),hy=Y(.40);ball(c,hx+m*.2,hy,m*.8,"rgba(255,238,220,.75)","rgba(255,238,220,0)");c.fillStyle=mixc(c,hx-m*.05,0,hx+m*.2,0,"#8a5440","#d9a482","#f3d2b6");c.fillRect(hx-m*.06,hy+m*.12,m*.15,m*.25);c.beginPath();c.ellipse(hx+m*.05,hy+m*.03,m*.15,m*.2,.12,0,7);c.fill(); // she looks away from us into the light
+      c.fillStyle=mixc(c,hx-m*.25,hy-m*.2,hx+m*.18,hy+m*.1,"#160d0c","#3b231d","#7a4a35");c.beginPath();c.ellipse(hx-m*.04,hy-m*.03,m*.185,m*.225,-.1,0,7);c.fill();c.beginPath();c.ellipse(hx-m*.17,hy+m*.13,m*.10,m*.085,.3,0,7);c.fill();
+      c.fillStyle=mixc(c,x,Y(.7),x+w,Y(1),"#f2dcc6","#b98864","#f4e3cf","#a9764f");c.beginPath();c.moveTo(X(.2),Y(1));c.quadraticCurveTo(X(.42),Y(.72),hx-m*.08,hy+m*.33);c.quadraticCurveTo(hx,hy+m*.40,hx+m*.10,hy+m*.33);c.quadraticCurveTo(X(.88),Y(.74),X(1.02),Y(1));c.fill();lines(c,X(.06),Y(.16),w*.24,h*.2,3,"#fff6ea");
     }else if(kind===1){ // a leather bag on a plain ground
       ball(c,X(.55),Y(.6),m*.8,"rgba(255,255,255,.28)","rgba(255,255,255,0)");oval("rgba(0,0,0,.35)",.55,.87,.34,.05);c.lineWidth=m*.035;c.strokeStyle="#5d3a30";c.beginPath();c.ellipse(X(.55),Y(.42),m*.16,m*.2,0,3.1,6.3);c.stroke();c.fillStyle=mixc(c,X(.3),Y(.4),X(.8),Y(.85),"#b0806c","#8e5c4c","#613a30");c.beginPath();c.moveTo(X(.55)-m*.27,Y(.42));c.lineTo(X(.55)+m*.27,Y(.42));c.lineTo(X(.55)+m*.32,Y(.86));c.lineTo(X(.55)-m*.32,Y(.86));c.fill();
       c.strokeStyle="rgba(40,20,14,.4)";c.lineWidth=m*.008;for(let i=1;i<6;i++){c.beginPath();c.moveTo(X(.55)-m*.29,Y(.42+.073*i));c.lineTo(X(.55)+m*.29,Y(.42+.073*i));c.stroke();}c.fillStyle="#d8b56a";c.fillRect(X(.55)-m*.03,Y(.58),m*.06,m*.05);lines(c,X(.3),Y(.1),w*.4,h*.1,1,"#f4efe4");

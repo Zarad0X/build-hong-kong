@@ -26,11 +26,12 @@ window.KowloonHotelClose=k=>{
     live={qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength},decl="uniform mat4 hkLocal;uniform vec3 qEye;uniform bool qAtlas;uniform float qDay;"+LAMPS;
   // One ray is followed to the lamps, the tiles, the street with its posts and cars, the next columns or the dark lobby (06.jpg).
   // k: share given back; soft: blur; edge: more at a flat angle; rise: how far heights are drawn out; slab: size of the panels.
-  function polish(m,k,{soft=0,edge=0,rise=1,slab=[0,0],steel=0}={}){
-    hk.shader(m,"kowloon-hotel-polish-"+steel,`{
+  function polish(m,k,{soft=0,edge=0,rise=1,slab=[0,0],steel=0,black=-99}={}){
+    hk.shader(m,"kowloon-hotel-polish-"+steel+black,`{
       ${EYE}vec3 n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);float px=length(fwidth(hkPos)),joint=1.,cloud=1.;
       if(qS.x>0.){vec2 w=hkPos.xz/qS,i=floor(w),e=(.5-abs(w-i-.5))*qS;n=normalize(n+vec3(qH(i)-.5+(qN(w*3.)-.5)*.5,0.,qH(i+7.)-.5+(qN(w*3.+5.)-.5)*.5)*.07);joint=mix(.16,1.,smoothstep(.005,.013+px,min(e.x,e.y)));cloud=.55+.9*qN(w*.9+i*3.);}
-      vec3 r=reflect(v,n);r.y*=qK.w;float c=abs(dot(n,v)),f=qK.x+qK.z*pow(1.-c,3.);vec3 back=qCourt(hkPos+n*.01,r,vec3(qK.y,length(fwidth(r)),px))*cloud;
+      vec3 r=reflect(v,n);r.y*=qK.w;float c=abs(dot(n,v)),f=qK.x+qK.z*pow(1.-c,3.);if(qS.x>0.&&floor(hkPos.z/qS.y)<${black.toFixed(1)}){f=min(.6,f*1.25);cloud*=.62;outgoingLight*=.06;}   // the row beside the lamps is black mirror (06.jpg)
+      vec3 back=qCourt(hkPos+n*.01,r,vec3(qK.y,length(fwidth(r)),px))*cloud;
       ${steel?`// eight lobes: each darkens into the groove beside it, where it sees only its neighbour; the lamps draw thin bright lines along it
       float cx=-30.2+8.643*floor((hkPos.x+30.2)/8.643+.5),l=fract(atan(hkPos.x-cx,hkPos.z-${CZ.toFixed(2)})*1.27324),e=min(l,1.-l);
       back*=mix(.05,1.,smoothstep(.0,.085,e))*mix(.35,1.,smoothstep(.0,.35,c));
@@ -63,7 +64,7 @@ window.KowloonHotelClose=k=>{
         return c;
       }`);
   }
-  polish(M.column,.97,{rise:.5,steel:1});polish(M.soffit,.40,{edge:.4,slab:[1.4415,1.15]});polish(darkMirror,.15,{edge:.5,slab:[1.4415,1.1]});polish(marble,.07,{soft:.66,edge:.45});polish(nero,.03,{soft:.6,edge:.3});
+  polish(M.column,.97,{rise:.5,steel:1});polish(M.soffit,.40,{edge:.4,slab:[1.4415,1.15],black:Math.floor(EAVE/1.15+.12)+1});polish(darkMirror,.15,{edge:.5,slab:[1.4415,1.1]});polish(marble,.07,{soft:.66,edge:.45});polish(nero,.03,{soft:.6,edge:.3});
 
   // ---- cross bars of the folded glass: they stand out a little and show as teeth along the edge (03.jpg)
   for(const w of facets){

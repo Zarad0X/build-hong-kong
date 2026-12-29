@@ -247,7 +247,7 @@ window.buildStarHouse=detail=>{
       const n=m==="p2"?2:m==="p4"?1:4;w.pane(podium,M.frame,a,b,lo,lo+.07,-.17);w.pane(podium,M.frame,a,b,hi-.07,hi,-.17);for(let k=0;k<=n;k++){const t=a+(b-a)*k/n;w.pane(podium,M.frame,Math.max(a,t-.04),Math.min(b,t+.04),lo,hi,-.165);}
       if(m!=="p2")w.pane(podium,M.frame,a,b,hi-.42,hi-.37,-.165);}
   };
-  front(PS,BAYS.map(([a,b])=>[a+.3,b-.3]),POD,i=>i<5?[LV[0],LV[1],[14.77,16.68,"p5"],LV[3]]:LV,{top:18.87});
+  front(PS,BAYS.map(([a,b])=>[a+.3,b-.3]),POD,i=>i>1&&i<6?[LV[0],LV[1],[14.77,16.68,"p5"],LV[3]]:LV,{top:18.87});
   front(PW,[[.45,4.55],[5.1,9.1],[9.7,13.55],[14.2,18.05],[18.75,22.65],[23.25,25.65]],POD,()=>[[8.3,10.62,"p2"],[11.7,13.5,"p4"],[14.72,16.4,"p5"],[17.4,19.2,"p5"]]);
   front(PE,[[.45,4.4],[5.05,9.2],[10.05,14],[14.75,18.75],[19.65,23.75]],POD,()=>[[8.35,10.85,"p2"],[11.7,13.75,"p4"],[14.7,16.6,"p4"],[17.5,19.2,"p5"]]);
   // parapets of the podium: the pale band over 5/F on the two sides

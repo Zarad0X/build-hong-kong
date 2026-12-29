@@ -4,14 +4,14 @@ window.StarHouseClose=k=>{
   const {T,hk,clad,M,std,face,block,wall,flat,rod,rooms,letters,poster,picture,art,abstract,root,xs,bayX,X0,G,paint,acs,groups,fonts,rng,EE,SW,SE,PS,south,CAN}=k;
   const {shops,podium,roof,tower}=groups,S=G.S,{hei,song,serif,sans}=fonts;
   const bar=(m,a,b,y0,y1,d0,d1,...r)=>S.bar(shops,m,xs(a),xs(b),y0,y1,d0,d1,...r),pane=(m,a,b,y0,y1,d=0,uv)=>S.pane(shops,m,xs(a),xs(b),y0,y1,d,uv);
-  const cheek=(mat,x,z0,z1,y0,y1,s)=>{const w=s>0?wall([x,z1],[x,z0]):wall([x,z0],[x,z1]);w.pane(shops,mat,0,w.L,y0,y1);return w;};       // a side wall that looks +x or -x
+  const cheek=(mat,x,z0,z1,y0,y1,s)=>{const w=s>0?wall([x+.03,z1],[x+.03,z0]):wall([x-.03,z0],[x-.03,z1]);w.pane(shops,mat,0,w.L,y0,y1);return w;};       // a side wall that looks +x or -x
   const Y=y=>y<=.7?y:y>=4.05?y+.45:.7+(y-.7)*3.8/3.35;                    // a height read off a street photograph, before the model settles
   const lamp=(c,i=1)=>std(c,.6,0,{emissive:c,emissiveIntensity:i});
   const shopGlass=(cell,more={},look={})=>clad.glass(rooms(std("#8a9494",.12,.1),"shop",{lit:1,cell,...more}),{sky:"#aebabd",up:"#aebabd",town:"#4b5454",mirror:.16,pane:[cell[0],40],at:[0,0],joint:0,line:"#333",tilt:.08,bow:.03,...look});
   const granite=clad.tile(std("#1d1c1e",.45),{color:"#1d1c1e",grout:"#2f2e30",size:[900,600],joint:3,gloss:.12,vary:.2}),stone=clad.tile(std("#a5a6a1",.6),{color:"#a5a6a1",grout:"#878883",size:[900,450],joint:4,vary:.12}),marble=clad.tile(std("#dcd9d2",.3),{color:"#dcd9d2",grout:"#b9b6ae",size:[1100,900],joint:3,vary:.1});
-  const bronze=clad.metal(std("#8a7c66",.4,.4),{sky:"#b3a58d",town:"#6f6351",panel:[1.5,1.6],joint:14,line:"#3b342b",matte:.6,vary:.12}),steel=clad.metal(std("#8d8f8f",.35,.5),{sky:"#c5c7c6",town:"#777975",finish:"brushed",matte:.4,vary:.06}),gold=clad.metal(std("#7f6642",.35,.5),{sky:"#c49a5c",town:"#5b4428",finish:"brushed",matte:.4,vary:.15});
+  const bronze=clad.metal(std("#8a7c66",.4,.4),{sky:"#b3a58d",town:"#6f6351",panel:[1.5,1.6],joint:14,line:"#3b342b",matte:.6,vary:.12}),steel=clad.metal(std("#8d8f8f",.35,.5),{sky:"#c5c7c6",town:"#777975",finish:"brushed",matte:.4,vary:.06}),gold=clad.metal(std("#5f4d3c",.35,.5),{sky:"#9a7a52",town:"#3d3027",finish:"brushed",matte:.4,vary:.15});
   const fascia=clad.metal(std("#8f8069",.4,.4),{sky:"#b9ab92",town:"#7a6d59",panel:[.93,9],at:[.3,0],joint:12,line:"#3b342b",matte:.6,vary:.14});
-  const m={tread:std("#4a4440",.7),hallGlass:clad.glass(rooms(std("#b8b4a8",.12,.1),"hall",{lit:1,cell:[5,3],wall:[.86,.82,.74],floor:[.72,.69,.62],lamp:[1,.92,.76],power:.42,depth:12}),{sky:"#c8c8c0",up:"#c8c8c0",town:"#7a766c",mirror:.12,pane:[1.25,30],at:[0,0],joint:0,line:"#333"}),drug:shopGlass([2.1,3]),bright:shopGlass([2.6,3],{fill:.9}),jewel:shopGlass([1.7,2.6],{lamp:[1,.84,.6]}),mezz:clad.glass(rooms(std("#6f7a7c",.15,.1),"office",{lit:.5,cell:[4.2,2.2],hang:[0,0,.12,0],mirror:.06,glass:[.5,.55,.54]}),{sky:"#5a6467",up:"#5a6467",town:"#3b4345",mirror:.25,pane:[2.1,30],at:[0,0],joint:22,line:"#37393a",tilt:.1,bow:.05}),
+  const m={magenta:std("#b3214f",.4,0,{emissive:"#b3214f",emissiveIntensity:.35}),steelFloor:std("#76777a",.4,.2),tread:std("#4a4440",.7),hallGlass:clad.glass(rooms(std("#b8b4a8",.12,.1),"hall",{lit:1,cell:[5,3],wall:[.86,.82,.74],floor:[.72,.69,.62],lamp:[1,.92,.76],power:.42,depth:12}),{sky:"#c8c8c0",up:"#c8c8c0",town:"#7a766c",mirror:.12,pane:[1.25,30],at:[0,0],joint:0,line:"#333"}),drug:shopGlass([2.1,3]),bright:shopGlass([2.6,3],{fill:.9}),jewel:shopGlass([1.7,2.6],{lamp:[1,.84,.6],shelves:0,fill:1,wall:[.72,.62,.5],floor:[.4,.33,.27]}),mezz:clad.glass(rooms(std("#6f7a7c",.15,.1),"office",{lit:.5,cell:[4.2,2.2],hang:[0,0,.12,0],mirror:.06,glass:[.5,.55,.54]}),{sky:"#5a6467",up:"#5a6467",town:"#3b4345",mirror:.25,pane:[2.1,30],at:[0,0],joint:22,line:"#37393a",tilt:.1,bow:.05}),
     slat:std("#6b4a35",.75),mcRed:std("#8d1f22",.6),floor:std("#c9c5ba",.18,.05),floorDark:std("#3a3633",.3),red:std("#6d2226",.95),soft:lamp("#fff3dc",.9),cool:lamp("#f4f7f6",.95),hot:lamp("#fff9ec",1.6),warm:lamp("#ffd694",.8),green:std("#1d6a55",.6),nose:std("#d2b43c",.7),cream:std("#d9cfbd",.85),orange:std("#c96a2c",.6,0,{emissive:"#c96a2c",emissiveIntensity:.25}),teal:paint.wat,brown:std("#4d3d33",.7),inside:std("#2a2725",.85),shutter:clad.metal(std("#a7a7a3",.6,.2),{sky:"#c2c2be",town:"#8c8c88",ribs:{pitch:90,width:60,depth:18,run:"across",behind:.6},matte:.8,vary:.03}),hoard:clad.metal(std("#b5aca1",.7,.05),{sky:"#c3bab0",town:"#a39a8f",panel:[1.22,2.44],at:[21.1,0],joint:5,line:"#7d756c",matte:.9,vary:.04})};
   const stock=(seed,cols,rows,n,back="#f3efe4",cloth)=>{const map=picture(1024,512,(c,w,h)=>{const R=hk.rng(seed);c.fillStyle=back;c.fillRect(0,0,w,h);const H=h/rows;
       for(let j=0;j<rows;j++){let g=c.createLinearGradient(0,j*H,0,(j+1)*H);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#0000002e");c.fillStyle=g;c.fillRect(0,j*H,w,H);let x=2;
@@ -45,7 +45,9 @@ window.StarHouseClose=k=>{
     for(let i=0;i<3;i++)poster(shops,w,.35+i*.72,1+i*.72,2.35,3.05,.03,picture(128,128,abstract([["#3a2118","#7a3b22"],["#e7a14a","#c8472f","#f1d9a0"]],21+i)),.8,"menu");
     flat(shops,m.cream,[[-41.75,14.8],[-39.05,14.8],[-39.05,19.35],[-41.75,19.35]],3.2,false);for(const x of [-41,-39.8])for(const z of [16.4,18])block(shops,m.warm,x-.09,x+.09,3.17,3.2,z-.09,z+.09,"t");}
   // the corner strip west of it, and the round lit sign on its arm (a plain disc: no emblem)
-  G.SW.bar(shops,M.black,0,G.SW.L,0,7.35,0,.03);for(let y=.05;y<7;y+=.14)G.SW.bar(shops,m.slat,.05,G.SW.L-.45,y,y+.095,.03,.1,false,false);
+  G.SW.bar(shops,M.black,0,G.SW.L,0,7.35,0,.03);G.SW.bar(shops,paint.cosme,.05,G.SW.L,3.05,7.1,.03,.12);G.SW.bar(shops,granite,.05,G.SW.L,.03,3.05,.03,.09);
+  letters(shops,G.SW,"@cosme",.35,2.2,3.95,4.45,.12,"#a7c6bf",sans,700,{side:"#275f57",deep:.05});letters(shops,G.SW,"store",.35,1.6,3.4,3.85,.12,"#a7c6bf",sans,700,{side:"#275f57",deep:.05});
+  wall([X0,18.12],[X0,19.36]).pane(shops,m.slat,0,1.24,0,7.4);
   {const c=[-42.95,4.75,20.1],n=22,ring=(x)=>Array.from({length:n},(_,i)=>[x,c[1]+.42*Math.sin(i/n*6.283),c[2]+.42*Math.cos(i/n*6.283)]),y=lamp("#f0c832",.55);face(shops,y,ring(c[0]-.1));face(shops,y,ring(c[0]+.1).reverse());rod(shops,M.black,[c[0]-.1,c[1],c[2]],[c[0]+.1,c[1],c[2]],.44,.44,n);rod(shops,M.black,[c[0],c[1],18.2],[c[0],c[1],19.7],.03);}
 
   // Watsons: black surround, teal border, lit sign, three steps to the open door; a white light box over it
@@ -79,7 +81,7 @@ window.StarHouseClose=k=>{
   flat(shops,m.floor,[[A0+.35,ZB],[A1-.35,ZB],[A1-.35,19.42],[A0+.35,19.42]],F);for(const [a,b] of [[A0,A0+.35],[A1-.35,A1]])flat(shops,m.floorDark,[[a,ZB],[b,ZB],[b,19.42],[a,19.42]],F);
   block(shops,m.floorDark,A0+.5,A1-.5,F,F+.03,17.9,19.3,"u");block(shops,m.red,-18,-14.9,F,F+.03,13.2,17,"u");
   // side walls: the chemist's lit shelves on the left, the money changer on the right
-  const ZL=18.2,CL=Y(2.84),LW=wall([A0,19.35],[A0,ZB]),RW=wall([A1,ZB],[A1,19.35]),L=LW.L,back=z=>z-ZB;   // LW runs inwards, RW outwards
+  const ZL=18.2,CL=Y(2.84),LW=wall([A0+.03,19.35],[A0+.03,ZB]),RW=wall([A1-.03,ZB],[A1-.03,19.35]),L=LW.L,back=z=>z-ZB;   // LW runs inwards, RW outwards
   LW.pane(shops,M.black,0,3.65,F,F+.28);fill(LW,goods.drug,.05,3.6,F+.28,Y(2.28),.02,1.3);for(let i=0;i<=4;i++)LW.bar(shops,M.steel,.05+i*.88,.09+i*.88,F+.28,Y(2.28),.02,.06,true,false);
   LW.bar(shops,paint.man,0,3.65,Y(2.28),Y(2.82),0,.12);letters(shops,LW,"萬寧 mannings",.75,2.75,Y(2.41),Y(2.68),.12,"#fff6ea",hei,700,{glow:.7,plain:true});LW.pane(shops,m.cream,0,3.65,Y(2.82),7.1);
   LW.bar(shops,M.dark,3.65,4.05,F,CL,0,.12);LW.pane(shops,m.cream,4.05,L,F,CL);fill(LW,goods.make,4.3,6.6,F+.1,Y(2.5),.01,.7);fill(LW,goods.wear,7.1,L-.3,F+.1,Y(2.5),.01,.6);
@@ -117,7 +119,7 @@ window.StarHouseClose=k=>{
   // inside
   flat(shops,M.black,[[B0,ZP],[B1,ZP],[B1,19.4],[B0,19.4]],C,false);const disc=(x,z,y,r=.09)=>flat(shops,m.hot,Array.from({length:10},(_,i)=>[x+r*Math.cos(i*.6283),z+r*Math.sin(i*.6283)]),y,false);
   for(let i=0;i<9;i++)for(let j=0;j<6;j++)if(i!==5)disc(B0+.8+i*.95+(j%2)*.3,13.2+j*1.05,C-.012);for(let i=0;i<8;i++)disc(B0+.7+i*1.08,19.68,3.44,.06);
-  const BK=wall([B0,ZP],[B1,ZP]),IL=wall([B0+.35,18.84],[B0+.35,ZP]),IR=wall([B1,ZP],[B1,18.84]);
+  const BK=wall([B0,ZP],[B1,ZP]),IL=wall([B0+.35,18.86],[B0+.35,ZP]),IR=wall([B1,ZP],[B1,18.86]);
   BK.pane(shops,steel,0,BK.L,0,C);IL.pane(shops,steel,0,IL.L,0,C);IR.pane(shops,gold,0,IR.L,0,C);
   poster(shops,BK,.7,2.95,1.6,2.6,.04,picture(384,170,abstract([["#d2256b","#e5488a"],["#f7b6cf","#b3164f"]],16)),.6,"panel");poster(shops,BK,3.25,5.05,1.6,2.6,.04,picture(384,212,(c,w,h)=>{c.fillStyle="#e7a63f";c.fillRect(0,0,w,h);c.strokeStyle="#f7dca0";c.lineWidth=2.5;for(let x=0;x<w;x+=26)for(let y=0;y<h;y+=26){c.beginPath();c.arc(x+13,y+13,12,0,7);c.stroke();}}),.6,"panel");
   const land=17.1;                                                      // the landing, then the stair well behind its green lit rail
@@ -134,9 +136,13 @@ window.StarHouseClose=k=>{
     const c=[-7.9,3,20.2],n=24,ring=d=>Array.from({length:n},(_,i)=>[c[0]+d,c[1]+.4*Math.sin(i/n*6.283),c[2]+.4*Math.cos(i/n*6.283)]),g=lamp("#1f7a4d",.5);face(shops,g,ring(-.09));face(shops,g,ring(.09).reverse());rod(shops,M.black,[c[0]-.09,c[1],c[2]],[c[0]+.09,c[1],c[2]],.42,.42,n);}
   flat(shops,m.floorDark,[[-8.75,ZP],[-7.75,ZP],[-7.75,19.5],[-8.75,19.5]],.05);
   // right half: the floor meets the pavement; the heads of two escalators that go down
-  flat(shops,m.floorDark,[[-7.75,ZP],[B1,ZP],[B1,19.5],[-7.75,19.5]],.05);for(const x of [-6.9,-5.75,-4.6]){for(const [z,y0,y1] of [[16.6,.05,1.0]]){block(shops,M.steel,x-.12,x+.12,.05,.35,13,z,"u");block(shops,paint.red,x-.04,x+.04,.35,.93,13,z-.25);rod(shops,M.black,[x,1,13],[x,1,z-.3],.05,.05,8);rod(shops,M.black,[x,1,z-.3],[x,.72,z],.05,.05,8);rod(shops,M.black,[x,.72,z],[x,.42,z-.15],.05,.05,8);}}
+  flat(shops,m.floorDark,[[-7.75,ZP],[B1,ZP],[B1,17],[-7.75,17]],.05);flat(shops,m.steelFloor,[[-7.75,17],[B1,17],[B1,19.5],[-7.75,19.5]],.05);for(const x of [-6.9,-5.75,-4.6]){for(const [z,y0,y1] of [[16.6,.05,1.0]]){block(shops,M.steel,x-.12,x+.12,.05,.35,13,z,"u");block(shops,m.magenta,x-.04,x+.04,.35,.93,13,z-.25);rod(shops,M.black,[x,1,13],[x,1,z-.3],.05,.05,8);for(let i=0;i<8;i++){const p=j=>[x,.7+.3*Math.cos(j*Math.PI/8),z-.3+.32*Math.sin(j*Math.PI/8)];rod(shops,M.black,p(i),p(i+1),.05,.05,8);}}}
   for(const x of [-6.32,-5.17])block(shops,m.shutter,x-.45,x+.45,.05,.075,13,17.2,"u");
-  {const w=wall([-4.1,17.4],[-4.1,19]);const q=wall([B1-.02,17.2],[B1-.02,18.6]);poster(shops,q,0,1.4,.8,3.1,.02,picture(256,420,abstract([["#3e57a5","#6f86c9","#f0b45c"],["#ffffff","#e9763b","#2b3f82"]],19)),.6,"lightbox");}
+  // the bronze wall: three lit posters in one frame, the mall's name rubbed by many shoulders beside it
+  IR.bar(shops,M.steel,1.3,4.35,1.35,2.75,.02,.16);[[1.36,2.3,51,[["#2f3d3a","#55665f"],["#e6e1d2","#8fa39a"]]],[2.36,3.28,52,[["#c2264f","#e04a72"],["#ffffff","#f7b6c6"]]],[3.34,4.29,53,[["#eebb35","#e2902e"],["#fff3cf","#3d6a4c","#c8472f"]]]].forEach(([a,b,k,c])=>poster(shops,IR,a,b,1.42,2.68,.165,picture(256,340,abstract(c,k)),.5,"lightbox"));
+  letters(shops,IR,"星光廣場",4.75,5.95,1.75,2.05,.012,"#8a3a30",hei,500,{plain:true});letters(shops,IR,"STARHOUSE PLAZA",4.6,6.1,1.48,1.66,.012,"#8a3a30",serif,500,{plain:true});
+  letters(shops,BK,"STARHOUSE PLAZA 星光廣場",.7,2.95,2.85,3.05,.012,"#55534f",serif,500,{plain:true});letters(shops,BK,"STARHOUSE PLAZA 星光廣場",5.6,7.9,2.85,3.05,.012,"#55534f",serif,500,{plain:true});
+  poster(shops,BK,5.5,8,1.55,2.7,.04,picture(512,236,(c,w,h)=>{c.fillStyle="#c98b45";c.fillRect(0,0,w,h);c.fillStyle="#f0d3a0";for(let x=8;x<w;x+=12)for(let y=8;y<h;y+=12){c.beginPath();c.arc(x,y,2.2,0,7);c.fill();}c.fillStyle="#f2a81d";c.beginPath();c.roundRect(w*.27,h*.24,w*.46,h*.52,h*.26);c.fill();}),.5,"panel");
 
   // ---- three small shops, the dark passage, the shuttered bay, the hoarding. Their signs cannot be read, so they stay blank
   bar(granite,B1,-3.6,0,7.1,-.5,.12);
@@ -182,11 +188,12 @@ window.StarHouseClose=k=>{
   // white marble pier, then the medicine shop: blue fascia on two levels, shelves of goods behind glass
   K.pane(shops,marble,19.6,20.7,0,6.7,.02);const c0=20.7,c1=26.6;
   K.bar(shops,paint.blue,c0,c0+.3,0,2.95,-.3,.1);K.bar(shops,paint.blue,c1-.3,c1,0,2.95,-.3,.1);K.bar(shops,paint.blue,c0-.2,c1+.1,3,4.62,0,.95);K.bar(shops,paint.blue,c0+.1,c1-.1,2.52,3,-.1,.3);K.pane(shops,M.black,c0+.3,c1-.3,0,.18,.02);
-  fill(K,goods.drug,c0+2.3,c1-.3,.18,2.52,-.05,1.3);fill(K,goods.make,c0+.3,c0+2.3,.18,2.52,-.9,.6);for(const t of [c0+2.33,c0+3.4,c0+4.5,c1-.33])K.bar(shops,m.cool,t-.025,t+.025,.18,2.52,-.05,-.01,false,false);K.side(shops,m.cream,c0+2.3,0,2.52,-.9,-.05,-1);K.side(shops,m.cream,c0+.3,0,2.52,-.9,0,1);K.level(shops,m.floor,c0+.3,c0+2.3,.18,-.9,.02);K.level(shops,m.soft,c0+.3,c0+2.3,2.52,-.9,0,false);
+  fill(K,goods.drug,c0+2.3,c1-.3,.18,2.52,-.05,1.3);fill(K,goods.make,c0+.3,c0+2.3,.18,2.52,-.9,.6);for(const t of [c0+2.33,c0+3.4,c0+4.5,c1-.33])K.bar(shops,m.cool,t-.025,t+.025,.18,2.52,-.05,-.01,false,false);K.side(shops,m.cream,c0+2.3,0,2.52,-.9,-.05,-1);K.side(shops,m.cream,c0+.33,0,2.52,-.9,.1,1);K.level(shops,m.floor,c0+.3,c0+2.3,.18,-.9,.02);K.level(shops,m.soft,c0+.3,c0+2.3,2.52,-.9,0,false);
   letters(shops,K,"龍華藥妝",c0+2.2,c0+5.4,3.62,4.4,.95,"#f7f7f4",song,700,{side:"#a8a8a4",deep:.07});K.bar(shops,paint.red,c0+2.2,c0+5.4,3.22,3.45,.95,.99);letters(shops,K,"LUNG WAH COSMETIC & MEDICINE SHOP",c0+2.3,c0+5.3,3.27,3.4,.992,"#ffffff",sans,700,{plain:true});
   letters(shops,K,"藥",c0+.85,c0+1.65,3.5,4.2,.95,"#c1272d",hei,700,{side:"#7d161a",deep:.06});{const n=30,R=.62,mk=paint.red;for(let i=0;i<n;i++){const f=e=>[c0+1.25+R*Math.cos(e),3.85+R*Math.sin(e)],h=e=>[c0+1.25+(R-.07)*Math.cos(e),3.85+(R-.07)*Math.sin(e)],u=i/n*6.283,v=(i+1)/n*6.283;face(shops,mk,[K.at(...h(u),1),K.at(...f(u),1),K.at(...f(v),1),K.at(...h(v),1)]);}}
   letters(shops,K,"政府註冊",c0+.4,c0+2.5,2.6,2.92,.302,"#ffffff",hei,700,{plain:true});letters(shops,K,"免稅正貨",c0+3.2,c0+5.3,2.6,2.92,.302,"#ffffff",hei,700,{plain:true});for(const [u,v,y0,y1] of [[2.78,2.92,2.58,2.94],[2.67,3.03,2.69,2.83]])K.pane(shops,paint.red,c0+u,c0+v,y0,y1,.303);
   for(let i=0;i<6;i++)disc(43.95,5.75-c0-.5-i*.95,2.99,.08);
+  K.pane(shops,M.wall,26.55,26.95,0,6.75);      // the corner
   K.punch(shops,M.wall,20.7,26.95,4.6,6.7,[],.1);K.bar(shops,M.dark,20.2,26.7,4.75,6.6,.02,.3);poster(shops,K,20.3,26.6,4.82,6.53,.305,picture(700,190,abstract([["#e8c3bd","#f3e2da","#d59c98"],["#ffffff","#c9807f","#f6d9cc"]],44)),.15,"poster");
 
   // ---- Ocean Terminal side, below its canopy: no close photograph of 2020; grey blocks, a black band, dark windows (2013, 2022)

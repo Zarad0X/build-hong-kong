@@ -52,7 +52,7 @@ window.buildRosewood=detail=>{
   const stone=(color,size,joint,more={})=>clad.tile(std(color,.8),{color,grout:"#8d877d",size,joint,bond:.5,vary:.05,gloss:.03,relief:far?0:.4,...more});
   const M={
     rib:clad.tile(std("#c8bfb2",.7),{color:"#c8bfb2",grout:"#8f897f",size:[1300,1710],joint:far?0:12,bond:0,vary:.05,gloss:.05}),
-    glassE:pane("#1b1c20","#a3a5ab","#7f8691","#33333a",.5,E_,"hotel"),glassS:pane("#161b21","#7f94a8","#55708c","#23282e",.5,S_,"hotel"),
+    glassE:pane("#171b23","#98a2b3","#71829b","#2d313b",.5,E_,"hotel"),glassS:pane("#161b21","#7f94a8","#55708c","#23282e",.5,S_,"hotel"),
     glassW:pane("#14191d","#6f8798","#4a6a86","#24292c",.45,W_,"hotel"),glassN:pane("#181c24","#94a3b7","#738aa7","#2b303a",.52,N_,"hotel"),
     glassP:pane("#101215","#626a75","#434c57","#1b1d21",.32,E_,"hotel"),teal:pane("#40585d","#8fa6ac","#6f8d99","#46585c",.32,S_),
     spand:pane("#2b2c31","#96989f","#767c87","#3b3b42",.42,E_),
@@ -63,7 +63,7 @@ window.buildRosewood=detail=>{
     stone:stone("#c9c1b5",[1500,900],far?0:10),cream:stone("#d0c8bb",[1500,900],far?0:8),slate:clad.tile(std("#858378",.9),{color:"#858378",grout:"#3b3f44",size:[620,300],joint:far?0:12,bond:.5,vary:.16,gloss:.02,relief:far?0:1}),hedge:std("#4e5a2c",1),pave:std("#4d4c4b",.95),deck:std("#8d8b85",.95),green:std("#4c5a30",1),canopy:metal("#3a3b3e","#595b5f","#2a2b2d"),
     shop:std("#4a3b28",.4,0,{emissive:"#c98d48",emissiveIntensity:.18}),bronze:std("#8a6a35",.35,.6),lamp:std("#f3dcae",.5,0,{emissive:"#ffd08a",emissiveIntensity:.5})
   };
-  if(!far)for(const [k,...a] of [["E","#1b1c20","#a3a5ab","#7f8691","#33333a",.5,E_],["S","#161b21","#7f94a8","#55708c","#23282e",.5,S_],["W","#14191d","#6f8798","#4a6a86","#24292c",.45,W_],["N","#181c24","#8796aa","#667f9d","#2b303a",.52,N_]])M["office"+k]=pane(...a,"office");
+  if(!far)for(const [k,...a] of [["E","#171b23","#98a2b3","#71829b","#2d313b",.5,E_],["S","#161b21","#7f94a8","#55708c","#23282e",.5,S_],["W","#14191d","#6f8798","#4a6a86","#24292c",.45,W_],["N","#181c24","#8796aa","#667f9d","#2b303a",.52,N_]])M["office"+k]=pane(...a,"office");
   const TILT={S:[M.glassS,.36,M.officeS??M.glassS],W:[M.glassW,.36,M.officeW??M.glassW],E:[M.glassE,.02,M.officeE??M.glassE],N:[M.glassN,.03,M.officeN??M.glassN]};
 
   // ---- storeys. Every bay is a tall window two storeys high under a black louvred slot; these are the tops of the slots.
@@ -178,9 +178,9 @@ window.buildRosewood=detail=>{
   const back=(w,y0,y1,D)=>{w.lid(podium,M.stone,0,w.L,y1,-D,0);};
   const L1=frame([37.15,10.3],[37.15,-13.35],0,15.9,[[3,3.8,0,14.8],[8.7,3.8,0,14.8],[14.3,3.8,0,14.8],[19.9,3.8,0,14.8]],{floors:[],open:true,depth:1.1});
   frame([33.9,10.3],[37.15,10.3],0,15.9);frame([37.15,-13.35],[35.7,-13.35],0,15.9);
-  frame([35.7,-.6],[35.7,-18.85],15.9,26.6,[[3.7,3.8,15.9,25.7],[9.2,3.8,15.9,25.7],[14.6,3.8,15.9,25.7]]);frame([35.7,-13.35],[35.7,-18.85],0,15.9,[[2,3.7,0,15.89]],{floors:[11.4]});
+  frame([35.7,-.6],[35.7,-13.35],15.9,26.6,[[3.7,3.8,15.9,25.7],[9.2,3.8,15.9,25.7]]);frame([35.7,-13.35],[35.7,-18.85],0,26.6,[[2,3.7,0,25.7]]);
   frame([34.2,-.6],[35.7,-.6],15.9,26.6);frame([35.7,-18.85],[34.2,-18.85],0,26.6);
-  frame([34.2,5.3],[34.2,-24.25],15.9,31.6,[[4.3,3.8,16.4,30.2],[9.8,3.8,26.7,30.2],[15.1,3.8,26.7,30.2],[20.5,3.8,26.7,30.2],[25.8,3.8,16.8,30.2]]);frame([34.2,-18.85],[34.2,-24.25],0,15.9,[[1.95,3.6,0,15.89]],{floors:[11.4]});
+  frame([34.2,5.3],[34.2,-18.85],15.9,31.6,[[4.3,3.8,16.4,30.2],[9.8,3.8,26.7,30.2],[15.1,3.8,26.7,30.2],[20.5,3.8,26.7,30.2]]);frame([34.2,-18.85],[34.2,-24.25],0,31.6,[[1.95,3.6,0,30.2]]);
   frame([26.4,5.3],[34.2,5.3],15.9,31.6,[[3.7,3.8,16.6,30.2]]);frame([34.2,-24.25],[32.5,-24.25],0,31.6);
   frame([32.5,-24.25],[32.5,-29.65],0,32,[[2.6,3.8,6.2,30.7]]);frame([32.5,-29.65],[29,-29.65],0,32);
   frame([29,-29.65],[29,-40.5],0,32.7,[[2.9,3.8,6.2,31.2],[8.2,3.8,6.2,31.2]]);frame([29,-40.5],[23.9,-40.5],0,32.7);
@@ -193,7 +193,10 @@ window.buildRosewood=detail=>{
   for(const [x0,x1,z0,z1] of [[27,33,-22,-8],[20,28,-39.5,-33],[4,17,-37,-32.5]])block(podium,M.green,x0,x1,31.2,32.6,z0,z1,"u");
   // the drive climbs behind the open bays of the lowest frame, from the street to the court
   {const w=wall([26.2,10.3],[26.2,-22]);w.pane(podium,M.stone,0,w.L,0,14.9);const n=wall([26.2,-22],[35.6,-13.3]);n.pane(podium,M.post,0,n.L,0,14.9);const e=wall([35.5,-13.3],[37.1,-13.3]);e.pane(podium,M.stone,0,e.L,0,14.9);flat(podium,M.canopy,[[26.2,10.3],[36.05,10.3],[36.05,-13.3],[35.6,-13.3],[26.2,-22]],14.85,false);
-    if(far)flat(podium,M.pave,[[26.2,10.3],[37.1,10.3],[37.1,-13.3],[35.6,-13.3],[26.2,-22]],[6.4,6.4,3.2,3.2,2]);const h=wall([37.3,10.3],[37.3,-13.35]);h.bar(podium,M.green,0,h.L,0,2.2,-.9,-.5);
+    if(far)flat(podium,M.pave,[[26.2,10.3],[37.1,10.3],[37.1,-13.3],[35.6,-13.3],[26.2,-22]],[6.4,6.4,3.2,3.2,2]);
+    // the top of each open bay is dark: a band of louvres, and the drive's beam behind it
+    for(const t of [3,8.7,14.3,19.9])L1.pane(podium,M.slot,t-1.9,t+1.9,13.72,14.8,-.4);
+    if(far){const h=wall([37.3,10.3],[37.3,-13.35]);h.bar(podium,M.green,0,h.L,0,2.2,-.9,-.5);}
     if(far)for(const z of [7.3,1.6,-4,-9.6,-15.2,-20.6,-26.7,-32.4,-37.8])block(podium,M.green,37.5,38.9,0,11.2,z-1,z+1,"u");}
   // the harbour front: five bays of stone under the south tier
   frame([-16.4,32.6],[13.5,32.6],16.9,33.3,[[3.25,3.9,17,31.4],[8.75,3.9,17,31.4],[14.25,3.9,17,31.4],[19.75,3.9,17,31.4],[25.25,3.9,17,31.4]],{floors:[25.6,20.9]});
@@ -223,16 +226,16 @@ window.buildRosewood=detail=>{
     w.pane(court,M.slot,0,w.L,h-3.2,h-1.8,.1);w.bar(court,M.canopy,0,w.L,h-3.5,h-3.2,-1.7,.5,false);
     w.pane(court,M.cream,0,w.L,h+.0,h+1.1,-.36);
     // under it, five bays: a stone pier, a dark opening over a sill, a length of wall set back
-    if(i<6){const D=i?-2.3:-1.7,H=h-3.5;if(i){const a=1.2,b=w.L-3.2,t=H-.3,s=.9;for(const q of [[0,a,0,H],[b,w.L,0,H],[a,b,0,s],[a,b,t,H]])w.pane(court,M.slate,...q,D);
-        w.pane(court,M.slot,a,b,s,t,D-.6);w.side(court,M.slate,a,s,t,D-.6,D,true);w.side(court,M.slate,b,s,t,D-.6,D);w.lid(court,M.cream,a,b,s,D-.6,D+.12);w.lid(court,M.slate,a,b,t,D-.6,D,false);w.pane(court,M.cream,a,b,s-.16,s,D+.12);
+    if(i<6){const D=i?-2.3:-1.7,H=h-3.5;if(i){const a=.85,b=w.L-.85,t=H-.12,s=.3;for(const q of [[0,a,0,H],[b,w.L,0,H],[a,b,0,s],[a,b,t,H]])w.pane(court,M.slate,...q,D);
+        w.pane(court,M.slot,a,b,s,t,D-.6);w.side(court,M.slate,a,s,t,D-.6,D,true);w.side(court,M.slate,b,s,t,D-.6,D);w.lid(court,M.slate,a,b,s,D-.6,D);w.lid(court,M.slate,a,b,t,D-.6,D,false);if(!far)for(let n=Math.max(2,Math.round((b-a)/1.6)),j=0;j<=n;j++){const x=a+.04+(b-a-.08)*j/n;w.bar(court,M.post,x-.04,x+.04,s,t,D-.6,D-.5,true,false);}
         w.lid(court,M.canopy,0,w.L,H,D,-1.7,false);}else w.pane(court,M.slate,0,w.L,0,H,D);}
     if(i>0){const a=i<6?.35:.3;w.bar(court,M.cream,-a,a,i<6?h-3.6:h+.95,h+1.5,-.4,i<6?.62:.3);const [x,,z]=w.at(0,0,.1);if(far)block(court,M.lamp,x-.35,x+.35,h+1.7,h+2.9,z-.35,z+.35,"u");
-      if(i>4)w.bar(court,M.slate,-1.1,1.1,0,h-3.5,-1.9,-.1);else w.bar(court,M.slate,-.6,.6,0,h-3.5,-2.3,-1);}
+      if(i>4)w.bar(court,M.slate,-1.1,1.1,0,h-3.5,-1.9,-.1);else w.bar(court,M.slate,-.85,.85,0,h-3.5,-2.3,-.6);}
     if(i>5&&far)w.pane(court,M.shop,0,w.L,0,h-3.5,-1.7);});
   // porch: a pale slab with planting on it, a dark metal soffit, stone piers
   const PORCH=[[-16.4,42.7],[13.1,42.7],[13.9,32.6],[13.9,28.7],[-16.4,28.7]];
   flat(court,M.canopy,PORCH,14.7,false);flat(court,M.deck,PORCH,16.4);for(const i of [0,1,2]){const w=wall(PORCH[i],PORCH[i+1]);w.pane(court,M.stone,0,w.L,14.7,16.5);w.bar(court,M.green,.3,w.L-.3,16.4,17.1,-1.6,-.5,false);}
-  for(let x=-14.6;x<14;x+=5.5)block(court,M.stone,x-.8,x+.8,Y,14.7,29.3,30.9,"tu");
+  if(far)for(let x=-14.6;x<14;x+=5.5)block(court,M.stone,x-.8,x+.8,Y,14.7,29.3,30.9,"tu");
   {const w=wall([-16.4,28.72],[25.2,28.72]);w.pane(court,M.strip,0,35,Y,14.7);}
   for(const [p,q,y0,y1] of [[[18.6,28.7],[18.6,21.8],Y,14.8],[[18.6,21.8],[25,21.8],Y,14.8],[[25,21.8],[25,5],Y,14.8],[[25,5.4],[25,-25.2],31,34.7],[[25,5],[26.2,5],6,14.8]]){const w=wall(p,q);w.pane(court,M.post,0,w.L,y0,y1);}
   for(const pts of [rect(18.6,25.4,4.5,21.9),rect(13.3,18.7,21.9,28.7)])flat(court,M.canopy,pts,14.72,false);

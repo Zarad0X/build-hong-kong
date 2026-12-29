@@ -91,16 +91,16 @@ window.buildSheraton=detail=>{
     stone:veined(clad.tile(std("#c7c0b2",.85),{color:"#c7c0b2",grout:"#5b554b",size:[942.5,985],joint:far?30:18,bond:0,vary:.11,gloss:.03,uv:true}),"stone",330.,.13,1.),
     foot:veined(clad.tile(std("#a69e90",.85),{color:"#a69e90",grout:"#716a60",size:[942.5,985],joint:9,bond:0,vary:.10,gloss:.04,uv:true}),"foot",150.,.24,0.),
     coping:std("#d0cac1",.85),lip:metal("#8f887b"),lampbox:metal("#73757a"),slot:std("#2b2b2c",.8),
-    fin:std("#e4dfd6",.55,.1),finside:std("#dcd5c8",.55,.1),brown:std("#8d6840",.85),umber:std("#6b4d38",.85),
+    fin:std("#e4dfd6",.55,.1),finside:std("#dcd5c8",.55,.1),brown:std("#83705a",.85),umber:std("#6b4d38",.85),
     louvre:clad.metal(std("#77756c",.6,.25),{sky:"#99978d",town:"#5d5b54",ribs:{pitch:150,width:75,depth:80,run:"across",behind:.2},matte:.6,vary:.02,roofs:40,uv:true}),
     slats:clad.metal(std("#3a3a3c",.6,.3),{sky:"#55585a",town:"#29292b",ribs:{pitch:190,width:80,depth:90,run:"across",behind:.12},matte:.5,vary:.02,roofs:40,uv:true}),
     // Expanded metal on the two corners: slanting strands that catch the light over a dark gap; by night lamps behind it glow gold.
-    mesh:over(clad.metal(std("#aeaba3",.55,.3),{sky:"#dbd9d2",town:"#b9b6ae",panel:[1.05,3.2],joint:0,matte:.6,vary:.03,roofs:40,uv:true}),"mesh",`
+    mesh:over(clad.metal(std("#aeaba3",.55,.3),{sky:"#e6dfd0",town:"#c4bcab",panel:[1.05,3.2],joint:0,matte:.6,vary:.03,roofs:40,uv:true}),"mesh",`
       vec2 q=vUv/vec2(.155,.085);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float px=max(fwidth(vUv.x),fwidth(vUv.y)),e=f.x*.9+f.y,w=clamp(px*7.,.03,.9);
       float hole=(1.-smoothstep(.30-w*.4,.30+w,e))*(1.-.45*smoothstep(.03,.10,px)),lip=smoothstep(.25,.5,fract(q.y))*(1.-smoothstep(.03,.12,px));
       // the sheets are bent in upright waves; close by one looks through the gaps at the frame and the stone behind
-      float wv=vUv.x/1.05,s_=.5+.5*sin(wv*6.2832),ed_=1.-smoothstep(.0,.03+px,abs(fract(wv)-.5));if(px<.014&&hole>.62&&cDay>.5)discard;
-      outgoingLight*=(1.-.36*hole)*(.93+.20*lip)*(.86+.22*s_)*(1.+.14*ed_);float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.70,.24)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
+      float wv=vUv.x/1.05,s_=.5+.5*sin(wv*6.2832),ed_=1.-smoothstep(.012,.035+px,abs(fract(wv)-.5));if(px<.014&&hole>.62&&cDay>.5)discard;
+      outgoingLight*=(1.-.50*hole)*(.95+.24*lip)*(.93+.12*s_)*(1.+.34*ed_);float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.70,.24)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
     shop:std(far?"#8e7c5c":"#d8bf90",.7,0,{emissive:"#c79a5a",emissiveIntensity:far?.28:.12}),pale:std("#dfe3e4",.6,0,{emissive:"#ffffff",emissiveIntensity:.10}),blue:std("#1c3a94",.5,0,{emissive:"#1c3a94",emissiveIntensity:.15}),
     fascia:std("#171717",.45,.2),band:metal("#6b6962"),canopy:clad.glass(std("#6c7a70",.15,.05,{transparent:true,opacity:.72,side:T.DoubleSide,depthWrite:false}),{...view,mirror:.25,pane:[.9425,3],joint:far?30:14,line:"#58655c"}),
     arm:metal("#85847b"),deck:std("#a19c91",.95),coat:std("#c9c8c2",.9),pave:std("#c3b9a4",.9),grey:std("#8c8f8c",.85),plant:std("#b9bbb6",.75,.1),lawn:std("#56683c",.95),water:std("#43aedb",.08,.05),deep:std("#2487c6",.08,.05),concrete:std("#a49d92",.92),party:std("#d8cfc6",.88)
@@ -153,7 +153,7 @@ window.buildSheraton=detail=>{
     const F=plan(tower,13.8,19.6,13.8,NZ),piers=range(10,i=>[i===0?.12:i===9?F.L-.12:.04+P*i,i%9?.18:.12]);
     crate(F,piers,{side:-1,from:-1,ends:[0,0]});const y0=HEAD+.2,y1=55.3,a=piers[2][0]+.18,b=piers[7][0]-.18;
     solid(F,0,a,HEAD+.14,y1);solid(F,b,F.L,HEAD+.14,y1);solid(F,a,b,HEAD+.14,y0);F.flat(M.white,a,b,y0,0,-D);F.flat(M.shade,a,b,y1,-D,0);F.side(M.white,[a,0],[a,-D],y0,y1);F.side(M.white,[b,-D],[b,0],y0,y1);
-    for(let i=2;i<7;i++){const l=piers[i][0]+.18,r=piers[i+1][0]-.18;if(i>2)F.box(M.white,l-.36,l,y0,y1,-D,0,"btu");light(F,l,r,y0,y1,-1,-D,M.ribbon);}
+    for(let i=2;i<7;i++){const l=piers[i][0]+.18,r=piers[i+1][0]-.18;if(i>2)F.box(M.white,l-.36,l,y0,y1,-D,0,"btu");light(F,l,r,y0,y1,-1);}
     crown(F,0,F.L,y1);
     // the back of the spine, nine bays to the inner court (2016)
     const E=plan(tower,SX,NZ,SX,19.6);crate(E,range(10,i=>[i===0?.12:i===9?E.L-.12:.04+P*i,i%9?.18:.12]),{side:1,from:-1,ends:[0,0]});crown(E,0,E.L);
@@ -167,7 +167,7 @@ window.buildSheraton=detail=>{
     ribbon(W,.5,1.95,1);solid(W,0,.5,HEAD+.14,55.15);solid(W,L-.35,L,HEAD+.14,55.15);solid(W,9.8,10.2,HEAD+.14,55.15);ribbon(W,10.2,L-.35,5);crown(W,0,L,55.15,TOP,.1);belt(W,9.8,L+.12);
     // two shafts between three piers, open to the street, brown inside
     for(const [a,b] of [[2.0,3.3],[5.15,6.45],[8.3,9.8]])W.box(M.white,a,b,15.55,57.6,-.02,.16,"b");
-    for(const [a,b] of [[3.3,5.15],[6.45,8.3]]){W.plane(M.shaft,a,b,15.6,54.6,-.62);W.side(M.shaft,[a,-.02],[a,-.62],15.6,54.6);W.side(M.shaft,[b,-.62],[b,-.02],15.6,54.6);solid(W,a,b,54.6,57.6);}
+    for(const [a,b] of [[3.3,5.15],[6.45,8.3]]){W.plane(M.shaft,a,b,15.6,54.6,-.62);W.side(M.shaft,[a,-.02],[a,-.62],15.6,54.6);W.side(M.shaft,[b,-.62],[b,-.02],15.6,54.6);solid(W,a,b,54.6,57.6);W.flat(M.shaft,a,b,54.6,-.62,.16);}
     // the hood over them: a white shell .18 m thick with round corners, its lower edge dipping at both sides, dark inside
     const N=far?3:12,rc=1.0,low=t=>54-1.05*(1-Math.sqrt(Math.max(0,1-t*t))),shell=(a,b,w1,r)=>[[a,.14,1],...range(N+1,i=>{const t=i/N*Math.PI/2;return [a+r*(1-Math.cos(t)),w1-r*(1-Math.sin(t)),1-Math.sin(t)];}),...range(N+1,i=>{const t=(1-i/N)*Math.PI/2;return [b-r*(1-Math.cos(t)),w1-r*(1-Math.sin(t)),1-Math.sin(t)];}),[b,.14,1]];
     const q=shell(2.55,8.55,1.55,rc),qi=shell(2.73,8.37,1.37,rc-.18);

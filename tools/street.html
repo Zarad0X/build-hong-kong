@@ -53,13 +53,14 @@ window.done=(async()=>{
   if(shore.length){const z=Math.max(...shore.map(p=>p[1]))/10;beyond("#3d5f66",-1.6,seaSouth?z+far/2-60:z-far/2,-99);if(seaSouth)beyond("#a5a49d",-1.5,z-far/2-60,-98);}
   // Landmarks a camera stands near come in their close form, the rest of the area in the distant one.
   const stood=[],spots=names.map(n=>SPEC.views[n]).flatMap(v=>[v.eye,v.to]),[west,north,east,south]=street.box;
+  // What their glass mirrors is worked out in their own axes, as on the map (src/app.js, toLocal).
   for(const l of HK_LANDMARKS){
     const x=(l.coordinates[0]-street.coordinates[0])*K,z=(street.coordinates[1]-l.coordinates[1])*111195;
     if(x<west-60||x>east+60||z<north-60||z>south+60)continue;
     const near=spots.some(p=>Math.hypot(p[0]-x,p[2]-z)<(l.breadth??40)/2+70);
     try{
       await HK_LOADER.load(l.id,near?"close":"map");const m=buildHongKongLandmark(l.id,near?"mapExterior":"map");
-      m.position.set(x,0,z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);stood.push(m);m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
+      m.position.set(x,0,z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);stood.push(m);m.updateMatrixWorld(true);m.userData.facade?.view?.toLocal.copy(m.matrixWorld).invert();m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
     }catch(error){failed.push(l.id+": "+error.message);}
     dirty=2;
   }

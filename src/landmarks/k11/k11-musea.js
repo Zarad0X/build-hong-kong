@@ -75,13 +75,15 @@ window.buildK11=detail=>{
     c.lineWidth=7;o(64,64,44,8,.3927);o(64,64,20,4,0);for(const x of [0,128])for(const y of [0,128])o(x,y,30,4,0);c.beginPath();for(const [p,q,u,v] of [[64,0,64,22],[64,106,64,128],[0,64,22,64],[106,64,128,64]]){c.moveTo(p,q);c.lineTo(u,v);}c.stroke();});t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/.62,1/.62);t.anisotropy=8;return t;};
   // four pictures of our own for the places where advertisements change
   const art=hk.canvas(512,512,(c,w)=>{const r=hk.rng(5),S=256,Q=[["#cfd8cf","#3f6f63","#8fb3a4"],["#e6e0d2","#b0503a","#d9a441"],["#43407c","#8d8bd0","#e2b84f"],["#2b2f36","#5d7f8c","#c9b48c"]];Q.forEach((q,i)=>{const X=i%2*S,Y=(i>>1)*S;c.save();c.beginPath();c.rect(X,Y,S,S);c.clip();c.fillStyle=q[0];c.fillRect(X,Y,S,S);for(let n=0;n<26;n++){c.fillStyle=q[1+(n&1)];c.globalAlpha=.35+r()*.5;c.beginPath();const x=X+r()*S,y=Y+r()*S,k=12+r()*46;if(i%2)c.arc(x,y,k*.6,0,6.3);else c.ellipse(x,y,k,k*.35,r()*3,0,6.3);c.fill();}c.restore();});});art.colorSpace=T.SRGBColorSpace;
+  // white marble with thin grey veins, lit from behind
+  const marble=hk.canvas(256,256,(c,w)=>{const r=hk.rng(21);c.fillStyle="#eceae5";c.fillRect(0,0,w,w);for(let i=0;i<26;i++){let x=r()*w,y=r()*w;c.strokeStyle=`rgba(120,120,122,${.08+r()*.3})`;c.lineWidth=.6+r()*1.8;c.beginPath();c.moveTo(x,y);for(let j=0;j<7;j++)c.lineTo(x+=(r()-.35)*34,y+=(r()-.4)*46);c.stroke();}});marble.colorSpace=T.SRGBColorSpace;marble.wrapS=marble.wrapT=T.RepeatWrapping;marble.repeat.set(.37,.31);
   const M={
     stone:stone("#dccbb4"),pier:stone("#d2c3ae",{size:[2000,620]}),dim:stone("#8f857a",{size:[2000,620]}),
     fins:clad.metal(std("#75675a",.55,.3),{sky:"#a48f7a",town:"#75665a",matte:.6,vary:.05,panel:[1.65,9],joint:0,line:"#17181a",uv:true,ribs:{pitch:120,width:62,depth:50,run:"across",behind:.42}}),
     bronze:metal("#a2968a","#b7a998","#83766a"),dark:metal("#2b2a2b","#46474a","#1c1c1e"),soffit:metal("#7d756c","#a59c90","#6a625a",{panel:[1.5,3]}),
-    glass:pane("#1c2125","#8799a8","#566878","#2d3236",.42,STREET,"office",{cell:[6,4.6],lit:.25,hang:[.05,.1,.2,0]}),
-    dusk:pane("#1a1e21","#687a84","#465760","#23272a",.36,{},"shop",{cell:[5,4.4],lit:.8,power:.35,wall:[.6,.53,.43]}),
-    show:far?std("#a79d8d",.6,0,{emissive:"#ffdcae",emissiveIntensity:.12}):pane("#5a5c5e","#77848b","#4e5a60","#33363a",.12,{pane:[2.4,3.4]},"shop",{cell:[4.6,3.8],lit:1,power:.7,wall:[.75,.68,.58]}),
+    glass:pane("#1c2125","#8799a8","#566878","#2d3236",.42,STREET,"hall",{cell:[6,4.6],depth:9,lit:.3,power:.22,wall:[.4,.38,.36],floor:[.3,.28,.26],lamp:[1,.86,.66]}),
+    dusk:pane("#1a1e21","#687a84","#465760","#23272a",.36,{},"hall",{cell:[5,4.4],depth:8,lit:.45,power:.24,wall:[.42,.37,.31],floor:[.3,.26,.22],lamp:[1,.84,.6]}),
+    show:far?std("#a79d8d",.6,0,{emissive:"#ffdcae",emissiveIntensity:.12}):clad.glass(std("#c2cccc",.1,.1,{transparent:true,opacity:.16,depthWrite:false}),{sky:"#c9d6da",up:"#7d8d92",town:"#5d686b",mirror:.3,pane:[2.4,4.6],at:[0,0],joint:12,line:"#2c2d2e",tilt:.15,bow:.05,uv:true}),
     suite:pane("#2c3238","#a3afba","#75808a","#4a5259",.42,{pane:[1.35,3.1],joint:80,line:"#8e8a85"},"hotel",{cell:[5.6,3.5],lit:.08,lamp:[1,.76,.46],hang:[.4,.3,.05,.15]}),
     sign:pane("#20302e","#6c8680","#48605b","#1f2b29",.34,{pane:[1.45,4.4],joint:30,line:"#101b19"}),signPale:pane("#7f9594","#c3d0cf","#94a9aa","#66797a",.36,{pane:[1.7,4.2],joint:30}),
     rail:clad.glass(std("#a9bcbd",.1,.1,{transparent:true,opacity:.34,depthWrite:false}),{sky:"#dbe5e6",up:"#aebfc3",town:"#8e9c9d",mirror:.4,pane:[1.6,2],at:[0,0],joint:12,line:"#5b6668",tilt:.2,bow:.05,uv:true}),
@@ -89,7 +91,8 @@ window.buildK11=detail=>{
     green:std("#93a45c",1,0,{map:leafy}),leaf:std("#ffffff",1,0,{map:leafy,vertexColors:true}),deck:clad.tile(std("#9b9184",.95),{color:"#9b9184",grout:"#716a61",size:[1200,600],joint:far?0:8,bond:.5,vary:.05,gloss:.02,uv:true}),wood:std("#6f5a48",.9),turf:std("#ffffff",1,0,{map:lawn}),sedum:std("#b9c178",1,0,{map:leafy}),mech:std("#3d3f41",.9),pool:std("#2fb2b8",.25),
     foldLit:std("#d2c8ba",.45,.25,{emissive:"#d9cdb9",emissiveIntensity:far?.12:.24}),foldDim:std("#77716a",.4,.4,{emissive:"#8d867c",emissiveIntensity:.2}),fold:clad.metal(std("#8b8680",.3,.5,{emissive:"#b1aaa0",emissiveIntensity:.27}),{sky:"#dedcd7",town:"#7b756d",matte:.3,vary:.1,panel:[3,3],joint:0,line:"#17181a"}),timber:clad.metal(std("#8c7a69",.6,.15,{emissive:"#8c7a69",emissiveIntensity:.12}),{sky:"#ab9a84",town:"#77685a",matte:.75,vary:.12,panel:[.3,2.6],joint:9,line:"#2a221c",uv:true}),slot:metal("#1a1b1d","#2f3134","#111214"),deep:pane("#15191d","#56626e","#3a4550","#1d2125",.32,{pane:[1.1,4]},"hotel",{cell:[3.7,4.4],lit:.1,hang:[.3,.3,0,.3]}),
     goldGlass:pane("#a99a7c","#ddd3bd","#b9ab8f","#8a7b60",.22,{pane:[1.95,2.2],joint:60,line:"#6b5d45"}),
-    black:clad.metal(std("#1f1f21",.3,.3),{sky:"#4b4f54",town:"#19191b",matte:.35,vary:.03,panel:[1.6,3.4],joint:8,line:"#0b0b0c",uv:true}),gold:metal("#9a8a6c","#bfae8f","#6f6047",{panel:[2.2,4.6],joint:30,line:"#4b3f2c"}),gucci:pane("#6d9484","#b9c9c2","#8aa399","#5c786d",.3,{pane:[2.05,4.4],joint:70,line:"#4f5a54"},"shop",{cell:[4.1,5.6],depth:4,lit:1,power:.34,shelves:.35,wall:[.5,.66,.58],floor:[.4,.45,.4],mirror:.1}),
+    black:clad.metal(std("#1f1f21",.3,.3),{sky:"#4b4f54",town:"#19191b",matte:.35,vary:.03,panel:[1.6,3.4],joint:8,line:"#0b0b0c",uv:true}),gold:metal("#9a8a6c","#bfae8f","#6f6047",{panel:[2.2,4.6],joint:30,line:"#4b3f2c"}),gucci:pane("#4a7a69","#9dbdb0","#6a9484","#3c5f52",.32,{pane:[2.05,2.75],joint:0,tilt:.3,bow:.1}),
+    marble:std("#ffffff",.35,0,{map:marble,emissive:"#ffffff",emissiveMap:marble,emissiveIntensity:.14}),jade:std("#3d5a4d",.45,.3),
     lattice:std("#ffffff",.6,.3,{map:weave(false),emissive:"#ffffff",emissiveMap:weave(true),emissiveIntensity:.02}),lit:std("#efe9dc",.6,0,{emissive:"#fff0d8",emissiveIntensity:.18}),stud:std("#8a6f50",.45,.45,{emissive:"#fff1d6",emissiveIntensity:.03}),ads:std("#ffffff",.5,0,{map:art,emissive:"#ffffff",emissiveMap:art,emissiveIntensity:.12}),
     pave:clad.tile(std("#85776a",.95),{color:"#85776a",grout:"#5e5246",size:[1200,220],joint:far?0:7,bond:.5,vary:.12,gloss:.03,uv:true}),lawnEdge:std("#d3cbbf",.85)
   };
@@ -130,6 +133,10 @@ window.buildK11=detail=>{
     const hem=y0+(y1-y0)*(TUBE+.03);bar(mall,M.bronze,l,y0-.1,y0+sill,-1,.55);bar(mall,M.bronze,l,y1-.32,y1+.2,-1.2,.62);if(far)skin(mall,M.dark,l,y0,y1,-.02);else{skin(mall,M.diner,l,y0,hem,-.45);skin(mall,M.dim,l,hem,y1,-.3);ledge(mall,M.dim,l,hem,-.45,-.3,false);}
     FLUTES.push({l,y0,y1,hem});return l;
   }
+  // a shop window; close by there is a room behind it (close/k11-boutique.js)
+  const SHOPS=[],shop=(w,a,b,y0,y1,d,kind,o={})=>{w.pane(mall,M.show,a,b,y0,y1,d);SHOPS.push({front:[a,b].map(t=>[w.at(t,0,d-.02)[0],w.at(t,0,d-.02)[2]]),y:[y0,y1],kind,...o});};
+  // a wall with one opening from the ground up
+  const cut=(w,m,H,d,a,b,y)=>{w.pane(mall,m,0,a,0,H,d);w.pane(mall,m,b,w.L,0,H,d);w.pane(mall,m,a,b,y,H,d);w.pane(mall,m,a,b,0,.2,d);};
   const ad=(w,i,a,b,y0,y1,d)=>{const x=i%2/2,y=i>1?0:.5;w.pane(mall,M.ads,a,b,y0,y1,d,[[x,y],[x+.5,y],[x+.5,y+.5],[x,y+.5]]);};
   // plain glass set back under a stone or bronze edge
   const window_=(pts,y0,y1,m=M.glass,r=2.4,d=0)=>{const l=Array.isArray(pts)?lane(pts,r):pts;skin(mall,m,l,y0,y1,d);return l;};
@@ -244,9 +251,11 @@ window.buildK11=detail=>{
   // ================= the street and harbour fronts under the bands
   // Salisbury Road: pairs of stone piers, between them living walls over dark shop windows
   {const l=lane(inset(N,.7).slice(1)),g=lane(inset(N,2.1).slice(1)),X=[5.2,18.6,32.2,45.6];
-    living(g,3.9,12.9,3,{mix:[.7,.26,.02,0,.02],d:0,round:.2});skin(mall,M.fins,g,12.7,13.7,.1);skin(mall,M.show,g,.1,3.6,.05);bar(mall,M.bronze,g,3.6,4.1,-.2,.4);skin(mall,M.fins,l,13.2,14.2,-.3);ledge(mall,M.soffit,l,13.2,-1.6,-.3,false);
+    living(g,3.9,12.9,3,{mix:[.7,.26,.02,0,.02],d:0,round:.2});skin(mall,M.fins,g,12.7,13.7,.1);bar(mall,M.bronze,g,3.6,4.1,-.2,.4);skin(mall,M.fins,l,13.2,14.2,-.3);ledge(mall,M.soffit,l,13.2,-1.6,-.3,false);
     const tile=(a,b,y0,y1,m,d=0)=>{const [x,z]=along(l,a),[u,v]=along(l,b),w=wall([x,z],[u,v]);w.bar(mall,m,0,w.L,y0,y1,-1.6,d);return w;};
     for(const t of X){tile(t-2.1,t-.15,0,14.2,M.pier);tile(t+.15,t+2.1,0,14.2,M.pier);}tile(0,1.4,0,14.2,M.pier);
+    // the shops between them: only one shows its clothes in a photograph (05-2022), voile in the others
+    for(const [a,b,kind,tone] of [[1.4,3.1,"veil","#e9e2d6"],[7.3,16.5,"veil","#efe9de"],[20.7,30.1,"veil","#e2ddd6"],[34.3,43.5,"clothes","#efece6"],[47.7,61.9,"veil","#ece4d4"]]){const [x,z]=along(g,Math.max(.1,a-2)),[u,v]=along(g,b+1.2),w=wall([x,z],[u,v]);shop(w,0,w.L,.1,3.6,.05,kind,{tone});for(let t=0;t<=w.L;t+=w.L/Math.max(1,Math.round(w.L/3)))w.bar(mall,M.bronze,t-.04,t+.04,.1,3.6,0,.12,!far,false);}
     const bd=tile(48.6,60.6,.6,12.4,M.white,.1);ad(bd,1,.4,bd.L-.4,1.2,12,.14);                                   // the picture over the watch shop changes: blank
     const lo=tile(62,68.4,0,13.4,M.white,-.2);for(let t=.3;t<lo.L;t+=.42)lo.bar(mall,M.bronze,t,t+.12,5.2,13,-.2,.02,false,false);lo.pane(mall,M.dusk,.3,lo.L-.3,.2,3.6,.02);lo.bar(mall,M.white,-.1,lo.L+.1,3.7,5.1,0,.3);}
   // the portals: arched stone heads over a dark metal lattice and tall doors. p,q its ends; n arches
@@ -256,18 +265,24 @@ window.buildK11=detail=>{
       for(let j=1;j<c.length;j++)face(mall,M.pier,[w.at(c[j-1][0],c[j-1][1]),w.at(c[j][0],c[j][1]),w.at(c[j][0],top),w.at(c[j-1][0],top)]);for(const [u,v] of [[i*s,a],[b,(i+1)*s]])w.pane(mall,M.pier,u,v,spring-1.2,top);
       w.bar(mall,M.bronze,i*s-.07,i*s+.07,0,spring-1.2,-.7,.02,true,false);w.pane(mall,M.foyer??M.show,a,b,.1,3,-.62);w.bar(mall,M.bronze,a,b,3,3.4,-.7,-.4,false);}
     return w;}
-  {const w=wall([36.9,-34.2],[24.7,-23.2]),e=w.L;w.pane(mall,M.pier,0,e,0,14.3,-.5);for(const [a,b] of [[8,10.2],[e-1.6,e]])w.bar(mall,M.pier,a,b,0,14.3,-.5,.15);living([w.at(10.3,0,-.45),w.at(e-1.7,0,-.45)].map(p=>[p[0],p[2]]),3.4,13.1,1,{mix:[.7,.26,.02,0,.02],d:-.05,round:.2});w.pane(mall,M.fins,10.2,e-1.6,13.1,14.2,-.38);w.pane(mall,M.show,10.3,e-1.7,.1,3,-.42);w.bar(mall,M.bronze,10.2,e-1.6,3,3.5,-.5,-.2,false);}
+  {const w=wall([36.9,-34.2],[24.7,-23.2]),e=w.L;cut(w,M.pier,14.3,-.5,10.3,e-1.7,3);for(const [a,b] of [[8,10.2],[e-1.6,e]])w.bar(mall,M.pier,a,b,0,14.3,-.5,.15);living([w.at(10.3,0,-.45),w.at(e-1.7,0,-.45)].map(p=>[p[0],p[2]]),3.4,13.1,1,{mix:[.7,.26,.02,0,.02],d:-.05,round:.2});w.pane(mall,M.fins,10.2,e-1.6,13.1,14.2,-.38);shop(w,10.3,e-1.7,.1,3,-.42,"veil",{depth:3});w.bar(mall,M.bronze,10.2,e-1.6,3,3.5,-.5,-.2,false);}
   portal([22.6,-21],[11,-25],5,13.8);for(const [a,b] of [[[24.6,-22.2],[22.6,-21]],[[11,-25],[9.05,-27.95]]]){const w=wall(a,b);w.pane(mall,M.pier,0,w.L,0,14.2);}
-  portal([-63.2,-16.8],[-70.7,-11.9],3,13.6);{const w=wall([-71.2,-11.7],[-84,-3.7]),v=wall([-84,-3.7],[-83.9,1.2]);w.pane(mall,M.pier,0,w.L,0,14.2);v.pane(mall,M.pier,0,v.L,0,14.2);w.bar(mall,M.white,.5,w.L-1.7,2.8,12.6,0,.2);ad(w,0,.8,w.L-2,3.1,12.3,.24);w.pane(mall,M.show,.7,w.L-1.9,.2,2.6,.02);}
+  portal([-63.2,-16.8],[-70.7,-11.9],3,13.6);{const w=wall([-71.2,-11.7],[-84,-3.7]),v=wall([-84,-3.7],[-83.9,1.2]);cut(w,M.pier,14.2,0,.7,w.L-1.9,2.6);v.pane(mall,M.pier,0,v.L,0,14.2);w.bar(mall,M.white,.5,w.L-1.7,2.8,12.6,0,.2);ad(w,0,.8,w.L-2,3.1,12.3,.24);shop(w,.7,w.L-1.9,.2,2.6,.02,"veil",{depth:3});}
   // harbour: the watch shop in gold, the portal, a black box with tall white windows, a green glass front under a white fascia
   {const F=(p,q)=>wall(p,q),pier=(x0,x1,z,D=2)=>{const w=F([x0,z],[x1,z]);w.bar(mall,M.pier,0,w.L,0,13.7,-D,0);};
     pier(-16.4,-13.7,56.6);
-    for(const w of [F([-13.7,56.2],[-4,56]),F([-4,56],[-2.8,51.8])]){w.pane(mall,M.gold,0,w.L,0,13.7);w.bar(mall,M.gold,0,w.L,4.7,5.3,0,.18);w.pane(mall,M.fins,.2,w.L-.2,12.6,13.5,.03);w.pane(mall,M.show,w.L*.55,w.L-.4,.3,4.4,.04);w.pane(mall,M.goldGlass,.3,w.L-.3,5.6,12.3,.04);for(let t=.3;t<w.L;t+=1.95)w.bar(mall,M.gold,t,t+.12,5.6,12.3,0,.2,!far,false);for(const y of [8.6,10.6])w.bar(mall,M.gold,0,w.L,y,y+.1,0,.16,false);}
+    // gold: fifteen panes in three rows, louvres and blank panels under them, one window with a voile (07-2021, 09-2022)
+    for(const [w,n,a,b] of [[F([-13.7,56.2],[-4,56]),5,5.7,9.4],[F([-4,56],[-2.8,51.8]),2,.5,3.9]]){cut(w,M.gold,13.7,0,a,b,3.9);w.bar(mall,M.gold,0,w.L,3.95,4.5,0,.3);w.bar(mall,M.fins,0,w.L,12.95,13.7,0,.24);w.pane(mall,M.goldGlass,.15,w.L-.15,4.5,12.9,.04);
+      for(let i=0;i<=n;i++){const t=.15+(w.L-.3)*i/n;w.bar(mall,M.gold,t-.06,t+.06,4.5,12.9,0,.22,!far,false);}for(const y of [7.3,10.1])w.bar(mall,M.gold,0,w.L,y,y+.14,0,.18,false);shop(w,a,b,.2,3.9,.05,"veil",{tone:"#e6d3ac",depth:2.6});
+      if(n>2){w.pane(mall,M.slot,.4,5.3,2.1,3.8,.03);if(!far)for(let t=.45;t<5.3;t+=.16)w.bar(mall,M.gold,t,t+.06,2.1,3.8,.03,.14,true,false);for(let t=.4;t<5.3;t+=.98)w.bar(mall,M.gold,t,t+.94,.2,2,0,.05,!far,false);}}
     portal([-2.6,51.6],[4.4,51.6],3,13.6);
-    const b=[[5.6,51.6],[7.4,55.8],[27.2,53.6]],B=[F(b[0],b[1]),F(b[1],b[2])];for(const w of B){w.pane(mall,M.black,0,w.L,0,13.7);}
-    {const w=B[1];for(let i=0;i<8;i++){const t=.7+i*2.2;w.bar(mall,M.lit,t,t+1.5,4.6,11.9,0,.06);for(const y of [6.9,9.3])w.bar(mall,M.black,t,t+1.5,y,y+.1,.05,.09,false,false);}w.pane(mall,M.show,.2,7.4,.2,3.6,.05);B[0].pane(mall,M.show,.4,B[0].L-.05,.2,3.6,.05);B[0].bar(mall,M.lit,.6,1.5,4.6,11.9,0,.06);B[0].bar(mall,M.lit,2,2.9,4.6,11.9,0,.06);}
+    // black: eight tall windows of white marble in three rows, two on the slant; a corner shop with clothes and shoes (07-2021); no monogram
+    const b=[[5.6,51.6],[7.4,55.8],[27.2,53.6]],B=[F(b[0],b[1]),F(b[1],b[2])];cut(B[0],M.black,13.7,0,.7,B[0].L,3.7);cut(B[1],M.black,13.7,0,0,7.4,3.7);
+    for(const [w,X,W] of [[B[1],[0,1,2,3,4,5,6,7].map(i=>.7+i*2.2),1.5],[B[0],[.7,2],.95]])for(const t of X){w.pane(mall,M.marble,t,t+W,4.4,11.9,.03);for(const y of [4.32,6.85,9.3,11.86])w.bar(mall,M.black,t,t+W,y,y+.12,.03,.14,false,false);if(!far)for(const e of [t-.05,t+W])w.bar(mall,M.black,e,e+.05,4.32,11.98,0,.16,true,false);}
+    B[0].pane(mall,M.show,.7,B[0].L,.2,3.7,.02);B[1].pane(mall,M.show,0,7.4,.2,3.7,.02);{const p=w=>t=>[w.at(t,0)[0],w.at(t,0)[2]];SHOPS.push({front:[p(B[0])(.7),b[1],p(B[1])(7.4)],y:[.2,3.7],kind:"clothes",depth:4.2,tone:"#f4f3f0",density:1});}
+    {const w=B[1];w.bar(mall,M.black,8.6,10.9,.2,3.2,0,.07);for(const t of [12.4,14.8,17.2])w.pane(mall,M.slot,t,t+.03,.2,3.7,.01);}
     {const w=F([27.4,54.6],[31.2,53.4]);w.bar(mall,M.pier,0,w.L,0,13.7,-2,0);}
-    {const w=F([31.6,52.6],[51.4,45.6]);w.pane(mall,M.gucci,0,w.L,0,11.4);w.bar(mall,M.white,0,w.L,11.4,13.4,-.6,.35);w.pane(mall,M.show,1.4,9.4,.2,2.9,.06);const v=F([51.4,45.6],[54.6,44.3]);v.pane(mall,M.pier,0,v.L,0,13.7);}
+    {const w=F([31.6,52.6],[51.4,45.6]);w.pane(mall,M.gucci,0,w.L,3.3,11.4);w.bar(mall,M.white,0,w.L,11.4,13.4,-.6,.35);w.bar(mall,M.fins,0,w.L,13.4,14,-.3,.3);for(let i=0;i<=10;i++){const t=(w.L-.1)*i/10;w.bar(mall,M.jade,t,t+.1,0,11.4,0,.2,!far,false);}for(const y of [3.2,7.2])w.bar(mall,M.jade,0,w.L,y,y+.1,0,.18,false);shop(w,.1,w.L-.1,.05,3.2,.03,"bags",{tone:"#dfe6df",depth:4.5});const v=F([51.4,45.6],[54.6,44.3]);v.pane(mall,M.pier,0,v.L,0,13.7);}
     {const w=F([76.6,34.2],[82.4,32]);w.pane(mall,M.dark,0,w.L,0,13.7);ad(w,3,.5,w.L-.5,3.6,13,.08);w.pane(mall,M.dusk,.5,w.L-.5,.2,2.6,.08);const q=F([82.4,32.3],[85.2,31.2]);q.bar(mall,M.pier,0,q.L,0,13.7,-2.4,.1);const r=F([85.2,31],[85.25,24]);r.pane(mall,M.pier,0,r.L,8.8,13.7);}}
 
   // ================= the harbour wing beside the hotel's court: two blocks of stone piers, tall dark windows, black louvres
@@ -285,7 +300,7 @@ window.buildK11=detail=>{
   {const l=lane([[82.4,17.8],[81.8,-17]]);bar(mall,M.dark,l,40.9,42.6,-3,.7);hedge(lane([[84.3,22],[83.8,-15]]),26.9,.4,.1);}
 
   if(!window.K11Roof)throw new Error("k11-roof.js is missing");
-  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,STUDS,PORTALS,WOOD,PIERS,FLUTES,GLOW:[[M.tube,.05,.34],[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.02,.9],[M.ads,.12,.8],[M.goldGlass,0,.75],[M.gucci,0,.3],[M.signPale,0,.12]],DRIVE,N,group};
+  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,STUDS,PORTALS,WOOD,PIERS,FLUTES,SHOPS,GLOW:[[M.marble,.14,1.5],[M.tube,.05,.34],[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.02,.9],[M.ads,.12,.8],[M.goldGlass,0,.75],[M.signPale,0,.12]],DRIVE,N,group};
   window.K11Roof(k);if(!far&&window.K11Close)window.K11Close(k);
   const P=window.HK_PROPS;
 

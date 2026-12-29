@@ -1,6 +1,6 @@
 // The Salisbury – YMCA of Hong Kong, near: the drive through Middle Road, the brown entrances on Hankow Road, the hotel door,
 // signs, the garden on the podium, stains.
-// Seen on 14.jpg, 15.jpg and 06.jpg (2021, 2022), on the bus pictures of August 2023 and May 2024, all named in the note. How far the
+// Seen on 14.jpg, 33.jpg and 06.jpg (2021, 2022), on the bus pictures of August 2023 and May 2024, all named in the note. How far the
 // rooms behind the entrances reach is an estimate; where a photograph shows nothing the wall is left plain.
 window.YmcaSalisburyClose=k=>{
   const {T,hk,clad,M,Q,std,face,block,rod,flat,wall,groups,walls,root}=k,{street,deck,signs}=groups,{N,E}=walls,{W,L}=Q,r=hk.rng(20221217);
@@ -12,7 +12,7 @@ window.YmcaSalisburyClose=k=>{
   const boards=pic(1024,512,(c,w,h)=>{for(let i=0;i<4;i++){const v=[0,7,-5,4][i];c.fillStyle=`rgb(${92+v},${71+v},${56+v})`;c.fillRect(i*w/4,0,w/4,h);}for(let i=0;i<1500;i++){const v=r();c.fillStyle=v>.5?"rgba(150,112,84,.10)":"rgba(40,26,18,.12)";c.fillRect(r()*w,r()*h,1+r()*2,40+r()*260);}c.fillStyle="#2f2018";for(let i=0;i<4;i++)c.fillRect(i*w/4,0,2.5,h);},.10);
   // the sheets outside: the same brown, streaked from top to bottom
   M.brown.color.set("#ffffff");M.brown.map=hk.canvas(1024,1024,(c,w,h)=>{c.fillStyle="#654b39";c.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=r();c.fillStyle=v>.55?`rgba(150,112,84,${.05+r()*.10})`:`rgba(30,18,12,${.05+r()*.11})`;c.fillRect(r()*w,r()*h-120,1+r()*4,60+r()*r()*700);}});M.brown.map.wrapS=M.brown.map.wrapT=T.RepeatWrapping;M.brown.map.repeat.set(1/3.1,1/3.1);
-  // galvanised steel with its flowers of zinc, folded every 0.3 m (15.jpg)
+  // galvanised steel with its flowers of zinc, folded every 0.3 m (33.jpg)
   const zinc=pic(1024,1024,(c,w,h)=>{c.fillStyle="#8b8e8c";c.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const v=112+r()*86,x=r()*w,y=r()*h,q=5+r()*15;c.fillStyle=`rgba(${v},${v+2},${v},.55)`;c.beginPath();for(let a=0;a<5;a++)c.lineTo(x+Math.cos(a*1.26+r())*q*(.5+r()*.6),y+Math.sin(a*1.26+r())*q*(.5+r()*.6));c.fill();}},.16,{roughness:.42,metalness:.25});
   const paving=pic(1024,512,(c,w,h)=>{for(let j=0;j<8;j++)for(let i=0;i<8;i++){const v=r()*26-13;c.fillStyle=`rgb(${128+v},${92+v},${70+v})`;c.fillRect((i+(j%2?.5:0))*w/8,j*h/8,w/8-2,h/8-2);if(j%2&&i===7)c.fillRect(-w/16,j*h/8,w/8-2,h/8-2);}},.06);
   const old=pic(256,1024,(c,w,h)=>{c.fillStyle="#5b4030";c.fillRect(0,0,w,h);for(let i=0;i<700;i++){const v=r();c.fillStyle=v>.6?"rgba(142,104,76,.20)":"rgba(28,18,12,.26)";c.fillRect(r()*w,r()*h,1+r()*3,60+r()*420);}for(let i=0;i<26;i++){c.fillStyle="#191110";c.beginPath();c.arc(r()*w,r()*h,2+r()*3,0,7);c.fill();}},.12);
@@ -25,7 +25,7 @@ window.YmcaSalisburyClose=k=>{
   const slab=(m,x0,x1,z0,z1,y,up=true,u=2.4,v=1.2)=>{const q=[[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]];if(!up)q.reverse();face(street,m,q,q.map(p=>[p[0]/u,-p[2]/v]));};
   const NF=-L+.45;                                  // back of the reveals on Middle Road
 
-  // ---- ★ the drive: in at x 11.4..5, out at x -13..-18.9. Boards and old railway-sleeper timber under the ceiling, round lamps (15.jpg)
+  // ---- ★ the drive: in at x 11.4..5, out at x -13..-18.9. Boards and old railway-sleeper timber under the ceiling, round lamps (33.jpg)
   {const z0=NF,z1=-24.2,y=4.05,x0=-19.2,x1=11.37;
     slab(paving,x0,x1,z0,z1,.012);slab(ceiling,x0,x1,z0,z1,y,false);
     panel(boards,[x1,z0],[x1,z1],0,y);panel(boards,[x0,z1],[x0,z0],0,y);panel(boards,[x1,z1],[x0,z1],0,y);

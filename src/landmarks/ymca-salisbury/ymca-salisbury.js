@@ -38,7 +38,7 @@ window.buildYmcaSalisbury=detail=>{
     // ★ screen round the north-east corner: ends on Middle Road and Hankow Road, height, how far it stands out, the picture inside
     screen:{x:5.2,z:-27.8,y0:8.95,y1:15.3,out:.8,px:12.05,pz:-30.65,py0:9.6,py1:14.5},
     canopy:{x:[-19.5,-1.5],z:[-18,-3],tip:21.6,peak:24.8},
-    brown:{n:11.37,nTop:2.72,e:-15.9,eTop:2.9,s:[-12,5],sY:[2.75,4.3]},
+    brown:{n:11.37,nTop:2.72,e:-15.9,eTop:2.9,s:[-12,5],sY:[2.75,4.3],w:[-3,11.7],wY:[2.27,3.85],wOut:.6},
   };
   const {W,L,R,EDGE,DECK,TOP}=Q,head=k=>Q.HEAD+k*Q.H;
 
@@ -230,6 +230,11 @@ window.buildYmcaSalisbury=detail=>{
   door(N,-5.4,-6.5,.1,2.75,{m:M.grey,open:false,d:.12,c:1,r:[]});hole(N,-7.2,-8.26,3.1,4.15,{...louvre,c:1});door(N,-12.96,-18.9,0,4.1);hole(N,15.5,13.9,.15,.7,{...louvre,c:2,rim:M.brown});hole(N,18.65,18.15,3.3,3.7,{...louvre,c:1});
   door(E,21,16.8,0,3.25,{rim:M.steel});door(E,24.2,22,0,2.9,{m:M.black,f:M.slat,open:false,d:.3});door(E,-19,-22.9,0,2.3,{rim:M.brown});door(E,-24.9,-26,0,2.15,{rim:M.brown});door(E,-27.2,-32.9,0,2.72,{rim:M.brown});
   for(const [a,b,c] of [[-17.9,-12.2,4],[-11.4,-4.9,4],[-3.9,4.2,5],[5.2,11.6,4],[12.6,18.8,4]])hole(S,a,b,.12,2.6,{m:M.shop,c,r:[.82],d:.3,f:M.white});
+  // street level south of the drive, as far as 08.jpg (July 2021) shows it: glass between brick piers under the brown fascia, a metal
+  // front, a narrow door, a louvre, glass at the south end. North of z = 2.6 no photograph since the re-cladding shows the wall.
+  for(const [a,b] of [[2.6,5],[6.2,8],[8.35,10.2]])hole(V,a,b,.35,2.27,{m:M.shop,c:1,r:[],d:.15,f:M.slat});
+  hole(V,12,18.4,0,2.35,{m:M.steel,blind:true,d:.13});hole(V,23.1,24,0,2.4,{m:M.slat,blind:true,d:.15});hole(V,20,21.9,2.05,2.45,{...louvre,c:1,d:.1});hole(V,24.9,26,1.6,2.4,{...louvre,c:1,d:.1});
+  hole(V,27.2,33.1,0,2.43,{m:M.shop,c:4,r:[],d:.27,f:M.white});
   hole(V,-33.7,-27.5,.2,2.25,{m:M.shop,c:4,r:[],d:.3});hole(V,-26,-24.3,0,2.25,{m:M.slat,f:M.slat,c:2,d:.2});
   // the rest of Kowloon Park Drive at pavement level is hidden in every photograph since the new brick: left as plain wall
 
@@ -384,6 +389,7 @@ window.buildYmcaSalisbury=detail=>{
 
   // ---- brown metal on Salisbury Road; the white canopy of the hotel door on Hankow Road
   S.strip(street,M.band,S.T(B.s[0]),S.T(B.s[1]),...B.sY,0,.22,true);
+  V.strip(street,M.band,V.T(B.w[0]),V.T(B.w[1]),...B.wY,0,B.wOut,true);V.strip(street,M.black,V.T(12),V.T(12.7),0,2.35,-.13,-.11);V.strip(street,M.slat,V.T(14.7),V.T(14.74),0,2.35,-.13,-.11);
   E.strip(street,M.white,E.T(22.5),E.T(16),3.25,4.45,0,1.2,true);
 
   // Pavements and the edge of the roads, for the single view only: on the map the street area draws them. Reddish blocks with a yellow
@@ -414,6 +420,7 @@ window.buildYmcaSalisbury=detail=>{
     boxes:{target:[-6,38,L],theta:-.25,phi:1.66,distance:30,fieldOfView:52},
     court:{target:[-4,27,0],theta:-1.57,phi:1.2,distance:58,fieldOfView:54},
     garden:{target:[-9,18.2,-3],theta:-.5,phi:1.32,distance:20,fieldOfView:60},
+    west:{target:[-W,3.4,14],theta:-1.9,phi:1.58,distance:20,fieldOfView:64},
     drive:{target:[7.6,2.2,-32],theta:2.95,phi:1.56,distance:10,fieldOfView:58},
     hankow:{target:[W-1,2.2,-29.6],theta:1.35,phi:1.56,distance:10,fieldOfView:58},
     hotel:{target:[W-1,2.7,18.8],theta:1.25,phi:1.55,distance:9.5,fieldOfView:58},

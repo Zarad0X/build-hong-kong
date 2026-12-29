@@ -14,6 +14,7 @@ The ONE，尖沙咀彌敦道 100 號，彌敦道、加連威老道、加拿分�
 |---|---|---|---|
 | 地政總署建築物記錄（經 Esri 中國（香港）轉載） | [地政總署建築物記錄](https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71) | 平台主水平基準上 118.4 米、塔樓 155.14 米、轉角盒頂 28.0 米、東翼天台 51.2 米；彌敦道口路面 9.5 米，加拿分道口約 5.4 至 6.1 米 | 高 |
 | 地圖 | [OpenStreetMap](https://www.openstreetmap.org/way/21003835) | 外輪廓、彌敦道和加拿分道兩個門口的位置 | 中 |
+| 地政總署正射影像 | [地政總署影像地圖](https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI) | 外輪廓、五道白梁和風扇的位置、東翼天台、十六樓的鋪地和木地台範圍 | 高，拍攝年份未核實 |
 | CVU | [CVU](https://www.skyscrapercenter.com/building/the-one/12184) | 總高 172.1 米、最高使用樓層 143.2 米、地上 24 層、2010 年落成、建築師劉榮廣伍振民 | 高 |
 | 維基百科 | [維基百科](https://en.wikipedia.org/wiki/The_One_(shopping_centre)) | 2010 年 10 月 29 日開幕、丹下憲孝、十六樓空中花園 | 中 |
 | 南面全幢 | [2020-07](https://commons.wikimedia.org/wiki/File:The_ONE_2020.jpg)、[2010-07](https://commons.wikimedia.org/wiki/File:The_ONE_2010.jpg) | 由平台到廣告架的層次、白框、格仔牆和白色斜管；2020 年一張已對好鏡頭 | 高 |
@@ -50,7 +51,7 @@ The ONE，尖沙咀彌敦道 100 號，彌敦道、加連威老道、加拿分�
 | 主要牆面：材料、顏色、舊痕 | 米色石板約 1.5 × 0.75 米，深色縫；白牆板有垂直水痕；北面是淺紫灰板夾幼藍玻璃直條 | [2020-01](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_One_Shopping_mall_facade_January_2020_SS2_02.jpg)、[2011-10](https://commons.wikimedia.org/wiki/File:The_ONE_%28Hong_Kong%29.jpg) | 照片 | clad.tile、clad.metal；近景加 weather | 近似：石板、白板、淺紫灰板和水痕都有；北面直條的位置只照一張 2011 年斜看的照片 |
 | 玻璃與金屬 | 晴天藍玻璃反映天空，低處反映對面樓；頂上百葉帶 94.3 至 109 米深灰直百葉和三道白橫線，圓角半徑約 3.2 米 | [2020-01](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_One_Shopping_mall_facade_January_2020_SS2_02.jpg)、[2020-07](https://commons.wikimedia.org/wiki/File:The_ONE_2020.jpg) | 照片 | clad.glass 和 rooms；百葉用 ribs | 近似：玻璃有深淺和反映，百葉帶和三道白線對上；百葉帶的反光比實物平 |
 | 大堂和中庭 | 通道後是三層高的中庭：弧形白天花、斜燈帶、並排扶手電梯、兩邊店面 | [2020-01](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_The_ONE_mall_January_2020_SS2_01.jpg)、[2020-01](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_The_ONE_mall_January_2020_SS2_07.jpg) | 照片 | 只在近景；平面位置是推斷 | 近似：扶手電梯、燈帶、店面有；平面、層高和多數店面是推斷，天花的弧板比照片簡單 |
-| 屋頂 | 五道白框之間成對的冷卻塔風扇，西端彎百葉，南邊洗窗機；平台東半是木地台、綠籬、水池 | [2020-07](https://commons.wikimedia.org/wiki/File:The_ONE_2020.jpg)、[2015-01](https://commons.wikimedia.org/wiki/File:The_AIR,_L16,_The_ONE,_Hong_Kong_-_DSC_7111.jpg)、[2011-02](https://commons.wikimedia.org/wiki/File:The_ONE_L16_Sky_Garden_201102.jpg) | 照片 | 風扇箱、洗窗機、grove 綠籬 | 近似：風扇、白樑、彎百葉、洗窗機照航拍位置；機房細節和管道沒有做 |
+| 屋頂 | 五道白框之間成對的冷卻塔風扇，西端彎百葉，南邊洗窗機；平台東半是木地台、綠籬、水池 | [2020-07](https://commons.wikimedia.org/wiki/File:The_ONE_2020.jpg)、[2015-01](https://commons.wikimedia.org/wiki/File:The_AIR,_L16,_The_ONE,_Hong_Kong_-_DSC_7111.jpg)、[2011-02](https://commons.wikimedia.org/wiki/File:The_ONE_L16_Sky_Garden_201102.jpg) | 照片 | 風扇箱、洗窗機、grove 綠籬 | 近似：風扇、白梁、彎百葉、洗窗機照航拍位置；機房細節和管道沒有做；五組雙風扇、五道白梁、西端兩塊彎百葉和東翼天台的方井照正射影像 |
 | 夜燈 | 招牌紅白光，轉角盒中層和入口光亮，上層格仔牆只有零星燈 | [2020-07](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_One_mall_near_%E6%A0%A2%E9%BA%97%E5%A4%A7%E9%81%93%E8%B3%BC%E7%89%A9%E5%8D%80_Park_Lane_Shopper%27s_Boulevard_night_July_2020_SS2_07.jpg) | 照片 | 夜間視圖 | 符合：招牌、轉角盒中層、凹位玻璃和店面亮，上面只有零星燈，與 2020-07 一致 |
 | 周邊：街道、樹、鄰樓 | 行人路、馬路、欄杆、Mira 和鄰樓屬尖沙咀街區；模型止於自己的牆、簷篷和招牌 | [2021-09](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E5%8A%A0%E9%80%A3%E5%A8%81%E8%80%81%E9%81%93_Granville_Road_The_One_mall_September_2021_SS2_02.jpg)、[2025-07](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8A%A0%E9%80%A3%E5%A8%81%E8%80%81%E9%81%93_Granville_Road_The_One_mall_July_2025_R12S_03.jpg) | 照片 | 單獨檢視時只有一圈行人路 | 符合：不包括街道和鄰樓 |
 
@@ -64,12 +65,12 @@ The ONE，尖沙咀彌敦道 100 號，彌敦道、加連威老道、加拿分�
 
 ## 現況
 
-- 三種模型都有：地圖上約 5,800 個三角面、47 次繪製；近看約 9.1 萬個三角面。
-- 草模和 10 個照片機位比過，其中 8 個鏡頭由角點解出，角點平均差約 5 至 15 像素；中庭、花園、夜景的機位是目測。
+- 三種模型都有：地圖上約 6,000 個三角面、48 次繪製；近看約 9 萬個三角面。
+- 草模和 10 個照片機位比過，其中 8 個鏡頭由角點解出，角點平均差約 5 至 15 像素；中庭、花園、夜景的機位是目測。平面和地政總署正射影像疊合過：轉角盒、主樓、平台、東翼四角都對上。
 - 自評相似度（5 分滿）：彌敦道正面 4、轉角 4、西北面 4、夜景 4、入口 3、加連威老道 3、加拿分道 3、南面全幢 3、十六樓花園 3、中庭 2。
 - 高度：加拿分道口的路面真實低約 4 米，模型把東翼 11.3 米以下壓低，入口層只有 4.3 米高。
 - 東翼 11.3 至 18.2 米的樓層高度誤差約 1 米：兩張照片合解，有鏡頭變形。
-- 推斷：店內貨品、中庭平面、加連威老道中段的店、北面下半、十六樓東半的花槽位置、停車場入口位置。
+- 推斷：店內貨品、中庭平面、加連威老道中段的店、北面下半、十六樓東半的花槽品種和高度、停車場入口位置。
 - 沒有做：地庫、戲院、樓上各層室內、陽台桌椅、2015 年的心形綠籬拱門（只是當時布置）。
 - 完整的 `inspect`（同時開兩個瀏覽器）在這部電腦超過記憶體上限，最後一次完整跑是 2026-12-29 18:15 的中途版本；之後只用 `--quick`、`flicker`、`gaps`、`budget` 和單獨的檢視截圖。沒有在真機上看過。
 - 用時約 45 分鐘，token 約 45 萬（粗略估計，沒有儀表可查）。

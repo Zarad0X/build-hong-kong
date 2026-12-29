@@ -155,12 +155,14 @@ window.buildTheOne=detail=>{
     if(y0>130)railing([[11.2,14],...turnIn(11.2,t-1.5,3.2),[14.1,t-1.5]],y0);}
   storey([[5.8,16.5],[5.8,8.4],[11.4,8.4],[11.4,14]],127.9,147.4);flat(tower,M.top,[[5.8,8.4],[11.4,8.4],[11.4,16.5],[5.8,16.5]],147.4);
   // The frames: a leg down to the lower deck, a beam from its head back to the slab (three to the ground, two on the roof).
-  for(const a of [14.95,23.75,32.55]){block(tower,M.frame,a-.85,a+.85,4,5.8,127.9,153.6,false,false);block(tower,M.frame,a-.85,a+.85,4,25.3,150.3,153.6);}
-  for(const a of [41.4,53.1]){block(tower,M.frame,a-.8,a+.8,4,5.6,147.4,153.6,false,false);block(tower,M.frame,a-.8,a+.8,4,25.3,152.4,153.6);}
+  for(const a of [14.95,23.75,32.55]){block(tower,M.frame,a-.85,a+.85,4,5.8,127.9,153.6,false,false);block(tower,M.frame,a-.85,a+.85,4,18.9,150.3,153.6);}
+  for(const a of [41.4,53.1]){block(tower,M.frame,a-.8,a+.8,4,5.6,147.4,153.6,false,false);block(tower,M.frame,a-.8,a+.8,4,18.9,152.4,153.6);}
   // Louvred screens round the roof, the plant between the beams: cooling towers with pairs of fans (aerial views).
   run([[12,14],[12,11.5],[35,11.5],[35,5.4],[53.4,5.4],[53.4,25]],w=>{w.pane(roof,M.dark,0,w.L,147.4,152.4);});flat(roof,M.top,[[5.8,8.4],[12,8.4],[12,11.5],[35,11.5],[35,4],[54,4],[54,26.3],[5.8,26.3]],147.42);
   wall([0,26],[54,26]).pane(slab,M.stone,0,54,147.4,153.6);
-  for(const a of [19.3,28.1,37,47.2])for(const t of [14,19.5])block(roof,M.deck,a-(a>40?4:2.9),a+(a>40?4:2.9),t-2.3,t+2.3,147.4,151.6,true,false);
+  // Five cooling towers of two fans, one to a bay and two in the east bay; two curved screens at the west end (Lands Department orthophoto).
+  const COOL=[[18.3,11.1],[27,11.1],[35.9,11.1],[46.2,7.1],[44.9,14.4]];for(const [a,t] of COOL)block(roof,M.deck,a-2.95,a+2.95,t-2.75,t+2.75,147.4,151.6,true,false);
+  for(const [a,R] of [[12.6,3.4],[10.4,4.4]]){const q=range(far?4:9,i=>{const k=i/(far?3:8)*Math.PI/2;return [a-R*Math.sin(k)+.6,17-R*2.6*Math.cos(k)];});run(q,w=>w.pane(roof,M.dark,0,w.L,147.4,151.2));run([...q].reverse(),w=>w.pane(roof,M.dark,0,w.L,147.4,151.2,.12));}
   // Steel bars over the south edge of the roof.
   const top=wall([33.4,4.3],[53.9,4.3]);top.bar(roof,M.frame,0,top.L,153.2,153.5,-.3,0);if(!far)for(let u=1;u<top.L;u+=1.6)top.bar(roof,M.bright,u,u+.14,147.4,153.2,-.3,-.16,true,false);
 
@@ -216,7 +218,9 @@ window.buildTheOne=detail=>{
   flat(annex,M.paving,[[80,.35],[102.8,-.12],[102.8,6.45],[104.07,6.46],[104.07,7],[80,7]],35.86);for(const w of [Xs,V])w.pane(annex,M.rail,0,w.L,35.86,37.1,-.1);
   flat(annex,M.ivy=std("#4d6b4e",.95),[[80,3.4],[98.6,3.4],[98.6,6.5],[104.07,6.5],[104.2,26.2],[80,26.3]],41.7);NN.pane(annex,M.stone,0,NN.L,0,42.6);AD.pane(annex,M.stone,0,AD.L,0,41.7);
   SLOT.pane(annex,M.open,0,SLOT.L,0,42.1,-.25);for(const u of [.05,.9,1.75])SLOT.bar(annex,M.trim,u-.05,u+.05,0,42.1,-.2,.06,true,false);for(let y=2;y<42;y+=far?4.8:2.4)SLOT.bar(annex,M.trim,0,SLOT.L,y-.05,y+.05,-.2,.08,false);
-  block(annex,M.deck,84,96,9,15,41.7,44.3);block(annex,M.deck,88,101,18,25,41.7,44.8);
+  // its roof: a sunk plant court with a pale rim, two rows of pale slats on the green floor (orthophoto)
+  flat(annex,M.steel,[[87.2,15.7],[99.6,15.7],[99.6,25.5],[87.2,25.5]],41.78);for(const [a0,a1,t0,t1] of [[87,99.8,15.4,15.7],[87,99.8,25.5,25.8],[87,87.3,15.7,25.5],[99.5,99.8,15.7,25.5],[96.8,97.1,5.2,13]])block(annex,M.pale,a0,a1,t0,t1,41.7,42.9,true,false);
+  for(let i=0;i<8;i++)for(const [t0,t1] of [[5.2,8],[10.2,12.8]])block(annex,M.pale,85.6+i*.98,86.05+i*.98,t0,t1,41.7,41.95,true,false);
   // The body under the box: a short flat piece, then a wall swept out in a curve to the glazed slot.
   const n=far?5:12,curve=range(n+1,i=>{const k=i/n,p=[99.75,3],c=[102.4,5.4],q=[103.7,13.1];return [0,1].map(j=>(1-k)*(1-k)*p[j]+2*k*(1-k)*c[j]+k*k*q[j]);}),body=[[80,.35],[99.75,.28],...curve],LOW=[[10.15,11.3,M.blade],[7.5,10.15,M.black],[6.4,7.5,M.spandrel],[5.1,6.4,M.clear],[4.3,5.1,M.spandrel]];
   run(body,(w,i,s)=>{for(const [a,b,m] of LOW)w.pane(annex,m,0,w.L,a,b,m===M.blade?.06:0,(t,y)=>[t+s,m===M.black?(y-a)*1.88:m===M.clear?(y-a)*1.7:y]);for(const y of [4.3,5.1,6.4,7.5,8.85,10.15])w.bar(annex,M.trim,0,w.L,y-.04,y+.04,0,.08,false);});
@@ -239,7 +243,7 @@ window.buildTheOne=detail=>{
   }
   face(ground,M.pave=clad.tile(std("#8f8b85",.85),{color:"#8f8b85",second:"#827e78",share:.35,grout:"#55524e",size:[900,300],joint:7,bond:.5,vary:.12,gloss:.02}),[[13.6,.02,55],[-13.4,.02,52],[-13.4,.02,-55.2],[13.6,.02,-54]].reverse());
 
-  if(!far)window.TheOneClose?.({root,group,studio:!detail,T,hk,M,P,std,face,flat,block,beam,wall,run,pic,cloth,signs,over,clad,rooms,range,STEP,S,Xl,Xs,Q,Xb,C,CS,CN,K,KS,N1,BAY,PB,V,Vs,Y0,D,AD,SLOT,curve,body,rim,B,A,turnIn,turnOut,mall,lattice,slab,corner,annex,garden,tower,roof,street,inside,ground,G1});
+  if(!far)window.TheOneClose?.({root,group,studio:!detail,T,hk,M,P,std,face,flat,block,beam,wall,run,pic,cloth,signs,over,clad,rooms,range,STEP,S,Xl,Xs,Q,Xb,C,CS,CN,K,KS,N1,BAY,PB,V,Vs,Y0,D,AD,SLOT,curve,body,rim,B,A,COOL,turnIn,turnOut,mall,lattice,slab,corner,annex,garden,tower,roof,street,inside,ground,G1});
 
   for(const {parent,material,p,uv} of sheets.values()){
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();

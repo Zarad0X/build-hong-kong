@@ -15,6 +15,7 @@
   "builtBy": "Zarad0X",
   "sources": [
     ["地政總署建築物記錄（經 Esri 中國（香港）轉載）", "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"],
+    ["地政總署影像地圖（正射影像）","https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"],
     ["地圖輪廓和門口", "https://www.openstreetmap.org/way/21003835"],
     ["高層建築及都市人居學會：高度、層數、建築師", "https://www.skyscrapercenter.com/building/the-one/12184"],
     ["維基百科：開幕日期、建築師", "https://en.wikipedia.org/wiki/The_One_(shopping_centre)"],

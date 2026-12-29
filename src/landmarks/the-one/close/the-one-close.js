@@ -135,15 +135,17 @@ window.TheOneClose=k=>{
 
   // ==== the garden on the sixteenth floor (2011-02, 2015-01): timber deck, clipped hedges, water, steel rails; lamps in the ceiling.
   {const y=109.02,green=window.HK_PROPS.grove({group:garden,seed:"the-one"}),hedge=(a0,t0,a1,t1,h=.75,w=.9,kind="green")=>green.shrubs([P(a0,y+.45,t0),P(a1,y+.45,t1)],{height:h,width:w,kind,seed:Math.round(a0*3+t0)});
-    flat(garden,c.timber,[[54.4,3.4],[79.4,3.4],[79.4,25.6],[54.4,25.6]],y+.05);flat(garden,c.brown,[[1,1.6],[54.4,1.6],[54.4,6],[20,6],[20,8],[5.8,8],[5.8,16],[1,16]],y+.02);
+    // pale paving along the rails, timber in the middle, planting between: laid out after the orthophoto
+    flat(garden,c.light,[[54.4,3.4],[79.4,3.4],[79.4,25.6],[54.4,25.6]],y+.02);flat(garden,c.timber,[[60.5,6.4],[76.4,6.4],[76.4,20],[70.4,20],[66,14.6],[60.5,14.6]],y+.07);
+    for(const [t0,t1] of [[15.4,17.6],[19.4,21.8]])for(let i=0;i<8;i++)block(garden,M.pale,60.6+i*.7,60.95+i*.7,t0,t1,y,y+.12,true,false);flat(garden,c.brown,[[1,1.6],[54.4,1.6],[54.4,6],[20,6],[20,8],[5.8,8],[5.8,16],[1,16]],y+.02);
     const bed=(a0,a1,t0,t1,h=.5)=>{block(garden,c.light,a0,a1,t0,t1,y,y+h,false,false);flat(garden,c.soil,[[a0+.12,t0+.12],[a1-.12,t0+.12],[a1-.12,t1-.12],[a0+.12,t1-.12]],y+h-.05);run([[a0,t1],[a0,t0],[a1,t0],[a1,t1],[a0,t1]],w=>w.bar(garden,c.light,0,w.L,y+h-.02,y+h+.04,-.14,.03));};
     for(const [a0,a1,t] of [[3,12.4],[15.6,21],[24.4,29.8],[33,38.6],[42,50.6],[55.2,62],[66,77.5]].map(q=>[...q,1.55])){bed(a0,a1,t,t+1.15);hedge(a0+.4,t+.55,a1-.4,t+.55,.55+.3*rnd(),.95);if(rnd()>.4)hedge(a0+.8,t+.75,a0+2.4,t+.75,1.0,.7,"purple");}
-    bed(25,46.4,4.45,4.7,.45);hedge(25.6,4.62,45.8,4.62,.8,.7);bed(77.8,79.2,4,24);hedge(78.5,4.6,78.5,23.4,.9,1.1);for(const [a,t] of [[76.4,5],[76.4,21.5],[58,23.6],[66,24]])green.shrubs([P(a-.35,y,t),P(a+.35,y,t)],{height:1.7,width:1.7,kind:"dark",seed:Math.round(a+t)});
-    bed(55.6,60.5,21.8,24.6,.6);hedge(56.2,23.2,60,23.2,1.4,1.6,"striped");green.plant("the-one_garden");
+    bed(25,46.4,4.45,4.7,.45);hedge(25.6,4.62,45.8,4.62,.8,.7);bed(77.8,79.2,4,24);hedge(78.5,4.6,78.5,23.4,.9,1.1);for(const [a,t] of [[75,7.6],[71.6,7.4],[62,24],[58,24.2]])green.shrubs([P(a-.35,y,t),P(a+.35,y,t)],{height:1.7,width:1.7,kind:"dark",seed:Math.round(a+t)});
+    bed(66.4,69.2,15.6,22.6,.5);hedge(67.8,16.2,67.8,22,1.2,1.7,"striped");bed(70.6,76.4,20.6,23.2,.5);hedge(71.2,21.9,75.8,21.9,1.0,1.5);green.plant("the-one_garden");
     // the pool under the deck with its bed of black pebbles, the raised tank in the open part, rails round both
     const rails=(pts,h=1.05)=>run(pts,w=>{const n=Math.max(1,Math.round(w.L/1.5));w.bar(garden,c.chrome,0,w.L,y+h-.03,y+h+.03,-.03,.03);w.bar(garden,c.chrome,0,w.L,y+.14,y+.17,-.012,.012,false);for(let i=0;i<=n;i++)w.bar(garden,c.chrome,Math.min(w.L-.04,i*w.L/n),Math.min(w.L,i*w.L/n+.04),y,y+h,-.02,.02,true,false);for(let u=.12;u<w.L;u+=.13)w.bar(garden,c.chrome,u,u+.014,y+.16,y+h-.03,-.007,.007,false,false);});
     block(garden,c.pebble,25,46,4.75,5.95,y,y+.2);flat(garden,c.water,[[25.35,4.95],[45.65,4.95],[45.65,5.75],[25.35,5.75]],y+.215);for(const a of [30,38])block(garden,c.white,a,a+.45,5.1,5.6,y,y+1.5);
-    block(garden,c.dark,62,69,8.6,13.4,y,y+.85);flat(garden,c.water,[[62.25,8.85],[68.75,8.85],[68.75,13.15],[62.25,13.15]],y+.92);rails([[61.2,14.2],[61.2,7.8],[69.8,7.8],[69.8,14.2]]);rails([[24.6,6],[24.6,4.5],[46.4,4.5],[46.4,6]]);
+    block(garden,c.dark,55.6,59.3,7.8,11.5,y,y+.85);flat(garden,c.water,[[55.85,8.05],[59.05,8.05],[59.05,11.25],[55.85,11.25]],y+.92);rails([[60.2,12.4],[60.2,6.9],[55.2,6.9]]);rails([[24.6,6],[24.6,4.5],[46.4,4.5],[46.4,6]]);
     // broad stone steps up to the north-west corner (2015-01)
     for(let i=0;i<4;i++)block(garden,c.light,54.4,60-i*.42,16+i*.42,21.4,y,y+.16*(i+1));
     for(let a=3;a<54;a+=3.1)for(const t of [1.6,3.9,6.2])if(a>25?t<9:t<8)lamp(garden,a,a>24.8?113.28:120.08,t,.13);
@@ -153,8 +155,8 @@ window.TheOneClose=k=>{
   }
   // ==== roof: a pair of fans on every cooling tower, rails, tanks, a dish; the travelling cradle's track on the billboard.
   {const fan=(a,t,r,y)=>{const n=16,ring=q=>range(n,i=>[a+q*Math.cos(i*2*Math.PI/n),t+q*Math.sin(i*2*Math.PI/n)]);const o=ring(r);run([...o,o[0]].reverse(),w=>{w.pane(roof,M.bright,0,w.L,y,y+.55);w.pane(roof,c.fan,0,w.L,y,y+.55,-.04);});flat(roof,c.dark,ring(r*.98),y+.12);for(let i=0;i<5;i++){const h=i*2*Math.PI/5;flat(roof,c.fan,[[a,t],[a+r*.93*Math.cos(h),t+r*.93*Math.sin(h)],[a+r*.93*Math.cos(h+.5),t+r*.93*Math.sin(h+.5)]],y+.3);}flat(roof,M.bright,ring(r*.18),y+.36);};
-    for(const x of [19.3,28.1,37,47.2])for(const t of [14,19.5])for(const s of [-1,1])fan(x+s*(x>40?1.9:1.45),t,x>40?1.6:1.25,151.6);
-    for(const [x,t] of [[86,11],[92,12]])fan(x,t,1.1,44.3);for(const x of [92,97])block(roof,M.bright,x-1.1,x+1.1,20,22.5,44.8,46.2,true,false);run([[80.6,25.6],[80.6,6.8],[98,6.8]],w=>{for(const y of [42.3,42.85])w.bar(annex,c.chrome,0,w.L,y-.02,y+.02,-.02,.02,false);for(let u=0;u<w.L;u+=1.6)w.bar(annex,c.chrome,u,u+.04,41.7,42.85,-.02,.02,true,false);});
+for(const [a,t] of k.COOL)for(const q of [-1,1])fan(a+q*1.47,t,1.2,151.6);
+    run([[80.6,25.6],[80.6,6.8],[98,6.8]],w=>{for(const y of [42.3,42.85])w.bar(annex,c.chrome,0,w.L,y-.02,y+.02,-.02,.02,false);for(let u=0;u<w.L;u+=1.6)w.bar(annex,c.chrome,u,u+.04,41.7,42.85,-.02,.02,true,false);});
     for(let i=0;i<4;i++)beam(roof,M.steel,P(6.6+i*1.7,147.5,9.6+i*.4),P(6.6+i*1.7,151.8,11.4+i*.4),.22);block(roof,M.pale,2,10,20,25,147.4,150.2,true,false);
     beam(roof,M.steel,P(-1.6,169,20.2),P(53.6,169,20.2),.16);beam(roof,M.steel,P(-1.4,169,24.8),P(53.8,169,24.8),.16);block(roof,M.bright,6.6,9.4,20.4,23.6,168.9,170.1);}
 

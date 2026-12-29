@@ -220,14 +220,14 @@ window.buildSheraton=detail=>{
   const net=(F,u0,u1,v0,v1)=>{F.rise=v0-1.6;F.box(M.mesh,u0,u1,v0,v1,0,.28,"b");F.rise=RY-15*.985;const n=Math.round((u1-u0)/1.05);if(!far){for(let i=1;i<n;i++)F.box(M.lip,u0+(u1-u0)*i/n-.02,u0+(u1-u0)*i/n+.02,v0,v1,.28,.31,"btu");for(let y=v0+3.2;y<v1-1;y+=3.2)F.box(M.lip,u0,u1,y-.025,y+.025,.28,.31);}for(const [y,h] of [[v0,.09],[v1,.09]])F.box(M.lip,u0-.03,u1+.03,y-h,y+h,-.05,.34);};
   {
     const {w,s,n,e}=WALL;
-    ashlar(w,WM,w.L,.02,15.12,HOLES.w);coping(w,-.1,w.L+.1);fins(w,WM+.55,.35);for(const u of FINS.w)fins(w,u);fins(w,SM-.75);
-    ashlar(s,0,s.L,.02,15.12,HOLES.s);coping(s,-.1,s.L+.1);fins(s,pierX(1),.35);for(const u of FINS.s)fins(s,u);
-    const c=NX(NM);ashlar(n,0,c,.02,15.12,HOLES.n);coping(n,0,n.L+.1);fins(n,NX(NM+.65),-.35);for(const x of [20.6,28.2,35.7,47])fins(n,NX(x));
-    ashlar(e,0,e.L,.02,15.12,[]);coping(e,-.1,e.L);fins(e,4.6);fins(e,15.9);
+    ashlar(w,WM,w.L,-.08,15.12,HOLES.w);coping(w,-.1,w.L+.1);fins(w,WM+.55,.35);for(const u of FINS.w)fins(w,u);fins(w,SM-.75);
+    ashlar(s,0,s.L,-.08,15.12,HOLES.s);coping(s,-.1,s.L+.1);fins(s,pierX(1),.35);for(const u of FINS.s)fins(s,u);
+    const c=NX(NM);ashlar(n,0,c,-.08,15.12,HOLES.n);coping(n,0,n.L+.1);fins(n,NX(NM+.65),-.35);for(const x of [20.6,28.2,35.7,47])fins(n,NX(x));
+    ashlar(e,0,e.L,-.08,15.12,[]);coping(e,-.1,e.L);fins(e,4.6);fins(e,15.9);
     net(w,SM,w.L+.28,5.46,15.2);net(s,-.28,7,5.46,15.2);net(w,0,WM,MB,15.2);net(n,c,n.L+.28,MB,15.2);
     canopy(w,11.3,36.6);canopy(w,43.4,w.L+2.1);canopy(w,36.6,43.4,{y:7.95,rise:1.05,reach:3});canopy(s,0,86.3);canopy(s,80,87.4,{y:7.9,rise:.9,reach:2.4});canopy(s,88,s.L-.3,{y:4.6,reach:2.4});canopy(n,NX(50),NX(13.3));
     // the backs: plain walls to the neighbour's plot, and the roof of the podium
-    plan(podium,52.2,51.9,52.2,.75).plane(M.concrete,0,51.15,0,16);plan(podium,98.5,51.9,52.2,51.9).plane(M.concrete,0,46.3,0,16);
+    plan(podium,52.2,51.9,52.2,.75).plane(M.concrete,0,51.15,-.08,16);plan(podium,98.5,51.9,52.2,51.9).plane(M.concrete,0,46.3,-.08,16);
     slabTop(podium,M.deck,.3,52,.7,51.9,15.55);slabTop(podium,M.deck,.3,98.2,51.9,70.6,15.55);
     // the corner under the mesh at Salisbury Road, and the soffit of the open corner at Middle Road
     slabTop(podium,M.band,0,7,SM,70.9,5.42);block(podium,M.band,.05,7,4.1,4.75,SM+.3,70.85,"");

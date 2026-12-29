@@ -232,9 +232,12 @@ window.SheratonClose=k=>{
     pts.forEach((p,i)=>{const F=plan(g,...p,...pts[(i+1)%4]);F.plane(col,0,F.L,0,7);});spots([[4.1,1.45],[4.9,1.45]],6.97,.12);
     // floors: pavement level round the column, the gallery, the hall below
     const PX0=5.75,PX1=10.55,PZ0=.95,BZ=5.15,GZ=6.6;                 // the pit and the beam at its far side, the glass of the ground floor
+    block(g,C.granite,0,NM,-.08,.02,0,PZ0,"tu");block(g,C.granite,0,PX0-.31,-.08,.02,PZ0,3.4,"tu");
+    // the ground slab behind the shops, left open over the hall and the subway stairs
+    for(const [x0,x1,z0,z1] of [[12.5,52,.9,51.9],[.4,12.5,19,63],[14.2,98.2,51.9,70.5],[.4,7.8,63,70.5],[7.8,14.2,51.9,65.4]])slabTop(podium,M.deck,x0,x1,z0,z1,-.03);
     slabTop(g,C.granite,0,NM,0,PZ0,.02);slabTop(g,C.granite,0,PX0,PZ0,3.4,.02);slabTop(g,C.granite,PX1,NM,PZ0,GZ,.02);
     // steps up from Nathan Road to the gallery, and the escalator from there to the first floor
-    for(let i=0;i<8;i++){const y=.02+.1475*i,z=3.4+.3*i,F=plan(g,PX0-.3,z,1.15,z);F.plane(C.step,0,F.L,y,y+.1475);slabTop(g,C.step,1.15,PX0-.3,z,z+.3,y+.1475);}slabTop(g,C.granite,0,PX0,5.8,GZ,GF);slabTop(g,C.granite,0,4.6,GZ,WM+3.8,GF);block(g,C.granite,0,1.15,0,GF,3.4,WM,"");
+    for(let i=0;i<8;i++){const y=.02+.1475*i,z=3.4+.3*i,F=plan(g,PX0-.3,z,1.15,z);F.plane(C.step,0,F.L,y,y+.1475);slabTop(g,C.step,1.15,PX0-.3,z,z+.3,y+.1475);}slabTop(g,C.granite,0,PX0,5.8,GZ,GF);slabTop(g,C.granite,0,4.6,GZ,WM+3.8,GF);block(g,C.granite,0,1.15,-.08,GF,3.4,WM,"");
     for(const x of [1.5,3.4,5.2]){line(g,C.chrome,[[x,.95,3.2],[x,GF+.95,5.75],[x,GF+.95,6]],.025,8);for(const [z,y] of [[3.3,.02],[4.5,.6],[5.8,GF]])rod(g,C.chrome,[x,y,z],[x,y+.95,z],.02,6);}
     {const e=window.HK_PROPS.escalator({hk,rise:B1-GF,angle:30,light:"skirt",skirt:"#8c8f90",panel:"#9fb0aa"});e.position.set(2.45-OX,GF+.005,6.7-OZ);e.rotation.y=-Math.PI/2;corner.add(e);}
     const well=warm("#4d4a44",.16);plan(g,1.15,WM+3.8,1.15,WM).plane(well,0,3.8,GF,UP);plan(g,4.3,WM,4.3,WM+3.8).plane(well,0,3.8,GF,UP);plan(g,4.3,WM+3.8,1.15,WM+3.8).plane(Q.cream,0,3.15,B1,UP);plan(g,4.3,WM+3.8,1.15,WM+3.8).plane(well,0,3.15,GF,B1);under(g,Q.white,1.15,4.3,WM,WM+3.8,UP);

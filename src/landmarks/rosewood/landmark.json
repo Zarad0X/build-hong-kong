@@ -8,7 +8,7 @@
   "order": 310,
   "coordinates": [114.175743,22.29489184],
   "heading": -3.667,
-  "height": 273,
+  "height": 280,
   "breadth": 69,
   "azimuth": 0.61,
   "focusZoom": 16.74,
@@ -33,7 +33,10 @@
     ["night","維港暮色"]
   ],
   "closeUp": [64,32,71],
-  "scenery": ["rosewood_street"],
+  "scenery": ["rosewood_plants"],
+  "props": ["cladding","rooms","weather","street","grove"],
+  "occlusion": true,
+  "shadows": true,
   "mapShot": [0,-56,24,50,16.64],
   "viewerLight": {"study":true}
 }

@@ -45,22 +45,26 @@ window.buildRosewood=detail=>{
 
   // ---- materials: colours read off the photographs named in the note
   const clad=window.HK_PROPS.cladding({hk,across:70,roofs:30,seed:"rosewood"}),E_={across:220,roofs:18},S_={across:900,roofs:12},W_={across:90,roofs:45},N_={across:120,roofs:40};
-  const pane=(color,sky,up,town,mirror,o)=>clad.glass(std(color,.1,.1),{sky,up,town,mirror,pane:[2.56,3.43],at:[0,.7],joint:0,tilt:.22,bow:.12,...o});
+  const rooms=far?null:window.HK_PROPS.rooms({hk,seed:"rosewood"});
+  const ROOM={office:{cell:[5.5,4.1],lit:.12,hang:[.1,.1,.4,.05],slats:.4,mirror:.35,lamp:"#dfeaf5"},hotel:{cell:[5.5,3.43],lit:.05,hang:[.4,.34,.04,.22],cloth:["#8f8a82","#7f7c78","#9a948a","#86837f"],mirror:.35,lamp:"#ffce8e"},shop:{lit:1,mirror:.2}};
+  const pane=(color,sky,up,town,mirror,o,kind)=>clad.glass(kind&&rooms?(m=>(rooms(m,kind,ROOM[kind]),m))(std(color,.1,.1)):std(color,.1,.1),{sky,up,town,mirror,pane:[2.56,3.43],at:[0,.7],joint:0,tilt:.22,bow:.12,...o});
   const metal=(color,sky,town,more={})=>clad.metal(std(color,.5,.2),{sky,town,matte:.6,vary:.05,panel:[2.4,3.4],joint:8,line:"#17181a",...more});
   const stone=(color,size,joint,more={})=>clad.tile(std(color,.8),{color,grout:"#8d877d",size,joint,bond:.5,vary:.05,gloss:.03,relief:far?0:.4,...more});
   const M={
     rib:clad.tile(std("#c8bfb2",.7),{color:"#c8bfb2",grout:"#8f897f",size:[1300,1710],joint:far?0:12,bond:0,vary:.05,gloss:.05}),
-    glassE:pane("#1b1c20","#a3a5ab","#7f8691","#33333a",.5,E_),glassS:pane("#161b21","#7f94a8","#55708c","#23282e",.5,S_),
-    glassW:pane("#14191d","#6f8798","#4a6a86","#24292c",.45,W_),glassN:pane("#181c24","#8796aa","#667f9d","#2b303a",.52,N_),
+    glassE:pane("#1b1c20","#a3a5ab","#7f8691","#33333a",.5,E_,"hotel"),glassS:pane("#161b21","#7f94a8","#55708c","#23282e",.5,S_,"hotel"),
+    glassW:pane("#14191d","#6f8798","#4a6a86","#24292c",.45,W_,"hotel"),glassN:pane("#181c24","#8796aa","#667f9d","#2b303a",.52,N_,"hotel"),
     teal:pane("#3f6d74","#86a9b0","#6b98a6","#466367",.3,S_),
     spand:pane("#2b2c31","#96989f","#767c87","#3b3b42",.42,E_),
     crown:pane("#232f3f","#7189a4","#4f6c8c","#37434f",.45,{...E_,pane:[1.3,3.7]}),crownW:pane("#1d3750","#6fa3d6","#4a82bc","#34506b",.6,{...W_,pane:[1.3,3.7]}),crown2:pane("#1f2935","#64798f","#465e78","#333d48",.42,{...E_,pane:[1.3,3.7]}),screen:pane("#2d4157","#86a3bf","#5c7fa4","#46586a",.45,{...E_,pane:[1.3,4.4]}),
+    strip:pane("#16191f","#7c8794","#566779","#25282e",.42,{...S_,pane:[1.25,3.43]}),
     post:metal("#26282d","#4a4e56","#1d1e21"),slot:metal("#15161a","#2d2f34","#101113",{ribs:{pitch:120,width:60,depth:60,run:"along",behind:.3}}),
     blade:metal("#8f8e8b","#aaa9a6","#6f6e6b"),fin:metal("#cfcbc4","#e0dcd5","#a6a29a"),
-    stone:stone("#c0b5a4",[1500,900],far?0:10),pave:std("#4d4c4b",.95),deck:std("#8d8b85",.95),green:std("#5d6b35",1),canopy:metal("#3a3b3e","#595b5f","#2a2b2d"),
+    stone:stone("#c0b5a4",[1500,900],far?0:10),cream:stone("#cfc6b6",[1500,900],far?0:8),slate:clad.tile(std("#5b6066",.9),{color:"#5b6066",grout:"#3b3f44",size:[620,300],joint:far?0:12,bond:.5,vary:.16,gloss:.02,relief:far?0:1}),hedge:std("#3f4a24",1),pave:std("#4d4c4b",.95),deck:std("#8d8b85",.95),green:std("#5d6b35",1),canopy:metal("#3a3b3e","#595b5f","#2a2b2d"),
     shop:std("#4a3b28",.4,0,{emissive:"#c98d48",emissiveIntensity:.18}),bronze:std("#8a6a35",.35,.6),lamp:std("#f3dcae",.5,0,{emissive:"#ffd08a",emissiveIntensity:.5})
   };
-  const TILT={S:[M.glassS,.36],W:[M.glassW,.36],E:[M.glassE,.07],N:[M.glassN,.05]};
+  if(!far)for(const [k,...a] of [["E","#1b1c20","#a3a5ab","#7f8691","#33333a",.5,E_],["S","#161b21","#7f94a8","#55708c","#23282e",.5,S_],["W","#14191d","#6f8798","#4a6a86","#24292c",.45,W_],["N","#181c24","#8796aa","#667f9d","#2b303a",.52,N_]])M["office"+k]=pane(...a,"office");
+  const TILT={S:[M.glassS,.36,M.officeS??M.glassS],W:[M.glassW,.36,M.officeW??M.glassW],E:[M.glassE,.07,M.officeE??M.glassE],N:[M.glassN,.05,M.officeN??M.glassN]};
 
   // ---- storeys. Every bay is a tall window two storeys high under a black louvred slot; these are the tops of the slots.
   const OFFICE=[9.2,17.37,25.56,33.75,41.94,50.13,58.32,66.51,74.7,82.89,91.08],HOTEL=[107.6,114.45,121.3,128.15,135,141.85,148.7,155.55,163.35],HIGH=[175.2,182.3,189.3,196.35,203.4,210.55,218.2];
@@ -73,7 +77,7 @@ window.buildRosewood=detail=>{
   const PITCH=5.5,HW=1.28;
   // One bay about its middle x: post, side light and shadow line on both sides of the window, from y0 to y1; crown from yc up.
   function bay(g,w,x,y0,y1,yc,S){
-    const [glass,teal]=TILT[S],g1=yc??y1,pick=(a)=>a>107&&a<216&&rnd()<teal?M.teal:glass;
+    const [glass,teal]=TILT[S],g1=yc??y1,pick=a=>a<107?TILT[S][2]:a<216&&rnd()<teal?M.teal:glass;
     if(g1>y0){
       for(const s of [-1,1]){
         const f=(a,b)=>s<0?[x-b,x-a]:[x+a,x+b],[a,b]=f(HW,1.7),[c,d]=f(1.7,2.08),[e,h]=f(2.08,PITCH/2-.31);
@@ -83,7 +87,9 @@ window.buildRosewood=detail=>{
         const a=Math.max(c.a,y0),b=Math.min(c.b,g1);if(b-a<.3)continue;const L=x-HW,R=x+HW;
         const put=(m,p,q,d=0)=>w.pane(g,m,L,R,Math.max(p,a),Math.min(q,b),d);
         const slats=(p,q)=>{put(M.slot,p,q,-.02);for(let i=0;i<4;i++){const t=x+(i-1.5)*.58;if(p>=a&&q<=b)w.bar(g,M.blade,t-.1,t+.1,p,q,0,.16,!far,false);}};
-        const split=(p,q,o)=>{const lo=o?2.75:2.2,hi=o?4.15:3.25;put(pick(p),p,p+lo);put(M.spand,p+lo,p+hi,.02);put(pick(p),p+hi,q);};
+        const split=(p,q,o)=>{const lo=o?2.75:2.2,hi=o?4.15:3.25;put(pick(p),p,p+lo);put(M.spand,p+lo,p+hi,.02);put(pick(p),p+hi,q);
+          // near: two transoms, a sill bar, and the joints of the side lights
+          if(!far)for(const y of [p+.05,p+lo,p+hi,q-.05])if(y>a&&y<b){w.bar(g,M.post,L,R,y-.045,y+.045,0,.09,false);for(const s of [-1,1])w.pane(g,M.post,x+s*1.89-.19,x+s*1.89+.19,y-.045,y+.045,.05);}};
         if(c.k==="office"||c.k==="hotel"){split(c.a,c.b-.88,c.k==="office");put(M.slot,c.b-.88,c.b,.06);}
         else if(c.k==="plant"){const [p,q,r]=c.p;if(p-c.a>5)split(c.a,p,true);else put(pick(p),c.a,p);put(M.slot,p,q,-.02);slats(q,r);put(M.slot,r,c.b,.06);}
         else if(S==="N"){slats(219,226.9);put(M.slot,c.a,219,.06);put(M.slot,226.9,227.6,.06);put(glass,227.6,234.4);put(M.slot,234.4,c.b,.06);}
@@ -98,7 +104,8 @@ window.buildRosewood=detail=>{
       for(const t of [-1.78,1.78])w.pane(g,M.post,x+t-.05,x+t+.05,Math.max(yc,y0),y1,.06);
     }
   }
-  const rib=(g,w,x,y0,y1,h=.31,D=.55)=>w.bar(g,M.rib,x-h,x+h,y0,y1+.7,-.1,D,true,true);
+  const RIBS=[];
+  const rib=(g,w,x,y0,y1,h=.31,D=.55)=>{w.bar(g,M.rib,x-h,x+h,y0,y1+.7,-.1,D,true,true);if(!far)RIBS.push({w,x,y0,y1});};
   // A front of n bays. e0, e1: what is left at its two ends, with a second rib at the very corner and a slot of glass between the two.
   function front(g,p,q,n,S,y0,y1,{yc=null,e0=null,e1=null,from=()=>y0}={}){
     const w=wall(p,q),rest=(w.L-n*PITCH)/2,a=e0??rest,b=e1??rest;
@@ -112,7 +119,7 @@ window.buildRosewood=detail=>{
   // The recessed corners: nothing but glass, a black line at every floor.
   function strip(g,p,q,S,y0,y1){
     const w=wall(p,q),fl=[y0,...FLOORS.filter(y=>y>y0+1&&y<y1-1),y1],k=far?1:Math.max(1,Math.round(w.L/1.25));
-    for(let i=1;i<fl.length;i++){const a=fl[i-1],b=fl[i];w.pane(g,S!=="E"&&S!=="N"&&a>107&&a<204&&rnd()<TILT[S][1]*.8?M.teal:TILT[S][0],0,w.L,a,b-.45);w.bar(g,M.post,0,w.L,b-.45,b,0,.09,false,!far);
+    for(let i=1;i<fl.length;i++){const a=fl[i-1],b=fl[i];w.pane(g,S!=="E"&&S!=="N"&&a>107&&a<204&&rnd()<TILT[S][1]*.8?M.teal:M.strip,0,w.L,a,b-.45);w.bar(g,M.post,0,w.L,b-.45,b,0,.09,false,!far);
       if(!far)for(let j=1;j<k;j++)w.pane(g,M.post,j*w.L/k-.035,j*w.L/k+.035,a,b-.45,.05);}
     return w;
   }
@@ -180,7 +187,8 @@ window.buildRosewood=detail=>{
   for(const [x0,x1,z0,z1] of [[27,33,-22,-8],[20,28,-39.5,-33],[4,17,-37,-32.5]])block(podium,M.green,x0,x1,31.2,32.6,z0,z1,"u");
   // the drive climbs behind the open bays of the lowest frame, from the street to the court
   {const w=wall([26.2,10.3],[26.2,-22]);w.pane(podium,M.stone,0,w.L,0,14.9);const n=wall([26.2,-22],[37.1,-13.3]);n.pane(podium,M.post,0,n.L,0,14.9);flat(podium,M.canopy,rect(26.2,36.1,-22,10.3),14.85,false);
-    flat(podium,M.pave,rect(26.2,37.1,-22,10.3),[6.4,6.4,2,2]);const h=wall([37.3,10.3],[37.3,-13.35]);h.bar(podium,M.green,0,h.L,0,2.2,-.9,-.5);}
+    flat(podium,M.pave,rect(26.2,37.1,-22,10.3),[6.4,6.4,2,2]);const h=wall([37.3,10.3],[37.3,-13.35]);h.bar(podium,M.green,0,h.L,0,2.2,-.9,-.5);
+    if(far)for(const z of [7.3,1.6,-4,-9.6,-15.2,-20.6,-26.7,-32.4,-37.8])block(podium,M.green,37.5,38.9,0,11.2,z-1,z+1,"u");}
   // the harbour front: five bays of stone under the south tier
   frame([-16.4,32.6],[13.5,32.6],16.9,33.3,[[3.25,3.35,17,31.4],[8.75,3.35,17,31.4],[14.25,3.35,17,31.4],[19.75,3.35,17,31.4],[25.25,3.35,17,31.4]],{floors:[25.6,20.9]});
   {const w=wall([13.5,32.6],[13.5,28.75]);w.pane(podium,M.post,0,w.L,16.5,33.3);}flat(podium,M.stone,rect(-16.4,13.5,28.7,32.6),33.3);
@@ -194,11 +202,15 @@ window.buildRosewood=detail=>{
 
   // ---- the hotel's court, nine metres over the promenade, and the shop under its curved edge
   const Y=9,EDGE=[[37.1,10.3],[36.2,13.5],[33.9,19.2],[31.1,24.7],[26.4,33.1],[21.2,41.1],[15.3,48.8],[9,56],[1.7,63.5],[-5.6,71],[-12.7,78.3],[-16.4,80.4]],rise=[6.6,6.9,7.4,7.9,8.5,Y,Y,Y,Y,Y,Y,Y];
-  flat(court,M.pave,[...EDGE,[-16.4,28.7],[18.7,28.7],[18.7,21.9],[25.2,21.9],[25.2,5],[37.1,5]],[...rise,Y,Y,8.6,8.3,6.2,6.2]);
-  EDGE.slice(1).forEach((q,i)=>{const p=EDGE[i],w=wall(q,p),h=(rise[i]+rise[i+1])/2;                 // seen from the harbour, right to left
-    w.bar(court,M.green,0,w.L,h-2.4,h+1.1,-.35,.25,false);w.pane(court,M.stone,0,w.L,h,h+1.1,-.36);
-    w.pane(court,M.post,0,w.L,h-3.1,h-2.4,.1);w.pane(court,i>4?M.shop:M.post,0,w.L,0,h-3.1,-1.4);w.lid(court,M.post,0,w.L,h-3.1,-1.4,.1,false);
-    if(i>1){w.bar(court,M.stone,-.5,.5,0,h+1.6,-.5,.55);block(court,M.lamp,q[0]-.3,q[0]+.3,h+1.7,h+2.7,q[1]-.3,q[1]+.3,"u");}});
+  if(far)flat(court,M.pave,[...EDGE,[-16.4,28.7],[18.7,28.7],[18.7,21.9],[25.2,21.9],[25.2,5],[37.1,5]],[...rise,Y,Y,8.6,8.3,6.2,6.2]);
+  // green wall, a band of black louvres, the eave, and set back under it dark split-faced stone; a pale post with a lantern at every joint
+  EDGE.slice(1).forEach((q,i)=>{const p=EDGE[i],w=wall(q,p),h=(rise[i]+rise[i+1])/2;
+    if(far)w.bar(court,M.green,0,w.L,h-1.8,h+1.15,-.35,.3,false);else w.pane(court,M.hedge,0,w.L,h-1.8,h+1.05,.05);
+    w.pane(court,M.slot,0,w.L,h-3.2,h-1.8,.1);w.bar(court,M.canopy,0,w.L,h-3.5,h-3.2,-1.7,.5,false);
+    w.pane(court,M.cream,0,w.L,h+.0,h+1.1,-.36);if(i<6)w.pane(court,M.slate,0,w.L,0,h-3.5,-1.7);
+    if(i>0){const a=.5;w.bar(court,M.cream,-a*.7,a*.7,h-3.6,h+1.5,-.4,.62);const [x,,z]=w.at(0,0,.1);if(far)block(court,M.lamp,x-.35,x+.35,h+1.7,h+2.9,z-.35,z+.35,"u");
+      if(i>4)w.bar(court,M.slate,-1.1,1.1,0,h-3.5,-1.9,-.1);}
+    if(i>5&&far)w.pane(court,M.shop,0,w.L,0,h-3.5,-1.7);});
   // porch: a pale slab with planting on it, a dark metal soffit, stone piers
   const PORCH=[[-16.4,40],[11.8,40],[13.9,32.6],[13.9,28.7],[-16.4,28.7]];
   flat(court,M.canopy,PORCH,14.7,false);flat(court,M.deck,PORCH,16.4);for(const i of [0,1,2]){const w=wall(PORCH[i],PORCH[i+1]);w.pane(court,M.stone,0,w.L,14.7,16.5);w.bar(court,M.green,.3,w.L-.3,16.4,17.1,-1.6,-.5,false);}
@@ -211,7 +223,8 @@ window.buildRosewood=detail=>{
   // terraces with planting on the steps of the tower
   for(const [x0,x1,y,z0,z1] of [[23.4,24.9,TOP.E,5.8,21.6],[-12,17.8,TOP.N,-31.2,-30.2],[-24.1,-23,TOP.W,-18,21],[-16.5,12.5,TOP.LOW,30.6,31.6],[-21.5,-11,TOP.MW,12,15.5],[-11,17.8,TOP.CORE,20.2,22],[-22.2,-20.5,TOP.MW,-20,12]])block(tower,M.green,x0,x1,y-.35,y+.95,z0,z1,"u");
 
-  if(!far&&window.RosewoodClose)window.RosewoodClose({T,hk,clad,M,std,face,block,wall,flat,rect,root,rnd,groups:{tower,podium,court},EDGE,rise,PORCH,CAN,TOP,Y});
+  const GLOW=[[M.shop,.18,1.1],[M.lamp,.5,3]];
+  if(!far&&window.RosewoodClose)window.RosewoodClose({GLOW,T,hk,clad,M,std,face,block,wall,flat,rect,root,rnd,groups:{tower,podium,court},rooms,RIBS,EDGE,rise,PORCH,CAN,TOP,Y});
 
   // ---- build the gathered polygons
   for(const {parent,material,p,uv} of sheets.values()){
@@ -229,6 +242,9 @@ window.buildRosewood=detail=>{
     back:{target:[0,136,0],theta:-2.45,phi:1.38,span:335,frameWidth:170},
     night:{target:[0,136,0],theta:1.95,phi:1.62,span:330,frameWidth:160,lightScale:[.2,.2,.2]}
   };
+  // Night: pink-white lamps at the feet of the ribs, warm hotel rooms, white offices (06-2019, 08-2019, 08-2026)
+  root.userData.setPreviewView=view=>{const dark=view==="night";hk.strength.value=dark?.12:1;if(rooms)rooms.night.value=dark?1:0;for(const [m,a,b] of GLOW)m.emissiveIntensity=dark?b:a;for(const o of root.userData.nightOnly??[])o.visible=dark;};
+  root.userData.afterFinish?.();delete root.userData.afterFinish;
   hk.finish();
   return root;
 };

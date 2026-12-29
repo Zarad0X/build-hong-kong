@@ -5,3 +5,5 @@
 [生成器](../../src/landmarks/space/space-museum.js)以 188 段平面輪廓和 64 層截面構成偏心穹頂。兩向接縫循殼面法線偏移，接近頂點收細，避免穿入和重疊。移除原貼圖上的斜線，保留陶瓷質感。補環形收邊、檢修蓋、入口玻璃金屬構件、黃銅引路條及連到平台的斜道。接縫間距、檢修件、照明、指示牌排版與斜道尺寸均為視覺近似，不可作通行指引。
 
 以中銀的地圖及單體精度對照 ?map=space 的曲面與 ?building=space&view=ceramic 的接縫，lobby 核對柱與雙語牌相對位置，entrance 查入口高差。共 8 個單體角度。[同機位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png)及[重拍與測試](https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/README.md)。地圖及街區共用道路，單體另有街景。
+
+2026-12-30：館外的樹和灌木原為光滑綠球，改用共用 `grove`。東北角（彌敦道口對面）按 [2022-10-26 照片](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Hong_Kong_Space_Museum_tree_October_2022_Px3.jpg)是紅磚地，原有的花槽、樹和長椅刪去。其餘花槽、樹種和高度沿用舊模型，未核實。

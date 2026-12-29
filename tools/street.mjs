@@ -71,8 +71,11 @@ export function solveCamera(marks,[W,H],eye=1.6){
 // What street furniture is called in a feature sheet.
 const named={lamp:"燈柱",post:"路牌",plate:"路牌",parking:"路牌",oneway:"路牌",name:"街名牌",bin:"垃圾桶",bollard:"護柱",cone:"雪糕筒",rail:"欄杆",crate:"貨箱",trolley:"手推車",board:"餐牌架"};
 // `at` turns street metres into [x, z]; `buildings` are outlines at street level, `streets` lines with half their width.
-export function groundProblems({across=[]}={},{at,streets,buildings,stands},note){
-  const out=[],m=v=>v.toFixed(1),road=(s,d)=>{const [x,z]=at(s,d);return Math.min(...streets.map(r=>beside({line:r.trace},x,z)-r.half));},wall=(s,d)=>{const [x,z]=at(s,d);return buildings.some(b=>inside(b,x,z));};
+export function groundProblems({across=[],main}={},{at,streets,buildings,stands},note){
+  const out=[],m=v=>v.toFixed(1);
+  // A street with bus bays is drawn from the kerbs themselves (tools/ground.mjs, "main"): there they are the edge.
+  const within=(s,d)=>{const i=Math.max(1,across.findIndex(r=>r[0]>=s));if(!main||s<across[0][0]||s>across.at(-1)[0])return Infinity;const [a,b]=[across[i-1],across[i]],t=(s-a[0])/(b[0]-a[0]),k=n=>a[n]*(1-t)+b[n]*t;return Math.max(d-k(2),k(3)-d);};
+  const road=(s,d)=>{const [x,z]=at(s,d);return Math.min(within(s,d),...streets.map(r=>beside({line:r.trace},x,z)-r.half));},wall=(s,d)=>{const [x,z]=at(s,d);return buildings.some(b=>inside(b,x,z));};
   if(across.length<3)out.push("measured.across: measure the street first, walls and kerbs, at three places or more.");
   across.forEach(([s,...row],i)=>{
     const source=row.pop(),[w0,k0,k1,w1]=row,here=`${s} m along`;
@@ -97,7 +100,7 @@ export async function areaProblems(spec,note){
   const own=ctx.HK_STREET_FRONTS[id],[tx,tz]=own.along,at=(s,d)=>[own.origin[0]+s*tx+d*tz,own.origin[1]+s*tz-d*tx];
   const buildings=ctx.HK_BLOCK_DATA[id].filter(r=>r[1]===0).map(r=>r[8][0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]));let stands;
   ctx.buildStreetBlocks(id).traverse(o=>{stands??=o.userData.stands;});
-  return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets,buildings,stands},note);
+  return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets.filter(r=>!r.slabs),buildings,stands},note);
 }
 
 export function answerProblems(spec,answer){

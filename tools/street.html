@@ -47,21 +47,33 @@ window.done=(async()=>{
     const parts=[buildStreetGround(s.id,{box:s.box}),buildStreetBlocks(s.id),...(window.HK_WALKWAYS?.[s.id]?[buildWalkways(s.id,{box:s.box})]:[]),...(planting.length?[buildStreetTrees(s.id)]:[])];
     for(const o of parts){o.userData.show?.(1);if(o.userData.eye)eyes.push([o.userData.eye,x,z]);if(o.userData.update)grown.push([o,x,z]);o.position.set(x,0,z);scene.add(o);}dirty=9;
   }
-  // The harbour, north of the shore as on Hong Kong Island: without it the quay ends in the colour of the sky.
-  const shore=(HK_GROUND_DATA[street.id].coast??[]).flat();
-  if(shore.length){const far=3000,z=Math.max(...shore.map(p=>p[1]))/10,sea=new T.Mesh(new T.PlaneGeometry(2*far,far),new T.MeshStandardMaterial({color:"#3d5f66",roughness:.35}));sea.rotation.x=-Math.PI/2;sea.position.set(0,-1.6,z-far/2);sea.renderOrder=-99;sea.material.depthWrite=false;scene.add(sea);}
+  // Beyond the areas: the harbour on the water's side of the shore, which has the land on its left, and bare ground on the other.
+  const coast=HK_GROUND_DATA[street.id].coast??[],shore=coast.flat(),far=3000,seaSouth=coast.reduce((t,l)=>t+l[l.length-1][0]-l[0][0],0)>0;
+  const beyond=(color,y,z,order)=>{const o=new T.Mesh(new T.PlaneGeometry(2*far,far),new T.MeshStandardMaterial({color,roughness:color==="#3d5f66"?.35:1}));o.rotation.x=-Math.PI/2;o.position.set(0,y,z);o.renderOrder=order;o.material.depthWrite=false;scene.add(o);};
+  if(shore.length){const z=Math.max(...shore.map(p=>p[1]))/10;beyond("#3d5f66",-1.6,seaSouth?z+far/2-60:z-far/2,-99);if(seaSouth)beyond("#a5a49d",-1.5,z-far/2-60,-98);}
   // Landmarks a camera stands near come in their close form, the rest of the area in the distant one.
-  const spots=names.map(n=>SPEC.views[n]).flatMap(v=>[v.eye,v.to]),[west,north,east,south]=street.box;
+  const stood=[],spots=names.map(n=>SPEC.views[n]).flatMap(v=>[v.eye,v.to]),[west,north,east,south]=street.box;
   for(const l of HK_LANDMARKS){
     const x=(l.coordinates[0]-street.coordinates[0])*K,z=(street.coordinates[1]-l.coordinates[1])*111195;
     if(x<west-60||x>east+60||z<north-60||z>south+60)continue;
     const near=spots.some(p=>Math.hypot(p[0]-x,p[2]-z)<(l.breadth??40)/2+70);
     try{
       await HK_LOADER.load(l.id,near?"close":"map");const m=buildHongKongLandmark(l.id,near?"mapExterior":"map");
-      m.position.set(x,0,z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
+      m.position.set(x,0,z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);stood.push(m);m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
     }catch(error){failed.push(l.id+": "+error.message);}
     dirty=2;
   }
+  // Past the modelled streets the plain city goes on, as on the map: a box for each building (tools/far-city.mjs).
+  await HK_LOADER.files(HK_FAR_SCRIPTS);
+  const taken=[...HK_STREETS.filter(s=>s.blocks).map(({coordinates:[a,b],blocks:[w,n,e,s],within})=>{const x=(a-street.coordinates[0])*K,z=(street.coordinates[1]-b)*111195;return (within??[[w,n],[e,n],[e,s],[w,s]]).map(p=>[p[0]+x,p[1]+z]);}),
+    ...stood.map(o=>{const {min:a,max:b}=new T.Box3().setFromObject(o);return [[a.x,a.z],[b.x,a.z],[b.x,b.z],[a.x,b.z]];})];
+  const inside=(r,x,z)=>r.reduce((t,[a,b],i)=>{const [c,d]=r.at(i-1);return b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a?!t:t;},false),n=2**14,plain=[];
+  for(const [x,y,text] of HK_FAR_CITY)for(let q=Uint8Array.from(atob(text),c=>c.charCodeAt(0)),i=0;i<q.length;i+=7){
+    const lng=(x+((q[i]<<4)+(q[i+1]>>4)+.5)/4096)/n*360-180,lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+(((q[i+1]&15)<<8)+q[i+2]+.5)/4096)/n)))*180/Math.PI,at=[(lng-street.coordinates[0])*K,(street.coordinates[1]-lat)*111195];
+    if(Math.hypot(...at)<1800&&!taken.some(r=>inside(r,...at)))plain.push([...at,q[i+3],q[i+4],q[i+5]/256*Math.PI,q[i+6]*2]);
+  }
+  const city=new T.InstancedMesh(new T.BoxGeometry(1,1,1).translate(0,.5,0),new T.MeshStandardMaterial({color:"#8f979b",roughness:1}),plain.length),one=new T.Object3D();
+  plain.forEach(([x,z,w,d,turn,h],i)=>{one.position.set(x,0,z);one.rotation.y=-turn;one.scale.set(w,h,d);one.updateMatrix();city.setMatrixAt(i,one.matrix);});scene.add(city);
   await document.fonts?.ready;go(names[0]);help.textContent="拖動轉向，W A S D 行走，E／Q 升降，Shift 加快，滾輪前後。左邊揀角度，右邊是同一處的實景照片。";
   return failed;
 })();

@@ -12,6 +12,7 @@
 //
 // scripts hold: lists and objects left once the garbage is gone. Lists already copied into a mesh are to be emptied
 // (list.length=0) when a function that stays, such as onBeforeCompile, was made next to them: it keeps them all alive.
+// settled: the pictures once more, a few seconds after a turn, when those nobody can see that sharp have been made smaller.
 // halts: what long tasks take beyond 50 ms. per frame: work of the page for one frame while the view turns.
 // Requests, KB, draws, triangles, shaders and MB hardly change from run to run or between computers; the times are those
 // of this computer. A slower time is worth a look when it is worse in every round. Run nothing else meanwhile.
@@ -31,7 +32,7 @@ const districts={
 };
 // name, unit, how much worse is worth a mark, and from how much on
 const columns=[["requests","",.1,5],["KB","KB",.05,40],["ready","ms",.15,300],["script","ms",.1,250],["halts","ms",.25,150],["draws","",.05,30],["triangles","k",.05,60],
-  ["shaders","",.1,30],["geometry","MB",.05,8],["pictures","MB",.05,15],["scripts hold","MB",.08,8],["per frame","ms",.1,.6],["slow frame","ms",.3,8]];
+  ["shaders","",.1,30],["geometry","MB",.05,8],["pictures","MB",.05,15],["settled","MB",.05,15],["scripts hold","MB",.08,8],["per frame","ms",.1,.6],["slow frame","ms",.3,8]];
 
 const inside=()=>{
   const seen=window.HK_PERF={ready:0,halts:0,gaps:[]};let three;
@@ -77,7 +78,7 @@ const turn=async()=>{
   const act=(type,dx,on)=>on.dispatchEvent(new MouseEvent(type,{bubbles:true,button:2,buttons:2,clientX:x+dx,clientY:y}));
   act("mousedown",0,canvas);
   for(let i=0;i<150;i++){if(i===10)HK_PERF.turning=true;act("mousemove",Math.sin(i/150*Math.PI*2)*260,document);await new Promise(requestAnimationFrame);}
-  HK_PERF.turning=false;act("mouseup",0,document);
+  HK_PERF.turning=false;window.dispatchEvent(new Event("blur"));   // the map does not take a made-up release of the button for one, and would turn for ever
   const gaps=HK_PERF.gaps.sort((a,b)=>a-b);
   return {"slow frame":gaps[Math.floor(gaps.length*.95)],frames:150};
 };
@@ -101,8 +102,10 @@ async function measure(dir,camera,phone){
     const weights=await Promise.all(files.map(async name=>{const file=path.join(dir,decodeURIComponent(new URL(name).pathname));try{return gzipSync(await readFile(file)).length;}catch{return 0;}}));
     if(page.errors.length)console.error(`  page errors: ${page.errors.slice(0,3).join(" | ")}`);
     const before=await spent("TaskDuration"),turned=await page.evaluate(`(${turn})()`),after=await spent("TaskDuration");
+    // Pictures nobody can see that sharp become smaller once the view rests.
+    await new Promise(done=>setTimeout(done,6000));const settled=(await page.evaluate(`(${standing})()`)).pictures;
     await page.send("HeapProfiler.collectGarbage");
-    return {"scripts hold":(await page.send("Runtime.getHeapUsage")).usedSize/1e6,requests:files.length,KB:weights.reduce((a,b)=>a+b,0)/1024,script,...now,"per frame":(after-before)/turned.frames,...turned};
+    return {"scripts hold":(await page.send("Runtime.getHeapUsage")).usedSize/1e6,requests:files.length,KB:weights.reduce((a,b)=>a+b,0)/1024,script,...now,settled,"per frame":(after-before)/turned.frames,...turned};
   }finally{await page.close();await server.close();}
 }
 

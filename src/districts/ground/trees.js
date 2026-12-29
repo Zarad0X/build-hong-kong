@@ -3,15 +3,21 @@
 // a royal palm. A dozen trees are grown once and set out again and again, turned and sized a little
 // differently. Each tree has its leaves while the eye is within `reach` metres of it, the nearest `most`.
 window.buildStreetTrees=function(id,{reach=420,most=340}={}){
-  const T=window.THREE,root=new T.Group(),eye=new T.Vector3(),sizes=[2,2.6,3.3,4.2];
-  const models=[...sizes.flatMap(r=>[["camphor",1],["camphor",2],[r<2.3?"paperbark":"acacia",3]].map(([kind,seed])=>({r,h:3.6+r*1.6,kind,seed}))),{r:1.7,h:9.5,kind:"palm",seed:1},{r:1.7,h:10.5,kind:"palm",seed:2}];
+  const T=window.THREE,root=new T.Group(),eye=new T.Vector3(),sizes=[2,2.6,3.3,4.2],{leaves=[1,1,1]}=window.HK_STREETS?.find(s=>s.id===id)??{};
+  const models=[...sizes.flatMap(r=>[["camphor",1],["camphor",2],[r<2.3?"paperbark":"acacia",3]].map(([kind,seed])=>({r,h:3.6+r*1.6,kind,seed}))),{r:1.7,h:9.5,kind:"palm",seed:1},{r:1.7,h:10.5,kind:"palm",seed:2},...[1,4,7,9].map(seed=>({r:2.1,h:7,kind:"foxtail",seed})),
+    // Shrubs of a planter, where an area sets them out itself: two green ones and one with bronze leaves.
+    {kind:"bush",seed:1,tint:[.98,.74,.88]},{kind:"bush",seed:2,tint:[.8,.64,.75]},{kind:"bush",seed:3,tint:[1.25,.6,.68]}],bushes=models.length-3;
+  // Tufts for the crowns of old trees, which an area draws limb by limb (old.js); from afar both are one dappled lump, as dark as the leaves,
+  // and the two green shrubs are one as well.
+  const tufts=window.HK_STREET_OLD?models.push({kind:"tuft",seed:1},{kind:"tuft",seed:2})-2:0;
   const trees=window.HK_STREET_TREES[id].map(([a,b,c,palm])=>{
     const x=a/10,z=b/10,r=c/10,s=Math.abs(Math.round(x*7.3+z*13.7)),v=(s*.61803)%1,w=(s*.37139)%1;
     let size=0;sizes.forEach((q,i)=>{if(Math.abs(q-r)<Math.abs(sizes[size]-r))size=i;});
-    const n=palm?models.length-1-s%2:size*3+(w>.72?2:s%2),m=models[n],k=palm?.9+.25*v:r/m.r;
+    const n=palm?bushes-1-(palm>1?s%4:4+s%2):size*3+(w>.72?2:s%2),m=models[n],k=palm>1?palm*(.95+.1*v)/10/m.h:palm?.9+.25*v:r/m.r;
     return {x,z,n,d:0,early:.75+.5*((v*7.31)%1),matrix:new T.Matrix4().compose(new T.Vector3(x,0,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),w*Math.PI*2),new T.Vector3(k,(palm?k:.86+.3*v),k))};
   });
-  const counts=models.map((_,n)=>trees.filter(tree=>tree.n===n).length);
+  for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,n:bronze===2?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||wide>2.5?1:3)+(bronze===2?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
+  const lump=n=>tufts&&n>tufts?tufts:n===bushes+1?bushes:n,counts=models.map((_,n)=>trees.filter(tree=>tree.n===n).length),lumps=models.map((_,n)=>trees.filter(tree=>lump(tree.n)===n).length);
   const middle=new T.Vector3(),wide=new T.Sphere();for(const t of trees)middle.add(t);middle.y=0;middle.divideScalar(trees.length||1);
   wide.set(middle,Math.max(...trees.map(t=>Math.hypot(t.x-middle.x,t.z-middle.z)))+15);
   // From afar a crown is lumpy and dappled, not a smooth ball: corners move in and out and differ in tone.
@@ -27,21 +33,24 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
     }
     if(old)g.setAttribute("color",new T.BufferAttribute(tone,3));
   }
-  // One tier of every model: instanced copies of what the kit grows.
+  // One tier of every model: instanced copies of what the kit grows, cut off at the ground, which hides nothing on the map.
   function tier(detail){
     const parts=models.map((m,n)=>{
-      if(!counts[n])return [];
+      const copies=(detail==="map"?lumps:counts)[n];if(!copies)return [];
       const group=new T.Group(),grow=window.HK_PROPS.grove({group,seed:"street"+n},detail),bright=detail==="map"?1.12:1;
-      if(m.kind==="palm")grow.palm(0,0,0,m.h,{kind:"royal",seed:m.seed});
-      else grow.tree(0,0,0,m.h,{kind:m.kind,spread:m.r*2.15,seed:m.seed,tint:[[1.02,1,.95],[.93,.97,.86],[1.1,1.03,.9]][n%3].map(k=>k*bright)});
+      if(m.kind==="palm"||m.kind==="foxtail")grow.palm(0,0,0,m.h,{kind:m.kind==="palm"?"royal":m.kind,seed:m.seed});
+      else if(m.kind==="tuft"&&detail==="map")grow.shrubs([[0,0]],{height:1,width:1,kind:"dark",tint:[.98,.98,.82],seed:m.seed});
+      else if(m.kind==="tuft"){const {tuft,TUFT:[w,h]}=window.HK_STREET_OLD;tuft(grow,m.seed);group.scale.set(1/w,1/h,1/w);}
+      else if(m.kind==="bush")grow.shrubs([[0,0]],{height:1,width:1,kind:"dark",tint:m.tint.map(k=>k*(detail==="map"?1.9:1)),seed:m.seed});
+      else grow.tree(0,0,0,m.h,{kind:m.kind,spread:m.r*2.15,seed:m.seed,tint:[[1.02,1,.95],[.93,.97,.86],[1.1,1.03,.9]][n%3].map((k,i)=>k*bright*leaves[i])});
       grow.plant("street");group.updateMatrixWorld(true);
-      const list=[];group.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);if(detail==="map"&&m.kind!=="palm")rough(g);const copy=new T.InstancedMesh(g,o.material,counts[n]);copy.count=0;copy.boundingSphere=wide;copy.name="street-trees";root.add(copy);list.push(copy);});
+      const list=[];group.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);{const p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)<0&&m.kind!=="bush")p.setY(i,0);}if(detail==="map"&&m.kind!=="palm"&&m.kind!=="foxtail"&&m.kind!=="bush")rough(g);const copy=new T.InstancedMesh(g,o.material,copies);copy.count=0;copy.boundingSphere=wide;copy.name="street-trees";root.add(copy);list.push(copy);});
       return list;
     });
     // Sending a list again stalls the drawing, so a model keeps the one it has until a tree joins or leaves it.
     const sent=models.map(()=>null);
     return {set(chosen){
-      const lists=models.map(()=>[]);for(const tree of trees)if(chosen.has(tree))lists[tree.n].push(tree);
+      const lists=models.map(()=>[]);for(const tree of trees)if(chosen.has(tree))lists[detail==="map"?lump(tree.n):tree.n].push(tree);
       lists.forEach((list,i)=>{
         if(sent[i]&&sent[i].length===list.length&&list.every((tree,k)=>tree===sent[i][k]))return;
         sent[i]=list;

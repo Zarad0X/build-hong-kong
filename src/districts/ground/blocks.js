@@ -92,6 +92,16 @@ window.buildStreetBlocks=function(id){
     });
     now=was;
   }
+  // Where something taller rises from the very line of this one, two walls or a wall and a parapet
+  // would lie in one plane and flicker. The taller part has that stretch: here it stops at the other's foot, without a parapet.
+  const kin=D.map(([,base,h,,,,,,[list]])=>{const ring=[];for(let i=0;i<list.length;i+=2)ring.push(new T.Vector2(list[i]/10,list[i+1]/10));if(T.ShapeUtils.area(ring)<0)ring.reverse();const box=new T.Box2().setFromPoints(ring).expandByScalar(.1);return {base,h,ring,box};});
+  function stretches(a,b,h){
+    const l=a.distanceTo(b),ux=(b.x-a.x)/l,uz=(b.y-a.y)/l,along=p=>(p.x-a.x)*ux+(p.y-a.y)*uz,off=p=>Math.abs((p.x-a.x)*uz-(p.y-a.y)*ux),taken=[];
+    const line=new T.Box2().setFromPoints([a,b]);for(const o of kin)if(o.h>h+.05&&o.box.intersectsBox(line))o.ring.forEach((p,i)=>{const q=o.ring[(i+1)%o.ring.length];if(off(p)>.08||off(q)>.08)return;const from=Math.max(0,along(p)),to=Math.min(l,along(q));if(to-from>.4)taken.push([from,to,o.base]);});
+    if(!taken.length)return [[0,1,null]];
+    const at=[...new Set([0,l,...taken.flatMap(([f,t])=>[f<.2?0:f,t>l-.2?l:t])])].sort((m,n)=>m-n);
+    return at.slice(1).map((t,i)=>{const mid=(at[i]+t)/2,over=taken.filter(([f,e])=>f<mid&&e>mid);return [at[i]/l,t/l,over.length?Math.min(...over.map(o=>o[2])):null];});
+  }
   const random=s=>()=>{s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0;const v=Math.imul(s^s>>>13,3266489917);return ((v^v>>>16)>>>0)/4294967296;};
   for(const [key,base,h,floors,kind,wallHex,glassHex,roofHex,rings,words] of D){
     let outer=[];const list=rings[0];for(let i=0;i<list.length;i+=2)outer.push(new T.Vector2(list[i]/10,list[i+1]/10));
@@ -104,11 +114,12 @@ window.buildStreetBlocks=function(id){
     if(words?.window?.bay)now.bay=words.window.bay;
     const rim=words?.rim??(h>9?1.1:.5);
     for(const ring of [outer,...holes]){
-      const n=ring.length;
-      for(let i=0;i<n;i++){const a=ring[i],b=ring[(i+1)%n];const from=base>0?base:cut(a,b);if(from<h)face(a.x,a.y,b.x,b.y,from,h+rim,kind,1,bend(a,b));}
+      const n=ring.length,runs=[];
+      for(let i=0;i<n;i++){const a=ring[i],b=ring[(i+1)%n];const from=base>0?base:cut(a,b),l=a.distanceTo(b);runs[i]=l>.4&&!bend(a,b)?stretches(a,b,h):[[0,1,null]];
+        for(const [t0,t1,foot] of runs[i]){const top=foot===null?h+rim:Math.min(h,foot);if(from>=h||top<=from)continue;const p=a.clone().lerp(b,t0),q=a.clone().lerp(b,t1),k=[(b.y-a.y)/l,-(b.x-a.x)/l];face(p.x,p.y,q.x,q.y,from,top,kind,1,runs[i].length>1?[k,k,t0*l,t1*l,l]:bend(a,b));}}
       // The inner side and the top of the parapet.
       const inset=offset(ring,.25);
-      for(let i=0;i<n;i++){const j=(i+1)%n,a=ring[i],b=ring[j],c=inset[j],d=inset[i];face(d.x,d.y,c.x,c.y,h,h+rim,8,-1);
+      for(let i=0;i<n;i++)if(rim>.02)for(const [t0,t1,foot] of runs[i])if(foot===null){const j=(i+1)%n,a=ring[i].clone().lerp(ring[j],t0),b=ring[i].clone().lerp(ring[j],t1),c=inset[i].clone().lerp(inset[j],t1),d=inset[i].clone().lerp(inset[j],t0);face(d.x,d.y,c.x,c.y,h,h+rim,8,-1);
         const t=[a,b,c,d].map(p=>vertex(p.x,h+rim,p.y,0,1,0,p.x,p.y,9,8));index.push(t[0],t[2],t[1],t[0],t[3],t[2]);}
     }
     if(words)outworks(outer,h,words,base);
@@ -149,10 +160,10 @@ window.buildStreetBlocks=function(id){
   const eye=new T.Vector3(),shown={value:1},m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.85,metalness:0});
   m.customProgramCacheKey=()=>"hk-blocks";
   m.onBeforeCompile=s=>{
-    s.uniforms.hkEye={value:eye};s.uniforms.hkIn=shown;s.uniforms.hkWords={value:book};s.uniforms.hkRows={value:rows.length};
+    s.uniforms.hkEye={value:eye};s.uniforms.hkIn=shown;s.uniforms.hkWords={value:book};s.uniforms.hkRows={value:rows.length};s.uniforms.hkBusy={value:window.HK_STREET_FRONTS?.[id]?.trade?1:0};
     s.vertexShader="attribute vec4 wall;attribute vec4 look;attribute vec3 tint;attribute vec4 pane;attribute float said;varying float vSaid;varying vec4 vWall;varying vec4 vLook;varying vec3 vTint;varying vec3 vPane;varying float vFoot;varying vec3 vWorld;varying vec3 vOut;\n"
       +s.vertexShader.replace("#include <project_vertex>","vWall=wall;vLook=look;vTint=tint;vPane=pane.rgb;vFoot=pane.w;vSaid=said;vOut=normal;vWorld=(modelMatrix*vec4(position,1.)).xyz;\n#include <project_vertex>");
-    s.fragmentShader=`varying vec4 vWall;varying vec4 vLook;varying vec3 vTint;varying vec3 vPane;varying float vFoot;varying float vSaid;varying vec3 vWorld;varying vec3 vOut;uniform sampler2D hkWords;uniform float hkRows;uniform vec3 hkEye;uniform float hkIn;
+    s.fragmentShader=`varying vec4 vWall;varying vec4 vLook;varying vec3 vTint;varying vec3 vPane;varying float vFoot;varying float vSaid;varying vec3 vWorld;varying vec3 vOut;uniform sampler2D hkWords;uniform float hkRows;uniform float hkBusy;uniform vec3 hkEye;uniform float hkIn;
       float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
       float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
       float n3(vec2 p){return .5*n1(p)+.3*n1(p*2.7+9.)+.2*n1(p*6.1+31.);}
@@ -207,12 +218,24 @@ window.buildStreetBlocks=function(id){
         vec3 refl=reflect(ray,vOut);float fres=.05+.95*pow(1.-into,5.);
         if(v<street&&vFoot<.1){ // street floor: columns, a plain fascia, glass with light behind
           float bays=max(1.,floor(L/4.6+.5)),w=L/bays,c=fract(u/w),i=floor(u/w),a=fwidth(u)/w;float open=span(c,.07,.93,a)*span(v,.25,3.25,fwidth(v));
-          float shut=step(kind>1.5?.45:.80,h1(vec2(i+seed,1.)));vec2 q=vec2(fract((u+slope.x*2.5)/w),v+slope.y*2.5);
+          float shut=step(hkBusy>.5?.88:kind>1.5?.45:.80,h1(vec2(i+seed,1.)));vec2 q=vec2(fract((u+slope.x*2.5)/w),v+slope.y*2.5);
           // Behind the glass: a lit wall with shelves of goods up to head height, a door every third pane.
           vec2 z=vec2(q.x*w,q.y),g=floor(z/vec2(.42,.40)),gf=fract(z/vec2(.42,.40));float soft=smoothstep(.02,.10,px),one=h1(g+seed+i*7.);
           vec3 back=vec3(.34,.29,.22)*(.55+.6*h1(vec2(i,seed))),ware=mix(vec3(.26,.22,.17),vec3(.07,.075,.085),one)*(.5+.9*h1(g+3.+i));ware=mix(back*.45,ware,step(gf.y,.45+.4*one)*step(.05,gf.x));
           vec3 room=mix(back,mix(ware,back*.5,soft),step(z.y,2.0)*step(.3,h1(vec2(i,seed+5.))))*(.45+.55*smoothstep(0.,2.6,q.y));
           room=mix(back*.42,room,.45)*.62;   // seen from the bright street a shop is dim, its goods hardly apart
+          // On a shopping street the shops are lit. Each sells one thing in colours of its own: clothes on rails, small boxes on
+          // shelves, or a few pieces on plinths before a plain wall.
+          if(hkBusy>.5){float mood=h1(vec2(i*3.+seed,8.)),sort=h1(vec2(i+seed,14.)),own1=h1(vec2(i+seed,21.));
+            vec3 hall=mood<.4?vec3(.50,.48,.44):mood<.72?vec3(.40,.29,.18):vec3(.075,.07,.068),main=mix(vec3(.34,.30,.26),.18+.38*vec3(own1,h1(vec2(i+seed,22.)),h1(vec2(i+seed,23.))),.55);
+            vec2 cell=sort<.4?vec2(.075,1.05):vec2(.16,.29),G=floor(z/cell),F=fract(z/cell);float fine2=smoothstep(cell.x*.5,cell.x*1.6,px),a1=h1(G+seed+i*5.),b1=h1(G+seed+i*9.+2.);
+            vec3 good=mix(main*(.35+1.1*a1),vec3(.55,.52,.47)*(.4+.8*b1),step(.62,b1)),show=hall*.5;
+            if(sort<.4)show=mix(hall*.35,good*.8*(.75+.25*F.x),step(F.y,.62+.25*b1));
+            else if(sort<.78)show=mix(hall*.30,good,step(F.y,.50+.35*a1)*step(.10,F.x)*step(.08,b1));
+            else show=mix(hall*.8,good,step(.86,h1(floor(z/vec2(.55,.9))+i))*step(abs(fract(z.x/.55)-.5),.22)*step(fract(z.y/.9),.5));
+            show=mix(show,mix(hall*.42,main*.6,.45),fine2);
+            room=mix(hall*(.45+.55*smoothstep(0.,2.4,q.y)),show,step(.45,z.y)*step(z.y,2.05));room=mix(room,hall*.38,step(z.y,.45));
+            room+=vec3(.30,.27,.20)*smoothstep(1.2,2.7,q.y)*exp(-pow((fract(z.x/1.1)-.5)*4.,2.))*(1.-.6*fine2);room*=.80;}
           vec3 inside=mix(room,vec3(.30,.31,.31)*(.8+.2*step(.5,fract(v*9.))),shut);
           inside=mix(inside,sky(refl,0.),(1.-shut)*clamp(fres+.16,0.,.75));hkGlow=room*.22*open*(1.-shut);
           float pane=fract(c*3.),fr=1.-span(pane,.03,.97,a*3.)*span(v,.38,3.18,fwidth(v));inside=mix(inside,vec3(.10,.10,.105),fr*(1.-shut)*.9);rough=mix(.8,.25,open*(1.-shut));vec3 fascia=mix(body,W6.z>.5?tone(word(8.+floor(h1(vec2(i+3.,seed))*W6.z*.999)))*(.75+.3*grain):vec3(.20,.20,.20)*(.6+.9*h1(vec2(i+3.,seed))),span(v,3.35,4.15,fwidth(v))*span(c,.03,.97,a));
@@ -292,6 +315,6 @@ window.buildStreetBlocks=function(id){
   put("position",pos,3);put("normal",nor,3);put("wall",wall,4);put("look",look,4);put("tint",tint,3);put("pane",glass,4);put("said",said,1);g.setIndex(index);
   for(const list of [pos,nor,wall,look,tint,glass,said,index])list.length=0;   // copied into the mesh; the material would keep these alive
   const o=new T.Mesh(g,m);o.name="street-blocks";o.userData.overGround=true;o.castShadow=o.receiveShadow=true;root.add(o);root.userData.eye=eye;root.userData.show=t=>{shown.value=t;};
-  if(fronts)root.add(window.buildStreetFronts(id,eye,shown));
+  if(fronts){const made=window.buildStreetFronts(id,eye,shown);root.add(made);o.onBeforeRender=()=>made.userData.tell();}
   return root;
 };

@@ -57,7 +57,7 @@ window.buildKowloonHotel=detail=>{
   const TOWN=[
     [-40.6,27.6,43.3,94.8,40.3,"#5d6266",3.4,3.5,.42],[-28,28.9,30,50.6,116,"#666b70",2.9,3.2,.5],[-98.6,30.9,-58.2,100.4,56.7,"#656a6d",3.1,3.1,.45],
     [-94.9,-62.4,-61,11.2,55.5,"#50504f",2.6,2.9,.55],[72.7,-30.1,102.6,-1.7,109.4,"#4a535a",1.6,4,.8],[72,-30.1,102.6,9.1,25,"#a8802f",40,40,0],
-    [75.4,28.6,172,98.2,56.6,"#63686b",3.2,3.1,.5],[75.1,28.6,100,50,31,"#675a38",2.2,3.1,.45],[72.7,-55.5,93.3,-30.6,56.2,"#565a5d",2.6,3,.5],
+    [75.4,28.6,172,98.2,56.6,"#63686b",3.2,3.1,.5],[75.1,28.6,100,50,31,far?"#595040":"#80692f",2.2,3.1,.45],[72.7,-55.5,93.3,-30.6,56.2,"#565a5d",2.6,3,.5],
     [-38.1,-37.1,-15.8,-16.9,55.4,"#7b8083",3.6,3.1,.18],[-3.7,-42.3,41.3,-19.5,40.6,"#54585b",2.8,3.1,.5],[16.8,-70.3,41.3,-40.6,55.8,"#4b4f52",2.6,3,.5],[1.3,-127,42,-93,74.7,"#4f595d",4,4,.7],
     [CORE[0][0],CORE[0][2],CORE[0][1],-7,56.5,"#7b5a45",40,40,0],[CORE[1][0],CORE[1][2],CORE[1][1],-7,56.5,"#7b5a45",40,40,0]];
   const N=TOWN.length;
@@ -68,8 +68,8 @@ window.buildKowloonHotel=detail=>{
     float kBar(float x,float c,float w,float px){px=max(px*1.3,1e-4);return clamp(min(x+.5*px,c+w)-max(x-.5*px,c),0.,px)/px;}
     // Dark cross bars of a storey at height y: above and below the narrow pane.
     float kRails(float y,float px){float f=mod(${SILL.toFixed(3)}-y,${ROW}),on=step(${(LAST+.6).toFixed(2)},y)*step(y,${(SILL+.2).toFixed(2)});
-      float near_=max(kBar(f,-.035,.07,px)+kBar(f,${(ROW-.035).toFixed(4)},.07,px),kBar(f,${(SPAN-.03).toFixed(3)},.06,px));
-      return max(mix(near_,.052,smoothstep(.5,1.3,px/${ROW}*2.)) *on,max(kBar(y,${LAST},.07,px),kBar(y,55.3,.07,px)));}
+      float near_=max(kBar(f,-.022,.044,px)+kBar(f,${(ROW-.022).toFixed(4)},.044,px),kBar(f,${(SPAN-.02).toFixed(3)},.04,px));
+      return max(mix(near_,.034,smoothstep(.5,1.3,px/${ROW}*2.)) *on,max(kBar(y,${LAST},.07,px),kBar(y,55.3,.07,px)));}
     vec3 kTown(vec3 p,vec3 r,float rough){
       float best=1e5,axis=0.;int hit=-1;vec3 g=vec3(abs(r.x)<1e-4?1e-4:r.x,r.y,abs(r.z)<1e-4?1e-4:r.z);
       for(int i=0;i<${N};i++){vec2 a=(kBox[i].xy-p.xz)/g.xz,b=(kBox[i].zw-p.xz)/g.xz,lo=min(a,b),hi=max(a,b);float n=max(lo.x,lo.y),f=min(hi.x,hi.y);
@@ -79,11 +79,14 @@ window.buildKowloonHotel=detail=>{
       vec3 c=mix(kSky,kUp,clamp(air*1.25,0.,1.)*(1.-.75*cloud));
       if(r.y<-.02){float t=-p.y/r.y;if(t<best){hit=-1;return kRoad*mix(.8,1.15,kWave((p.xz+r.xz*t)*.3))*kDay+vec3(1.,.7,.4)*.03*(1.-kDay);}}
       if(hit>=0){
-        vec3 h=p+r*best;vec4 w=kWin[hit];float s=axis>.5?h.z:h.x,blur=best*rough+.03;vec2 cell=vec2(s/w.y,h.y/w.z),e=abs(fract(cell)-.5);
-        float fine=1.-smoothstep(.15,.5,blur/w.z),pane=smoothstep(.36,.30,e.x)*smoothstep(.31,.25,e.y)*step(.01,w.w);
+        vec3 h=p+r*best;vec4 w=kWin[hit];float s=axis>.5?h.z:h.x,blur=best*rough+.02;vec2 cell=vec2(s/w.y,h.y/w.z),id=floor(cell),e=abs(cell-id-.5),b=blur/w.yz+.006,
+          a=vec2(.17+.27*w.w,.22+.18*w.w);float has=step(.01,w.w),fine=1.-smoothstep(.12,.45,blur/w.z),n=kHash(id+float(hit)*7.);
+        vec2 i2=smoothstep(a+b,a-b,e),o2=smoothstep(a+.055+b,a+.055-b,e);float in_=i2.x*i2.y*has,rim=o2.x*o2.y*has,bar=smoothstep(.018+b.x,.018-b.x,e.x)*in_,course=smoothstep(.055+b.y,.055-b.y,.5-e.y)*has;
+        vec3 base=kCol[hit];if(p.z<-6.5&&(hit>12||hit==7||hit==5))base=vec3(.045,.05,.065);   // the north side gives back neither stone nor gold (09.jpg)
         // North faces lie in the shade of the building itself.
-        vec3 wall=kCol[hit]*(axis>.5?1.:(r.z>0.?.66:(r.y<0.?.30:.9)))*(.92+.16*kHash(floor(cell)+3.));
-        c=mix(wall*mix(1.,mix(1.,.50,pane),fine),wall*(1.-.5*w.w),1.-fine)*kDay+vec3(1.,.68,.36)*.34*(1.-kDay)*mix(.05,pane*step(.72,kHash(floor(cell)+17.)),fine);
+        vec3 wall=base*(axis>.5?1.:(r.z>0.?.66:(r.y<0.?.30:.9)))*(.90+.2*kWave(h.xz*.12+h.y*.09)),c1=wall*(1.-.26*course);
+        c1=mix(c1,wall*1.34,rim*.75);c1=mix(c1,wall*(n<.45?.30:n<.78?.62:1.12)*mix(.8,1.15,cell.y-id.y),in_);c1=mix(c1,wall*1.05,bar*.8);
+        c=mix(wall*(1.-.34*w.w),c1,fine)*kDay+vec3(1.,.68,.36)*.34*(1.-kDay)*mix(.05,in_*step(.72,kHash(id+17.)),fine);
         if(h.y<4.5)c*=.55;
       } else c*=kDay;
       return c;
@@ -100,7 +103,7 @@ window.buildKowloonHotel=detail=>{
     float v=narrow?f/${SPAN}:(f-${SPAN})/${(ROW-SPAN).toFixed(3)},still=1.-smoothstep(.25,1.1,py);
     vec3 tt=normalize(vec3(sn.z,0.,-sn.x)+1e-6),tu=vec3(0.,1.,0.);vec2 at=vec2(u-.5,.5-v);
     // Each pane leans and bulges a little of its own, so straight lines in it wander.
-    vec2 lean=((h.xy-.5)*.012+at*(h.zw*1.4-.3)*.014+(vec2(kWave(vec2(u*2.2+h.x*40.,hkPos.y*1.1)),kWave(vec2(u*1.7,hkPos.y*1.6+h.y*30.)))-.5)*.018)*mix(.35,1.,still);
+    vec2 lean=((h.xy-.5)*.034+at*(h.zw*1.4-.3)*.020+(vec2(kWave(vec2(u*2.2+h.x*40.,hkPos.y*1.1)),kWave(vec2(u*1.7,hkPos.y*1.6+h.y*30.)))-.5)*.013)*mix(.35,1.,still);
     vec3 m=normalize(sn+tt*lean.x+tu*lean.y),ray=reflect(sv,m),from=hkPos+sn*.01,back;float rough=.006+(1.-still)*.02;
     float xv=${(PK-HF).toFixed(4)}-${P}*(going>0.?floor((${(PK-HF).toFixed(4)}-hkPos.x)/${P}):ceil((${(PK-HF).toFixed(4)}-hkPos.x)/${P})),zv=side>0.?${(ZS-HF).toFixed(4)}:${(ZN+HF).toFixed(4)};
     bool open_=!fold||abs(xv)>38.||(side<0.&&((xv>${CORE[0][0]}&&xv<${CORE[0][1]})||(xv>${CORE[1][0]}&&xv<${CORE[1][1]})));
@@ -111,13 +114,16 @@ window.buildKowloonHotel=detail=>{
       back=mix(kTown(q+n2*.01,b2,rough*1.6)*kKeep,kLine*kDay*.7,kRails(q.y,py*1.3+t*rough));
       back=mix(back,kLine*kDay*.5,smoothstep(.10,.02,(q.z-zv)*side));
     } else back=kTown(from,ray,rough);
-    float facing=min(1.,abs(dot(sn,sv)));back*=mix(1.12,1.,smoothstep(.05,.5,facing))*(narrow?1.06:.94+.12*h.z);
+    float facing=min(1.,abs(dot(sn,sv)));back*=mix(1.12,1.,smoothstep(.05,.5,facing))*(narrow?.97:.90+.18*h.z);
     // Net curtains behind and old rain marks: pale upright streaks in the middle of the big panes (03.jpg, 01.jpg).
     if(!narrow&&row>-2.&&hkPos.y>${LAST}){
       float w=smoothstep(.06,.16,u)*smoothstep(.95,.84,u)*smoothstep(.12,.3,v+.12*kWave(vec2(u*9.,id.y+id.x)))*smoothstep(.97,.86,v+.16*kWave(vec2(u*6.+7.,id.y)));
-      float pleat=mix(.5,.5+.5*sin(u*70.+h.x*9.),1.-smoothstep(.01,.04,ph));back+=(kSky*.16*(.35+.65*pleat)*w*(.35+h.w))*kDay;}
+      // drawn from one side or the other, more or less closed
+      float shut=smoothstep(.0,.06,(h.z>.5?u:1.-u)-(h.y>.55?0.:.75*h.y))*(.25+.95*h.w);
+      float pleat=mix(.5,.5+.5*sin(u*58.+h.x*9.+2.*kWave(vec2(u*7.,id.x))),1.-smoothstep(.01,.04,ph));back=mix(back,back*.90+kSky*(.05+.20*pleat)*kDay,w*shut*.8);}
     back+=vec3(.55,.52,.47)*.05*smoothstep(.62,1.,v)*kWave(vec2(u*26.,id.x+hkPos.y*.4))*kDay*(narrow?0.:1.);`;
   const FINISH=close=>`
+    if(side<0.&&fold)back*=vec3(.60,.61,.76);
     float rails=kRails(hkPos.y,py),seam=max(kBar(u,-.03,.06,ph/${HF}),kBar(u,.97,.06,ph/${HF}));
     float k=mix(.55,.90,kDay);${close?"":"back+=vec3(1.,.66,.34)*.42*(1.-kDay)*step(.86,h.y)*(narrow?0.:1.)*mix(.55,1.,kWave(vec2(u*5.,v*4.)+h.xy*20.));k=1.;"}
     if(h.x>.988&&!narrow&&hkPos.y>${LAST}){back*=.22;k=.6;}
@@ -126,7 +132,7 @@ window.buildKowloonHotel=detail=>{
   function mirror(material,sky,up,keep=.34){
     const has=Object.hasOwn(material,"onBeforeCompile"),under=has?material.customProgramCacheKey():"";if(!has)hk.shader(material,"","");
     const base=material.onBeforeCompile,look=window.HK_LOOK.of(material),{eye,onMap}=hk.view,v4=a=>new T.Vector4(...a);
-    const own={kSky:{value:light(sky)},kUp:{value:light(up)},kLine:{value:light("#23282d")},kRoad:{value:light("#33373b")},kKeep:{value:keep},kBox:{value:TOWN.map(b=>v4(b.slice(0,4)))},kWin:{value:TOWN.map(b=>v4([b[4],b[6],b[7],b[8]]))},kCol:{value:TOWN.map(b=>light(b[5]))}},live={kEye:{value:eye},kAtlas:onMap,kDay:hk.strength};
+    const own={kSky:{value:light(sky)},kUp:{value:light(up)},kLine:{value:light("#363c42")},kRoad:{value:light("#33373b")},kKeep:{value:keep},kBox:{value:TOWN.map(b=>v4(b.slice(0,4)))},kWin:{value:TOWN.map(b=>v4([b[4],b[6],b[7],b[8]]))},kCol:{value:TOWN.map(b=>light(b[5]))}},live={kEye:{value:eye},kAtlas:onMap,kDay:hk.strength};
     material.customProgramCacheKey=()=>`kowloon-hotel-mirror-${far||detail==="mapExterior"?1:0}|${under}`;material.userData.mergeable=true;
     material.onBeforeCompile=(s,renderer)=>{base.call(material,s,renderer);Object.assign(s.uniforms,live,own);
       s.fragmentShader=(/uniform\s+mat4\s+hkLocal/.test(s.fragmentShader)?"":"uniform mat4 hkLocal;\n")+MIRROR+s.fragmentShader.replace("#include <opaque_fragment>",`{${LOOK}${FINISH(has)}}\n#include <opaque_fragment>`);};
@@ -139,7 +145,7 @@ window.buildKowloonHotel=detail=>{
   const metal=(color,sky,town,panel=[1.2,3],more={})=>clad.metal(std(color,.5,.25),{sky,town,panel,joint:10,line:"#5a5b5b",matte:.6,vary:.05,...more});
   const M={
     glass:mirror(pane(),"#b9c4cd","#7f9ab2"),
-    stone:granite("#937d69","#9d8875",{share:.18,vary:.05,grout:"#6a5a4b"}),core:granite("#8a644b","#976f54",{size:[1290,1000],share:.3,vary:.06}),skirt:clad.tile(std("#8b7260",.7),{color:"#8b7260",second:"#967e6c",share:.3,grout:"#4a3930",size:[680,1500],joint:7,bond:0,vary:.06,gloss:.05}),
+    stone:granite("#988270","#9c8775",{share:.16,vary:.022,grout:"#4a3c31",joint:11}),core:granite("#8a644b","#906950",{size:[1290,1000],share:.3,vary:.03,grout:"#4a372b",joint:10}),skirt:clad.tile(std("#8b7260",.7),{color:"#8b7260",second:"#967e6c",share:.3,grout:"#4a3930",size:[680,1500],joint:7,bond:0,vary:.06,gloss:.05}),
     base:clad.tile(std("#7d6656",.85),{color:"#7d6656",grout:"#4d3f36",size:[1200,600],joint:8,bond:0,vary:.06,gloss:.02}),
     cope:std("#62666a",.45,.45),dark:std("#2b2e31",.55,.3),line:std("#25292d",.5,.3),deck:std("#6d5f54",.95),roofing:std("#8b8984",.95),white:std("#d5d7d6",.55,.1),
     frame:metal("#a8a6a1","#c3c2be","#8f8c86",[3,2.9]),grey:metal("#9a9995","#b9b9b6","#7d7b77",[1.6,1.4]),black:clad.glass(std("#111315",.12,.2),{sky:"#6b7378",up:"#4a5258",town:"#1c1e20",mirror:.5,pane:[1.2,3],joint:far?0:14,line:"#050606",tilt:.1,bow:.1}),
@@ -147,10 +153,20 @@ window.buildKowloonHotel=detail=>{
     louvre:clad.metal(std("#8a8786",.6,.2),{sky:"#aeabaa",town:"#7a7776",ribs:{pitch:150,width:80,depth:80,run:"across",behind:.3},matte:.6,vary:.05}),
     hall:clad.glass(std("#4b3a26",.12,.1,{emissive:"#a97a40",emissiveIntensity:.5}),{sky:"#8d9a9d",up:"#6d7b80",town:"#3e3a33",mirror:.28,pane:[1.5,4],joint:far?40:0,line:"#2a2826",tilt:.1,bow:.1}),
     paving:clad.tile(std("#8f7a6d",.9),{color:"#8f7a6d",grout:"#5f5148",size:[100,100],joint:8,bond:0,vary:.10,gloss:.03}),dish:std("#e3e4e2",.6),mesh:std("#4b4d4e",.7,.3),planter:clad.tile(std("#6b4b3d",.3),{color:"#6b4b3d",grout:"#3b2a22",size:[1000,800],joint:5,bond:0,vary:.06,gloss:.14}),leaf:std("#5c6c2c",.95),
+    rim:std("#bdbcae",.7),
     lit:std("#e8c58e",.6,0,{emissive:"#ffd9a0",emissiveIntensity:.7})
   };
+  M.soffit=far?M.skirt:std("#6e5748",.3);
+  if(!far){
+    const cells=(w,h,x0,y0,L,H,paint)=>{const map=hk.canvas(w,h,paint);map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(1/L,1/H);map.offset.set(-x0/L,-y0/H);return std("#ffffff",.75,0,{map});};
+    const dirt=(c,r,w,h,n)=>{for(let i=0;i<n;i++){const x=r()*w,y=r()*h,l=h*(.08+.34*r()),g=c.createLinearGradient(0,y,0,y+l);g.addColorStop(0,`rgba(46,42,32,${.10+.32*r()})`);g.addColorStop(1,"rgba(46,42,32,0)");c.fillStyle=g;c.fillRect(x,y,1+r()*r()*26,l);}};
+    M.screen=cells(1024,1024,0,4.92,4.38,4.3,(c,w,h)=>{const r=hk.rng(1701);c.fillStyle="#a7a798";c.fillRect(0,0,w,h);const X=w/8,Y=h/6;
+      for(let i=0;i<8;i++)for(let j=0;j<6;j++){const x=i*X,y=j*Y,v=(r()-.5)*34;c.fillStyle=`rgb(${165+v},${166+v},${150+v})`;c.fillRect(x+7,y+7,X-14,Y-14);c.fillStyle="#6f6f62";c.fillRect(x+7,y+7,X-14,9);c.fillStyle="#d3d2c4";c.fillRect(x+7,y+Y*.62,X-14,12);c.fillStyle="#7d7c6e";c.fillRect(x+7,y+Y*.62+12,X-14,8);c.fillStyle="#cfcec0";c.fillRect(x,y,7,Y);c.fillRect(x,y,X,6);c.fillStyle="#6a695d";c.fillRect(x+7,y+6,5,Y-6);}dirt(c,r,w,h,170);});
+    M.louvre=cells(2048,640,0,5.3,12.06,3.65,(c,w,h)=>{const r=hk.rng(1702);c.fillStyle="#6c6967";c.fillRect(0,0,w,h);for(let i=0;i<24;i++)for(let j=0;j<3;j++){const x=i*w/24,y=j*h/3,v=(r()-.5)*36;c.fillStyle=`rgb(${128+v},${124+v},${122+v})`;c.fillRect(x+3,y+3,w/24-6,h/3-6);}
+      for(let y=0;y<h;y+=13){c.fillStyle="#2f2d2d";c.fillRect(0,y,w,5);c.fillStyle="#b3aeab66";c.fillRect(0,y+5,w,2);}for(let i=0;i<24;i++){c.fillStyle="#8f8b88";c.fillRect(i*w/24,0,5,h);}dirt(c,r,w,h,260);});
+  }
   // ---- ★ advertising panels and the interlaced band, drawn on one sheet. Our own pictures after 01.jpg, 02.jpg; no telephone numbers.
-  const hei='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',kai='"Kaiti TC","STKaiti","DFKai-SB","Noto Serif TC",serif',serif='"Didot","Bodoni 72","Playfair Display","Times New Roman",serif',latin='"Helvetica Neue","Avenir Next",Arial,sans-serif';
+  const hei='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',kai='"Kaiti TC","STKaiti","DFKai-SB","Noto Serif TC",serif',serif='"Didot","Bodoni 72","Playfair Display","Times New Roman",serif',script='"Snell Roundhand","Apple Chancery","Segoe Script","URW Chancery L",cursive',latin='"Helvetica Neue","Avenir Next",Arial,sans-serif';
   const C=far?256:512,ART={};
   const art=hk.canvas(C*4,C*3,(c,W,H)=>{
     const r=hk.rng(1217);let n=0;
@@ -159,7 +175,7 @@ window.buildKowloonHotel=detail=>{
     const glow=(x,y,R,col,a=1)=>{const g=c.createRadialGradient(x-R*.15,y-R*.2,R*.1,x,y,R);g.addColorStop(0,col);g.addColorStop(.82,col+"b0");g.addColorStop(1,col+"00");c.globalAlpha=a;c.fillStyle=g;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.globalAlpha=1;};
     const word=(t,x,y,size,col,font,weight=400,align="center",sx=1)=>{c.save();c.translate(x,y);c.scale(sx,1);c.fillStyle=col;c.textAlign=align;c.textBaseline="middle";c.font=`${weight} ${size}px ${font}`;c.fillText(t,0,0);c.restore();};
     const bokeh=(a,b,col,k)=>{wash(a,b,a);for(let i=0;i<k;i++)glow(r()*512,r()*430,60+r()*120,col[i%col.length],.35+r()*.5);};
-    const swash=(L,rest,x,y,s,col)=>{word(L,x,y,s*1.7,col,serif,400,"left");word(rest,x+s*1.02,y+s*.18,s,col,serif,400,"left");};
+    const swash=(L,rest,x,y,s,col)=>{word(L,x-s*.55,y-s*.02,s*2.35,col,script,400,"left");word(rest,x+s*1.02,y+s*.22,s*.92,col,serif,400,"left");};
     const bowl=(x,y,R,rim,food)=>{c.fillStyle="#0002";c.beginPath();c.ellipse(x+8,y+12,R,R,0,0,7);c.fill();c.fillStyle=rim;c.beginPath();c.arc(x,y,R,0,7);c.fill();const g=c.createRadialGradient(x,y,2,x,y,R*.8);g.addColorStop(0,food[0]);g.addColorStop(1,food[1]);c.fillStyle=g;c.beginPath();c.arc(x,y,R*.8,0,7);c.fill();for(let i=0;i<R*.9;i++){const a=r()*7,d=Math.sqrt(r())*R*.7;c.fillStyle=food[2+i%(food.length-2)];c.beginPath();c.ellipse(x+Math.cos(a)*d,y+Math.sin(a)*d,3+r()*9,2+r()*4,r()*3,0,7);c.fill();}};
     cell("elegance",()=>{bokeh("#2a2208","#8a7418",["#d9bf2f","#b89a1c","#f0dc6a"],7);swash("E","legance",120,300,84,"#f4efdd");});
     cell("modern",()=>{bokeh("#241c0c","#6d5a18",["#e6cf3a","#c7a82a","#f7e88a"],8);swash("M","odern",190,400,84,"#f6f0dc");});
@@ -172,8 +188,9 @@ window.buildKowloonHotel=detail=>{
     cell("tea",()=>{wash("#5d8f3a","#9cc06a","#47702c");for(let k=0;k<3;k++){const y=130+k*130,w=110+k*34;c.fillStyle="#f4f2ea";c.beginPath();c.ellipse(256,y,w,20,0,0,7);c.fill();for(let i=0;i<6+k*2;i++){const x=256-w*.75+i*w*1.5/(5+k*2);c.fillStyle=["#d8894a","#f0dcae","#b5452f","#f2c9cf","#7a4a2a"][(i+k)%5];c.beginPath();c.ellipse(x,y-20,17,20,0,0,7);c.fill();}}c.strokeStyle="#d9b85a";c.lineWidth=6;c.beginPath();c.moveTo(256,40);c.lineTo(256,400);c.stroke();});
     cell("cafe",()=>{wash("#17120f","#2c211a","#120e0c");word("百份百",256,95,104,"#e8742c",hei,800);c.fillStyle="#f4f1ea";c.beginPath();c.moveTo(130,260);c.lineTo(382,260);c.quadraticCurveTo(370,440,256,440);c.quadraticCurveTo(142,440,130,260);c.fill();c.fillStyle="#c98a4c";c.beginPath();c.ellipse(256,262,122,30,0,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.ellipse(250,250,84,24,0,0,7);c.fill();c.strokeStyle="#f4f1ea";c.lineWidth=18;c.beginPath();c.arc(392,330,40,-1.4,1.6);c.stroke();});
     cell("kpm",()=>{wash("#eaf3f6","#cfe3ea","#a9cddb");word("KPM",300,120,104,"#27485a",latin,700);c.fillStyle="#3f87a6";c.fillRect(40,250,200,190);c.fillStyle="#f6fafb";c.beginPath();c.arc(140,345,72,0,7);c.fill();c.fillStyle="#9dbfcb";c.beginPath();c.arc(140,345,40,0,7);c.fill();c.fillStyle="#fff";c.fillRect(140,360,300,30);c.fillStyle="#6f9fb2";for(let i=0;i<4;i++)c.fillRect(300,250+i*24,160-i*22,9);});
-    // stone with raised lines crossing at all angles
-    cell("band",()=>{wash("#85705f","#8c7766","#7f6a5a");c.lineCap="round";for(const [dx,col,w] of [[3,"#4b3a2f",7],[0,"#a48f7d",4]]){const q=hk.rng(77);for(let i=-4;i<30;i++){const x=i*19,y=q()*90,k=(q()-.5)*330;c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x+dx,-8+dx);c.quadraticCurveTo(x+k*.4+y+dx,256+dx,x+k+dx,520+dx);c.stroke();}for(let i=0;i<7;i++){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(-8,40+i*70+dx);c.bezierCurveTo(150,q()*512+dx,330,q()*512+dx,520,40+q()*430+dx);c.stroke();}}});
+    // grey-brown stone with coarse dark lines, straight or nearly so, that cross to uneven lozenges (03.jpg, 01.jpg); drawn in metres
+    cell("band",()=>{wash("#947b6a","#9b8371","#8d7564");c.save();c.scale(160,400);const q=hk.rng(77),L=[];for(let i=0;i<13;i++)for(const e of [1,-1])L.push([i*.32-.5+q()*.24,e*(.25+q()*1.15),(q()-.5)*.14]);for(let i=0;i<4;i++)L.push([-1.5+q(),4.5+q()*2,0]);
+      for(const [d,col,w] of [[.012,"#b8a08c",.034],[0,"#46382f",.032]]){c.strokeStyle=col;c.lineWidth=w;for(const [x,k,b] of L){c.beginPath();c.moveTo(x+d,-.05+d);c.quadraticCurveTo(x+k/2+b+d,.64+d,x+k+d,1.33+d);c.stroke();}}c.restore();});
   });
   art.wrapS=T.ClampToEdgeWrapping;art.anisotropy=8;
   M.art=std("#ffffff",.5,0,{map:art,emissive:"#ffffff",emissiveMap:art,emissiveIntensity:.30});M.band=std("#ffffff",.8,0,{map:art,emissive:"#ffd9a8",emissiveMap:art,emissiveIntensity:.10});
@@ -193,7 +210,7 @@ window.buildKowloonHotel=detail=>{
   // ★ the skirt of stone under the folds, cut by a plane that slants down and inwards
   for(let i=0;i+1<south.length;i++){const [a,b]=[south[i],south[i+1]],w=wall(a,b),A=DROP(a[1]),B=DROP(b[1]);
     face(podium,M.skirt,[w.at(0,A),w.at(w.L,B),w.at(w.L,Y0),w.at(0,Y0)]);
-    face(podium,M.skirt,[[a[0],DROP(EAVE),EAVE],[b[0],DROP(EAVE),EAVE],[b[0],B,b[1]],[a[0],A,a[1]]],[[a[0],EAVE],[b[0],EAVE],[b[0],b[1]],[a[0],a[1]]]);
+    face(podium,M.soffit,[[a[0],DROP(EAVE),EAVE],[b[0],DROP(EAVE),EAVE],[b[0],B,b[1]],[a[0],A,a[1]]],[[a[0],EAVE],[b[0],EAVE],[b[0],b[1]],[a[0],a[1]]]);
     w.bar(tower,M.line,0,w.L,Y0-.05,Y0+.05,-.05,.05,false);}
   // ★ stone ends with the V of glass in the middle
   for(const s of [1,-1]){
@@ -238,7 +255,7 @@ window.buildKowloonHotel=detail=>{
   // Hankow Road: a slatted screen, then five pictures
   lightbox(wall([-41.8,-5.12],[-41.8,9.15]),[["elegance",2.7],["cafe",5.55],["tea",8.45],["inspire",11.2],["chilli",14.27]]);
   {const o=4.38;
-    HR.pane(podium,M.screen,0,o,BAND[0]-.1,BOX[1]);for(const x of [0,2.2,o])HR.bar(podium,M.white,Math.max(0,x-.05),x+.05,BAND[0]-.1,BOX[1]+.1,0,.1);for(const y of [BAND[0]-.1,6.35,7.8,BOX[1]])HR.bar(podium,M.white,0,o,y,y+.1,0,.09,false);}
+    HR.pane(podium,M.screen,0,o,BAND[0]-.1,BOX[1]);for(const x of [0,2.19,o])HR.bar(podium,M.rim,Math.max(0,x-.05),x+.05,BAND[0]-.1,BOX[1]+.1,0,.16);for(const y of [BAND[0]-.1,6.35,7.8,BOX[1]])HR.bar(podium,M.rim,0,o,y,y+.1,0,.13,false);}
   for(const [x0,x1,z0,z1] of [[36.6,41.9,-5.8,9.12],[-41.8,-35.5,-9.5,9.15]]){flat(podium,M.roofing,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],BOX[1]+.06);flat(podium,M.grey,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],BAND[0]-.1,false);}
   wall([-35.5,9.15],[-35.5,EAVE]).pane(podium,M.frame,0,4.15,BAND[0]-.12,BOX[1]+.1);wall([36.6,EAVE],[36.6,9.15]).pane(podium,M.frame,0,4.15,BAND[0]-.12,BOX[1]+.1);wall([-36,-9.5],[-41.8,-9.5]).pane(podium,M.base,0,5.8,0,BOX[1]);
   // Nathan Road, north part: grey-green louvres in a pale frame (03.jpg, 2021)
@@ -248,22 +265,10 @@ window.buildKowloonHotel=detail=>{
 
   // ---- ★ forecourt on Middle Road: ceiling of prism lamps, mirror columns, the glass of the lobby
   const CX=[-30.2,-21.6,-12.9,-4.3,4.4,13,21.7,30.3],CY=DROP(EAVE),GZ=1.9,CR=.75,CZ=3.35;
-  // eight mirror lobes to a column (06.jpg at full size). What they give back is painted: the street to the south, the lobby's
-  // lamps to the north, the prisms above; the ray decides which part of it is seen.
-  const colG=(()=>{const n=far?20:120,p=[],ix=[],q=a=>CR-.10+.10*Math.abs(Math.sin(4*a));for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,r=q(a);p.push(r*Math.sin(a),-CY/2,r*Math.cos(a),r*Math.sin(a),CY/2,r*Math.cos(a));if(i<n){const k=i*2;ix.push(k,k+2,k+3,k,k+3,k+1);}}
+  // eight mirror lobes to a column (06.jpg at full size); what they give back is worked out in the near file
+  const colG=(()=>{const n=far?20:120,p=[],ix=[],q=a=>CR-.05+.05*Math.abs(Math.sin(4*a));for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,r=q(a);p.push(r*Math.sin(a),-CY/2,r*Math.cos(a),r*Math.sin(a),CY/2,r*Math.cos(a));if(i<n){const k=i*2;ix.push(k,k+2,k+3,k,k+3,k+1);}}
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(new Float32Array(p.length/3*2),2));g.setIndex(ix);g.computeVertexNormals();return g;})();
-  {const scene=hk.canvas(1024,256,(c,w,h)=>{const r=hk.rng(606);c.fillStyle="#3b3f42";c.fillRect(0,0,w,h);c.filter="blur(3px)";
-      // u .25 to .75 is the lobby (north): dusk and warm lamps; the rest is the street: pale fronts, blue shade, dark gaps between
-      for(let i=0;i<22;i++){const u=i/22,x=u*w,street=u<.24||u>.76;c.fillStyle=street?["#a9bdc9","#7f97a5","#cfd9de","#39444b","#8d9ba1","#23292d"][i%6]:["#2a231c","#4d3c28","#171513","#6b512f"][i%4];c.fillRect(x,h*.10,w/22+2,h*.68);
-        if(street&&i%6<3)for(let y=h*.16;y<h*.6;y+=11){c.fillStyle="#2d3a4240";c.fillRect(x+4,y,w/22-10,5);}}
-      c.filter="blur(1px)";for(let i=0;i<700;i++){const l=r();c.fillStyle=l>.75?"#ffeec8":l>.4?"#b08d57":"#4a3a24";c.beginPath();c.ellipse(r()*w,h*.115*r(),3+r()*6,1.5+r()*3,0,0,7);c.fill();}
-      c.filter="none";const g=c.createLinearGradient(0,h*.70,0,h);g.addColorStop(0,"#6b594f00");g.addColorStop(.4,"#75645a");g.addColorStop(1,"#54473f");c.fillStyle=g;c.fillRect(0,h*.70,w,h*.30);});
-    scene.wrapS=T.RepeatWrapping;scene.wrapT=T.ClampToEdgeWrapping;
-    M.column=std("#8d9092",.1,.5);hk.shader(M.column,"kowloon-hotel-column",`{
-      vec3 cn=inverseTransformDirection(normal,viewMatrix),ce=qAtlas?qEye:cameraPosition,sn=normalize((hkLocal*vec4(cn,0.)).xyz),sv=normalize((hkLocal*vec4(isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):hkWorld-ce,0.)).xyz);
-      vec3 r=reflect(sv,sn);float flat_=max(length(r.xz),.12),y=hkPos.y+r.y/flat_*2.2;vec2 at=vec2(atan(r.x,r.z)/6.2831853,.24+.64*y/${CY.toFixed(3)});
-      vec3 back=textureLod(qScene,vec2(at.x,clamp(at.y,.02,.98)),1.).rgb;back*=mix(.62,1.05,smoothstep(.0,.45,abs(dot(sn,sv))));
-      outgoingLight=mix(outgoingLight,back*mix(.35,.95,qDay),.88);}`,{qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength,qScene:{value:scene}},"uniform mat4 hkLocal;uniform vec3 qEye;uniform bool qAtlas;uniform float qDay;uniform sampler2D qScene;");}
+  M.column=std("#8d9599",.2,.6);
   const colM=new T.InstancedMesh(colG,M.column,CX.length),o=new T.Object3D();CX.forEach((x,i)=>{o.position.set(x,CY/2,CZ);o.updateMatrix();colM.setMatrixAt(i,o.matrix);});colM.name="kowloon-hotel_columns";colM.castShadow=colM.receiveShadow=true;court.add(colM);
   if(!detail)yard();
   flat(ground,M.paving,[[-35.4,GZ],[36.5,GZ],[36.5,8.3],[-35.4,8.3]],.04);
@@ -313,7 +318,7 @@ window.buildKowloonHotel=detail=>{
   // dishes in the western third, on a grid of beams
   for(const [a,b] of [[[-20.5,1.5],[-40,1.5]],[[-20.5,-3],[-40,-3]],[[-22,6],[-40,6]]])rod(roof,M.cope,[a[0],TOP-.16,a[1]],[b[0],TOP-.16,b[1]],.12);for(let x=-22;x>-40;x-=4.4)rod(roof,M.cope,[x,TOP-.16,-3],[x,TOP-.16,6],.1);
   const bowl=(x,y,z,R,m,yaw,tip)=>{const g=new T.Group();const p=[];for(let i=0;i<=6;i++)p.push(new T.Vector2(R*i/6,.26*R*(i/6)**2));const s=new T.Mesh(new T.LatheGeometry(p,far?12:28),m);s.castShadow=true;g.add(s);g.position.set(x,y,z);g.rotation.set(tip,yaw,0,"YXZ");g.name="kowloon-hotel_dish";roof.add(g);rod(roof,M.cope,[x,TOP-.5,z],[x,y,z],.14);for(const e of [-1,1])rod(roof,M.cope,[x+e,TOP-.5,z-.8],[x,y,z],.06);};
-  M.dish.side=M.mesh.side=T.DoubleSide;bowl(-26.4,TOP+1.7,.1,1.9,M.dish,2.5,1.0);bowl(-33,TOP+1.5,2.9,1.8,M.dish,2.8,.5);bowl(-37,TOP+1.3,4.4,1.4,M.mesh,2.2,.9);
+  M.dish.side=M.mesh.side=T.DoubleSide;M.dish.color.set("#b4b6b3");bowl(-26.4,TOP+1.7,.1,1.9,M.dish,1.21,1.15);bowl(-33,TOP+1.2,2.9,1.8,M.dish,2.8,.35);bowl(-37,TOP+1.5,4.4,1.5,M.mesh,2.4,.95);
   // the western cradle frame (orthophoto)
   for(const x of [-39.9,-38.4])for(const y of [.55,1.15])rod(roof,M.white,[x,TOP+y,-5],[x,TOP+y,6],.06);for(let z=-5;z<=6;z+=2.2)rod(roof,M.white,[-39.9,TOP+1.15,z],[-38.4,TOP+1.15,z],.05);for(const x of [-39.9,-38.4])for(const z of [-5,.5,6])rod(roof,M.white,[x,TOP-.5,z],[x,TOP+1.15,z],.06);
   // light frames along the north edge between the cores

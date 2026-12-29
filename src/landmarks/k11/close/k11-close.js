@@ -6,11 +6,11 @@ window.K11Close=k=>{
   const unit=new T.BoxGeometry(1,1,1),drum=new T.CylinderGeometry(1,1,1,12);
 
   // ---- names, only those a dated photograph shows (09-2022, 05-2022, 09-2024, 03-2025), in plain letters
-  const NAMES=[["Cartier","italic 500 92px 'Snell Roundhand','Apple Chancery',cursive","#e9dcc0"],["SAINT LAURENT","700 74px 'Helvetica Neue',Arial,sans-serif","#c9a25a"],["GUCCI","500 92px 'Times New Roman',serif","#5b5a55"],["LOEWE","500 84px 'Times New Roman',serif","#2d2b29"],["GIORGIO ARMANI","500 74px 'Times New Roman',serif","#2d2b29"],["ARTUS","500 80px Georgia,serif","#d9c39a"]];
+  const NAMES=[["Cartier","italic 500 92px 'Snell Roundhand','Apple Chancery',cursive","#fbf6ea"],["SAINT LAURENT","700 74px 'Helvetica Neue',Arial,sans-serif","#dcb05c"],["GUCCI","500 92px 'Times New Roman',serif","#3f3c37"],["LOEWE","500 84px 'Times New Roman',serif","#2d2b29"],["GIORGIO ARMANI","500 74px 'Times New Roman',serif","#2d2b29"],["ARTUS","500 80px Georgia,serif","#d9c39a"]];
   const page=hk.canvas(1024,768,(c,w)=>{c.clearRect(0,0,w,768);c.textAlign="center";c.textBaseline="middle";NAMES.forEach(([t,f,q],i)=>{c.font=f;c.fillStyle=q;c.fillText(t,w/2,i*128+66,w-20);});});page.colorSpace=T.SRGBColorSpace;page.anisotropy=8;
   M.names=std("#ffffff",.5,.1,{map:page,transparent:true,alphaTest:.35,emissive:"#ffffff",emissiveMap:page,emissiveIntensity:.12});GLOW.push([M.names,.12,1.6]);
   const name=(i,w,t,y,h,d)=>{const s=h*8,v1=1-i/6,v0=1-(i+1)/6;w.pane(mall,M.names,t-s/2,t+s/2,y,y+h,d,[[0,v0],[1,v0],[1,v1],[0,v1]]);};
-  name(0,wall([-13.7,56.2],[-2.6,56]),3.6,11.1,1.5,.28);name(1,wall([8.8,55.8],[26.6,53.6]),14.2,12.1,1.05,.12);name(2,wall([31.6,52.6],[51.4,45.6]),10.3,11.6,1.5,.4);
+  name(0,wall([-13.7,56.2],[-2.6,56]),4.4,10.7,2,.28);name(1,wall([8.8,55.8],[26.6,53.6]),13.6,11.95,1.45,.12);name(2,wall([31.6,52.6],[51.4,45.6]),10.3,11.6,1.5,.4);
   {const q=wall([22.6,-21],[11,-25]),b=wall([9.6,-27.6],[5.4,-28.6]);b.bar(mall,M.white,.2,b.L-.1,7.2,8.5,0,.12);name(4,b,b.L/2,7.35,.95,.15);}
   {const l=lane(k.inset(k.N,.7).slice(1)),[x,z]=along(l,62),[u,v]=along(l,68.4);name(3,wall([x,z],[u,v]),3.2,3.95,.95,.34);}
   {const v=wall([42,2],[37.8,-26]);v.bar(mall,M.timber,24.6,27.4,2.4,4,0,.3);name(5,v,26,2.8,.7,.33);}
@@ -32,7 +32,7 @@ window.K11Close=k=>{
 
   // ---- Visual Corridor: mirror tiles hung at every angle in a frame of bronze (Leigh & Orange with K11; 09-2022)
   {const {x0,x1,z0,z1,y}=k.VOID,L=[],C=["#4e6d62","#6f8d80","#8c8f83","#a08a5e","#c9c4ae","#2f403b","#5d6f73","#b59f6c"],n=17,m=18;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=x0+.9+(x1-x0-1.8)*i/(n-1),z=z0+1.2+(z1-z0-2.4)*j/(m-1)-(x-x0)*.12;if(rnd()<.06)continue;L.push([x,y-.55-rnd()*.5,z,.84,.03,.84,(rnd()-.5)*.55,(rnd()-.5)*.2,(rnd()-.5)*.55,C[Math.floor(rnd()*8)]]);}
-    M.mirror=std("#ffffff",.12,.75);many(artus,unit,M.mirror,L,"k11_mirror_tiles");const l=lane([[x0-.4,z1-.2],[x1+.6,z1-2.4],[x1-.4,z0-3.4],[x0-.4,z0+.2]],2.4,true);bar(artus,M.slab,l,y-1.2,y,-.1,.55);skin(artus,M.edge,l,y-1.2,y-1.1,.57);skin(artus,M.dark,dress([...l.p].reverse(),true),y-1.2,y,.1);}
+    M.mirror=std("#ffffff",.18,.4,{emissive:"#b9b79f",emissiveIntensity:.16});many(artus,unit,M.mirror,L,"k11_mirror_tiles");const l=lane([[x0-.4,z1-.2],[x1+.6,z1-2.4],[x1-.4,z0-3.4],[x0-.4,z0+.2]],2.4,true);bar(artus,M.slab,l,y-1.2,y,-.1,.55);skin(artus,M.edge,l,y-1.2,y-1.1,.57);skin(artus,M.dark,dress([...l.p].reverse(),true),y-1.2,y,.1);}
 
   // ---- the garden arcade: nine ribs, glass between and over them (aerial photograph: 15.6 by 2.9 m)
   {const Y=38.06,cx=-12.1,cz=-9.6,W=15.6,A=.03,co=Math.cos(A),si=Math.sin(A),at=(a,b)=>[cx+a*co+b*si,cz-a*si+b*co],B=1.335,rib=window.makeGardenRib(T);M.rib=std("#86533b",.43,.31);
@@ -55,5 +55,5 @@ window.K11Close=k=>{
 
   if(k.studio){k.cinema=window.K11Cinema(k);k.cinema.visible=false;}
   // rain leaves faint runs under the bands and on the walls that face the lane (09-2024)
-  root.userData.afterFinish=()=>{const aged=P.weather({hk});aged(M.stone,"stone",{runs:.16,foot:.12,broad:.06,patch:0,salt:0});aged(M.pier,"stone",{runs:.12,foot:.2,broad:.06,patch:0,salt:0});aged(M.dim,"stone",{runs:.12,foot:.2,broad:.08,patch:0,salt:0});aged(M.deck,"concrete",{runs:0,broad:.14,patch:.08,foot:0});aged.finish(root);};
+  root.userData.afterFinish=()=>{k.rooms.finish(root);const aged=P.weather({hk});aged(M.stone,"stone",{runs:.16,foot:.12,broad:.06,patch:0,salt:0});aged(M.pier,"stone",{runs:.12,foot:.2,broad:.06,patch:0,salt:0});aged(M.dim,"stone",{runs:.12,foot:.2,broad:.08,patch:0,salt:0});aged(M.deck,"concrete",{runs:0,broad:.14,patch:.08,foot:0});aged.finish(root);};
 };

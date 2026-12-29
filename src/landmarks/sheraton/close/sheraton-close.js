@@ -20,7 +20,7 @@ window.SheratonClose=k=>{
 
   // A potted fan palm: pleated round leaves on thin arching stalks.
   const leaf=std("#7d9a3a",.7,0,{side:T.DoubleSide,emissive:"#5d7a22",emissiveIntensity:.18}),stalk=std("#6f8038",.8);
-  const fanPalm=(x,y,z,high,size,n,seed)=>{const q=hk.rng(seed*13+5);for(let i=0;i<n;i++){const t=i*2.4+q()*.6,up=.35+.75*((i*5)%n)/n,l=high*(.55+.35*q()),dir=[Math.cos(t)*Math.cos(up),Math.sin(up),Math.sin(t)*Math.cos(up)],hub=[x+dir[0]*l,y+dir[1]*l,z+dir[2]*l],s=size*(.8+.4*q());line(garden,stalk,[[x,y-.3,z],[x+dir[0]*l*.5,y+dir[1]*l*.62,z+dir[2]*l*.5],hub],.012,4);
+  const fanPalm=(x,y,z,high,size,n,seed)=>{const q=hk.rng(seed*13+5);for(let i=0;i<n;i++){const t=i*2.4+q()*.6,up=.60+.75*((i*5)%n)/n,l=high*(.55+.35*q()),dir=[Math.cos(t)*Math.cos(up),Math.sin(up),Math.sin(t)*Math.cos(up)],hub=[x+dir[0]*l,y+dir[1]*l,z+dir[2]*l],s=size*(.8+.4*q());line(garden,stalk,[[x,y-.3,z],[x+dir[0]*l*.5,y+dir[1]*l*.62,z+dir[2]*l*.5],hub],.012,4);
       const o=[dir[0],dir[1]-.55,dir[2]],m=Math.hypot(...o),a=o.map(v=>v/m),b=[-Math.sin(t),0,Math.cos(t)],c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],N=22,p=(j,r,h)=>{const w=(j/N-.5)*4.6;return hub.map((v,d)=>v+(a[d]*Math.cos(w)+b[d]*Math.sin(w))*r*s-(c[d]*h+(d===1?.22*r*r*s:0)));};
       for(let j=0;j<N;j++){const h=.03*s,tip=p(j+.5,1,h*.2+.05);face(garden,leaf,[hub,p(j,.62,0),p(j+.5,.62,h)]);face(garden,leaf,[hub,p(j+.5,.62,h),p(j+1,.62,0)]);face(garden,leaf,[p(j,.62,0),tip,p(j+.5,.62,h)]);face(garden,leaf,[p(j+.5,.62,h),tip,p(j+1,.62,0)]);}}};
 
@@ -172,7 +172,7 @@ window.SheratonClose=k=>{
       line(g,C.iron,[at(1,.98),F.at(u,FLOOR+1.08,-3.45),F.at(u,FLOOR+.96,-3.55)],.035,8);}
     // latticed planters with fan palms at both sides of the doors, stepped blocks before them
     for(const [u,v] of [[a+.05,a+1.25],[b-1.25,b-.05]]){const w0=-4.6,w1=-3.45,y=FLOOR;for(const [p,q_] of [[[u,w1],[v,w1]],[[v,w1],[v,w0]],[[u,w0],[u,w1]]]){const A=F.at(p[0],0,p[1]),B=F.at(q_[0],0,q_[1]),S=plan(g,A[0],A[2],B[0],B[2]);S.plane(dark,.06,S.L-.06,y,y+1.0,-.10);for(let i=0;i<=6;i++)S.box(C.iron,S.L*i/6-.02,S.L*i/6+.02,y,y+1.3,-.02,.02,"b");for(let i=0;i<=6;i++)S.box(C.iron,0,S.L,y+.05+i*.20,y+.08+i*.20,-.02,.02,"b");}
-      const p=F.at((u+v)/2,0,-4.0);fanPalm(p[0],FLOOR+1.2,p[2],1.25,.60,10,Math.round(u));}
+      const p=F.at((u+v)/2,0,-4.0);fanPalm(p[0],FLOOR+1.45,p[2],1.35,.60,10,Math.round(u));}
     for(const [i,j,h] of [[0,0,.55],[0,1,.85],[1,1,1.1],[0,2,1.25],[1,2,1.5],[1,0,.75]])F.box(tread,b-.42*(i+1),b-.42*i,.02,.02+rise+h,-1.0-.42*j,-.58-.42*j,"b");
     // steel plate and leopard lamps on the pier to the right
     F.g=podium;const pl=F.at(43.72,1.5,.03);poster(F,43.35,44.15,1.35,1.95,.05,256,192,(c,W,H)=>{const l=c.createLinearGradient(0,0,W,H);l.addColorStop(0,"#d2cfca");l.addColorStop(.5,"#b9b4ae");l.addColorStop(1,"#cfcac3");c.fillStyle=l;c.fillRect(0,0,W,H);c.strokeStyle="#5a564f";c.lineWidth=3;c.beginPath();c.arc(W/2,H*.27,H*.12,0,7);c.stroke();text(c,"SHERATON",W/2,H*.60,H*.15,"#5a564f",{weight:500,wide:W*.82});text(c,"Hong Kong Hotel & Towers",W/2,H*.79,H*.075,"#5a564f",{weight:500});});

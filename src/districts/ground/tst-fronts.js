@@ -1,7 +1,7 @@
 // Nathan Road from Middle Road to Cameron Road: what stands in the street, from the measurements in
 // studio/districts/tst.views.json and the photographs listed in studio/districts/tst.md.
 // s runs north from (13, 200), d is positive on the west (odd) side. The buildings are in tst-west, tst-east and tst-north.
-(window.HK_STREET_FRONTS??={}).tst={origin:[13,200],along:[-.0678,-.9977],trade:"beauty",
+(window.HK_STREET_FRONTS??={}).tst={origin:[13,200],along:[-.0678,-.9977],trade:"beauty",early:true,
 cuts:Object.values(window.HK_TST_SIDES).flatMap(side=>side.cuts),
 // The shrubs of the four planters, one beside another, some with bronze leaves (2022-07, 2022-12, 2023-02): [x, y, z, width, height, bronze].
 shrubs:Object.values(window.HK_TST_SIDES).flatMap(side=>side.shrubs??[]).concat([97.3,98.5,99.7,100.8].map((s,i)=>[13+s*-.0678-11.6*.9977,.55,200+s*-.9977+11.6*.0678,1.5,.85+.15*(i%2),0]),[[41,98,0,.6,.56,.95],[139,179,0,.5,.56,1.05],[181,214,-.3,.45,.56,1.2],[216,280,0,.5,.7,1.1],[317,402,-.05,.6,.7,1.15]].flatMap(([a,b,mid,half,y,every])=>{

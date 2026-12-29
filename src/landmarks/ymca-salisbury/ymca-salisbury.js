@@ -38,29 +38,35 @@ window.buildYmcaSalisbury=detail=>{
     // ★ screen round the north-east corner: ends on Middle Road and Hankow Road, height, how far it stands out, the picture inside
     screen:{x:5.2,z:-27.8,y0:8.95,y1:15.3,out:.8,px:12.05,pz:-30.65,py0:9.6,py1:14.5},
     canopy:{x:[-19.5,-1.5],z:[-18,-3],tip:21.6,peak:24.8},
-    brown:{n:11.37,nTop:2.72,e:-15.9,eTop:2.9,s:[-12,5],sY:[2.75,4.3],w:[-17.5,16.5],wY:[2.9,4.4]},
+    brown:{n:11.37,nTop:2.72,e:-15.9,eTop:2.9,s:[-12,5],sY:[2.75,4.3]},
   };
   const {W,L,R,EDGE,DECK,TOP}=Q,head=k=>Q.HEAD+k*Q.H;
 
   // ---- materials. Colours: medians on 13.jpg and 31.jpg (dull light); inner boxes and brown panels on 13.jpg and 14.jpg
   const std=(color,roughness=.8,metalness=0,more={})=>new T.MeshStandardMaterial({color,roughness,metalness,...more});
   const clad=window.HK_PROPS.cladding({hk,across:24,roofs:45,seed:"ymca-salisbury"}),rooms=far?null:window.HK_PROPS.rooms({hk,seed:"ymca-salisbury"});
-  const brick=(color,second,share,grout,more={})=>clad.tile(std(color,.78),{color,second,share,grout,size:[262,73],joint:5,bond:.5,vary:.16,gloss:.06,uv:true,...more});
+  // Tiles of 150 by 52 mm with pale joints, stacked without bond (Hankow Road, August 2023). Every tile has its own grey, painted
+  // once, 64 across by 128 up, on the grid that the joints of `tile` follow. As a picture it still shows its grain from across the
+  // road, as in the photographs, where a computed pattern would have melted into one tone.
+  const SIZE=[.15,.052],GRAIN={},grain=(name,tones)=>GRAIN[name]=hk.canvas(far?1024:2048,far?512:1024,(c,w,h)=>{const r=hk.rng(name.length*31+7),a=w/64,b=h/128;for(let j=0;j<128;j++)for(let i=0;i<64;i++){let k=r(),n=0;while(n<tones.length-1&&k>tones[n][0])k-=tones[n++][0];const v=tones[n][1]+(r()-.5)*tones[n][2];c.fillStyle=`rgb(${v},${v},${v+tones[n][3]})`;c.fillRect(i*a,j*b,a+.5,b+.5);}});
+  const brick=(map,color,grout,more={})=>{const m=std("#ffffff",.78,0,{map:map.clone()});m.map.wrapS=m.map.wrapT=T.RepeatWrapping;m.map.repeat.set(1/(64*SIZE[0]),1/(128*SIZE[1]));m.map.needsUpdate=true;return clad.tile(m,{color,grout,size:[150,52],joint:4,vary:.05,gloss:.05,uv:true,...more});};
+  // shares of tiles by tone: [share, grey, spread, blue]
+  grain("pale",[[.12,118,34,0],[.88,190,12,-2]]);grain("patch",[[.34,84,14,0],[.46,108,14,0],[.20,138,20,-1]]);grain("grey",[[.48,74,14,3],[.32,102,14,3],[.12,126,14,2],[.08,196,18,-4]]);
   const M={
-    light:brick("#b9b5b1","#dedbd6",.16,"#97938f"),dark:brick("#605f62","#c3c3c1",.11,"#434245",{vary:.24}),
-    mid:brick("#757275","#a7a5a4",.12,"#5b585b"),side:brick("#625f63","#918f90",.1,"#4a474b"),inner:brick("#4b474b","#5d595e",.2,"#39363a"),
-    brown:std("#59402f",.42,.25),white:std("#dcdedd",.45,.15),frame:std("#c6c9c8",.42,.3),thin:std("#4b4e4f",.45,.3),steel:std("#b4b6b5",.38,.5),
-    black:std("#17181a",.7),slat:std("#4c4c4e",.6,.2),deep:std("#0d0e10",.95),letter:std("#c9c7c0",.5,.1),red:std("#c5262c",.5),bar:std("#1d1c1e",.6),
-    roof:std("#a9aaa7",.92),pale:std("#d5d3cc",.88),deck:std("#8d8a84",.95),plant:std("#c4c7c5",.6,.2),grey:std("#56595e",.5,.3),shell:std("#8a8f94",.42,.35),
-    membrane:std("#e9e6dc",.75,0,{side:T.DoubleSide}),green:std("#46603a",.95),
+    light:brick(GRAIN.pale,"#fbf7f1","#a5a29c"),dark:brick(GRAIN.grey,"#fffdf9","#7c7d7d"),
+    mid:brick(GRAIN.patch,"#fffcfb","#7f7e7e"),side:brick(GRAIN.patch,"#e2dedf","#6f6d6e"),inner:brick(GRAIN.patch,"#aaa6a8","#514f51"),
+    brown:std("#654b39",.5,.05),band:std("#775345",.5,.05),lining:std("#d3d4d1",.5,.05),white:std("#dcdedd",.45,.05),frame:std("#c6c9c8",.42,.3),thin:std("#4b4e4f",.45,.3),steel:std("#b4b6b5",.38,.5),
+    black:std("#2c2d2e",.7),slat:std("#747677",.6,.1),deep:std("#0d0e10",.95),letter:std("#c9c7c0",.5,.1),red:std("#c5262c",.5),bar:std("#1d1c1e",.6),
+    roof:std("#8f8e88",.92),pale:std("#bdb9ad",.88),deck:std("#7f7c75",.95),plant:std("#a3a7a5",.6,.1),grey:std("#56595e",.5,.3),shell:std("#85888b",.5,.1),
+    membrane:std("#cbbfa3",.75,0,{side:T.DoubleSide}),green:std("#46603a",.95),beam:std("#6f665c",.85),
     room:std("#7d8a88",.12,.1),ribbon:std("#93a09b",.12,.1),dim:std("#4d5b60",.1,.1),shop:std("#4a4d4c",.12,.1),
   };
-  const sky="#c3cdd2",town="#6d6f6d";
+  const sky="#8f9c9f",town="#43494a";
   if(rooms){
-    rooms(M.room,"hotel",{hang:[.12,.7,.06,.12],cloth:["#c9d0ca","#bfc9c3","#d3d7d1","#c6ccc4"],lit:.12,mirror:.05});
-    rooms(M.dim,"hall",{lit:.7,mirror:.05,depth:7,wall:"#8b8071"});rooms(M.shop,"shop",{lit:1,mirror:.05});
+    rooms(M.room,"hotel",{hang:[.12,.7,.06,.12],cloth:[[.62,.66,.62],[.55,.60,.56],[.68,.70,.66],[.58,.62,.57]],lit:.10,mirror:.03});
+    rooms(M.dim,"hall",{lit:.45,mirror:.03,depth:7,wall:[.40,.39,.37],lamp:[1,.86,.66]});rooms(M.shop,"shop",{lit:.5,power:.3,mirror:.03,wall:[.45,.42,.38]});
   }
-  clad.glass(M.room,{sky,town,pane:[1,2],mirror:far?.42:.34});clad.glass(M.dim,{sky,town,pane:[1.6,1],mirror:far?.6:.42});clad.glass(M.shop,{sky,town,pane:[1.6,2.4],mirror:far?.5:.25});
+  clad.glass(M.room,{sky,town,pane:[1,2],mirror:far?.5:.3});clad.glass(M.dim,{sky,town,pane:[1.6,1],mirror:far?.6:.42});clad.glass(M.shop,{sky,town,pane:[1.6,2.4],mirror:far?.5:.25});
   // the round corners: net curtains right behind the glass, in every photograph
   M.ribbon.map=hk.canvas(256,64,(c,w,h)=>{const r=hk.rng(41);c.fillStyle="#dfe6e1";c.fillRect(0,0,w,h);for(let x=0;x<w;x+=2+r()*5){const v=150+r()*90;c.fillStyle=`rgba(${v},${v+6},${v+2},.55)`;c.fillRect(x,0,1+r()*3,h);}});
   clad.glass(M.ribbon,{sky,town,pane:[1.83,.55],mirror:.4,uv:true});
@@ -137,7 +143,7 @@ window.buildYmcaSalisbury=detail=>{
     }
     face(g,rim,[w.at(a,y0,0),w.at(a,y0,-d),w.at(a,y1,-d),w.at(a,y1,0)],[[0,y0],[d,y0],[d,y1],[0,y1]]);face(g,rim,[w.at(b,y0,-d),w.at(b,y0,0),w.at(b,y1,0),w.at(b,y1,-d)],[[0,y0],[d,y0],[d,y1],[0,y1]]);
     if(h.open)return;
-    const n=h.c??3,at=i=>a+(b-a)*(Array.isArray(n)?n[i]:(i+1)/n),count=Array.isArray(n)?n.length:n-1,z=h.w??.055;
+    const n=h.c??3,at=i=>a+(b-a)*(Array.isArray(n)?n[i]:(i+1)/n),count=Array.isArray(n)?n.length:n-1,z=h.w??.065;
     w.put(g,h.m??M.room,a,b,y0,y1,-d);
     if(h.m===M.black||h.m===M.slat){
       if(!far)for(let y=y0+.05;y<y1-.03;y+=.11)for(const [p,q] of w.split(a,b))face(g,M.slat,[w.at(p,y,-d+.02),w.at(q,y,-d+.02),w.at(q,y+.075,-d+.10),w.at(p,y+.075,-d+.10)].reverse().map((v,i,l)=>l[(5-i)%4]));
@@ -150,8 +156,8 @@ window.buildYmcaSalisbury=detail=>{
   }
   const hole=(w,p,q,y0,y1,more={})=>{const s=w.T?[w.T(p),w.T(q)].sort((x,y)=>x-y):[p,q];const h={a:s[0],b:s[1],y0,y1,...more};w.holes.push(h);return h;};
   const coat=(w,p,q,y0,y1,m)=>{const s=[w.T(p),w.T(q)].sort((x,y)=>x-y);w.coats.push({a:s[0],b:s[1],y0,y1,m});};
-  const louvre={m:M.black,c:1,d:.18},thin={f:M.thin};
-  const storeys=(w,list,from,to,more={},drop=0,tall=Q.TALL)=>{for(const [a,b,c] of list)for(let k=from;k<=to;k++)hole(w,a,b,head(k)-drop-tall,head(k)-drop,{...more,...(c?{c}:{})});};
+  const louvre={m:M.black,c:1,d:.18,f:M.slat},thin={f:M.thin};
+  const storeys=(w,list,from,to,more={},drop=0,tall=Q.TALL)=>{for(const [a,b,c] of list)for(let k=from;k<=to;k++)hole(w,a,b,head(k)-drop-tall,head(k)-drop,{rim:M.lining,...more,...(c?{c}:{})});};
 
   const N=wall([W,-L],[-W,-L],x=>W-x),S=wall([-W,L],[W,L],x=>x+W),E=wall([W,L],[W,-L],z=>L-z),V=wall([-W,-L],[-W,L],z=>z+L);
   const C=wall([Q.X14,Q.WING],[-W,Q.WING],x=>Q.X14-x),D=wall([-W,-Q.WING],[Q.SPINE,-Q.WING],x=>x+W),K=wall([Q.SPINE,-Q.WING],[Q.SPINE,Q.WING],z=>z+Q.WING);
@@ -220,12 +226,12 @@ window.buildYmcaSalisbury=detail=>{
   const B=Q.brown,doors=[];
   coat(N,W,B.n,0,B.nTop,M.brown);coat(E,B.e,-L,0,B.eTop,M.brown);
   const door=(w,a,b,y0,y1,more={})=>doors.push([w,hole(w,a,b,y0,y1,{open:!far,m:M.deep,d:.45,...more})]);
-  door(N,11.37,5,0,3.82,{rim:M.brown});door(N,17.9,17,0,1.95,{rim:M.brown});door(N,4.07,1.09,0,3.87,{m:M.slat,open:false,d:.2});door(N,.87,-2.13,.3,2.5);door(N,-2.3,-4.35,0,3.85,{m:M.slat,open:false,d:.2});
+  door(N,11.37,5,0,3.82,{rim:M.brown});door(N,17.9,17,0,1.95,{rim:M.brown});door(N,4.07,1.09,0,3.87,{m:M.slat,f:M.slat,open:false,d:.2});door(N,.87,-2.13,.3,2.5);door(N,-2.3,-4.35,0,3.85,{m:M.slat,f:M.slat,open:false,d:.2});
   door(N,-5.4,-6.5,.1,2.75,{m:M.grey,open:false,d:.12,c:1,r:[]});hole(N,-7.2,-8.26,3.1,4.15,{...louvre,c:1});door(N,-12.96,-18.9,0,4.1);hole(N,15.5,13.9,.15,.7,{...louvre,c:2,rim:M.brown});hole(N,18.65,18.15,3.3,3.7,{...louvre,c:1});
-  door(E,21,16.8,0,3.25,{rim:M.steel});door(E,24.2,22,0,2.9,{m:M.slat,open:false,d:.3});door(E,-19,-22.9,.12,2.3,{rim:M.brown});door(E,-24.9,-26,0,2.15,{rim:M.brown});door(E,-27.2,-32.9,0,2.72,{rim:M.brown});
+  door(E,21,16.8,0,3.25,{rim:M.steel});door(E,24.2,22,0,2.9,{m:M.black,f:M.slat,open:false,d:.3});door(E,-19,-22.9,0,2.3,{rim:M.brown});door(E,-24.9,-26,0,2.15,{rim:M.brown});door(E,-27.2,-32.9,0,2.72,{rim:M.brown});
   for(const [a,b,c] of [[-17.9,-12.2,4],[-11.4,-4.9,4],[-3.9,4.2,5],[5.2,11.6,4],[12.6,18.8,4]])hole(S,a,b,.12,2.6,{m:M.shop,c,r:[.82],d:.3,f:M.white});
-  hole(V,-33.7,-27.5,.2,2.25,{m:M.shop,c:4,r:[],d:.3});hole(V,-26,-24.3,0,2.25,{m:M.slat,c:2,d:.2});
-  for(let i=0;i<6;i++)hole(V,-16.6+i*5.45,-12.1+i*5.45,.1,2.75,{m:M.shop,c:3,r:[],d:.35,f:M.thin});
+  hole(V,-33.7,-27.5,.2,2.25,{m:M.shop,c:4,r:[],d:.3});hole(V,-26,-24.3,0,2.25,{m:M.slat,f:M.slat,c:2,d:.2});
+  // the rest of Kowloon Park Drive at pavement level is hidden in every photograph since the new brick: left as plain wall
 
   // ---- lay the walls
   const X0=W-R,Z0=L-R,Zc=Q.WING+R;
@@ -266,8 +272,8 @@ window.buildYmcaSalisbury=detail=>{
     const e=.75;block(podium,M.dark,Math.min(a[0]-sx*e,a[0]-sx*.01),Math.max(a[0]-sx*e,a[0]-sx*.01),y0,y1,Math.min(a[1]-sz*e,a[1]-sz*.01),Math.max(a[1]-sz*e,a[1]-sz*.01),"tu");
   }
 
-  // ---- ★ white lines of the box pictures; they glow after dark (s14). A line stops where a window interrupts it.
-  const glow=std("#e4e5e3",.45,0,{emissive:"#fff4e2",emissiveIntensity:0});M.line=glow;
+  // ---- ★ white lines of the box pictures; they glow blue-white after dark (Christmas Eve 2022). A line stops where a window interrupts it.
+  const glow=std("#e4e5e3",.45,0,{emissive:"#c4e6ff",emissiveIntensity:0});M.line=glow;
   function line(w,p,q){
     const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy),nx=-dy/l*Q.LINE/2,ny=dx/l*Q.LINE/2;let cut=[[0,1]];
     for(const h of w.holes){let a=0,b=1;for(const [s,d,lo,hi] of [[p[0],dx,h.a-.02,h.b+.02],[p[1],dy,h.y0-.02,h.y1+.02]]){if(Math.abs(d)<1e-6){if(s<=lo||s>=hi)b=-1;continue;}const u=(lo-s)/d,v=(hi-s)/d;a=Math.max(a,Math.min(u,v));b=Math.min(b,Math.max(u,v));}
@@ -281,24 +287,24 @@ window.buildYmcaSalisbury=detail=>{
   }
   // joints in the brick, one a storey along the spine (14.jpg)
   for(let y=46.1;y>10;y-=3.235)E.put(tower,M.thin,E.T(Q.S20),E.T(Q.N15),y,y+.045,.006);
-  for(const [w,x,a,b] of [[E,Q.N15,0,Q.LOW],[E,Q.S24,EDGE,Q.STEP],[E,Q.S20,EDGE,Q.LOW],[N,-1.35,EDGE,TOP],[N,1.05,EDGE,TOP],[N,-16.3,0,EDGE],[N,4.35,0,EDGE],[N,-4.5,0,EDGE],[N,-11.75,0,EDGE],[S,-1.35,EDGE,TOP],[S,1.65,EDGE,TOP],[V,-22.4,EDGE,TOP],[V,22.4,EDGE,TOP]])w.put(tower,M.thin,w.T(x)-.02,w.T(x)+.02,a,b,.006);
+  for(const [w,x,a,b] of [[E,Q.N15,0,Q.LOW],[E,Q.S24,EDGE,Q.STEP],[E,Q.S20,EDGE,Q.LOW],[N,-1.35,EDGE,TOP],[N,1.05,EDGE,TOP],[N,-16.3,0,EDGE],[N,4.35,0,EDGE],[N,-4.5,0,EDGE],[N,-11.75,0,EDGE],[V,-22.4,EDGE,TOP],[V,22.4,EDGE,TOP]])w.put(tower,M.thin,w.T(x)-.02,w.T(x)+.02,a,b,.006);
 
   // ---- ★ the screen in its tapering grey frame. The picture is our own: pressed flowers and dye.
-  {const s=Q.screen,o=s.out,i=.12,P=(t,y)=>({n:d=>[t,y,-L-d],e:d=>[W+d,y,t]}),x1=W+o,z1=-L-o;
+  {const s=Q.screen,o=s.out,i=.3,P=(t,y)=>({n:d=>[t,y,-L-d],e:d=>[W+d,y,t]}),x1=W+o,z1=-L-o;
     const art=hk.canvas(1024,512,(c,w,h)=>{const r=hk.rng(77),g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#e9c6d6");g.addColorStop(.5,"#7b2f57");g.addColorStop(1,"#1f1d3a");c.fillStyle=g;c.fillRect(0,0,w,h);
       for(let k=0;k<46;k++){const x=r()*w,y=r()*h,q=30+r()*95,hue=[330,285,38,170,205][Math.floor(r()*5)];for(let p=0;p<7;p++){c.save();c.translate(x,y);c.rotate(p*.9+r()*.2);c.fillStyle=`hsla(${hue+r()*22},${60+r()*30}%,${45+r()*35}%,.42)`;c.beginPath();c.ellipse(q*.52,0,q*.5,q*.2,0,0,7);c.fill();c.strokeStyle="rgba(255,255,255,.35)";c.beginPath();c.moveTo(0,0);c.lineTo(q*.9,0);c.stroke();c.restore();}}
       for(let k=0;k<200;k++){c.fillStyle=`rgba(255,255,255,${r()*.6})`;c.beginPath();c.arc(r()*w,r()*h,r()*3,0,7);c.fill();}});
     M.art=new T.MeshBasicMaterial({map:art,color:"#d8d8d8"});
     // picture: across Middle Road, round the bend, down Hankow Road
-    const f=1.2,long=(W+i-f-s.px)+(L+i-f+s.pz),bend=f*Math.PI/2,all=long+bend;let u=0;const seg=[];
+    const f=.98,long=(W+i-f-s.px)+(L+i-f+s.pz),bend=f*Math.PI/2,all=long+bend;let u=0;const seg=[];
     seg.push([[s.px,-L-i],[W+i-f,-L-i]]);for(let k=0;k<5;k++){const a=k/5*Math.PI/2,b=(k+1)/5*Math.PI/2,q=t=>[W+i-f+f*Math.sin(t),-L-i+f-f*Math.cos(t)];seg.push([q(a),q(b)]);}seg.push([[W+i,-L-i+f],[W+i,s.pz]]);
     for(const [a,b] of seg){const l=Math.hypot(b[0]-a[0],b[1]-a[1]),v=u+l;face(signs,M.art,[[b[0],s.py0,b[1]],[a[0],s.py0,a[1]],[a[0],s.py1,a[1]],[b[0],s.py1,b[1]]],[[1-v/all,0],[1-u/all,0],[1-u/all,1],[1-v/all,1]]);u=v;}
     // the four slopes from the rim to the picture, the ends, underside and top
-    const word=hk.canvas(1024,512,(c,w,h)=>{const r=hk.rng(9);c.fillStyle="#7e8388";c.fillRect(0,0,w,h);c.fillStyle="rgba(40,43,48,.75)";for(let y=1;y<5;y++)c.fillRect(0,h*y/5,w,3);c.fillRect(w*.42,0,3,h);
+    const word=hk.canvas(1024,512,(c,w,h)=>{const r=hk.rng(9);c.fillStyle="#8b8d8e";c.fillRect(0,0,w,h);c.fillStyle="rgba(40,43,48,.75)";for(let y=1;y<5;y++)c.fillRect(0,h*y/5,w,3);c.fillRect(w*.42,0,3,h);
       c.fillStyle="rgba(178,184,188,.42)";c.textAlign="center";for(const [x,y,q] of [[.3,.12,34],[.68,.18,44],[.2,.34,40],[.62,.44,62],[.34,.62,92],[.8,.66,38],[.24,.84,42],[.66,.88,52]]){c.font=`700 ${q}px Arial,sans-serif`;c.fillText("Y M C A",w*x,h*y+q*.35);}});
-    M.word=std("#ffffff",.45,.25,{map:word});const uv=[[0,0],[1,0],[1,1],[0,1]];
+    M.word=std("#ffffff",.55,.05,{map:word});const uv=[[0,0],[1,0],[1,1],[0,1]];
     face(signs,M.word,[[s.px,s.py0,-L-i],[s.x,s.y0,z1],[s.x,s.y1,z1],[s.px,s.py1,-L-i]],uv);face(signs,M.word,[[x1,s.y0,s.z],[W+i,s.py0,s.pz],[W+i,s.py1,s.pz],[x1,s.y1,s.z]],uv);
-    for(const [y,p,m] of [[s.y1,s.py1,M.shell],[s.y0,s.py0,M.white]]){const top=y===s.y1,q=[[[x1,y,z1],[s.x,y,z1],[s.px,p,-L-i],[W+i,p,-L-i]],[[x1,y,s.z],[x1,y,z1],[W+i,p,-L-i],[W+i,p,s.pz]]];for(const e of q)face(signs,m,top?e:e.reverse());}
+    for(const [y,p,m] of [[s.y1,s.py1,M.shell],[s.y0,s.py0,M.white]]){const top=y===s.y1,q=[[[x1,y,z1],[s.x,y,z1],[s.px,p,-L-i],[W+i,p,-L-i]],[[x1,y,s.z],[x1,y,z1],[W+i,p,-L-i],[W+i,p,s.pz]]];for(const e of q)face(signs,m,top?e.reverse():e);}
     const t=.16;for(const [y0,y1] of [[s.y0-t,s.y0],[s.y1,s.y1+t]]){block(signs,M.white,s.x-t,x1,y0,y1,z1,-L+.02);block(signs,M.white,W-.02,x1,y0,y1,-L,s.z+t);}
     block(signs,M.white,s.x-t,s.x,s.y0,s.y1,z1,-L+.02,"tu");block(signs,M.white,W-.02,x1,s.y0,s.y1,s.z,s.z+t,"tu");
   }
@@ -337,15 +343,16 @@ window.buildYmcaSalisbury=detail=>{
   const north=[[-W,-Zc],...bend(-X0,-Zc,270).slice(1),[Q.SPINE,-Q.WING],[Q.SPINE,Q.N15],[W,Q.N15],[W,-Z0],...bend(X0,-Z0,90).slice(1),[-X0,-L],...bend(-X0,-Z0,180).slice(1,-1),[-W,-Z0]].filter((p,i,a)=>{const q=a[(i+a.length-1)%a.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>.01;});
   const south=[[-W,Z0],...bend(-X0,Z0,-90).slice(1),[X0,L],...bend(X0,Z0,0).slice(1),[W,Q.S24],[Q.X14,Q.S24],[Q.X14,Q.WING],[-X0,Q.WING],...bend(-X0,Zc,180).slice(1,-1),[-W,Zc]].filter((p,i,a)=>{const q=a[(i+a.length-1)%a.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>.01;});
   railing(lid(north,TOP,Q.ROOF,M.pale),TOP-.35,true);railing(lid(south,TOP,Q.ROOF),TOP-.35,true);
-  lid([[Q.SPINE,Q.WING],[W,Q.WING],[W,Q.N15],[Q.SPINE,Q.N15]],Q.LOW,Q.LOW-1.1);
+  lid([[Q.SPINE,Q.WING],[Q.X14,Q.WING],[Q.X14,Q.S20],[W,Q.S20],[W,Q.N15],[Q.SPINE,Q.N15]],Q.LOW,Q.LOW-1.1);
   lid([[Q.X14,Q.S24],[W,Q.S24],[W,Q.S20],[Q.X14,Q.S20]],Q.STEP,Q.STEP-.4);face(tower,M.light,[[W,Q.LOW-1.1,Q.S20],[Q.X14,Q.LOW-1.1,Q.S20],[Q.X14,Q.STEP,Q.S20],[W,Q.STEP,Q.S20]]);
   const plain=(p,q,y0,y1)=>{const w=wall(p,q);w.put(tower,M.light,0,w.L,y0,y1);};
   plain([Q.SPINE,Q.N15],[W,Q.N15],Q.LOW-1.1,TOP);plain([Q.X14,Q.S24],[Q.X14,Q.WING],Q.LOW-1.1,TOP);plain([W,Q.S24],[Q.X14,Q.S24],Q.STEP-.4,TOP);
   // stair head at the south-east corner (its east wall is part of the street front) and the hall beside it
   block(roof,M.light,8,W,Q.ROOF,Q.STAIR,Q.S24,Q.S29,"ue");block(roof,M.light,1.5,Q.X14,Q.ROOF,Q.HALL,Q.WING+.01,Q.S24,"u");block(roof,M.plant,2.9,5,57.7,59.4,Q.WING-.3,Q.WING+.02);
   railing([[8.2,Q.S29-.2],[W-.2,Q.S29-.2],[W-.2,Q.S24+.2],[8.2,Q.S24+.2]],Q.STAIR,true);railing([[1.7,18.8],[13.8,18.8],[13.8,24.3],[1.7,24.3]],Q.HALL,true);
-  // pale pyramids over the south wing and a hedge along its edge
-  for(const [x,z,a,b,h] of [[-6.5,29.4,6.2,4,3.6],[3.2,30.6,3.3,2.2,2],[10,30.8,3,2,1.9],[15.6,30.9,2.3,1.8,1.7]]){const y=Q.ROOF,t=[x,y+h,z],q=[[x-a,y,z+b],[x+a,y,z+b],[x+a,y,z-b],[x-a,y,z-b]];q.forEach((p,i)=>face(roof,M.pale,[p,q[(i+1)%4],t]));}
+  // four tent-shaped skylights over the south wing, pale towards the harbour; a slab along them and a hedge along the edge
+  for(const [x0,x1,z1,z0,x,z,h] of [[-14,-3,31.6,22.6,-6.2,25.2,3.6],[-1.9,1.2,31.7,28.6,-1,30,1.6],[4.4,11.6,31.8,28.4,8,30,2.6],[12.1,15,31.8,28.8,14,30.4,3.2]]){const y=Q.ROOF,t=[x,y+h,z],q=[[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]];q.forEach((p,i)=>face(roof,i?M.plant:M.pale,[p,q[(i+1)%4],t]));}
+  block(roof,M.roof,1.6,19.2,Q.ROOF,Q.ROOF+.35,29.4,31.4,"u");
   if(far){block(roof,M.green,-X0,X0,Q.ROOF,Q.ROOF+.9,L-1.6,L-.6,"u");block(roof,M.green,-W+.6,-W+1.6,Q.ROOF,Q.ROOF+.9,Zc,Z0,"u");}
   // north wing: four fans in a frame, four louvred boxes behind them, a sunk row of plant, one more unit to the south
   const fan=(x,z,y,r)=>{const k=far?8:18,p=i=>[x+r*Math.cos(i/k*Math.PI*2),z+r*Math.sin(i/k*Math.PI*2)];for(let i=0;i<k;i++){const a=p(i),b=p(i+1);face(roof,M.plant,[[b[0],y,b[1]],[a[0],y,a[1]],[a[0],y+.7,a[1]],[b[0],y+.7,b[1]]]);face(roof,M.black,[[x,y+.55,z],[b[0],y+.55,b[1]],[a[0],y+.55,a[1]]]);}};
@@ -357,14 +364,14 @@ window.buildYmcaSalisbury=detail=>{
   for(const x of [6,6.7,7.4])rod(roof,M.shell,[x,Y+1,-7],[x,Y+1,8],.22,.22,far?4:8);block(roof,M.pale,9,17.6,Y,Y+.5,-5.5,6.5,"u");
 
   // ---- the podium garden with its big canopy
-  const A={x0:-.8,x1:SPX(),z0:-16.5,z1:14.4};function SPX(){return Q.SPINE-.05;}
-  flat(deck,M.deck,[[-W+.25,-Q.WING],[-W+.25,Q.WING],[A.x0,Q.WING],[A.x0,A.z1],[A.x1,A.z1],[A.x1,Q.WING],[Q.SPINE,Q.WING],[Q.SPINE,-Q.WING]].slice(0,2).concat([[Q.SPINE,Q.WING],[Q.SPINE,-Q.WING]]),DECK);
+  const A={x0:-.8,x1:Q.SPINE-.05,z0:-16.5,z1:14.4};
+  flat(deck,M.deck,[[-W+.25,-Q.WING],[-W+.25,Q.WING],[Q.SPINE,Q.WING],[Q.SPINE,-Q.WING]],DECK);
   block(podium,M.dark,-W,-W+.25,DECK,DECK+.2,-Q.WING,Q.WING,"uw");
   // glass roof of the atrium, a low ridge (its place from satellite pictures, its shape from below: d2210)
   {const m=(A.x0+A.x1)/2,y=DECK+.25,h=.9;M.lantern=std("#8fa3a6",.1,.1);clad.glass(M.lantern,{sky,town,pane:[2.6,2.4],mirror:.6});
     for(const [a,b,c,d] of [[A.x0,y,m,y+h],[m,y+h,A.x1,y]])face(deck,M.lantern,[[a,b,A.z1],[c,d,A.z1],[c,d,A.z0],[a,b,A.z0]]);
     for(const z of [A.z0,A.z1])face(deck,M.lantern,z>0?[[A.x0,y,z],[A.x1,y,z],[m,y+h,z]]:[[A.x1,y,z],[A.x0,y,z],[m,y+h,z]]);block(deck,M.grey,A.x0-.1,A.x1,DECK,y,A.z0-.1,A.z1+.1,"tu");
-    for(let z=A.z0;z<=A.z1;z+=far?4.4:2.2){rod(deck,M.grey,[A.x0,y,z],[m,y+h,z],.06);rod(deck,M.grey,[m,y+h,z],[A.x1,y,z],.06);}}
+    for(let z=A.z0;z<=A.z1;z+=far?4.4:2.2){rod(deck,M.beam,[A.x0,y,z],[m,y+h,z],.09);rod(deck,M.beam,[m,y+h,z],[A.x1,y,z],.09);}}
   {const c=Q.canopy,cx=(c.x[0]+c.x[1])/2,cz=(c.z[0]+c.z[1])/2,hx=(c.x[1]-c.x[0])/2,hz=(c.z[1]-c.z[0])/2,U=far?16:40,K2=far?4:9;
     const edge=u=>{const s=u*4,i=Math.floor(s)%4,f=s-Math.floor(s),k=[[-1,-1],[1,-1],[1,1],[-1,1]],a=k[i],b=k[(i+1)%4],sag=1-.18*4*f*(1-f),x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;return [cx+hx*x*(i%2?sag:1),c.tip-.75*4*f*(1-f),cz+hz*z*(i%2?1:sag)];};
     const at=(u,v)=>{const e=edge(u),r=.9/Math.hypot(e[0]-cx,e[2]-cz),k=r+(1-r)*v;return [cx+(e[0]-cx)*k,e[1]+(c.peak-e[1])*(1-v)**2.1,cz+(e[2]-cz)*k];};
@@ -375,9 +382,23 @@ window.buildYmcaSalisbury=detail=>{
       for(const y of [18.3,20.2])rod(deck,M.white,[x,y,z],[q[0],y,q[1]],.09,.09,far?4:6);rod(deck,M.white,[x,18.3,z],[(x+q[0])/2,20.2,(z+q[1])/2],.06);rod(deck,M.white,[q[0],18.3,q[1]],[(x+q[0])/2,20.2,(z+q[1])/2],.06);rod(deck,M.white,[x,20.2,z],[cx,c.peak-.4,cz],.07);});}
   if(far){block(deck,M.green,-W+.5,-W+1.3,DECK,DECK+1,-Q.WING,Q.WING,"u");block(deck,M.green,-12,-5,DECK,DECK+.8,1.5,12,"u");}
 
-  // ---- brown metal on Salisbury Road and Kowloon Park Drive; the white canopy of the hotel door on Hankow Road
-  S.strip(street,M.brown,S.T(B.s[0]),S.T(B.s[1]),...B.sY,0,.22,true);V.strip(street,M.brown,V.T(B.w[0]),V.T(B.w[1]),...B.wY,0,.3,true);
+  // ---- brown metal on Salisbury Road; the white canopy of the hotel door on Hankow Road
+  S.strip(street,M.band,S.T(B.s[0]),S.T(B.s[1]),...B.sY,0,.22,true);
   E.strip(street,M.white,E.T(22.5),E.T(16),3.25,4.45,0,1.2,true);
+
+  // Pavements and the edge of the roads, for the single view only: on the map the street area draws them. Reddish blocks with a yellow
+  // kerb on Hankow Road (2023) and Middle Road (06.jpg); on the other two sides plain slabs; widths are estimates.
+  if(!detail){
+    const X=[-W-14,W+13],Z=[-L-12,L+17],w0=1600,h0=Math.round(w0*(Z[1]-Z[0])/(X[1]-X[0])),k=w0/(X[1]-X[0]),r=hk.rng(1992),map=hk.canvas(w0,h0,c=>{
+      const box=(col,x0,x1,z0,z1)=>{c.fillStyle=col;c.fillRect((x0-X[0])*k,(z0-Z[0])*k,(x1-x0)*k,(z1-z0)*k);},paves=(x0,x1,z0,z1,a,b,tones)=>{for(let z=z0,j=0;z<z1;z+=b,j++)for(let x=x0-(j%2)*a/2;x<x1;x+=a){const p=Math.max(x,x0),q=Math.min(x+a,x1);if(q>p)box(tones[Math.floor(r()*tones.length)],p,q-.025,z,Math.min(z+b,z1)-.025);}};
+      box("#56585a",X[0],X[1],Z[0],Z[1]);for(let i=0;i<4000;i++){c.fillStyle=r()>.5?"#ffffff08":"#00000012";c.fillRect(r()*w0,r()*h0,2+r()*24,1+r()*4);}
+      const e=W+3.2,n=-L-3,s=L+6,w=-W-4.2;box("#6c625c",w,e,n,s);
+      paves(W,e-.2,n,s,.3,.15,["#8d8078","#7f746d","#958a82","#86776e"]);paves(w,W,n+.2,-L,.3,.15,["#9a7265","#8f695d","#a47c6d","#94705f"]);paves(w,W,L,s-.2,.6,.3,["#8d8c88","#83827e","#97958f"]);paves(w+.2,-W,-L,L,.6,.3,["#8d8c88","#83827e","#97958f"]);
+      box("#c9a637",e-.2,e,n,s);box("#b5b3ac",w,e,n,n+.2);box("#b5b3ac",w,e,s-.2,s);box("#b5b3ac",w,w+.2,n,s);
+      c.globalCompositeOperation="destination-in";c.filter="blur(40px)";c.fillStyle="#000";c.fillRect(76,76,w0-152,h0-152);c.filter="none";c.globalCompositeOperation="source-over";});
+    map.wrapS=T.ClampToEdgeWrapping;map.anisotropy=8;M.yard=std("#ffffff",.93,0,{map,transparent:true});
+    face(ground,M.yard,[[X[0],0,Z[1]],[X[1],0,Z[1]],[X[1],0,Z[0]],[X[0],0,Z[0]]],[[0,0],[1,0],[1,1],[0,1]]);
+  }
 
   if(!far&&window.YmcaSalisburyClose)window.YmcaSalisburyClose({T,hk,clad,rooms,M,Q,std,face,block,rod,flat,wall,solid,LETTER,poly,word,badge,doors,walls:{N,S,E,V,C,D,K},groups:{tower,podium,street,signs,deck,roof,ground},root,railing});
 
@@ -387,16 +408,17 @@ window.buildYmcaSalisbury=detail=>{
     const m=new T.Mesh(g,material);m.castShadow=m.receiveShadow=true;m.name=parent.name+"_"+(Object.keys(M).find(k=>M[k]===material)??"part");parent.add(m);
   }
   root.userData.detailViews={
-    south:{target:[0,27,L],theta:-.35,phi:1.62,distance:78,fieldOfView:56},
-    corner:{target:[14,14,-28],theta:2.45,phi:1.68,distance:38,fieldOfView:70},
-    screen:{target:[17,12,-33],theta:2.36,phi:1.72,distance:17,fieldOfView:64},
-    boxes:{target:[-6,38,L],theta:-.25,phi:1.66,distance:34,fieldOfView:52},
-    court:{target:[-4,24,0],theta:-1.57,phi:1.2,distance:62,fieldOfView:56},
-    drive:{target:[8.2,2,-34],theta:3,phi:1.55,distance:11,fieldOfView:62},
-    hankow:{target:[W,3,-26],theta:1.9,phi:1.55,distance:14,fieldOfView:62},
-    garden:{target:[-9,18,0],theta:-1.2,phi:1.25,distance:26,fieldOfView:60},
-    roof:{target:[0,56,0],theta:-.6,phi:.8,distance:95,fieldOfView:48},
-    night:{target:[-4,22,L-6],theta:-.6,phi:1.62,distance:66,fieldOfView:62,exposure:1.05,lightScale:[.14,.10,.16]},
+    south:{target:[0,27,L],theta:-.35,phi:1.6,distance:62,fieldOfView:56},
+    corner:{target:[13,24,-26],theta:2.42,phi:1.66,distance:46,fieldOfView:66},
+    screen:{target:[18,12.2,-33],theta:2.36,phi:1.72,distance:19,fieldOfView:50},
+    boxes:{target:[-6,38,L],theta:-.25,phi:1.66,distance:30,fieldOfView:52},
+    court:{target:[-4,27,0],theta:-1.57,phi:1.2,distance:58,fieldOfView:54},
+    garden:{target:[-9,18.2,-3],theta:-.5,phi:1.32,distance:20,fieldOfView:60},
+    drive:{target:[7.6,2.2,-32],theta:2.95,phi:1.56,distance:10,fieldOfView:58},
+    hankow:{target:[W-1,2.2,-29.6],theta:1.35,phi:1.56,distance:10,fieldOfView:58},
+    hotel:{target:[W-1,2.7,18.8],theta:1.25,phi:1.55,distance:9.5,fieldOfView:58},
+    roof:{target:[0,55,0],theta:-.6,phi:.8,distance:78,fieldOfView:48},
+    night:{target:[-1,27,L-6],theta:-.6,phi:1.62,distance:62,fieldOfView:56,exposure:1.15,lightScale:[.26,.20,.24]},
   };
   if(!detail)root.userData.setPreviewView=id=>{const on=id==="night";hk.strength.value=on?.16:1;if(rooms)rooms.night.value=on?.35:0;glow.emissiveIntensity=on?1.6:0;for(const [m,c] of [[M.letter,"#fff3df"],[M.red,"#ff2a2a"]]){m.emissive.set(c);m.emissiveIntensity=on?(m===M.red?.9:1.1):0;}};
   rooms?.finish(root);hk.finish();

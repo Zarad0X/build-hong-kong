@@ -81,6 +81,8 @@ window.buildTheOne=detail=>{
     trim:std("#b3bbae",.5,.25),spandrel:clad.glass(std("#aebdb0",.2,.05),{sky:"#c9d6cf",up:"#b4c4bf",town:"#98a69b",mirror:.28,pane:[STEP,5],joint:J,line:"#7b8a80",uv:true}),
     blade:clad.metal(std("#8f918b",.55,.3),{sky:"#adb0aa",town:"#73756f",ribs:{pitch:180,width:85,depth:120,run:"across",behind:.12},matte:.5,uv:true}),
     black:lived(std("#12171d",.08,.1),"office",{...office,lit:.10,cell:[4.65,2.5]},{sky:"#7d93a3",up:"#3f5260",town:"#1d262e",mirror:.34,pane:[1.55,2.5],joint:J,line:"#8f988e",tilt:.12,bow:.12,roofs:60,uv:true}),
+    // The box and the bay beside it: rooms bright behind the glass, the brightest part of the front at night (2020-07, 2021-09).
+    lounge:lived(std("#1a2026",.08,.1),"shop",{...shop,lit:1,cell:[4.05,3.85],shelves:0,fill:.25,wall:[.30,.31,.31],floor:[.14,.14,.14]},{sky:"#7d93a3",up:"#3f5260",town:"#1d262e",mirror:.30,pane:[1.35,2.5],joint:J,line:"#8f988e",tilt:.12,bow:.12,roofs:60,uv:true}),
     shopfront:lived(std("#2c3230",.08,.1),"shop",{...shop,cell:[4.4,4.2],lit:.6},{sky:"#8ea3a6",up:"#667b80",town:"#3b4644",mirror:.22,pane:[1.6,4.4],joint:J,line:"#8f988e",tilt:.08,bow:.08,roofs:60,uv:true}),
     clear:lived(std("#46524f",.08,.1),"shop",shop,{sky:"#a9bcbc",up:"#7f9797",town:"#525f5c",mirror:.34,pane:[1.55,2.3],joint:J,line:"#7f8b85",tilt:.12,bow:.12,roofs:50,uv:true}),
     flute:clad.metal(std("#c3c8c8",.5,.2),{sky:"#dfe4e6",town:"#a9afb0",ribs:{pitch:110,width:60,depth:40,run:"across",behind:.45},panel:[1.35,5],joint:far?40:22,line:"#6d7474",matte:.6,uv:true}),
@@ -109,7 +111,7 @@ window.buildTheOne=detail=>{
   S.pane(mall,M.band,0,S.L,79.8,80.05);Wm.pane(mall,M.band,0,Wm.L,79.8,80.05);
   Se.pane(mall,M.band,0,Se.L,35.5,80.05);X.pane(mall,M.band,0,2.9,35.5,80.05);X.pane(mall,M.mirror,2.9,X.L,35.5,80.05);E.pane(mall,M.mirror,0,E.L-1.2,41.7,80.05);E.pane(mall,M.sky,0,E.L-1.2,80.4,94);ledge(mall,E,80.05);E.pane(mall,M.stone,E.L-1.2,E.L,41.7,94.3);
   // Grey louvred patches, two panes by two, scattered over the mirror glass (2025-07).
-  for(const [w,q] of [[X,[[2,31],[7,28],[4,24],[12,26],[9,21],[14,22],[3,18],[8,17],[13,17]]],[E,[[4,31],[9,29],[5,25],[11,22],[8,18]]]])for(const [i,j] of q)w.pane(mall,M.vent,i*STEP,(i+2)*STEP,j*2.359,(j+2)*2.359>79?79:(j+2)*2.359,.02);
+  for(const [w,q] of [[X,[[2,31],[7,28],[4,24],[12,26],[9,21],[14,22],[3,18],[8,17],[13,17]]],[E,[[4,31],[9,29],[5,25],[11,22],[8,18]]]])for(const [i,j] of q)w.pane(mall,M.vent,i*STEP,(i+2)*STEP,j*2.359,(j+2)*2.359>79?79:(j+2)*2.359,.06);
   flat(mall,M.top,[[53.76,0],[80,.35],[80,IN],[53.76,IN]],35.86);for(let i=0;i<5;i++)block(mall,M.deck,57+i*4.3,59.4+i*4.3,.6,1.9,35.86,37,true,false);
 
   // ---- the slanting lattice: white tubes before the glass, crossing at every angle, each line measured.
@@ -123,10 +125,10 @@ window.buildTheOne=detail=>{
   // ---- the stone slab at the north-west corner, plain from the pavement to the billboard, louvres let into it.
   const N1=wall([-.97,26.35],[-2.75,16.51]),R2=wall([-2.6,16.51],[5.7,16.51]),R=wall([-2.75,16.51],[0,16.49]),N=[wall([80,26.36],[54,26.32]),wall([54,26.32],[14.6,26.3]),wall([14.6,26.3],[-.97,26.35])];
   N1.pane(slab,M.stone,0,N1.L,0,153.6);R.pane(slab,M.stone,0,R.L,18.2,109);R2.pane(slab,M.stone,0,R2.L,109,153.6);
-  for(const [w,list] of [[N1,[[.5,2.8,137.4,146.1],[.6,4.3,131.9,137.2],[.5,4.3,126.4,130.7],[.5,4.3,119.8,124.1],[.4,2.8,117.7,118.6],[4.6,7.3,117.7,118.6],[7.5,8.7,110,114.3],[7.5,9.5,102.4,106.7],[7.5,9.5,94.8,99.1],[7.5,9.5,86.5,90.8],[.5,2.6,78.5,82.8],[4.1,9.6,9.3,11.7]]],[R2,[[1.4,3.9,132.2,136.5],[1.4,3.9,126.7,131.1],[1.4,3.9,121.3,125.7],[1.4,2.7,110.3,114.8],[5.2,6.5,133.3,136.5]]]])for(const [a,b,c,d] of list)w.pane(slab,M.hole,a,b,c,d,.02);
+  for(const [w,list] of [[N1,[[.5,2.8,137.4,146.1],[.6,4.3,131.9,137.2],[.5,4.3,126.4,130.7],[.5,4.3,119.8,124.1],[.4,2.8,117.7,118.6],[4.6,7.3,117.7,118.6],[7.5,8.7,110,114.3],[7.5,9.5,102.4,106.7],[7.5,9.5,94.8,99.1],[7.5,9.5,86.5,90.8],[.5,2.6,78.5,82.8],[4.1,9.6,9.3,11.7]]],[R2,[[1.4,3.9,132.2,136.5],[1.4,3.9,126.7,131.1],[1.4,3.9,121.3,125.7],[1.4,2.7,110.3,114.8],[5.2,6.5,133.3,136.5]]]])for(const [a,b,c,d] of list)w.pane(slab,M.hole,a,b,c,d,.06);
   // North side over The Mira: mauve panels with upright stripes of blue glass (2011-10).
   N[0].pane(slab,M.mauve,0,N[0].L,0,109);N[1].pane(slab,M.mauve,0,N[1].L,0,153.6);N[2].pane(slab,M.mauve,0,N[2].L,0,153.6);
-  for(const u of [3,11,19])N[0].pane(slab,M.stripe,u,u+3,30,100,.02);for(const u of [5.5,14.5,20,29.5,35])N[1].pane(slab,M.stripe,u,u+3.1,14,u>33?122:147,.02);for(const u of [2.5,9])N[2].pane(slab,M.stripe,u,u+2.6,14,u>8?112:140,.02);
+  for(const u of [3,11,19])N[0].pane(slab,M.stripe,u,u+3,30,100,.08);for(const u of [5.5,14.5,20,29.5,35])N[1].pane(slab,M.stripe,u,u+3.1,14,u>33?122:147,.08);for(const u of [2.5,9])N[2].pane(slab,M.stripe,u,u+2.6,14,u>8?112:140,.08);
   wall([54,14.9],[54,26.32]).pane(tower,M.mauve,0,11.42,109,153.6);
 
   // ---- behind the lattice: the louvre band with three white rails and rounded corners, a glass rail on top.
@@ -140,7 +142,7 @@ window.buildTheOne=detail=>{
   const railing=(pts,y)=>run(pts,(w,i,s)=>{w.pane(tower,M.rail,0,w.L,y,y+1.15,-.12,(t,v)=>[t+s,v]);if(!far)w.bar(tower,M.bright,0,w.L,y+1.12,y+1.2,-.17,-.07,false);});
   const storey=(pts,y0,y1)=>run(pts,(w,i,s)=>w.pane(tower,M.tower,0,w.L,y0,y1,0,(t,y)=>[t+s,(y-y0)*4.2/(y1-y0)]));
   // Sixteenth floor: a dark wall far back, white columns up to the deck or to the glass storey over them (2011-02, 2015-01).
-  run([[5.8,16.5],[5.8,8],[20,8],[20,6],[53,6],[53,26]],w=>w.pane(garden,M.black,0,w.L,109,w.L>12?113.4:120));run([[5.8,16.5],[5.8,8],[20,8],[20,6],[53,6]],w=>w.pane(garden,M.pale,0,w.L,113.4,120));
+  run([[5.8,16.5],[5.8,8],[20,8],[20,6],[53,6],[53,26]],w=>w.pane(garden,M.black,0,w.L,109,w.L>12?113.4:120));run([[5.8,16.5],[5.8,8],[20,8],[20,6],[53,6]],w=>w.pane(garden,M.pale,0,w.L,113.4,120,.05));
   for(const [a,y] of [[7.5,120.1],[14,120.1],[22.8,120.1],[31.5,113.3],[40.3,113.3],[52.4,113.3]])block(garden,M.frame,a-.88,a+.88,2.65,4.4,109,y,false,false);
   storey([[25,9],[25,3],[53.8,3],[53.8,14.9]],114.4,120.1);deck([[24.6,9],[24.6,2.7],[54,2.7],[54,14.9]],113.3,114.4,14.9,M.deck);
   const B=[[.3,15.2],...turnIn(.3,.2,6),[54.4,.2],[54.4,15]];deck(B,120.1,121.9,15.2,M.pale);railing(B,121.9);
@@ -178,12 +180,12 @@ window.buildTheOne=detail=>{
 
   // ---- the sign box on the corner of Nathan Road (2021-09).
   const C=wall([-4.48,7.98],[-6,.03]),CS=wall([-6,.03],[0,0]),CN=wall([-.1,7.96],[-4.48,7.98]),BAY=wall([-.12,14.28],[-.1,7.96]),KS=wall([-3.16,14.35],[-.12,14.28]),K=wall([-2.75,16.51],[-3.16,14.35]);
-  for(const w of [C,CS,CN]){w.pane(corner,M.clear,0,w.L,12.85,17.8,0,(t,y)=>[t,y]);w.pane(corner,M.spandrel,0,w.L,11.95,12.85);w.pane(corner,M.blade,0,w.L,9.75,12,.12);w.pane(corner,M.black,0,w.L,5.95,9.8);w.pane(corner,M.flute,0,w.L,4.4,5.95,.06);w.bar(corner,M.ledge,0,w.L,17.75,18.25,-.1,.35);
+  for(const w of [C,CS,CN]){w.pane(corner,M.clear,0,w.L,12.85,17.8,0,(t,y)=>[t,y]);w.pane(corner,M.spandrel,0,w.L,11.95,12.85);w.pane(corner,M.blade,0,w.L,9.75,12,.12);w.pane(corner,w===CS?M.black:M.lounge,0,w.L,5.95,9.8);w.pane(corner,M.flute,0,w.L,4.4,5.95,.06);w.bar(corner,M.ledge,0,w.L,17.75,18.25,-.1,.35);
     const n=w===C?6:w===CS?4:3;for(let i=0;i<=n;i++){const u=Math.min(w.L-.05,Math.max(.05,w.L*i/n));w.bar(corner,M.trim,u-.05,u+.05,4.4,17.8,0,.2,true,false);}for(const y of [4.4,5.95,7.35,12.85,14.6,17.1])w.bar(corner,M.trim,0,w.L,y-.05,y+.05,0,.12,false);}
   flat(corner,M.top,[[-6,.03],[0,0],[0,7.96],[-4.48,7.98]],18.2);flat(corner,M.soffit,[[-6,.03],[0,0],[0,7.96],[-4.48,7.98]],4.4,false);
   // Glass over the entrance bay, a deep porch 9 m high under it with a shop window at its back.
-  BAY.pane(corner,M.clear,0,BAY.L,11.3,17.8);BAY.pane(corner,M.blade,0,BAY.L,9.05,11.3,.05);BAY.bar(corner,M.ledge,0,BAY.L,17.75,18.25,-.1,.3);for(let i=1;i<4;i++)BAY.bar(corner,M.trim,i*1.58-.05,i*1.58+.05,11.3,17.8,0,.12,true,false);
-  for(const w of [K,KS])w.pane(corner,M.stone,0,w.L,0,18.2);KS.pane(corner,M.hole,.3,KS.L-.3,9.3,12.2,.02);flat(corner,M.top,[[-3.16,14.35],[0,14.28],[0,16.5],[-2.75,16.51]],18.2);
+  BAY.pane(corner,M.lounge,0,BAY.L,11.3,17.8);BAY.pane(corner,M.blade,0,BAY.L,9.05,11.3,.05);BAY.bar(corner,M.ledge,0,BAY.L,17.75,18.25,-.1,.3);for(let i=1;i<4;i++)BAY.bar(corner,M.trim,i*1.58-.05,i*1.58+.05,11.3,17.8,0,.12,true,false);
+  for(const w of [K,KS])w.pane(corner,M.stone,0,w.L,0,18.2);KS.pane(corner,M.hole,.3,KS.L-.3,9.3,12.2,.06);flat(corner,M.top,[[-3.16,14.35],[0,14.28],[0,16.5],[-2.75,16.51]],18.2);
   const PB=wall([5,14.28],[5,7.96]),PN=wall([-.12,14.28],[5,14.28]),PS=wall([5,7.96],[-.1,7.96]);
   PB.pane(corner,M.spandrel,0,PB.L,3.75,5.4);PB.pane(corner,M.warm,0,PB.L,5.4,9.05);PN.pane(corner,M.stone,0,PN.L,4.2,9.05);PS.pane(corner,M.black,0,PS.L,4.4,9.05);flat(corner,M.soffit,[[-.1,7.96],[5,7.96],[5,14.28],[-.12,14.28]],9.05,false);
   // The sign: a silver script with a wide arc over it, red capitals.
@@ -229,7 +231,7 @@ window.buildTheOne=detail=>{
   const ink=["#6d4a90","#2b2540","#df6a2c","#3c6a54","#b23a4e","#c9a15a","#24506e","#e7e2d6","#7a2b30"],rnd=hk.rng("the-one-cloths");
   const cloth=(c,x,y,w,h)=>{const pick=()=>ink[Math.floor(rnd()*ink.length)],a=pick(),b=pick();c.fillStyle=a;c.fillRect(x,y,w,h);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,"rgba(255,255,255,.28)");g.addColorStop(1,"rgba(0,0,0,.25)");c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle=b===a?"#efe9dc":b;const k=Math.floor(rnd()*3);c.beginPath();if(k===0)c.ellipse(x+w*.5,y+h*.42,w*.24,h*.26,0,0,7);else if(k===1)for(let i=0;i<5;i++)c.arc(x+w*(.2+.15*i),y+h*(.38+.12*(i%2)),h*.11,0,7);else c.roundRect(x+w*.2,y+h*.16,w*.6,h*.4,h*.06);c.fill();c.fillStyle="rgba(245,240,230,.75)";c.fillRect(x+w*.18,y+h*.74,w*.64,h*.035);c.fillRect(x+w*.28,y+h*.82,w*.44,h*.025);c.restore();c.fillStyle="rgba(30,28,26,.5)";c.fillRect(x,y+h-1.5,w,1.5);c.fillRect(x+w-1.5,y,1.5,h);};
   pic(annex,AD,.9,AD.L-.05,7.6,37.2,.07,640,1760,(c,w,h)=>{const cols=[[.0,.5],[.5,1]];c.fillStyle="#cdb7a2";c.fillRect(0,0,w,h);for(const [i,[a,b]] of cols.entries()){let y=i?h*.05:0;const hs=i?[.13,.12,.12,.13,.14,.14,.17]:[.13,.13,.12,.14,.14,.16,.18];for(const q of hs){cloth(c,a*w,y,(b-a)*w,q*h);y+=q*h;}}});
-  pic(slab,N1,4.15,9.6,12.4,34.9,.1,320,1320,(c,w,h)=>{let y=0;for(const q of [.187,.17,.182,.18,.281]){cloth(c,0,y,w,q*h);y+=q*h;}});N1.bar(slab,M.steel,4.05,9.7,12.3,35,0,.08);
+  pic(slab,N1,4.15,9.6,12.4,34.9,.14,320,1320,(c,w,h)=>{let y=0;for(const q of [.187,.17,.182,.18,.281]){cloth(c,0,y,w,q*h);y+=q*h;}});N1.bar(slab,M.steel,4.05,9.7,12.3,35,0,.08);
   pic(slab,N1,1.2,9.6,4.6,8.9,.1,512,262,(c,w,h)=>cloth(c,0,0,w,h),{emissive:"#ffffff",emissiveIntensity:.2});
 
   if(far){

@@ -1,0 +1,132 @@
+{
+  "id": "kowloon-hotel",
+  "name": "九龍酒店",
+  "english": "The Kowloon Hotel",
+  "district": "尖沙咀",
+  "year": 1986,
+  "builder": "buildKowloonHotel",
+  "order": 1059,
+  "coordinates": [
+    114.171728,
+    22.295743
+  ],
+  "heading": -3.5,
+  "height": 56.5,
+  "breadth": 83,
+  "shape": "一幢長而薄的酒店：南北兩面是密密摺起的鏡面玻璃，互相倒映，兩端是咖啡色麻石牆，正中各有一道凹入的玻璃縫。",
+  "credit": "1986 年開業 · 736 間客房",
+  "builtBy": "",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "OpenStreetMap 塔樓輪廓",
+      "https://www.openstreetmap.org/way/1170462812"
+    ],
+    [
+      "維基百科：九龍酒店",
+      "https://zh.wikipedia.org/wiki/%E4%B9%9D%E9%BE%8D%E9%85%92%E5%BA%97"
+    ],
+    [
+      "維基共享：中間道與漢口道轉角（2022-12）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_Kowloon_Hotel_December_2022_Px3_01.jpg"
+    ],
+    [
+      "維基共享：彌敦道轉角（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_Nathan_Road_%E4%B9%9D%E9%BE%8D%E9%85%92%E5%BA%97_Kowloon_Hotel_October_2022_Px3.jpg"
+    ],
+    [
+      "維基共享：彌敦道（2021-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Kowloon_Hotel_May_2021_SS2.jpg"
+    ],
+    [
+      "維基共享：彌敦道黃昏（2019-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_near_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_Kowloon_Hotel_November_2019_SS2_02.jpg"
+    ],
+    [
+      "維基共享：落客區（2022-12）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E4%B9%9D%E9%BE%8D%E9%85%92%E5%BA%97_Kowloon_Hotel_drop_off_zone_December_2022_Px3.jpg"
+    ],
+    [
+      "維基共享：大堂（2022-12）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E4%B9%9D%E9%BE%8D%E9%85%92%E5%BA%97_Kowloon_Hotel_main_lobby_December_2022_Px3_01.jpg"
+    ],
+    [
+      "維基共享：商場入口（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_19-21_Nathan_Road_Kowloon_Hotel_October_2022_Px3_01.jpg"
+    ],
+    [
+      "維基共享：國際廣場俯瞰天台（2020-08）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%9C%8B%E9%9A%9B%E5%BB%A3%E5%A0%B4_iSquare_mall_view_Nathan_Road_August_2020_SS2_03.jpg"
+    ],
+    [
+      "維基共享：中間道柱廊（2008-08）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_Kowloon_Hotel_19_Nathan_Road_n_2_Middle_Road_a.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "corner",
+      "彌敦道轉角"
+    ],
+    [
+      "folds",
+      "鏡面摺牆"
+    ],
+    [
+      "hankow",
+      "漢口道一端"
+    ],
+    [
+      "forecourt",
+      "落客區"
+    ],
+    [
+      "lobby",
+      "大堂"
+    ],
+    [
+      "arcade",
+      "商場入口"
+    ],
+    [
+      "north",
+      "背面"
+    ],
+    [
+      "roof",
+      "天台"
+    ]
+  ],
+  "scenery": [
+    "kowloon-hotel_ground"
+  ],
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "street",
+    "escalator"
+  ],
+  "shadows": true,
+  "closeUp": [
+    80,
+    45,
+    110
+  ],
+  "azimuth": 0.75,
+  "focusZoom": 17.6,
+  "pinBearing": 150,
+  "occlusion": true,
+  "short": "九龍酒店",
+  "color": "#6b7a86",
+  "viewerLight": {
+    "study": true
+  }
+}

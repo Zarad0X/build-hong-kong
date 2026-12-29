@@ -29,11 +29,19 @@
   ],
   "views": [
     ["orbit", "整幢"],
-    ["street", "街道立面"],
-    ["roof", "屋頂"]
+    ["south", "梳士巴利道"],
+    ["corner", "中間道轉角"],
+    ["screen", "轉角屏幕"],
+    ["boxes", "白框方盒"],
+    ["court", "西面院子"],
+    ["garden", "平台花園"],
+    ["drive", "中間道車道"],
+    ["hankow", "漢口道入口"],
+    ["roof", "屋頂"],
+    ["night", "夜景"]
   ],
   "scenery": ["ymca-salisbury_ground"],
-  "props": ["weather"],
+  "props": ["cladding", "rooms", "weather"],
   "shadows": true,
   "closeUp": [34, 30, 78],
   "azimuth": 0.6,

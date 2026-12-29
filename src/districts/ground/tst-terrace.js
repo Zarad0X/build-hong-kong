@@ -23,11 +23,14 @@ make(kit){
   let run=0;along(EDGE,(p,q)=>{const F=wall(p,q),h=FLOOR((p[0]+q[0])/2);F.box(-.05,F.L+.05,h+.84,h+1,-.3,.1,{colour:"3d3935",kind:"stone",dirt:.5,skip:"b"});
     for(let u=2;u<F.L;u+=4.4)F.box(u-.13,u+.13,h-1.7,h-1.42,0,.22,{colour:"dedcd4",kind:"paint",skip:"b",small:true});
     for(let u=15-run;u<F.L;u+=15)F.plane(u-.09,u+.09,0,h+.9,.012,{colour:"2f2c29"});run=(run+F.L)%15;});
+  // The corner by Chatham Road South: brown rough stone in upright ribs over dark brown panels (2022-05-04).
+  along([[278.9,202.7],[283.2,199],[286.7,194.3],[288.7,190],[290.1,186.5],[290.4,181],[289.6,174]],(p,q)=>{const F=wall(p,q),n=Math.max(1,Math.round(F.L/.5)),w=F.L/n;F.plane(0,F.L,0,3.3,.05,{colour:"55443a",kind:"metal",dirt:.3});F.box(0,F.L,3.2,3.4,0,.2,{colour:"3f342d",kind:"metal",skip:"b"});F.plane(0,F.L,3.4,10.2,.04,{colour:"4d443c",kind:"pebble"});
+    for(let k=0;k<n;k++){const d=.16+.12*rnd(k,p[0]);F.box(k*w+.03,(k+1)*w-.03,3.4,10.2,.03,d,{colour:pick(["9c8b7a","8d7d6d","a5947f","857565"]),kind:"bark",skip:"b",dirt:.2});if(k%3===0)F.box(k*w-.02,k*w+.02,0,3.2,.05,.09,{colour:"3f342d",kind:"metal",skip:"b",small:true});}});
   // Earth under the trees, and the dark safety surface of the playground (from above, 2022-06).
   for(const ring of WOODS)flat(ring,FLOOR(ring[0][0])+.04,{colour:"5d6844",kind:"pebble",dirt:0});flat([[246.6,178.6],[245.3,187.9],[240.4,193.1],[236.3,198.2],[243,201.2],[247.8,199.8],[273.1,188.7],[275.2,185.8],[270.6,180],[257,179.4]],10.16,{colour:"5f4540",kind:"pebble",dirt:0});
   // The deck: it reaches over the pavement at the corner and crosses the mouth of Chatham Road South (seen from below on 2022-05-04, from above on 2025-03-05).
   const DECK=[[290.1,186.5],[290.4,181],[289.6,174],[294,173.4],[297.5,170],[310,155.2],[331.8,144.6],[337.4,160.7],[296.3,180.4],[293.9,187.3]],top=10.1,low=6.4;
-  flat(DECK,top,{colour:"8d9290",kind:"tile",dirt:.5});flat(DECK,low,{colour:"57534e",kind:"plaster",dirt:.8},-1);
+  flat(DECK,top,{colour:"8d9290",kind:"tile",dirt:.5});flat(DECK,low,{colour:"57534e",kind:"pebble",dirt:.1},-1);
   const sides=[[DECK[9],DECK[8]],[DECK[8],DECK[7]],[DECK[6],DECK[5]],[DECK[5],DECK[4]],[DECK[4],DECK[3]]];
   for(const [p,q] of sides){const F=wall(p,q);F.box(0,F.L,low-.12,top+.12,-.25,.02,{colour:"c4c2bc",kind:"panel",dirt:.45,skip:"b"});
     // Leaning glass panes between posts that taper upwards.

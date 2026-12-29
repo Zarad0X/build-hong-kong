@@ -1190,23 +1190,7 @@
    "page": "https://commons.wikimedia.org/wiki/File:Mirador_Mansion_%28blue_sky%29.jpg",
    "error": "由官方樓宇輪廓的牆角和量得的樓高擬合；牆角平均差是畫面闊的 0.8%，鏡頭當作水平"
   },
-  "喜來登正面": {
-   "eye": [
-    83.22,
-    1.7,
-    313.26
-   ],
-   "to": [
-    80.77,
-    7.43,
-    294.26
-   ],
-   "fov": 82.9,
-   "file": "s013.jpg",
-   "date": "2021-07-22",
-   "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_20_Nathan_Road_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Sheraton_Hong_Kong_Hotel_%26_Towers_July_2021_SS2_03.jpg",
-   "error": "五張照片的相機按酒店牆角、分層和開間一起擬合，鏡頭當作水平"
-  },
+  "喜來登正面": {"eye": [83.0, 1.7, 310.3], "to": [80.55, 7.65, 291.3], "fov": 85.6, "file": "s013.jpg", "date": "2021-07-22", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_20_Nathan_Road_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Sheraton_Hong_Kong_Hotel_%26_Towers_July_2021_SS2_03.jpg", "error": "酒店立面和 2021-07-22 照片的邊相差約 1% 畫面闊；前後位置改用落客路的長島和路緣反算，約準至 1 米"},
   "梳士巴利道口望喜來登": {
    "eye": [
     -3.74,
@@ -1347,7 +1331,7 @@
   "梳士巴利道：半島酒店南望": {"eye": [-39.73, 4.23, 308.68], "to": [-49.68, 14.71, 271.38], "file": "sr-p078.jpg", "date": "2021-07-22", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_YMCA.jpg", "error": "按酒店牆角、字和黃格四角擬合，平均誤差約 10 像素", "fov": 83.6},
   "梳士巴利道：半島酒店西翼": {"eye": [-38.99, 1.9, 296.06], "to": [-64.56, 13.28, 267.48], "file": "sr-p077.jpg", "date": "2021-07-22", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_YMCA_01.jpg", "error": "按路緣三點和酒店牆角擬合；酒店檐口誤差約 40 像素；鏡頭按同一部手機推斷", "fov": 52.8},
   "梳士巴利道：太空館對出望喜來登": {"eye": [-20.45, 2.52, 294.67], "to": [12.72, 13.31, 275.09], "file": "sr-p101.jpg", "date": "2022-05-04", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_%E9%A6%99%E6%B8%AF%E5%96%9C%E4%BE%86%E7%99%BB%E9%85%92%E5%BA%97_Sheraton_Hotel_May_2022_Px3_01.jpg", "error": "按喜來登和瑰麗的五點擬合，誤差 2 至 9 像素", "fov": 54.5},
-  "梳士巴利道：彌敦道口望東": {"eye": [-4.1, 1.7, 280.95], "to": [33.14, 14.75, 274.4], "file": "sr-p124.jpg", "date": "2022-10-26", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Nathan_Road_K11_Musea_October_2022_Px3_01.jpg", "error": "按喜來登、瑰麗和安全島欄杆六點擬合，誤差 5 至 29 像素；兩枝燈柱另驗差 3 至 35 像素", "fov": 54.5},
+  "梳士巴利道：彌敦道口望東": {"eye": [-4.7, 1.7, 281.0], "to": [32.6, 14.75, 274.45], "file": "sr-p124.jpg", "date": "2022-10-26", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Nathan_Road_K11_Musea_October_2022_Px3_01.jpg", "error": "按喜來登、瑰麗和安全島欄杆擬合，誤差 5 至 29 像素；前後位置再按兩枝交通燈調過，約準至 1 米", "fov": 54.5},
   "梳士巴利道：太空館旁的老榕樹": {"eye": [-7.07, 1.7, 278.91], "to": [13.59, 11.36, 311.77], "file": "sr-p123.jpg", "date": "2022-10-26", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Hong_Kong_Space_Museum_tree_October_2022_Px3.jpg", "error": "按欄杆八枝柱擬合，誤差 2 至 23 像素", "fov": 51.1},
   "梳士巴利道：漆咸道南口望瑰麗": {"eye": [300.29, 1.7, 170.3], "to": [321.58, 9.49, 203.26], "file": "sr-p084.jpg", "date": "2022-05-04", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_K11_Atelier_facades_May_2022_Px3_01.jpg", "error": "按瑰麗酒店兩個牆角和花槽尖擬合，誤差 3 至 20 像素；轉角的路緣差約 0.5 米", "fov": 54.5},
   "梳士巴利道：尖東站對出望 K11": {"eye": [292.4, 1.75, 182.36], "to": [294.3, 12.62, 220.76], "file": "sr-p085.jpg", "date": "2022-05-04", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_K11_Atelier_facades_May_2022_Px3_02.jpg", "error": "按路緣、花槽和 K11 兩個牆角擬合，路緣差 0.1 至 0.5 米；照片傾側約 3 度，這裏沒有", "fov": 54.5},

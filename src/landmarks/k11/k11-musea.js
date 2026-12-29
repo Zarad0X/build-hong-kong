@@ -82,11 +82,11 @@ window.buildK11=detail=>{
     glass:pane("#1c2125","#8799a8","#566878","#2d3236",.42,STREET,"office",{cell:[6,4.6],lit:.25,hang:[.05,.1,.2,0]}),
     dusk:pane("#1a1e21","#687a84","#465760","#23272a",.36,{},"shop",{cell:[5,4.4],lit:.8,power:.35,wall:[.6,.53,.43]}),
     show:far?std("#a79d8d",.6,0,{emissive:"#ffdcae",emissiveIntensity:.12}):pane("#5a5c5e","#77848b","#4e5a60","#33363a",.12,{pane:[2.4,3.4]},"shop",{cell:[4.6,3.8],lit:1,power:.7,wall:[.75,.68,.58]}),
-    suite:pane("#1b2024","#74838f","#4c5963","#272b2f",.38,{pane:[1.35,3.1]},"hotel",{cell:[5.6,3.5],lit:.08,lamp:[1,.76,.46],hang:[.4,.3,.05,.15]}),
+    suite:pane("#2c3238","#a3afba","#75808a","#4a5259",.42,{pane:[1.35,3.1],joint:80,line:"#8e8a85"},"hotel",{cell:[5.6,3.5],lit:.08,lamp:[1,.76,.46],hang:[.4,.3,.05,.15]}),
     aqua:pane("#8fa5a8","#d2dfe1","#a9bfc4","#76898c",.42,{pane:[2.4,2.2],joint:0,tilt:.12,bow:.05}),deepAqua:pane("#3a474a","#8fa3a7","#5e7378","#2d3638",.4,{pane:[2.4,2.2],joint:0,tilt:.12,bow:.05}),
     sign:pane("#20302e","#6c8680","#48605b","#1f2b29",.34,{pane:[1.45,4.4],joint:30,line:"#101b19"}),signPale:pane("#7f9594","#c3d0cf","#94a9aa","#66797a",.36,{pane:[1.7,4.2],joint:30}),
     rail:clad.glass(std("#a9bcbd",.1,.1,{transparent:true,opacity:.34,depthWrite:false}),{sky:"#dbe5e6",up:"#aebfc3",town:"#8e9c9d",mirror:.4,pane:[1.6,2],at:[0,0],joint:12,line:"#5b6668",tilt:.2,bow:.05,uv:true}),
-    slab:metal("#8b8177","#a0968b","#665e56",{panel:[3.3,2]}),under:std("#786f66",.8),white:std("#ddd5c7",.85),
+    slab:metal("#8b8177","#a0968b","#665e56",{panel:[3.3,2]}),under:std("#968a7e",.85,0,{emissive:"#968a7e",emissiveIntensity:.18}),white:std("#ddd5c7",.85),
     green:std("#93a45c",1,0,{map:leafy}),leaf:std("#ffffff",1,0,{map:leafy,vertexColors:true}),deck:clad.tile(std("#9b9184",.95),{color:"#9b9184",grout:"#716a61",size:[1200,600],joint:far?0:8,bond:.5,vary:.05,gloss:.02,uv:true}),wood:std("#6f5a48",.9),turf:std("#ffffff",1,0,{map:lawn}),sedum:std("#b9c178",1,0,{map:leafy}),mech:std("#3d3f41",.9),pool:std("#2fb2b8",.25),
     foldLit:std("#d2c8ba",.45,.25,{emissive:"#d9cdb9",emissiveIntensity:far?.12:.24}),foldDim:std("#77716a",.4,.4,{emissive:"#8d867c",emissiveIntensity:.2}),fold:clad.metal(std("#8b8680",.3,.5,{emissive:"#b1aaa0",emissiveIntensity:.27}),{sky:"#dedcd7",town:"#7b756d",matte:.3,vary:.1,panel:[3,3],joint:0,line:"#17181a"}),timber:clad.metal(std("#8c7a69",.6,.15,{emissive:"#8c7a69",emissiveIntensity:.12}),{sky:"#ab9a84",town:"#77685a",matte:.75,vary:.12,panel:[.3,2.6],joint:9,line:"#2a221c",uv:true}),slot:metal("#1a1b1d","#2f3134","#111214"),deep:pane("#15191d","#56626e","#3a4550","#1d2125",.32,{pane:[1.1,4]},"hotel",{cell:[3.7,4.4],lit:.1,hang:[.3,.3,0,.3]}),
     goldGlass:pane("#a99a7c","#ddd3bd","#b9ab8f","#8a7b60",.22,{pane:[1.95,2.2],joint:60,line:"#6b5d45"}),
@@ -172,9 +172,9 @@ window.buildK11=detail=>{
   hedge(bands([[-52.8,57.2],[-52.4,57.5],[-1.6,56.7,1],[-1.6,52]],13.7,5,{st:1.5,bz:.55}),23.4,-.35,.7,41,50);
   hedge(bands([[-52.8,57.2],[-52.4,57.4],[-12.4,56.8],[-12.2,51]],23.4,4,{st:1.5,bz:.55,first:true}),31.6,-.35,.7,5,37);
   {const l=bands([[-51,40],[-51,55.3],[-19.5,54.9],[-19.3,46]],31.6,6,{st:1.45,bz:.58,first:true,foot:false}),w=lane([[-47,55.25],[-31.5,55.05]]);for(const [a,b] of [[33,35.2],[37.2,39.7]]){skin(mall,M.dusk,w,a,b,.12);bar(mall,M.bronze,w,b,b+.12,0,.4);hedge(w,a+.1,.25,.3,0,w.len);}}
-  const F2=[[-19,54.7],[2.6,54.9,5],[3.9,44],[3.2,31]];flute(F2,32.2,41.9);window_([[-12.2,55],[8.7,55.4,3],[8.7,47]],23.4,31.6,M.glass);bar(mall,M.bronze,lane([[-12.2,55],[8.7,55.4,3],[8.7,47]],3),31.6,32.2,-4,.4);
+  const F2=[[-19,54.7],[-1.2,54.9,3.6],[-.4,44],[-.8,31]];flute(F2,32.2,41.9);window_([[-12.2,55],[-.6,55.4,3],[-.6,47]],23.4,31.6,M.glass);bar(mall,M.bronze,lane([[-12.2,55],[-.6,55.4,3],[-.6,47]],3),31.6,32.2,-4,.4);
   const S3=signBox([[-3.3,52],[-3.6,56.4,.8],[7,57.6,1.6],[8.6,54]],14,24.4,M.signPale,{low:M.sign});k11(S3,6.1,18,4.6);
-  bands([[3,53],[24,53.4]],24.4,4,{first:true});skin(mall,M.rail,lane([[3,53],[24,53.4]]),33.2,34.3,-.2);
+  bands([[-1.6,53],[24,53.4]],24.4,4,{first:true});skin(mall,M.rail,lane([[-1.6,53],[24,53.4]]),33.2,34.3,-.2);
 
   // harbour side, east of the corridor: one deep band with a planter, a ribbon of shadow, five bands, the glass tubes
   const SE=[[7.9,57.7],[10.1,58.9],[23.3,58.5],[25.8,57.1],[43.2,52],[45.2,50.3],[53.8,46.8]];
@@ -249,11 +249,11 @@ window.buildK11=detail=>{
   // harbour: the watch shop in gold, the portal, a black box with tall white windows, a green glass front under a white fascia
   {const F=(p,q)=>wall(p,q),pier=(x0,x1,z,D=2)=>{const w=F([x0,z],[x1,z]);w.bar(mall,M.pier,0,w.L,0,13.7,-D,0);};
     pier(-16.4,-13.7,56.6);
-    for(const w of [F([-13.7,56.2],[-2.6,56]),F([-2.6,56],[-1.2,51.8])]){w.pane(mall,M.gold,0,w.L,0,13.7);w.bar(mall,M.gold,0,w.L,4.7,5.3,0,.18);w.pane(mall,M.fins,.2,w.L-.2,12.6,13.5,.03);w.pane(mall,M.show,w.L*.55,w.L-.4,.3,4.4,.04);w.pane(mall,M.goldGlass,.3,w.L-.3,5.6,12.3,.04);for(let t=.3;t<w.L;t+=1.95)w.bar(mall,M.gold,t,t+.12,5.6,12.3,0,.2,!far,false);for(const y of [8.6,10.6])w.bar(mall,M.gold,0,w.L,y,y+.1,0,.16,false);}
-    portal([-.8,51.6],[6.6,51.6],3,13.6);
-    const b=[[8.2,51.6],[8.8,55.8],[26.6,53.6]].map(p=>p),B=[F(b[0],b[1]),F(b[1],b[2])];for(const w of B){w.pane(mall,M.black,0,w.L,0,13.7);}
-    {const w=B[1];for(let i=0;i<8;i++){const t=.9+i*2.05;w.bar(mall,M.lit,t,t+1.35,4.6,11.9,0,.06);for(const y of [6.9,9.3])w.bar(mall,M.black,t,t+1.35,y,y+.1,.05,.09,false,false);}w.pane(mall,M.show,.2,7.4,.2,3.6,.05);B[0].pane(mall,M.show,.4,B[0].L-.05,.2,3.6,.05);B[0].bar(mall,M.lit,.6,1.5,4.6,11.9,0,.06);B[0].bar(mall,M.lit,2,2.9,4.6,11.9,0,.06);}
-    {const w=F([27,54.6],[31.2,53.4]);w.bar(mall,M.pier,0,w.L,0,13.7,-2,0);}
+    for(const w of [F([-13.7,56.2],[-4,56]),F([-4,56],[-2.8,51.8])]){w.pane(mall,M.gold,0,w.L,0,13.7);w.bar(mall,M.gold,0,w.L,4.7,5.3,0,.18);w.pane(mall,M.fins,.2,w.L-.2,12.6,13.5,.03);w.pane(mall,M.show,w.L*.55,w.L-.4,.3,4.4,.04);w.pane(mall,M.goldGlass,.3,w.L-.3,5.6,12.3,.04);for(let t=.3;t<w.L;t+=1.95)w.bar(mall,M.gold,t,t+.12,5.6,12.3,0,.2,!far,false);for(const y of [8.6,10.6])w.bar(mall,M.gold,0,w.L,y,y+.1,0,.16,false);}
+    portal([-2.6,51.6],[4.4,51.6],3,13.6);
+    const b=[[5.6,51.6],[7.4,55.8],[27.2,53.6]],B=[F(b[0],b[1]),F(b[1],b[2])];for(const w of B){w.pane(mall,M.black,0,w.L,0,13.7);}
+    {const w=B[1];for(let i=0;i<8;i++){const t=.7+i*2.2;w.bar(mall,M.lit,t,t+1.5,4.6,11.9,0,.06);for(const y of [6.9,9.3])w.bar(mall,M.black,t,t+1.5,y,y+.1,.05,.09,false,false);}w.pane(mall,M.show,.2,7.4,.2,3.6,.05);B[0].pane(mall,M.show,.4,B[0].L-.05,.2,3.6,.05);B[0].bar(mall,M.lit,.6,1.5,4.6,11.9,0,.06);B[0].bar(mall,M.lit,2,2.9,4.6,11.9,0,.06);}
+    {const w=F([27.4,54.6],[31.2,53.4]);w.bar(mall,M.pier,0,w.L,0,13.7,-2,0);}
     {const w=F([31.6,52.6],[51.4,45.6]);w.pane(mall,M.gucci,0,w.L,0,11.4);w.bar(mall,M.white,0,w.L,11.4,13.4,-.6,.35);w.pane(mall,M.show,1.4,9.4,.2,2.9,.06);const v=F([51.4,45.6],[54.6,44.3]);v.pane(mall,M.pier,0,v.L,0,13.7);}
     {const w=F([76.6,34.2],[82.4,32]);w.pane(mall,M.dark,0,w.L,0,13.7);ad(w,3,.5,w.L-.5,3.6,13,.08);w.pane(mall,M.dusk,.5,w.L-.5,.2,2.6,.08);const q=F([82.4,32.3],[85.2,31.2]);q.bar(mall,M.pier,0,q.L,0,13.7,-2.4,.1);const r=F([85.2,31],[85.25,24]);r.pane(mall,M.pier,0,r.L,8.8,13.7);}}
 

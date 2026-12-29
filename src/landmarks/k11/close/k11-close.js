@@ -10,7 +10,7 @@ window.K11Close=k=>{
   const page=hk.canvas(1024,768,(c,w)=>{c.clearRect(0,0,w,768);c.textAlign="center";c.textBaseline="middle";NAMES.forEach(([t,f,q],i)=>{c.font=f;c.fillStyle=q;c.fillText(t,w/2,i*128+66,w-20);});});page.colorSpace=T.SRGBColorSpace;page.anisotropy=8;
   M.names=std("#ffffff",.5,.1,{map:page,transparent:true,alphaTest:.35,emissive:"#ffffff",emissiveMap:page,emissiveIntensity:.12});GLOW.push([M.names,.12,1.6]);
   const name=(i,w,t,y,h,d)=>{const s=h*8,v1=1-i/6,v0=1-(i+1)/6;w.pane(mall,M.names,t-s/2,t+s/2,y,y+h,d,[[0,v0],[1,v0],[1,v1],[0,v1]]);};
-  name(0,wall([-13.7,56.2],[-2.6,56]),4.4,10.7,2,.28);name(1,wall([8.8,55.8],[26.6,53.6]),13.6,11.95,1.45,.12);name(2,wall([31.6,52.6],[51.4,45.6]),10.3,11.6,1.5,.4);
+  name(0,wall([-13.7,56.2],[-4,56]),4.4,10.7,2,.28);name(1,wall([7.4,55.8],[27.2,53.6]),15,11.95,1.45,.12);name(2,wall([31.6,52.6],[51.4,45.6]),10.3,11.6,1.5,.4);
   {const q=wall([22.6,-21],[11,-25]),b=wall([9.6,-27.6],[5.4,-28.6]);b.bar(mall,M.white,.2,b.L-.1,7.2,8.5,0,.12);name(4,b,b.L/2,7.35,.95,.15);}
   {const l=lane(k.inset(k.N,.7).slice(1)),[x,z]=along(l,62),[u,v]=along(l,68.4);name(3,wall([x,z],[u,v]),3.2,3.95,.95,.34);}
   {const v=wall([42,2],[37.8,-26]);v.bar(mall,M.timber,24.6,27.4,2.4,4,0,.3);name(5,v,26,2.8,.7,.33);}
@@ -28,11 +28,11 @@ window.K11Close=k=>{
   {const L=[],spot=(x,y,z)=>L.push([x,y,z,.09,.03,.09]);const l=lane(k.inset(k.N,1.3).slice(1));for(let t=2;t<l.len;t+=2.2){const [x,z]=along(l,t);spot(x,13.18,z);}for(let i=0;i<46;i++){const z=-49+i*1.9,x=57+(z+49)*.13+(i%3-1)*5.4;spot(x,7.9,z);}
     M.spot=std("#efe6d4",.5,0,{emissive:"#ffe2b4",emissiveIntensity:.5});GLOW.push([M.spot,.5,3]);many(mall,drum,M.spot,L,"k11_spots");}
   M.wash=std("#a2968a",.5,.2,{emissive:"#f2f6ff",emissiveIntensity:0});GLOW.push([M.wash,0,1.3]);
-  for(const [p,y,r] of [[[[8.4,1.5],[13.4,-8.5],[14.8,-20,6],[9.5,-26.2,6],[-4.4,-26.2]],32.5,4],[[[-19,54.7],[2.6,54.9,5],[3.9,44],[3.2,31]],32.5,4],[[[19.9,25],[19.6,46],[21.4,56.2,8],[25.6,54.4],[42.4,49.6],[53,44.4],[73.6,35],[83.6,30.2,7],[83.8,17.6]],32.7,5],[[[38,-21.5],[36.4,-23.2,2],[28.2,-25,6],[26.8,-14],[19.9,25]],32.7,4]])skin(mall,M.wash,lane(p,r,false,8),y,y+.1,.5);
+  for(const [p,y,r] of [[[[8.4,1.5],[13.4,-8.5],[14.8,-20,6],[9.5,-26.2,6],[-4.4,-26.2]],32.5,4],[[[-19,54.7],[-1.2,54.9,3.6],[-.4,44],[-.8,31]],32.5,4],[[[19.9,25],[19.6,46],[21.4,56.2,8],[25.6,54.4],[42.4,49.6],[53,44.4],[73.6,35],[83.6,30.2,7],[83.8,17.6]],32.7,5],[[[38,-21.5],[36.4,-23.2,2],[28.2,-25,6],[26.8,-14],[19.9,25]],32.7,4]])skin(mall,M.wash,lane(p,r,false,8),y,y+.1,.5);
 
   // ---- Visual Corridor: mirror tiles hung at every angle in a frame of bronze (Leigh & Orange with K11; 09-2022)
-  {const {x0,x1,z0,z1,y}=k.VOID,L=[],C=["#4e6d62","#6f8d80","#8c8f83","#a08a5e","#c9c4ae","#2f403b","#5d6f73","#b59f6c"],n=17,m=18;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=x0+.9+(x1-x0-1.8)*i/(n-1),z=z0+1.2+(z1-z0-2.4)*j/(m-1)-(x-x0)*.12;if(rnd()<.06)continue;L.push([x,y-.55-rnd()*.5,z,.84,.03,.84,(rnd()-.5)*.55,(rnd()-.5)*.2,(rnd()-.5)*.55,C[Math.floor(rnd()*8)]]);}
-    M.mirror=std("#ffffff",.18,.4,{emissive:"#b9b79f",emissiveIntensity:.16});many(artus,unit,M.mirror,L,"k11_mirror_tiles");const l=lane([[x0-.4,z1-.2],[x1+.6,z1-2.4],[x1-.4,z0-3.4],[x0-.4,z0+.2]],2.4,true);bar(artus,M.slab,l,y-1.2,y,-.1,.55);skin(artus,M.edge,l,y-1.2,y-1.1,.57);skin(artus,M.dark,dress([...l.p].reverse(),true),y-1.2,y,.1);}
+  {const {x0,x1,z0,z1,y}=k.VOID,L=[],C=["#5b6d66","#87958e","#b3b1a4","#b99c5c","#dcd6c2","#2f3a37","#717c80","#cdb478"],n=17,m=18;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=x0+.9+(x1-x0-1.8)*i/(n-1),z=z0+1.2+(z1-z0-2.4)*j/(m-1)-(x-x0)*.12;if(rnd()<.06)continue;L.push([x,y-.55-rnd()*.5,z,.84,.03,.84,(rnd()-.5)*.55,(rnd()-.5)*.2,(rnd()-.5)*.55,C[Math.floor(rnd()*8)]]);}
+    M.mirror=std("#ffffff",.18,.25,{emissive:"#d8d3b4",emissiveIntensity:.26});many(artus,unit,M.mirror,L,"k11_mirror_tiles");const l=lane([[x0-.4,z1-.2],[x1+.6,z1-2.4],[x1-.4,z0-3.4],[x0-.4,z0+.2]],2.4,true);bar(artus,M.slab,l,y-1.2,y,-.1,.55);skin(artus,M.edge,l,y-1.2,y-1.1,.57);skin(artus,M.dark,dress([...l.p].reverse(),true),y-1.2,y,.1);}
 
   // ---- the garden arcade: nine ribs, glass between and over them (aerial photograph: 15.6 by 2.9 m)
   {const Y=38.06,cx=-12.1,cz=-9.6,W=15.6,A=.03,co=Math.cos(A),si=Math.sin(A),at=(a,b)=>[cx+a*co+b*si,cz-a*si+b*co],B=1.335,rib=window.makeGardenRib(T);M.rib=std("#86533b",.43,.31);

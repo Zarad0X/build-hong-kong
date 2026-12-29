@@ -4,14 +4,17 @@
 // rooms behind the entrances reach is an estimate; where a photograph shows nothing the wall is left plain.
 window.YmcaSalisburyClose=k=>{
   const {T,hk,clad,M,Q,std,face,block,rod,flat,wall,groups,walls,root}=k,{street,deck,signs}=groups,{N,E}=walls,{W,L}=Q,r=hk.rng(20221217);
-  const lit=(c,i,rough=.75,more={})=>std(c,rough,0,{emissive:c,emissiveIntensity:i,...more}),pic=(w,h,paint,i=0,more={})=>{const map=hk.canvas(w,h,paint);map.wrapT=T.RepeatWrapping;return std("#ffffff",.6,0,{map,...(i?{emissive:"#ffffff",emissiveMap:map,emissiveIntensity:i}:{}),...more});};
+  const lit=(c,i,rough=.75,more={})=>std(c,rough,0,{emissive:c,emissiveIntensity:i,...more}),pic=(w,h,paint,i=0,more={})=>{const map=hk.canvas(w,h,paint);map.wrapT=T.RepeatWrapping;return std("#ffffff",.6,0,{map,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,...(i?{emissive:"#ffffff",emissiveMap:map,emissiveIntensity:i}:{}),...more});};
   const lamp=new T.MeshBasicMaterial({color:"#ffe9c4"}),gold=new T.MeshBasicMaterial({color:"#ffc777"});
 
   // ---- surfaces
   // brown laminate on the walls of the entrances: upright boards 0.9 m wide with a fine grain (14.jpg, bus picture of 2023)
   const boards=pic(1024,512,(c,w,h)=>{for(let i=0;i<4;i++){const v=[0,7,-5,4][i];c.fillStyle=`rgb(${92+v},${71+v},${56+v})`;c.fillRect(i*w/4,0,w/4,h);}for(let i=0;i<1500;i++){const v=r();c.fillStyle=v>.5?"rgba(150,112,84,.10)":"rgba(40,26,18,.12)";c.fillRect(r()*w,r()*h,1+r()*2,40+r()*260);}c.fillStyle="#2f2018";for(let i=0;i<4;i++)c.fillRect(i*w/4,0,2.5,h);},.10);
   // the sheets outside: the same brown, streaked from top to bottom
-  M.brown.color.set("#ffffff");M.brown.map=hk.canvas(1024,1024,(c,w,h)=>{c.fillStyle="#654b39";c.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=r();c.fillStyle=v>.55?`rgba(150,112,84,${.05+r()*.10})`:`rgba(30,18,12,${.05+r()*.11})`;c.fillRect(r()*w,r()*h-120,1+r()*4,60+r()*r()*700);}});M.brown.map.wrapS=M.brown.map.wrapT=T.RepeatWrapping;M.brown.map.repeat.set(1/3.1,1/3.1);
+  const sheet=(m,base,pale)=>{m.color.set("#ffffff");m.map=hk.canvas(1024,1024,(c,w,h)=>{c.fillStyle=base;c.fillRect(0,0,w,h);
+    for(let i=0;i<26;i++){const x=r()*w,y=r()*h*.8,a=60+r()*170,g=c.createLinearGradient(x,0,x+a,0),q=r()>.5?pale:"24,15,10";[0,.5,1].forEach(v=>g.addColorStop(v,`rgba(${q},${v===.5?.2:0})`));c.fillStyle=g;c.fillRect(x,y,a,200+r()*600);}
+    for(let i=0;i<2600;i++){const v=r();c.fillStyle=v>.55?`rgba(${pale},${.05+r()*.10})`:`rgba(30,18,12,${.05+r()*.11})`;c.fillRect(r()*w,r()*h-120,1+r()*4,60+r()*r()*700);}});m.map.wrapS=m.map.wrapT=T.RepeatWrapping;m.map.repeat.set(1/3.1,1/3.1);};
+  sheet(M.brown,"#654b39","150,112,84");sheet(M.band,"#7c5d53","170,132,118");
   // galvanised steel with its flowers of zinc, folded every 0.3 m (33.jpg)
   const zinc=pic(1024,1024,(c,w,h)=>{c.fillStyle="#8b8e8c";c.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const v=112+r()*86,x=r()*w,y=r()*h,q=5+r()*15;c.fillStyle=`rgba(${v},${v+2},${v},.55)`;c.beginPath();for(let a=0;a<5;a++)c.lineTo(x+Math.cos(a*1.26+r())*q*(.5+r()*.6),y+Math.sin(a*1.26+r())*q*(.5+r()*.6));c.fill();}},.16,{roughness:.42,metalness:.25});
   const paving=pic(1024,512,(c,w,h)=>{for(let j=0;j<8;j++)for(let i=0;i<8;i++){const v=r()*26-13;c.fillStyle=`rgb(${128+v},${92+v},${70+v})`;c.fillRect((i+(j%2?.5:0))*w/8,j*h/8,w/8-2,h/8-2);if(j%2&&i===7)c.fillRect(-w/16,j*h/8,w/8-2,h/8-2);}},.06);
@@ -26,7 +29,7 @@ window.YmcaSalisburyClose=k=>{
   const NF=-L+.45;                                  // back of the reveals on Middle Road
 
   // ---- ★ the drive: in at x 11.4..5, out at x -13..-18.9. Boards and old railway-sleeper timber under the ceiling, round lamps (33.jpg)
-  {const z0=NF,z1=-24.2,y=4.05,x0=-19.2,x1=11.37;
+  {const z0=NF,z1=-24.2,y=4.12,x0=-19.2,x1=11.37;
     slab(paving,x0,x1,z0,z1,.012);slab(ceiling,x0,x1,z0,z1,y,false);
     panel(boards,[x1,z0],[x1,z1],0,y);panel(boards,[x0,z1],[x0,z0],0,y);panel(boards,[x1,z1],[x0,z1],0,y);
     for(const [a,b] of [[11.37,11.37],[5,4.07],[1.09,.87],[-2.13,-2.3],[-4.35,-12.96],[-18.9,-19.2]])if(a-b>.05)panel(boards,[b,z0],[a,z0],0,y);
@@ -57,7 +60,7 @@ window.YmcaSalisburyClose=k=>{
   {const x0=11.55,x1=W-.45,z0=-33.9,z1=-26.4,y=2.95;slab(paving,x0,x1,z0,z1,.012);slab(ceiling,x0,x1,z0,z1,y,false);
     panel(boards,[x0,z1],[x0,-29.4],0,y);panel(boards,[x0,-32.6],[x0,z0],0,y);panel(boards,[x0,-29.4],[x0,-32.6],2.4,y);panel(boards,[x0,z0],[x1,z0],0,y);panel(boards,[x1,z1],[x0,z1],0,y);panel(boards,[x1,z0],[x1,-32.9],0,y);panel(boards,[x1,-27.2],[x1,z1],0,y);panel(boards,[x1,-32.9],[x1,-27.2],2.72,y);
     // through to the drive
-    panel(dark,[x0-.17,-29.4],[x0-.17,-32.6],0,2.4);for(let z=-33;z<-26.8;z+=1.55)for(const x of [13.2,15.6,18]){const c=Array.from({length:10},(_,i)=>[x+.09*Math.cos(i/10*6.2832),z+.09*Math.sin(i/10*6.2832)]);flat(street,lamp,c,y-.02,false);}
+    panel(dark,[x0-.17,-29.4],[x0-.17,-32.6],0,2.4);panel(boards,[x0,-29.4],[x0-.17,-29.4],0,2.4);panel(boards,[x0-.17,-32.6],[x0,-32.6],0,2.4);slab(dark,x0-.17,x0,-32.6,-29.4,2.4,false);for(let z=-33;z<-26.8;z+=1.55)for(const x of [13.2,15.6,18]){const c=Array.from({length:10},(_,i)=>[x+.09*Math.cos(i/10*6.2832),z+.09*Math.sin(i/10*6.2832)]);flat(street,lamp,c,y-.02,false);}
     const s=wall([W-1.1,-30.35],[W-1.1,-32.85]);s.strip(street,M.brown,0,s.L,.98,1.04,-.1,.22,true);[..."YMCA"].forEach((q,i)=>k.solid(s,M.letter,k.LETTER[q],.03+i*.62,1.04,.9,.06,.02,.68));}
   // two openings with a grey floor a step up, a brown post between them (2023)
   {const x0=15.2,x1=W-.45,z0=-22.9,z1=-19,y=2.3;slab(screed,x0,W,z0,z1,.13);slab(dark,x0,x1,z0,z1,y,false);panel(inner,[x0,z1],[x0,z0],.13,y);panel(inner,[x0,z0],[x1,z0],.13,y);panel(inner,[x1,z1],[x0,z1],.13,y);

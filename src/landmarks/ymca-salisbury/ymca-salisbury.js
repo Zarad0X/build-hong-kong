@@ -48,14 +48,17 @@ window.buildYmcaSalisbury=detail=>{
   // Tiles of 150 by 52 mm with pale joints, stacked without bond (Hankow Road, August 2023). Every tile has its own grey, painted
   // once, 64 across by 128 up, on the grid that the joints of `tile` follow. As a picture it still shows its grain from across the
   // road, as in the photographs, where a computed pattern would have melted into one tone.
-  const SIZE=[.15,.052],GRAIN={},grain=(name,tones)=>GRAIN[name]=hk.canvas(far?1024:2048,far?512:1024,(c,w,h)=>{const r=hk.rng(name.length*31+7),a=w/64,b=h/128;for(let j=0;j<128;j++)for(let i=0;i<64;i++){let k=r(),n=0;while(n<tones.length-1&&k>tones[n][0])k-=tones[n++][0];const v=tones[n][1]+(r()-.5)*tones[n][2];c.fillStyle=`rgb(${v},${v},${v+tones[n][3]})`;c.fillRect(i*a,j*b,a+.5,b+.5);}});
+  const SIZE=[.15,.052],GRAIN={},grain=(name,tones,pale)=>GRAIN[name]=hk.canvas(far?1024:2048,far?512:1024,(c,w,h)=>{const r=hk.rng(name.length*31+7),a=w/64,b=h/128,spots=new Set();
+    // the palest tiles are spread evenly and never touch: five in every eight by eight
+    if(pale)for(let n=0;n<128*5;n++)for(let q=0;q<20;q++){const x=n%8*8+Math.floor(r()*8),y=(Math.floor(n/8)%16)*8+Math.floor(r()*8);let near=false;for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)near||=spots.has(((x+u+64)%64)+","+((y+v+128)%128));if(!near){spots.add(x+","+y);break;}}
+    for(let j=0;j<128;j++)for(let i=0;i<64;i++){let k=r(),n=0;while(n<tones.length-1&&k>tones[n][0])k-=tones[n++][0];const v=spots.has(i+","+j)?pale+(r()-.5)*16:tones[n][1]+(r()-.5)*tones[n][2];c.fillStyle=`rgb(${v},${v},${v+tones[n][3]})`;c.fillRect(i*a,j*b,a+.5,b+.5);}});
   const brick=(map,color,grout,more={})=>{const m=std("#ffffff",.78,0,{map:map.clone()});m.map.wrapS=m.map.wrapT=T.RepeatWrapping;m.map.repeat.set(1/(64*SIZE[0]),1/(128*SIZE[1]));m.map.needsUpdate=true;return clad.tile(m,{color,grout,size:[150,52],joint:4,vary:.05,gloss:.05,uv:true,...more});};
   // shares of tiles by tone: [share, grey, spread, blue]
-  grain("pale",[[.12,118,34,0],[.88,190,12,-2]]);grain("patch",[[.34,84,14,0],[.46,108,14,0],[.20,138,20,-1]]);grain("grey",[[.48,74,14,3],[.32,102,14,3],[.12,126,14,2],[.08,196,18,-4]]);
+  grain("pale",[[.12,126,30,0],[.16,168,12,-1],[.72,191,12,-2]]);grain("patch",[[.34,84,14,0],[.46,108,14,0],[.20,138,20,-1]]);grain("grey",[[.52,81,14,0],[.35,101,14,0],[.13,121,14,0]],188);
   const M={
-    light:brick(GRAIN.pale,"#fbf7f1","#a5a29c"),dark:brick(GRAIN.grey,"#fffdf9","#7c7d7d"),
+    light:brick(GRAIN.pale,"#eeeae5","#a5a29c"),dark:brick(GRAIN.grey,"#fffdf9","#7c7d7d"),
     mid:brick(GRAIN.patch,"#fffcfb","#7f7e7e"),side:brick(GRAIN.patch,"#e2dedf","#6f6d6e"),inner:brick(GRAIN.patch,"#aaa6a8","#514f51"),
-    brown:std("#654b39",.5,.05),band:std("#775345",.5,.05),lining:std("#d3d4d1",.5,.05),white:std("#dcdedd",.45,.05),frame:std("#c6c9c8",.42,.3),thin:std("#4b4e4f",.45,.3),steel:std("#b4b6b5",.38,.5),
+    brown:std("#654b39",.5,.05),band:std("#74574e",.5,.05),lining:std("#d3d4d1",.5,.05),white:std("#dcdedd",.45,.05),frame:std("#c6c9c8",.42,.3),thin:std("#4b4e4f",.45,.3),steel:std("#b4b6b5",.38,.5),
     black:std("#2c2d2e",.7),slat:std("#747677",.6,.1),deep:std("#0d0e10",.95),letter:std("#c9c7c0",.5,.1),red:std("#c5262c",.5),bar:std("#1d1c1e",.6),
     roof:std("#8f8e88",.92),pale:std("#bdb9ad",.88),deck:std("#7f7c75",.95),plant:std("#a3a7a5",.6,.1),grey:std("#56595e",.5,.3),shell:std("#85888b",.5,.1),
     membrane:std("#cbbfa3",.75,0,{side:T.DoubleSide}),green:std("#46603a",.95),beam:std("#6f665c",.85),
@@ -194,9 +197,9 @@ window.buildYmcaSalisbury=detail=>{
   for(const [a,b] of Q.spineE)for(let k=0;k<4;k++){const y=head(0)-k*3.23,s=(b-a);hole(E,a,b,y-.45,y,{...louvre,c:1,d:.3});
     for(const [u,v] of [[.02,.42],[.58,.98]])hole(E,a+s*u,a+s*v,y-1.65,y-.62,{m:M.dim,c:1,r:[],...thin,d:.2});}
   const slots=[20.55,19.25,17.9,16.3,15,13.75,12.5,11.25,9.9,8.4,7.1,5.9,4.6,3.3,2.05,.6,-.7,-2,-3.3,-4.55,-5.85,-8.66,-10.07,-12.64],vents=[3,4,5,7,10,19];
-  slots.forEach((z,i)=>{hole(E,z,z-.85,9.85,10.35,{m:M.dim,c:1,r:[],...thin});hole(E,z,z-.85,8.4,9.7,{m:M.dim,c:1,r:[],...thin});hole(E,z,z-.85,7.7,8.15,{m:M.deep,rim:M.dark});
+  slots.forEach((z,i)=>{hole(E,z,z-.85,9.85,10.35,{m:M.room,c:1,r:[],...thin});hole(E,z,z-.85,8.4,9.7,{m:M.room,c:1,r:[],...thin});hole(E,z,z-.85,7.7,8.15,{m:M.deep,rim:M.dark});
     // below them the old windows are bricked up, a hand's breadth in; a few keep a louvre
-    hole(E,z,z-.85,6.3,6.75,vents.includes(i)?{...louvre,c:1}:{m:M.dark,blind:true,d:.08});hole(E,z,z-.85,4.7,6.12,i>20?{m:M.dim,c:1,r:[],...thin}:{m:M.dark,blind:true,d:.08});});
+    hole(E,z,z-.85,6.3,6.75,vents.includes(i)?{...louvre,c:1}:{m:M.dark,blind:true,d:.11,rim:M.inner});hole(E,z,z-.85,4.7,6.12,i>20?{m:M.dim,c:1,r:[],...thin}:{m:M.dark,blind:true,d:.11,rim:M.inner});});
   // north end of the east side
   storeys(E,[[-15.8,-17.6,2]],0,9);hole(E,-16,-17.7,18.4,20.2,{c:2});
   for(const [a,b] of [[15.55,17.1],[13.3,13.95],[9.8,10.4],[5.3,6.8]])hole(E,-16,-17.7,a,b,{...louvre,c:2});
@@ -291,8 +294,9 @@ window.buildYmcaSalisbury=detail=>{
     ring(p,q,s,t);if(outer)ring(a,b,y0,y1);for(const [u,v] of [[[p,s],[a,y0]],[[q,s],[b,y0]],[[q,t],[b,y1]],[[p,t],[a,y1]]])line(w,u,v);
   }
   // joints in the brick, one a storey along the spine (14.jpg)
-  for(let y=46.1;y>10;y-=3.235)E.put(tower,M.thin,E.T(Q.S20),E.T(Q.N15),y,y+.045,.006);
-  for(const [w,x,a,b] of [[E,Q.N15,0,Q.LOW],[E,Q.S24,EDGE,Q.STEP],[E,Q.S20,EDGE,Q.LOW],[N,-1.35,EDGE,TOP],[N,1.05,EDGE,TOP],[N,-16.3,0,EDGE],[N,4.35,0,EDGE],[N,-4.5,0,EDGE],[N,-11.75,0,EDGE],[V,-22.4,EDGE,TOP],[V,22.4,EDGE,TOP]])w.put(tower,M.thin,w.T(x)-.02,w.T(x)+.02,a,b,.006);
+  M.seam=std("#4b4e4f",.6,0,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+  for(let y=46.1;y>10;y-=3.235)E.put(tower,M.seam,E.T(Q.S20),E.T(Q.N15),y,y+.045,.006);
+  for(const [w,x,a,b] of [[E,Q.N15,0,Q.LOW],[E,Q.S24,EDGE,Q.STEP],[E,Q.S20,EDGE,Q.LOW],[N,-1.35,EDGE,TOP],[N,1.05,EDGE,TOP],[N,-16.3,0,EDGE],[N,4.35,0,EDGE],[N,-4.5,0,EDGE],[N,-11.75,0,EDGE],[V,-22.4,EDGE,TOP],[V,22.4,EDGE,TOP]])w.put(tower,M.seam,w.T(x)-.02,w.T(x)+.02,a,b,.006);
 
   // ---- ★ the screen in its tapering grey frame. The picture is our own: pressed flowers and dye.
   {const s=Q.screen,o=s.out,i=.3,P=(t,y)=>({n:d=>[t,y,-L-d],e:d=>[W+d,y,t]}),x1=W+o,z1=-L-o;
@@ -389,7 +393,7 @@ window.buildYmcaSalisbury=detail=>{
 
   // ---- brown metal on Salisbury Road; the white canopy of the hotel door on Hankow Road
   S.strip(street,M.band,S.T(B.s[0]),S.T(B.s[1]),...B.sY,0,.22,true);
-  V.strip(street,M.band,V.T(B.w[0]),V.T(B.w[1]),...B.wY,0,B.wOut,true);V.strip(street,M.black,V.T(12),V.T(12.7),0,2.35,-.13,-.11);V.strip(street,M.slat,V.T(14.7),V.T(14.74),0,2.35,-.13,-.11);
+  V.strip(street,M.band,V.T(B.w[0]),V.T(B.w[1]),...B.wY,0,B.wOut,true);V.strip(street,M.black,V.T(12),V.T(12.7),0,2.35,-.13,-.095);V.strip(street,M.slat,V.T(14.7),V.T(14.74),0,2.35,-.13,-.095);
   E.strip(street,M.white,E.T(22.5),E.T(16),3.25,4.45,0,1.2,true);
 
   // Pavements and the edge of the roads, for the single view only: on the map the street area draws them. Reddish blocks with a yellow

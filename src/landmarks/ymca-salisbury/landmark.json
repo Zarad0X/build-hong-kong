@@ -1,0 +1,42 @@
+{
+  "id": "ymca-salisbury",
+  "name": "港青酒店",
+  "english": "The Salisbury – YMCA of Hong Kong",
+  "district": "尖沙咀",
+  "year": 1992,
+  "builder": "buildYmcaSalisbury",
+  "order": 1069,
+  "coordinates": [114.1710064, 22.2951105],
+  "heading": -4.27,
+  "height": 60,
+  "breadth": 69.1,
+  "shape": "淺灰磚的 C 形大樓坐在深灰裙樓上，牆角是弧形玻璃，牆上畫着會發光的白框方盒。",
+  "credit": "1992 年開幕 · 外牆近年換成灰磚和光框",
+  "builtBy": "",
+  "sources": [
+    ["地政總署建築物記錄（經 Esri 中國（香港）轉載）", "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"],
+    ["維基共享：開幕碑記（2022-12）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E9%A6%99%E6%B8%AF%E5%9F%BA%E7%9D%A3%E6%95%99%E9%9D%92%E5%B9%B4%E6%9C%83_The_Salisbury_YMCA_TST_Centre_December_2022_Px3_16.jpg"],
+    ["維基共享：南面（2022-10）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Peninsula_Hotel_n_YMCA_hotel_October_2022_Px3.jpg"],
+    ["維基共享：西南角（2020-05）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_YMCA_May_2020_SSG_01.jpg"],
+    ["維基共享：東北角（2022-12）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E9%A6%99%E6%B8%AF%E5%9F%BA%E7%9D%A3%E6%95%99%E9%9D%92%E5%B9%B4%E6%9C%83_The_Salisbury_YMCA_TST_Centre_December_2022_Px3_02.jpg"],
+    ["維基共享：中間道（2021-07）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E9%A6%99%E6%B8%AF%E5%9F%BA%E7%9D%A3%E6%95%99%E9%9D%92%E5%B9%B4%E6%9C%83_The_Salisbury_YMCA_TST_Centre_near_Hankow_Road_Peninsula_HotelJuly_2021_SS2.jpg"],
+    ["維基共享：西北面（2021-07）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_Kowloon_Park_Drive_YMCA_hotel_in_July_2021_SS2.jpg"],
+    ["維基共享：東南面（2021-07）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_YMCA_01.jpg"],
+    ["維基共享：平安夜（2022-12）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_hotels_Christmas_eve_night_December_2022_Px3.jpg"],
+    ["維基共享：入口牆（2022-12）", "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E9%A6%99%E6%B8%AF%E5%9F%BA%E7%9D%A3%E6%95%99%E9%9D%92%E5%B9%B4%E6%9C%83_The_Salisbury_YMCA_TST_Centre_December_2022_Px3_01.jpg"],
+    ["維基共享：漢口道（2023-08）", "https://commons.wikimedia.org/wiki/File:Hankow_Road_Bus_Terminus_CTB_20R_bus_stop_19-08-2023.jpg"],
+    ["維基共享：西面舊貌（2016-08）", "https://commons.wikimedia.org/wiki/File:Tsim_Sha_Tsui,_Hong_Kong_-_panoramio_-_ken93110_%282%29.jpg"]
+  ],
+  "views": [
+    ["orbit", "整幢"],
+    ["street", "街道立面"],
+    ["roof", "屋頂"]
+  ],
+  "scenery": ["ymca-salisbury_ground"],
+  "props": ["weather"],
+  "shadows": true,
+  "closeUp": [34, 30, 78],
+  "azimuth": 0.6,
+  "focusZoom": 18,
+  "pinBearing": 20
+}

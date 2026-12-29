@@ -67,7 +67,7 @@ make({front,street,letter,rand}){
   // Clipped hedges: flat-topped, .65 m high, on the beds and at the back of the southern pavement in the west (2020-01-15, 2022-05-04).
   const clipped=(pts,y,w=1.05,h=.62)=>{const list=split(pts,2.4);along(list,(p,q,i)=>{const F=wall(p,q),k=.94+.12*rnd(i,p[0]),o={colour:pick(["4b5f35","52663a","465a32"]),kind:"pebble",dirt:.7,skip:"u"};F.box(-.05,F.L+.05,y,y+h*k,-w/2,w/2,o);F.leaves(0,F.L,y+h*k-.06,0,{high:.12,wide:w,n:10,size:1.1,tones:["5d7440","4a5f35","6b8248"]});});};
   for(const [kind,ring] of isles){const x=ring.reduce((n,p)=>n+p[0],0)/ring.length;raised(ring,kind==="planter"?.18:x<-150?.32:CURB,...(kind==="planter"?["a29f96","stone"]:x<-150?["8d8580","plaster"]:["98948c","stone"]));if(kind==="planter")bed(ring);}
-  for(const pts of [[[250.6,247.4],[262,242.2],[271.6,238.2]],[[247.4,232.9],[256,231],[263,230.4],[271,227.9],[276,227]],[[352.2,186.4],[353.6,192],[357,194.9],[360,194.8],[367.6,190.2]],[[290.4,228.4],[302,222]],[[288.8,219.6],[296,217.6],[301.4,218.6]]])clipped(pts,.5);
+  for(const pts of [[[250.6,247.4],[262,242.2],[271.6,238.2]],[[247.4,232.9],[256,231],[263,230.4],[271,227.9],[276,227]],[[352.2,186.4],[353.6,192],[357,194.9],[360,194.8],[367.6,190.2]],[[290.4,228.4],[302,222]],[[288.8,219.6],[296,217.6],[301.4,218.6]],[[300.9,187],[298.8,191.4],[297.1,195],[295.8,198.6]],[[301.4,189],[301.1,194],[300.6,197.6]]])clipped(pts,.5);
   clipped([[-258.6,322],[-247,318.4],[-231,314.8]],.3);
 
   // ==== 欄杆。 ====
@@ -96,7 +96,7 @@ make({front,street,letter,rand}){
 
   // A tube on short posts along the southern wall (2022-05-04).
   {const top=split([[133.9,275.4],[140.4,275],[155.4,272.8],[170.4,270.6],[185.9,267.3],[201.4,263.3],[222,257.5],[237,253.1],[249.3,249.8]],2);along(top,(p,q)=>{const F=wall(p,q);F.pipe([[0,1.24,0],[F.L,1.24,0]],.04,{colour:"b9bcba",kind:"metal"});F.pipe([[0,.93,0],[0,1.24,0]],.03,{colour:"b9bcba",kind:"metal"});});}
-  bars(shifted([[243.6,223.3],[254.5,219.6],[267.3,216],[278,212.2],[286,206.8]],-.45),0);
+  bars(shifted([[243.6,223.3],[254.5,219.6],[267.3,216],[278,210.2],[285.5,204.2],[288.9,197.5],[291,190.5],[293.3,184.8]],-.45),0);bars([[310.6,172],[311.1,178],[311.6,183],[311.8,187.4]]);
 
   // ==== 標線。 ====
   // Yellow bars of the signal crossings: from one kerb to the other, each bar along the traffic. [ends at one kerb, ends at the other]
@@ -117,9 +117,13 @@ make({front,street,letter,rand}){
   const near=[-18.5,43,-172,153,300,-268];
   for(const {n,a,b} of ways)for(let i=1;i<n;i++){const pts=a.map((p,k)=>between(p,b[k],i/n)),long=pts[0][0]>-20&&pts.at(-1)[0]<60;dashes(pts,long?4:2,long?2:4,WHITE,.11,still);}
   void near;
+  // Chatham Road South (2022-05-04): the double line that opens round the nose of the bed, lanes and the stop line of the southbound side.
+  for(const [a,b] of [[[304.4,172],[302.9,182.8]],[[304.05,172],[302.55,182.8]],[[303.7,172],[301.6,183.2]],[[303.35,172],[301.2,183.2]],[[303.2,178.2],[302.4,178.8]],[[302.9,180.2],[301.9,180.9]],[[302.6,181.9],[301.5,182.6]]])line(a,b,WHITE,.12);
+  for(const l of [[[307.2,167],[306.7,175.2],[305.3,182],[305,193]],[[315.2,170],[315.2,185.4]],[[318.9,170],[318.9,182.6]],[[322.4,170],[322.4,179.8]]])dashes(l,2,4,WHITE,.11,()=>false);
+  line([312.6,187.4],[323.4,179.2],WHITE,.3);
   // Lines along the kerbs: two yellow ones, none where buses stop.
   const bays=[[-104,-90],[176,247]],bus=(p,s)=>s&&bays.some(([x,y])=>p[0]>x&&p[0]<y);
-  for(const {a,b} of ways)for(const [edge,k,s] of [[a,1,0],[b,-1,1]])for(const off of [.34,.56])along(split(shifted(edge,k*off),6),(p,q)=>{const m=between(p,q,.5);if(!still(m)&&!bus(m,s)&&!isles.some(([,r])=>r.some(v=>far(v,m)<1.4)))line(p,q,AMBER,.09);});
+  for(const {a,b} of ways)for(const [edge,k,s] of [[a,1,0],[b,-1,1]])for(const off of [.34,.56])along(split(shifted(edge,k*off),6),(p,q)=>{const m=between(p,q,.5);if(!still(m)&&!bus(m,s)&&!(m[0]>285&&m[0]<292&&m[1]<207)&&!isles.some(([,r])=>r.some(v=>far(v,m)<1.4)))line(p,q,AMBER,.09);});
   // Painted islands: white edge and slanting bars.
   const gore=(ring,step=2.6)=>{ring.forEach((p,i)=>line(p,ring[(i+1)%ring.length],WHITE,.14));const xs=ring.map(p=>p[0]),lo=Math.min(...xs),hi=Math.max(...xs);for(let x=lo-6;x<hi+6;x+=step){const hits=[];ring.forEach((p,i)=>{const q=ring[(i+1)%ring.length],f=p[0]-p[1]*.7-(x-ring[0][1]*.7),g=q[0]-q[1]*.7-(x-ring[0][1]*.7);if(f*g<0)hits.push(between(p,q,f/(f-g)));});if(hits.length===2&&far(...hits)>.3)line(...hits,WHITE,.4);}};
   gore([[-190,291.6],[-160,288.6],[-160,290.4],[-172,293],[-189,294.4]]);gore([[102,261.4],[128,258.9],[128,260.4]],2.2);gore([[116,276.2],[133.4,274.9],[133.4,277]],2.2);gore([[276.6,238],[287.6,232.6],[288.8,229.8]],2.2);
@@ -154,8 +158,8 @@ make({front,street,letter,rand}){
   const pale=(p,to,h=10,reach=1.9,y=0)=>{const F=facing(p,to),o={colour:"b3b7b7",kind:"metal"};F.pipe([[.5,y,0],[.5,y+1.4,0]],.11,{...o,sides:10});F.pipe([[.5,y+1.4,0],[.5,h,0]],[.085,.055],{...o,sides:10});F.pipe([[.5,h,0],[.5,h+.2,reach]],.032,{...o,sides:6});F.box(.36,.64,h+.13,h+.25,reach-.1,reach+.62,{colour:"c3c6c4",kind:"metal",skip:""});F.plane(.4,.6,h+.128,h+.129,reach,{colour:"c3c6c4",small:true});};
   for(const [p,to] of [[[150,249.3],[.15,1]],[[182,243.6],[.2,1]],[[213,234.6],[.3,1]],[[246,222.6],[.3,1]],[[276,212.6],[.4,1]],[[163,284.4],[-.12,-1]],[[196,280.4],[-.2,-1]],[[230,271.6],[-.3,-1]],[[262,257.2],[-.4,-1]],[[294,243],[-.4,-1]],[[340,222.6],[-.45,-1]],[[374,203.6],[-.55,-1]],[[116,250.6],[.05,1]],[[-150,302.4],[0,-1]],[[-66.6,265.2],[.05,1]],[[-110,269.6],[.05,1]]])pale(p,to,10,1.9,to[1]<0?.15:0);
 
-  // The high white pole with green forked arms on the triangle at Chatham Road South, solved from two pictures of 2022-05-04.
-  {const F=facing([301.2,218.6],[-1,0]),white={colour:"d3d6d2",kind:"metal"},green={colour:"2f8f5b",kind:"paint",sides:6};F.pipe([[.5,.1,0],[.5,15.6,0]],[.17,.1],{...white,sides:12});F.pipe([[.5,15.5,0],[.5,16.1,0]],.16,{...green,sides:10,cap:true});for(const k of [1,-1])for(const [l,v] of [[1.2,17.4],[2.2,16.9]]){F.pipe([[.5,15.9,0],[.5+k*l*.45,v-.35,0],[.5+k*l,v,0]],[.07,.035],green);if(l>2)F.box(.5+k*l-.3,.5+k*l+.3,v-.1,v+.02,-.14,.14,{colour:"3a6b52",kind:"metal",skip:""});}}
+  // The high white pole with green forked arms in the bed between the slip lane and Chatham Road South, solved from two pictures of 2022-05-04.
+  {const F=facing([299.6,199.8],[-1,0]),white={colour:"d3d6d2",kind:"metal"},green={colour:"2f8f5b",kind:"paint",sides:6};F.pipe([[.5,.1,0],[.5,13.6,0]],[.17,.1],{...white,sides:12});F.pipe([[.5,13.5,0],[.5,14.1,0]],.16,{...green,sides:10,cap:true});for(const k of [1,-1])for(const [l,v] of [[1.2,15.3],[2.2,14.8]]){F.pipe([[.5,13.9,0],[.5+k*l*.45,v-.35,0],[.5+k*l,v,0]],[.07,.035],green);if(l>2)F.box(.5+k*l-.3,.5+k*l+.3,v-.1,v+.02,-.14,.14,{colour:"3a6b52",kind:"metal",skip:""});}}
 
   // ==== 交通燈。 ====
   // Black heads on grey poles with an orange push box (2020-01-15, 2022-10-26). Beside every crossing and stop line; 推斷：燈頭數目。

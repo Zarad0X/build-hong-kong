@@ -112,7 +112,7 @@ window.buildRosewood=detail=>{
     for(let i=0;i<n;i++){const y=Math.max(y0,from(i));if(y<y1)bay(g,w,a+(i+.5)*PITCH,y,y1,yc!=null?Math.max(yc,y):null,S);}
     for(let i=0;i<=n;i++){if(i===0&&e0===0||i===n&&e1===0)continue;const y=Math.max(y0,Math.min(from(Math.max(0,i-1)),from(Math.min(n-1,i))));if(y<y1)rib(g,w,a+i*PITCH,y,y1);}
     for(const [end,e,i] of [[0,a,0],[1,b,n-1]])if(e>1){const y=Math.max(y0,from(i)),f=(s,t)=>end?[w.L-t,w.L-s]:[s,t];if(y>=y1)continue;
-      const [r0,r1]=f(0,.46);w.bar(g,M.rib,r0,r1,y,y1+.7,-.5,.55,true,true);
+      const [r0,r1]=f(-.04,.46);w.bar(g,M.rib,r0,r1,y,y1+.7,-.5,.55,true,true);
       for(const [s,t,m,d] of [[.46,.74,M.post,.05],[.74,e-.55,TILT[S][0],.02],[e-.55,e-.31,M.post,.05]]){const [k,l]=f(s,t);w.pane(g,m,k,l,y,y1,d);}}
     return w;
   }
@@ -197,7 +197,7 @@ window.buildRosewood=detail=>{
   flat(podium,M.canopy,CAN,8.6);flat(podium,M.canopy,CAN,7.8,false);for(const [i,j] of [[0,1],[1,2],[2,3]]){const w=wall(CAN[i],CAN[j]);w.pane(podium,M.canopy,0,w.L,7.8,8.6);}
   for(const [p,q] of [[[-5.5,-31.6],[-12.5,-31.6]],[[-12.5,-31.6],[-12.5,-28.5]],[[-12.5,-28.5],[-18.8,-28.5]],[[-18.8,-28.5],[-18.8,-25.6]],[[-18.8,-25.6],[-22.6,-25.6]],[[-22.6,-25.6],[-22.6,-19]],[[-22.6,-19],[-24.4,-19]],[[-24.4,-19],[-24.4,-5]]]){const w=wall(p,q);w.pane(podium,M.post,0,w.L,8.6,11.4,.4);w.lid(podium,M.post,0,w.L,11.4,-.2,.4);}
   block(podium,M.stone,-16,-12,0,7.8,-34,-30.2,"tu");
-  for(const [p,q] of [[[-17.6,-22.6],[-27.9,-19.9]],[[-27.9,-19.9],[-27.4,-14.8]],[[-27.4,-14.8],[-23,-14.8]],[[-23,-14.8],[-23,-6]]]){const w=wall(p,q);w.pane(podium,M.stone,0,w.L,0,7.8);}
+  for(const [p,q] of [[[-17.6,-22.6],[-27.9,-19.9]],...(far?[[[-27.9,-19.9],[-27.4,-14.8]]]:[]),[[-27.4,-14.8],[-23,-14.8]],[[-23,-14.8],[-23,-6]]]){const w=wall(p,q);w.pane(podium,M.stone,0,w.L,0,7.8);}
   {const w=wall([-5.5,-24],[-17.6,-22.6]);w.pane(podium,M.post,0,w.L,0,7.8);}
 
   // ---- the hotel's court, nine metres over the promenade, and the shop under its curved edge
@@ -217,7 +217,7 @@ window.buildRosewood=detail=>{
   for(let x=-14.6;x<14;x+=5.5)block(court,M.stone,x-.8,x+.8,Y,14.7,29.3,30.9,"tu");
   {const w=wall([-16.4,28.72],[25.2,28.72]);w.pane(court,M.strip,0,35,Y,14.7);}
   for(const [p,q,y0,y1] of [[[18.6,28.7],[18.6,21.8],Y,14.8],[[18.6,21.8],[25,21.8],Y,14.8],[[25,21.8],[25,5],Y,14.8],[[25,5.4],[25,-25.2],31,34.7],[[25,5],[26.2,5],6,14.8]]){const w=wall(p,q);w.pane(court,M.post,0,w.L,y0,y1);}
-  for(const pts of [rect(18.6,25.2,4.9,21.9),rect(13.3,18.7,21.9,28.7)])flat(court,M.canopy,pts,14.72,false);
+  for(const pts of [rect(18.6,25.4,4.5,21.9),rect(13.3,18.7,21.9,28.7)])flat(court,M.canopy,pts,14.72,false);
   // the lintel over the drive, between the court and the east frame
   {const w=wall([22.5,10.3],[33.9,10.3]);w.bar(court,M.stone,0,w.L,14,15.9,-1,0);}
   // terraces with planting on the steps of the tower

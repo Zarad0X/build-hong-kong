@@ -76,7 +76,7 @@ window.RosewoodClose=k=>{
       if(kind==="doors")for(const s of [-1,1])f.bar(door,M.brass,(a+b)/2+s*.17-.025,(a+b)/2+s*.17+.025,Y+.7,Y+2.3,.34,.4);}
     for(const z of [37.3,43,48.7])lantern(door,X+3.3,z+2.85,12.5,.8,true);}
   {const w=wall([-14.6,28.8],[13.2,28.8]);w.pane(door,M.lobby,0,w.L,Y,13.6,.05);w.pane(door,M.bronzeDark,0,w.L,13.6,14.7,.05);for(let t=0;t<=w.L;t+=1.85)w.bar(door,M.bronzeDark,t-.05,t+.05,Y,13.6,.05,.25,true,false);w.bar(door,M.bronzeDark,0,w.L,11.9,12.0,.05,.2);
-    w.bar(door,M.kerb,0,w.L,Y,Y+.18,.05,2.1);}
+    w.bar(door,M.kerb,0,w.L,Y,Y+.18,.05,2);}
   // round clipped shrubs in black pots along both sides
   const ball=(x,y,z,r,g=podium)=>{for(let i=0;i<Math.round(230*r*r*4);i++){const a=rnd()*6.283,c=rnd()*1.75-.75,s=Math.sqrt(Math.max(0,1-c*c)),n=[Math.cos(a)*s,c,Math.sin(a)*s];const l=.6+.4*Math.max(0,c+.4)*rnd()+.2;G.clip(v(x+n[0]*r,y+n[1]*r,z+n[2]*r),v(...n),.3,[.62*l,.8*l,.42*l],rnd);}
     const o=new T.Mesh(new T.IcosahedronGeometry(r*.93,1),M.hedge);o.position.set(x,y,z);add(o,plants,"ball");};
@@ -115,7 +115,7 @@ window.RosewoodClose=k=>{
 
   // ---- Salisbury Road corner: the wall with the plaque, a glass canopy on ties, amber lamps, clipped ball in a planter
   {const A=[-27.9,-19.9],B=[-27.4,-14.8],w=wall(A,B),x=3.1;
-    {const deep=.03;w.pane(corner,M.iron,0,w.L,0,7.8,.004);let y=0,n=0;while(y<7.7){for(const [hh,len] of [[.86,1.75],[.21,1.95]]){const y1=Math.min(7.8,y+hh);let t=-((n*.62)%len);n++;while(t<w.L){const a=Math.max(0,t),e=Math.min(w.L,t+len);if(e-a>.05)w.pane(corner,n%2?M.slabA:rnd()<.5?M.slabB:M.slabA,a+.006,e-.006,y+.006,y1-.006,deep*.5);t+=len;}y=y1;}}}
+    {const deep=.03;w.pane(corner,M.iron,0,w.L,0,7.8,-.02);let y=0,n=0;while(y<7.7){for(const [hh,len] of [[.86,1.75],[.21,1.95]]){const y1=Math.min(7.8,y+hh);let t=-((n*.62)%len);n++;while(t<w.L){const a=Math.max(0,t),e=Math.min(w.L,t+len);if(e-a>.05)w.pane(corner,n%2?M.slabA:rnd()<.5?M.slabB:M.slabA,a+.006,e-.006,y+.006,y1-.006,deep*.5);t+=len;}y=y1;}}}
     w.pane(corner,M.plaque,x-.95,x+.95,1.35,2.35,.03);w.bar(corner,M.bronzeDark,x-.97,x+.97,2.33,2.4,0,.12);
     block(corner,M.slabA,-27.55,-26.3,0,7.8,-15.5,-14.3,"tu");
     words(corner,w,x,1.85,1.7,.045);
@@ -141,6 +141,8 @@ window.RosewoodClose=k=>{
 
   for(let x=-14.5;x<11;x+=1.9)G.shrubs([[x,16.45,38.6+rnd()*.5],[Math.min(11,x+1.8),16.45,38.7+rnd()*.5]],{height:.7+rnd()*1,width:1.3,kind:["green","light","dark"][Math.floor(rnd()*3)],seed:Math.round(x*7)+90});
   for(const [x,z] of [[-9.3,66.5],[-6.4,63.6],[-3.2,60.4]])G.tree(x,Y,z,3.6,{kind:"camphor",spread:2.6,tint:[1.1,1,.75],seed:x});
+  // three white round parasols on the south terrace, seen from the air
+  for(const x of [-7.5,5.2,13.2]){const y=TOP.S-.35,z=25.6,c=[x,y+3.3,z];rod(tower,M.fin,[x,y,z],c,.05);for(let i=0;i<12;i++){const p=j=>{const a=-j/12*6.2832;return [x+Math.cos(a)*1.9,y+2.7,z+Math.sin(a)*1.9];};face(tower,M.cream,[p(i),p(i+1),c]);face(tower,M.cream,[p(i+1),p(i),c]);}}
   G.plant("rosewood");
 
   // ---- night: pink-white light climbing the ribs from the foot of every tier

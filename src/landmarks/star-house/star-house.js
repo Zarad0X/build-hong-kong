@@ -1,108 +1,296 @@
-// 星光行 · Star House
+// Star House · 3 Salisbury Road, Tsim Sha Tsui
 //
-// A starter, not a model: a plain block with windows, a parapet and a patch of paving, so
-// that the landmark appears on the map and in the viewer from the first minute. Replace
-// every dimension and shape with the real building. State where each number comes from.
-//
-// Conventions every generator follows:
-// - Units are metres. Before the heading in landmark.json is applied, +X is east, +Y is up
-//   and +Z is south. The origin sits on the ground at the centre of the footprint.
-// - Put the main front on +Z. The heading in landmark.json then says which way the back
-//   (-Z) points, and the front faces heading + 180.  `npm run inspect` prints both.
-// - `detail` says which of three models to build. "map" is the distant one, one of dozens on
-//   screen: keep it light. "mapExterior" replaces it when the map comes close, and undefined is
-//   the single-model viewer: both carry every part and the surface finishes, and must look alike.
-// - Dirt, water runs, repairs and the dusk of covered ways come from HK_PROPS.weather, close up
-//   only (docs/props.md). How much of it is a fact about this building: follow the photographs.
-// - Finishes (stone coursing, roof tiles, weathered plaster, reflective glass, brushed metal)
-//   come from makeHKFinishes and only take effect in the two close models. Register glass under
-//   the same name in all three.
-// - Triangles go to the silhouette and the main forms; realism on the big surfaces comes from
-//   texture, colour variation, weathering and roughness. A part under 0.3 m gets a few
-//   segments or a texture, not a fine sphere: npm test counts them (docs/realism.md).
-// - Give every top-level group a name. `npm run inspect -- star-house` lists them, and any name
-//   listed under `scenery` in landmark.json is drawn on the map but is not clickable.
-// - Reuse geometries and materials. On the map, meshes that share both are merged into one
-//   draw call; repeated parts belong in an InstancedMesh.
-// - Textures are painted in code on a canvas. Do not load image files.
-// - This file sits in src/landmarks/star-house/ and is fetched before the distant model is built. Put
-//   anything only the close models use (big data tables, interiors, statues) in a separate script
-//   in src/landmarks/star-house/close/, so the map does not download it. Scripts refer to each other
-//   only when called (window.name), never while loading.
+// Metres; y = 0 is the pavement (3.9 m above datum). +Z looks at the Star Ferry, +X is Canton Road, -X Ocean Terminal.
+// Outline and tops of tower and podium: building record 196283. Bays, storeys, recesses, podium levels and signs were
+// measured on photographs of 2020 (the west end 2013 and 2017) whose cameras were solved: studio/landmarks/star-house.md.
 window.buildStarHouse=detail=>{
-  const T=window.THREE,map=detail==="map",root=new T.Group();
-  const hk=window.makeHKFinishes(root,detail);
-  const group=name=>{const part=new T.Group();part.name=name;root.add(part);return part;};
-  const body=group("star-house_body"),openings=group("star-house_openings"),roof=group("star-house_roof"),ground=group("star-house_ground");
+  const T=window.THREE,far=detail==="map",root=new T.Group(),hk=window.makeHKFinishes(root,detail);
+  const group=name=>{const g=new T.Group();g.name="star-house_"+name;root.add(g);return g;};
+  const tower=group("tower"),podium=group("podium"),roof=group("roof"),signs=group("signs"),shops=group("shops");
+  const std=(color,roughness=.8,metalness=0,more={})=>new T.MeshStandardMaterial({color,roughness,metalness,...more});
 
-  // Placeholder dimensions. Measured, scaled from a drawing, or estimated from photographs?
-  const size={width:24,depth:14,storey:3.4,storeys:5,parapet:1.1,apron:1.5};
-  const height=size.storey*size.storeys;
-
-  const box=new T.BoxGeometry(1,1,1);
-  const wall=new T.MeshStandardMaterial({color:"#c2c8c6",roughness:.86});
-  const glass=new T.MeshStandardMaterial({color:"#27404f",roughness:.22,metalness:.15});
-  const paving=new T.MeshStandardMaterial({color:"#8f9697",roughness:.95});
-  // Close up these become coursed stone and reflective glass; from afar they stay flat colours.
-  hk.masonry(wall,1.2,.6,2);
-  hk.masonry(paving,.6,.3,1);
-  hk.glass("star-house_windows",glass,.5,height,size.width/8);
-  // x and z are the centre of the block, y is its underside.
-  function block(parent,material,width,tall,depth,x,y,z){
-    const mesh=new T.Mesh(box,material);
-    mesh.scale.set(width,tall,depth);
-    mesh.position.set(x,y+tall/2,z);
-    mesh.castShadow=mesh.receiveShadow=true;
-    parent.add(mesh);
-    return mesh;
+  // ---- one mesh per material: polygons are gathered here and built at the end
+  const sheets=new Map();
+  function face(parent,material,points,uv){
+    const key=parent.name+material.uuid;
+    if(!sheets.has(key))sheets.set(key,{parent,material,p:[],uv:[]});
+    const s=sheets.get(key),[a,b]=points,d=[b[0]-a[0],b[2]-a[2]],l=Math.hypot(...d)||1;
+    for(let i=1;i<points.length-1;i++)for(const n of [0,i,i+1]){const q=points[n];s.p.push(...q);s.uv.push(...(uv?uv[n]:[((q[0]-a[0])*d[0]+(q[2]-a[2])*d[1])/l,q[1]]));}
+  }
+  function block(parent,m,x0,x1,y0,y1,z0,z1,skip=""){
+    const f=(k,...q)=>skip.includes(k)||face(parent,m,q);
+    f("f",[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]);f("b",[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]);
+    f("w",[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]);f("e",[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]);
+    f("t",[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]);f("u",[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]);
+  }
+  // A wall from p to q, left to right as seen from outside: at(t,y,d) is t metres from the left, d metres out.
+  function wall(p,q){
+    const L=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/L,(q[1]-p[1])/L],n=[-u[1],u[0]];
+    const at=(t,y,d=0)=>[p[0]+u[0]*t+n[0]*d,y,p[1]+u[1]*t+n[1]*d];
+    return {L,u,n,at,turn:Math.atan2(n[0],n[1]),
+      pane(g,m,a,b,y0,y1,d=0,uv){face(g,m,[at(a,y0,d),at(b,y0,d),at(b,y1,d),at(a,y1,d)],uv&&[uv(a,y0),uv(b,y0),uv(b,y1),uv(a,y1)]);},
+      // the side of something at t, from d0 out to d1; s is 1 when it is seen from the right
+      side(g,m,t,y0,y1,d0,d1,s){const q=[at(t,y0,d1),at(t,y0,d0),at(t,y1,d0),at(t,y1,d1)];face(g,m,s>0?q:q.reverse());},
+      // a level strip between d0 and d1; up: seen from above
+      level(g,m,a,b,y,d0,d1,up=true){const q=[at(a,y,d1),at(b,y,d1),at(b,y,d0),at(a,y,d0)];face(g,m,up?q:q.reverse());},
+      bar(g,m,a,b,y0,y1,d0,d1,ends=true,lids=true){
+        this.pane(g,m,a,b,y0,y1,d1);
+        if(ends){this.side(g,m,a,y0,y1,d0,d1,-1);this.side(g,m,b,y0,y1,d0,d1,1);}
+        if(lids){this.level(g,m,a,b,y1,d0,d1);this.level(g,m,a,b,y0,d0,d1,false);}
+      },
+      // the wall itself with holes in it. holes: [a,b,y0,y1,glass]; the glass stands `deep` behind the wall
+      punch(g,m,a,b,y0,y1,holes,deep=.15,d=0){
+        const ys=[...new Set([y0,y1,...holes.flatMap(h=>[h[2],h[3]])])].filter(y=>y>=y0&&y<=y1).sort((p,q)=>p-q);
+        for(let i=0;i<ys.length-1;i++){
+          const lo=ys[i],hi=ys[i+1];let t=a;
+          for(const h of holes.filter(h=>h[2]<=lo&&h[3]>=hi).sort((p,q)=>p[0]-q[0])){if(h[0]>t)this.pane(g,m,t,h[0],lo,hi,d);t=h[1];}
+          if(t<b)this.pane(g,m,t,b,lo,hi,d);
+        }
+        for(const [p,q,lo,hi,glass] of holes){
+          if(glass)this.pane(g,glass,p,q,lo,hi,d-deep);
+          this.side(g,m,p,lo,hi,d-deep,d,1);this.side(g,m,q,lo,hi,d-deep,d,-1);this.level(g,m,p,q,lo,d-deep,d);this.level(g,m,p,q,hi,d-deep,d,false);
+        }
+      }};
+  }
+  // A flat polygon of [x,z] corners, whichever way round they are given.
+  const flat=(g,m,pts,y,up=true)=>{for(const t of T.ShapeUtils.triangulateShape(pts.map(p=>new T.Vector2(p[0],-p[1])),[])){const q=t.map(i=>[pts[i][0],y,pts[i][1]]),v=(q[1][0]-q[0][0])*(q[2][2]-q[0][2])-(q[1][2]-q[0][2])*(q[2][0]-q[0][0]);face(g,m,(v<0)===up?q:q.reverse());}};
+  function rod(g,m,a,b,r0,r1=r0,n=4){
+    const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),x=new T.Vector3().crossVectors(d,Math.abs(d.y)>.9*d.length()?new T.Vector3(1,0,0):new T.Vector3(0,1,0)).normalize(),y=new T.Vector3().crossVectors(d,x).normalize();
+    const c=(P,r)=>Array.from({length:n},(_,i)=>{const e=(i+.5)/n*Math.PI*2;return P.clone().addScaledVector(x,r*Math.cos(e)).addScaledVector(y,r*Math.sin(e)).toArray();}),p=c(A,r0),q=c(B,r1);
+    for(let i=0;i<n;i++){const j=(i+1)%n;face(g,m,[p[i],p[j],q[j],q[i]]);}
   }
 
-  // Keep the ground piece close to the building. On the map it covers the real streets,
-  // and anything clickable also clears the grey city blocks within 6 m of it.
-  block(ground,paving,size.width+2*size.apron,.2,size.depth+2*size.apron,0,-.2,0);
-  block(body,wall,size.width,height,size.depth,0,0,0);
-  for(const side of [-1,1]){
-    block(roof,wall,size.width,size.parapet,.3,0,height,side*(size.depth/2-.15));
-    block(roof,wall,.3,size.parapet,size.depth,side*(size.width/2-.15),height,0);
-  }
-
-  // One InstancedMesh for every window on the two long sides.
-  const bays=8,pane={width:1.7,tall:1.9,sill:1.0};
-  const windows=new T.InstancedMesh(box,glass,bays*size.storeys*2);
-  windows.name="star-house_windows";
-  const place=new T.Object3D();
-  let index=0;
-  for(const side of [-1,1]) for(let storey=0;storey<size.storeys;storey++) for(let bay=0;bay<bays;bay++){
-    place.position.set((bay+.5)*size.width/bays-size.width/2,storey*size.storey+pane.sill+pane.tall/2,side*(size.depth/2+.02));
-    place.scale.set(pane.width,pane.tall,.08);
-    place.updateMatrix();
-    windows.setMatrixAt(index++,place.matrix);
-  }
-  openings.add(windows);
-
-  // Entrances, signs, interiors behind glass and street-level detail belong in the two
-  // close models. Leave them out only of the distant one.
-  if(!map) block(openings,glass,2.4,2.6,.1,0,0,size.depth/2+.03).name="star-house_entrance";
-
-  // Cameras for the viewer buttons listed under `views` in landmark.json.
-  // - target is the point looked at, [x, y, z] in metres.
-  // - theta is where the camera stands around it: 0 is on the +Z side looking back at the
-  //   front, 1.57 is on the +X side, 3.14 behind. phi is the tilt: 0 looks straight down,
-  //   1.57 is level with the target.
-  // - A view with `distance` is a perspective shot from that many metres with `fieldOfView`
-  //   in degrees. One with `span` and `frameWidth` is orthographic: the picture shows at
-  //   least `span` metres top to bottom and `frameWidth` metres side to side.
-  // "orbit" needs no entry: it frames the whole model.
-  root.userData.detailViews={
-    street:{target:[0,height*.42,size.depth/2],theta:.38,phi:1.5,distance:40,fieldOfView:52},
-    roof:{target:[0,height,0],theta:.7,phi:.6,span:height*2.4,frameWidth:size.width*1.7}
+  // ---- materials: colours read on photographs of 2020-10-28 and 2020-03-02 (both overcast)
+  const clad=window.HK_PROPS.cladding({hk,across:120,roofs:14,seed:"star-house"});
+  const rooms=far?null:window.HK_PROPS.rooms({hk,seed:"star-house"});
+  const office=(m,cell,more={})=>{rooms?.(m,"office",{cell,lit:.2,hang:[0,.12,.34,.12],slats:.45,mirror:.03,join:.02,...more});return m;};
+  const win=(color,sky,town,cell,more={},look={})=>clad.glass(office(std(color,.15,.1),cell,more),{sky,up:sky,town,mirror:far?.4:.28,pane:[1.09,1.1],at:[0,0],joint:0,line:"#4a4846",tilt:.35,bow:.12,...look});
+  const M={
+    wall:std("#c9baa7",.93),pale:std("#d2c5b4",.93),peach:std("#d6bda8",.93),groove:std("#7d6958",.95),under:std("#8f8172",.95),blank:std("#cabdac",.93),
+    canopy:std("#c0a99f",.9),soffit:std("#cfcbc2",.85),deck:std("#8d8a83",.95),deckS:std("#6f756f",.95),line:std("#a08f7e",.95),
+    // office windows: each pane one of four
+    w0:win("#1f2426","#4d565b","#262c2e",[1.32,1.2]),w1:win("#343b3d","#636d70","#3a4040",[1.32,1.2],{hang:[0,.35,.3,.3]}),w2:win("#84867f","#989b95","#6c6e67",[1.32,1.2],{hang:[0,.1,.2,.7],lit:.05}),w3:win("#2b3133","#535d61","#30363a",[1.32,1.2],{lit:.75}),
+    // podium: dark sheets on 3/F and 4/F, clearer glass on 5/F and 2/F
+    p5:win("#333c40","#626e73","#333c3f",[4.6,2.6],{lit:.35},{pane:[1.25,30]}),p4:win("#14171b","#262c31","#171b1f",[4.6,3],{lit:.12,hang:[0,.1,.2,.1]},{pane:[4.6,30],mirror:.22}),p2:win("#2c322f","#525c5a","#2e3431",[4.6,3],{lit:.4,hang:[0,.35,.12,.05]},{pane:[1.9,30]}),
+    frame:std("#3d3c3b",.6,.2),light:std("#b9b6ad",.6,.1),ac:std("#cfcdc4",.7),pipe:std("#d8d4ca",.7),black:std("#1c1b1c",.35,.1),steel:std("#b4b5b2",.4,.25),lattice:std("#c9ccca",.55,.3),dark:std("#33322f",.8,.1),grey:std("#8b8c89",.8),
+    logoBlue:std("#1f5fb0",.5),logoGrey:std("#8d8f8f",.4,.4),bronze:std("#6d655c",.55,.3)
   };
-  hk.finish();
-  // Over the finishes, last of all: it reads the ledges off the finished model.
-  if(!map){
-    const aged=window.HK_PROPS.weather({hk});
-    aged(wall,"plaster");aged(paving,"shade");aged(glass,"shade");
-    aged.finish(root);
+  const rng=hk.rng(1967);
+
+  // ---- levels. Row 1 is the top storey of windows; the opening is 1.8 m high, the parapet under it bows out
+  const POD=19.3,TOP=56.9,A=55.67,P=2.827,OH=1.8,LIP=.28,BOW=.18,BACK=-.72,E1=.22,row=r=>A-P*(r-1);
+  const BAYS=[];{let x=0;for(let i=1;i<=17;i++){const w=i===6||i===12?5.66:4.289;BAYS.push([x,x+w,i===6||i===12?4:3]);x+=w+([5,6,11,12].includes(i)?.64:.318);}}
+  const X0=-42.64,ZS=19.8,bayX=i=>[X0+BAYS[i-1][0],X0+BAYS[i-1][1]];
+  const acs=[];                                                        // filled here, drawn by the near model with fans and pipes
+  // One front of bays. framed: how many rows have side fins; rows below stand flush behind the podium's parapet.
+  function grid(w,bays,{framed=13,rows=13,yb,share=.62,plain=false}={}){
+    const g=tower,edge=(a,b,e)=>{const s=(b-a)*.3;return [[a,e],[a+s,e+BOW],[b-s,e+BOW],[b,e]];};
+    const bow=(a,b,y0,y1,e,cap=BACK,low=BACK)=>{                       // the bowed panel, its ledge and its underside
+      const q=edge(a,b,e);
+      for(let i=0;i<3;i++)face(g,M.wall,[w.at(q[i][0],y0,q[i][1]),w.at(q[i+1][0],y0,q[i+1][1]),w.at(q[i+1][0],y1,q[i+1][1]),w.at(q[i][0],y1,q[i][1])]);
+      const poly=(y,d,up,m)=>{const p=[...q.map(([t,k])=>w.at(t,y,k)),w.at(b,y,d),w.at(a,y,d)];face(g,m,up?p:p.reverse());};
+      poly(y1,cap,true,M.wall);
+      if(far)poly(y0,low,false,M.under);
+      else{poly(y0,e-.02,false,M.wall);w.pane(g,M.under,b,a,y0,y0+.2,e-.02);w.level(g,M.under,a,b,y0+.2,low,e-.02,false);
+        for(const k of [.1,.37,.63,.9]){const t=a+(b-a)*k;w.bar(g,M.wall,t-.06,t+.06,y0+.03,y0+.2,e-.32,e-.02,true,true);}}
+    };
+    const yL=row(2)-OH,yU=row(2),yF=yb??row(framed)-P;
+    bays.forEach(([a,b,n],i)=>{
+      const p=a+LIP,q=b-LIP,ga=i?(a-bays[i-1][1])/2:0,gb=i<bays.length-1?(bays[i+1][0]-b)/2:0;
+      for(const [y0,y1,e] of [[yF,yL,0],[yU,TOP,E1]]){
+        w.pane(g,M.pale,a,p,y0,y1,e);w.pane(g,M.pale,q,b,y0,y1,e);
+        w.side(g,M.wall,p,y0,y1,BACK,e,1);w.side(g,M.wall,q,y0,y1,BACK,e,-1);w.side(g,M.pale,a,y0,y1,-.5,e,-1);w.side(g,M.pale,b,y0,y1,-.5,e,1);
+        w.level(g,M.pale,a,p,y1,BACK,e);w.level(g,M.pale,q,b,y1,BACK,e);w.level(g,M.under,a,p,y0,BACK,e,false);w.level(g,M.under,q,b,y0,BACK,e,false);
+      }
+      if(gb)w.pane(g,M.groove,b,b+2*gb,yF-.02,TOP-.25,-.5);
+      // row 2 has no fins: the wall runs on between the bays
+      w.pane(g,M.pale,a-ga,p,yL,yU,-.44);w.pane(g,M.pale,q,b+gb,yL,yU,-.44);w.side(g,M.pale,p,yL,yU,BACK,-.44,1);w.side(g,M.pale,q,yL,yU,BACK,-.44,-1);
+      bow(p,q,A,TOP,E1,E1-.16,E1-.5);w.pane(g,M.wall,b,a,A,TOP,E1-.16);
+      for(let r=1;r<=rows;r++){
+        const Y=row(r),e=r===1?E1:0,flush=r>framed,lo=Y-OH,sill=lo+.7;
+        const step=(q-p+.23)/n;
+        for(let k=0;k<n;k++){
+          const t=p+step*k,u=rng(),m=u<.42?M.w0:u<.64?M.w1:u<.82?M.w2:M.w3;
+          w.pane(g,m,t,t+step-.23,sill,Y+.05,BACK-.06);
+          if(k<n-1)w.bar(g,M.pale,t+step-.23,t+step,sill,Y+.05,BACK-.06,BACK+.03,!far,false);
+          if(!far){const f=u*7%1<.6?M.frame:M.light,x1=t+step-.23,z=BACK-.045;
+            w.pane(g,f,t,x1,sill,sill+.05,z);w.pane(g,f,t,x1,Y-.05,Y+.01,z);w.pane(g,f,t,t+.045,sill,Y,z);w.pane(g,f,x1-.045,x1,sill,Y,z);
+            if(u*13%1<.7){const c=t+(x1-t)*(u*29%1<.7?.5:.32);w.pane(g,f,c-.025,c+.025,sill,Y,z+.005);}}
+        }
+        w.pane(g,M.pale,p,q,lo,sill,BACK+.03);w.level(g,M.pale,p,q,sill,BACK-.06,BACK+.03);
+        if(!flush){if(r===framed&&yb!==undefined)bow(p,q,yF,lo,0);else bow(p,q,Y-P,lo,e);}
+        else{w.bar(g,M.wall,a-ga,b+gb,lo-1.03,lo,BACK,-.35,false,true);for(const t of [b])if(gb)w.pane(g,M.groove,t,t+2*gb,lo-1.02,lo-.01,-.345);
+          w.pane(g,M.pale,a-ga,p,lo,Y+.02,-.44);w.pane(g,M.pale,q,b+gb,lo,Y+.02,-.44);w.side(g,M.pale,p,lo,Y,BACK,-.44,1);w.side(g,M.pale,q,lo,Y,BACK,-.44,-1);}
+        // split air conditioners stand on the ledge behind the bowed panel, one to three in a bay
+        if(!plain&&rng()<share){
+          const c=1+Math.floor(rng()*2.6);let t=p+.12+rng()*.5;
+          for(let k=0;k<c;k++){const W=rng()<.2?.95:.68+rng()*.16,H=W>.9?.68:.5+rng()*.1;if(t+W>q-.1)break;acs.push({w,t,W,H,y:lo,d:e-.02-rng()*.12,tone:rng()});t+=W+.1+rng()*.55;}
+        }
+      }
+    });
   }
+  const south=wall([X0,ZS],[39.39,ZS]),west=wall([-43.475,-22.5],[-43.475,4.83]),east=wall([43.4,4.75],[43.4,-20.3]);
+  const run=(L,n,w,g,s=0)=>Array.from({length:n},(_,i)=>[s+i*(w+g),s+i*(w+g)+w,3]);
+  grid(south,BAYS,{yb:18.87});
+  grid(west,run(0,6,4.24,.36),{framed:11});
+  grid(east,run(0,5,4.65,.36),{framed:12,share:.7});
+  // the light wells: the orthophoto shows the same ledges on the walls that face west; the rest is inferred
+  const wells=[wall([-11.6,-20.5],[-11.6,3.7]),wall([19.05,-20.5],[19.05,3.7]),wall([-18.1,3.7],[-18.1,-20.5]),wall([12.45,3.7],[12.45,-20.5])];
+  for(const w of wells)grid(w,run(0,5,4.4,.45,.3),{share:.4,plain:far});
+
+  // ---- the plain ends: smooth plaster with a joint at every storey, a pair of windows to each
+  const EW=wall([-45.65,5.1],[-45.65,18.12]),EE=wall([43.05,18.1],[43.05,4.75]),SW=wall([-45.65,18.12],[X0,18.12]),SE=wall([39.39,18.12],[43.05,18.12]);
+  const pairs=(ts,top)=>Array.from({length:8},(_,i)=>ts.map(t=>[t,t+1.85,top-2.871*i-1.25,top-2.871*i,i%3?M.w1:M.w0])).flat();
+  const wp=pairs([6.8,9.05],33.4),ep=pairs([2.05,4.4],33.6);
+  EW.punch(tower,M.blank,0,EW.L,7.3,56.5,[...wp,[6.8,10.7,8.25,10.28,M.p2]]);
+  EE.punch(tower,M.blank,0,EE.L,7.3,56.5,[...ep,[2.3,6.5,8.1,10.1,M.p2]]);
+  for(const w of [SW,SE])w.pane(tower,M.blank,0,w.L,7.4,56.5);
+  for(const w of [EW,EE,SW,SE])for(let y=9.9;y<56;y+=2.86)w.pane(tower,M.line,0,w.L,y,y+.035,.004);
+  for(const [w,ps] of [[EW,wp],[EE,ep]])for(const [a,b,lo,hi] of ps){if(far)break;w.bar(tower,M.pale,a-.08,b+.08,lo-.08,lo,0,.07);w.pane(tower,M.frame,(a+b)/2-.03,(a+b)/2+.03,lo,hi,-.14);}
+  // end piers of the south grid, and the returns behind them
+  block(tower,M.pale,39.39,39.95,POD,56.7,18.1,19.5);block(tower,M.pale,-43.15,X0,POD,56.7,18.1,19.5);
+  wall([39.95,19.35],[39.95,18.1]).pane(podium,M.pale,0,1.25,7.4,POD);wall([-43.15,18.1],[-43.15,19.35]).pane(podium,M.pale,0,1.25,7.4,POD);
+  // the north return of the west end, with a small window to every storey (2013, 2017)
+  const NR=wall([-42.7,5.1],[-45.65,5.1]);
+  NR.punch(tower,M.wall,0,NR.L,8,56.5,Array.from({length:16},(_,i)=>[1.35,2.2,51.95-2.85*i,53.35-2.85*i,M.w0]),.12);
+  if(!far)for(let i=0;i<16;i++){NR.bar(tower,M.pale,1.2,2.35,51.83-2.85*i,51.95-2.85*i,0,.09);NR.bar(tower,M.pale,1.2,2.35,53.35-2.85*i,53.45-2.85*i,0,.06);}
+  for(const [w,x0,x1] of [[M.blank,43.0,43.45]])wall([x0,4.75],[x1,4.75]).pane(tower,w,0,x1-x0,0,56.5);
+  for(const [a,b] of [[-43.15,X0],[39.39,39.95]])wall([a,19.35],[b,19.35]).pane(podium,M.pale,0,b-a,7.3,POD+.2);
+  
+  block(tower,M.wall,42.6,43.42,20.8,56.5,-21.2,-20.2);block(tower,M.wall,-43.6,-42.7,19.3,56.5,-23,-22.4);
+  // north faces: the one photographed (2013, the west wing) is plain plaster; the others are taken to be alike, unverified
+  const N=[[37.4,-22.9,19.1],[43.4,-21.2,37.4],[6.72,-22.9,-11.5],[12.55,-21.5,6.72],[-23.96,-22.95,-43.5],[-18.1,-21.5,-23.96]];
+  for(const [x0,z,x1] of N){const w=wall([x0,z],[x1,z]);w.pane(tower,M.wall,0,w.L,POD,56.5);}
+  for(const [x,z0,z1] of [[37.4,-21.2,-22.9],[6.72,-21.5,-22.9],[-23.96,-21.5,-22.95]]){const w=wall([x,z0],[x,z1]);w.pane(tower,M.wall,0,w.L,POD,56.5);}
+  for(const [x0,x1] of [[-18.1,-11.6],[12.45,19.05]]){const w=wall([x1,3.7],[x0,3.7]);w.punch(tower,M.wall,0,w.L,POD,56.5,far?[]:Array.from({length:13},(_,i)=>[2.2,4.4,row(i+1)-1.3,row(i+1)-.1,i%2?M.w1:M.w0]),.12);}
+  for(const [x,z0,z1,s] of [[-11.6,-22.9,-20.5,-1],[19.05,-22.9,-20.5,-1],[-18.1,-21.5,-20.5,1],[12.45,-21.5,-20.5,1]]){const w=s<0?wall([x,z0],[x,z1]):wall([x,z1],[x,z0]);w.pane(tower,M.wall,0,w.L,POD,56.5);}
+  // air conditioners: a case with a dark round grille; the near model adds feet and pipes
+  const fan=std("#fff",.7,0,{map:hk.canvas(128,96,(c,w,h)=>{c.fillStyle="#cfcdc4";c.fillRect(0,0,w,h);c.fillStyle="#3b3c3b";c.beginPath();c.arc(w*.4,h*.5,h*.4,0,7);c.fill();c.strokeStyle="#b9b7ae";c.lineWidth=2;for(let r=6;r<h*.4;r+=6){c.beginPath();c.arc(w*.4,h*.5,r,0,7);c.stroke();}c.fillStyle="#8d8c86";for(let i=0;i<9;i++)c.fillRect(w*.76,h*.14+i*h*.08,w*.18,2);})});M.fan=fan;
+  for(const {w,t,W,H,y,d} of acs){const D0=d-.3;
+    w.pane(tower,fan,t,t+W,y+.06,y+.06+H,d,(p,q)=>[(p-t)/W,(q-y-.06)/H]);w.side(tower,M.ac,t,y+.06,y+.06+H,D0,d,-1);w.side(tower,M.ac,t+W,y+.06,y+.06+H,D0,d,1);w.level(tower,M.ac,t,t+W,y+.06+H,D0,d);}
+
+  // ---- roofs
+  flat(roof,M.deckS,[[-45.65,3.7],[43.05,3.7],[43.05,18.12],[39.4,18.12],[39.4,19.7],[-42.64,19.7],[-42.64,18.12],[-45.65,18.12]],55.9);
+  for(const p of [[[-43.4,-22.95],[-23.96,-22.95],[-23.96,-21.5],[-18.1,-21.5],[-18.1,3.7],[-43.4,3.7]],[[-11.6,-22.9],[6.72,-22.9],[6.72,-21.5],[12.45,-21.5],[12.45,3.7],[-11.6,3.7]],[[19.05,-22.9],[37.4,-22.9],[37.4,-21.2],[43.3,-21.2],[43.3,3.7],[19.05,3.7]]])flat(roof,M.deck,p,55.7);
+  // inner faces and tops of the plain parapets
+  const inner=(p,q)=>{const w=wall(q,p);w.pane(roof,M.wall,0,w.L,55.6,56.5,-.18);w.level(roof,M.pale,0,w.L,56.5,-.2,.02);};
+  inner([-45.65,5.1],[-45.65,18.12]);inner([43.05,18.1],[43.05,4.75]);inner([-45.65,18.12],[X0,18.12]);inner([39.39,18.12],[43.05,18.12]);for(const [x0,z,x1] of N)inner([x0,z],[x1,z]);
+  // plant, as the government orthophoto shows it: cooling towers north-west, machines north-east, boxes on the south strip
+  const drum=(x,z,r,h,y=55.7)=>{const n=far?10:20;rod(roof,M.lattice,[x,y,z],[x,y+h,z],r,r*.92,n);const c=Array.from({length:n},(_,i)=>[x+r*.9*Math.cos(i/n*6.283),z+r*.9*Math.sin(i/n*6.283)]);flat(roof,M.dark,c,y+h-.08);};
+  for(const [x,z,r] of [[-39.4,-17.4,1.6],[-34.8,-17.3,1.7],[-36.4,-12.6,1.8],[-39.7,-10,1.3],[-37,-20.5,1.1],[-23.7,-14.2,1.5],[-22.2,-10.4,1.6]])drum(x,z,r,2.3);
+  for(const b of [[-32.2,-27.5,2.6,-22,-8.5],[-1,3.2,2.4,-14,-7],[6.2,12,2.9,-20.8,-9.2],[21.8,24.2,1.9,-18,-14],[25,27.4,1.9,-18,-14],[20.6,27,1.5,-13,-9.6],[29.6,34,2.8,-22.5,-8.5],[38.4,42,2.6,-16.5,-12.8],[3,6.8,1.3,9.6,12.6],[29,32.8,1.3,9.6,12.6],[32,39.6,2.2,-3.4,2.6]])block(roof,b[2]>2.3?M.wall:M.grey,b[0],b[1],55.7,55.7+b[2],b[3],b[4],"u");
+
+  // ---- the long screen on the roof and the white lattice at its ends
+  const SCR=[-36,33,57.5,66.8,16.9];
+  block(roof,M.grey,SCR[0],SCR[1],SCR[2],SCR[3],SCR[4]-.8,SCR[4],"f");
+  const picture=(w,h,paint)=>hk.canvas(w,h,paint),poster=(g,w,a,b,y0,y1,d,map,glow,name)=>{const m=new T.Mesh(new T.PlaneGeometry(b-a,y1-y0),std("#fff",.6,0,{map,...(glow?{emissive:"#ffffff",emissiveMap:map,emissiveIntensity:glow}:{})}));m.position.set(...w.at((a+b)/2,(y0+y1)/2,d));m.rotation.y=w.turn;m.name="star-house_"+name;m.receiveShadow=true;g.add(m);return m;};
+  // adverts change: ours are our own pictures and carry no words
+  const harbour=picture(2048,276,(c,w,h)=>{let g=c.createLinearGradient(0,0,w,0);[["0","#1d6f8c"],[".3","#3fa7a6"],[".62","#f0b65a"],["1","#d9553f"]].forEach(([k,v])=>g.addColorStop(+k,v));c.fillStyle=g;c.fillRect(0,0,w,h);
+    for(let i=0;i<9;i++){c.fillStyle=["#ffffff2c","#0c3c5a38","#ffe9b83a"][i%3];c.beginPath();c.moveTo(0,h);for(let x=0;x<=w;x+=16)c.lineTo(x,h*(.42+i*.06)+Math.sin(x*.004*(1+i*.23)+i*1.7)*h*.12);c.lineTo(w,h);c.fill();}
+    g=c.createRadialGradient(w*.72,h*.4,4,w*.72,h*.4,h*.5);g.addColorStop(0,"#fff6da");g.addColorStop(.35,"#ffe6a0cc");g.addColorStop(1,"#ffe6a000");c.fillStyle=g;c.fillRect(0,0,w,h);
+    c.strokeStyle="#ffffffb0";c.lineWidth=5;for(let i=0;i<4;i++){c.beginPath();c.moveTo(w*(.12+i*.09),h*.66);c.quadraticCurveTo(w*(.15+i*.09),h*(.2+i*.05),w*(.17+i*.09),h*.66);c.closePath();c.stroke();}});
+  const scr=wall([SCR[0],SCR[4]],[SCR[1],SCR[4]]);poster(roof,scr,0,scr.L,SCR[2],SCR[3],.02,harbour,.55,"screen");
+  const lat=(x0,x1)=>{const n=4,k=far?3:6,y0=57,y1=66.4,z=SCR[4]-.25,r=.055;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;rod(roof,M.lattice,[x,y0,z],[x,y1,z],r,r,k);if(!far)rod(roof,M.lattice,[x,y0,z-.55],[x,y1,z-.55],r,r,k);}
+    for(let i=0;i<=7;i++){const y=y0+(y1-y0)*i/7;rod(roof,M.lattice,[x0,y,z],[x1,y,z],r*.8,r*.8,k);if(!far){rod(roof,M.lattice,[x0,y,z-.55],[x1,y,z-.55],r*.8,r*.8,k);for(let j=0;j<=n;j++){const x=x0+(x1-x0)*j/n;rod(roof,M.lattice,[x,y,z],[x,y,z-.55],.03,.03,4);}}}
+    for(let i=0;i<n;i++)if(!far)rod(roof,M.lattice,[x0+(x1-x0)*i/n,y0,z],[x0+(x1-x0)*(i+1)/n,y1,z],.035,.035,4);};
+  lat(-43,-36);lat(33,40.3);
+  for(let i=0;i<=15;i++){const x=-42.8+i*83/15;rod(roof,M.lattice,[x,66,SCR[4]-.9],[x,56,9.4],.09,.09,far?3:6);rod(roof,M.lattice,[x,61.4,SCR[4]-.9],[x,56,9.4],.06,.06,far?3:6);rod(roof,M.lattice,[x,61.4,SCR[4]-.9],[x,61,12.9],.05,.05,far?3:6);}
+  for(const y of [57.35,62,66.85])block(roof,M.lattice,SCR[0],SCR[1],y-.06,y+.06,SCR[4]-1.3,SCR[4]-.8);
+
+  // ---- the two great posters on the plain ends: frame, dark gantry with floodlights below, lamps on arms above
+  const abstract=(cols,k)=>(c,w,h)=>{let g=c.createLinearGradient(0,0,w*.4,h);cols[0].forEach((v,i,a)=>g.addColorStop(i/(a.length-1),v));c.fillStyle=g;c.fillRect(0,0,w,h);const R=hk.rng(k*97+5);
+    for(let i=0;i<16;i++){const x=R()*w,y=h*(.15+R()*.8),r=w*(.08+R()*.3);g=c.createRadialGradient(x-r*.3,y-r*.3,r*.05,x,y,r);const v=cols[1][i%cols[1].length];g.addColorStop(0,v+"ee");g.addColorStop(.85,v+"99");g.addColorStop(1,v+"00");c.fillStyle=g;c.beginPath();if(k%2)c.arc(x,y,r,0,7);else c.ellipse(x,y,r*1.5,r*.35,R()*3,0,7);c.fill();}
+    c.strokeStyle="#ffffff66";c.lineWidth=w*.006;for(let i=0;i<5;i++){c.beginPath();c.moveTo(-9,h*(.2+i*.13));c.bezierCurveTo(w*.3,h*(.1+i*.16),w*.6,h*(.34+i*.1),w+9,h*(.16+i*.15));c.stroke();}};
+  const art=[abstract([["#f3f0e6","#cfe3dc","#5f9f7c"],["#8fc6a5","#f2d38a","#ffffff"]],1),abstract([["#7f3f58","#b56a72","#eacdb8"],["#e7a58c","#5b2f4a","#f3d8b0"]],2),abstract([["#1e4f86","#3d8bbd","#bfe0ea"],["#ffffff","#2a6aa8","#f1c25c"]],3),abstract([["#d9b7d2","#c39ac8","#8f86c6"],["#ffffff","#f2a7b5","#7f78bd"]],4)];
+  const board=(w,a,b,k)=>{const y0=36.6,y1=56.9,d=.85;w.bar(signs,M.grey,a,b,y0,y1,.05,d-.02);poster(signs,w,a,b,y0,y1,d,picture(512,Math.round(512*(y1-y0)/(b-a)),art[k]),0,"poster");
+    const n=far?3:5;for(let i=0;i<n;i++){const t=a+.9+(b-a-1.8)*i/(n-1);rod(signs,M.dark,w.at(t,57,.5),w.at(t,58.3,2.1),.035,.035,far?3:6);w.bar(signs,M.dark,t-.2,t+.2,58.15,58.42,2,2.4);}
+    for(const dd of [.15,.8,1.5])rod(signs,M.dark,w.at(a,36.2,dd),w.at(b,36.2,dd),.05,.05,far?3:6);if(!far)for(let i=1;i<9;i++)rod(signs,M.dark,w.at(a,36.18,.15+i*.15),w.at(b,36.18,.15+i*.15),.012,.012,3);
+    for(let i=0;i<=(far?3:12);i++){const t=a+(b-a)*i/(far?3:12);rod(signs,M.dark,w.at(t,36.15,1.5),w.at(t,35.3,0),.03,.03,far?3:5);}
+    for(let i=0;i<n+1;i++){const t=a+.6+(b-a-1.2)*i/n;w.bar(signs,M.dark,t-.22,t+.22,36.35,36.6,1.4,1.75);}};
+  board(EW,.15,11.4,0);board(EE,.7,13.5,1);
+  // the upright pictures on the two corner strips
+  const strip=(w,a,b,k)=>{w.bar(signs,M.grey,a,b,8.7,19.8,.05,.3);poster(signs,w,a+.05,b-.05,8.75,19.75,.31,picture(256,900,art[k]),0,"strip");};
+  strip(SW,.25,2.85,2);strip(SE,.7,3.5,3);
+
+  // ---- the name on both ends: raised star, three blue waves, letters (2009, 2013, 2017)
+  const hei='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',song='"Songti TC","Noto Serif TC","PMingLiU",serif',serif='"Baskerville","Libre Baskerville","Times New Roman",serif',sans='"Helvetica Neue",Arial,sans-serif';
+  // letters with a body: thin slices of the same word one behind the other
+  function letters(g,w,text,t0,t1,y0,y1,d,ink,font,weight,{side="#3a3632",glow=0,deep=.09,slices=far?1:5,plain=false}={}){
+    const H=plain?160:200,WD=Math.min(2048,Math.round(H*(t1-t0)/(y1-y0))),draw=col=>hk.canvas(WD,H,c=>{c.font=`${weight} 200px ${font}`;c.textBaseline="alphabetic";const m=c.measureText(text),u=m.actualBoundingBoxAscent,v=m.actualBoundingBoxDescent,l=m.actualBoundingBoxLeft,W0=l+m.actualBoundingBoxRight;c.fillStyle=col;c.setTransform((WD-8)/W0,0,0,(H-8)/(u+v),4,4);c.fillText(text,l,u);});
+    const map=draw(ink),mk=(map,more)=>std("#fff",.5,.1,{map,alphaTest:.45,...more}),front=mk(map,glow?{emissive:"#fff",emissiveMap:map,emissiveIntensity:glow}:{}),geo=new T.PlaneGeometry(t1-t0,y1-y0),n=plain?1:slices,body=n>1?mk(draw(side),{}):null;
+    for(let i=0;i<n;i++){const m=new T.Mesh(geo,i===n-1?front:body);m.position.set(...w.at((t0+t1)/2,(y0+y1)/2,n>1?d+deep*i/(n-1):d+deep));m.rotation.y=w.turn;m.castShadow=i===n-1&&!plain;m.name="star-house_letters";m.userData.sign=true;g.add(m);}
+  }
+  const name=(w,t,star)=>{                                             // t: middle of the lettering
+    const s=(x,y,d)=>w.at(t+x,y,d),flip=star;
+    const cx=flip*.75,cy=17.9,R=1.55,pts=Array.from({length:10},(_,i)=>{const a=Math.PI/2+i*Math.PI/5+.02,r=i%2?R*.4:R;return [cx+r*Math.cos(a)*.95,cy+r*Math.sin(a)];});
+    for(let i=0;i<10;i++){const a=pts[i],b=pts[(i+1)%10];face(signs,M.logoGrey,[s(cx,cy,.42),s(a[0],a[1],.16),s(b[0],b[1],.16)]);face(signs,M.logoGrey,[s(a[0],a[1],0),s(b[0],b[1],0),s(b[0],b[1],.16),s(a[0],a[1],.16)]);}
+    for(let j=0;j<3;j++){const n=far?4:9,x0=-2,x1=-.05+j*.03,f=k=>{const x=x0+(x1-x0)*k/n;return [x,18.62-j*.86-.2*Math.sin((k/n)*Math.PI*1.75+.35)-.18*k/n+.1];};
+      for(let k=0;k<n;k++){const [a,ya]=f(k),[b,yb]=f(k+1),h=.23;face(signs,M.logoBlue,[s(a,ya-h,.14),s(b,yb-h,.14),s(b,yb+h,.14),s(a,ya+h,.14)]);face(signs,M.logoBlue,[s(b,ya+h,0),s(a,ya+h,0),s(a,ya+h,.14),s(b,yb+h,.14)].reverse());face(signs,M.logoBlue,[s(a,ya-h,0),s(b,yb-h,0),s(b,yb-h,.14),s(a,ya-h,.14)]);}}
+    const o={side:"#4d4741"};[..."星光行"].forEach((c,i)=>letters(signs,w,c,t-1.95+i*1.5,t-.95+i*1.5,14.6,15.5,0,"#565049",song,700,o));
+    letters(signs,w,"STAR",t-1.2,t+1.05,13.25,14.1,0,"#565049",serif,600,o);letters(signs,w,"HOUSE",t-1.55,t+1.5,11.85,12.65,0,"#565049",serif,600,o);
+  };
+  name(EW,3.55,1);name(EE,9.4,1);
+
+  // ---- podium: piers, tinted bands, four storeys of windows over the canopy
+  const PS=wall([X0,19.35],[39.39,19.35]),PW=wall([-45.6,-22.95],[-45.6,5.1]),PE=wall([43.44,4.75],[43.44,-21.2]);
+  const LV=[[8.5,10.7,"p2"],[11.75,13.7,"p4"],[14.77,16.68,"p4"],[17.75,18.95,"p5"]];
+  const front=(w,spans,y1,levels,{proud=.09,top=y1}={})=>{
+    w.punch(podium,M.peach,0,w.L,8,y1,spans.flatMap(([a,b],i)=>levels.map(([lo,hi,m])=>[a,b,lo,hi,M[m]])),.2);
+    const cut=[0,...spans.flat(),w.L];for(let i=0;i<cut.length;i+=2)if(cut[i+1]-cut[i]>.08)w.bar(podium,M.pale,cut[i],cut[i+1],8,top,0,proud,true,false);
+    if(!far)for(const [a,b] of spans)for(const [lo,hi,m] of levels){                                   // window frames: posts, a rail, louvres at the head
+      const n=m==="p2"?2:m==="p4"?1:4;w.pane(podium,M.frame,a,b,lo,lo+.07,-.17);w.pane(podium,M.frame,a,b,hi-.07,hi,-.17);for(let k=0;k<=n;k++){const t=a+(b-a)*k/n;w.pane(podium,M.frame,Math.max(a,t-.04),Math.min(b,t+.04),lo,hi,-.165);}
+      if(m!=="p2")w.pane(podium,M.frame,a,b,hi-.42,hi-.37,-.165);}
+  };
+  front(PS,BAYS.map(([a,b])=>[a+.3,b-.3]),POD,LV,{top:18.87});
+  front(PW,[[.45,4.55],[5.1,9.1],[9.7,13.55],[14.2,18.05],[18.75,22.65],[23.25,25.65]],POD,[[8.3,10.62,"p2"],[11.7,13.5,"p4"],[14.72,16.4,"p5"],[17.4,19.2,"p5"]]);
+  front(PE,[[.45,4.4],[5.05,9.2],[10.05,14],[14.75,18.75],[19.65,23.75]],POD,[[8.35,10.85,"p2"],[11.7,13.75,"p4"],[14.7,16.6,"p4"],[17.5,19.2,"p5"]]);
+  // parapets of the podium: the pale band over 5/F on the two sides
+  for(const [w,h] of [[PW,20.6],[PE,20.8]]){w.bar(podium,M.pale,0,w.L,19.45,h,-.2,.12);w.level(podium,M.deck,0,w.L,POD+.02,-3,-.2);}
+  wall([43.44,-21.2],[37.4,-21.2]).pane(podium,M.wall,0,6.04,0,POD);wall([37.4,-22.95],[-45.6,-22.95]).pane(podium,M.wall,0,83,0,POD);wall([37.4,-21.2],[37.4,-22.95]).pane(podium,M.wall,0,1.75,0,POD);
+  flat(podium,M.deck,[[-24,-22.95],[-11.6,-22.95],[-11.6,3.7],[-18.1,3.7],[-18.1,-21.4],[-24,-21.4]],POD);flat(podium,M.deck,[[6.7,-22.95],[19.05,-22.95],[19.05,3.7],[12.45,3.7],[12.45,-21.4],[6.7,-21.4]],POD);
+  // canopies: a deep beige fascia, white underside with square lamps
+  const CAN=[[-45.65,18],[-41,21.2],[37.4,21.2],[42.4,18.1]],canopy=(pts,y0,y1,back)=>{for(let i=0;i<pts.length-1;i++){const w=wall(pts[i],pts[i+1]);w.pane(podium,M.canopy,0,w.L,y0,y1);w.level(podium,M.canopy,0,w.L,y1,-.25,0);w.pane(podium,M.canopy,w.L,0,y1-.2,y1,-.25);}flat(podium,M.soffit,[...pts,...back],y0,false);flat(podium,M.deck,[...pts,...back],y1-.2);};
+  canopy(CAN,7.35,8.35,[[42.4,17.9],[-45.65,17.9]]);canopy([[43.05,6.3],[44.65,6.1],[44.65,-20.6],[43.3,-20.8]],6.7,7.75,[]);canopy([[-45.6,-23.1],[-47,-23],[-47,4.6],[-45.6,4.8]],7.25,8,[]);
+
+  // ---- street level. The map gets flat fronts in the right colours; the near model builds them out
+  const G={S:PS,E:wall([43.05,18.1],[43.05,-21.2]),W:wall([-45.6,-22.95],[-45.6,18.12]),SE:wall([39.39,18.4],[43.05,18.4]),SW:wall([-45.65,18.12],[X0,18.12])};
+  const paint={mc:std("#3d2f28",.7),wat:std("#1b9e9d",.5),man:std("#c4552a",.5),cosme:std("#2f8478",.6),lit:std("#f3ead6",.6,0,{emissive:"#ffe9c4",emissiveIntensity:.35}),stone:std("#a3a49f",.7),hoard:std("#b4aba0",.7),shut:std("#8f8f8c",.6,.3),red:std("#b2262b",.6),blue:std("#1c72bd",.5),white:std("#efede6",.6,0,{emissive:"#fff",emissiveIntensity:.25})};
+  const xs=x=>x-X0,kit={T,hk,clad,M,std,face,block,wall,flat,rod,rooms,letters,poster,picture,art,abstract,root,far,xs,bayX,BAYS,X0,G,paint,acs,groups:{tower,podium,roof,signs,shops},fonts:{hei,song,serif,sans},rng,row,POD,LV,EW,EE,SW,SE,PS,PW,PE,south,west,east,CAN};
+  if(far){
+    const s=PS,p=(m,a,b,y0,y1,d=0)=>s.pane(shops,m,xs(a),xs(b),y0,y1,d);
+    p(M.black,X0,39.39,0,7.4);p(paint.mc,X0,-38.2,.4,7.2,.03);p(paint.lit,-41.6,-39,.7,3,.05);p(paint.wat,-37.9,-29.6,3.9,5,.05);p(paint.lit,-37.4,-29.9,.7,3.6,.04);p(paint.white,-37.4,-34.2,5.3,7,.04);
+    p(paint.man,-29.1,-19.7,4.05,5,.05);p(paint.lit,-28.8,-20.4,.5,3.7,.04);p(paint.cosme,-33.6,-19.8,5.15,7.25,.04);p(paint.lit,-18.8,-14.1,.7,4.2,.03);p(M.dark,-19,-13.9,4.8,5.6,.1);
+    p(paint.white,-13,-4.9,3.6,4.5,.4);p(paint.shut,-12.8,-4.4,4.6,7.2,.02);p(paint.white,-3.6,.4,3.6,4.4,.06);p(paint.lit,.9,5,.4,3.4,.04);p(paint.red,5.5,9.7,.2,3.6,.05);p(paint.blue,5.5,9.7,3.7,4.6,.3);
+    p(paint.shut,16.9,20.9,.6,3.6,.04);for(const i of [9,10,11,13,14,15]){const [a,b]=bayX(i);p(M.p4,a+.4,b-.4,4.9,7,.03);}p(paint.hoard,21.1,30.3,0,4.85,.6);
+    p(paint.stone,30.4,39.39,0,7.4,.05);p(M.p4,31.2,34,5,6.9,.08);p(M.p4,34.9,38,5,6.9,.08);p(paint.lit,31,38.2,.4,3.2,.08);
+    G.SE.pane(shops,paint.stone,0,G.SE.L,0,7.4);G.SW.pane(shops,paint.mc,0,G.SW.L,0,7.4,.02);
+    const e=G.E;e.pane(shops,paint.stone,0,12.4,0,8,.02);e.pane(shops,M.p4,2.5,7,5,7,.05);e.pane(shops,M.black,12.4,23.3,0,6.8,.36);e.pane(shops,M.bronze,23.3,32,0,6.8,.4);e.pane(shops,paint.lit,24,31.4,.2,3,.42);e.pane(shops,paint.blue,33.5,38.8,0,4.8,.42);e.pane(shops,paint.stone,32,39.3,0,6.8,.38);
+    G.W.pane(shops,M.dark,0,28,0,8);G.W.pane(shops,paint.mc,28,G.W.L,0,8,.02);
+  }else if(window.StarHouseClose)window.StarHouseClose(kit);
+
+  // The levels above were read with the pavement 0.45 m too low: people and steps in the street photographs put it right.
+  // Everything over 4.5 m comes down by that much, the shop storey in proportion, the steps stay.
+  const settle=y=>y<=.7?y:y>=4.5?y-.45:.7+(y-.7)*3.35/3.8;
+  root.traverse(o=>{if(o.isMesh){const h=(o.geometry.parameters?.height??0)/2,a=settle(o.position.y-h),b=settle(o.position.y+h);o.position.y=(a+b)/2;if(h)o.scale.y=(b-a)/2/h;}});
+  // ---- build the gathered polygons
+  for(const {parent,material,p,uv} of sheets.values()){
+    for(let i=1;i<p.length;i+=3)p[i]=settle(p[i]);
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+    const m=new T.Mesh(g,material);m.castShadow=m.receiveShadow=true;m.name=parent.name+"_"+(Object.keys(M).find(k=>M[k]===material)??"part");parent.add(m);
+  }
+  root.userData.detailViews={
+    south:{target:[-1.5,33,19],theta:.06,phi:1.53,distance:125,fieldOfView:42},
+    corner:{target:[30,26,12],theta:.85,phi:1.76,distance:62,fieldOfView:62},
+    west:{target:[-45,30,2],theta:-1.95,phi:1.62,distance:78,fieldOfView:55},
+    grid:{target:[-16,40,19.8],theta:.35,phi:1.62,distance:24,fieldOfView:45},
+    entrance:{target:[-16.4,3.4,17],theta:.05,phi:1.62,distance:13,fieldOfView:62},
+    plaza:{target:[-8.6,2.9,18.6],theta:-.32,phi:1.62,distance:13,fieldOfView:62},
+    shops:{target:[-32,4.2,19.4],theta:-.55,phi:1.6,distance:22,fieldOfView:62},
+    canton:{target:[43,4.5,-4],theta:1.25,phi:1.6,distance:26,fieldOfView:68},
+    roof:{target:[0,56,0],theta:-.5,phi:.85,distance:130,fieldOfView:45}
+  };
+  rooms?.finish(root);hk.finish();
+  if(!far&&window.StarHouseAge)window.StarHouseAge(kit);
   return root;
 };

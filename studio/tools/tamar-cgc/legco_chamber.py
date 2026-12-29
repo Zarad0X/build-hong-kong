@@ -1,8 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/tamar-cgc/legco_chamber.py -- src/landmarks/tamar-cgc/close/legco-chamber.js
-Sculpted conical timber-clad Legislative Council Chamber inner drum with recessed public viewing gallery
-band, cantilevered gallery rim, and inclined V-strut ties visible through the glazed outer cylinder
-(verified from ref_03, ref_08, ref_09, ref_10, ref_12).
-Three.js local metres: origin at Chamber drum base (mounted at y=5.65m above Tamar ground), Y up [0..14.8m].
+Sculpted smooth tapered warm-timber Legislative Council Chamber inner conical drum with clean recessed
+curved public viewing gallery band (verified from 09.jpg 2020-04-11 & 20.jpg 2011-11-22).
+Zero floating sticks or jagged openings: smooth 72-segment upward-flaring wooden cone (R=16.0m base ->
+R=19.2m top) with recessed observation gallery slot (y=7.6..10.6m) cleanly lined inside facades.js.
+Three.js local metres: origin at Chamber drum base (mounted at y=5.65m above Tamar ground), Y up [0..15.2m].
 """
 import sys
 sys.dont_write_bytecode = True
@@ -22,32 +23,32 @@ def to_bl(tx, ty, tz):
 
 bm = bmesh.new()
 
-SEGS = 48
-# Sleek conical wood-panelled Chamber shell matching 27.8m above-ground Council Block proportion (ref_08, ref_10)
-# Slightly flaring upward (r=16.8m at base -> r=18.4m at top) with recessed public viewing gallery band (y=7.5..10.6m)
+SEGS = 72
+# Authentic gracefully flaring timber cone visible through outer glass drum in 09.jpg & 20.jpg:
+# Narrower at base (r=16.0m) flaring smoothly outward toward the vaulted canopy (r=19.2m),
+# with a crisp, deeply recessed curved observation gallery band (y = 7.65..10.65m) and clean sill/soffit lips.
 profile = [
-    (16.80,  0.00),
-    (17.15,  3.60),
-    (17.48,  7.35),   # lower solid wood wall top
-    (17.70,  7.55),   # gallery sill lip
-    (15.40,  7.55),   # recessed gallery walkway floor
-    (15.55, 10.65),   # recessed gallery back wall
-    (17.95, 10.65),   # gallery soffit cantilever
-    (18.08, 10.90),   # upper wood fascia lip
-    (18.45, 14.80),   # upper acoustic drum rim
-    (17.40, 14.80),   # rim top thickness
-    (16.20, 13.40),   # inner chamber ceiling acoustic collar
-    (15.20, 13.40),   # inner chamber top wall
-    (14.80,  0.20),   # inner chamber wall down to floor
-    (16.80,  0.00),
+    (16.00,  0.00),   # bottom base resting cleanly on drum floor slab
+    (16.65,  3.80),   # lower tapered wood belly
+    (17.35,  7.45),   # lower solid wood wall top
+    (17.52,  7.65),   # crisp gallery sill nose
+    (15.55,  7.65),   # recessed gallery walkway floor
+    (15.65, 10.65),   # recessed gallery inner back wall
+    (18.10, 10.65),   # crisp recessed gallery soffit overhang
+    (18.28, 10.88),   # upper wood fascia lower lip
+    (19.20, 15.20),   # upper flaring acoustic timber crown rim
+    (18.10, 15.20),   # crown rim top thickness
+    (16.90, 13.80),   # inner chamber acoustic collar
+    (15.40, 13.80),   # inner chamber top wall
+    (14.90,  0.20),   # inner chamber wall down to floor
 ]
-pts_prof = profile[:-1]
-np = len(pts_prof)
+
+np = len(profile)
 rings = []
 for i in range(SEGS):
     ang = 2.0 * math.pi * i / SEGS
     ca, sa = math.cos(ang), math.sin(ang)
-    ring = [bm.verts.new(to_bl(r * ca, y, r * sa)) for r, y in pts_prof]
+    ring = [bm.verts.new(to_bl(r * ca, y, r * sa)) for r, y in profile]
     rings.append(ring)
 
 for i in range(SEGS):
@@ -56,48 +57,13 @@ for i in range(SEGS):
         jnext = (j + 1) % np
         bm.faces.new((rings[i][j], rings[inext][j], rings[inext][jnext], rings[i][jnext]))
 
-def add_strut(p0, p1, r=0.14):
-    d = p1 - p0
-    L = d.length
-    if L < 0.02:
-        return
-    u = d / L
-    ref = Vector((0.0, 0.0, 1.0)) if abs(u.z) < 0.92 else Vector((1.0, 0.0, 0.0))
-    s1 = u.cross(ref).normalized()
-    s2 = u.cross(s1).normalized()
-    c0, c1 = [], []
-    for k in range(6):
-        a = 2.0 * math.pi * k / 6
-        off = s1 * math.cos(a) + s2 * math.sin(a)
-        c0.append(bm.verts.new(p0 + off * r))
-        c1.append(bm.verts.new(p1 + off * r))
-    for k in range(6):
-        kn = (k + 1) % 6
-        bm.faces.new((c0[k], c0[kn], c1[kn], c1[k]))
-    bm.faces.new(list(reversed(c0)))
-    bm.faces.new(c1)
-
-# Inclined V-shaped structural steel tension ties linking the timber cone to outer glass curtain (ref_08, ref_10)
-N_V = 24
-for i in range(N_V):
-    a0 = 2.0 * math.pi * i / N_V
-    am = 2.0 * math.pi * (i + 0.5) / N_V
-    a1 = 2.0 * math.pi * ((i + 1) % N_V) / N_V
-    p_top = to_bl(18.25 * math.cos(am), 12.20, 18.25 * math.sin(am))
-    p_l = to_bl(21.6 * math.cos(a0), 10.75, 21.6 * math.sin(a0))
-    p_r = to_bl(21.6 * math.cos(a1), 10.75, 21.6 * math.sin(a1))
-    add_strut(p_l, p_top, 0.09)
-    add_strut(p_r, p_top, 0.09)
-    b0 = to_bl(17.45 * math.cos(a0), 7.45, 17.45 * math.sin(a0))
-    b1 = to_bl(22.10 * math.cos(a0), 7.45, 22.10 * math.sin(a0))
-    add_strut(b0, b1, 0.11)
-
-# Recessed acoustic timber baffle ring hanging inside top of chamber (ref_09)
-for i in range(36):
-    a = 2.0 * math.pi * i / 36
-    p0 = to_bl(11.0 * math.cos(a), 14.2, 11.0 * math.sin(a))
-    p1 = to_bl(14.8 * math.cos(a), 13.8, 14.8 * math.sin(a))
-    add_strut(p0, p1, 0.12)
+# Subtle recessed circumferential wood reveal grooves (matches smooth horizontal acoustic bands in 20.jpg, no chunky tiles!)
+for y_groove, r_g in [(3.80, 16.65), (12.90, 18.72)]:
+    g_bot = [bm.verts.new(to_bl((r_g + 0.04) * math.cos(2.0 * math.pi * i / SEGS), y_groove - 0.05, (r_g + 0.04) * math.sin(2.0 * math.pi * i / SEGS))) for i in range(SEGS)]
+    g_top = [bm.verts.new(to_bl((r_g + 0.04) * math.cos(2.0 * math.pi * i / SEGS), y_groove + 0.05, (r_g + 0.04) * math.sin(2.0 * math.pi * i / SEGS))) for i in range(SEGS)]
+    for i in range(SEGS):
+        inext = (i + 1) % SEGS
+        bm.faces.new((g_bot[i], g_bot[inext], g_top[inext], g_top[i]))
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("TamarLegcoChamber")
@@ -117,5 +83,6 @@ write_mesh(
     obj.data,
     "tamarLegcoChamber",
     sys.argv[sys.argv.index("--") + 1],
-    "LegCo conical wood-clad Chamber drum with viewing gallery and V-struts. Blender 5.2.6, 0.1 mm units.",
+    "LegCo smooth upward-flaring conical timber Chamber drum with clean recessed observation gallery. Blender 5.2.6, 0.1 mm units.",
+    stable=True,
 )

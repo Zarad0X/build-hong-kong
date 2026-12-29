@@ -1,8 +1,9 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/tamar-cgc/legco_canopy.py -- src/landmarks/tamar-cgc/close/legco-canopy.js
 Sculpted floating cantilevered elliptical saucer roof canopy of the Hong Kong Legislative Council Chamber
-(verified from ref_02, ref_03, ref_08, ref_10, ref_12, and Lands Dept Z18 aerial_tamar.png).
-Three.js local metres: origin at canopy soffit center (0, 0, 0), mounted at y=22.4m above Tamar ground
-(33.3 mPD - 5.5 mPD ground datum = ~27.8m total height), outer radius ~25.8m.
+(verified from 09.jpg 2020-04-11, 20.jpg 2011-11-22, 25.jpg 2011-11-05, 30.jpg 2011-10-21).
+Deep concave cantilevered dark-charcoal underside soffit, razor-sleek outer metallic bullnose overhang
+(outer radius ~27.8m X x 29.8m Z), low recessed upper crown, and 24-rib central skylight oculus.
+Three.js local metres: origin at canopy soffit center (0, 0, 0), mounted at y=21.6m above Tamar ground.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -22,33 +23,33 @@ def to_bl(tx, ty, tz):
 
 bm = bmesh.new()
 
-# Sleek low-profile floating elliptical saucer canopy (revolved around Y with gentle N-S elongation)
-# Matches ref_03, ref_08 & ref_10: vaulted curved underside soffit, sharp overhanging metallic nose lip,
-# low stepped upper crown ring, and recessed circular central skylight oculus (r = 9.0m).
-SEGS = 64
-EX = 1.00   # X radius factor (outer radius ~25.8m)
-EZ = 1.08   # Z radius factor (slight N-S oval elongation seen in ref_08 & aerial_tamar.png)
+# Sweeping, dramatic cantilevered oval saucer canopy matching 09.jpg, 20.jpg, 25.jpg & 30.jpg:
+# Deep concave dark-grey vaulted soffit rising gently toward the razor-thin overhanging rim,
+# clean crisp metallic fascia edge, and recessed upper drum crown + glazed oculus ring.
+SEGS = 72
+EX = 1.00   # X radius factor (outer radius ~27.8m -> wide 4.1m cantilever beyond R=23.7m glass drum!)
+EZ = 1.07   # Z radius factor (slight N-S oval elongation ~29.7m)
 
 profile = [
-    (8.8,  1.85),   # inner oculus soffit lip
-    (11.6, 1.25),   # inner curved vault
-    (15.4, 0.72),   # mid soffit vault
-    (19.8, 0.30),   # outer soffit curve
-    (23.6, 0.10),   # cantilevered underside near perimeter
-    (25.3, 0.24),   # sweeping tapered fascia underside
-    (25.8, 0.62),   # crisp outer bullnose metallic fascia bottom
-    (25.8, 1.18),   # outer metallic fascia top edge
-    (25.1, 1.44),   # fascia top bevel
-    (23.6, 1.66),   # outer roof gutter deck
-    (21.4, 2.04),   # stepped upper drum parapet rise
-    (20.6, 3.22),   # upper curved crown fascia outer
-    (19.9, 3.48),   # upper crown parapet top outer
-    (18.6, 3.48),   # upper crown parapet top inner
-    (18.4, 3.00),   # recessed roof terrace floor
-    (12.2, 3.12),   # inner skylight curb slope
-    (11.2, 3.72),   # central skylight collar top outer
-    (9.4,  3.72),   # central skylight collar top inner
-    (9.0,  2.55),   # inner skylight well wall
+    (9.0,  2.35),   # inner oculus soffit lip (deep concave vault center)
+    (12.2, 1.55),   # inner curved concave vault
+    (16.0, 0.85),   # mid soffit concave sweep
+    (20.2, 0.36),   # outer soffit curve above drum wall
+    (23.8, 0.14),   # cantilevered underside start
+    (26.4, 0.38),   # sweeping upward-tapering cantilevered belly (matches 09.jpg & 20.jpg!)
+    (27.7, 0.86),   # razor-sleek outer bullnose metallic rim bottom
+    (27.8, 1.32),   # crisp outer metallic fascia top edge (0.46m sleek lip)
+    (26.8, 1.66),   # fascia top bevel
+    (24.6, 1.92),   # outer roof gutter deck
+    (22.0, 2.28),   # stepped upper drum parapet rise
+    (21.0, 3.45),   # upper curved crown fascia outer
+    (20.2, 3.72),   # upper crown parapet top outer
+    (18.8, 3.72),   # upper crown parapet top inner
+    (18.5, 3.18),   # recessed roof terrace floor
+    (12.4, 3.28),   # inner skylight curb slope
+    (11.4, 3.92),   # central skylight collar top outer
+    (9.5,  3.92),   # central skylight collar top inner
+    (9.1,  2.80),   # inner skylight well wall
 ]
 
 rings = []
@@ -95,22 +96,22 @@ def add_beam(p0, p1, w, h):
     bm.faces.new((c0[3], c0[2], c0[1], c0[0]))
     bm.faces.new((c1[0], c1[1], c1[2], c1[3]))
 
-# 24 radial structural skylight ribs spanning the central oculus (visible in aerial_tamar.png & ref_09)
+# 24 radial structural skylight ribs spanning the central oculus
 N_RAYS = 24
 for i in range(N_RAYS):
     ang = 2.0 * math.pi * i / N_RAYS
     ca, sa = math.cos(ang), math.sin(ang)
-    p_in = to_bl(2.1 * EX * ca, 4.18, 2.1 * EZ * sa)
-    p_out = to_bl(9.5 * EX * ca, 3.50, 9.5 * EZ * sa)
-    add_beam(p_in, p_out, 0.24, 0.38)
-    # Clerestory structural support struts linking canopy underside to glazed drum top (y_local = -1.4..0.35)
+    p_in = to_bl(2.1 * EX * ca, 4.35, 2.1 * EZ * sa)
+    p_out = to_bl(9.6 * EX * ca, 3.68, 9.6 * EZ * sa)
+    add_beam(p_in, p_out, 0.24, 0.36)
+    # Recessed shadow clerestory structural struts tying canopy to upper chamber ring
     if i % 2 == 0:
-        s0 = to_bl(19.6 * EX * ca, -1.45, 19.6 * EZ * sa)
-        s1 = to_bl(21.4 * EX * ca, 0.32, 21.4 * EZ * sa)
-        add_beam(s0, s1, 0.28, 0.32)
+        s0 = to_bl(19.6 * EX * ca, -1.15, 19.6 * EZ * sa)
+        s1 = to_bl(21.4 * EX * ca, 0.42, 21.4 * EZ * sa)
+        add_beam(s0, s1, 0.24, 0.28)
 
-# Concentric skylight compression rings (r=2.1m and r=5.6m)
-for r_ring, y_ring, rw, rh in [(2.1, 4.18, 0.30, 0.40), (5.6, 3.88, 0.20, 0.30)]:
+# Concentric skylight compression rings
+for r_ring, y_ring, rw, rh in [(2.1, 4.35, 0.30, 0.38), (5.7, 4.04, 0.20, 0.28)]:
     for i in range(N_RAYS):
         a0 = 2.0 * math.pi * i / N_RAYS
         a1 = 2.0 * math.pi * ((i + 1) % N_RAYS) / N_RAYS
@@ -119,12 +120,11 @@ for r_ring, y_ring, rw, rh in [(2.1, 4.18, 0.30, 0.40), (5.6, 3.88, 0.20, 0.30)]
         add_beam(p0, p1, rw, rh)
 
 # Central lantern cap hub
-hub_pts_bot = []
-hub_pts_top = []
+hub_pts_bot, hub_pts_top = [], []
 for i in range(16):
     a = 2.0 * math.pi * i / 16
-    hub_pts_bot.append(bm.verts.new(to_bl(2.2 * EX * math.cos(a), 3.96, 2.2 * EZ * math.sin(a))))
-    hub_pts_top.append(bm.verts.new(to_bl(1.9 * EX * math.cos(a), 4.42, 1.9 * EZ * math.sin(a))))
+    hub_pts_bot.append(bm.verts.new(to_bl(2.2 * EX * math.cos(a), 4.14, 2.2 * EZ * math.sin(a))))
+    hub_pts_top.append(bm.verts.new(to_bl(1.9 * EX * math.cos(a), 4.58, 1.9 * EZ * math.sin(a))))
 for i in range(16):
     j = (i + 1) % 16
     bm.faces.new((hub_pts_bot[i], hub_pts_bot[j], hub_pts_top[j], hub_pts_top[i]))
@@ -149,5 +149,6 @@ write_mesh(
     obj.data,
     "tamarLegcoCanopy",
     sys.argv[sys.argv.index("--") + 1],
-    "LegCo Complex cantilevered floating elliptical roof canopy. Blender 5.2.6, 0.1 mm units.",
+    "LegCo Complex cantilevered floating oval saucer roof canopy with deep concave soffit. Blender 5.2.6, 0.1 mm units.",
+    stable=True,
 )

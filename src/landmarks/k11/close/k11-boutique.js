@@ -9,10 +9,11 @@
 // kinds   clothes  white walls, a steel frame with hanging clothes, shoes on a few thin shelves
 //         bags     one lit wall of three long shelves, plinths in front
 //         table    panelled wall, a long table with folded things, dressed figures, round lamps
+//         atrium   a deep hall: tiers of curved balconies in warm wood, a big pale globe hanging in the middle, points of light
 //         veil     a pleated voile close behind the glass with one lit case in it: for shops whose inside no photograph shows
 // The light is painted on (unlit materials, every face with its own tone), so the room looks the same in sun and shade.
 window.K11Boutique=({T,group,random})=>{
-  const P=[],C=[],BOX=[],FIG=[],col=new T.Color(),r=random;
+  const P=[],C=[],BOX=[],FIG=[],ORB=[],col=new T.Color(),r=random;
   const quad=(pts,tones,color)=>{col.set(color);for(const i of [0,1,2,0,2,3]){P.push(...pts[i]);const t=tones[i];C.push(col.r*t,col.g*t,col.b*t);}};
   function room({front,y:[y0,y1],depth=4,kind="clothes",tone="#efece5",floor="#a39a8d",accent="#b08d5e",density=1}){
     const a=front.at(-2),b=front.at(-1),L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/L,(b[0]-a[0])/L],into=p=>[p[0]-n[0]*depth,p[1]-n[1]*depth],q0=front.length>2?front[0]:into(front[0]),q1=into(b),
@@ -28,7 +29,7 @@ window.K11Boutique=({T,group,random})=>{
     for(let s=1.2;s<W-.6;s+=1.2)box(s,0,.012,.018,H,.02,"#8f8b84");
     const lie=(y,pts,t,color)=>{for(let i=1;i<pts.length-1;i++){const f=[pts[0],pts[i],pts[i+1]].map(p=>up(p,y));if(y>y0+.5)f.reverse();col.set(color);for(const p of f){P.push(...p);C.push(col.r*t,col.g*t,col.b*t);}}};
     const plan=[...front.map(p=>[p[0]-n[0]*.02,p[1]-n[1]*.02]),q1,...(front.length<3?[q0]:[])];lie(y0+.01,plan,.8,floor);lie(y1-.01,plan,.95,tone);
-    for(let s=.9;s<W-.4;s+=1.5)for(const d of [.9,depth-1.1])if(d<depth-.5)box(s,H-.05,d,.5,.04,.09,"#fffaf0");
+    if(kind!=="atrium")for(let s=.9;s<W-.4;s+=1.5)for(const d of [.9,depth-1.1])if(d<depth-.5)box(s,H-.05,d,.5,.04,.09,"#fffaf0");
     const CLOTH=["#1e1f22","#26282d","#33373f","#3f4b5f","#5d6a7c","#141416","#d9d5cb","#8d8171","#2b2a2a"],pick=l=>l[Math.floor(r()*l.length)],STEEL="#a9adae";
     if(kind==="clothes"){
       const rail=Math.min(4.2,W*.5),s0=.45,h=Math.min(2.3,H-.5);
@@ -47,6 +48,10 @@ window.K11Boutique=({T,group,random})=>{
       for(let s=-.42;s<.43;s+=.12)for(const d of [-.28,.24])if(r()<.85*density)for(let j=0,m=1+Math.floor(r()*4),c=pick(["#c9bfae","#5b6470","#8a7763","#e7e2d8","#39424a"]);j<m;j++)box(W*.42+s*w,.84+j*.05,depth*.5+d,.3,.045,.3,c);
       figure(W*.82,depth*.62,pick(["#4a4f57","#b9a88f","#7a3f35"]));figure(W*.82+.75,depth*.45,pick(["#d9d3c6","#2c3036"]));if(W>7)figure(W*.08,depth*.6,"#a9a08f");
       for(const e of [-.3,0,.3]){box(W*.42+e*w,H-.8,depth*.5,.012,.8,.012,"#333");box(W*.42+e*w,H-.98,depth*.5,.24,.18,.24,"#fff0d2");}
+    }else if(kind==="atrium"){
+      const R=Math.min(W*.62,depth*.42),cx=W/2,cd=depth*.52;for(let j=0;j<4;j++){const y=2.7+j*1.75;if(y>H-.4)break;for(let i=0;i<=26;i++){const t=-.55+4.25*i/26,s=cx+Math.cos(t)*R*1.25,d=cd-Math.sin(t)*R*.8;if(s<.1||s>W-.1||d<.1)continue;const f=.75+.35*Math.sin(i*.45+j);box(s,y,d,.62,.62,.16,["#a4754c","#b98a5e","#93663f"][(i+j)%3],Math.PI/2-t+3.14);box(s,y-.05,d,.6,.045,.2,f>.8?"#ffdca8":"#8a6a48",Math.PI/2-t+3.14);}}
+      for(const s of [.5,W-.5])for(const d of [2.4,6])box(s,0,d,.5,H,.5,"#c9b397");ORB.push([...at(cx,cd),y0+4.1,1.15]);for(let i=0;i<46;i++)box(.4+r()*(W-.8),2.4+r()*(H-2.8),1+r()*(depth-2),.05,.05,.05,"#fff3d6");
+      box(cx,0,cd,2.2,.8,1.1,"#8c6a4a");for(let i=0;i<4;i++)figure(1+r()*(W-2),2+r()*(depth-4),pick(CLOTH),1.7);
     }else{                                             // veil
       const d=depth-.28,k=Math.round(W*4),g=[W*.5-.75,W*.5+.75];for(let i=0;i<k;i++){const s=[W*i/k,W*(i+1)/k],f=j=>j&1?.05:-.03;if(s[0]>g[0]&&s[1]<g[1]){continue;}const [p,q]=s.map((t,j)=>at(t,d+f(i+j)));quad([up(p,y0),up(q,y0),up(q,y1),up(p,y1)],[.7,.8,.92,.84].map((t,j)=>t*((i+(j===1||j===2))&1?1:.86)),tone);}
       box(W/2,.0,d-.5,1.5,.9,.8,"#cbb48c");box(W/2,.9,d-.85,1.5,H-.9,.05,"#fff1d6");for(const e of [-.4,0,.42]){box(W/2+e,.9,d-.4,.14,.16+r()*.2,.14,"#8f7444");}
@@ -59,6 +64,7 @@ window.K11Boutique=({T,group,random})=>{
     const tone=(q,f)=>{const n=q.attributes.normal,c=[];for(let i=0;i<n.count;i++){const t=f(n.getX(i),n.getY(i),n.getZ(i),q.attributes.position.getY(i));c.push(t,t,t);}q.setAttribute("color",new T.Float32BufferAttribute(c,3));return q;};
     const many=(q,L,s)=>{if(!L.length)return;const m=new T.InstancedMesh(q,skin,L.length),o=new T.Object3D();L.forEach(([x,y,z,w,h,d,a,c],i)=>{o.position.set(x,y,z);o.rotation.set(0,a,0);o.scale.set(w,h,d);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.set(c));});m.name=name+s;group.add(m);};
     many(tone(new T.BoxGeometry(1,1,1),(x,y,z)=>y>.5?1.15:y<-.5?.45:z>.5?1:z<-.5?.6:.74),BOX,"_things");
+    if(ORB.length){const q=new T.IcosahedronGeometry(1,2);tone(q,(x,y)=>.95+.3*y);many(q,ORB.map(([x,z,y,s])=>[x,y,z,s,s,s,0,"#e9e2d2"]),"_globes");}
     // a dressed figure, one metre tall: foot, stem, coat, shoulders, neck, head
     many(tone(new T.LatheGeometry([[.1,0],[.1,.01],[.012,.02],[.012,.3],[.12,.3],[.1,.5],[.075,.62],[.115,.76],[.1,.81],[.03,.835],[.03,.86],[.045,.9],[.04,.96],[0,1]].map(p=>new T.Vector2(...p)),9),(x,y,z,h)=>(.72+.28*z+.1*y)*(h>.83?1.5:1)),FIG,"_figures");
   }

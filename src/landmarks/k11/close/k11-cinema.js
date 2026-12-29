@@ -63,8 +63,6 @@ window.K11Cinema=({T,root,hk})=>{
       bg.addColorStop(0,"#172738");bg.addColorStop(1,"#304b5f");
       ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
       ctx.fillStyle="#d2c9af";ctx.fillRect(18,19,w-36,1.3);
-      ctx.font="21px Georgia,serif";ctx.fillText("Art House",19,46);
-      ctx.font="11px Arial";ctx.fillText("TICKETS",21,70);
       for(let row=0;row<3;row++){
         const y=80+row*26;
         ctx.fillStyle="#7597a6";ctx.fillRect(20,y,141,13);
@@ -109,9 +107,6 @@ window.K11Cinema=({T,root,hk})=>{
     const wordMark=texture(640,176,(ctx,w,h)=>{
       ctx.fillStyle="#ffdca3";ctx.textAlign="center";ctx.textBaseline="middle";
       ctx.font="italic 104px 'Snell Roundhand','Apple Chancery', cursive";
-      ctx.fillText("Art House",w*.44,h*.54,w*.68);
-      ctx.font="600 46px Georgia, serif";
-      ctx.fillText("K11",w*.86,h*.62);
     });
     const lettering=new T.MeshBasicMaterial({map:wordMark,alphaTest:.12,transparent:true});
     panel(p,lettering,0,3.73,6.771,3.91,.97,0);

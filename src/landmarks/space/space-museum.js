@@ -121,7 +121,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     soffit:metreMaterial(0xc7aa98,tiles,.86,3.52,2.15,.010),
     brick:metreMaterial(0xffe2da,redBrick,.91,3.56,2.29,.024),
     apron:metreMaterial(0xf3ebd6,apronFinish,.89,3.49,3.51,.019),
-    court:metreMaterial(0xb9978b,redBrick,.91,3.56,2.29,.024),
+    court:metreMaterial(0x8f7d78,redBrick,.91,3.56,2.29,.024),
     setts:metreMaterial(0xffffff,settFinish,.9,2,2,.02),
     concrete:metreMaterial(0xe7e2d9,concreteFinish,.88,4.16,4.05,.018),
     dark:metreMaterial(0xada9a0,darkFinish,.89,1.84,2.21,.013),

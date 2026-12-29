@@ -134,7 +134,9 @@ window.buildTheOne=detail=>{
   // ---- behind the lattice: the louvre band with three white rails and rounded corners, a glass rail on top.
   const rim=[[.5,16.4],...turnIn(.5,.5,3.2),...turnOut(54,.5,3.2),[54,IN+.2],[79.9-3.2,IN+.4],...turnOut(79.9,IN+.4,3.2).slice(1),[79.9,26.2]];
   run(rim,(w,i,s)=>{const uv=(t,y)=>[t+s,y];w.pane(mall,M.dark,0,w.L,94.3,109,0,uv);for(const [v,h,d] of [[94.7,.5,.28],[100.3,.4,.16],[102.5,.4,.16],[108.4,.95,.38]])w.bar(mall,M.lattice,0,w.L,v,v+h,-.1,d,false);w.pane(garden,M.rail,0,w.L,109.35,110.7,.1,uv);if(!far)w.bar(garden,M.bright,0,w.L,110.68,110.75,.06,.14,false);});
-  flat(garden,M.paving,rim,109);
+  flat(garden,M.paving,[...rim,[54,26.3],[54,16.45]],109);
+  // the ledge under the band: the wall below has square corners, the band round ones
+  flat(mall,M.lattice,[[0,16.49],[0,0],[53.76,0],[53.76,IN],[80,IN],[80,26.36],[54,26.32],[54,16.49]],94.22);
 
   // ---- the tower on the terrace: rounded decks, glass set back in steps, three white frames.
   const cap=(pts,back,y,m,up)=>flat(tower,m,[...pts,[pts.at(-1)[0],back],[pts[0][0],back]],y,up);
@@ -160,6 +162,8 @@ window.buildTheOne=detail=>{
   // Louvred screens round the roof, the plant between the beams: cooling towers with pairs of fans (aerial views).
   run([[12,14],[12,11.5],[35,11.5],[35,5.4],[53.4,5.4],[53.4,25]],w=>{w.pane(roof,M.dark,0,w.L,147.4,152.4);});flat(roof,M.top,[[5.8,8.4],[12,8.4],[12,11.5],[35,11.5],[35,4],[54,4],[54,26.3],[5.8,26.3]],147.42);
   wall([0,26],[54,26]).pane(slab,M.stone,0,54,147.4,153.6);
+  // The top of the slab: the broad west end under the billboard, and the thin wall along the north edge.
+  flat(slab,M.stone,[[-2.75,16.51],[5.8,16.51],[5.8,26.3],[-.97,26.35]],153.6);flat(slab,M.stone,[[5.8,26],[54,26],[54,26.32],[5.8,26.3]],153.6);wall([5.8,16.51],[5.8,26.3]).pane(slab,M.stone,0,9.79,147.4,153.6);
   // Five cooling towers of two fans, one to a bay and two in the east bay; two curved screens at the west end (Lands Department orthophoto).
   const COOL=[[18.3,11.1],[27,11.1],[35.9,11.1],[46.2,7.1],[44.9,14.4]];for(const [a,t] of COOL)block(roof,M.deck,a-2.95,a+2.95,t-2.75,t+2.75,147.4,151.6,true,false);
   for(const [a,R] of [[12.6,3.4],[10.4,4.4]]){const q=range(far?4:9,i=>{const k=i/(far?3:8)*Math.PI/2;return [a-R*Math.sin(k)+.6,17-R*2.6*Math.cos(k)];});run(q,w=>w.pane(roof,M.dark,0,w.L,147.4,151.2));run([...q].reverse(),w=>w.pane(roof,M.dark,0,w.L,147.4,151.2,.12));}

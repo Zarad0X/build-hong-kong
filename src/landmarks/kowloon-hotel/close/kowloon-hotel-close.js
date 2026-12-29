@@ -20,7 +20,7 @@ window.KowloonHotelClose=k=>{
     hk.shader(m,"kowloon-hotel-polish",`{
       vec3 ce=qAtlas?qEye:cameraPosition,n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),v=normalize((hkLocal*vec4(isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):hkWorld-ce,0.)).xyz),r=reflect(v,n);r.y*=qK.w;
       float c=abs(dot(n,v)),f=qK.x+qK.z*pow(1.-c,3.);vec3 back=qCourt(hkPos+n*.01,r,vec3(qK.y,length(fwidth(r)),length(fwidth(hkPos))));
-      outgoingLight=mix(outgoingLight,back,min(f,.96));}`,{qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength,qK:{value:new T.Vector4(k,soft,edge,rise)}},`
+      back*=qK.x>.5?mix(.42,.84,smoothstep(.05,.75,c)):1.;outgoingLight=mix(outgoingLight,back,min(f,.96));}`,{qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength,qK:{value:new T.Vector4(k,soft,edge,rise)}},`
       uniform mat4 hkLocal;uniform vec3 qEye;uniform vec4 qK;uniform bool qAtlas;uniform float qDay;
       float qH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
       float qN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(qH(i),qH(i+vec2(1.,0.)),f.x),mix(qH(i+vec2(0.,1.)),qH(i+1.),f.x),f.y);}
@@ -86,7 +86,7 @@ window.KowloonHotelClose=k=>{
   for(const [a,b] of doors){G.bar(court,mull,a-.02,b+.02,2.5,2.57,-.03,.04);for(const t of [a,(a+b)/2,b])G.bar(court,steel,t-.012,t+.012,.05,2.5,-.012,.02,true,false);for(const t of [(a+b)/2-.18,(a+b)/2+.18])rod(court,steel,G.at(t,.85,.12),G.at(t,1.55,.12),.014,.014,8);
     const p=[G.at(a,.06,.05),G.at(b,.06,.05),G.at(b,.06,1.9),G.at(a,.06,1.9)];face(court,mat,p.reverse());face(court,mat,[G.at(a,.06,-.1),G.at(a,.06,-1.7),G.at(b,.06,-1.7),G.at(b,.06,-.1)].reverse());}
   // the lobby
-  floor(court,marble,LX0,LX1,LZ,GZ,.055);marble.map.wrapT=T.RepeatWrapping;marble.color.setRGB(.80,.63,.56);marble.emissive.setRGB(.80,.62,.55);
+  floor(court,marble,LX0,LX1,LZ,GZ,.055);marble.map.wrapT=T.RepeatWrapping;marble.color.setRGB(.70,.545,.42);marble.emissive.setRGB(.70,.54,.41);
   {const B=wall([LX1,LZ],[LX0,LZ]).L,back=wall([LX0,LZ],[LX1,LZ]),west=wall([LX0,GZ],[LX0,LZ]),east=wall([LX1,LZ],[LX1,GZ]);
     // seen from inside, so the back wall faces +Z
     const cu=(t,y)=>[t/3.2,y/CY],NICHE=[24.5,42];back.pane(court,chain,0,NICHE[0],0,CY,0,cu);back.pane(court,chain,NICHE[1],B,0,CY,0,cu);

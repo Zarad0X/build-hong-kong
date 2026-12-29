@@ -46,7 +46,7 @@ window.buildRosewood=detail=>{
   // ---- materials: colours read off the photographs named in the note
   const clad=window.HK_PROPS.cladding({hk,across:70,roofs:30,seed:"rosewood"}),E_={across:220,roofs:18},S_={across:900,roofs:12},W_={across:90,roofs:45},N_={across:120,roofs:40};
   const rooms=far?null:window.HK_PROPS.rooms({hk,seed:"rosewood"});
-  const ROOM={office:{cell:[5.5,4.1],lit:.12,hang:[.1,.1,.4,.05],slats:.4,mirror:.35,lamp:"#dfeaf5"},hotel:{cell:[5.5,3.43],lit:.05,hang:[.4,.34,.04,.22],cloth:["#8f8a82","#7f7c78","#9a948a","#86837f"],mirror:.35,lamp:"#ffce8e"},shop:{lit:1,mirror:.2}};
+  const ROOM={office:{cell:[5.5,4.1],lit:.12,hang:[.1,.1,.4,.05],slats:.4,mirror:.02,glass:[.5,.52,.55],city:true,lamp:[.87,.93,1]},hotel:{cell:[5.5,3.43],lit:.05,hang:[.4,.34,.04,.22],cloth:[[.56,.54,.5],[.5,.48,.46],[.6,.57,.53],[.52,.51,.49]],mirror:.02,glass:[.5,.51,.54],city:true,lamp:[1,.8,.55]}};
   const pane=(color,sky,up,town,mirror,o,kind)=>clad.glass(kind&&rooms?(m=>(rooms(m,kind,ROOM[kind]),m))(std(color,.1,.1)):std(color,.1,.1),{sky,up,town,mirror,pane:[2.56,3.43],at:[0,.7],joint:0,tilt:.22,bow:.12,...o});
   const metal=(color,sky,town,more={})=>clad.metal(std(color,.5,.2),{sky,town,matte:.6,vary:.05,panel:[2.4,3.4],joint:8,line:"#17181a",...more});
   const stone=(color,size,joint,more={})=>clad.tile(std(color,.8),{color,grout:"#8d877d",size,joint,bond:.5,vary:.05,gloss:.03,relief:far?0:.4,...more});
@@ -56,15 +56,15 @@ window.buildRosewood=detail=>{
     glassW:pane("#14191d","#6f8798","#4a6a86","#24292c",.45,W_,"hotel"),glassN:pane("#181c24","#8796aa","#667f9d","#2b303a",.52,N_,"hotel"),
     teal:pane("#3f6d74","#86a9b0","#6b98a6","#466367",.3,S_),
     spand:pane("#2b2c31","#96989f","#767c87","#3b3b42",.42,E_),
-    crown:pane("#232f3f","#7189a4","#4f6c8c","#37434f",.45,{...E_,pane:[1.3,3.7]}),crownW:pane("#1d3750","#6fa3d6","#4a82bc","#34506b",.6,{...W_,pane:[1.3,3.7]}),crown2:pane("#1f2935","#64798f","#465e78","#333d48",.42,{...E_,pane:[1.3,3.7]}),screen:pane("#2d4157","#86a3bf","#5c7fa4","#46586a",.45,{...E_,pane:[1.3,4.4]}),
+    crown:pane("#262d38","#717f92","#526578","#37434f",.45,{...E_,pane:[1.3,3.7]}),crownW:pane("#1d3750","#6fa3d6","#4a82bc","#34506b",.6,{...W_,pane:[1.3,3.7]}),crown2:pane("#1f2935","#64798f","#465e78","#333d48",.42,{...E_,pane:[1.3,3.7]}),screen:pane("#2d4157","#7690aa","#527091","#3e4e5e",.45,{...E_,pane:[1.3,4.4]}),
     strip:pane("#16191f","#7c8794","#566779","#25282e",.42,{...S_,pane:[1.25,3.43]}),
     post:metal("#26282d","#4a4e56","#1d1e21"),slot:metal("#15161a","#2d2f34","#101113",{ribs:{pitch:120,width:60,depth:60,run:"along",behind:.3}}),
     blade:metal("#8f8e8b","#aaa9a6","#6f6e6b"),fin:metal("#cfcbc4","#e0dcd5","#a6a29a"),
-    stone:stone("#c0b5a4",[1500,900],far?0:10),cream:stone("#cfc6b6",[1500,900],far?0:8),slate:clad.tile(std("#5b6066",.9),{color:"#5b6066",grout:"#3b3f44",size:[620,300],joint:far?0:12,bond:.5,vary:.16,gloss:.02,relief:far?0:1}),hedge:std("#3f4a24",1),pave:std("#4d4c4b",.95),deck:std("#8d8b85",.95),green:std("#5d6b35",1),canopy:metal("#3a3b3e","#595b5f","#2a2b2d"),
+    stone:stone("#c0b5a4",[1500,900],far?0:10),cream:stone("#cfc6b6",[1500,900],far?0:8),slate:clad.tile(std("#76756b",.9),{color:"#76756b",grout:"#3b3f44",size:[620,300],joint:far?0:12,bond:.5,vary:.16,gloss:.02,relief:far?0:1}),hedge:std("#4e5a2c",1),pave:std("#4d4c4b",.95),deck:std("#8d8b85",.95),green:std("#5d6b35",1),canopy:metal("#3a3b3e","#595b5f","#2a2b2d"),
     shop:std("#4a3b28",.4,0,{emissive:"#c98d48",emissiveIntensity:.18}),bronze:std("#8a6a35",.35,.6),lamp:std("#f3dcae",.5,0,{emissive:"#ffd08a",emissiveIntensity:.5})
   };
   if(!far)for(const [k,...a] of [["E","#1b1c20","#a3a5ab","#7f8691","#33333a",.5,E_],["S","#161b21","#7f94a8","#55708c","#23282e",.5,S_],["W","#14191d","#6f8798","#4a6a86","#24292c",.45,W_],["N","#181c24","#8796aa","#667f9d","#2b303a",.52,N_]])M["office"+k]=pane(...a,"office");
-  const TILT={S:[M.glassS,.36,M.officeS??M.glassS],W:[M.glassW,.36,M.officeW??M.glassW],E:[M.glassE,.07,M.officeE??M.glassE],N:[M.glassN,.05,M.officeN??M.glassN]};
+  const TILT={S:[M.glassS,.36,M.officeS??M.glassS],W:[M.glassW,.36,M.officeW??M.glassW],E:[M.glassE,.02,M.officeE??M.glassE],N:[M.glassN,.03,M.officeN??M.glassN]};
 
   // ---- storeys. Every bay is a tall window two storeys high under a black louvred slot; these are the tops of the slots.
   const OFFICE=[9.2,17.37,25.56,33.75,41.94,50.13,58.32,66.51,74.7,82.89,91.08],HOTEL=[107.6,114.45,121.3,128.15,135,141.85,148.7,155.55,163.35],HIGH=[175.2,182.3,189.3,196.35,203.4,210.55,218.2];
@@ -81,7 +81,7 @@ window.buildRosewood=detail=>{
     if(g1>y0){
       for(const s of [-1,1]){
         const f=(a,b)=>s<0?[x-b,x-a]:[x+a,x+b],[a,b]=f(HW,1.7),[c,d]=f(1.7,2.08),[e,h]=f(2.08,PITCH/2-.31);
-        w.pane(g,M.post,a,b,y0,g1,.14);w.side(g,M.post,s<0?b:a,y0,g1,0,.14,s<0);w.pane(g,glass,c,d,y0,g1,.02);w.pane(g,M.post,e,h,y0,g1,.05);
+        w.pane(g,M.post,a,b,y0,g1,.14);w.side(g,M.post,s<0?b:a,y0,g1,0,.14,s<0);w.side(g,M.post,s<0?a:b,y0,g1,0,.14,s>0);w.pane(g,glass,c,d,y0,g1,.02);w.pane(g,M.post,e,h,y0,g1,.05);if(!far)w.side(g,M.post,s<0?h:e,y0,g1,-.02,.05,s<0);
       }
       for(const c of CELLS){
         const a=Math.max(c.a,y0),b=Math.min(c.b,g1);if(b-a<.3)continue;const L=x-HW,R=x+HW;
@@ -119,7 +119,7 @@ window.buildRosewood=detail=>{
   // The recessed corners: nothing but glass, a black line at every floor.
   function strip(g,p,q,S,y0,y1){
     const w=wall(p,q),fl=[y0,...FLOORS.filter(y=>y>y0+1&&y<y1-1),y1],k=far?1:Math.max(1,Math.round(w.L/1.25));
-    for(let i=1;i<fl.length;i++){const a=fl[i-1],b=fl[i];w.pane(g,S!=="E"&&S!=="N"&&a>107&&a<204&&rnd()<TILT[S][1]*.8?M.teal:M.strip,0,w.L,a,b-.45);w.bar(g,M.post,0,w.L,b-.45,b,0,.09,false,!far);
+    for(let i=1;i<fl.length;i++){const a=fl[i-1],b=fl[i];w.pane(g,S!=="E"&&S!=="N"&&a>107&&a<204&&rnd()<TILT[S][1]*.3?M.teal:M.strip,0,w.L,a,b-.45);w.bar(g,M.post,0,w.L,b-.45,b,0,.09,false,!far);
       if(!far)for(let j=1;j<k;j++)w.pane(g,M.post,j*w.L/k-.035,j*w.L/k+.035,a,b-.45,.05);}
     return w;
   }
@@ -153,7 +153,7 @@ window.buildRosewood=detail=>{
   for(const [p,q,S,y] of [[[20.5,-25.9],[18.4,-25.9],"N",TOP.E],[[18.4,-25.9],[18.4,-29.5],"E",TOP.N],[[18.4,10.5],[18.4,5.2],"E",TOP.CORE],[[18.4,5.2],[20.5,5.2],"S",TOP.S],
     [[-9.3,5.2],[-6.8,5.2],"S",TOP.MW-1],[[-6.8,5.2],[-6.8,10.5],"W",221],[[-6.8,-29.5],[-6.8,-25.9],"W",TOP.N],[[-6.8,-25.9],[-9.3,-25.9],"N",TOP.MW-1]])strip(tower,p,q,S,y,TOP.T);
   // roofs behind their parapets
-  for(const [pts,y] of [[rect(18,25.1,-25.2,21.8),TOP.E],[rect(-12.4,18.2,-31.5,-25),TOP.N],[rect(-18.7,-12.4,-28.4,-25.5),TOP.N2],[rect(-24.3,-22.5,-18.9,22.4),TOP.W],[rect(-18.7,13.2,28.7,31.9),TOP.LOW],[rect(-22.5,-12,16,22.4),TOP.SW],
+  for(const [pts,y] of [[rect(18,25.1,-25.2,21.8),TOP.E],[rect(-12.4,18.2,-31.5,-25),TOP.N],[rect(-18.7,-12.4,-28.4,-25.5),TOP.N2],[rect(-24.3,-22.5,-18.9,22.4),TOP.W],[rect(-18.7,13.2,28.7,31.9),TOP.LOW],[rect(-18.7,-11.9,22.4,28.7),TOP.LOW],[rect(-22.5,-12,16,22.4),TOP.SW],
     [rect(-22.5,-6.5,-27.7,16),TOP.MW],[rect(-11.9,18.6,5,22.4),TOP.CORE],[rect(-11.9,18.6,22.4,28.7),TOP.S],[rect(17,19.6,5.3,22.3),TOP.S-.3],[[[-9.2,5.1],[-6.8,5.1],[-6.8,10.4],[18.3,10.4],[18.3,5.1],[20.4,5.1],[20.4,-25.8],[18.3,-25.8],[18.3,-29.4],[-6.8,-29.4],[-6.8,-25.8],[-9.2,-25.8]],262]])flat(tower,M.deck,pts,y-.35);
   // the inner side of the glass screen round the top
   for(const [p,q] of [[[20.3,-25.9],[20.3,5.2]],[[-6.8,-29.3],[18.4,-29.3]],[[18.4,10.3],[-6.8,10.3]],[[-9.1,5.2],[-9.1,-25.9]],[[18.4,5.2],[18.4,10.5]],[[20.5,5.1],[18.4,5.1]],[[18.3,-29.5],[18.3,-25.9]],[[18.4,-25.8],[20.5,-25.8]],[[-6.7,10.5],[-6.7,5.2]],[[-6.8,5.1],[-9.3,5.1]],[[-6.7,-25.9],[-6.7,-29.5]],[[-9.3,-25.8],[-6.8,-25.8]]]){const w=wall(p,q);w.pane(tower,M.screen,0,w.L,261.6,TOP.T);}
@@ -187,7 +187,7 @@ window.buildRosewood=detail=>{
   for(const [x0,x1,z0,z1] of [[27,33,-22,-8],[20,28,-39.5,-33],[4,17,-37,-32.5]])block(podium,M.green,x0,x1,31.2,32.6,z0,z1,"u");
   // the drive climbs behind the open bays of the lowest frame, from the street to the court
   {const w=wall([26.2,10.3],[26.2,-22]);w.pane(podium,M.stone,0,w.L,0,14.9);const n=wall([26.2,-22],[37.1,-13.3]);n.pane(podium,M.post,0,n.L,0,14.9);flat(podium,M.canopy,rect(26.2,36.1,-22,10.3),14.85,false);
-    flat(podium,M.pave,rect(26.2,37.1,-22,10.3),[6.4,6.4,2,2]);const h=wall([37.3,10.3],[37.3,-13.35]);h.bar(podium,M.green,0,h.L,0,2.2,-.9,-.5);
+    if(far)flat(podium,M.pave,rect(26.2,37.1,-22,10.3),[6.4,6.4,2,2]);const h=wall([37.3,10.3],[37.3,-13.35]);h.bar(podium,M.green,0,h.L,0,2.2,-.9,-.5);
     if(far)for(const z of [7.3,1.6,-4,-9.6,-15.2,-20.6,-26.7,-32.4,-37.8])block(podium,M.green,37.5,38.9,0,11.2,z-1,z+1,"u");}
   // the harbour front: five bays of stone under the south tier
   frame([-16.4,32.6],[13.5,32.6],16.9,33.3,[[3.25,3.35,17,31.4],[8.75,3.35,17,31.4],[14.25,3.35,17,31.4],[19.75,3.35,17,31.4],[25.25,3.35,17,31.4]],{floors:[25.6,20.9]});
@@ -197,7 +197,7 @@ window.buildRosewood=detail=>{
   flat(podium,M.canopy,CAN,8.6);flat(podium,M.canopy,CAN,7.8,false);for(const [i,j] of [[0,1],[1,2],[2,3]]){const w=wall(CAN[i],CAN[j]);w.pane(podium,M.canopy,0,w.L,7.8,8.6);}
   for(const [p,q] of [[[-5.5,-31.6],[-12.5,-31.6]],[[-12.5,-31.6],[-12.5,-28.5]],[[-12.5,-28.5],[-18.8,-28.5]],[[-18.8,-28.5],[-18.8,-25.6]],[[-18.8,-25.6],[-22.6,-25.6]],[[-22.6,-25.6],[-22.6,-19]],[[-22.6,-19],[-24.4,-19]],[[-24.4,-19],[-24.4,-5]]]){const w=wall(p,q);w.pane(podium,M.post,0,w.L,8.6,11.4,.4);w.lid(podium,M.post,0,w.L,11.4,-.2,.4);}
   block(podium,M.stone,-16,-12,0,7.8,-34,-30.2,"tu");
-  for(const [p,q] of [[[-17.6,-22.6],[-27.9,-19.9]],[[-27.9,-19.9],[-26.6,-6]]]){const w=wall(p,q);w.pane(podium,M.stone,0,w.L,0,7.8);}
+  for(const [p,q] of [[[-17.6,-22.6],[-27.9,-19.9]],[[-27.9,-19.9],[-27.4,-14.8]],[[-27.4,-14.8],[-23,-14.8]],[[-23,-14.8],[-23,-6]]]){const w=wall(p,q);w.pane(podium,M.stone,0,w.L,0,7.8);}
   {const w=wall([-5.5,-24],[-17.6,-22.6]);w.pane(podium,M.post,0,w.L,0,7.8);}
 
   // ---- the hotel's court, nine metres over the promenade, and the shop under its curved edge
@@ -215,7 +215,7 @@ window.buildRosewood=detail=>{
   const PORCH=[[-16.4,40],[11.8,40],[13.9,32.6],[13.9,28.7],[-16.4,28.7]];
   flat(court,M.canopy,PORCH,14.7,false);flat(court,M.deck,PORCH,16.4);for(const i of [0,1,2]){const w=wall(PORCH[i],PORCH[i+1]);w.pane(court,M.stone,0,w.L,14.7,16.5);w.bar(court,M.green,.3,w.L-.3,16.4,17.1,-1.6,-.5,false);}
   for(let x=-14.6;x<14;x+=5.5)block(court,M.stone,x-.8,x+.8,Y,14.7,29.3,30.9,"tu");
-  {const w=wall([-16.4,28.72],[25.2,28.72]);w.pane(court,M.glassS,0,35,Y,14.7);}
+  {const w=wall([-16.4,28.72],[25.2,28.72]);w.pane(court,M.strip,0,35,Y,14.7);}
   for(const [p,q,y0,y1] of [[[18.6,28.7],[18.6,21.8],Y,14.8],[[18.6,21.8],[25,21.8],Y,14.8],[[25,21.8],[25,5],Y,14.8],[[25,5.4],[25,-25.2],31,34.7],[[25,5],[26.2,5],6,14.8]]){const w=wall(p,q);w.pane(court,M.post,0,w.L,y0,y1);}
   for(const pts of [rect(18.6,25.2,4.9,21.9),rect(13.3,18.7,21.9,28.7)])flat(court,M.canopy,pts,14.72,false);
   // the lintel over the drive, between the court and the east frame
@@ -224,7 +224,7 @@ window.buildRosewood=detail=>{
   for(const [x0,x1,y,z0,z1] of [[23.4,24.9,TOP.E,5.8,21.6],[-12,17.8,TOP.N,-31.2,-30.2],[-24.1,-23,TOP.W,-18,21],[-16.5,12.5,TOP.LOW,30.6,31.6],[-21.5,-11,TOP.MW,12,15.5],[-11,17.8,TOP.CORE,20.2,22],[-22.2,-20.5,TOP.MW,-20,12]])block(tower,M.green,x0,x1,y-.35,y+.95,z0,z1,"u");
 
   const GLOW=[[M.shop,.18,1.1],[M.lamp,.5,3]];
-  if(!far&&window.RosewoodClose)window.RosewoodClose({GLOW,T,hk,clad,M,std,face,block,wall,flat,rect,root,rnd,groups:{tower,podium,court},rooms,RIBS,EDGE,rise,PORCH,CAN,TOP,Y});
+  if(!far&&window.RosewoodClose)window.RosewoodClose({studio:!detail,GLOW,T,hk,clad,M,std,face,block,wall,flat,rect,root,rnd,groups:{tower,podium,court},rooms,RIBS,EDGE,rise,PORCH,CAN,TOP,Y});
 
   // ---- build the gathered polygons
   for(const {parent,material,p,uv} of sheets.values()){
@@ -234,7 +234,7 @@ window.buildRosewood=detail=>{
   root.userData.detailViews={
     tower:{target:[0,136,0],theta:.72,phi:1.42,span:330,frameWidth:170,mobile:{span:340,frameWidth:138}},
     pier:{target:[31,17,-4],theta:1.25,phi:1.62,distance:62,fieldOfView:52},
-    drive:{target:[-8,12,35],theta:.17,phi:1.55,distance:34,fieldOfView:56},
+    drive:{target:[-8,11.9,36],theta:.98,phi:1.55,distance:20,fieldOfView:62},shop:{target:[6,5.2,56],theta:.35,phi:1.62,distance:24,fieldOfView:58},plaque:{target:[-28,3.4,-14],theta:-2.5,phi:1.62,distance:13,fieldOfView:56},
     doors:{target:[-15.8,11.4,40],theta:1.5,phi:1.57,distance:13,fieldOfView:52},
     fins:{target:[22,150,4],theta:1.1,phi:1.85,distance:46,fieldOfView:48},
     suite:{target:[20,178,14],theta:.95,phi:1.3,distance:42,fieldOfView:46},

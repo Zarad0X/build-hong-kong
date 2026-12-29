@@ -67,7 +67,8 @@ window.buildSheraton=detail=>{
     // Close by every window is a room of its own; on the map a row is one sheet whose panes differ in the shader.
     win:far?over(clad.glass(std("#8fa196",.2,.05),{...view,mirror:.20,pane:[P,HS],joint:0}),"rows",`
       vec2 id=floor((vUv-cPane.zw)/cPane.xy);float r_=cHash(id+1.7);outgoingLight*=mix(.30,1.10,smoothstep(.12,.34,r_))*(.92+.16*cHash(id+5.));`)
-      :lived(std("#262d2c",.1,.1),"hotel",{cell:[6,5],lit:.06,mirror:.05,hang:[.16,.24,0,.60],cloth:curtains,depth:5.2},{...view,mirror:.10,pane:[P,HS],joint:0}),
+      :over(lived(std("#262d2c",.1,.1),"hotel",{cell:[6,5],lit:.06,mirror:.05,hang:[.16,.24,0,.60],cloth:curtains,depth:5.2},{...view,mirror:.10,pane:[P,HS],joint:0}),"lamps",`
+      vec2 id=floor(vec2(vUv.x/3.77,vUv.y/2.74));outgoingLight+=vec3(.62,.40,.16)*step(.42,cHash(id+9.))*(.45+.75*cHash(id+4.))*(.75+.5*fract(vUv.y/2.74))*max(0.,1.-cDay);`),
     ribbon:clad.glass(std("#23292b",.12,.1),{...view,mirror:.30,pane:[1.24,2.2],joint:far?70:0,line:"#77736a"}),
     dark:clad.glass(std("#1c2022",.12,.1),{...view,town:"#4b5250",mirror:.26,pane:[1.26,3.2],joint:far?80:0,line:"#45403a"}),
     frame:metal("#8b857a"),steel:metal("#8d8c86"),dim:metal("#3a3733"),black:std("#1b1b1c",.6,.2),shaft:std("#5f4a3e",.8,.05),lattice:metal("#d2d4d1"),rail:metal("#241c19"),bronze:std("#574a3d",.4,.45),
@@ -91,8 +92,9 @@ window.buildSheraton=detail=>{
   const TONE=[0,0,0,0,1,1,2,3,3,4,5,5,0].map(i=>M.tone[i]);
 
   // ==== the tower: an egg-crate of piers and coloured slabs with the windows .7 m behind ====
+  let nth=0;
   function light(F,u0,u1,v0,v1,side,w=-D,m=M.win){
-    F.plane(m,u0,u1,v0,v1,w);if(far)return;
+    const a=++nth*P,k=Math.round((v0-Y0)/HS)*HS;F.plane(m,u0,u1,v0,v1,w,m===M.win?[[a+.1,k+.1],[a+P-.1,k+.1],[a+P-.1,k+HS-.1],[a+.1,k+HS-.1]]:undefined);if(far)return;
     const f=(a,b,c,d,e=.045)=>F.plane(M.frame,a,b,c,d,w+e),t=side?side<0?u0+(u1-u0)*.24:u1-(u1-u0)*.24:(u0+u1)/2;
     f(u0,u1,v0,v0+.09);f(u0,u1,v1-.09,v1);f(u0,u0+.07,v0,v1);f(u1-.07,u1,v0,v1);F.box(M.frame,t-.05,t+.05,v0+.09,v1-.09,w,w+.07,"btu");
   }
@@ -298,7 +300,7 @@ window.buildSheraton=detail=>{
     const m=new T.Mesh(g,material);m.castShadow=!material.transparent;m.receiveShadow=true;if(material.transparent)m.renderOrder=2;parent.add(m);
   }
   root.userData.detailViews={
-    front:{target:[-10,28,30],theta:-.62,phi:1.62,distance:88,fieldOfView:62},
+    front:{target:[-24,27,24],theta:-.88,phi:1.60,distance:84,fieldOfView:62},
     corner:{target:[-42,4.2,-30],theta:3.75,phi:1.60,distance:21,fieldOfView:64},
     middle:{target:[-43.5,1.2,-29],theta:3.2,phi:1.52,distance:12,fieldOfView:66},
     entrance:{target:[-45.5,3.4,4.5],theta:-1.5,phi:1.6,distance:12.5,fieldOfView:62},

@@ -182,14 +182,14 @@ window.SheratonClose=k=>{
 
   // ==== the lobby behind the doors (photographs of 2012 and 2019; where it lies in the plan is a guess) ====
   {
-    const g=hotel,x0=LX+.05,x1=22.5,z0=33.6,z1=46.4,y=FLOOR,top=8.7,cream=warm("#d9c7a2",.34),black=warm("#1c1614",.10,.35),wall=warm("#c9ad7c",.42),beamM=warm("#5e4c37",.3),
+    const g=hotel,x0=LX+.05,x1=22.5,z0=33.6,z1=46.4,y=FLOOR,top=8.7,cream=warm("#d9c7a2",.34),black=warm("#1c1614",.10,.35),wall=clad.tile(warm("#bf9d68",.36),{color:"#bf9d68",grout:"#7a5f3a",size:[1200,1040],joint:6,bond:0,vary:.07,gloss:.06,uv:true}),beamM=warm("#5e4c37",.3),
       marble=std("#fff",.18,.02,{map:texture([2.4,2.4],256,256,(c,W,H)=>{c.fillStyle="#e4d8bd";c.fillRect(0,0,W,H);const r=hk.rng(9);c.fillStyle="#a07a52";for(const [x,y_] of [[0,0],[.5,.5]]){c.beginPath();c.moveTo(W*(x+.25),H*y_);c.lineTo(W*(x+.5),H*(y_+.25));c.lineTo(W*(x+.25),H*(y_+.5));c.lineTo(W*x,H*(y_+.25));c.fill();}c.globalAlpha=.12;c.strokeStyle="#6b4a2c";for(let i=0;i<40;i++){c.beginPath();const a=r()*W,b=r()*H;c.moveTo(a,b);c.bezierCurveTo(a+30*r(),b+20,a-20,b+40*r(),a+40*r(),b+60);c.stroke();}}),emissive:"#d9c7a2",emissiveIntensity:.22});
     marble.emissiveMap=marble.map;
     slabTop(g,marble,x0,x1,z0,z1,y+.005);block(g,black,x0,x1,y+.005,y+.02,z0,z0+.5);block(g,black,x0,x1,y+.005,y+.02,z1-.5,z1);
     under(g,Q.taupe,x0,x1,z0,z1,top);for(let x=x0+1.1;x<x1;x+=1.9)block(g,beamM,x-.11,x+.11,top-.22,top-.01,z0,z1,"");for(let z=z0+1;z<z1;z+=1.9)block(g,beamM,x0,x1,top-.20,top-.01,z-.11,z+.11,"");
     for(let x=x0+2.05;x<x1-1;x+=1.9)for(let z=z0+1.95;z<z1;z+=1.9)face(g,C.bulb,[[x-.09,top-.03,z-.09],[x+.09,top-.03,z-.09],[x+.09,top-.03,z+.09],[x-.09,top-.03,z+.09]]);
     const E=plan(g,x1,z0,x1,z1),S=plan(g,x0,z0,x1,z0),N=plan(g,x1,z1,x0,z1);
-    for(const w of [S,N,E]){w.plane(wall,0,w.L,y,top);w.box(black,0,w.L,y,y+.18,0,.04);}
+    for(const w of [S,N,E]){w.plane(wall,0,w.L,y,top);w.box(black,0,w.L,y,y+.18,0,.04);w.box(cream,0,w.L,top-.55,top-.22,0,.22);w.box(cream,0,w.L,top-.75,top-.55,0,.10);}
     // folded cream piers, the pattern of the whole lobby
     const fold=(x,z)=>{for(let i=0;i<20;i++){const r=i%2?.34:.52,s=i%2?.52:.34,a=y+i*.345,b=Math.min(top,a+.345),p=(R_,h)=>[[x-R_,h,z+R_],[x+R_,h,z+R_],[x+R_,h,z-R_],[x-R_,h,z-R_]],A=p(r,a),B=p(s,b);for(let j=0;j<4;j++)face(g,cream,[A[j],A[(j+1)%4],B[(j+1)%4],B[j]]);if(b>=top)break;}};
     for(const [x,z] of [[8,34.6],[8,45.4],[13.2,45.4],[18.4,45.4]])fold(x,z);
@@ -330,7 +330,7 @@ window.SheratonClose=k=>{
   green.plant("sheraton_planting");
 
   // The single viewer has no street of its own: a strip of pavement that fades. On the map the district draws it.
-  if(k.studio){const r=window.HK_PROPS.roadside({hk,group:ground,seed:"sheraton"}),o=[[0,0],[5.75,0],[10.55,0],[52.2,.75],[52.2,51.9],[98.5,51.9],[98.5,70.9],[0,70.9]].map(([x,z])=>[gx(x),gz(z)]);r.fade(o,{surface:"bricks",width:1.4,out:6,y:0,closed:true,side:-1});r.finish("sheraton_fade");}
+  if(k.studio){const r=window.HK_PROPS.roadside({hk,group:ground,seed:"sheraton"}),o=[[0,0],[5.75,0],[10.55,0],[52.2,.75],[52.2,51.9],[98.5,51.9],[98.5,70.9],[0,70.9]].map(([x,z])=>[gx(x),gz(z)]);r.fade(o,{surface:"bricks",width:4,out:5,y:0,closed:true,side:1});r.finish("sheraton_fade");}
 
   root.userData.afterFinish=()=>{
     rooms.finish(root);const aged=window.HK_PROPS.weather({hk});

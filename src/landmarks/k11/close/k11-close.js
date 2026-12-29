@@ -20,7 +20,7 @@ window.K11Close=k=>{
   // ---- the sign boxes: glass on rods with small steel studs, one storey line behind
   {const L=[],R=[];for(const [pts,y0,y1] of [[[[24.9,-21],[24.6,-23.8],[23.4,-25.2],[9.6,-29.9],[8.4,-24]],15.4,25],[[[-60,-15],[-61.1,-19.7],[-75.6,-10.4],[-73.6,-6.5]],15,22.2],[[[-3.3,52],[-3.6,56.4],[7,57.6],[8.6,54]],15.2,23.4],[[[55.6,42],[56.2,46.8],[74.3,37.2],[74,33]],15.6,23.8]]){const l=lane(pts,1.5);
       for(let t=.6;t<l.len;t+=1.45){const [x,z,a,b]=along(l,t);for(let y=y0+.5;y<y1;y+=.95)L.push([x+a*.05,y,z+b*.05,.045,.045,.045]);R.push([x+a*.03,(y0+y1)/2,z+b*.03,.014,y1-y0,.014]);}}
-    many(mall,new T.IcosahedronGeometry(1,0),M.steel??=std("#c9cbca",.3,.7),L,"k11_glass_studs");many(mall,unit,M.steel,R,"k11_glass_rods");}
+    many(mall,new T.IcosahedronGeometry(1,0),M.steel,L,"k11_glass_studs");many(mall,unit,M.steel,R,"k11_glass_rods");}
   // ---- gates: frames round the doors, handles, a rail of light over each arch
   for(const {w,s,n} of PORTALS)for(let i=0;i<n;i++){const a=i*s+.12,b=(i+1)*s-.12;for(const t of [a,(a+b)/2,b-.07])w.bar(mall,M.dark,t,t+.07,0,3,-.62,-.55,true,false);for(const t of [(a+b)/2-.14,(a+b)/2+.17])w.bar(mall,M.gold,t,t+.04,.8,2,-.55,-.47);w.bar(mall,M.dark,a,b,5.6,5.72,-.69,-.62,false);w.bar(mall,M.dark,a,b,8.5,8.62,-.69,-.62,false);}
 
@@ -28,7 +28,10 @@ window.K11Close=k=>{
   {const L=[],spot=(x,y,z)=>L.push([x,y,z,.09,.03,.09]);const l=lane(k.inset(k.N,1.3).slice(1));for(let t=2;t<l.len;t+=2.2){const [x,z]=along(l,t);spot(x,13.18,z);}for(let i=0;i<46;i++){const z=-49+i*1.9,x=57+(z+49)*.13+(i%3-1)*5.4;spot(x,7.9,z);}
     M.spot=std("#efe6d4",.5,0,{emissive:"#ffe2b4",emissiveIntensity:.5});GLOW.push([M.spot,.5,3]);many(mall,drum,M.spot,L,"k11_spots");}
   M.wash=std("#a2968a",.5,.2,{emissive:"#f2f6ff",emissiveIntensity:0});GLOW.push([M.wash,0,1.3]);
-  for(const [p,y,r] of [[[[8.4,1.5],[13.4,-8.5],[14.8,-20,6],[9.5,-26.2,6],[-4.4,-26.2]],32.5,4],[[[-19,54.7],[-1.2,54.9,3.6],[-.4,44],[-.8,31]],32.5,4],[[[19.9,25],[19.6,46],[21.4,56.2,8],[25.6,54.4],[42.4,49.6],[53,44.4],[73.6,35],[83.6,30.2,7],[83.8,17.6]],32.7,5],[[[38,-21.5],[36.4,-23.2,2],[28.2,-25,6],[26.8,-14],[19.9,25]],32.7,4]])skin(mall,M.wash,lane(p,r,false,8),y,y+.1,.5);
+  for(const {l,y0} of k.FLUTES)skin(mall,M.wash,l,y0+.12,y0+.2,.56);
+  // behind the glass tubes: rows of round lamps over the tables (09-2022); two boxes of bronze that are doors (12-2020)
+  {const L=[];for(const {l,hem} of k.FLUTES)for(let t=2;t<l.len-1;t+=1.27){if(Math.floor(t/9)%3===2)continue;const [x,z,a,b]=along(l,t);L.push([x-a*.24,hem-.75-(Math.floor(t/3)%2)*.3,z-b*.24,.1,.1,.1]);}M.globe=std("#f1ede4",.4,0,{emissive:"#ffe9c4",emissiveIntensity:.35});GLOW.push([M.globe,.35,2.2]);many(mall,new T.IcosahedronGeometry(1,1),M.globe,L,"k11_globes");}
+  for(const [w,m] of [[wall([-.62,38.6],[-.75,34.8]),M.foyer],[wall([19.86,28.4],[19.78,32.8]),M.show]]){w.bar(mall,M.bronze,-.12,w.L+.12,36.05,36.4,-.2,.95);for(const t of [-.12,w.L])w.bar(mall,M.bronze,t,t+.12,33.1,36.05,-.2,.95);w.pane(mall,m,0,w.L,33.1,36.05,.5);w.bar(mall,M.dark,w.L/2-.03,w.L/2+.03,33.1,36.05,.5,.56);for(const s of [-.12,.09])w.bar(mall,M.steel,w.L/2+s,w.L/2+s+.03,34,35.2,.52,.6);}
 
   // ---- Visual Corridor: mirror tiles hung at every angle in a frame of bronze (Leigh & Orange with K11; 09-2022)
   {const {x0,x1,z0,z1,y}=k.VOID,L=[],C=["#5b6d66","#87958e","#b3b1a4","#b99c5c","#dcd6c2","#2f3a37","#717c80","#cdb478"],n=17,m=18;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=x0+.9+(x1-x0-1.8)*i/(n-1),z=z0+1.2+(z1-z0-2.4)*j/(m-1)-(x-x0)*.12;if(rnd()<.06)continue;L.push([x,y-.55-rnd()*.5,z,.84,.03,.84,(rnd()-.5)*.55,(rnd()-.5)*.2,(rnd()-.5)*.55,C[Math.floor(rnd()*8)]]);}

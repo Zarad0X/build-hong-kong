@@ -83,7 +83,6 @@ window.buildK11=detail=>{
     dusk:pane("#1a1e21","#687a84","#465760","#23272a",.36,{},"shop",{cell:[5,4.4],lit:.8,power:.35,wall:[.6,.53,.43]}),
     show:far?std("#a79d8d",.6,0,{emissive:"#ffdcae",emissiveIntensity:.12}):pane("#5a5c5e","#77848b","#4e5a60","#33363a",.12,{pane:[2.4,3.4]},"shop",{cell:[4.6,3.8],lit:1,power:.7,wall:[.75,.68,.58]}),
     suite:pane("#2c3238","#a3afba","#75808a","#4a5259",.42,{pane:[1.35,3.1],joint:80,line:"#8e8a85"},"hotel",{cell:[5.6,3.5],lit:.08,lamp:[1,.76,.46],hang:[.4,.3,.05,.15]}),
-    aqua:pane("#8fa5a8","#d2dfe1","#a9bfc4","#76898c",.42,{pane:[2.4,2.2],joint:0,tilt:.12,bow:.05}),deepAqua:pane("#3a474a","#8fa3a7","#5e7378","#2d3638",.4,{pane:[2.4,2.2],joint:0,tilt:.12,bow:.05}),
     sign:pane("#20302e","#6c8680","#48605b","#1f2b29",.34,{pane:[1.45,4.4],joint:30,line:"#101b19"}),signPale:pane("#7f9594","#c3d0cf","#94a9aa","#66797a",.36,{pane:[1.7,4.2],joint:30}),
     rail:clad.glass(std("#a9bcbd",.1,.1,{transparent:true,opacity:.34,depthWrite:false}),{sky:"#dbe5e6",up:"#aebfc3",town:"#8e9c9d",mirror:.4,pane:[1.6,2],at:[0,0],joint:12,line:"#5b6668",tilt:.2,bow:.05,uv:true}),
     slab:metal("#8b8177","#a0968b","#665e56",{panel:[3.3,2]}),under:std("#968a7e",.85,0,{emissive:"#968a7e",emissiveIntensity:.18}),white:std("#ddd5c7",.85),
@@ -109,13 +108,27 @@ window.buildK11=detail=>{
     if(cap){ledge(mall,M.stone,l,y,-back,0);skin(mall,M.stone,dress([...l.p].reverse()),y-1,y,back);}
     l.top=y;return l;
   }
-  // a wall of upright glass tubes, 0.62 m each, with a pale sill and head
-  function flute(pts,y0,y1,{r=4,pitch=.8,sill=.3}={}){
-    const l=lane(pts,r,false,8),n=Math.round(l.len/pitch),k=far?3:6,p=[],N=[];
-    for(let i=0;i<n;i++){const [x,z,a,b]=along(l,(i+.5)*l.len/n),h=l.len/n/2;for(let j=0;j<=k;j++){const t=-1.35+2.7*j/k,s=Math.sin(t)*h/Math.sin(1.35),o=(Math.cos(t)-Math.cos(1.35))*h;p.push([x+b*s+a*o,z-a*s+b*o]);N.push([a*Math.cos(t)+b*Math.sin(t),b*Math.cos(t)-a*Math.sin(t)]);}}
-    for(let i=0;i<n;i++)for(let j=0;j<k;j++){const q=i*(k+1)+j,a=p[q],b=p[q+1],A=N[q],B=N[q+1],ym=y0+(y1-y0)*.34;for(const [m,u,v] of [[M.deepAqua,y0+sill,ym],[M.aqua,ym,y1-.3]])face(mall,m,[[a[0],u,a[1]],[b[0],u,b[1]],[b[0],v,b[1]],[a[0],v,a[1]]],[[i*.6+j*.1,u],[i*.6+j*.1+.1,u],[i*.6+j*.1+.1,v],[i*.6+j*.1,v]],[[A[0],0,A[1]],[B[0],0,B[1]],[B[0],0,B[1]],[A[0],0,A[1]]]);}
-    bar(mall,M.bronze,l,y0,y0+sill,-1,.55);bar(mall,M.bronze,l,y1-.3,y1,-1.2,.6);skin(mall,M.dark,l,y0,y1,-.25);
-    return l;
+  // a wall of upright half-round glass tubes, 0.95 m each (20 of them over 19 m, 09-2022): a steel cap, clear glass, behind it three
+  // pale pleats a tube that end in a wavy hem over a clear zone; two thin steel posts between every two tubes
+  const TUBE=.27,tube=hk.canvas(far?256:512,far?512:1024,(c,w,h=far?512:1024)=>{const q=w/4;for(let i=0;i<4;i++){const X=i*q,hem=h*(1-TUBE),g=(x,p)=>{const l=c.createLinearGradient(X+x*q,0,X+p*q,0);return l;};
+    if(far){const l=c.createLinearGradient(0,hem,0,h);l.addColorStop(0,"#22282b");l.addColorStop(.7,"#4a4540");l.addColorStop(1,"#6a6056");c.fillStyle=l;c.fillRect(X,hem-h*.02,q,h);}
+    c.fillStyle="#5f6f70";c.fillRect(X,0,q,h*.1);
+    for(let p=0;p<3;p++){const a=.05+p*.3,l=g(a,a+.3);[[0,"#33403f"],[.07,"#6d7f80"],[.2,"#a3b5b6"],[.45,"#d3dddb"],[.68,"#b7c7c8"],[.92,"#7c9092"],[1,"#33403f"]].forEach(([t,k])=>l.addColorStop(t,k));c.fillStyle=l;c.beginPath();c.rect(X+a*q,h*.035,q*.3,hem-h*.035);c.ellipse(X+(a+.15)*q,hem,q*.15,h*.007,0,0,6.3);c.fill();}
+    const v=c.createLinearGradient(0,0,0,hem);v.addColorStop(0,"rgba(42,54,52,.8)");v.addColorStop(.09,"rgba(52,66,66,.62)");v.addColorStop(.34,"rgba(120,140,144,.1)");v.addColorStop(1,"rgba(215,228,228,.16)");c.fillStyle=v;c.fillRect(X,0,q,hem);
+    if(i===1||i===3){c.fillStyle="#d4dcda";c.beginPath();c.rect(X+.06*q,h*(i===1?.82:.9),q*.88,h);c.ellipse(X+q/2,h*(i===1?.82:.9),q*.44,h*.006,0,0,6.3);c.fill();}
+    if(!far){c.fillStyle="rgba(96,112,114,.2)";c.fillRect(X,hem,q,h);}
+    const e=g(0,1);[[0,"rgba(40,54,54,.75)"],[.07,"rgba(120,140,140,.3)"],[.17,"rgba(255,255,255,0)"],[.22,"rgba(255,255,255,.34)"],[.27,"rgba(255,255,255,0)"],[.86,"rgba(255,255,255,0)"],[.95,"rgba(80,98,98,.4)"],[1,"rgba(40,54,54,.75)"]].forEach(([t,k])=>e.addColorStop(t,k));c.fillStyle=e;c.fillRect(X,0,q,h);
+    if(far){c.fillStyle="#b9bdb9";c.fillRect(X,0,q*.05,h);}c.fillStyle="#b7b6b1";c.fillRect(X,0,q,h*.017);c.fillStyle="#7d7c78";c.fillRect(X,h*.017,q,h*.003);}});
+  tube.colorSpace=T.SRGBColorSpace;tube.anisotropy=8;Object.assign(M,{tube:std("#ffffff",.16,.12,{map:tube,transparent:!far,emissive:"#fff3dc",emissiveMap:tube,emissiveIntensity:.05}),steel:std("#c3c7c3",.42,.18)});
+  if(!far)M.diner=pane("#26282a","#65747b","#46545a","#23272a",.12,{pane:[2.85,4],joint:0},"shop",{cell:[5.7,3.2],depth:7,lit:1,power:.24,shelves:0,fill:1,wall:[.2,.18,.165],floor:[.2,.18,.16],lamp:[1,.84,.62]});
+  const FLUTES=[];function flute(pts,y0,y1,{r=4,pitch=.95,sill=.12}={}){
+    const l=lane(pts,r,false,8),n=Math.round(l.len/pitch),k=far?3:6,u=l.len/n;
+    for(let i=0;i<n;i++){const [x,z,a,b]=along(l,(i+.5)*u),h=u*.465,p=[],N=[],c=[0,0,2,0,1,0,2,2,0,3,2,0][(i*5+(i>>2))%12];
+      for(let j=0;j<=k;j++){const t=-1.45+2.9*j/k,s=Math.sin(t)*h/Math.sin(1.45),o=(Math.cos(t)-Math.cos(1.45))*h*.9;p.push([x+b*s+a*o,z-a*s+b*o]);N.push([a*Math.cos(t)+b*Math.sin(t),0,b*Math.cos(t)-a*Math.sin(t)]);}
+      for(let j=0;j<k;j++){const e=p[j],f=p[j+1],U=(c+j/k)/4,V=(c+(j+1)/k)/4;face(mall,M.tube,[[e[0],y0+sill,e[1]],[f[0],y0+sill,f[1]],[f[0],y1-.3,f[1]],[e[0],y1-.3,e[1]]],[[U,0],[V,0],[V,1],[U,1]],[N[j],N[j+1],N[j+1],N[j]]);}
+      if(!far){const [X,Z,A,B]=along(l,i*u);for(const s of [-.035,.035]){const q=[X+B*s,Z-A*s],w=wall([q[0]-B*.018,q[1]+A*.018],[q[0]+B*.018,q[1]-A*.018]);w.pane(mall,M.steel,0,.036,y0,y1-.3,.13);w.side(mall,M.steel,0,y0,y1-.3,0,.13);w.side(mall,M.steel,.036,y0,y1-.3,0,.13,true);}}}
+    const hem=y0+(y1-y0)*(TUBE+.03);bar(mall,M.bronze,l,y0-.1,y0+sill,-1,.55);bar(mall,M.bronze,l,y1-.32,y1+.2,-1.2,.62);if(far)skin(mall,M.dark,l,y0,y1,-.02);else{skin(mall,M.diner,l,y0,hem,-.45);skin(mall,M.dim,l,hem,y1,-.3);ledge(mall,M.dim,l,hem,-.45,-.3,false);}
+    FLUTES.push({l,y0,y1,hem});return l;
   }
   const ad=(w,i,a,b,y0,y1,d)=>{const x=i%2/2,y=i>1?0:.5;w.pane(mall,M.ads,a,b,y0,y1,d,[[x,y],[x+.5,y],[x+.5,y+.5],[x,y+.5]]);};
   // plain glass set back under a stone or bronze edge
@@ -272,7 +285,7 @@ window.buildK11=detail=>{
   {const l=lane([[82.4,17.8],[81.8,-17]]);bar(mall,M.dark,l,40.9,42.6,-3,.7);hedge(lane([[84.3,22],[83.8,-15]]),26.9,.4,.1);}
 
   if(!window.K11Roof)throw new Error("k11-roof.js is missing");
-  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,STUDS,PORTALS,WOOD,PIERS,GLOW:[[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.02,.9],[M.ads,.12,.8],[M.goldGlass,0,.75],[M.gucci,0,.3],[M.signPale,0,.12]],DRIVE,N,group};
+  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,STUDS,PORTALS,WOOD,PIERS,FLUTES,GLOW:[[M.tube,.05,.34],[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.02,.9],[M.ads,.12,.8],[M.goldGlass,0,.75],[M.gucci,0,.3],[M.signPale,0,.12]],DRIVE,N,group};
   window.K11Roof(k);if(!far&&window.K11Close)window.K11Close(k);
   const P=window.HK_PROPS;
 

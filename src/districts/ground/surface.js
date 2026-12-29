@@ -160,7 +160,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
 
   // ---- One material: colour, roughness and marks by kind, all in metres. ----
   const near=boxes.filter((n,i)=>i!==turn&&n.box[0]<x1&&n.box[2]>x0&&n.box[1]<z1&&n.box[3]>z0).slice(0,4);
-  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade},hkIn:{value:1},
+  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade},hkIn:{value:1},hkRoad:{value:new T.Vector3(...all[turn]?.asphalt??[1,1,1])},
     hkNext:{value:Array.from({length:4},(_,i)=>near[i]?new T.Vector4(...near[i].box):new T.Vector4(1e6,1e6,1e6,1e6))},hkNextFade:{value:Array.from({length:4},(_,i)=>near[i]?.fade??1)}};
   // Decks do not fade towards a neighbour that carries them on.
   const far=solid=>`${solid?"uniform vec4 hkNext[4];uniform float hkNextFade[4];":""}
@@ -175,7 +175,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
     m.onBeforeCompile=s=>{
       Object.assign(s.uniforms,uniforms);
       s.vertexShader="attribute vec4 road;attribute vec2 kind;varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;\n"+s.vertexShader.replace("#include <project_vertex>","vRoad=road;vKind=kind;vAt=position;vWorld=(modelMatrix*vec4(position,1.)).xyz;\n#include <project_vertex>");
-      s.fragmentShader=`varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;uniform vec3 hkEye;uniform vec4 hkBox;uniform float hkFade,hkIn;
+      s.fragmentShader=`varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;uniform vec3 hkEye;uniform vec4 hkBox;uniform float hkFade,hkIn;uniform vec3 hkRoad;
         float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
         float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
         float n3(vec2 p){return .5*n1(p)+.3*n1(p*2.7+9.)+.2*n1(p*6.1+31.);}
@@ -209,7 +209,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
           float x=vRoad.x,s=vRoad.y,half_=vRoad.z,lanes=abs(vRoad.w),open=vKind.y;
           float patch_=h1(floor(p/vec2(23.,17.))+3.);
           vec3 c=mix(vec3(.034,.034,.034),vec3(.066,.064,.061),mid*.55+broad*.45);
-          c*=(.80+.44*fine)*1.12;c*=1.+.10*(patch_-.5);
+          c*=(.80+.44*fine)*1.12*hkRoad;c*=1.+.10*(patch_-.5);
           float crack=abs(n1(p*.55+n1(p*1.9)*.7)-.5);c*=1.-.16*near*(1.-smoothstep(.002,.007,crack))*smoothstep(.45,.6,n1(p*.13+7.));
           if(k>11.5){ // small setts of three greys, laid in rows without a pattern
             vec2 q=vec2(vRoad.y,vRoad.x)/vec2(.30,.10);q.x+=.37*mod(floor(q.y),3.);float t=h1(floor(q)+3.);vec3 one=t<.34?vec3(.178,.175,.168):t<.7?vec3(.128,.125,.119):vec3(.088,.085,.081);

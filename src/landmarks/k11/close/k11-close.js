@@ -15,7 +15,7 @@ window.K11Close=k=>{
   {const l=lane(k.inset(k.N,.7).slice(1)),[x,z]=along(l,62),[u,v]=along(l,68.4);name(3,wall([x,z],[u,v]),3.2,3.95,.95,.34);}
   {const v=wall([42,2],[37.8,-26]);v.bar(mall,M.timber,24.6,27.4,2.4,4,0,.3);name(5,v,26,2.8,.7,.33);}
   // a cluster of coloured glass rods hangs at that door
-  {const L=[];for(let i=0;i<90;i++){const a=i*2.4,r=.1+.75*Math.sqrt(i/90);L.push([40.9+Math.cos(a)*r,6.1-r*.9+rnd()*.5+.4,-20+Math.sin(a)*r,.028,.55,.028]);}M.rod=std("#c98a9c",.25,.1,{emissive:"#ff9fbb",emissiveIntensity:.25});many(mall,drum,M.rod,L,"k11_chandelier");}
+  {const L=[];for(let i=0;i<90;i++){const a=i*2.4,r=.1+.75*Math.sqrt(i/90);L.push([40.9+Math.cos(a)*r,6.02-r*.9+rnd()*.35+.25,-20+Math.sin(a)*r,.028,.55,.028]);}M.rod=std("#c98a9c",.25,.1,{emissive:"#ff9fbb",emissiveIntensity:.25});many(mall,drum,M.rod,L,"k11_chandelier");block(mall,M.dark,40.6,41.2,6.45,6.55,-20.3,-19.7);block(mall,M.dark,40.88,40.92,6.5,8.1,-20.02,-19.98);}
 
   // ---- the sign boxes: glass on rods with small steel studs, one storey line behind
   {const L=[],R=[];for(const [pts,y0,y1] of [[[[24.9,-21],[24.6,-23.8],[23.4,-25.2],[9.6,-29.9],[8.4,-24]],15.4,25],[[[-58,-16],[-59.3,-20.9],[-71,-13.9],[-68,-9]],15.4,23.9],[[[-3.3,52],[-3.6,56.4],[7,57.6],[8.6,54]],15.2,23.4],[[[55.6,42],[56.2,46.8],[74.3,37.2],[74,33]],15.6,23.8]]){const l=lane(pts,1.5);
@@ -53,6 +53,9 @@ window.K11Close=k=>{
   // ---- terraces of the flats and the sky deck: low chairs and tables
   {const L=[];for(const {l,y} of k.SHEETS)for(let t=3;t<l.len;t+=5.4){if(rnd()<.55)continue;const [x,z,a,b]=along(l,t),q=Math.atan2(a,b);L.push([x-a*.95,y+.34,z-b*.95,.62,.4,.6,0,q,0]);}for(const z of [12.8,15.9,18.9,22,25.2])for(const [u,v] of [[-.9,0],[.9,0],[0,.9]])L.push([-82.4+u,33.72,z+v,.55,.6,.55]);many(artus,unit,std("#9f968a",.9),L,"k11_seats");}
 
+  // The single viewer has no street of its own: the pavement runs on a few metres and fades.
+  if(k.studio){const g=k.group("forecourt"),r=P.roadside({hk,group:g,seed:"k11"}),o=[[77,-57],[77.4,-26],[86,-17],[86,31],[75,36],[53,46],[27,55],[-14,58],[-52,58],[-82,50],[-86,25],[-85,10],[-81,-8],[-71,-26],[-60,-26],[-33,-30],[-6,-38],[10,-50],[32,-50],[38,-53],[55,-58]];
+    flat(g,M.pave,o,-.04);r.fade(o,{surface:"bricks",width:4,out:9,y:-.03,closed:true,side:1});r.finish("k11_fade");}
   if(k.studio){k.cinema=window.K11Cinema(k);k.cinema.visible=false;}
   // rain leaves faint runs under the bands and on the walls that face the lane (09-2024)
   root.userData.afterFinish=()=>{k.rooms.finish(root);const aged=P.weather({hk});aged(M.stone,"stone",{runs:.16,foot:.12,broad:.06,patch:0,salt:0});aged(M.pier,"stone",{runs:.12,foot:.2,broad:.06,patch:0,salt:0});aged(M.dim,"stone",{runs:.12,foot:.2,broad:.08,patch:0,salt:0});aged(M.deck,"concrete",{runs:0,broad:.14,patch:.08,foot:0});aged.finish(root);};

@@ -63,7 +63,7 @@
   ],
   "closeUp": [170,115,244],
   "scenery": ["k11_plants","k11_forecourt","k11_arthouse_preview"],
-  "props": ["cladding","rooms","weather","grove","garden"],
+  "props": ["cladding","rooms","weather","grove","garden","roadside"],
   "occlusion": true,
   "shadows": true,
   "mapShot": [-41,-4,142,57,18.72],

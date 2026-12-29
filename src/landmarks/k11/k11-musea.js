@@ -162,7 +162,7 @@ window.buildK11=detail=>{
   // stone goes on under it and steps up round the south corner
   const SW=[[-64,49.9],[-62.2,48.4],[-52.8,57.2]];bands([[-85.7,34],[-85.6,50.6,1.2],...SW],12.9,3);hedge(bands([[-83.6,48],[-83.6,50.4,1],...SW],18.9,3,{first:true}),25.5,-.4,.8,4,22);
   hedge(bands([[-79.4,46],[-79.4,49.2,1],...inset(SW,.9)],25.5,2,{first:true}),29.9,-.4,.8,4,20);bands([[-78.4,45],[-78.4,48.4,1],...inset(SW,1.8)],29.9,3,{first:true});
-  {const l=lane([[-85.4,23.6],[-85.3,50.3,1.2],[-79.6,50.2]]);skin(mall,M.dusk,l,8.4,12.9,-.6);skin(mall,M.pier,l,0,8.4,-.3);bar(mall,M.white,l,8.2,8.5,-1,.1);}
+  {const l=lane([[-85.4,23.6],[-85.3,50.3,1.2],[-79,50.2,.05],[-79,48.8]]);skin(mall,M.dusk,l,8.4,12.9,-.6);skin(mall,M.pier,l,0,8.4,-.3);bar(mall,M.white,l,8.2,8.5,-1,.1);}
   for(const [p,q] of [[[-79.5,-6],[-79.5,49]],[[-79.5,49],[-63,48.5]],[[-63,48.5],[-53,55.6]],[[-53,55.6],[-26,55.6]]]){const w=wall(p,q);w.pane(mall,M.dim,0,w.L,0,13.7);}
   {const w=wall([-26,55.6],[-16,55.6]);w.pane(mall,M.slot,0,w.L,0,13.7);for(let t=.1;t<w.L;t+=far?.6:.3)w.bar(mall,M.bronze,t,t+.1,0,13.7,0,.22,!far,false);}
 
@@ -202,8 +202,9 @@ window.buildK11=detail=>{
   const strip=[[72,-55],[59.3,-57],[55.1,-57.4],[43.4,-54]];living(strip,7.9,9.2);{const l=lane(strip);skin(mall,M.rail,l,9.2,10.3,-.15);ledge(mall,M.deck,l,9.2,-6,.1);ledge(mall,M.soffit,l,13.5,-6,.1,false);window_(inset(strip,4.8),9.2,13.5,M.dusk);
     for(const y of [7.62,13.38]){const r=y>9?l:lane([[76.8,-44],[76.6,-53.3,1.4],[72,-55],...strip.slice(1,3),[39,-52.7,3.4],[36.9,-50.6,3.4],[37.3,-36.6,4],[30.9,-29.2]]);bar(mall,M.bronze,r,y,y+.3,-.8,.32);}}
   k11(G1,G1.len-39.4,16.4,4.4,.45,true);
-  // the big screen on its west face (what it shows changes: blank here)
-  G1.gap=[G1.len-23.4,G1.len-4.4,15.1,22.1];{const l=lane([[36.9,-49],[37.3,-36.6,5],[33.2,-31.9]],3,false,9),d=.75;bar(mall,M.dark,l,14.9,22.3,.3,d-.02);l.p.slice(1).forEach((_,i)=>{const a=l.at(i,d),b=l.at(i+1,d),u=l.s[i]/l.len/2,v=l.s[i+1]/l.len/2;face(mall,M.ads,[[a[0],15,a[1]],[b[0],15,b[1]],[b[0],22.2,b[1]],[a[0],22.2,a[1]]],[[u,.0],[v,.0],[v,.5],[u,.5]]);});}
+  // the big screen on its west face (pictures of our own)
+  for(const [p,q] of [[[38.4,-47],[38.4,-36]],[[38.4,-36],[31,-27.4]]]){const w=wall(p,q);w.pane(mall,M.dim,0,w.L,8.2,23.5);}
+  G1.gap=[G1.len-23.4,G1.len-4.4,15.1,22.1];{const l=lane([[36.9,-49],[37.3,-36.6,5],[33.2,-31.9]],3,false,9),d=.75;bar(mall,M.dark,l,14.9,22.3,.3,d-.1);l.p.slice(1).forEach((_,i)=>{const a=l.at(i,d),b=l.at(i+1,d),u=l.s[i]/l.len/2,v=l.s[i+1]/l.len/2;face(mall,M.ads,[[a[0],15,a[1]],[b[0],15,b[1]],[b[0],22.2,b[1]],[a[0],22.2,a[1]]],[[u,.0],[v,.0],[v,.5],[u,.5]]);});}
   // south of it the stone comes down to the portal, two planted steps on top
   bands([[32.2,-27.8],[30.9,-29],[24.9,-23.6],[24,-18]],14.2,4,{cap:false,r:.8});
   hedge(bands([[37.6,-31],[33,-28.4],[27,-23.8]],25.4,2,{first:true}),29.8,-.5,.6);hedge(bands([[37.6,-29.4],[33.6,-26.8],[28.6,-24.2]],29.8,1,{first:true}),32,-.4,.4);
@@ -232,8 +233,8 @@ window.buildK11=detail=>{
     living(g,3.9,12.9,3,{mix:[.7,.26,.02,0,.02],d:0,round:.2});{const [x,z]=along(g,.3),w=wall([9.4,-25.5],[x,z]);w.pane(mall,M.dim,0,w.L,0,14.2);living([[9.4,-25.6],[x,z-.05]],3.9,12.9,1,{mix:[.7,.26,.02,0,.02],d:0,round:.2});}skin(mall,M.fins,g,12.7,13.7,.1);bar(mall,M.bronze,g,3.6,4.1,-.2,.4);skin(mall,M.fins,l,13.2,14.2,-.3);ledge(mall,M.soffit,l,13.2,-1.6,-.3,false);
     const tile=(a,b,y0,y1,m,d=0)=>{const [x,z]=along(l,a),[u,v]=along(l,b),w=wall([x,z],[u,v]);w.bar(mall,m,0,w.L,y0,y1,-1.6,d);return w;};
     for(const t of X){tile(t-2.1,t-.15,0,14.2,M.pier);tile(t+.15,t+2.1,0,14.2,M.pier);}
-    // the shops between them: only one shows its clothes in a photograph (05-2022), voile in the others
-    for(const [a,b,kind,tone] of [[.4,3.1,"veil","#e9e2d6"],[7.3,16.5,"veil","#efe9de"],[20.7,30.1,"veil","#e2ddd6"],[34.3,43.5,"clothes","#efece6"],[47.7,61.9,"veil","#ece4d4"]]){const [x,z]=along(g,Math.max(.1,a-2)),[u,v]=along(g,b+1.2),w=wall([x,z],[u,v]);shop(w,0,w.L,.1,3.6,.05,kind,{tone});for(let t=0;t<=w.L;t+=w.L/Math.max(1,Math.round(w.L/3)))w.bar(mall,M.bronze,t-.04,t+.04,.1,3.6,0,.12,!far,false);}
+    // shops: one shows its clothes (05-2022), voile in the others
+    for(const [a,b,kind,tone] of [[.4,3.1,"veil","#e9e2d6"],[7.3,16.5,"veil","#efe9de"],[20.7,30.1,"veil","#e2ddd6"],[34.3,43.5,"clothes","#efece6"],[47.7,61.9,"veil","#ece4d4"]]){const [x,z]=along(g,Math.max(.1,a-2)),[u,v]=along(g,b+1.2),w=wall([x,z],[u,v]);shop(w,0,w.L,.1,3.8,.05,kind,{tone});for(let t=0;t<=w.L;t+=w.L/Math.max(1,Math.round(w.L/3)))w.bar(mall,M.bronze,t-.04,t+.04,.1,3.6,0,.12,!far,false);}
     const bd=tile(48.6,60.6,.6,12.4,M.white,.1);ad(bd,1,.4,bd.L-.4,1.2,12,.14);
     const lo=tile(62,68.4,0,13.4,M.white,-.2);for(let t=.3;t<lo.L;t+=.42)lo.bar(mall,M.bronze,t,t+.12,5.2,13,-.2,.02,false,false);lo.pane(mall,M.dusk,.3,lo.L-.3,.2,3.6,.02);lo.bar(mall,M.white,-.1,lo.L+.1,3.7,5.1,0,.3);}
   // the portals: arched stone heads over a dark metal lattice and tall doors. p,q its ends; n arches

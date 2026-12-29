@@ -21,7 +21,7 @@
  "icc": {"triangles": 245197, "drawCalls": 77, "scriptKB": 42},
  "ifc": {"triangles": 109342, "drawCalls": 67, "scriptKB": 34},
  "jardine": {"triangles": 135742, "drawCalls": 13, "scriptKB": 27},
- "k11": {"triangles": 63645, "drawCalls": 60, "scriptKB": 65},
+ "k11": {"triangles": 63689, "drawCalls": 60, "scriptKB": 65},
  "kaitak": {"triangles": 160364, "drawCalls": 42, "scriptKB": 60},
  "landmark": {"triangles": 28628, "drawCalls": 17, "scriptKB": 11},
  "lippo": {"triangles": 59488, "drawCalls": 52, "scriptKB": 61},

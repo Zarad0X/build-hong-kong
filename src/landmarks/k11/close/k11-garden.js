@@ -41,7 +41,7 @@ window.K11Garden=(k,many)=>{
 
   // ---- the corridor (09-2022, 12-2020): a pale edge to the lawn, beds of low flowers, aloes in white pots, a round of paler stone
   {const l=lane([[14.6,-9],[23.6,-11.5],[22.4,-2],[20.4,5.6],[15.6,3]],2,true);bar(roof,M.white,l,33.1,33.19,0,.12,false);
-    for(const [x,z,R] of [[8.6,19.6,4.4],[9.4,36.6,3.2]]){flat(roof,M.lawnEdge,oval(x,z,R,R,44),33.15);for(const e of [.33,.66])flat(roof,M.slate,oval(x,z,R*e+.03,R*e+.03,40),33.155+e*.0);flat(roof,M.lawnEdge,oval(x,z,R*.62,R*.62,40),33.17);}
+    for(const [x,z,R] of [[8.6,19.6,4.4],[9.4,36.6,3.2]]){flat(roof,M.lawnEdge,oval(x,z,R,R,44),33.2);for(const e of [.33,.66])flat(roof,M.slate,oval(x,z,R*e+.03,R*e+.03,40),33.3-e*.06);flat(roof,M.lawnEdge,oval(x,z,R*.62,R*.62,40),33.32);}
     const B=[],F=["#5c7a38","#7d9548","#c98a96","#93a04e","#48662f"];for(const [x,z,a,b] of [[18.6,-5.6,2.6,1.1],[21.6,-8.8,1.6,1.4],[17,.4,1.3,.8]]){flat(roof,M.bark,oval(x,z,a,b),33.2);for(let i=0;i<46;i++){const t=rnd()*6.3,q=Math.sqrt(rnd());B.push([x+a*q*Math.cos(t),33.32+rnd()*.12,z+b*q*Math.sin(t),.2+rnd()*.12,.2+rnd()*.16,.2+rnd()*.12,rnd(),rnd()*3,0,F[Math.floor(rnd()*5)]]);}}many(roof,new T.IcosahedronGeometry(1,0),std("#ffffff",1),B,"k11_flowers");
     const A=[];for(const [x,z] of [[19.6,-2.6],[16.4,-7.4],[18.6,17],[-.2,14],[-.1,26],[17.6,30]]){const l=lane(oval(x,z,.34,.34,10),0,true);skin(roof,M.white,l,33.13,33.75,0,.09);flat(roof,M.bark,oval(x,z,.42,.42,10),33.7);for(let i=0;i<16;i++){const a=i*2.4,t=.35+(i%4)*.2;A.push([x+Math.cos(a)*.3*t,34.05,z+Math.sin(a)*.3*t,.03,.8,.1,0,-a,-t,i%3?"#6c8a4a":"#8fa65c"]);}}many(roof,unit,std("#ffffff",.8),A,"k11_aloes");
     // bollards along the wall
@@ -59,7 +59,7 @@ window.K11Garden=(k,many)=>{
   // cladding of the east side is swung out as an awning (19-09-2024)
   k.kiosk=g=>{M.zinc=std("#77756f",.8,0);const X=41.5,Y=46.4,A=62.4,B=67.3,E=wall([Y,B],[Y,A]),W=E.L,O=wall([Y,A],[X,A]),S=wall([X,B],[Y,B]),V=wall([X,A],[X,B]),top=5.1,c=1.15,s=2.3;
     for(const w of [S,V])w.pane(g,M.kube,0,W,0,top);flat(g,M.kube,[[X,A],[X,B],[Y,B],[Y,A]],top);
-    O.pane(g,M.kube,0,W,0,c);O.pane(g,M.kube,0,W,s,top);O.pane(g,M.kube,4.1,W,c,s);O.bar(g,M.black,3.85,4.1,c,s,-.1,.03);E.pane(g,M.kube,0,W,0,c);E.pane(g,M.kube,0,.5,c,s);E.pane(g,M.dusk,.5,W,s,top,-.05);E.pane(g,M.zinc,0,W,s,s+.5,-.03);
+    O.pane(g,M.kube,0,W,0,c);O.pane(g,M.kube,0,W,s,top);O.pane(g,M.kube,4.1,W,c,s);O.bar(g,M.black,3.85,4.1,c,s,-.1,.03);E.pane(g,M.kube,0,W,0,c);E.pane(g,M.kube,0,.5,c,s);E.pane(g,M.dusk,.5,W,s,top,-.05);E.pane(g,M.zinc,0,W,s,s+.5,.01);
     for(const [w,a,b] of [[E,.5,W],[O,0,3.85]]){w.lid(g,M.kube,a,b,c,-.5,0);w.lid(g,M.dark,a,b,s,-3,0,false);for(let t=a;t<b;t+=.8)w.bar(g,M.zinc,t,t+.02,c,s,-.06,-.03,false,false);}
     M.shelf=std("#4a2c22",.7,0,{emissive:"#4a2c22",emissiveIntensity:.35});for(const [p,q] of [[[Y-1.9,B],[Y-1.9,A+1.9]],[[Y-1.9,A+1.9],[X,A+1.9]],[[X+.1,B],[X+.1,A]],[[Y,B-.1],[X,B-.1]]]){const h=wall(p,q);h.pane(g,M.shelf,0,h.L,0,s+.1);for(const y of [1.45,1.8,2.1])h.bar(g,M.trim,.1,h.L-.1,y,y+.025,0,.16,false);}flat(g,M.bark,[[X+.1,A+.1],[X+.1,B-.1],[Y-.1,B-.1],[Y-.1,A+.1]],c-.25);
     {const w=E;w.bar(g,M.trim,1.5,2.3,c,c+.42,-.55,-.1);O.bar(g,M.trim,.9,1.3,c,c+.36,-.5,-.15);}

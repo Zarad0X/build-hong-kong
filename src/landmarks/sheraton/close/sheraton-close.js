@@ -83,7 +83,7 @@ window.SheratonClose=k=>{
     // the closing-down sale: three red boards and a banner on the pier
     const sale=(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#d8432c");g.addColorStop(.35,"#cf2a3c");g.addColorStop(1,"#a5163f");c.fillStyle=g;c.fillRect(0,0,W,H);const q=hk.rng(3);c.fillStyle="rgba(255,235,190,.75)";for(let i=0;i<60;i++)c.fillRect(q()*W,q()*q()*H*.6,3,3);
       text(c,"SOGO TST",W/2,H*.30,H*.062,"#fff",{weight:500});for(const [d,k_] of [[W*.012,"rgba(80,0,20,.5)"],[0,"#fff"]]){text(c,"CLOSING",W/2+d,H*.43+d,H*.155,k_,{weight:800,wide:W*.8});text(c,"SUPER SALE",W/2+d,H*.58+d,H*.12,k_,{weight:800,wide:W*.76});}c.fillStyle="#efb321";c.fillRect(W*.24,H*.675,W*.52,H*.062);text(c,"EVERYTHING MUST GO!",W/2,H*.708,H*.04,"#5b1a14",{weight:800,wide:W*.48});};
-    const board=(F,u0,u1,v0,v1,paint,d=0,W=512)=>{F.box(M.lip,u0-.14,u1+.14,v0-.14,v1+.14,d,d+.13);poster(F,u0,u1,v0,v1,d+.15,W,Math.round(W*(v1-v0)/(u1-u0)),paint,lit(.18));};
+    const board=(F,u0,u1,v0,v1,paint,d=0,W=512)=>{F.box(M.lip,u0-.14,u1+.14,v0-.14,v1+.14,d,d+.10);poster(F,u0,u1,v0,v1,d+.15,W,Math.round(W*(v1-v0)/(u1-u0)),paint,lit(.18));};
     board(w,11.35,17.05,5.75,11.05,sale);board(n,NX(19.5),NX(13.95),5.75,11.05,sale);
     // a red cosmetics picture of our own, in the colours of the photograph
     const glow=(c,W,H)=>{const g=c.createRadialGradient(W*.4,H*.5,0,W*.4,H*.5,H*.62);g.addColorStop(0,"#ff8fb0");g.addColorStop(.4,"#c8204e");g.addColorStop(1,"#5a1016");c.fillStyle=g;c.fillRect(0,0,W,H);c.strokeStyle="rgba(255,190,210,.7)";c.lineWidth=W*.012;for(let i=0;i<3;i++){c.beginPath();c.moveTo(W*.4,H*(.48+.07*i));c.bezierCurveTo(W*.65,H*(.3+.12*i),W*.75,H*(.75-.1*i),W*1.05,H*(.45+.1*i));c.stroke();}
@@ -93,7 +93,7 @@ window.SheratonClose=k=>{
     // ---- the shops. Each has a room of its own behind clear glass; what stands in them is a guess after the photographs' colours.
     const shop=(F,u0,u1,{name,frame=C.iron,fascia=M.fascia,panes=3,deep=3.2,wall=Q.cream,back=wall,floor=Q.floor,ceil=Q.white,sill=1.05,head=4.15,lamps="spots",fit}={})=>{
       F.g=shops;F.box(fascia,u0,u1,head,4.85,-.3,-.12);F.box(frame,u0,u1,sill,sill+.09,-.36,-.16);F.box(frame,u0,u1,head-.08,head,-.36,-.2);for(let i=0;i<=panes;i++){const u=u0+(u1-u0)*i/panes;F.box(frame,Math.max(u0,u-.045),Math.min(u1,u+.045),sill,head,-.36,-.2);}
-      F.plane(C.see,u0,u1,sill+.09,head-.08,-.28);F.g=podium;F.plane(M.foot,u0,u1,.02,sill,-.02);F.flat(M.foot,u0,u1,sill,-.02,-.36);F.g=shops;
+      F.plane(C.see,u0,u1,sill+.09,head-.08,-.28);F.g=podium;F.flat(M.foot,u0,u1,sill+.035,.03,-.36);F.plane(M.foot,u0,u1,sill-.02,sill+.035,.03);F.g=shops;
       const a=u0+.05,b=u1-.05,d=-.34-deep;F.plane(back,a,b,.6,head,d);F.side(wall,[a,-.34],[a,d],.6,head);F.side(wall,[b,d],[b,-.34],.6,head);F.flat(floor,a,b,.75,-.34,d);F.flat(ceil,a,b,head-.02,d,-.34);
       if(name)poster(F,(u0+u1)/2-1.35,(u0+u1)/2+1.35,4.26,4.74,-.10,512,91,(c,W,H)=>text(c,name,W/2,H*.54,H*.62,"#efeade",{weight:500,wide:Math.min(W*.95,H*.62*name.length*.78)}),{...clear,...lit(.6)});
       if(lamps==="spots")for(let u=a+.5;u<b;u+=1.05)for(const w of [-.9,-2.1]){F.flat(C.bulb,u-.05,u+.05,head-.035,w-.05,w+.05);}else if(lamps==="strip")for(const w of [-1,-2.4])F.flat(C.cool,a+.2,b-.2,head-.04,w-.05,w+.05);else for(let u=a+.7;u<b;u+=1.3){F.rod(C.iron,[[u,head,-1.3],[u,head-.7,-1.3]],.01);F.box(C.bulb,u-.12,u+.12,head-.95,head-.7,-1.42,-1.18,"");}
@@ -120,7 +120,7 @@ window.SheratonClose=k=>{
     shop(n,NX(34.8),NX(29.1),{panes:3,wall:Q.grey,back:Q.slate,ceil:Q.dark,fit:(a,b)=>{doll(n,a+1.4,.75,-1.1);doll(n,a+3.2,.75,-1.3);}});
 
     // stone set back under the canopy, with framed pictures
-    const niche=(F,u0,u1,list=[])=>{F.box(M.band,u0,u1,4.2,4.85,-.35,-.05);F.plane(M.foot,u0,u1,.02,4.25,-.35);for(const [a,b,paint] of list){F.box(M.lip,a-.25,b+.25,1.2,4.2,-.35,-.27);poster(F,a,b,1.55,3.65,-.25,256,Math.round(256*2.1/(b-a)),paint,lit(.18));}};
+    const niche=(F,u0,u1,list=[])=>{F.box(M.band,u0,u1,4.2,4.85,-.35,-.05);F.plane(M.foot,u0,u1,.02,4.25,-.35);for(const [a,b,paint] of list){F.box(M.lip,a-.25,b+.25,1.2,4.2,-.35,-.27);poster(F,a,b,1.55,3.65,-.21,256,Math.round(256*2.1/(b-a)),paint,lit(.18));}};
     const dish=(bg,fg,k_)=>shapes(bg,[...range(k_,i=>[.10+.62*(((i*37)%11)/11),.5+.32*(((i*53)%7)/7),.26,.10,fg,1]),[.12,.10,.62,.035,"#e8d8bd"],[.12,.18,.5,.035,"#e8d8bd"],[.12,.26,.36,.03,"#e8d8bd"]]);
     niche(w,11.3,17,[[13.3,15.3,sale]]);niche(w,44.4,50.5,[[46.4,48.3,dish(["#2a1712","#120a08"],"#a5441f",7)]]);niche(w,51.95,62.3,[[53.8,55.7,dish(["#17161a","#2b2830"],"#c8b9a0",5)],[58.4,60.3,dish(["#3a120f","#1a0806"],"#b8552a",6)]]);
     niche(s,38.3,47.9);niche(s,49.7,55.6);niche(n,NX(45.9),NX(36.8));
@@ -159,7 +159,7 @@ window.SheratonClose=k=>{
       const ropes=range(28,i=>i*Math.PI/14),G=parts([[-.04,.04,-.036,.036,-.115,.115]]),m=new T.InstancedMesh(G,ringM,28),d=new T.Object3D();ropes.forEach((t,i)=>{d.position.set(o[0]-OX-.05,o[1]+.64*Math.sin(t),o[2]-OZ+.64*Math.cos(t));d.rotation.set(-t+.55,0,0);d.updateMatrix();m.setMatrixAt(i,d.matrix);});m.name="sheraton_ring";g.add(m);}
     // four doors of polished steel: three rows of panes, the lowest with a rounded top corner, and tall pulls
     const D=plan(g,LX-.12,mid-1.8,LX-.12,mid+1.8),st=std("#d8d5ca",.25,.35,{emissive:"#cfcabb",emissiveIntensity:.42}),dw=3.6/4,y0=FLOOR,y1=FLOOR+2.85;
-    for(const [x0,x1] of [[a,mid-1.8],[mid+1.8,b]]){const S=plan(g,LX-.05,x0,LX-.05,x1);S.plane(dark,0,S.L,y0,4.95);S.box(st,S.L*.22,S.L*.78,y0+.2,y0+2.2,0,.03);S.box(Q.grey,S.L*.29,S.L*.71,y0+.3,y0+2.1,.03,.04);}
+    for(const [x0,x1] of [[a,mid-1.8],[mid+1.8,b]]){const S=plan(g,LX-.05,x0,LX-.05,x1);S.plane(dark,0,S.L,y0,4.95);S.box(st,S.L*.22,S.L*.78,y0+.2,y0+2.2,0,.03);S.box(Q.grey,S.L*.29,S.L*.71,y0+.3,y0+2.1,.03,.065);}
     D.box(check,-.30,0,y0,y1+.24,0,.10);D.box(check,3.6,3.9,y0,y1+.24,0,.10);D.box(check,0,3.6,y1,y1+.24,0,.10);
     for(let i=0;i<4;i++){const u=i*dw+.02,v=u+dw-.04,B=(p,q_,r,s,w=.07)=>D.box(st,p,q_,r,s,-.02,w,"");B(u,u+.09,y0,y1);B(v-.09,v,y0,y1);B(u,v,y0,y0+.24);B(u,v,y1-.10,y1);B(u,v,y0+.78,y0+.86);B(u,v,y0+1.32,y0+1.40);B(u,v,y0+2.28,y0+2.36);
       D.plane(C.see,u+.09,v-.09,y0+.24,y1-.1,.02);const right=i%2===0,e=right?v-.09:u+.09,o=right?-1:1,r=.42;for(let j=0;j<6;j++){const t=j/6*Math.PI/2,t2=(j+1)/6*Math.PI/2,p=t_=>[e+o*r*(1-Math.sin(t_)),y0+1.40-r*0+r*(1-Math.cos(t_))];const [u2,v2]=p(t),[u3,v3]=p(t2);const Z=[[e,y0+1.40],[u2,v2],[u3,v3]].map(([x,y])=>D.at(x,y,.05));face(g,st,right?Z:Z.reverse());}
@@ -234,14 +234,14 @@ window.SheratonClose=k=>{
     const PX0=5.75,PX1=10.55,PZ0=.95,BZ=5.15,GZ=6.6;                 // the pit and the beam at its far side, the glass of the ground floor
     slabTop(g,C.granite,0,NM,0,PZ0,.02);slabTop(g,C.granite,0,PX0,PZ0,3.4,.02);slabTop(g,C.granite,PX1,NM,PZ0,GZ,.02);
     // steps up from Nathan Road to the gallery, and the escalator from there to the first floor
-    for(let i=0;i<8;i++){const y=.02+.1475*i,z=3.4+.3*i,F=plan(g,PX0-.3,z,1.15,z);F.plane(C.step,0,F.L,y,y+.1475);slabTop(g,C.step,1.15,PX0-.3,z,z+.3,y+.1475);}slabTop(g,C.granite,0,PX0,5.8,WM+3.8,GF);block(g,C.granite,0,1.15,0,GF,3.4,WM,"");
+    for(let i=0;i<8;i++){const y=.02+.1475*i,z=3.4+.3*i,F=plan(g,PX0-.3,z,1.15,z);F.plane(C.step,0,F.L,y,y+.1475);slabTop(g,C.step,1.15,PX0-.3,z,z+.3,y+.1475);}slabTop(g,C.granite,0,PX0,5.8,GZ,GF);slabTop(g,C.granite,0,4.6,GZ,WM+3.8,GF);block(g,C.granite,0,1.15,0,GF,3.4,WM,"");
     for(const x of [1.5,3.4,5.2]){line(g,C.chrome,[[x,.95,3.2],[x,GF+.95,5.75],[x,GF+.95,6]],.025,8);for(const [z,y] of [[3.3,.02],[4.5,.6],[5.8,GF]])rod(g,C.chrome,[x,y,z],[x,y+.95,z],.02,6);}
     {const e=window.HK_PROPS.escalator({hk,rise:B1-GF,angle:30,light:"skirt",skirt:"#8c8f90",panel:"#9fb0aa"});e.position.set(2.45-OX,GF+.005,6.7-OZ);e.rotation.y=-Math.PI/2;corner.add(e);}
     const well=warm("#4d4a44",.16);plan(g,1.15,WM+3.8,1.15,WM).plane(well,0,3.8,GF,UP);plan(g,4.3,WM,4.3,WM+3.8).plane(well,0,3.8,GF,UP);plan(g,4.3,WM+3.8,1.15,WM+3.8).plane(Q.cream,0,3.15,B1,UP);plan(g,4.3,WM+3.8,1.15,WM+3.8).plane(well,0,3.15,GF,B1);under(g,Q.white,1.15,4.3,WM,WM+3.8,UP);
     {const F=plan(g,4.3,WM,1.15,WM);F.plane(M.dark,0,F.L,8,11.18);F.box(C.bandGrey,0,F.L,6.55,8,-.2,.05);raised(F,.7,2.4,6.72,7.3,256,88,(c,W,H,k_)=>text(c,"SOGO",W/2,H*.54,H*.95,k_,{font:serif,weight:700,wide:W*.96}),["#0c2f8a","#7fb4ff"],.08).forEach(m=>{m.material.emissive.set("#5e9bff");m.material.emissiveMap=m.material.map;m.material.emissiveIntensity=.8;});}
     // the pit: fifteen granite steps down between granite walls
     const n=15,rs=(.02-LG)/n,go=(BZ-PZ0-.25)/(n-1);
-    for(let i=0;i<n;i++){const y=.02-rs*(i+1),z=PZ0+go*i;const F=plan(g,PX0,z,PX1,z);slabTop(g,C.step,PX0,PX1,z,z+go+(i===n-1?.6:0),y);const S=plan(g,PX0,z,PX1,z);S.plane(C.step,0,S.L,y,y+rs);block(g,M.dim,PX0,PX1,y+.003,y+.006,z+.03,z+.10,"ubwe");}
+    for(let i=0;i<n;i++){const y=.02-rs*(i+1),z=PZ0+go*i;const F=plan(g,PX0,z,PX1,z);slabTop(g,C.step,PX0,PX1,z,z+go,y);const S=plan(g,PX0,z,PX1,z);S.plane(C.step,0,S.L,y,y+rs);block(g,M.dim,PX0,PX1,y+.003,y+.006,z+.03,z+.10,"ubwe");}
     const side=(x,s,z0,z1,y0,y1,m)=>{const F=s>0?plan(g,x,z1,x,z0):plan(g,x,z0,x,z1);F.plane(m,0,z1-z0,y0,y1);};
     side(PX0,1,PZ0,BZ,LG,GF,C.granite);
     side(PX1,-1,PZ0,BZ,LG,.02,C.granite);block(g,C.granite,PX0-.3,PX0,0,GF,PZ0+.9,5.8,"u");
@@ -250,13 +250,13 @@ window.SheratonClose=k=>{
     face(g,C.rim,[[7.45,LG+.2,BZ-1],[8.85,LG+.2,BZ-1],[8.85,LG+1.15,BZ-1],[7.45,LG+1.15,BZ-1]]);for(const x of [PX0+.09,PX1-.09])line(g,C.chrome,[[x,.95,PZ0],[x,LG+1.0,BZ-.4]],.025,8);
     // the round-nosed beam with its blue letters, and the gallery's rail on top
     const nose=range(9,i=>{const t=-Math.PI/2+i*Math.PI/8;return [.46+.46*Math.sin(t),.30*Math.cos(t)];});for(let i=0;i<8;i++){const [y0,d0]=nose[i],[y1,d1]=nose[i+1];face(g,C.beam,[[PX1,y0,BZ-d0],[PX0,y0,BZ-d0],[PX0,y1,BZ-d1],[PX1,y1,BZ-d1]],[[0,i*.18],[PX1-PX0,i*.18],[PX1-PX0,(i+1)*.18],[0,(i+1)*.18]]);}
-    plan(g,PX1,BZ,PX0,BZ).box(C.bandGrey,0,PX1-PX0,.92,GF,-.4,.12);under(g,Q.white,PX0,PX1,BZ,16,.0);
+    plan(g,PX1,BZ,PX0,BZ).box(C.bandGrey,0,PX1-PX0,.92,GF,-.4,.12);under(g,Q.white,PX0-1,PX1+.5,BZ,18.5,.0);
     {const F=plan(g,PX1,BZ-.32,PX0,BZ-.32),l=F.L;for(const [w_,c_,i_] of [[.02,"#2f6dff",1],[.10,"#dff1ff",1.1]]){const m=poster(F,l/2-1.05,l/2+1.05,.12,.82,w_,512,171,(c,W,H)=>{if(w_<.05){c.shadowColor=c_;c.shadowBlur=W*.03;c.lineJoin="round";c.strokeStyle=c_;c.save();c.font=`700 ${H*.92}px ${serif}`;c.textAlign="center";c.textBaseline="middle";c.translate(W/2,H*.54);c.scale(W*.90/c.measureText("SOGO").width,1);c.lineWidth=H*.12;c.strokeText("SOGO",0,0);c.restore();}else text(c,"SOGO",W/2,H*.54,H*.92,c_,{font:serif,weight:700,wide:W*.90});},clear);m.material.emissive.set(c_);m.material.emissiveMap=m.material.map;m.material.emissiveIntensity=i_;}
       const R_=plan(g,PX1,BZ+.02,PX0,BZ+.02);R_.plane(C.rim,0,R_.L,GF,GF+1);R_.rod(C.chrome,[[0,GF+1.03,0],[R_.L,GF+1.03,0]],.026,8);}
     // the hall below: cream floor with a black and cream chequered carpet of marble, red mats, glass doors at the end
     const hall=warm("#cdb995",.30),dia=std("#fff",.25,0,{map:texture([.6,.6],128,128,(c,W,H)=>{c.fillStyle="#e6d9b8";c.fillRect(0,0,W,H);c.fillStyle="#1d1a17";c.save();c.translate(W/2,H/2);c.rotate(Math.PI/4);c.fillRect(-W*.62,-H*.09,W*1.24,H*.18);c.rotate(Math.PI/2);c.fillRect(-W*.62,-H*.09,W*1.24,H*.18);c.restore();}),emissive:"#e6d9b8",emissiveIntensity:.18});dia.emissiveMap=dia.map;
-    slabTop(g,hall,PX0-1,PX1+.5,BZ,16,LG);slabTop(g,Q.dark,6.2,10.2,6.2,9.6,LG+.012);slabTop(g,dia,6.45,9.95,6.45,9.35,LG+.022);for(const [x,z] of [[7.1,5.75],[9.2,5.75],[8.2,10.3],[8.2,12]])slabTop(g,Q.red,x-.9,x+.9,z-.35,z+.35,LG+.03);
-    plan(g,PX0-1,16,PX0-1,BZ).plane(hall,0,16-BZ,LG,0);plan(g,PX1+.5,BZ,PX1+.5,16).plane(Q.cream,0,16-BZ,LG,0);{const F=plan(g,PX1+.5,16,PX0-1,16);F.plane(Q.white,0,F.L,LG,0,-2.5);F.plane(C.see,0,F.L,LG,-.1);for(let i=0;i<=6;i++)F.box(C.chrome,F.L*i/6-.04,F.L*i/6+.04,LG,-.05,-.04,.04,"");for(let i=0;i<5;i++)F.box([Q.red,Q.teal,Q.oak][i%3],.4+i*1.2,1.1+i*1.2,LG,LG+1.2+.3*(i%2),-1.8,-1.2);}
+    slabTop(g,hall,PX0-1,PX1+.5,BZ-.3,18.5,LG-.03);slabTop(g,Q.dark,6.2,10.2,6.2,9.6,LG+.012);slabTop(g,dia,6.45,9.95,6.45,9.35,LG+.022);for(const [x,z] of [[7.1,5.75],[9.2,5.75],[8.2,10.3],[8.2,12]])slabTop(g,Q.red,x-.9,x+.9,z-.35,z+.35,LG+.03);
+    plan(g,PX0-1,18.5,PX0-1,BZ).plane(hall,0,18.5-BZ,LG-.04,0);plan(g,PX1+.5,BZ,PX1+.5,18.5).plane(Q.cream,0,18.5-BZ,LG-.04,0);{const F=plan(g,PX1+.5,16,PX0-1,16);F.plane(Q.white,0,F.L,LG,0,-2.5);F.plane(C.see,0,F.L,LG,-.1);for(let i=0;i<=6;i++)F.box(C.chrome,F.L*i/6-.04,F.L*i/6+.04,LG,-.05,-.04,.04,"");F.box(C.chrome,0,F.L,-.14,0,-.05,.05,"");for(let i=0;i<4;i++){const u=.35+i*1.55;F.box(Q.oak,u,u+1.05,LG,LG+.75,-2.0,-1.3);for(let j=0;j<4;j++)F.box([Q.red,Q.teal,Q.dark,Q.cream][(i+j)%4],u+.08+j*.25,u+.24+j*.25,LG+.75,LG+.98,-1.85,-1.5);for(const y of [1.25,1.7])F.box(Q.oak,u,u+1.05,LG+y,LG+y+.03,-2.49,-2.2);}}
     for(const [x,z] of [[PX0-1,BZ],[PX1,BZ]])block(g,C.granite,x,x+(x<PX0?1:.5),LG,0,z-.02,z+.02);for(let z=6;z<16;z+=1.6)for(const x of [6.4,8.2,10])under(g,C.bulb,x-.09,x+.09,z-.09,z+.09,-.02);
     // ground floor: clear glass, a bright shop behind; first floor over a moulded grey band
     const g1=plan(g,PX1,GZ,4.6,GZ),g2=plan(g,4.6,GZ,4.6,WM);
@@ -283,7 +283,7 @@ window.SheratonClose=k=>{
     {const e=plan(g,NM,.15,NM,1.95);e.plane(M.stone,0,e.L,0,11.2);}
     // the pier to Nathan Road with its long banner and yellow light box
     {const V=plan(g,1.15,WM,0,WM);V.plane(M.stone,0,1.15,0,11.2);poster(V,.06,1.09,3.7,11.05,.05,150,1070,(c,W,H)=>{const l=c.createLinearGradient(0,0,0,H);l.addColorStop(0,"#b01f33");l.addColorStop(1,"#c2203f");c.fillStyle=l;c.fillRect(0,0,W,H);text(c,"SOGO",W/2,H*.035,W*.24,"#fff");text(c,"TST",W/2,H*.062,W*.24,"#fff");c.translate(W/2,H*.54);c.rotate(Math.PI/2);text(c,"CLOSING SUPER SALE",0,0,W*.62,"#fff",{weight:800,wide:H*.84});},lit(.15));
-      V.box(M.lip,.12,1.03,1.55,3.45,0,.22);poster(V,.18,.97,1.62,3.38,.24,160,356,(c,W,H)=>{c.fillStyle="#efc02a";c.fillRect(0,0,W,H);text(c,"EVERYTHING",W/2,H*.3,W*.17,"#8a2a18",{weight:800,wide:W*.86});text(c,"MUST",W/2,H*.47,W*.32,"#8a2a18",{weight:800});text(c,"GO!",W/2,H*.64,W*.32,"#8a2a18",{weight:800});},lit(.35));}
+      V.box(M.lip,.12,1.03,1.55,3.45,0,.22);poster(V,.18,.97,1.62,3.38,.26,160,356,(c,W,H)=>{c.fillStyle="#efc02a";c.fillRect(0,0,W,H);text(c,"EVERYTHING",W/2,H*.3,W*.17,"#8a2a18",{weight:800,wide:W*.86});text(c,"MUST",W/2,H*.47,W*.32,"#8a2a18",{weight:800});text(c,"GO!",W/2,H*.64,W*.32,"#8a2a18",{weight:800});},lit(.35));}
   }
 
   // ==== the roofs ====
@@ -292,7 +292,7 @@ window.SheratonClose=k=>{
     // ripples: bright crossing lines on the water
     M.water.map=M.deep.map=texture([2.6,2.6],256,256,(c,W,H)=>{c.fillStyle="#d8d8d8";c.fillRect(0,0,W,H);const r=hk.rng(6);for(let i=0;i<70;i++){const x=r()*W,y=r()*H,a=14+26*r();c.strokeStyle=r()<.6?"rgba(255,255,255,.75)":"rgba(120,150,170,.55)";c.lineWidth=1.5+3*r();for(const [p,q] of [[0,0],[W,0],[-W,0],[0,H],[0,-H]]){c.beginPath();c.moveTo(x+p-a,y+q);c.quadraticCurveTo(x+p,y+q-6-9*r(),x+p+a,y+q+4);c.stroke();}}});
     // blue mosaic edge, stacked slate wall with bamboo behind it on three sides (2013)
-    const pool=[[8.6,13.0],[11,14.6],[14.2,13.7],[20.5,13.7],[23.2,14.6],[25.6,12.6],[25.6,5.6],[8.6,5.6]];pool.forEach((p,i)=>{const q=pool[(i+1)%pool.length],F=plan(roof,...q,...p);F.plane(tile,0,F.L,Q0-.14,Q0+.004,.004);F.flat(tile,0,F.L,Q0+.008,.0,-.28);});
+    const pool=[[8.6,13.0],[11,14.6],[14.2,13.7],[20.5,13.7],[23.2,14.6],[25.6,12.6],[25.6,5.6],[8.6,5.6]];pool.forEach((p,i)=>{const q=pool[(i+1)%pool.length],F=plan(roof,...q,...p);F.plane(tile,0,F.L,Q0-.14,Q0+.035,.03);F.flat(tile,0,F.L,Q0+.035,.0,-.28);});
     for(const [a,b,c,d] of [[3.3,4.3,3.1,18.9],[4.3,30.6,3.1,3.8],[30,30.7,3.8,18.9]])block(roof,slate,a,b,R.n,Q0+.75,c,d);
     for(const [p,q] of [[[3.8,4],[3.8,18.6]],[[4.6,3.45],[30.3,3.45]],[[30.35,4.4],[30.35,18.6]]])green.shrubs([[gx(p[0]),Q0+.7,gz(p[1])],[gx(q[0]),Q0+.7,gz(q[1])]],{height:2.5,width:.9,kind:"light",tint:[1.0,.95,.55],seed:Math.round(p[0]+q[1])});
     for(const z of [6.6,12]){for(const e of [0,.55])line(roof,C.chrome,[[25.0,Q0-.5,z+e],[25.3,Q0+.55,z+e],[25.7,Q0+.80,z+e],[26.1,Q0+.45,z+e],[26.15,Q0,z+e]],.028,7);}
@@ -307,7 +307,7 @@ window.SheratonClose=k=>{
     // steps up to the pool edge, rail round it on the south
     for(let i=0;i<5;i++)block(roof,M.pave,15.5,18.5,R.n,Q0-.2*i-.2,15.4+.3*i,15.7+.3*i,"ub");
     // the garden on the spine: lawn, hedges, planks, a pale pergola on the west
-    slabTop(roof,M.lawn,28.6,32.3,20.5,32.6,R.s+.02);slabTop(roof,wood,18.6,28.4,22,31.2,R.s+.03);green.cover([[gx(28.7),gz(20.6)],[gx(32.2),gz(20.6)],[gx(32.2),gz(32.5)],[gx(28.7),gz(32.5)]],{y:R.s+.04,height:.25,density:.35,seed:9});
+    slabTop(roof,M.lawn,28.6,32.3,20.5,32.6,R.s+.05);slabTop(roof,wood,18.6,28.4,22,31.2,R.s+.06);green.cover([[gx(28.7),gz(20.6)],[gx(32.2),gz(20.6)],[gx(32.2),gz(32.5)],[gx(28.7),gz(32.5)]],{y:R.s+.07,height:.25,density:.35,seed:9});
     green.shrubs([[gx(18.2),R.s,gz(20.6)],[gx(18.2),R.s,gz(32)]],{height:1.1,width:.7,kind:"dark",seed:10});green.shrubs([[gx(18.6),R.s,gz(32.3)],[gx(32),R.s,gz(32.3)]],{height:1.2,width:.8,kind:"green",seed:11});for(const [x,z] of [[30.6,22.5],[30.8,29]])green.palm(gx(x),R.s,gz(z),3.4,{kind:"fan",reach:1.4,seed:Math.round(z)});
     for(let z=21;z<33;z+=1.5)block(roof,M.white,14.4,18,R.s+2.35,R.s+2.5,z-.05,z+.05,"");
     // plant: louvred units with fans on top, ducts, pipes and dishes. The kinds are a guess, the places are from the satellite pictures.

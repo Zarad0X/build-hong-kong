@@ -230,7 +230,7 @@ window.buildSheraton=detail=>{
     plan(podium,52.2,51.9,52.2,.75).plane(M.concrete,0,51.15,0,16);plan(podium,98.5,51.9,52.2,51.9).plane(M.concrete,0,46.3,0,16);
     slabTop(podium,M.deck,.3,52,.7,51.9,15.55);slabTop(podium,M.deck,.3,98.2,51.9,70.6,15.55);
     // the corner under the mesh at Salisbury Road, and the soffit of the open corner at Middle Road
-    slabTop(podium,M.band,0,7,SM,70.9,5.42);block(podium,M.band,.02,7,4.1,4.75,SM+.3,70.88,"");
+    slabTop(podium,M.band,0,7,SM,70.9,5.42);block(podium,M.band,.05,7,4.1,4.75,SM+.3,70.85,"");
     deck(corner,far?M.coping:M.black,11.2,[0,0],[NM,0],[NM,WM],[0,WM]);
   }
   if(far){const g=corner;plan(g,NM,1.9,NM,WM).plane(M.stone,0,WM-1.9,0,11.2);plan(g,NM,6,0,6).plane(M.shop,0,NM,1.2,3.7);plan(g,NM,5.6,0,5.6).box(M.band,0,NM,3.7,4.65,-1,0,"b");plan(g,NM,5.7,0,5.7).plane(M.shop,0,NM,4.65,7);
@@ -241,8 +241,8 @@ window.buildSheraton=detail=>{
   const R={n:53.7,s:55.9,pool:54.75};
   {
     slabTop(roof,M.pave,2.8,31,2.75,19.6,R.n+.02);slabTop(roof,M.grey,31,NE-.35,2.75,19.6,R.n+.02);
-    slabTop(roof,M.deck,13.8,SX,19.6,33,R.s);slabTop(roof,M.coat,13.8,SX,33,54.2,R.s);slabTop(roof,M.grey,3,98.2,54,70.6,R.s-.02);
-    const inner=(x0,z0,x1,z1,v0,v1=TOP)=>plan(roof,x0,z0,x1,z1).plane(M.shade,0,Math.hypot(x1-x0,z1-z0),v0,v1);
+    slabTop(roof,M.deck,13.8,SX,19.6,33,R.s);slabTop(roof,M.coat,13.8,SX,33,54,R.s);slabTop(roof,M.grey,3,98.2,54,70.6,R.s-.05);
+    const inner=(x0,z0,x1,z1,v0,v1=TOP)=>plan(roof,x0,z0,x1,z1).plane(M.shade,0,Math.hypot(x1-x0,z1-z0),v0,v1,.05);
     inner(2.8,2.75,NE-.35,2.75,R.n,55.1);inner(2.8,19.25,2.8,2.75,R.n);inner(NE-.35,2.75,NE-.35,19.25,R.n);inner(NE-.35,19.25,SX,19.25,R.n);inner(13.8,19.25,2.8,19.25,R.n);
     plan(roof,SX,19.62,13.8,19.62).plane(M.white,0,19.2,R.n,R.s+.9);plan(roof,SX,19.6,13.8,19.6);
     inner(98.15,70.55,3.05,70.55,R.s);inner(98.15,52.2,98.15,70.55,R.s);inner(14.15,NZ,14.15,19.9,R.s);inner(SX-.35,19.9,SX-.35,NZ,R.s);inner(SX,53.95,90.8,53.95,R.s);inner(3.05,53.95,13.8,53.95,R.s);

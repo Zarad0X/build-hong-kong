@@ -268,8 +268,29 @@ window.buildSheraton=detail=>{
   const poster=(F,u0,u1,v0,v1,w,W,H,paint,more={})=>{const pic=hk.canvas(W,H,paint),m=new T.Mesh(new T.PlaneGeometry(u1-u0,v1-v0),std("#fff",.6,0,{map:pic,...more}));if(more.emissive)m.material.emissiveMap=pic;const p=F.at((u0+u1)/2,(v0+v1)/2,w);m.position.set(p[0]-OX,p[1],p[2]-OZ);m.rotation.y=F.turn;m.userData.sign=true;m.renderOrder=3;F.g.add(m);return m;};
   const clear={transparent:true,depthWrite:false,alphaTest:.05},lit=(i=.2)=>({emissive:"#ffffff",emissiveIntensity:i});
   const text=(c,t,x,y,size,color,{font=sans,weight=600,wide,italic}={})=>{c.save();c.font=`${italic?"italic ":""}${weight} ${size}px ${font}`;c.textAlign="center";c.textBaseline="middle";c.fillStyle=color;c.translate(x,y);if(wide)c.scale(wide/c.measureText(t).width,1);c.fillText(t,0,0);c.restore();};
-  // Letters that stand off the wall: a dark edge behind a blue face.
-  const SIGN="#2d6fba",raised=(F,u0,u1,v0,v1,W,H,draw,colors=["#5d4a3c",SIGN],w=.36)=>colors.map((k,i)=>poster(F,u0,u1,v0,v1,w+i*.10,W,H,(c,a,b)=>draw(c,a,b,k),{...clear,...(i?lit(.06):{})}));
+  // Solid letters: the drawn lettering is traced along its outline (marching squares), thinned, and cut out of a plate `deep` thick.
+  function outlines(W,H,draw){
+    const pic=hk.canvas(W,H,c=>draw(c,W,H)).image,data=pic?.getContext?.("2d")?.getImageData?.(0,0,W,H)?.data;if(!data||data.length<W*H*4)return [];
+    const v=(x,y)=>x<0||y<0||x>=W||y>=H?0:data[(y*W+x)*4+3],next=new Map(),at=new Map(),cut=(a,b)=>(127.5-a)/(b-a);
+    const go=[,"LB","BR","LR","RT","RTLB","BT","LT","TL","TB","TLBR","TR","RL","RB","BL"];
+    for(let y=-1;y<H;y++)for(let x=-1;x<W;x++){const a=v(x,y),b=v(x+1,y),c=v(x+1,y+1),d=v(x,y+1),k=(a>127)*8+(b>127)*4+(c>127)*2+(d>127);if(!k||k===15)continue;
+      const e={T:["h"+x+","+y,()=>[x+cut(a,b),y]],B:["h"+x+","+(y+1),()=>[x+cut(d,c),y+1]],L:["v"+x+","+y,()=>[x,y+cut(a,d)]],R:["v"+(x+1)+","+y,()=>[x+1,y+cut(b,c)]]};
+      for(let i=0;i<go[k].length;i+=2){const [p,P_]=e[go[k][i]],[q]=e[go[k][i+1]];next.set(p,q);at.set(p,P_());}}
+    const thin=(p,tol=.45)=>{if(p.length<3)return p;const a=p[0],b=p.at(-1),l=Math.hypot(b[0]-a[0],b[1]-a[1]);let far_=0,k=0;p.forEach((q,i)=>{const d=l<1e-6?Math.hypot(q[0]-a[0],q[1]-a[1]):Math.abs((b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]))/l;if(d>far_){far_=d;k=i;}});return far_<=tol?[a,b]:[...thin(p.slice(0,k+1),tol).slice(0,-1),...thin(p.slice(k),tol)];};
+    const loops=[];while(next.size){const s=next.keys().next().value,l=[];let k=s;while(next.has(k)){l.push(at.get(k));const n=next.get(k);next.delete(k);k=n;}
+      const p=thin([...l,l[0]]).slice(0,-1),area=p.reduce((t,q,i)=>{const r=p[(i+1)%p.length];return t+q[0]*r[1]-r[0]*q[1];},0)/2;if(p.length>2&&Math.abs(area)>3)loops.push({p,area});}
+    return loops;
+  }
+  function solid_(F,u0,u1,v0,v1,w,deep,W,H,draw,front,edge,more={}){
+    if(far)return null;const loops=outlines(W,H,draw);if(!loops.length)return null;
+    const kx=(u1-u0)/W,ky=(v1-v0)/H,V=([x,y])=>new T.Vector2((x+.5-W/2)*kx,(H/2-y-.5)*ky),inside=(q,p)=>{let z=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if((p[i][1]>q[1])!==(p[j][1]>q[1])&&q[0]<(p[j][0]-p[i][0])*(q[1]-p[i][1])/(p[j][1]-p[i][1])+p[i][0])z=!z;return z;};
+    const outer=loops.filter(l=>l.area>0).sort((a,b)=>a.area-b.area),shapes=outer.map(l=>new T.Shape(l.p.map(V)));
+    for(const h of loops.filter(l=>l.area<0)){const i=outer.findIndex(o=>o.area>-h.area&&inside(h.p[0],o.p));if(i>=0)shapes[i].holes.push(new T.Path(h.p.map(V)));}
+    const g=new T.ExtrudeGeometry(shapes,{depth:deep,bevelEnabled:false}),m=new T.Mesh(g,[std(front,.42,.05,more),std(edge,.6,.1)]),p=F.at((u0+u1)/2,(v0+v1)/2,w);
+    m.position.set(p[0]-OX,p[1],p[2]-OZ);m.rotation.y=F.turn;m.castShadow=m.receiveShadow=true;m.userData.sign=true;F.g.add(m);return {material:m.material[0]};
+  }
+  // Letters that stand off the wall: solid near by; far away a dark edge behind a blue face.
+  const SIGN="#2d6fba",raised=(F,u0,u1,v0,v1,W,H,draw,colors=["#5d4a3c",SIGN],w=.36,deep=.14)=>{const one=solid_(F,u0,u1,v0,v1,w,deep,W,H,(c,a,b)=>draw(c,a,b,"#fff"),colors.at(-1),colors[0]);return one?[one,one]:colors.map((k,i)=>poster(F,u0,u1,v0,v1,w+i*.10,W,H,(c,a,b)=>draw(c,a,b,k),{...clear,...(i?lit(.06):{})}));};
   const blueSigns=[];
   {
     const {w,s,n}=WALL,ring=(c,W,H,k)=>{c.strokeStyle=k;c.lineWidth=W*.10;c.beginPath();c.arc(W/2,H/2,W*.44,0,7);c.stroke();};
@@ -279,7 +300,7 @@ window.buildSheraton=detail=>{
       ...raised(s,2.2,5.3,7.5,13.5,264,512,(c,W,H,k)=>{text(c,"崇",W/2,H*.25,W*.92,k,{font:hei});text(c,"光",W/2,H*.75,W*.92,k,{font:hei});}).slice(1),
       ...raised(n,NX(9.3),NX(3.7),12.55,14.85,640,263,(c,W,H,k)=>text(c,"SOGO",W/2,H*.53,H*1.02,k,{font:serif,weight:700,wide:W*.98})).slice(1));
     // steel letters on the roof edge and the rope ring on the lifts' hood. The operator's S inside the ring is left out.
-    const S=plan(roof,2.7,70.9,98.5,70.9);for(const [d,k] of far?[[-.2,"#55575b"]]:[[-.36,"#3f4144"],[-.30,"#3f4144"],[-.24,"#46484b"],[-.18,"#5d5f63"]])poster(S,5.5,19.2,57.2,59.0,d,1024,134,(c,W,H)=>text(c,"SHERATON",W/2,H*.54,H*1.22,k,{weight:500,wide:W*.985}),{...clear,side:T.DoubleSide});
+    const S=plan(roof,2.7,70.9,98.5,70.9);if(!solid_(S,5.5,19.2,57.2,59.0,-.36,.20,1024,134,(c,W,H)=>text(c,"SHERATON",W/2,H*.54,H*1.22,"#fff",{weight:500,wide:W*.98}),"#5d5f63","#3f4144"))for(const [d,k] of far?[[-.2,"#55575b"]]:[[-.36,"#3f4144"],[-.30,"#3f4144"],[-.24,"#46484b"],[-.18,"#5d5f63"]])poster(S,5.5,19.2,57.2,59.0,d,1024,134,(c,W,H)=>text(c,"SHERATON",W/2,H*.54,H*1.22,k,{weight:500,wide:W*.985}),{...clear,side:T.DoubleSide});
     const rope=(c,W,H)=>{c.translate(W/2,H/2);c.strokeStyle="#3a352e";c.lineWidth=W*.034;for(const r of [.47,.31]){c.beginPath();c.arc(0,0,W*r,0,7);c.stroke();}c.lineWidth=W*.046;for(let i=0;i<34;i++){c.save();c.rotate(i*Math.PI/17);c.beginPath();c.moveTo(-W*.028,-W*.345);c.lineTo(W*.028,-W*.455);c.stroke();c.restore();}};
     poster(plan(tower,2.7,NZ,2.7,70.9),3.95,7.15,54.95,58.15,1.58,far?128:512,far?128:512,rope,clear);
     const H=plan(roof,7.5,68,95,68);M.hoard=poster(H,.05,H.L-.05,57.75,69.65,.03,far?1024:2048,far?139:279,(c,W,h)=>{const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,"#bdb4d8");g.addColorStop(.5,"#b2a9d2");g.addColorStop(1,"#aaa0cc");c.fillStyle=g;c.fillRect(0,0,W,h);
@@ -287,7 +308,7 @@ window.buildSheraton=detail=>{
       c.fillStyle="#2c2a4e";const q=hk.rng(12),x0=h*1.95,l=W-h*2.4;for(let i=0;i<6;i++)c.fillRect(x0+i*l/6,h*.20,l/6-h*.16,h*.34);for(let x=x0;x<x0+l-h*.2;){const a=h*(.3+.6*q());c.fillRect(x,h*.66,Math.min(a,x0+l-x),h*.12);x+=a+h*.12;}},lit(.10)).material;
   }
 
-  const K={T,hk,far,root,std,face,block,deck,slabTop,rod,line,plan,range,M,clad,rooms,lived,over,metal,view,P,HS,Y0,TOP,HEAD,D,RY,CT,NM,WM,SM,MB,NX,NE,SX,NZ,R,WALL,HOLES,FINS,pierX,OX,OZ,tower,podium,corner,hotel,shops,roof,garden,ground,poster,clear,lit,text,raised,sans,hei,serif,blueSigns,canopy,studio:!detail};
+  const K={T,hk,far,root,std,face,block,deck,slabTop,rod,line,plan,range,M,clad,rooms,lived,over,metal,view,P,HS,Y0,TOP,HEAD,D,RY,CT,NM,WM,SM,MB,NX,NE,SX,NZ,R,WALL,HOLES,FINS,pierX,OX,OZ,tower,podium,corner,hotel,shops,roof,garden,ground,poster,clear,lit,text,solid:solid_,raised,sans,hei,serif,blueSigns,canopy,studio:!detail};
   // Planting on the terrace over Nathan Road (2023-01-11): five small trees and clumps along the edge.
   const green=window.HK_PROPS.grove({group:garden,seed:"sheraton"},far?"map":undefined),gx=x=>x-OX,gz=z=>z-OZ;
   for(const [z,x,high,wide] of [[29,2.3,3.6,3.8],[37.5,2.4,2.6,2.8],[45,2.3,3.9,4],[51,2.4,4.8,4.6],[55,2.6,5.2,4.4]])green.tree(gx(x),15.6,gz(z),high,{kind:"slender",spread:wide,tint:[.80,.76,.60],seed:Math.round(z)});

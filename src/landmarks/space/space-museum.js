@@ -121,6 +121,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     soffit:metreMaterial(0xc7aa98,tiles,.86,3.52,2.15,.010),
     brick:metreMaterial(0xffe2da,redBrick,.91,3.56,2.29,.024),
     apron:metreMaterial(0xf3ebd6,apronFinish,.89,3.49,3.51,.019),
+    court:metreMaterial(0xb9978b,redBrick,.91,3.56,2.29,.024),
     setts:metreMaterial(0xffffff,settFinish,.9,2,2,.02),
     concrete:metreMaterial(0xe7e2d9,concreteFinish,.88,4.16,4.05,.018),
     dark:metreMaterial(0xada9a0,darkFinish,.89,1.84,2.21,.013),
@@ -476,7 +477,9 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   const site=[[ -45.25,-4.98],[-10.89,-27.81],[2.46,-28.53],[34.86,-27.03],
     [45.29,-12.72],[45.88,27.0],[29.64,38.75],[.61,38.79],[-4.93,33.45],[-5.01,21.15],
     [-23.25,21.27],[-45.02,21.41]];
-  paved(plaza,m.setts,site,.075,.19);
+  // Red-brown brick before the entrance and west of it (2021-07-22), setts on the side of the dome.
+  paved(plaza,m.court,[...site.slice(0,3),[6,-28.37],[6,38.78],...site.slice(7)],.075,.19);
+  paved(plaza,m.setts,[[6,-28.37],...site.slice(3,7),[6,38.78]],.075,.19);
   const redCourt=[[-18.36,-22.55],[-7.25,-23.3],[-5.54,-17.96],[-4.76,-4.82],
     [-19.77,-5.04],[-30.18,-5.33],[-30.16,-13.82],[-22.32,-13.72],[-19.7,-17.55]];
   paved(plaza,m.brick,redCourt,.144,.038);
@@ -559,7 +562,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   for(const [x,z,h,spread,kind] of [[-40.82,-10.27,8.7,9.5,"camphor"],[-35.50,-15.09,6.80,6.6,"camphor"],[-27.49,-17.58,5.03,5.2,"camphor"],[42.63,19.26,5.94,4.4,"acacia"]])
     grove.tree(x,.32,z,h,{kind,spread,seed:Math.round(x+z)&7});
   grove.plant("space_museum_grove");
-  for(const [x,z,d] of [[14.2,-27.51,1],[25.7,-27.02,1],[-11.2,-27.8,1],[44.95,0,0],[45.18,19.28,0]]){
+  for(const [x,z,d] of [[44.95,0,0],[45.18,19.28,0]]){
     const h=4.45;
     cylinder(plaza,m.gunmetal,x,.43,z,.12,.85);
     beam(plaza,m.gunmetal,v(x,.0,z),v(x,h,z),.055);
@@ -576,17 +579,6 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     const x=6+i*3.8;
     box(plaza,m.slate,x,.10,-26.96,.457,.043,.365);
     for(let j=0;j<7;j++) box(plaza,m.gunmetal,x+(j-3)*.053,.125,-26.96,.018,.025,.304);
-  }
-  const curb=[[-43.7,-11.0],[-18.8,-27],[-10.7,-29.2],[34.79,-28.95],[39.5,-24.03]];
-  for(let i=1;i<curb.length;i++){
-    const [x,z]=curb[i-1],[xx,zz]=curb[i];
-    beam(plaza,m.concrete,v(x,.11,z),v(xx,.11,zz),.268,.189,cube);
-    for(const h of [.55,1.13])beam(plaza,m.steel,v(x,h,z),v(xx,h,zz),.025,.052,cube);
-    const n=Math.ceil(Math.hypot(xx-x,zz-z)/2.10);
-    for(let j=0;j<=n;j++){
-      const a=v(lerp(x,xx,j/n),.125,lerp(z,zz,j/n));
-      beam(plaza,m.gunmetal,a,a.clone().add(v(0,1.05,0)),.042);
-    }
   }
   const softRoad=texture(512,128,(ctx,w,h)=>{
     const image=ctx.createImageData(w,h),D=image.data;

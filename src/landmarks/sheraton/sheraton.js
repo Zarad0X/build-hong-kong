@@ -100,11 +100,11 @@ window.buildSheraton=detail=>{
     slats:clad.metal(std("#3a3a3c",.6,.3),{sky:"#55585a",town:"#29292b",ribs:{pitch:190,width:80,depth:90,run:"across",behind:.12},matte:.5,vary:.02,roofs:40,uv:true}),
     // Expanded metal on the two corners: slanting strands that catch the light over a dark gap; by night lamps behind it glow gold.
     mesh:over(clad.metal(std("#aeaba3",.55,.3),{sky:"#dfdacf",town:"#beb8ac",panel:[1.05,3.2],joint:0,matte:.6,vary:.03,roofs:40,uv:true}),"mesh",`
-      vec2 q=vUv/vec2(.115,.105);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float px=max(fwidth(vUv.x),fwidth(vUv.y)),e=f.x*.9+f.y,w=clamp(px*7.,.03,.9);
+      vec2 q=vUv/vec2(.105,.075);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float px=max(fwidth(vUv.x),fwidth(vUv.y)),e=f.x*.9+f.y,w=clamp(px*7.,.03,.9);
       float hole=(1.-smoothstep(.30-w*.4,.30+w,e))*(1.-.45*smoothstep(.03,.10,px)),lip=smoothstep(.25,.5,fract(q.y))*(1.-smoothstep(.03,.12,px));
       // the sheets are bent in upright waves; close by one looks through the gaps at the frame and the stone behind
       float wv=vUv.x/.525,s_=.5+.5*sin(wv*3.1416),ed_=1.-smoothstep(.012,.035+px,abs(fract(wv)-.5));if(px<.020&&hole>.50&&cDay>.5)discard;
-      outgoingLight*=(1.-.50*hole)*(.95+.24*lip)*(.90+.16*s_)*(1.+.40*ed_)*(1.-.22*(1.-smoothstep(.02,.05+px,abs(fract(vUv.y/1.6+.5)-.5)*1.6)));float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.64,.17)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
+      outgoingLight*=(1.-.50*hole)*(.95+.24*lip)*(.90+.16*s_)*(1.+.40*ed_)*(1.+.32*(1.-smoothstep(.012,.035+px,abs(fract(vUv.y/1.6+.5)-.5)*1.6)));float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.64,.17)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
     shop:std(far?"#8e7c5c":"#d8bf90",.7,0,{emissive:"#c79a5a",emissiveIntensity:far?.28:.12}),pale:std("#dfe3e4",.6,0,{emissive:"#ffffff",emissiveIntensity:.10}),blue:std("#1c3a94",.5,0,{emissive:"#1c3a94",emissiveIntensity:.15}),
     fascia:std("#171717",.45,.2),band:metal("#6b6962"),canopy:clad.glass(std("#6c7a70",.15,.05,{transparent:true,opacity:.72,side:T.DoubleSide,depthWrite:false}),{...view,mirror:.25,pane:[.9425,3],joint:far?30:14,line:"#58655c"}),
     arm:metal("#85847b"),deck:std("#a19c91",.95),coat:std("#c9c8c2",.9),pave:std("#c3b9a4",.9),grey:std("#8c8f8c",.85),plant:std("#b9bbb6",.75,.1),lawn:std("#56683c",.95),water:std("#43aedb",.08,.05),deep:std("#2487c6",.08,.05),concrete:std("#a49d92",.92),party:std("#d8cfc6",.88)

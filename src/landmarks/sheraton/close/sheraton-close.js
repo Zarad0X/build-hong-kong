@@ -86,7 +86,7 @@ window.SheratonClose=k=>{
     row(w,[...FINS.w,WM+.4,SM-.7],WM+.6,SM);row(s,[pierX(1),...FINS.s],7.6,s.L);row(n,[20.6,28.2,35.7,47,NM+.6].map(NX),0,NX(NM));row(e,[4.6,15.9],0,e.L);
     const wl=(F,u)=>{const p=F.at(u,3.15,.13);WALLS.push([p[0],p[1],p[2],F.turn]);};
     for(const u of [11,17.85,28.5,36.2,43.7,51.2,62.9])wl(w,u);for(const u of [7.4,14.7,22.4,30,37.5,48.8,56.4,64,71.5,79.1,86.6,94])wl(s,u);for(const x of [13.2,20.6,28.2,35.7,46.4])wl(n,NX(x));
-    const flood=(F,u0,u1)=>{for(let u=u0+1.9;u<u1-1;u+=3.77){const p=F.at(u,5.5,1.3);FLOODS.push([p[0],p[1],p[2],F.turn]);}};flood(w,11.3,36.6);flood(w,43.4,w.L);flood(s,0,86.3);flood(n,NX(50),NX(13.3));
+    const flood=(F,u0,u1)=>{for(let u=u0+1.9;u<u1-1;u+=5.655){const p=F.at(u,5.72,1.75);FLOODS.push([p[0],p[1],p[2],F.turn]);}};flood(w,11.3,36.6);flood(w,43.4,w.L);flood(s,0,86.3);flood(n,NX(50),NX(13.3));
     // a thin rail along the edge of the terrace
     C.under=[];
     for(const [F,a,b] of [[w,.2,w.L-.3],[s,0,3.5]]){for(const y of [16.75,16.4])F.rod(M.dim,[[a,y,-.35],[b,y,-.35]],.022);for(let u=a;u<b;u+=1.88)F.rod(M.dim,[[u,16,-.35],[u,16.75,-.35]],.02);}
@@ -435,7 +435,7 @@ window.SheratonClose=k=>{
 
   // ---- all the small parts at once
   inst(podium,"lamps",parts([[-.06,.06,-.14,.14,-.08,.06]]),std("#a19888",.7,.1),LAMPS);{const w=parts([[-.12,.12,-.17,.17,-.13,.10],[-.03,.03,-.05,.05,-.16,-.12]]),p=w.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>0)p.setZ(i,p.getY(i)>0?.12:.02);w.computeVertexNormals();inst(podium,"walllamps",w,metal("#7c7c79"),WALLS);}      // small grey lamps that slope back to the wall
-  inst(podium,"floods",parts([[-.21,.21,-.07,.07,-.09,.09],[-.02,.02,-.3,-.05,-.02,.02]]),metal("#b3ab9d"),FLOODS);
+  inst(podium,"floods",parts([[-.24,.24,-.07,.09,-.11,.11],[-.16,.16,-.13,-.07,-.07,.07],[-.02,.02,-.24,-.12,-.02,.02]]),std("#d9d7cf",.5),FLOODS);
   // goods: a flap bag, a soft tote with long handles, a round-topped bowling bag, a rucksack
   const bent=(boxes,f)=>{const g=parts(boxes),p=g.attributes.position;for(let i=0;i<p.count;i++){const [x,y,z]=f(p.getX(i),p.getY(i),p.getZ(i));p.setXYZ(i,x,y,z);}g.computeVertexNormals();return g;};
   const goods=[parts([[-.17,.17,0,.22,-.06,.06],[-.10,-.085,.22,.36,-.01,.01],[.085,.10,.22,.36,-.01,.01],[-.10,.10,.35,.365,-.01,.01],[-.03,.03,.14,.17,.06,.068]]),

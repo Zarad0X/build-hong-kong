@@ -186,6 +186,17 @@ const pages={
     k.finish();const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.99,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(4.2,0,5);scene.add(man);shadows(man);
     fitShadow(key,new T.Box3(new T.Vector3(-18,0,-17),new T.Vector3(18,9,9)));
     const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Escalators between two floors, with the upper floor cut open as their plan says. A figure of 1.7 m stands below.
+  escalator:(options,eye,look,fov=50)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),s=P.street({hk}),o=${JSON.stringify(options)},p=P.escalator.plan(o),e=P.escalator({hk,...o});scene.add(e);
+    const slab=(x0,x1,z0,z1,y,m)=>{const b=new T.Mesh(new T.BoxGeometry(x1-x0,.3,z1-z0),m);b.position.set((x0+x1)/2,y-.15,(z0+z1)/2);b.castShadow=b.receiveShadow=true;scene.add(b);};
+    const stone=s.paving(0x9b9790,[.6,.6],0),[from]=p.opening(.3),w=p.width/2,far=p.end+7;
+    // The lower floor stops at the plates and is open over the pit; the upper one begins behind its plates.
+    for(const [y,x0,x1,a,b] of [[0,-8,far,p.start,p.breaks[0]+1],[p.rise,from-1,far,from-1,p.end]]){slab(x0,a,-w-5,w+5,y,stone);slab(b,x1,-w-5,w+5,y,stone);slab(a,b,-w-5,-w-.02,y,stone);slab(a,b,w+.02,w+5,y,stone);}
+    const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-.4,0,w+1.3);man.castShadow=true;scene.add(man);
+    fitShadow(key,new T.Box3().setFromObject(e));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // Ground that dissolves into the map: a road round a corner, and a brick apron all round a building.
   fade:`(()=>{${renderer}
     const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
@@ -413,12 +424,16 @@ async function gallery(){
       ["minibus-front",pages.minibus([[{seed:3,roof:"red"},0,0]],"9.2,1.6,5.2","0,1.3,0",36)],["minibus-side",pages.minibus([[{seed:4,roof:"green",route:"22",to:["薄扶林花園","PFL GARDEN"]},0,0]],"6.5,1.8,-7.5","0,1.3,0",42)],["minibus-rear",pages.minibus([[{seed:5,roof:"green"},0,0]],"-7.6,1.9,-5","0,1.3,0",38)],
       ["minibus-far",pages.minibus([[{seed:1,roof:"red",detail:"map"},0,0],[{seed:2,roof:"green",detail:"map"},0,3.6,3.14]],"11,4,13","0,1.1,1.8",34)],["minibus-grid",pages.minibusGrid()],["minibus-grid-map",pages.minibusGrid("map")],
       ["ferry-lamma",pages.ferry([[{model:"lamma",name:["SEA STAR","海鈴"],dirt:.5},0,0]],"34,5.5,17","5,3.2,0",36)],["ferry-bay",pages.ferry([[{model:"bay",name:"DiscoveryBay 3",dirt:.4},0,0]],"24,5,36","1,4,0",42)],["ferry-swift",pages.ferry([[{model:"swift",dirt:.4},0,0]],"17,5,-38","-1,3.4,0",38)],
+      ["ferry-jet-side",pages.ferry([[{model:"jet",hull:"red",dirt:.4},0,0]],"14,7,95","0,4.6,0",19)],["ferry-jet-bow",pages.ferry([[{model:"jet",hull:"blue",dirt:.4},0,0]],"52,10,30","6,3.6,0",30)],["ferry-jet-stern",pages.ferry([[{model:"jet",hull:"white",dirt:.4},0,0],[{model:"jet",hull:"red",dirt:.4},0,20]],"-50,13,50","-4,3,9",32)],["ferry-jet-far",pages.ferry([[{model:"jet",hull:"red",detail:"map"},0,0],[{model:"jet",hull:"blue",detail:"map"},0,18]],"50,16,75","2,3,8",27)],
       ["ferry-triple",pages.ferry([[{model:"triple",name:["XIN FEI","新飛"],dirt:.5},0,0]],"34,7,92","0,7,0",36)],["ferry-triple-bow",pages.ferry([[{model:"triple",name:["XIN FEI","新飛"],dirt:.5},0,0]],"58,5,22","18,7,0",42)],["ferry-stern",pages.ferry([[{model:"lamma"},0,0],[{model:"bay"},-2,16],[{model:"swift"},0,-14]],"-42,12,22","0,2,0",36)],["ferry-far",pages.ferry([[{model:"lamma",detail:"map"},0,0],[{model:"bay",detail:"map"},0,16],[{model:"swift",detail:"map"},0,-14],[{model:"triple",detail:"map"},0,-36]],"70,30,70","0,3,-6",36)],
       ["tram-front",pages.tram([[{seed:3,number:25,to:["跑馬地","Happy Valley"],wrap:null},0,0]],"25.4,1.92,12.3","3.95,2.56,1.57",13.9)],["tram-left",pages.tram([[{seed:4,number:157,to:["筲箕灣","Shau Kei Wan"],wrap:"#45214a"},0,0]],"10,2.1,-11.5","0,2.4,0",36)],["tram-rear",pages.tram([[{seed:6,number:41,to:["堅尼地城","Kennedy Town"],wrap:["#93b4ca","#dda513"]},0,0]],"-11.6,3,9","0,2.4,0",36)],
       ["tram-near",pages.tram([[{seed:3,number:25,wrap:null},0,0]],"7.6,1.7,2.4","3.6,1.6,.2",52)],["tram-truck",pages.tram([[{seed:3,number:25,wrap:null},0,0]],"2.4,1.3,5","0,.9,0",44)],["tram-far",pages.tram([[{seed:1,wrap:null,detail:"map"},0,0],[{seed:2,wrap:"#a81526",detail:"map"},0,4.4,3.14]],"16,6,18","0,2.2,2.2",32)],["tram-grid",pages.tramGrid()],["tram-grid-map",pages.tramGrid("map")],
       ["rooms-home",pages.rooms("home","5,6,15","0,7.5,0",48)],["rooms-home-near",pages.rooms("home","-1.2,1.7,3.4",".2,2.2,0",50)],["rooms-home-night",pages.rooms("home","5,6,15","0,7.5,0",48,1)],["rooms-hotel",pages.rooms("hotel","-6,5,15","0,6,0",46)],
       ["rooms-office",pages.rooms("office","9,5,17","0,8,0",50)],["rooms-shop",pages.rooms("shop","-3,1.7,7","1,1.7,0",56)],["rooms-hall",pages.rooms("hall","-2.4,1.7,6","0,1.7,0",56)],["rooms-far",pages.rooms("home","60,20,110","0,8,0",16)],
       ["ground-fade",pages.fade],["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
+      ["escalator-side",pages.escalator({rise:5,directions:"up"},"4.5,3.2,13","5.6,2.6,0",50)],["escalator-below",pages.escalator({rise:5,directions:"up"},"9.6,1.4,5.4","6.4,2.6,0",70)],
+      ["escalator-foot",pages.escalator({rise:5,flights:2,directions:["up","down"],light:"skirt",border:false,steps:"#3a3b3d",panel:"#77706a"},"-3.6,1.65,2.2","2.5,1.5,0",56)],["escalator-top",pages.escalator({rise:5,flights:2,directions:["down","up"]},"13.6,6.65,.9","9.4,4.6,.9",60)],
+      ["escalator-steps",pages.escalator({rise:12,light:"handrail"},"1.9,1.75,.1","5.4,2.6,0",62)],["escalator-panel",pages.escalator({rise:5,flights:2,balustrade:"panel"},"-4.2,2.3,3.4","2.5,1.4,0",50)],["escalator-panel-top",pages.escalator({rise:5,flights:2,balustrade:"panel"},"15,6.7,3","11.2,5.4,.4",50)],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){

@@ -213,6 +213,55 @@
   ]
  },
  {
+  "piece": "上環（摩利臣街至西營盤東）",
+  "id": "sheung-wan",
+  "kind": "district",
+  "date": "2026-12-28",
+  "minutes": 103,
+  "tokens": 947000,
+  "likeness": 3.0,
+  "reviews": [
+   {
+    "severe": 8,
+    "moderate": 11,
+    "minor": 1,
+    "tokens": 112000,
+    "minutes": 2.8
+   },
+   {
+    "severe": 1,
+    "moderate": 3,
+    "minor": 2,
+    "tokens": 163000,
+    "minutes": 2.6
+   }
+  ],
+  "causes": {
+   "misread": 17,
+   "craft": 4,
+   "colour": 3,
+   "missing": 2
+  },
+  "lessons": [
+   {
+    "fault": "新的天橋和另一片已有的同一條橋疊在一起",
+    "now": "一條橋只屬於一片；重做時由原來那片刪去，兩片的重疊以 streets.js 排在前面的為準"
+   },
+   {
+    "fault": "天橋停在馬路上空，因為對面的地標還未有",
+    "now": "studio/districts/<id>-walkways.json 的 joins 寫明哪一端接地標；沒有接到地方的橋頭由 tools/walkways.mjs 列出"
+   },
+   {
+    "fault": "有外飄、削角、拱窗的樓做成平牆方窗",
+    "now": "blocks.js 的 round、cut、bays、fins、ledges、piers 由 facts.json 填；填不填仍要看照片"
+   },
+   {
+    "fault": "懷疑模型有黑板，其實是機位站在對面的簷篷下",
+    "now": "程式攔不住：先走開兩步再看一次，才判斷是模型還是機位"
+   }
+  ]
+ },
+ {
   "piece": "文咸東街兩個立面（利文商業大廈、115–117 號）",
   "kind": "district",
   "date": "2026-12-27",
@@ -257,6 +306,412 @@
    {
     "fault": "改過的馬路線只存在製作者電腦的地圖副本裏",
     "now": "量過的線寫進機位檔的 lines，tools/ground.mjs 由原地圖重新生成"
+   }
+  ]
+ },
+ {
+  "piece": "金鐘（遮打花園至軍器廠街）",
+  "id": "admiralty",
+  "kind": "district",
+  "date": "2026-12-28",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 2.9,
+  "reviews": [
+   {
+    "severe": 9,
+    "moderate": 11,
+    "minor": 0
+   },
+   {
+    "severe": 2,
+    "moderate": 4,
+    "minor": 0
+   }
+  ],
+  "causes": {
+   "misread": 12,
+   "craft": 5,
+   "colour": 3
+  },
+  "lessons": [
+   {
+    "fault": "天橋走到盡頭是一幅沒有門的牆，或者在半空斷掉",
+    "now": "tools/walkways.mjs 只列出沒有接到任何地方的橋頭；接到樓的門口攔不住，要用 street --look 沿每條橋走到底"
+   },
+   {
+    "fault": "有自己形狀的樓（香港會所、駐軍大廈、消防局）當成普通街區樓，用了通用橫窗",
+    "now": "特徵表把它們各寫一行 ★；測試要求每行 ★ 有一個和它的照片對照的機位"
+   },
+   {
+    "fault": "電車路畫成灰色方磚",
+    "now": "tools/ground.mjs 讀取地圖的 railway=tram，surface.js 畫路軌"
+   },
+   {
+    "fault": "海岸線在範圍西邊以內就完結，西端的地面變成海，像藍色反光",
+    "now": "tools/streets.test.mjs 檢查岸線橫過整個範圍"
+   },
+   {
+    "fault": "六個機位只憑估計，和照片錯開，看不出樓的對錯",
+    "now": "機位由照片上四至七個已知角點解出；差多少寫在筆記，沒有程式檢查"
+   },
+   {
+    "fault": "燈柱穿過行人天橋的橋面",
+    "now": "fronts.js 的 street.mast() 替每支高柱找一處頭上沒有橋的位置"
+   },
+   {
+    "fault": "一個機位站在樓裏面，畫面被一面牆擋住",
+    "now": "npm run street 拒絕站在樓內的機位；站在地標自己的橋內仍攔不住，要看畫面"
+   }
+  ]
+ },
+ {
+  "piece": "信德中心",
+  "id": "shun-tak",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": 107,
+  "tokens": 307000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 1,
+    "moderate": 14,
+    "minor": 6,
+    "tokens": 190000
+   },
+   {
+    "severe": 0,
+    "moderate": null,
+    "minor": null,
+    "tokens": 281000
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 10,
+    "tokens": 315000
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "正門扶手電梯是兩條光身斜板，頂端碰着天花",
+    "now": "HK_PROPS.escalator：長度由升高和角度算出，附淨空和樓板開口"
+   }
+  ]
+ },
+ {
+  "piece": "遠東金融中心",
+  "id": "far-east-finance",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": 78,
+  "tokens": 692000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 1,
+    "moderate": 12,
+    "minor": 4,
+    "tokens": 141000
+   },
+   {
+    "severe": 1,
+    "moderate": null,
+    "minor": null,
+    "tokens": 185000
+   },
+   {
+    "severe": 0,
+    "moderate": null,
+    "minor": null,
+    "tokens": 209000
+   },
+   {
+    "severe": 0,
+    "moderate": null,
+    "minor": null,
+    "tokens": 240000
+   },
+   {
+    "severe": 0,
+    "moderate": null,
+    "minor": null,
+    "tokens": 273000
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 5,
+    "tokens": 300000
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "東北轉角的地面層和照片不同年份：舖面、紅帶和字都錯",
+    "now": "match 每張照片標日期；同一轉角混用年份仍要複核者看"
+   },
+   {
+    "fault": "德立街加建的平台只做了柱，樑和平台懸空",
+    "now": "site 查懸空的部件；從對面行人路抬頭看由複核者做"
+   }
+  ]
+ },
+ {
+  "piece": "美國銀行中心",
+  "id": "boa-tower",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": 66,
+  "tokens": 465000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 1,
+    "moderate": 7,
+    "minor": 10,
+    "tokens": 166000
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": null,
+    "tokens": 242000
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 8,
+    "tokens": 266000
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "正門門廊和大堂是平塗的牆，走近即是死路",
+    "now": "製作手冊「入口和大堂先做」；像不像照片沒有程式可查，由複核者走進去看"
+   }
+  ]
+ },
+ {
+  "piece": "中遠大廈與新紀元廣場",
+  "id": "cosco-tower",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": 138,
+  "tokens": 1502000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 5,
+    "moderate": 13,
+    "minor": 3,
+    "tokens": 154000
+   },
+   {
+    "severe": 0,
+    "moderate": 7,
+    "minor": 12,
+    "tokens": 218000
+   },
+   {
+    "severe": 0,
+    "moderate": 2,
+    "minor": 10,
+    "tokens": 272000
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": null,
+    "tokens": 304000
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": null,
+    "tokens": 330000
+   },
+   {
+    "severe": 0,
+    "moderate": 4,
+    "minor": null,
+    "tokens": 76000
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 18,
+    "tokens": 125000
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "銅獅、銅魚、水池用球和圓錐代替，不像這一座",
+    "now": "唯一的雕塑列為 ★，草模後第一件做；像不像由複核者看"
+   },
+   {
+    "fault": "街面的錯分六輪才說完：每輪只看上次點名的地方",
+    "now": "tools/match-brief.mjs 自 #157 起要求每輪重看全部；這次任務單仍以點名項為主，第六輪另外要求沿街走一圈才一次說齊"
+   },
+   {
+    "fault": "大堂和門廊又亮又空，沒有石紋",
+    "now": "製作手冊「入口和大堂先做」"
+   },
+   {
+    "fault": "天花高低相接處，柱側出現尖三角暗紋",
+    "now": "HK_PROPS.weather 的天花圖在兩種高度之間混合；這座改用自己的石材，共用部件未改"
+   }
+  ]
+ },
+ {
+  "piece": "無限極廣場",
+  "id": "infinitus-plaza",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": 73,
+  "tokens": 490000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 1,
+    "moderate": 11,
+    "minor": 7,
+    "tokens": 219000
+   },
+   {
+    "severe": 0,
+    "moderate": 2,
+    "minor": 5,
+    "tokens": 275000
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 2,
+    "tokens": 313000
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "牆角石板不相接，由街上看穿整座樓",
+    "now": "site 沿外圍以眼高找看得穿的牆縫"
+   }
+  ]
+ },
+ {
+  "piece": "海富中心",
+  "id": "admiralty-centre",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": 74,
+  "tokens": 458000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 8,
+    "minor": 3,
+    "tokens": 133000
+   },
+   {
+    "severe": 0,
+    "moderate": 2,
+    "minor": 5,
+    "tokens": 198000
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 5,
+    "tokens": 228000
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "大堂西段沒有地板，看到天空",
+    "now": "site 找有頂沒地板、由街上看得到的地方"
+   },
+   {
+    "fault": "通上天橋的有蓋扶手電梯沒有做",
+    "now": "HK_PROPS.escalator；街區和地標之間誰做，由街區的 gaps 寫明"
+   }
+  ]
+ },
+ {
+  "piece": "西港城（重做）",
+  "id": "western",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": 69,
+  "tokens": 597000,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 18,
+    "minor": 5,
+    "tokens": 187000
+   },
+   {
+    "severe": 0,
+    "moderate": 3,
+    "minor": 13,
+    "tokens": 267000
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 16,
+    "tokens": 303000
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "兩層高的中庭和一樓布廊做成低矮近黑的平頂",
+    "now": "製作手冊「入口和大堂先做」；室內照片先列入特徵表"
+   }
+  ]
+ },
+ {
+  "piece": "上環和金鐘六座樓精修一輪（信德中心、遠東金融中心、美國銀行中心、中遠大廈、無限極廣場、海富中心）",
+  "kind": "landmark",
+  "date": "2026-12-28",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 0,
+    "moderate": 28,
+    "minor": 32
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 10
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 4
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "牆角、路緣石和行人路之間有透出天色的縫，幾輪複核都漏看",
+    "now": "npm run gaps，inspect 也會跑"
+   },
+   {
+    "fault": "拋光石材斜看時，倒影扯成鋸齒",
+    "now": "共用石材已改：越斜倒影越平、越糊"
+   },
+   {
+    "fault": "玻璃裏對街百貨公司的倒影，建模和複核五輪都當成實物石牆",
+    "now": "製作手冊「玻璃上看到的東西，先分清是實物還是倒影」；程式分不出，要反轉照片看"
+   },
+   {
+    "fault": "複核者拿翻新前的照片，把已改的外牆當成錯",
+    "now": "match.json 的 changed 欄會寫進任務單"
    }
   ]
  }

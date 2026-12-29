@@ -1,0 +1,11 @@
+{"bridges":[
+{"name": "東慶里行人天橋", "kind": "tung-hing", "ways": [[[-61.5, -225], [-64, -221], [-66, -213], [-86, -210], [-119, -219], [-128, -184], [-132.1, -167.9]]], "levels": [5.4], "width": 4, "every": 13, "photos": ["https://commons.wikimedia.org/wiki/File:HK_SW_上環_Sheung_Wan_干諾道西_Connaught_Road_West_footbridge_February_2020_SS2_02.jpg", "https://commons.wikimedia.org/wiki/File:HK_SW_上環_Sheung_Wan_干諾道西_Connaught_Road_West_footbridge_February_2020_SS2_03.jpg", "https://commons.wikimedia.org/wiki/File:HK_SW_上環_Sheung_Wan_干諾道西_Connaught_Road_West_footbridge_February_2020_SS2_04.jpg"]},
+{"name": "摩利臣街行人天橋", "joins": [0], "kind": "morrison", "ways": [[[38, -182], [33, -180], [23, -181], [13, -146], [10, -133], [5, -117.5]]], "levels": [5.6], "width": 3.4, "every": 14, "photos": ["https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_干諾道西_Connaught_Road_West_footbridge_stairs_November_2022_Px3.jpg"]},
+{"name": "皇后大道西行人天橋", "kind": "plain", "ways": [155738275], "levels": [5.2], "width": 3.6, "every": 40, "photos": []}],
+"stairs":[
+{"ways": [184798499], "width": 2.2, "style": "tung-hing"},
+{"ways": [184798495], "width": 2.2, "style": "tung-hing"},
+{"ways": [184798497], "width": 2.2, "style": "tung-hing"},
+{"ways": [118676284], "width": 2, "style": "morrison"},
+{"ways": [[[11, -146], [-2.5, -147.6]]], "width": 2, "style": "morrison"},
+{"ways": [513134583], "width": 2, "style": "morrison"}]}

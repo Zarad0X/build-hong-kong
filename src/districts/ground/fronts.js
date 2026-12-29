@@ -104,7 +104,7 @@ window.buildStreetFronts=function(id,eye,shown){
     // A leaning slab between w0 and w1, its face given by four [u, v] corners from the lower left.
     F.slab=(q,w0,w1,o={})=>{const c=q.map(([u,v])=>[Math.max(0,Math.min(L,u)),v]);face(big,c.map(([u,v])=>P(u,v,w1)),N(0,0,1),{dirt,...o,uv:c});for(const [i,j,n] of [[0,3,-1],[1,2,1]])face(big,[P(...c[i],w0),P(...c[i],w1),P(...c[j],w1),P(...c[j],w0)],N(n,0,0),{dirt,...o,light:.75});};
     // A sloping underside or roof from (v0, w0) to (v1, w1), closed at both ends.
-    F.slope=(u0,u1,v0,w0,v1,w1,o={})=>{face(big,[P(u0,v0,w0),P(u1,v0,w0),P(u1,v1,w1),P(u0,v1,w1)],N(0,(w0-w1)/(Math.abs(v1-v0)||1),1),{dirt,...o,uv:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]});for(const [u,n] of [[u0,-1],[u1,1]])face(big,[P(u,v0,w0),P(u,v1,w1),P(u,v1,w0)],N(n,0,0),{dirt,...o,uv:[[w0,v0],[w1,v1],[w0,v1]]});};
+    F.slope=(u0,u1,v0,w0,v1,w1,o={})=>{const to=o.kind==="glass"&&o.dirt<0?veil:big;face(to,[P(u0,v0,w0),P(u1,v0,w0),P(u1,v1,w1),P(u0,v1,w1)],N(0,(w0-w1)/(Math.abs(v1-v0)||1),1),{dirt,...o,uv:[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]});for(const [u,n] of to===veil?[]:[[u0,-1],[u1,1]])face(big,[P(u,v0,w0),P(u,v1,w1),P(u,v1,w0)],N(n,0,0),{dirt,...o,uv:[[w0,v0],[w1,v1],[w0,v1]]});};
     F.pipe=(points,r=.05,o={})=>pipe(points.map(p=>P(...p)),r,o);
     // Air conditioners: "split" is the outdoor half on brackets, "window" sits in the window with its grille out.
     F.ac=(u,v,{type="split",w=0,wide=.82,colour:c=["d9d8d0","cfcdc2","e2e1da","bdb9ac"][Math.floor(rand()*4)],bracket=true,drip=true}={})=>{
@@ -265,6 +265,11 @@ window.buildStreetFronts=function(id,eye,shown){
   // the carriageway. Where each thing went is kept for tools/street.mjs.
   const spot=(kind,side,s,k)=>{if(side!=="odd"&&side!=="even"||!(k>=.3))throw new Error(`${id}: ${kind} at ${s}: a side, and .3 m or more in from the kerb`);const d=(side==="odd"?odd:even)(s,k);stands.push([kind,s,d]);return [s,d];},open={...S};
   for(const kind of ["lamp","post","plate","parking","oneway","name","bin","bollard","cone","crate","trolley","board"])open[kind]=(side,s,k,...o)=>S[kind](...spot(kind,side,s,k),...o);
+  // Where a mast of height h can stand near [x, z] in the area's own metres: it moves along [tx, tz] until no footbridge of the
+  // area is over it. Lamps, tram poles and signs that reach higher than a deck ask here first.
+  const spans=(window.HK_WALKWAYS?.[id]?.bridges??[]).flatMap(b=>b.line.slice(1).map((q,i)=>[b.line[i],q,b.half+.6]));
+  const covered=(x,z,h)=>spans.some(([a,b,r])=>{const vx=b[0]-a[0],vz=b[2]-a[2],t=Math.min(1,Math.max(0,((x-a[0])*vx+(z-a[2])*vz)/(vx*vx+vz*vz||1)));return a[1]+(b[1]-a[1])*t<h+1&&Math.hypot(x-a[0]-vx*t,z-a[2]-vz*t)<r;});
+  open.mast=([x,z],[tx,tz],h)=>{for(let k=0;k<40;k++)for(const s of k?[k*.5,-k*.5]:[0])if(!covered(x+tx*s,z+tz*s,h))return [x+tx*s,z+tz*s];throw new Error(`${id}: no place free of footbridges for a mast near ${x}, ${z}`);};
   open.rail=(side,points,...o)=>S.rail(points.map(([s,k])=>spot("rail",side,s,k)),...o);
   make({front,street:open,odd,even,mid,letter,rand,pipe});
 
@@ -299,7 +304,7 @@ window.buildStreetFronts=function(id,eye,shown){
           float clear=step(vInfo.z,-.5);vec3 r=normalize(refl+vec3(h1(vec2(floor(seed*99.),1.))-.5,0.,h1(vec2(floor(seed*99.),2.))-.5)*.06);
           float who=h1(vec2(floor(seed*991.),4.));vec3 room=c*(.5+1.1*who)*mix(1.,.45,smoothstep(.2,1.4,p.y));room+=vec3(.42,.34,.20)*step(.94,who)*.22;
           rough=.1;hkGloss=1.;if(clear>.5){ // a shop window: seen through, so only the reflection is drawn
-            hkAlpha=clamp(.13+.75*fres+.08*n1(p*2.),0.,.9);return around(r);}
+            float pane=step(vInfo.z,-1.5);hkAlpha=clamp(.13+.27*pane+.75*fres+.08*n1(p*2.),0.,.9);return mix(around(r),c*(.7+.5*lit),pane*.45);}
           return mix(room,around(r),clamp(.20+.8*fres,0.,.85))*(.55+.45*lit)*(1.-.2*n3(p*3.));}
         else if(k<6.5){float d=length(p),t=atan(p.y,p.x);if(d>1.)discard;float a=fwidth(d);float ring=line(d*8.,.16,a*8.),blade=.35+.3*smoothstep(-.2,.6,sin(t*3.+d*2.4));c=mix(vec3(.035)*blade*2.,c*.75,max(ring,step(d,.17)));c=mix(c,vTint*.8,smoothstep(.92,.95,d));c*=.8;}
         else if(k<7.5){vec2 q=p/vec2(.055,.03);float a=max(fwidth(q.x),fwidth(q.y));c*=mix(.62,mix(.28,1.,max(step(.62,fract(q.y)),step(.86,fract(q.x)))),smoothstep(.9,.25,a));c*=.8+.3*fine;rough=.6;}
@@ -330,6 +335,7 @@ window.buildStreetFronts=function(id,eye,shown){
   };return m;},hard=surface(false);
   const mesh=(s,name,m=hard)=>{
     const g=new T.BufferGeometry(),put=(n,list,size)=>g.setAttribute(n,new T.Float32BufferAttribute(list,size));put("position",s.pos,3);put("normal",s.nor,3);put("tint",s.col,3);put("info",s.info,4);put("place",s.uv,2);g.setIndex(s.index);
+    for(const k in s)s[k].length=0;   // copied into the mesh; the materials would keep these alive
     const o=new T.Mesh(g,m);o.name=name;o.castShadow=m===hard;o.receiveShadow=true;root.add(o);return o;
   };
   const solid=mesh(big,"street-fronts"),fine=mesh(small,"street-fronts-small"),over=mesh(veil,"street-fronts-veil",surface(true));over.renderOrder=1;
@@ -339,6 +345,7 @@ window.buildStreetFronts=function(id,eye,shown){
   board.onBeforeCompile=s=>{s.uniforms.hkIn=shown;s.vertexShader="attribute vec2 glow;varying vec2 vGlow;\n"+s.vertexShader.replace("#include <project_vertex>","vGlow=glow;\n#include <project_vertex>");
     s.fragmentShader="varying vec2 vGlow;uniform float hkIn;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\nvec3 hkInk=diffuseColor.rgb;diffuseColor.rgb*=vGlow.x;").replace("#include <opaque_fragment>","outgoingLight+=hkInk*vGlow.y;\n#include <opaque_fragment>");};
   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(signs.pos,3));g.setAttribute("normal",new T.Float32BufferAttribute(signs.nor,3));g.setAttribute("uv",new T.Float32BufferAttribute(signs.uv.map((v,i)=>i%2?1+v/canvas.height:v),2));g.setAttribute("glow",new T.Float32BufferAttribute(signs.glow,2));g.setIndex(signs.index);
+  for(const k in signs)signs[k].length=0;
   const lettering=new T.Mesh(g,board);lettering.name="street-signs";lettering.receiveShadow=true;root.add(lettering);
   // Small parts are under two pixels wide beyond this distance.
   const centre=new T.Vector3(),scale=new T.Vector3();solid.geometry.computeBoundingSphere();

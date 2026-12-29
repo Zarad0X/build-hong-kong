@@ -73,10 +73,10 @@ window.buildYmcaSalisbury=detail=>{
   if(rooms){
     rooms(M.room,"hotel",{hang:[.12,.7,.06,.12],cloth:[[.62,.66,.62],[.55,.60,.56],[.68,.70,.66],[.58,.62,.57]],lit:.10,mirror:.03});
     // on Middle Road and Hankow Road the glass is dark and white curtains hang at the sides or half across (06.jpg, 14.jpg)
-    rooms(M.north,"hotel",{hang:[.46,.22,.10,.06],cloth:[[.86,.87,.85],[.80,.82,.81],[.90,.90,.87],[.83,.84,.80]],lit:.06,mirror:.10,wall:[.30,.29,.27]});
+    rooms(M.north,"hotel",{hang:[.44,.09,.08,.04],cloth:[[.86,.87,.85],[.80,.82,.81],[.90,.90,.87],[.83,.84,.80]],lit:.06,mirror:.10,wall:[.30,.29,.27]});
     rooms(M.dim,"hall",{lit:.45,mirror:.03,depth:7,wall:[.40,.39,.37],lamp:[1,.86,.66]});rooms(M.shop,"shop",{lit:.5,power:.3,mirror:.03,wall:[.45,.42,.38]});
   }
-  clad.glass(M.room,{sky,town,pane:[1,2],mirror:far?.5:.3});clad.glass(M.north,{sky:"#566165",town:"#2f3437",pane:[1,2],mirror:far?.4:.16});clad.glass(M.dim,{sky:"#697478",town:"#363c3f",pane:[1.6,1],mirror:far?.55:.28});clad.glass(M.shop,{sky,town,pane:[1.6,2.4],mirror:far?.5:.25});
+  clad.glass(M.room,{sky,town,pane:[1,2],mirror:far?.5:.3});clad.glass(M.north,{sky:"#323d47",town:"#23282b",pane:[1,2],mirror:far?.45:.5});clad.glass(M.dim,{sky:"#46525b",town:"#2b3033",pane:[1.6,1],mirror:far?.5:.42});clad.glass(M.shop,{sky,town,pane:[1.6,2.4],mirror:far?.5:.25});
   // the round corners: net curtains right behind the glass, in every photograph
   M.ribbon.map=hk.canvas(256,64,(c,w,h)=>{const r=hk.rng(41);c.fillStyle="#d9dad6";c.fillRect(0,0,w,h);for(let x=0;x<w;x+=2+r()*5){const v=138+r()*112;c.fillStyle=`rgba(${v},${v+1},${v-2},.6)`;c.fillRect(x,0,1+r()*3,h);}});
   clad.glass(M.ribbon,{sky:"#7d8586",town,pane:[1.83,.55],mirror:.4,uv:true});

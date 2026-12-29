@@ -1221,9 +1221,12 @@
     let frameWidthPx=0,frameHeightPx=0,motionFrame=0;
 
     let clockTimer;
-    dialog.addEventListener("close",()=>{clearTimeout(clockTimer);cancelAnimationFrame(motionFrame);});
+    dialog.addEventListener("close",()=>{clearTimeout(clockTimer);cancelAnimationFrame(motionFrame);giveUp();});
+    // Several events may come between two frames; the model is drawn once.
+    let asked=0;
+    function drawSoon(){asked||=requestAnimationFrame(()=>{asked=0;draw();});}
     function draw() {
-      if(!model||!dialog.open) return;
+      if(!shown||!dialog.open) return;
       if(model.userData.tick){
         clearTimeout(clockTimer);
         model.userData.tick();
@@ -1279,13 +1282,61 @@
       play(!reduceMotion);
     }
 
+    // The page stays awake while a model is made: a large one takes a second, and its shaders several more on a
+    // graphics card that has not seen them before.
+    const work=window.createWorkQueue(()=>40,undefined,true);
+    // `shown`: the model stands complete. Until then a chosen view is kept in `wantedView`, and nothing is drawn.
+    const warmed=new WeakSet();
+    let making=null,wantedView,shown=false;
+    function giveUp(){making?.job?.cancel();making=null;}
+    // The shaders of the model in the light it will stand in, made side by side by the driver; those of its reflection
+    // in water too. Then a rehearsal, a few parts at a time on the hidden canvas: shadows, pictures and what the
+    // driver leaves until something is first drawn.
+    async function warm(wanted){
+      const parts=[],programs=new Set(),nothing=new T.Scene(),{properties}=renderer;
+      model.traverse(part=>{if(part.material)parts.push(part);});
+      const compile=()=>work.add((function*(){
+        for(let i=0;i<parts.length&&wanted();i+=12){
+          const few=parts.slice(i,i+12);
+          for(const material of renderer.compile({traverse:see=>few.forEach(see),traverseVisible(){}},activeCamera,scene))
+            for(const program of properties.get(material).programs?.values()??[])programs.add(program);
+          yield;
+        }
+      })());
+      await compile();
+      const water=parts.find(part=>part.userData.mirror)?.userData.mirror;
+      if(water){
+        const planes=renderer.clippingPlanes;
+        renderer.setRenderTarget(water.target);renderer.clippingPlanes=water.planes;renderer.render(nothing,activeCamera);
+        await compile();
+        renderer.setRenderTarget(null);renderer.clippingPlanes=planes;renderer.render(nothing,activeCamera);
+      }
+      const from=performance.now();
+      while(wanted()&&performance.now()-from<15000&&[...programs].some(program=>!program.isReady()))await new Promise(done=>setTimeout(done,50));
+      const act=new T.Scene(),others=scene.children.filter(one=>one!==model),seen=[];
+      scene.updateMatrixWorld();act.matrixWorldAutoUpdate=false;act.environment=scene.environment;
+      model.traverseVisible(part=>{if(part.isLight)others.push(Object.create(part,{children:{value:[]}}));else if(part.material)seen.push(Object.create(part,{children:{value:[]},frustumCulled:{value:false}}));});
+      const always=seen.filter(part=>part.userData.mirror);
+      await work.add((function*(){
+        for(let i=0;i<seen.length&&wanted();i+=6){
+          act.children=[...others,...new Set([...seen.slice(i,i+6),...always])];
+          renderer.shadowMap.needsUpdate=key.castShadow;
+          renderer.render(act,activeCamera);
+          yield;
+        }
+      })());
+      renderer.shadowMap.needsUpdate=key.castShadow;
+    }
+
     // Keep the last three detailed models. Rebuild evicted entries on demand.
-    function open(spec,requestedView){
+    async function open(spec,requestedView){
+      giveUp();wantedView=requestedView;
       if(model) scene.remove(model);
-      const cached=models.get(spec.id);
-      models.delete(spec.id);
-      if(!cached)window.settleWork();
-      models.set(spec.id,cached??window.buildHongKongLandmark(spec.id));
+      model=null;shown=false;
+      const mine=making={},wanted=()=>making===mine;
+      const made=models.get(spec.id)??await (mine.job=work.add(window.stepsOf(window.buildHongKongLandmark,spec.id)));
+      mine.job=null;
+      models.delete(spec.id);models.set(spec.id,made);
       for(const [id,old] of models){
         if(models.size<=(models.has("tst")||models.has("central")?2:3)) break;
         models.delete(id);
@@ -1296,12 +1347,20 @@
       model.userData.setSeparation?.(0);model.userData.occlusion?.apart(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
-      const views=viewsOf(spec);
-      setView(views.some(([id])=>id===requestedView)?requestedView:views[0]?.[0]??"orbit");
+      const views=viewsOf(spec),first=()=>views.some(([id])=>id===wantedView)?wantedView:views[0]?.[0]??"orbit";
+      if(!warmed.has(made)){
+        frame(first());
+        await warm(wanted);
+        if(!wanted())return false;
+        warmed.add(made);
+      }
+      shown=true;making=null;
+      frame(first());
+      return true;
     }
 
     const usage=matchMedia("(pointer: coarse)").matches?"單指旋轉 · 雙指平移與縮放 · 點兩下對準該處":"拖曳旋轉 · 右鍵或 Shift 拖曳平移 · 滾輪縮放 · 雙擊對準該處";
-    function setView(view){
+    function frame(view){
       currentView=view;
       cancelAnimationFrame(drift);cancelAnimationFrame(glide);
       const box=new T.Box3();
@@ -1359,6 +1418,7 @@
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       roam.copy(box).expandByScalar(Math.max(extent.x,extent.y,extent.z)*.12).expandByPoint(target);
+      if(!shown)return;
       draw();
       animatePreview(documentedView?.animate&&model.userData.advancePreview,documentedView?.controls);
     }
@@ -1410,13 +1470,16 @@
       };
       glide=requestAnimationFrame(step);
     }
+    function setView(view){if(shown)frame(view);else wantedView=view;}
     function stepZoom(factor){
+      if(!shown)return;
       const frame=canvas.getBoundingClientRect();
       settle();
       zoomAt(factor,frame.left+frame.width/2,frame.top+frame.height/2);
       draw();
     }
     canvas.addEventListener("pointerdown",event=>{
+      if(!shown)return;
       settle();
       pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,slide:event.button!==0||event.shiftKey});
       canvas.setPointerCapture(event.pointerId);
@@ -1446,7 +1509,7 @@
         orbit(dx,dy);
         spin={x:dx,y:dy};
       }
-      draw();
+      drawSoon();
     });
     for(const type of ["pointerup","pointercancel","lostpointercapture"])
       canvas.addEventListener(type,event=>{
@@ -1468,13 +1531,15 @@
     canvas.addEventListener("contextmenu",event=>event.preventDefault());
     canvas.addEventListener("wheel",event=>{
       event.preventDefault();
+      if(!shown)return;
       settle();
       // A trackpad pinch arrives as a wheel event with ctrlKey and small steps.
       const step=T.MathUtils.clamp(event.deltaY,-160,160)*(event.ctrlKey?.012:event.deltaMode===1?.05:.0018);
       zoomAt(Math.exp(-step),event.clientX,event.clientY);
-      draw();
+      drawSoon();
     },{passive:false});
     canvas.addEventListener("dblclick",event=>{
+      if(!shown)return;
       const frame=canvas.getBoundingClientRect();
       aim.set((event.clientX-frame.left)/frame.width*2-1,1-(event.clientY-frame.top)/frame.height*2);
       activeCamera.updateMatrixWorld();
@@ -1492,7 +1557,7 @@
     document.getElementById("zoom-out").addEventListener("click",()=>stepZoom(1/1.5));
     document.getElementById("reset-view").addEventListener("click",()=>{settle();if(currentView) setView(currentView);});
     dialog.addEventListener("keydown",event=>{
-      if(!model||event.target.matches("input,button,a")&&!["+","=","-","0"].includes(event.key)) return;
+      if(!shown||event.target.matches("input,button,a")&&!["+","=","-","0"].includes(event.key)) return;
       const turn={ArrowLeft:[-28,0],ArrowRight:[28,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[event.key];
       if(turn){event.preventDefault();settle();orbit(...turn);draw();}
       else if(event.key==="+"||event.key==="=") stepZoom(1.3);
@@ -1503,7 +1568,8 @@
       open,
       draw,
       setView,
-      setSeparation(value){model?.userData.setSeparation?.(value);model?.userData.occlusion?.apart(value);renderer.shadowMap.needsUpdate=key.castShadow;draw();}
+      shown:()=>shown,
+      setSeparation(value){if(!shown)return;model?.userData.setSeparation?.(value);model?.userData.occlusion?.apart(value);renderer.shadowMap.needsUpdate=key.castShadow;drawSoon();}
     };
   }
 
@@ -1551,14 +1617,22 @@
     slider.value="0";
     if(!dialog.open)dialog.showModal();
     const message=document.getElementById("model-message");
-    const show=()=>{
+    // Hide the previous model until this one can replace it, so it never shows under the new title.
+    const hide=away=>{
       const canvas=stage.querySelector("canvas");
-      if(canvas)canvas.style.visibility="";
+      if(canvas)canvas.style.visibility=away?"hidden":"";
+      message.hidden=!away;
+      if(away)message.textContent="正在載入模型…";
+    };
+    const show=async()=>{
       try {
         studio ||= createStudio();
-        studio.open(current,requestedView);
-        message.hidden=true;
+        const opened=studio.open(current,requestedView);
+        if(!studio.shown()){hide(true);if(!await opened)return;}
+        hide(false);
+        if(Number(slider.value))studio.setSeparation(Number(slider.value)/100);
       } catch {
+        if(modelRequest!==current)return;
         message.hidden=false;
         message.textContent="此瀏覽器無法載入 WebGL 模型。";
       }
@@ -1568,11 +1642,7 @@
     const loader=window.HK_LOADER;
     modelRequest=current;
     if(loader.ready(current.id,"close")){show();return;}
-    // Hide the previous model until this one can replace it, so it never shows under the new title.
-    const canvas=stage.querySelector("canvas");
-    if(canvas)canvas.style.visibility="hidden";
-    message.hidden=false;
-    message.textContent="正在載入模型…";
+    hide(true);
     loader.load(current.id,"close").then(()=>{
       if(modelRequest===current&&dialog.open) show();
     },()=>{

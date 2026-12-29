@@ -92,7 +92,7 @@ window.SheratonClose=k=>{
     C.under=warm("#d9d4c6",.05);for(const [F,a,b] of [[w,11.3,36.6],[w,43.4,72.5],[s,0,86.3],[n,NX(50),NX(13.3)]])for(let u=a+.95;u<b-.5;u+=1.885)F.box(C.under,u-.09,u+.09,4.86,4.95,.55,.73,"");
     for(const [F,a,b] of [[w,.2,w.L-.3],[s,0,3.5]]){for(const y of [16.75,16.4])F.rod(M.dim,[[a,y,-.35],[b,y,-.35]],.022);for(let u=a;u<b;u+=1.88)F.rod(M.dim,[[u,16,-.35],[u,16.75,-.35]],.02);}
     // orange lamps inside the fins, lit after dark
-    for(const [F,list] of [[w,FINS.w],[s,FINS.s],[n,[20.6,28.2,35.7,47].map(NX)],[e,[4.6,15.9]]])for(const u of list){F.box(C.orange,u-.34,u+.34,13.2,13.9,0,.06);for(const t of [-.355,.355])F.box(C.orange,u+t-.012,u+t+.012,12.2,15.4,.03,.27,"b");}
+    for(const [F,list] of [[w,FINS.w],[s,FINS.s],[n,[20.6,28.2,35.7,47].map(NX)],[e,[4.6,15.9]]])for(const u of list){F.box(C.orange,u-.34,u+.34,13.2,13.9,0,.06);for(const t of [-.355,.355])F.box(C.orange,u+t-.012,u+t+.012,12.2,15.4,.03,.16,"b");}
 
     // first-floor windows: a louvre on top, lit panels or louvres below
     const upper=(F,u0,u1,list)=>{const d=-.28;F.plane(M.louvre,u0,u1,7.95,8.5,d);F.box(M.lip,u0-.12,u1+.12,8.5,8.75,0,.1);F.box(M.lip,u0,u1,7.86,7.96,d,d+.12);let u=u0;
@@ -420,7 +420,7 @@ window.SheratonClose=k=>{
   }
 
   // ---- all the small parts at once
-  inst(podium,"lamps",parts([[-.09,.09,-.18,.18,-.08,.08]]),metal("#8c857a"),LAMPS);{const w=parts([[-.12,.12,-.17,.17,-.13,.10],[-.03,.03,-.05,.05,-.16,-.12]]),p=w.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>0)p.setZ(i,p.getY(i)>0?.12:.02);w.computeVertexNormals();inst(podium,"walllamps",w,metal("#7c7c79"),WALLS);}      // small grey lamps that slope back to the wall
+  inst(podium,"lamps",parts([[-.06,.06,-.14,.14,-.08,.06]]),std("#a19888",.7,.1),LAMPS);{const w=parts([[-.12,.12,-.17,.17,-.13,.10],[-.03,.03,-.05,.05,-.16,-.12]]),p=w.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>0)p.setZ(i,p.getY(i)>0?.12:.02);w.computeVertexNormals();inst(podium,"walllamps",w,metal("#7c7c79"),WALLS);}      // small grey lamps that slope back to the wall
   inst(podium,"floods",parts([[-.21,.21,-.07,.07,-.09,.09],[-.02,.02,-.3,-.05,-.02,.02]]),metal("#b3ab9d"),FLOODS);
   // goods: a flap bag, a soft tote with long handles, a round-topped bowling bag, a rucksack
   const bent=(boxes,f)=>{const g=parts(boxes),p=g.attributes.position;for(let i=0;i<p.count;i++){const [x,y,z]=f(p.getX(i),p.getY(i),p.getZ(i));p.setXYZ(i,x,y,z);}g.computeVertexNormals();return g;};
@@ -442,7 +442,7 @@ window.SheratonClose=k=>{
   root.userData.afterFinish=()=>{
     rooms.finish(root);const aged=window.HK_PROPS.weather({hk});
     aged(M.white,"paint",{runs:.14,foot:0,broad:.04});aged(M.crown,"paint",{runs:.30,foot:0,broad:.05});for(const t of M.tone)aged(t,"paint",{runs:.05,foot:0,broad:.05});
-    aged(M.stone,"stone",{runs:.55,foot:.3,broad:.13,patch:.07});aged(M.foot,"stone",{runs:.12,foot:.4,broad:.07,patch:.02});aged(M.coping,"stone",{runs:.4,foot:0,broad:.08});aged(M.concrete,"concrete",{runs:.6,broad:.16});aged(M.party,"paint",{runs:.4,broad:.06,foot:0});aged(M.fin,"paint",{runs:.2,foot:0});
+    aged(M.stone,"stone",{runs:.42,foot:.3,broad:.05,patch:.03});aged(M.foot,"stone",{runs:.12,foot:.4,broad:.07,patch:.02});aged(M.coping,"stone",{runs:.4,foot:0,broad:.08});aged(M.concrete,"concrete",{runs:.6,broad:.16});aged(M.party,"paint",{runs:.4,broad:.06,foot:0});aged(M.fin,"paint",{runs:.2,foot:0});
     aged(M.deck,"concrete",{runs:0,broad:.16,patch:.1,foot:0});aged(M.coat,"concrete",{runs:0,broad:.18,patch:.08,foot:0});aged(M.grey,"concrete",{runs:0,broad:.15,patch:.1,foot:0});aged(M.pave,"stone",{runs:0,broad:.10,foot:0});aged(M.plant,"paint",{runs:.3,broad:.08,foot:0});aged(M.brown,"paint",{runs:.2,foot:0});aged(C.granite,"stone",{runs:0,foot:.2,broad:.05});aged(C.step,"stone",{runs:0,foot:0,broad:.08});
     aged.finish(root);
   };

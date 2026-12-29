@@ -207,7 +207,9 @@
     }
   }
 
+  let pictures;
   function release(old){
+    pictures?.forget(old);
     old.userData.occlusion?.dispose();
     const seen=new Set();
     old.traverse(part=>{
@@ -290,18 +292,20 @@
       const since=performance.now();
       while(wanted()&&performance.now()-since<1500&&[...mine].some(picture=>uploads.has(picture))){map.triggerRepaint();await pause(20);}
       for(const picture of mine)uploads.delete(picture);
-      if(wanted())emptyCanvases(worn);
+      if(wanted())emptyCanvases(worn,model);
     }
     // The card has its own copy of the pictures of a finished model; the canvases they were painted on are as large again,
     // twice over. Those are emptied, except where another model may ask for them (HK_KEPT).
-    function emptyCanvases(materials){
-      const pictures=new Map();
+    function emptyCanvases(materials,model){
+      const seen=new Map();
       for(const material of materials)for(const picture of [...picturesOf(material),...Object.values(renderer.properties.get(material).uniforms??{}).map(u=>u?.value)]){
         if(!(picture?.isTexture&&picture.image instanceof HTMLCanvasElement))continue;
         const there=renderer.properties.get(picture);
-        pictures.set(picture.source,(pictures.get(picture.source)??true)&&Boolean(there.__webglTexture)&&there.__version===picture.version&&!window.HK_KEPT.has(picture));
+        seen.set(picture.source,(seen.get(picture.source)??true)&&Boolean(there.__webglTexture)&&there.__version===picture.version&&!window.HK_KEPT.has(picture));
       }
-      for(const [{data},done] of pictures)if(done&&data.width){data.width=data.height=0;}
+      const done=new Set([...seen].filter(([{data},there])=>there&&data.width).map(([source])=>source));
+      pictures.adopt(model,done);
+      for(const {data} of done)data.width=data.height=0;
     }
     let moved=false;
     const uploads=new Set();
@@ -905,6 +909,7 @@
       renderingMode:"3d",
       onAdd(host,gl){
         renderer=new T.WebGLRenderer({canvas:host.getCanvas(),context:gl,antialias:true});
+        pictures=window.createPictureStore(renderer,{work,wake:()=>map.triggerRepaint()});
         // Solid things: before all others what stands wholly over the ground. Then the nearest model first, as it hides much
         // of the rest, and within it program by program, material by material, where three.js goes by the material alone.
         const programs=[],programOf=({material})=>programs[material.id]??=renderer.properties.get(material).currentProgram?.id;
@@ -947,6 +952,7 @@
         }
         clearTimeout(resting);resting=setTimeout(lookAhead,500);
         rendered=true;
+        pictures.tend(camera.projectionMatrix,map.getCanvas().width,!moving());
         renderer.resetState();
         renderer.clearStencil();   // the map's own marks; the street makes its own (surface.js)
         upload();

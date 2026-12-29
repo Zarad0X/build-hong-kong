@@ -60,21 +60,21 @@ window.buildSheraton=detail=>{
   const metal=(color,more={})=>std(color,.5,.35,more);
   const P=3.77,HS=2.74,Y0=19.95,TOP=57.2,HEAD=Y0+12*HS,D=.7,RY=15.1,CT=16;
   const view={sky:"#bcc9c2",up:"#a7b5ae",town:"#7d8a80",tilt:.10,bow:.10,roofs:40,uv:true};
-  const curtains=[[.66,.78,.64],[.74,.83,.71],[.57,.71,.57],[.78,.82,.72]];
+  const curtains=[[.80,.88,.68],[.88,.93,.76],[.70,.81,.60],[.92,.92,.78]];
   const M={
     white:std("#dcd9ce",.85),shade:std("#c4c1b6",.88),crown:std("#dcd9ce",.85),soffit:std("#9a7048",.85),
-    tone:["#dcd9ce","#dfa53a","#dca03a","#cf8c40","#ca8640","#805c46"].map(c=>std(c,.8)),
+    tone:["#dcd9ce","#efae34","#ebaa34","#dd9038","#d88a38","#875c42"].map(c=>std(c,.8)),
     // Close by every window is a room of its own; on the map a row is one sheet whose panes differ in the shader.
     win:far?over(clad.glass(std("#8fa196",.2,.05),{...view,mirror:.20,pane:[P,HS],joint:0}),"rows",`
       vec2 id=floor((vUv-cPane.zw)/cPane.xy);float r_=cHash(id+1.7);outgoingLight*=mix(.30,1.10,smoothstep(.12,.34,r_))*(.92+.16*cHash(id+5.));`)
-      :over(lived(std("#262d2c",.1,.1),"hotel",{cell:[6,5],lit:.06,mirror:.05,hang:[.16,.24,0,.60],cloth:curtains,depth:5.2},{...view,mirror:.10,pane:[P,HS],joint:0}),"lamps",`
+      :over(lived(std("#262d2c",.1,.1),"hotel",{cell:[6,5],lit:.06,mirror:.05,hang:[.16,.24,0,.60],cloth:curtains,depth:5.2},{...view,sky:"#c6c9b6",mirror:.08,pane:[P,HS],joint:0}),"lamps",`
       vec2 id=floor(vec2(vUv.x/3.77,vUv.y/2.74));outgoingLight+=vec3(.62,.40,.16)*step(.42,cHash(id+9.))*(.45+.75*cHash(id+4.))*(.75+.5*fract(vUv.y/2.74))*max(0.,1.-cDay);`),
     ribbon:clad.glass(std("#23292b",.12,.1),{...view,mirror:.30,pane:[1.24,2.2],joint:far?70:0,line:"#77736a"}),
     dark:clad.glass(std("#1c2022",.12,.1),{...view,town:"#4b5250",mirror:.26,pane:[1.26,3.2],joint:far?80:0,line:"#45403a"}),
     frame:metal("#8b857a"),steel:metal("#8d8c86"),dim:metal("#3a3733"),black:std("#1b1b1c",.6,.2),shaft:std("#5f4a3e",.8,.05),lattice:metal("#d2d4d1"),rail:metal("#241c19"),bronze:std("#574a3d",.4,.45),
     car:clad.glass(std("#6b5a48",.1,.2),{...view,sky:"#8f8571",mirror:.25,pane:[.5,1.2],joint:0}),
     // Square stone slabs, .94 by .985 m, laid in line; the joints are open and dark (2023-01-11).
-    stone:clad.tile(std("#c2bbae",.85),{color:"#c2bbae",grout:"#5d5852",size:[942.5,985],joint:far?30:24,bond:0,vary:.055,gloss:.03,uv:true}),
+    stone:clad.tile(std("#c9bda6",.85),{color:"#c9bda6",grout:"#5d5852",size:[942.5,985],joint:far?30:24,bond:0,vary:.10,gloss:.03,uv:true}),
     foot:clad.tile(std("#a39a8b",.85),{color:"#a39a8b",grout:"#6b655c",size:[942.5,985],joint:12,bond:0,vary:.05,gloss:.04,uv:true}),
     coping:std("#d0cac1",.85),lip:metal("#8f887b"),lampbox:metal("#73757a"),slot:std("#2b2b2c",.8),
     fin:std("#e4dfd6",.55,.1),finside:std("#dcd5c8",.55,.1),brown:std("#8d6840",.85),umber:std("#6b4d38",.85),

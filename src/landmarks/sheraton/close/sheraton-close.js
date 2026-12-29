@@ -335,7 +335,7 @@ window.SheratonClose=k=>{
   root.userData.afterFinish=()=>{
     rooms.finish(root);const aged=window.HK_PROPS.weather({hk});
     aged(M.white,"paint",{runs:.14,foot:0,broad:.04});aged(M.crown,"paint",{runs:.30,foot:0,broad:.05});for(const t of M.tone)aged(t,"paint",{runs:.05,foot:0,broad:.05});
-    aged(M.stone,"stone",{runs:.42,foot:.3,broad:.07,patch:.03});aged(M.foot,"stone",{runs:.12,foot:.4,broad:.07,patch:.02});aged(M.coping,"stone",{runs:.4,foot:0,broad:.08});aged(M.concrete,"concrete",{runs:.6,broad:.16});aged(M.party,"paint",{runs:.4,broad:.06,foot:0});aged(M.fin,"paint",{runs:.2,foot:0});
+    aged(M.stone,"stone",{runs:.55,foot:.3,broad:.13,patch:.07});aged(M.foot,"stone",{runs:.12,foot:.4,broad:.07,patch:.02});aged(M.coping,"stone",{runs:.4,foot:0,broad:.08});aged(M.concrete,"concrete",{runs:.6,broad:.16});aged(M.party,"paint",{runs:.4,broad:.06,foot:0});aged(M.fin,"paint",{runs:.2,foot:0});
     aged(M.deck,"concrete",{runs:0,broad:.16,patch:.1,foot:0});aged(M.coat,"concrete",{runs:0,broad:.18,patch:.08,foot:0});aged(M.grey,"concrete",{runs:0,broad:.15,patch:.1,foot:0});aged(M.pave,"stone",{runs:0,broad:.10,foot:0});aged(M.plant,"paint",{runs:.3,broad:.08,foot:0});aged(M.brown,"paint",{runs:.2,foot:0});aged(C.granite,"stone",{runs:0,foot:.2,broad:.05});aged(C.step,"stone",{runs:0,foot:0,broad:.08});
     aged.finish(root);
   };

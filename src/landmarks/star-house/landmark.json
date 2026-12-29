@@ -144,7 +144,9 @@
   "props": [
     "cladding",
     "rooms",
-    "weather"
+    "weather",
+    "street",
+    "escalator"
   ],
   "shadows": true,
   "closeUp": [

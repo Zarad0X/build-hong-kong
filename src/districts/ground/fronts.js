@@ -324,7 +324,7 @@ window.buildStreetFronts=function(id,eye,shown){
           float crack=abs(n1(g*vec2(.9,.6)+n1(g*2.3)*.5)-.5);c*=1.-.35*near*(1.-smoothstep(.002,.008,crack))*smoothstep(.45,.7,n1(g*.3+7.));
           float gone=smoothstep(.80,.815,n3(g*vec2(.9,1.1)+40.)+.10*dirt*low);c=mix(c,vec3(.36,.34,.31)*(.7+.5*fine),gone*dirt);}
         else if(k<1.5){rough=.5;c*=.88+.16*broad;c*=1.-dirt*(.35*smoothstep(.2,.55,run)+.18*fine*low);c=mix(c,vec3(.23,.12,.065),dirt*.5*smoothstep(.70,.80,n3(g*2.3+11.)));}
-        else if(k<2.5){vec2 q=p/vec2(.098,.048);q.x+=.5*mod(floor(q.y),2.);float j=max(line(q.x,.03,fwidth(q.x)),line(q.y,.05,fwidth(q.y)));c*=mix(1.,.82+.36*h1(floor(q)),near+.25)*(.82+.28*broad);c=mix(c,vec3(.25,.24,.22),j*.6);c*=1.-dirt*.45*smoothstep(.12,.5,run);rough=.42;hkGloss=.05+.3*fres;}
+        else if(k<2.5){vec2 q=p/vec2(.098,.048);q.x+=.5*mod(floor(q.y),2.);float j=max(line(q.x,.03,fwidth(q.x)),line(q.y,.05,fwidth(q.y))),cell=max(px2.x/.098,px2.y/.048);c*=mix(1.,.82+.36*h1(floor(q)),(near+.25)*smoothstep(1.1,.35,cell))*(.82+.28*broad);c=mix(c,vec3(.25,.24,.22),mix(.15,j,smoothstep(.9,.3,cell))*.6);c*=1.-dirt*.45*smoothstep(.12,.5,run);rough=.42;hkGloss=.05+.3*fres;}
         else if(k<3.5){rough=.95;c*=.80+.24*n3(g*vec2(1.2,.7))+.10*fine;c*=1.-dirt*.38*smoothstep(.45,.8,n3(g*vec2(.9,1.6)+5.));c*=1.+.05*sin(p.x*9.+3.*n1(p*1.5));}
         else if(k<4.5){float y=p.y/.078,f=fract(y),a=fwidth(y);c*=mix(1.,.62+.62*smoothstep(0.,.35,f)*(1.-smoothstep(.72,1.,f)),smoothstep(.8,.2,a));c*=.82+.22*broad;c*=1.-dirt*(.42*smoothstep(.2,.55,run)+.30*low*fine);c=mix(c,vec3(.24,.14,.09),.45*dirt*smoothstep(.66,.8,n3(g*vec2(1.6,2.2))));rough=.55;}
         else if(k<5.5){ // glass: a dim room, and what stands across the street
@@ -371,7 +371,7 @@ window.buildStreetFronts=function(id,eye,shown){
             is=step(.07,x)*step(.10,fract(p.y/.16))*step(h1(vec2(floor(p.x/.105),row)),dirt)*step(.95,p.y);thing=pack*(.75+.3*h1(vec2(floor(p.x/.105),row)));thing=mix(thing,mix(vec3(.9),vec3(.14),step(.5,dot(pack,vec3(.33)))),near*step(abs(fract(p.y/.16)-.5),.12)*step(abs(x-.5),.30)*.7);
             float s_=step(.62,p.y)*step(p.y,.90)*step(.12,fract(p.x/.24));thing=mix(thing,.3+.9*vec3(h1(vec2(floor(p.x/.24),3.)),h1(vec2(floor(p.x/.24),5.)),h1(vec2(floor(p.x/.24),7.))),s_);is=max(is,s_);mean=mix(wall,vec3(.42),dirt*.5);}
           c=mix(mix(wall,thing,is),mean,far*.9);hkGlow=c*.42*lit;rough=.8;}
-        else if(k<16.5||k>19.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(k>19.5){float worn=n3(g*5.)+.25*n1(g*23.);if(worn>.92)discard;c=mix(c,vec3(.10,.094,.084),.8*smoothstep(.66,.88,worn));}rough=.7;}   // only marks on the road wear through
+        else if(k<16.5||k>19.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(k>19.5){float worn=n3(g*5.)+.25*n1(g*23.);if(worn>.92)discard;c=mix(c,vec3(.17,.163,.152),.62*smoothstep(.6,.92,worn));}rough=.7;}   // only marks on the road wear through
         else if(k<17.5){float a=vInfo.z>.8?1.-smoothstep(.15,1.,length(p)):p.y*p.y;hkAlpha=a*.55;return vec3(.012);}
         else if(k>18.5){vec2 q=p/vec2(.56,1.93);float j=max(line(q.x,.022,fwidth(q.x)),line(q.y,.007,fwidth(q.y)));c*=.93+.08*broad+.04*fine;c*=.965+.06*h1(floor(q+.5));c=mix(c,c*vec3(.62,.58,.52),j*.75);c*=1.-dirt*(.34*smoothstep(.2,.55,run)+.15*low*fine);rough=.5;hkGloss=.03;}   // tall tiles, .56 by 1.93 m
         else{c*=.85+.3*n3(p*1.6)+near*.35*(h1(floor(p*130.))-.5);hkAlpha=.62;rough=.95;}

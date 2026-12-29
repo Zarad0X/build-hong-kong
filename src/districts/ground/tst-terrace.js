@@ -6,7 +6,7 @@
 const rnd=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v);},far=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);
 const within=(ring,x,z)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[p,q]=ring[j];if((b>z)!==(q>z)&&x<(p-a)*(z-b)/(q-b)+a)c=!c;}return c;};
 // Edge of the terrace towards Salisbury Road, west to east; the floor lies at 8.4 m in the west and 10.1 m east of the step.
-const EDGE=[[178.7,215.9],[183,220.6],[188.9,224.1],[194.9,226.3],[201.5,227.1],[208,226.8],[214,225.4],[254.4,215.2],[266.7,211.6],[270.4,207.1],[275.2,205],[278.9,202.7],[283.2,199],[286.7,194.3]],STEP=214,FLOOR=x=>x<STEP?8.4:10.1;
+const EDGE=[[178.7,215.9],[183,220.6],[188.9,224.1],[194.9,226.3],[201.5,227.1],[208,226.8],[214,225.4],[254.4,215.2],[266.7,211.6],[270.4,207.1],[275.2,204.4],[278,201.8],[281.9,198],[285.2,193.7]],STEP=214,FLOOR=x=>x<STEP?8.4:10.1;
 // Where trees stand on it (OpenStreetMap, checked against the pictures from above).
 const WOODS=[[[232.2,176.6],[229.5,177],[232.6,183.8],[231.8,186.8],[240.3,186.5],[238.4,182.5]],[[246.2,173.5],[227.1,173.5],[208.6,173.5],[216.4,175.5],[230.5,174.6],[237.1,178],[246.6,178.6],[253.8,175.7]],[[264.2,173.5],[271.7,179],[280.9,177.2],[277,174]],
   [[237.1,201.2],[232.6,202.9],[240.2,208.6],[254.8,209.5],[272.9,201.5],[280.8,190.3],[277.4,186.1],[266,196.1],[260.7,200.2],[251.5,202.8]],[[201.3,173.6],[199.3,174.8],[200.3,182.8],[197.3,189.7],[202.6,198.1],[212.2,200.8],[215.1,196.3],[218.9,198],[223.8,205.9],[229.2,194.6],[224.7,188.4],[214.3,184.3]],
@@ -23,9 +23,10 @@ make(kit){
   let run=0;along(EDGE,(p,q)=>{const F=wall(p,q),h=FLOOR((p[0]+q[0])/2);F.box(-.05,F.L+.05,h+.84,h+1,-.3,.1,{colour:"3d3935",kind:"stone",dirt:.5,skip:"b"});
     for(let u=2;u<F.L;u+=4.4)F.box(u-.13,u+.13,h-1.7,h-1.42,0,.22,{colour:"dedcd4",kind:"paint",skip:"b",small:true});
     for(let u=15-run;u<F.L;u+=15)F.plane(u-.09,u+.09,0,h+.9,.012,{colour:"2f2c29"});run=(run+F.L)%15;});
-  // The corner by Chatham Road South: brown rough stone in upright ribs over dark brown panels (2022-05-04).
-  along([[278.9,202.7],[283.2,199],[286.7,194.3],[288.7,190],[290.1,186.5],[290.4,181],[289.6,174]],(p,q)=>{const F=wall(p,q),n=Math.max(1,Math.round(F.L/.5)),w=F.L/n;F.plane(0,F.L,0,3.3,.05,{colour:"55443a",kind:"metal",dirt:.3});F.box(0,F.L,3.2,3.4,0,.2,{colour:"3f342d",kind:"metal",skip:"b"});F.plane(0,F.L,3.4,10.2,.04,{colour:"4d443c",kind:"pebble"});
-    for(let k=0;k<n;k++){const d=.16+.12*rnd(k,p[0]);F.box(k*w+.03,(k+1)*w-.03,3.4,10.2,.03,d,{colour:pick(["9c8b7a","8d7d6d","a5947f","857565"]),kind:"bark",skip:"b",dirt:.2});if(k%3===0)F.box(k*w-.02,k*w+.02,0,3.2,.05,.09,{colour:"3f342d",kind:"metal",skip:"b",small:true});}});
+  // The corner by Chatham Road South: brown rough stone in upright ribs down to the hedge (2022-05-04). The official outline is that of the roof; the wall stands about 1.2 m
+  // back from it, which is where the photograph shows its edge. 推斷：腳部被樹籬遮住。
+  along([[278,201.8],[281.9,198],[285.2,193.7],[287.5,189.3],[289.3,185],[290.1,181],[289.6,174]],(p,q)=>{const F=wall(p,q),n=Math.max(1,Math.round(F.L/.5)),w=F.L/n;F.plane(0,F.L,0,10.2,.03,{colour:"7d6d5e",kind:"bark",dirt:.3});F.box(0,F.L,9.95,10.2,0,.34,{colour:"8a7a69",kind:"stone",skip:"b",dirt:.3});
+    for(let k=0;k<n;k++){const d=.16+.12*rnd(k,p[0]);F.box(k*w+.03,(k+1)*w-.03,0,10,.03,d,{colour:pick(["9c8b7a","8d7d6d","a5947f","857565"]),kind:"bark",skip:"b",dirt:.2});}});
   // Earth under the trees, and the dark safety surface of the playground (from above, 2022-06).
   for(const ring of WOODS)flat(ring,FLOOR(ring[0][0])+.04,{colour:"5d6844",kind:"pebble",dirt:0});flat([[246.6,178.6],[245.3,187.9],[240.4,193.1],[236.3,198.2],[243,201.2],[247.8,199.8],[273.1,188.7],[275.2,185.8],[270.6,180],[257,179.4]],10.16,{colour:"5f4540",kind:"pebble",dirt:0});
   // The deck: it reaches over the pavement at the corner and crosses the mouth of Chatham Road South (seen from below on 2022-05-04, from above on 2025-03-05).

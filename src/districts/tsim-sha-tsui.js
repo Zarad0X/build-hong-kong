@@ -67,15 +67,15 @@ window.buildTstGround=function(atlas){
       box(m,(x+a)/2,y,(z+b)/2,Math.hypot(a-x,b-z)+.016,h,w,-Math.atan2(b-z,a-x));
     }
   }
-  function slab(m,points,bottom,top,side=m,bare=()=>false){
-    const a=points.map(([x,z])=>new T.Vector2(x,z)),n=a.length;
-    const ix=T.ShapeUtils.triangulateShape(a,[]).flat(),coords=[];
-    for(const y of [top,bottom])for(const [x,z] of points)coords.push(x,y,z);
+  function slab(m,points,bottom,top,side=m,bare=()=>false,hole=[]){
+    const a=points.map(([x,z])=>new T.Vector2(x,z)),n=a.length,all=[...points,...hole],low=all.length;
+    const ix=T.ShapeUtils.triangulateShape(a,hole.length?[hole.map(([x,z])=>new T.Vector2(x,z))]:[]).flat(),coords=[];
+    for(const y of [top,bottom])for(const [x,z] of all)coords.push(x,y,z);
     for(let i=0;i<ix.length;i+=3)[ix[i],ix[i+2]]=[ix[i+2],ix[i]];
     const count=ix.length;
     for(let i=0;i<n;i++){
       const b=(i+1)%n;if(bare(i))continue;
-      ix.push(i,b,b+n,b+n,i+n,i);
+      ix.push(i,b,b+low,b+low,i+low,i);
     }
     const g=new T.BufferGeometry();
     g.setAttribute("position",new T.Float32BufferAttribute(coords,3));g.setIndex(ix);
@@ -88,7 +88,9 @@ window.buildTstGround=function(atlas){
   const land=[[-196,-47],[-192,-119],[-100,-141],[-80.2,-140.9],[-75.8,-120.5],[-70.9,-97.9],[-70.6,-90.5],[-74.4,-86.1],[-80.4,-85.1],[-77,-56.9],[-67.8,-57.1],[-58.2,-63.1],[-48.7,-66.7],[-31.7,-71.1],[-6.8,-74.6],[17.2,-76.8],[46.8,-79.5],[62.3,-80.7],[76.8,-82.1],[87.8,-83],[124.3,-84.5],[147.8,-85.1],[161.5,-85.9],[186.8,-87.3],[204.8,-87.6],[236.8,-87.7],[255.3,-88.1],[256.8,-83.5],[263.8,-74.7],[269.8,-73.5],[303.8,-73.5],[313.3,-78.5],[317.4,-85.5],[318.3,-91.9],[354.8,-92.1],[369.8,-96.9],[384.8,-99.1],[398.8,-100.5],[409.8,-102.5],[420.8,-105.1],[430.8,-108.5],[442.8,-112.5],[452.8,-116.7],[459.8,-121.7],[472.8,-127],[482.8,-131.5],[496.8,-137.5],[505.8,-141.8],[515.8,-145.5],[531.8,-152.9],[541.8,-157.1],[556.3,-164.5],[567.8,-170.9],[577.8,-176.9],[587.8,-183.9],[605.8,-197.3],[617.8,-206.5],[645,-212],[622,-148],[617,-147],[618,-136],[608,-106],[599,-87],[590,-75],[529,-2],[459.63,3.52],
     [455.6,50.86],[329.98,60.59],[324.81,-4.73],[309.7,-3.78],[310.1,2.16],[272.89,45.46],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
     ...deckEdge.slice().reverse(),[-82,30.4],[-89.6,27.9],[-100.1,25.2],[-108,21.8],[-118,32],[-130,35.7],[-145,13],[-169,-15],[-185,-31]];
-  slab(paving,land,-2.76,-.049,wall,i=>i>2&&i<57);
+  // The Space Museum paves its own forecourt (the outline `site` of its model): the slab leaves it open.
+  const museum=[[123.24,-59.07],[155.85,-84.32],[169.12,-86.01],[201.54,-86.86],[212.98,-73.34],[216.44,-33.77],[201.09,-20.87],[172.14,-18.73],[166.23,-23.66],[165.26,-35.92],[147.08,-34.48],[125.38,-32.76]].map(([x,z])=>[170+(x-170)*.992,-52+(z+52)*.988]);
+  slab(paving,land,-2.76,-.049,wall,i=>i>2&&i<57,museum);
   // The single-model viewer has no area `tst` beside it: there the land goes on to the north, with a plain carriageway between the measured kerbs.
   if(!atlas){
     slab(paving,[[-100,-141],[-96,-233],[16,-248],[57,-199],[107,-211],[224,-221],[230,-137],[346,-142],[446,-164],[562,-211],[646,-242],...land.slice(3,58).reverse()],-2.76,-.06,wall);
@@ -422,12 +424,13 @@ window.buildTstGround=function(atlas){
     const traffic=window.buildStarFerryPier("streets");
     traffic.rotation.y=-36.95*pi/180;traffic.position.set(-168.84,-2.48,-13.14);
     root.add(traffic);
-    // The vehicles on Salisbury Road stand in the middle of its measured lanes, in the direction of the lane: [x, z, turn, 1 for a bus], in the
-    // order in which the pier's setting draws them. The four buses and two taxis before those wait at the terminus.
-    const lanes=[[-36.2,-91.4,1.807,0],[163.8,-118.7,1.656,1],[-1.2,-94.1,1.732,0],[93.8,-102.9,1.631,0],[289.8,-124.3,1.639,1],[141.8,-111.2,1.625,0],[271.8,-115.8,1.622,0],[453.8,-158.6,1.827,0],[82.8,-88.8,-1.492,1],[262,-105.1,-1.5,0],[169.8,-95.3,-1.528,0],[273.8,-97.7,-1.511,1],[133.8,-97.6,-1.543,0],[13.8,-86.2,-1.45,0],[399.8,-107.9,-1.387,1],[435.8,-122.5,-1.26,0]];
-    root.updateMatrixWorld(true);
-    const parked=[];traffic.traverse(o=>{if(/^star_ferry_(bus|taxi)/.test(o.name)&&o.children.length)parked.push(o);});
-    parked.slice(-lanes.length).forEach((o,i)=>{const [x,z,turn]=lanes[i],q=o.parent.worldToLocal(root.localToWorld(v(x,-.38,z)));o.position.x=q.x;o.position.z=q.z;o.position.y=q.y;o.rotation.y=turn-traffic.rotation.y;});
+    // Its buses and taxis are plain boxes, for the pier's own viewer. On the map those of the terminus and of Salisbury Road are the shared ones
+    // (ground/tst-traffic.js, in the metres of the area `tst`); they arrive after the ground, which stands without them.
+    const boxes=[];traffic.traverse(o=>{if(/^star_ferry_(bus_terminus_vehicle|taxi)$/.test(o.name))boxes.push(o);});for(const o of boxes)o.removeFromParent();
+    const cars=new T.Group();cars.name="street_traffic";cars.position.set(203.807,-.38,-384.512);root.add(cars);
+    Promise.all([window.HK_LOADER.loadProps(["bus","taxi"],"map"),window.HK_LOADER.files(window.HK_STREETS.flatMap(s=>s.planting??[]).filter(f=>/tst-traffic/.test(f)))]).then(()=>{
+      const all=window.buildStreetTraffic("tst");all.traverse(o=>{if(o.isMesh&&!o.renderOrder&&!o.material.transparent)o.renderOrder=-6;});cars.add(all);cars.updateMatrixWorld(true);
+    }).catch(error=>console.warn("車輛未能載入",error));
     // The Sheraton lays an unseen sheet over the ground round it (renderOrder -5): whatever is low is drawn before it.
     root.traverse(o=>{if(o.isMesh&&!o.renderOrder&&![o.material].flat().some(m=>m.transparent))o.renderOrder=-6;});
     const view=traffic.userData.facade.view;

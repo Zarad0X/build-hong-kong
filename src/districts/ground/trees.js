@@ -22,9 +22,9 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
     return {x,z,n,d:0,early:.75+.5*((v*7.31)%1),matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),w*Math.PI*2),new T.Vector3(k,(palm?k:.86+.3*v),k))};
   };
   const trees=window.HK_STREET_TREES[id].map(([x,z,r,palm])=>planted(x/10,0,z/10,r/10,palm));
-  // What an area sets out itself: shrubs [x, y, z, width, height, 1 for bronze leaves 2 for a tuft or 4 for a sunlit one], and trees that stand on a terrace or in a garden: [x, y, z, crown radius, as the fourth value of a street tree, 3].
+  // What an area sets out itself: shrubs [x, y, z, width, height, 1 for bronze leaves 2 for a tuft, 4 for a sunlit one or 5 for one in the dark of a crown], and trees that stand on a terrace or in a garden: [x, y, z, crown radius, as the fourth value of a street tree, 3].
   // A fourth value of .5 is a broad-leaved tree in flower, light yellow-green.
-  for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){if(bronze===3){trees.push(planted(x,y,z,wide,high));continue;}const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,n:bronze===4?tufts+2:bronze===2?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||bronze===4||wide>2.5?1:3)+(bronze===2||bronze===4?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
+  for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){if(bronze===3){trees.push(planted(x,y,z,wide,high));continue;}const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,dark:bronze===5,n:bronze===4?tufts+2:bronze===2||bronze===5?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||bronze>3||wide>2.5?1:3)+(bronze===2||bronze>3?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
   const lump=n=>tufts&&(n===tufts+1||n===tufts+2)?tufts:n===bushes+1?bushes:tiers&&n===tiers?5:n>5&&n<9?n-3:n===11?5:n,counts=models.map((_,n)=>trees.filter(tree=>tree.n===n).length),lumps=models.map((_,n)=>trees.filter(tree=>lump(tree.n)===n).length);
   const enlarged=({n,matrix})=>{const m=models[n],l=models[lump(n)];return m===l||!m.h?matrix:matrix.clone().scale(new T.Vector3(m.r/l.r,m.h/l.h,m.r/l.r));};
   const middle=new T.Vector3(),wide=new T.Sphere();for(const t of trees)middle.add(t);middle.y=0;middle.divideScalar(trees.length||1);
@@ -57,13 +57,13 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
       return list;
     });
     // Sending a list again stalls the drawing, so a model keeps the one it has until a tree joins or leaves it.
-    const sent=models.map(()=>null),light=models.map((_,n)=>trees.some(tree=>tree.pale&&(detail==="map"?lump(tree.n):tree.n)===n)),PLAIN=new T.Color(1,1,1),PALE=new T.Color(1.9,2.4,1.3);
+    const sent=models.map(()=>null),light=models.map((_,n)=>trees.some(tree=>(tree.pale||tree.dark)&&(detail==="map"?lump(tree.n):tree.n)===n)),PLAIN=new T.Color(1,1,1),PALE=new T.Color(1.9,2.4,1.3),DARK=new T.Color(.42,.5,.5);
     return {set(chosen){
       const lists=models.map(()=>[]);for(const tree of trees)if(chosen.has(tree))lists[detail==="map"?lump(tree.n):tree.n].push(tree);
       lists.forEach((list,i)=>{
         if(sent[i]&&sent[i].length===list.length&&list.every((tree,k)=>tree===sent[i][k]))return;
         sent[i]=list;
-        for(const mesh of parts[i]){list.forEach((tree,k)=>mesh.setMatrixAt(k,detail==="map"?tree.far??=enlarged(tree):tree.matrix));if(light[i])list.forEach((tree,k)=>mesh.setColorAt(k,tree.pale?PALE:PLAIN));if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.count=list.length;mesh.visible=list.length>0;mesh.instanceMatrix.needsUpdate=true;}
+        for(const mesh of parts[i]){list.forEach((tree,k)=>mesh.setMatrixAt(k,detail==="map"?tree.far??=enlarged(tree):tree.matrix));if(light[i]&&(detail==="map"||mesh.material.alphaTest))list.forEach((tree,k)=>mesh.setColorAt(k,tree.pale?PALE:tree.dark?DARK:PLAIN));if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.count=list.length;mesh.visible=list.length>0;mesh.instanceMatrix.needsUpdate=true;}
       });
     }};
   }
@@ -71,6 +71,7 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
   root.userData.eye=eye;
   // `at`: the eye in the metres of this surface; `allowed`: the leaves are loaded and the view is close.
   root.userData.update=(at,allowed)=>{
+    window.HK_STREET_TRAFFIC?.[id]?.root?.userData.update(at,allowed);   // the buses and taxis, which stand in the waterfront (tst-traffic.js), are built in full with the leaves
     if(allowed===shown&&(!allowed||last&&last.distanceToSquared(at)<36))return;
     shown=allowed;last=(last??new T.Vector3()).copy(at);
     if(allowed)near??=tier("mapExterior");

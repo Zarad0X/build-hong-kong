@@ -1,0 +1,59 @@
+// K11 MUSEA close by: names over the shops, the fittings of the sign boxes, the mirror tiles of the Visual Corridor, the garden
+// arcade and the greenhouse, light fittings, weathering. The map does not load this file. Sources: studio/landmarks/k11.md.
+window.K11Close=k=>{
+  const {T,hk,rnd,root,mall,roof,artus,M,std,face,block,flat,rect,lane,dress,along,skin,ledge,bar,wall,PORTALS,WOOD,GLOW}=k,P=window.HK_PROPS;
+  const many=(g,geo,m,L,name)=>{const i=new T.InstancedMesh(geo,m,L.length),o=new T.Object3D(),c=new T.Color();L.forEach(([x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0,col],n)=>{o.position.set(x,y,z);o.rotation.set(rx,ry,rz,"YXZ");o.scale.set(sx,sy,sz);o.updateMatrix();i.setMatrixAt(n,o.matrix);if(col!==undefined)i.setColorAt(n,c.set(col));});i.name=name;i.castShadow=i.receiveShadow=true;g.add(i);return i;};
+  const unit=new T.BoxGeometry(1,1,1),drum=new T.CylinderGeometry(1,1,1,12);
+
+  // ---- names, only those a dated photograph shows (09-2022, 05-2022, 09-2024, 03-2025), in plain letters
+  const NAMES=[["Cartier","italic 500 92px 'Snell Roundhand','Apple Chancery',cursive","#e9dcc0"],["SAINT LAURENT","700 74px 'Helvetica Neue',Arial,sans-serif","#c9a25a"],["GUCCI","500 92px 'Times New Roman',serif","#5b5a55"],["LOEWE","500 84px 'Times New Roman',serif","#2d2b29"],["GIORGIO ARMANI","500 74px 'Times New Roman',serif","#2d2b29"],["ARTUS","500 80px Georgia,serif","#d9c39a"]];
+  const page=hk.canvas(1024,768,(c,w)=>{c.clearRect(0,0,w,768);c.textAlign="center";c.textBaseline="middle";NAMES.forEach(([t,f,q],i)=>{c.font=f;c.fillStyle=q;c.fillText(t,w/2,i*128+66,w-20);});});page.colorSpace=T.SRGBColorSpace;page.anisotropy=8;
+  M.names=std("#ffffff",.5,.1,{map:page,transparent:true,alphaTest:.35,emissive:"#ffffff",emissiveMap:page,emissiveIntensity:.12});GLOW.push([M.names,.12,1.6]);
+  const name=(i,w,t,y,h,d)=>{const s=h*8,v1=1-i/6,v0=1-(i+1)/6;w.pane(mall,M.names,t-s/2,t+s/2,y,y+h,d,[[0,v0],[1,v0],[1,v1],[0,v1]]);};
+  name(0,wall([-13.7,56.2],[-2.6,56]),3.6,11.1,1.5,.28);name(1,wall([8.8,55.8],[26.6,53.6]),14.2,12.1,1.05,.12);name(2,wall([31.6,52.6],[51.4,45.6]),10.3,11.6,1.5,.4);
+  {const q=wall([22.6,-21],[11,-25]),b=wall([9.6,-27.6],[5.4,-28.6]);b.bar(mall,M.white,.2,b.L-.1,7.2,8.5,0,.12);name(4,b,b.L/2,7.35,.95,.15);}
+  {const l=lane(k.inset(k.N,.7).slice(1)),[x,z]=along(l,62),[u,v]=along(l,68.4);name(3,wall([x,z],[u,v]),3.2,3.95,.95,.34);}
+  {const v=wall([42,2],[37.8,-26]);v.bar(mall,M.timber,24.6,27.4,2.4,4,0,.3);name(5,v,26,2.8,.7,.33);}
+  // a cluster of coloured glass rods hangs at that door
+  {const L=[];for(let i=0;i<90;i++){const a=i*2.4,r=.1+.75*Math.sqrt(i/90);L.push([40.9+Math.cos(a)*r,6.1-r*.9+rnd()*.5+.4,-20+Math.sin(a)*r,.028,.55,.028]);}M.rod=std("#c98a9c",.25,.1,{emissive:"#ff9fbb",emissiveIntensity:.25});many(mall,drum,M.rod,L,"k11_chandelier");}
+
+  // ---- the sign boxes: glass on rods with small steel studs, one storey line behind
+  {const L=[],R=[];for(const [pts,y0,y1] of [[[[24.9,-21],[24.6,-23.8],[23.4,-25.2],[9.6,-29.9],[8.4,-24]],15.4,25],[[[-58,-16],[-59.3,-20.9],[-71,-13.9],[-68,-9]],15.4,23.9],[[[-3.3,52],[-3.6,56.4],[7,57.6],[8.6,54]],15.2,23.4],[[[55.6,42],[56.2,46.8],[74.3,37.2],[74,33]],15.6,23.8]]){const l=lane(pts,1.5);
+      for(let t=.6;t<l.len;t+=1.45){const [x,z,a,b]=along(l,t);for(let y=y0+.5;y<y1;y+=.95)L.push([x+a*.05,y,z+b*.05,.045,.045,.045]);R.push([x+a*.03,(y0+y1)/2,z+b*.03,.014,y1-y0,.014]);}}
+    many(mall,new T.IcosahedronGeometry(1,0),M.steel??=std("#c9cbca",.3,.7),L,"k11_glass_studs");many(mall,unit,M.steel,R,"k11_glass_rods");}
+  // ---- gates: frames round the doors, handles, a rail of light over each arch
+  for(const {w,s,n} of PORTALS)for(let i=0;i<n;i++){const a=i*s+.12,b=(i+1)*s-.12;for(const t of [a,(a+b)/2,b-.07])w.bar(mall,M.dark,t,t+.07,0,3,-.62,-.55,true,false);for(const t of [(a+b)/2-.14,(a+b)/2+.17])w.bar(mall,M.gold,t,t+.04,.8,2,-.55,-.47);w.bar(mall,M.dark,a,b,5.6,5.72,-.69,-.62,false);w.bar(mall,M.dark,a,b,8.5,8.62,-.69,-.62,false);}
+
+  // ---- light: spots under the first tier and the folded ceiling, a line of white at the foot of the glass tubes
+  {const L=[],spot=(x,y,z)=>L.push([x,y,z,.09,.03,.09]);const l=lane(k.inset(k.N,1.3).slice(1));for(let t=2;t<l.len;t+=2.2){const [x,z]=along(l,t);spot(x,13.18,z);}for(let i=0;i<46;i++){const z=-49+i*1.9,x=57+(z+49)*.13+(i%3-1)*5.4;spot(x,7.9,z);}
+    M.spot=std("#efe6d4",.5,0,{emissive:"#ffe2b4",emissiveIntensity:.5});GLOW.push([M.spot,.5,3]);many(mall,drum,M.spot,L,"k11_spots");}
+  M.wash=std("#a2968a",.5,.2,{emissive:"#f2f6ff",emissiveIntensity:0});GLOW.push([M.wash,0,1.3]);
+  for(const [p,y,r] of [[[[8.4,1.5],[13.4,-8.5],[14.8,-20,6],[9.5,-26.2,6],[-4.4,-26.2]],32.5,4],[[[-19,54.7],[2.6,54.9,5],[3.9,44],[3.2,31]],32.5,4],[[[19.9,25],[19.6,46],[21.4,56.2,8],[25.6,54.4],[42.4,49.6],[53,44.4],[73.6,35],[83.6,30.2,7],[83.8,17.6]],32.7,5],[[[38,-21.5],[36.4,-23.2,2],[28.2,-25,6],[26.8,-14],[19.9,25]],32.7,4]])skin(mall,M.wash,lane(p,r,false,8),y,y+.1,.5);
+
+  // ---- Visual Corridor: mirror tiles hung at every angle in a frame of bronze (Leigh & Orange with K11; 09-2022)
+  {const {x0,x1,z0,z1,y}=k.VOID,L=[],C=["#4e6d62","#6f8d80","#8c8f83","#a08a5e","#c9c4ae","#2f403b","#5d6f73","#b59f6c"],n=17,m=18;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=x0+.9+(x1-x0-1.8)*i/(n-1),z=z0+1.2+(z1-z0-2.4)*j/(m-1)-(x-x0)*.12;if(rnd()<.06)continue;L.push([x,y-.55-rnd()*.5,z,.84,.03,.84,(rnd()-.5)*.55,(rnd()-.5)*.2,(rnd()-.5)*.55,C[Math.floor(rnd()*8)]]);}
+    M.mirror=std("#ffffff",.12,.75);many(artus,unit,M.mirror,L,"k11_mirror_tiles");const l=lane([[x0-.4,z1-.2],[x1+.6,z1-2.4],[x1-.4,z0-3.4],[x0-.4,z0+.2]],2.4,true);bar(artus,M.slab,l,y-1.2,y,-.1,.55);skin(artus,M.edge,l,y-1.2,y-1.1,.57);skin(artus,M.dark,dress([...l.p].reverse(),true),y-1.2,y,.1);}
+
+  // ---- the garden arcade: nine ribs, glass between and over them (aerial photograph: 15.6 by 2.9 m)
+  {const Y=38.06,cx=-12.1,cz=-9.6,W=15.6,A=.03,co=Math.cos(A),si=Math.sin(A),at=(a,b)=>[cx+a*co+b*si,cz-a*si+b*co],B=1.335,rib=window.makeGardenRib(T);M.rib=std("#86533b",.43,.31);
+    many(roof,rib,M.rib,Array.from({length:9},(_,j)=>{const [x,z]=at((j/8-.5)*W,0);return [x,Y,z,1,1,1,0,A,0];}),"k11_garden_ribs").geometry.name="makeGardenRib";
+    const arc=[[-B,.05],[-B,2.36],[-1.289,2.59],[-1.159,2.784],[-.965,2.914],[-.735,2.96],[.735,2.96],[.965,2.914],[1.159,2.784],[1.289,2.59],[B,2.36],[B,.05]],pt=(a,[b,y])=>{const [x,z]=at(a,b);return [x,Y+y,z];};
+    for(let i=1;i<arc.length;i++){const q=[pt(-W/2,arc[i-1]),pt(W/2,arc[i-1]),pt(W/2,arc[i]),pt(-W/2,arc[i])];face(roof,M.rail,q);face(roof,M.rail,[...q].reverse());}
+    flat(roof,M.bark,[at(-W/2,B),at(W/2,B),at(W/2,-B),at(-W/2,-B)],Y+.02);const L=[];for(let j=0;j<48;j++)for(const s of [-1,1]){const [x,z]=at(-W/2+W*(j+.5)/48,s*(B+.02));L.push([x,Y+1.2,z,.03,2.3,.05,0,A,0]);}for(const s of [-1,1]){const [x,z]=at(0,s*(B+.02));L.push([x,Y+2.36,z,W,.08,.08,0,A,0]);}for(let j=0;j<8;j++){const [x,z]=at((j/8-.4375)*W,0);L.push([x,Y+.45,z-.9,1.3,.07,.42,0,A,0],[x-.5,Y+.22,z-.9,.06,.42,.36,0,A,0],[x+.5,Y+.22,z-.9,.06,.42,.36,0,A,0]);}many(roof,unit,M.bronze,L,"k11_arcade_frame");}
+
+  // ---- the greenhouse of the eighth floor: 12.8 by 8.6 m, thin steel, a low pitched roof, growing benches (LAAB)
+  {const Y=43.72,cx=61.36,cz=-3.72,A=-Math.PI/2+.018,W=12.77,D=8.62,co=Math.cos(A),si=Math.sin(A),at=(a,y,b)=>[cx+a*co+b*si,y,cz-a*si+b*co],pitch=b=>Y+2.85-b*.115,L=[],put=(a,y,b,w,h,d)=>L.push([...at(a,y,b),w,h,d,0,A,0]);
+    for(const s of [-1,1]){for(let j=-10;j<=10;j++)put(j*.61,(pitch(s*D/2)+Y)/2,s*D/2,.035,pitch(s*D/2)-Y,.12);put(0,pitch(s*D/2)-.1,s*D/2,W,.08,.13);put(0,Y+1.05,s*D/2,W,.05,.08);for(let j=-6;j<=6;j++){const b=j*D/12;put(s*W/2,(pitch(b)+Y)/2,b,.12,pitch(b)-Y,.035);}}
+    for(let i=-6;i<=6;i++)put(0,pitch(i*D/12)+.03,i*D/12,W,.05,.05);for(let i=-3;i<=3;i++)L.push([...at(i*2.05,pitch(0)-.1,0),.07,.12,D,Math.atan(.115),A,0]);many(roof,unit,M.bronze,L,"k11_greenhouse_frame");
+    const c=[[-W/2,D/2],[W/2,D/2],[W/2,-D/2],[-W/2,-D/2]];c.forEach(([a,b],i)=>{const [u,v]=c[(i+1)%4],q=[at(a,Y,b),at(u,Y,v),at(u,pitch(v),v),at(a,pitch(b),b)];face(roof,M.rail,q);face(roof,M.rail,[...q].reverse());});face(roof,M.rail,c.map(([a,b])=>at(a,pitch(b)+.05,b)));flat(roof,M.bark,c.map(([a,b])=>{const q=at(a,0,b);return [q[0],q[2]];}),Y+.02);
+    const S=[],V=[];for(const b of [-2.6,0,2.6]){S.push([...at(0,Y+.72,b),W-2.4,.1,1.1,0,A,0]);for(const a of [-4.6,0,4.6])S.push([...at(a,Y+.34,b),.08,.68,.9,0,A,0]);for(let i=0;i<34;i++)V.push([...at(-4.9+i*.3,Y+.95+rnd()*.1,b+(rnd()-.5)*.6),.2,.2+rnd()*.16,.2,0,rnd()*3,0,["#6f8f3f","#8fa653","#55753a","#a9a14e"][i%4]]);}many(roof,unit,M.white,S,"k11_benches");many(roof,new T.IcosahedronGeometry(1,0),std("#ffffff",1),V,"k11_seedlings");
+    // rows of raised crop beds beside it
+    const R=[],G=[];for(let i=0;i<5;i++)for(let j=0;j<3;j++){const x=68.6+i*1.95,z=-7.2+j*2.7;R.push([x,43.86,z,1,.5,2.2]);for(let n=0;n<9;n++)G.push([x+(rnd()-.5)*.7,44.2+rnd()*.1,z-1+n*.25,.19,.22+rnd()*.15,.19,0,rnd()*3,0,["#6f8f3f","#93a94f","#4f6e35"][(i+j+n)%3]]);}many(roof,unit,M.white,R,"k11_crop_boxes");many(roof,new T.IcosahedronGeometry(1,0),std("#ffffff",1),G,"k11_crops");}
+
+  // ---- terraces of the flats and the sky deck: low chairs and tables
+  {const L=[];for(const {l,y} of k.SHEETS)for(let t=3;t<l.len;t+=5.4){if(rnd()<.55)continue;const [x,z,a,b]=along(l,t),q=Math.atan2(a,b);L.push([x-a*.95,y+.34,z-b*.95,.62,.4,.6,0,q,0]);}for(const z of [12.8,15.9,18.9,22,25.2])for(const [u,v] of [[-.9,0],[.9,0],[0,.9]])L.push([-82.4+u,33.72,z+v,.55,.6,.55]);many(artus,unit,std("#9f968a",.9),L,"k11_seats");}
+
+  if(k.studio){k.cinema=window.K11Cinema(k);k.cinema.visible=false;}
+  // rain leaves faint runs under the bands and on the walls that face the lane (09-2024)
+  root.userData.afterFinish=()=>{const aged=P.weather({hk});aged(M.stone,"stone",{runs:.16,foot:.12,broad:.06,patch:0,salt:0});aged(M.pier,"stone",{runs:.12,foot:.2,broad:.06,patch:0,salt:0});aged(M.dim,"stone",{runs:.12,foot:.2,broad:.08,patch:0,salt:0});aged(M.deck,"concrete",{runs:0,broad:.14,patch:.08,foot:0});aged.finish(root);};
+};

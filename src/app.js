@@ -253,7 +253,7 @@
     // dense district; a phone has neither the memory nor the pixels for more than two.
     const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
     let samples=0;
-    const lods=[],cache=window.createExteriorCache(old=>{keepShaders(old);release(old);},handheld?2:8,handheld?0:(navigator.deviceMemory??8)>=8?1e9:4e8);
+    const lods=[],cache=window.createExteriorCache(old=>{keepShaders(old);release(old);},handheld?2:8,handheld?0:(navigator.deviceMemory??8)>=8?5e8:3e8);
     // Three.js deletes a shader with the last material that uses it, and compiling it again for the next model halts
     // the drawing. One use too many keeps it; there are a few hundred at most, whatever is built and given up.
     const kept=new Set();

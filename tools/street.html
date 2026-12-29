@@ -64,9 +64,20 @@ window.done=(async()=>{
     }catch(error){failed.push(l.id+": "+error.message);}
     dirty=2;
   }
+  // The Tsim Sha Tsui waterfront is not one of the street areas: its paving, gardens and the minor buildings along it (Star House, The Salisbury)
+  // come from src/districts/tsim-sha-tsui.js, as on the map.
+  const quay=window.tstSite,cleared=[];
+  if(quay){
+    const x=(quay.coordinates[0]-street.coordinates[0])*K,z=(street.coordinates[1]-quay.coordinates[1])*111195,[a,b,c,d]=[x-246,z-268,x+679,z+111];
+    if(a<east&&c>west&&b<south&&d>north){
+      await Promise.all((quay.groundUses??[]).map(id=>HK_LOADER.load(id,"close")));
+      const o=buildTstGround(true);o.position.set(x,.38,z);scene.add(o);o.updateMatrixWorld(true);o.userData.facade?.view?.toLocal.copy(o.matrixWorld).invert();o.userData.alignStreet?.();
+      o.traverse(m=>{if(m.userData?.eye?.isVector3)eyes.push([m.userData.eye]);});cleared.push([[a,b],[c,b],[c,d],[a,d]]);dirty=9;
+    }
+  }
   // Past the modelled streets the plain city goes on, as on the map: a box for each building (tools/far-city.mjs).
   await HK_LOADER.files(HK_FAR_SCRIPTS);
-  const taken=[...HK_STREETS.filter(s=>s.blocks).map(({coordinates:[a,b],blocks:[w,n,e,s],within})=>{const x=(a-street.coordinates[0])*K,z=(street.coordinates[1]-b)*111195;return (within??[[w,n],[e,n],[e,s],[w,s]]).map(p=>[p[0]+x,p[1]+z]);}),
+  const taken=[...cleared,...HK_STREETS.filter(s=>s.blocks).map(({coordinates:[a,b],blocks:[w,n,e,s],within})=>{const x=(a-street.coordinates[0])*K,z=(street.coordinates[1]-b)*111195;return (within??[[w,n],[e,n],[e,s],[w,s]]).map(p=>[p[0]+x,p[1]+z]);}),
     ...stood.map(o=>{const {min:a,max:b}=new T.Box3().setFromObject(o);return [[a.x,a.z],[b.x,a.z],[b.x,b.z],[a.x,b.z]];})];
   const inside=(r,x,z)=>r.reduce((t,[a,b],i)=>{const [c,d]=r.at(i-1);return b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a?!t:t;},false),n=2**14,plain=[];
   for(const [x,y,text] of HK_FAR_CITY)for(let q=Uint8Array.from(atob(text),c=>c.charCodeAt(0)),i=0;i<q.length;i+=7){

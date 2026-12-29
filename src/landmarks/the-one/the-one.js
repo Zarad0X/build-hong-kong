@@ -50,7 +50,7 @@ window.buildTheOne=detail=>{
   const M={
     // The mosaic's own panes: one row and one column of the pattern to a pane.
     // no two blue panes alike: tone and depth change from one to the next (2020-01, 2020-11)
-    blue:over(clad.glass(std("#1c3a78",.08,.1),{sky:"#3268ab",up:"#1c4688",town:"#182b4a",mirror:.6,pane:[STEP,.8865],joint:J,line:"#14233f",tilt:.16,bow:.14,roofs:46,uv:true}),"panes","vec2 q_=floor(vUv/cPane.xy);outgoingLight*=mix(.62,1.32,cHash(q_+17.));"),
+    blue:over(clad.glass(std("#1c3a78",.08,.1),{sky:"#2c5891",up:"#21559f",town:"#152745",mirror:.6,pane:[STEP,.8865],joint:J,line:"#14233f",tilt:.16,bow:.14,roofs:46,uv:true}),"panes","vec2 q_=floor(vUv/cPane.xy);outgoingLight*=mix(.62,1.32,cHash(q_+17.));"),
     white:clad.metal(std("#dfe3e9",.5,.15),{sky:"#edf1f6",town:"#c3c9d2",panel:[STEP,.8865],joint:J,line:"#5d6672",matte:.75,vary:.04,uv:true}),
     grey:clad.metal(std("#7c818b",.5,.15),{sky:"#949aa5",town:"#666b75",panel:[STEP,.8865],joint:J,line:"#3c434e",matte:.75,vary:.04,uv:true}),
     // On Granville Road, mostly in shade, the pale panes are bluer (2020-11).
@@ -63,7 +63,7 @@ window.buildTheOne=detail=>{
     band:lived(std("#24406b",.08,.1),"office",{...office,cell:[2.93,3.4]},{sky:"#3a6fae",up:"#2a5a9a",town:"#1f3a60",mirror:.55,pane:[STEP,1.72],joint:J,line:"#16294a",tilt:.14,bow:.12,roofs:40,uv:true}),
     open:lived(std("#3f6a90",.08,.1),"office",{...office,cell:[2.93,2.41]},{sky:"#7aaac6",up:"#4a80a8",town:"#385d79",mirror:.6,pane:[STEP,2.41],joint:J,line:"#33566f",tilt:.12,bow:.12,roofs:30,uv:true}),
     sky:lived(std("#33608c",.08,.1),"office",{...office,cell:[2.93,2.27]},{sky:"#5f97c0",up:"#356f9f",town:"#2f5474",mirror:.6,pane:[STEP,2.267],at:[0,80.4],joint:J,line:"#284864",tilt:.12,bow:.12,roofs:20,uv:true}),
-    mirror:clad.glass(std("#7f9cb0",.06,.2),{sky:"#a3c8db",up:"#6f9fbd",town:"#5f7a89",mirror:.82,pane:[STEP,2.359],joint:J,line:"#5b7382",tilt:.10,bow:.10,roofs:34,uv:true}),
+    mirror:clad.glass(std("#7f9cb0",.06,.2),{sky:"#86aec6",up:"#7aabc9",town:"#536d7c",mirror:.82,pane:[STEP,2.359],joint:J,line:"#5b7382",tilt:.10,bow:.10,roofs:34,uv:true}),
     lattice:std("#e7eaec",.55,.1),ledge:plate("#d9dcdd","#eceff0","#b4b8bb"),vent:clad.metal(std("#8b9195",.6,.2),{sky:"#a4aaae",town:"#767c80",ribs:{pitch:140,width:70,depth:60,run:"across",behind:.3},matte:.7,uv:true}),
     // Tan stone, 1.5 by 0.75 m, open dark joints (2020-01).
     stone:clad.tile(std("#cfae97",.75),{color:"#cfae97",grout:"#8f7564",size:[1500,750],joint:far?14:12,bond:0,vary:.05,gloss:.05,uv:true}),

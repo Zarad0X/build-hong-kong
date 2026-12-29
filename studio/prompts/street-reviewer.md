@@ -10,6 +10,6 @@
 
 ```json
 {"reviewer":"子代理的名稱和模型",
- "views":{"角度名稱":{"likeness":3,"why":"最像和最不像的各一點"}},
+ "views":{"角度名稱":{"likeness":"1 至 5","why":"最像和最不像的各一點"}},
  "findings":[{"severity":"severe","view":"角度名稱","at":[12,0,-30],"real":"照片上看到的","model":"模型上看到的","fix":"怎樣改","cause":"misread"}]}
 ```

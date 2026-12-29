@@ -38,12 +38,18 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
       const list=[];group.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);if(detail==="map"&&m.kind!=="palm")rough(g);const copy=new T.InstancedMesh(g,o.material,counts[n]);copy.count=0;copy.boundingSphere=wide;copy.name="street-trees";root.add(copy);list.push(copy);});
       return list;
     });
+    // Sending a list again stalls the drawing, so a model keeps the one it has until a tree joins or leaves it.
+    const sent=models.map(()=>null);
     return {set(chosen){
-      const n=models.map(()=>0);for(const tree of chosen){for(const mesh of parts[tree.n])mesh.setMatrixAt(n[tree.n],tree.matrix);n[tree.n]++;}
-      parts.forEach((list,i)=>{for(const mesh of list){mesh.count=n[i];mesh.visible=n[i]>0;mesh.instanceMatrix.needsUpdate=true;}});
+      const lists=models.map(()=>[]);for(const tree of trees)if(chosen.has(tree))lists[tree.n].push(tree);
+      lists.forEach((list,i)=>{
+        if(sent[i]&&sent[i].length===list.length&&list.every((tree,k)=>tree===sent[i][k]))return;
+        sent[i]=list;
+        for(const mesh of parts[i]){list.forEach((tree,k)=>mesh.setMatrixAt(k,tree.matrix));mesh.count=list.length;mesh.visible=list.length>0;mesh.instanceMatrix.needsUpdate=true;}
+      });
     }};
   }
-  const far=tier("map");let near=null,last=null,shown=false;far.set(trees);
+  const far=tier("map");let near=null,last=null,shown=false;far.set(new Set(trees));
   root.userData.eye=eye;
   // `at`: the eye in the metres of this surface; `allowed`: the leaves are loaded and the view is close.
   root.userData.update=(at,allowed)=>{
@@ -54,7 +60,7 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
     // Every tree changes at a distance of its own, so no ring moves across the streets.
     for(const tree of trees)tree.d=Math.hypot(at.x-tree.x,at.y,at.z-tree.z)*tree.early;
     const close=allowed?trees.filter(tree=>tree.d<reach).sort((a,b)=>a.d-b.d).slice(0,most):[],taken=new Set(close);
-    near.set(close);far.set(trees.filter(tree=>!taken.has(tree)));
+    near.set(taken);far.set(new Set(trees.filter(tree=>!taken.has(tree))));
   };
   return root;
 };

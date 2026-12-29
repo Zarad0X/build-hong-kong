@@ -1,0 +1,124 @@
+{
+  "id": "far-east-finance",
+  "name": "遠東金融中心",
+  "english": "Far East Finance Centre",
+  "district": "金鐘",
+  "year": 1982,
+  "builder": "buildFarEastFinance",
+  "order": 1038,
+  "coordinates": [
+    114.1639839,
+    22.2800441
+  ],
+  "heading": 39.18,
+  "height": 178.6,
+  "breadth": 89,
+  "shape": "一幢金色鏡面玻璃直身高樓，兩條褐色設備層把它分成三段；腳下是同樣金色的凹凸平台，兩條金框行人天橋伸進平台，樓頂向海一面豎着一幅大屏幕。",
+  "credit": "1982 年落成 · 王歐陽建築師事務所",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "維基百科：落成年份、建築師",
+      "https://zh.wikipedia.org/wiki/%E9%81%A0%E6%9D%B1%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%83"
+    ],
+    [
+      "維基共享：海港一面（2009-06）",
+      "https://commons.wikimedia.org/wiki/File:Far_East_Finance_Centre_2009.jpg"
+    ],
+    [
+      "維基共享：添馬公園看東北角（2012-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Tamar_Park_view_facades_Lippo_Centre_Far_East_Finance_Centre_BOA_Tower_Sept-2012.JPG"
+    ],
+    [
+      "維基共享：德立街東段（2025-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Far_East_Finance_Centre_shop_Bank_Negara_Indonesia_March_2025_R12S_01.jpg"
+    ],
+    [
+      "維基共享：德立街西段（2010-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_03_%E5%BE%B7%E7%AB%8B%E8%A1%97_Drake_Street_tree_Far_East_Finance_Centre_Summer_2010.JPG"
+    ],
+    [
+      "維基共享：正門招牌（2012）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Drake_Street_Far_East_Finance_Centre_name_sign_Nov-2012.jpg"
+    ],
+    [
+      "維基共享：夏慤道一面（2020-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_Admiralty_Harcourt_Road_view_Far_East_Finance_Centre_October_2020_SS2.jpg"
+    ],
+    [
+      "維基共享：夏慤道夜景，東段招牌（2022-03）",
+      "https://commons.wikimedia.org/wiki/File:Harcourt_Road_22-03-2022.jpg"
+    ],
+    [
+      "維基共享：俯視平台與樓頂（2006-08）",
+      "https://commons.wikimedia.org/wiki/File:Far_east_finance_centre.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "德立街"
+    ],
+    [
+      "entrance",
+      "正門"
+    ],
+    [
+      "bridge",
+      "行人天橋"
+    ],
+    [
+      "harbour",
+      "海港一面"
+    ],
+    [
+      "harcourt",
+      "夏慤道"
+    ],
+    [
+      "glass",
+      "金色玻璃"
+    ],
+    [
+      "podium",
+      "平台"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [
+    "far-east-finance_ground",
+    "far-east-finance_opposite"
+  ],
+  "occlusion": true,
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "roadside",
+    "tree"
+  ],
+  "shadows": true,
+  "closeUp": [
+    89,
+    30,
+    78
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 17.2,
+  "pinBearing": 205,
+  "short": "遠東金融",
+  "color": "#b8925f",
+  "viewerLight": {
+    "study": true
+  }
+}

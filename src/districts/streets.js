@@ -32,7 +32,7 @@ window.HK_STREETS=[
   {id:"tst",coordinates:[114.1722,22.2972],box:[-420,-440,510,400],blocks:[-350,-366,345,262],within:[[-350,262],[-350,-250],[-55.1,-250],[-62.4,-356.2],[53.9,-364.1],[56.8,-320.7],[106.7,-324.1],[110.1,-274.2],[28.3,-268.6],[30,-250],[345,-250],[345,262]],props:["grove"],leaves:[.62,.48,.95],
     scripts:["districts/ground/surface.js","districts/ground/sunk.js","districts/ground/tst.js",
       "districts/ground/blocks.js","districts/ground/tst-blocks.js",
-      "districts/ground/fronts.js","districts/ground/old.js","districts/ground/tst-west.js","districts/ground/tst-east.js","districts/ground/tst-north.js","districts/ground/tst-one.js","districts/ground/tst-lanes.js","districts/ground/tst-park.js","districts/ground/tst-salisbury.js","districts/ground/tst-signs.js","districts/ground/tst-fronts.js"],
+      "districts/ground/fronts.js","districts/ground/old.js","districts/ground/tst-west.js","districts/ground/tst-east.js","districts/ground/tst-north.js","districts/ground/tst-one.js","districts/ground/tst-lanes.js","districts/ground/tst-park.js","districts/ground/tst-salisbury.js","districts/ground/tst-terrace.js","districts/ground/tst-signs.js","districts/ground/tst-fronts.js"],
     planting:["districts/ground/trees.js","districts/ground/tst-trees.js"]},
 ];
 // The ordinary city from afar, fetched once the opening view stands.

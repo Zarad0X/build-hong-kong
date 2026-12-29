@@ -3,6 +3,19 @@
 // Everything here is written in the area's own metres [x, z], x east and z south, and turned into street metres of Nathan Road at the last moment.
 (()=>{
 const TX=-.0678,TZ=-.9977,sd=([x,z])=>[(x-13)*TX+(z-200)*TZ,(x-13)*TZ-(z-200)*TX],mix=(a,b,t)=>a+(b-a)*t,between=(p,q,t)=>[mix(p[0],q[0],t),mix(p[1],q[1],t)],far=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);
+// The same plan metres for the garden and the terrace beside the road (tst-garden.js, tst-terrace.js).
+window.HK_TST_PLAN=({front,street})=>{
+  const T=window.THREE,turn=([x,z])=>Math.atan2(x*TZ-z*TX,x*TX+z*TZ),along=(pts,f)=>{for(let i=1;i<pts.length;i++)f(pts[i-1],pts[i],i);};
+  const facing=(p,to,wide=1)=>{const [s,d]=sd(p),t=turn(to),c=Math.cos(t),n=Math.sin(t);return front(s+n*wide/2,d-c*wide/2,s-n*wide/2,d+c*wide/2);},wall=(p,q)=>front(...sd(p),...sd(q));
+  const split=(pts,step)=>{const out=[pts[0]];along(pts,(p,q)=>{const n=Math.max(1,Math.round(far(p,q)/step));for(let k=1;k<=n;k++)out.push(between(p,q,k/n));});return out;};
+  const shifted=(pts,k)=>pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],l=far(a,b)||1;return [p[0]-(b[1]-a[1])/l*k,p[1]+(b[0]-a[0])/l*k];});
+  const within=(ring,[x,z])=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[p,q]=ring[j];if((b>z)!==(q>z)&&x<(p-a)*(z-b)/(q-b)+a)c=!c;}return c;};
+  const right=ring=>ring.reduce((n,p,i)=>{const q=ring[(i+1)%ring.length];return n+p[0]*q[1]-q[0]*p[1];},0)<0?ring.slice().reverse():ring;
+  // A flat piece of ground, or with `up` -1 the underside of a slab; and a block with upright sides. `skip` leaves out a side by its number.
+  const flat=(ring,y,o,up=1)=>{for(const t of T.ShapeUtils.triangulateShape(ring.map(p=>new T.Vector2(...p)),[]))street.tilt(t.map(k=>[...sd(ring[k]),y]),o,[0,up,0]);};
+  const skirt=(ring,y0,y1,o,skip=[])=>right(ring).forEach((p,i,r)=>{const q=r[(i+1)%r.length];if(far(p,q)>.02&&!skip.includes(i))wall(q,p).plane(0,far(p,q),y0,y1,0,o);});
+  const round=(x,z,a,b=a,n=24,turned=0)=>Array.from({length:n},(_,i)=>{const t=i/n*Math.PI*2,u=a*Math.cos(t),v=b*Math.sin(t);return [x+u*Math.cos(turned)-v*Math.sin(turned),z+u*Math.sin(turned)+v*Math.cos(turned)];});
+  return {sd,mix,between,far,turn,along,facing,wall,split,shifted,within,right,flat,skirt,round};};
 // The southern kerb, west to east, and behind it the edge of the land of the promenade, which lies .33 m higher.
 const KERB=[[-275.5,326],[-267,322.3],[-261.5,317.6],[-254,314],[-245,311.4],[-236,309.4],[-224.5,307.6],[-211,305.9],[-196.5,304.5],[-187,303.7],[-170,302.4],[-157,301],[-138,299.6],[-127,298.4],[-116,297.5],[-98.5,296.7],[-79.5,296],[-56,295.6],[-42.5,295],[-17,293.7],[.5,293.1],[14.5,292.8],[31,292.7],[43.7,290.7],[53.5,289.9],[64,289.2],[80,288.3],[97,287.6],[112,287.5],[131.4,287.5],[142,287.3],[152.5,284.7],[165.5,282.7],[180.5,280.6],[194.5,279.2],[205,277.4],[215.5,275],[225,271.8],[237,268],[247,264],[254,259],[267,253.6],[277,249],[291,243],[300,238.6],[310.5,234.9],[323.5,229.8],[336,223.5],[350.5,216.2],[362,209.6],[371.5,204],[381,197.4],[399.5,183.4],[411.7,174.4]];
 const LAND=[[-280.8,327.6],[-271.6,327.4],[-262,321.4],[-252.5,317.8],[-235.5,313.4],[-210.6,309.9],[-186.6,307.7],[-157,305],[-141.5,303.8],[-127,302.4],[-116,301.5],[-79.5,300],[-56,299.4],[-42.3,298.6],[-17,297.2],[1,296.9],[33,296.8],[51.5,296.4],[53,301],[60,309.8],[66,311],[100,311],[109.5,306],[113.6,299],[114.5,292.6],[151,292.4],[166,287.6],[181,285.4],[195,284],[206,282],[217,279.4],[227,276],[239,272],[249,267.8],[256,262.8],[269,257.5],[279,253],[293,247],[302,242.7],[312,239],[328,231.6],[338,227.4],[352.5,220],[364,213.6],[374,207.6],[384,200.6],[402,187.2],[414,178]];

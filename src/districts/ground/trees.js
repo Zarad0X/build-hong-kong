@@ -10,13 +10,15 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
   // Tufts for the crowns of old trees, which an area draws limb by limb (old.js); from afar both are one dappled lump, as dark as the leaves,
   // and the two green shrubs are one as well.
   const tufts=window.HK_STREET_OLD?models.push({kind:"tuft",seed:1},{kind:"tuft",seed:2})-2:0;
-  const trees=window.HK_STREET_TREES[id].map(([a,b,c,palm])=>{
-    const x=a/10,z=b/10,r=c/10,s=Math.abs(Math.round(x*7.3+z*13.7)),v=(s*.61803)%1,w=(s*.37139)%1;
+  const planted=(x,y,z,r,palm)=>{
+    const s=Math.abs(Math.round(x*7.3+z*13.7)),v=(s*.61803)%1,w=(s*.37139)%1;
     let size=0;sizes.forEach((q,i)=>{if(Math.abs(q-r)<Math.abs(sizes[size]-r))size=i;});
     const n=palm?bushes-1-(palm>1?s%4:4+s%2):size*3+(w>.72?2:s%2),m=models[n],k=palm>1?palm*(.95+.1*v)/10/m.h:palm?.9+.25*v:r/m.r;
-    return {x,z,n,d:0,early:.75+.5*((v*7.31)%1),matrix:new T.Matrix4().compose(new T.Vector3(x,0,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),w*Math.PI*2),new T.Vector3(k,(palm?k:.86+.3*v),k))};
-  });
-  for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,n:bronze===2?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||wide>2.5?1:3)+(bronze===2?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
+    return {x,z,n,d:0,early:.75+.5*((v*7.31)%1),matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),w*Math.PI*2),new T.Vector3(k,(palm?k:.86+.3*v),k))};
+  };
+  const trees=window.HK_STREET_TREES[id].map(([x,z,r,palm])=>planted(x/10,0,z/10,r/10,palm));
+  // What an area sets out itself: shrubs [x, y, z, width, height, 1 for bronze leaves or 2 for a tuft], and trees that stand on a terrace or in a garden: [x, y, z, crown radius, as the fourth value of a street tree, 3].
+  for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){if(bronze===3){trees.push(planted(x,y,z,wide,high));continue;}const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,n:bronze===2?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||wide>2.5?1:3)+(bronze===2?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
   const lump=n=>tufts&&n>tufts?tufts:n===bushes+1?bushes:n,counts=models.map((_,n)=>trees.filter(tree=>tree.n===n).length),lumps=models.map((_,n)=>trees.filter(tree=>lump(tree.n)===n).length);
   const middle=new T.Vector3(),wide=new T.Sphere();for(const t of trees)middle.add(t);middle.y=0;middle.divideScalar(trees.length||1);
   wide.set(middle,Math.max(...trees.map(t=>Math.hypot(t.x-middle.x,t.z-middle.z)))+15);

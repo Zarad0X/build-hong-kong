@@ -154,7 +154,7 @@ window.buildTheOne=detail=>{
   const railing=(pts,y)=>run(pts,(w,i,s)=>{w.pane(tower,M.rail,0,w.L,y,y+1.15,-.12,(t,v)=>[t+s,v]);if(!far)w.bar(tower,M.bright,0,w.L,y+1.12,y+1.2,-.17,-.07,false);});
   const storey=(pts,y0,y1)=>run(pts,(w,i,s)=>w.pane(tower,M.tower,0,w.L,y0,y1,0,(t,y)=>[t+s,(y-y0)*4.2/(y1-y0)]));
   // Sixteenth floor: a dark wall far back, white columns up to the deck or to the glass storey over them (2011-02, 2015-01).
-  run([[5.8,16.5],[5.8,8],[20,8],[20,6.4],[41,6.4],[41,13.8],[53.8,13.8],[53.8,15]],w=>w.pane(garden,M.black,0,w.L,109,120));
+  run([[5.8,16.5],[5.8,8],[20,8],[20,6.4],[41,6.4],[41,13.8],[53.6,13.8],[53.6,15]],w=>w.pane(garden,M.black,0,w.L,109,120));
   for(const [a,y] of [[7.5,120.1],[14,120.1],[22.8,120.1],[31.5,113.3],[40.3,113.3],[52.4,113.3]])block(garden,M.pale,a-.66,a+.66,2.65,3.97,109,y,false,false);
   storey([[25,9],[25,3],[53.8,3],[53.8,14.9]],114.4,120.1);deck([[24.6,9],[24.6,2.7],[54,2.7],[54,14.9]],113.3,114.4,14.9,M.deck);
   const B=[[.3,15.2],...turnIn(.3,.2,6),[54.4,.2],[54.4,15]];deck(B,120.1,121.9,15.2,M.lip);railing(B,121.9);
@@ -235,15 +235,17 @@ window.buildTheOne=detail=>{
   beam(roof,M.bright,P(8,168.7,22),P(8,170.6,22),.5);beam(roof,M.bright,P(2,170.7,20.5),P(14,170.4,22.5),.55);
 
   // ---- the sign box on the corner of Nathan Road (2021-09).
+  // louvres stand proud of the wall: a solid tray behind them closes their ends, top and underside
+  const vent=(g,w,a,b,y0,y1,d)=>{w.pane(g,M.blade,a,b,y0,y1,d);w.bar(g,M.trim,a,b,y0+.01,y1-.01,-.1,d-.035,true,true);};
   const C=wall([-4.48,7.98],[-6,.03]),CS=wall([-6,.03],[0,0]),CN=wall([-.1,7.96],[-4.48,7.98]),BAY=wall([-.12,14.28],[-.1,7.96]),KS=wall([-3.16,14.35],[-.12,14.28]),K=wall([-2.75,16.51],[-3.16,14.35]);
-  for(const w of [C,CS,CN]){w.pane(corner,M.clear,0,w.L,12.85,17.8,0,(t,y)=>[t,y]);w.pane(corner,M.spandrel,0,w.L,11.95,12.85);w.pane(corner,M.blade,0,w.L,9.75,12,.12);if(far||w!==C)w.pane(corner,w===CS?M.black:M.lounge,0,w.L,5.95,9.8);w.pane(corner,M.flute,0,w.L,4.4,5.95,.06);w.bar(corner,M.ledge,0,w.L,17.75,18.25,-.1,.35);
+  for(const w of [C,CS,CN]){w.pane(corner,M.clear,0,w.L,12.85,17.8,0,(t,y)=>[t,y]);w.pane(corner,M.spandrel,0,w.L,11.95,12.85);vent(corner,w,0,w.L,9.75,12,.12);if(far||w!==C)w.pane(corner,w===CS?M.black:M.lounge,0,w.L,5.95,9.8);w.pane(corner,M.flute,0,w.L,4.4,5.95,.06);w.bar(corner,M.ledge,0,w.L,17.75,18.25,-.1,.35);
     const n=w===C?6:w===CS?4:3;for(let i=0;i<=n;i++){const u=Math.min(w.L-.05,Math.max(.05,w.L*i/n));for(const [y0,y1] of [[4.4,9.75],[12,17.8]])w.bar(corner,M.trim,u-.05,u+.05,y0,y1,0,.2,true,false);}for(const y of [4.4,5.95,7.35,12.85,14.6,17.1])w.bar(corner,M.trim,0,w.L,y-.05,y+.05,0,.12,false);}
   flat(corner,M.top,[[-6,.03],[0,0],[0,7.96],[-4.48,7.98]],18.2);flat(corner,M.soffit,[[-6,.03],[0,0],[0,7.96],[-4.48,7.98]],4.4,false);
   // Glass over the entrance bay, a deep porch 9 m high under it with a shop window at its back.
-  BAY.pane(corner,M.lounge,0,BAY.L,11.3,17.8);BAY.pane(corner,M.blade,0,BAY.L,9.05,11.3,.05);BAY.bar(corner,M.ledge,0,BAY.L,17.75,18.25,-.1,.3);for(let i=1;i<4;i++)BAY.bar(corner,M.trim,i*1.58-.05,i*1.58+.05,11.3,17.8,0,.12,true,false);
+  BAY.pane(corner,M.lounge,0,BAY.L,11.3,17.8);vent(corner,BAY,0,BAY.L,9.05,11.3,.05);BAY.bar(corner,M.ledge,0,BAY.L,17.75,18.25,-.1,.3);for(let i=1;i<4;i++)BAY.bar(corner,M.trim,i*1.58-.05,i*1.58+.05,11.3,17.8,0,.12,true,false);
   for(const w of [K,KS])w.pane(corner,M.stone,0,w.L,far?0:4.15,18.2);KS.pane(corner,M.hole,.3,KS.L-.3,9.3,12.2,.06);flat(corner,M.top,[[-3.16,14.35],[0,14.28],[0,16.5],[-2.75,16.51]],18.2);
   const PB=wall([5,14.28],[5,7.96]),PN=wall([-.12,14.28],[5,14.28]),PS=wall([5,7.96],[-.1,7.96]);
-  PB.pane(corner,M.spandrel,0,PB.L,4.15,5.4);PB.bar(corner,M.portalB,0,PB.L,3.72,4.15,-.1,.06,false);PB.pane(corner,M.warm,0,PB.L,5.4,9.05);PN.pane(corner,M.stone,0,PN.L,4.2,9.05);PS.pane(corner,M.black,0,PS.L,4.4,9.05);flat(corner,M.soffit,[[-.1,7.96],[5,7.96],[5,14.28],[-.12,14.28]],9.05,false);
+  PB.pane(corner,M.spandrel,0,PB.L,4.15,5.4);PB.bar(corner,M.portalB,0,PB.L,3.72,4.15,-.1,.06,false);PB.pane(corner,M.warm,0,PB.L,5.4,9.05);PN.pane(corner,M.stone,0,PN.L,4.2,9.05);PS.pane(corner,M.black,0,PS.L,4.4,9.05);PS.bar(corner,M.trim,0,PS.L,4.28,4.5,-.12,.05);flat(corner,M.soffit,[[-.1,7.96],[5,7.96],[5,14.28],[-.12,14.28]],9.05,false);
   // The sign, in solid letters standing off the louvres: strokes traced from 2020-01 with the box's corners as a frame, in
   // metres from the lower left. The rising stroke of the h runs on into the bow over the O. Red capitals beside it.
   M.name=std("#e6e8e8",.45,.1,{emissive:"#ffffff",emissiveIntensity:.10});M.nameR=std("#cf3158",.5,0,{emissive:"#d0305a",emissiveIntensity:.22});M.nameS=std("#8d9294",.5,.3);M.nameRS=std("#a02a48",.55);
@@ -264,9 +266,9 @@ window.buildTheOne=detail=>{
 
   // ---- Granville Road under the first ledge: a pale frame 21.5 m long, then glass; louvres as one band to the far end.
   const G1=21.5,long=S.L,look=hk.rng("the-one-bays"),glaze=(g,w,a,b,y0,y1)=>{for(let u=a;u<b-.01;){const e=Math.min(b,u+STEP*(1+Math.floor(look()*3))),q=look();w.pane(g,q<.34?M.shut:q<.62?M.veil:q<.86?M.clear:M.lit,u,e,y0,y1);u=e;}};
-  glaze(street,S,0,long,12.6,18.2);S.pane(street,M.spandrel,0,long,12,12.6,.03);S.pane(street,M.blade,0,long,9.8,12,.14);S.pane(street,M.black,0,long,4.4,9.8);for(const y of [4.4,6.9,12.6,14.6,17])S.bar(street,M.trim,0,long,y-.05,y+.05,0,.14,false);for(let u=1.18;u<=long;u+=STEP)S.bar(street,M.trim,u-.05,u+.05,u<G1?4.4:12,u<G1?9.8:18.1,0,.3,true,false);if(!far)for(let u=1.18;u<=G1;u+=STEP)S.bar(street,M.trim,u-.05,u+.05,12,18.1,0,.3,true,false);
+  glaze(street,S,0,long,12.6,18.2);S.pane(street,M.spandrel,0,long,12,12.6,.03);vent(street,S,0,long,9.8,12,.14);S.pane(street,M.black,0,long,4.4,9.8);for(const y of [4.4,6.9,12.6,14.6,17])S.bar(street,M.trim,0,long,y-.05,y+.05,0,.14,false);for(let u=1.18;u<=long;u+=STEP)S.bar(street,M.trim,u-.05,u+.05,u<G1?4.4:12,u<G1?9.8:18.1,0,.3,true,false);if(!far)for(let u=1.18;u<=G1;u+=STEP)S.bar(street,M.trim,u-.05,u+.05,12,18.1,0,.3,true,false);
   mosaic(mall,Xl,EAST,[31.6,29.7,27.8,25.9,24,22.1,20.2,18.4],1.1);
-  glaze(street,Xl,0,Xl.L,11.4,18.2);Xl.pane(street,M.blade,0,Xl.L,10.1,11.4,.1);Xl.pane(street,M.black,0,Xl.L,4.6,10.1);
+  glaze(street,Xl,0,Xl.L,11.4,18.2);vent(street,Xl,0,Xl.L,10.1,11.4,.1);Xl.pane(street,M.black,0,Xl.L,4.6,10.1);
   for(const w of [Xl,Xs]){for(const y of [31.7,35.5])w.bar(annex,M.ledge,0,w.L,y,y+.35,-.05,.6);w.pane(annex,M.band,0,w.L,32.05,35.5);w.bar(annex,M.ledge,0,w.L,18.0,18.45,-.05,.75);}
 
 
@@ -288,12 +290,12 @@ window.buildTheOne=detail=>{
   // The body under the box: a short flat piece, then a wall swept out in a curve to the glazed slot.
   const n=far?5:12,curve=range(n+1,i=>{const k=i/n,p=[99.75,3],c=[102.4,5.4],q=[103.7,13.1];return [0,1].map(j=>(1-k)*(1-k)*p[j]+2*k*(1-k)*c[j]+k*k*q[j]);}),body=[[80,.35],[99.75,.28],...curve],LOW=[[10.15,11.3,M.blade],[7.5,10.15,M.black],[6.4,7.5,M.spandrel],[5.1,6.4,M.lit],[4.3,5.1,M.spandrel]];
   run(body,(w,i,s)=>{for(const [a,b,m] of LOW)w.pane(annex,m===M.black&&i?M.lit:m,0,w.L,a,b,m===M.blade?.06:0,(t,y)=>[t+s,m===M.black?(y-a)*(i?1:1.88):m===M.lit?(y-a)*1.9:y]);if(!far&&i)w.bar(annex,M.trim,-.03,.03,4.3,10.15,0,.09,true,false);for(const y of [4.3,5.1,6.4,7.5,8.85,10.15])w.bar(annex,M.trim,0,w.L,y-.04,y+.04,0,.08,false);});
-  flat(annex,M.soffit,[[99.75,.28],[102.8,-.12],[102.8,6.39],[104.07,6.46],[104.12,13.1],...[...curve].reverse()],11.3,false);
+  flat(annex,M.soffit,[[80,.36],[102.8,-.12],[102.8,6.39],[104.07,6.46],[104.12,13.1],...[...curve].reverse(),[99.75,.9],[80,.9]],11.3,false);
   // the entrance storey on the same curve: clear glass, a pale portal, the name over it
   if(far)run(curve,(w,i,s)=>w.pane(annex,M.shopfront,0,w.L,0,4.3,-.4,(t,y)=>[t+s,y]));
   const D=wall(curve[Math.round(n*.36)],curve[Math.round(n*.86)]);D.bar(annex,M.portal,.2,.75,0,3.45,-.6,.55);D.bar(annex,M.portal,D.L-.75,D.L-.2,0,3.45,-.6,.55);D.bar(annex,M.portal,.2,D.L-.2,2.95,3.5,-.6,.56);signs(annex,D,(D.L-4.05)/2-.1,3.24,.61,.2,.4);
   // the corner pier with its light box, black tiles along Granville Road under a glass canopy
-  const Q=wall([80,.35],[99.4,.28]),Xb=wall([62,.12],[80,.35]);Q.pane(street,M.tile,0,Q.L,0,4.34);Xb.pane(street,M.tile,0,Xb.L,0,4.64);block(street,M.pale,99.4,102.2,.1,1.1,0,4.3);
+  const Q=wall([80,.35],[99.4,.28]),Xb=wall([62,.12],[80,.35]);Q.pane(street,M.tile,0,Q.L,0,4.3);Xb.pane(street,M.tile,0,Xb.L,0,4.6);block(street,M.pale,99.4,102.2,.1,1.1,0,4.3);
   {const c=wall([58,-.0],[100.6,.2]);face(street,M.rail,[c.at(0,4.75,.1),c.at(c.L,4.75,.1),c.at(c.L,4.95,2.3),c.at(0,4.95,2.3)]);c.bar(street,M.trim,0,c.L,4.88,5,2.22,2.34);for(let u=.4;u<c.L;u+=far?6.2:3.1)beam(street,M.trim,c.at(u,4.45,0),c.at(u,4.86,2.3),.12);}
 // The cloths on Carnarvon Road hang in rows of one, two or three, no two alike (2017-11, 2025-07); bare stone below.
   pic(annex,AD,.9,AD.L-.05,7.6,37.2,.07,640,1760,(c,w,h)=>{let y=0;for(const [q,...row] of [[.125,[.47,6,["#f1ede6","#a03c44"]],[.53,7,["#3a2b22","#d9a05a"]]],[.10,[1,9,["#b9a5e0","#f0b9d2"]]],[.13,[1,4,["#17152a","#6a3f94"]]],[.12,[.46,6,["#d9b98c","#6b3f24"]],[.54,3,["#5b3a26","#c9682e"]]],[.145,[.42,11,["#1f4a55","#d9e6e2"]],[.58,3,["#d8c7ae","#efe7da"]]],[.17,[.40,6,["#f2f1ee","#2a2a2c"]],[.60,8,["#3f7fb4","#e2a92f"]]],[.21,[1,10,["#e7853a","#fbf3e6"]]]]){let x=0;for(const [f,k,pal] of row){cloth(c,x*w,y*h,f*w,q*h,k,pal);x+=f;}y+=q;}});

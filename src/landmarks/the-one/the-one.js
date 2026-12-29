@@ -164,7 +164,8 @@ window.buildTheOne=detail=>{
 
   // ---- the billboard: a truss 7 m deep and 55.7 m long, 155.6 to 168.7. Its picture changes; ours is our own.
   const at0=[-1.85,19.1],at1=[-.53,25.96],L=55.7,BS=wall(at0,[at0[0]+L,at0[1]]),BN=wall([at1[0]+L,at1[1]],at1),BW=wall(at1,at0),BE=wall([at0[0]+L,at0[1]],[at1[0]+L,at1[1]]);
-  const pic=(g,w,u0,u1,y0,y1,d,W_,H_,paint,more={})=>{const map=hk.canvas(W_,H_,paint),m=new T.Mesh(new T.PlaneGeometry(u1-u0,y1-y0),std("#fff",.6,0,{map,...more}));if(more.emissive)m.material.emissiveMap=map;m.position.set(...w.at((u0+u1)/2,(y0+y1)/2,d));m.rotation.y=w.turn;m.userData.sign=true;g.add(m);return m;};
+  const shine=[];                                                  // lettering and lit pictures: brighter at night
+  const pic=(g,w,u0,u1,y0,y1,d,W_,H_,paint,more={})=>{const map=hk.canvas(W_,H_,paint),m=new T.Mesh(new T.PlaneGeometry(u1-u0,y1-y0),std("#fff",.6,0,{map,...more}));if(more.emissive){m.material.emissiveMap=map;shine.push([m.material,"#ffffff",more.transparent?1.5:Math.max(.55,2.2*more.emissiveIntensity)]);}m.position.set(...w.at((u0+u1)/2,(y0+y1)/2,d));m.rotation.y=w.turn;m.userData.sign=true;g.add(m);return m;};
   const hoard=(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#c8553d");g.addColorStop(.3,"#b43a78");g.addColorStop(.7,"#8a3f97");g.addColorStop(1,"#5f4aa6");c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle="rgba(255,196,120,.85)";c.beginPath();c.arc(w*.2,h*.48,h*.3,0,7);c.fill();c.lineWidth=h*.09;c.strokeStyle="rgba(250,240,248,.9)";c.beginPath();for(let i=0;i<=60;i++)c.lineTo(w*(.34+.6*i/60),h*(.5+.24*Math.sin(i*.42)));c.stroke();};
   BS.bar(roof,M.steel,0,BS.L,155.4,168.7,-.3,-.02);pic(roof,BS,.15,BS.L-.15,155.7,168.55,.14,1024,240,hoard,{emissive:"#ffffff",emissiveIntensity:.12});
   // the back towards The Mira is bare steel (2011-10)
@@ -242,20 +243,22 @@ window.buildTheOne=detail=>{
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
     const m=new T.Mesh(g,material);m.castShadow=!material.transparent;m.receiveShadow=true;if(material.transparent)m.renderOrder=2;parent.add(m);
   }
-  const night=[[M.warm,"#ffd9a0",.9]].map(([m,c,i])=>[m,new T.Color(c),i,m.emissive.clone(),m.emissiveIntensity]);
+  // Night (2020-07): the name and the shops blaze, the storeys over the bay are lit through, the patterned wall stays dark.
+  const night=[[M.warm,"#ffe6bd",1.1],...shine,...(root.userData.lamps??[])].map(([m,c,i])=>[m,new T.Color(c),i,m.emissive.clone(),m.emissiveIntensity]);
+  delete root.userData.lamps;
   if(!far)root.userData.setPreviewView=view=>{const dark=view==="night";hk.strength.value=dark?.12:1;if(rooms)rooms.night.value=dark?1:0;for(const [m,c,i,c0,i0] of night){m.emissive.copy(dark?c:c0);m.emissiveIntensity=dark?i:i0;}};
   root.userData.detailViews={
-    street:{target:[2,42,40],theta:.42,phi:1.72,distance:88,fieldOfView:74},
+    street:{target:[2,34,44],theta:.42,phi:1.78,distance:62,fieldOfView:78},
     corner:{target:[9,8,54],theta:.42,phi:1.62,distance:22,fieldOfView:60},
-    entrance:{target:[2,3.4,48],theta:.04,phi:1.57,distance:17,fieldOfView:62},
-    hall:{target:[2,5,12],theta:0,phi:1.6,distance:16,fieldOfView:74},
+    entrance:{target:[2,3.4,48],theta:.04,phi:1.57,distance:12,fieldOfView:66},
+    hall:{target:[-.8,4.6,2],theta:.05,phi:1.63,distance:15,fieldOfView:74},
     granville:{target:[13,10,25],theta:1.0,phi:1.60,distance:34,fieldOfView:66},
-    carnarvon:{target:[6,16,-50],theta:2.35,phi:1.68,distance:46,fieldOfView:72},
-    terrace:{target:[4,111.5,-6],theta:2.5,phi:1.42,distance:24,fieldOfView:62},
+    carnarvon:{target:[6,13,-52],theta:2.35,phi:1.68,distance:34,fieldOfView:72},
+    terrace:{target:[2,111.6,-8],theta:2.55,phi:1.36,distance:20,fieldOfView:66},
     tower:{target:[4,128,24],theta:.95,phi:1.42,distance:62,fieldOfView:52},
     north:{target:[-13,80,20],theta:-.75,phi:1.52,distance:150,fieldOfView:52},
     roof:{target:[0,130,10],theta:.8,phi:.75,span:80,frameWidth:90},
-    night:{target:[8,16,50],theta:.40,phi:1.66,distance:50,fieldOfView:66,exposure:1.05,lightScale:[.14,.10,.16]}
+    night:{target:[6,8.5,52],theta:.30,phi:1.62,distance:26,fieldOfView:66,exposure:1.1,lightScale:[.14,.10,.16]}
   };
   hk.finish();if(!far)root.userData.afterFinish?.();delete root.userData.afterFinish;
   return root;

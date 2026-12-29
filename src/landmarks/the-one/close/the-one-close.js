@@ -5,7 +5,7 @@ window.TheOneClose=k=>{
   const {root,T,hk,M,P,std,face,flat,block,beam,wall,run,pic,cloth,over,clad,rooms,range,STEP,S,Xl,Q,Xb,C,CS,CN,KS,N1,BAY,PB,V,D,AD,curve,rim,B,A,corner,mall,lattice,annex,garden,tower,roof,street,inside,ground,G1}=k;
   const rnd=hk.rng("the-one-close"),lit=(c,e=c,i=.6)=>std(c,.7,0,{emissive:e,emissiveIntensity:i}),sans='"Helvetica Neue",Arial,Helvetica,sans-serif',hei='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
   const c={bulb:lit("#fff3dc","#ffe9c4",1.3),white:std("#dedbd3",.6),ceil:lit("#d9d5cb","#c9bfae",.32),cove:lit("#ffdfae","#ffcf8e",.9),wood:std("#7b5d41",.7),dark:std("#1b1d1f",.5,.2),board:std("#4a3a2e",.6),frame:std("#2b2e2f",.4,.4),pale:std("#d5d0c4",.7),cream:lit("#d8c8aa","#c9ad7c",.25),
-    floor:clad.tile(std("#a99a86",.3),{color:"#a99a86",grout:"#7d705f",size:[900,900],joint:4,bond:0,vary:.06,gloss:.35}),marble:clad.tile(std("#cfc8bb",.35),{color:"#cfc8bb",grout:"#a39c8f",size:[1200,600],joint:4,bond:0,vary:.05,gloss:.3}),chequer:over(clad.tile(std("#d8d5cd",.3),{color:"#d8d5cd",grout:"#77736c",size:[600,600],joint:3,bond:0,vary:.03,gloss:.35}),"chequer","outgoingLight*=mix(1.,.10,step(.5,fract((floor(hkPos.x/.6)+floor(hkPos.z/.6))*.5)));"),
+    floor:clad.tile(std("#83735f",.3),{color:"#83735f",grout:"#574b3d",size:[900,900],joint:4,bond:0,vary:.06,gloss:.35}),marble:clad.tile(std("#cfc8bb",.35),{color:"#cfc8bb",grout:"#a39c8f",size:[1200,600],joint:4,bond:0,vary:.05,gloss:.3}),chequer:over(clad.tile(std("#d8d5cd",.3),{color:"#d8d5cd",grout:"#77736c",size:[600,600],joint:3,bond:0,vary:.03,gloss:.35}),"chequer","outgoingLight*=mix(1.,.10,step(.5,fract((floor(hkPos.x/.6)+floor(hkPos.z/.6))*.5)));"),
     strip:clad.tile(std("#c9b193",.6),{color:"#c9b193",grout:"#7d6b56",size:[1200,420],joint:6,bond:.5,vary:.08,gloss:.12}),strip2:clad.tile(std("#4b4742",.6),{color:"#4b4742",grout:"#2a2825",size:[1200,420],joint:6,bond:.5,vary:.1,gloss:.15}),
     light:clad.tile(std("#d9d3c8",.7),{color:"#d9d3c8",grout:"#8f897e",size:[1500,900],joint:9,bond:0,vary:.05,gloss:.08,uv:true}),
     glass:clad.glass(std("#a9c8bd",.05,.05,{transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide}),{sky:"#c4d9d2",up:"#a2bdb6",town:"#6f857d",mirror:.22,pane:[1.62,9],joint:16,line:"#5d8f7b",uv:true}),
@@ -84,7 +84,7 @@ window.TheOneClose=k=>{
       w.bar(inside,c.pale,u,u+.3,y,top,-.3,.02);w.bar(inside,[c.wood,c.white,c.board][(s+i+j)%3],u+.3,e,y+3.2,top,-.3,.05);shop(w,u+.3,e,{y,top:3.2,deep:3.2,kind:(s*2+i+j)%5,front:-.3});if((s+i)%2)w.pane(inside,c.glass,u+.3,e,y,y+3.2,-.02);w.bar(inside,c.cove,u+.3,e,y+3.14,y+3.2,-.2,.02,false);}
     if(i){ // the gallery in front of the shops, its white edge lit from below, a glass rail
       w.bar(inside,c.white,0,w.L,y-.75,y,-.1,out);w.bar(inside,c.cove,0,w.L,y-.80,y-.75,out-.5,out-.2,false);w.pane(inside,M.rail,0,w.L,y,y+1.1,out-.06);w.bar(inside,c.chrome,0,w.L,y+1.08,y+1.14,out-.1,out-.02,false);}}));
-  word(inside,hall[0][0],6.2,9.6,3.5,4.4,.09,"TISSOT","#f3f3f0",{weight:700,glow:.8});
+  hall[0][0].bar(inside,c.dark,6.05,11.4,3.2,4.7,0,.08);word(inside,hall[0][0],7,10.4,3.5,4.4,.10,"TISSOT","#f3f3f0",{weight:700,glow:.8});
   // hanging sheets of the ceiling: two bows with a light line along the edge
   for(const [t,y,r] of [[9.4,13.6,2],[17.4,14.2,3]]){const q=range(17,i=>{const x=i/16;return [H0+2+x*(H1-H0-4),t+r*Math.sin(x*Math.PI)*(t<12?1:-1)*.8];}),side=t<12?W0+.2:W1-.2;for(let i=0;i<16;i++)flat(inside,c.white,[[q[i][0],side],q[i],q[i+1],[q[i+1][0],side]],y,false);
     run(t<12?q:[...q].reverse(),w=>{w.pane(inside,c.white,0,w.L,y,y+.45);w.bar(inside,c.cove,0,w.L,y+.45,y+.52,-.1,.03,false);});}
@@ -157,6 +157,8 @@ window.TheOneClose=k=>{
     for(const [x,t] of [[86,11],[92,12]])fan(x,t,1.1,44.3);for(const x of [92,97])block(roof,M.bright,x-1.1,x+1.1,20,22.5,44.8,46.2,true,false);run([[80.6,25.6],[80.6,6.8],[98,6.8]],w=>{for(const y of [42.3,42.85])w.bar(annex,c.chrome,0,w.L,y-.02,y+.02,-.02,.02,false);for(let u=0;u<w.L;u+=1.6)w.bar(annex,c.chrome,u,u+.04,41.7,42.85,-.02,.02,true,false);});
     for(let i=0;i<4;i++)beam(roof,M.steel,P(6.6+i*1.7,147.5,9.6+i*.4),P(6.6+i*1.7,151.8,11.4+i*.4),.22);block(roof,M.pale,2,10,20,25,147.4,150.2,true,false);
     beam(roof,M.steel,P(-1.6,169,20.2),P(53.6,169,20.2),.16);beam(roof,M.steel,P(-1.4,169,24.8),P(53.8,169,24.8),.16);block(roof,M.bright,6.6,9.4,20.4,23.6,168.9,170.1);}
+
+  root.userData.lamps=[[c.ceil,"#fff0d6",1.0],[c.cove,"#ffdca6",1.5],[c.bulb,"#fff1d6",2.4],[c.cream,"#ffe2b0",.55],[c.pale,"#e8d3b0",.42],[c.white,"#fff4e2",.38],[c.light,"#d9c4a2",.10],[c.marble,"#cbb48f",.22],[c.floor,"#7a6040",.16],[c.bamboo,"#8d5c34",.40],[c.blind,"#4a4438",.06],[M.soffit,"#c9b48c",.34],[M.portal,"#ffe9c4",.30],[M.clear,"#8f9a92",.05]];
 
   if(k.studio){const r=window.HK_PROPS.roadside({hk,group:ground,seed:"the-one"});r.fade([[13.6,55],[13.6,-54],[-13.4,-55.2],[-13.4,52]],{surface:"bricks",width:1.2,out:6,y:.01,closed:true,side:-1});r.finish("the-one_fade");}
   root.userData.afterFinish=()=>{

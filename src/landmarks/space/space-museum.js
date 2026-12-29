@@ -106,11 +106,22 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     shaded.addColorStop(.81,"#69797400");shaded.addColorStop(1,"#455e6135");
     ctx.fillStyle=shaded;ctx.fillRect(0,0,w,h);
   });
+  // Blue-grey stone setts round the dome (photograph of 2022-10-26).
+  const settFinish=texture(512,512,(ctx,w,h)=>{
+    ctx.fillStyle="#5d6264";ctx.fillRect(0,0,w,h);
+    for(let j=0;j<16;j++)for(let i=-1;i<11;i++){
+      const l=(rand()-.5)*46,x=i*51.2+(j%2)*25.6,y=j*32,warm=rand()>.86?13:0;
+      ctx.fillStyle=`rgb(${Math.round(126+l+warm)},${Math.round(136+l)},${Math.round(142+l-warm)})`;
+      ctx.beginPath();ctx.roundRect(x+2,y+2,47.5,28.3,5);ctx.fill();
+      ctx.fillStyle="#ffffff1c";ctx.fillRect(x+5,y+3.5,41,2.4);
+    }
+  });
   const m={
     tile:metreMaterial(0xf3e8e0,tiles,.77,3.32,2.02,.012),
     soffit:metreMaterial(0xc7aa98,tiles,.86,3.52,2.15,.010),
     brick:metreMaterial(0xffe2da,redBrick,.91,3.56,2.29,.024),
     apron:metreMaterial(0xf3ebd6,apronFinish,.89,3.49,3.51,.019),
+    setts:metreMaterial(0xffffff,settFinish,.9,2,2,.02),
     concrete:metreMaterial(0xe7e2d9,concreteFinish,.88,4.16,4.05,.018),
     dark:metreMaterial(0xada9a0,darkFinish,.89,1.84,2.21,.013),
     cream:mat(0xcbb39d,.81), coping:mat(0xd8beab,.68), grout:mat(0x8a8171),
@@ -279,7 +290,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   for(let i=0;i<apronOuter.length;i++){
     const [x,z]=apronOuter[i],[xx,zz]=apronOuter[(i+1)%apronOuter.length];
     if(x<-.8&&z>-13&&z<16) continue;
-    beam(drum,m.wall,v(x,.52,z),v(xx,.52,zz),.21,.18,cube);
+    beam(drum,m.brick,v(x,.46,z),v(xx,.46,zz),.42,.36,cube);
     for(const r of [.77,1.45]) beam(drum,m.trim,v(x,r,z),v(xx,r,zz),.037,.056,cube);
     if(i%2===0){
       const a=v(x,.63,z),b=v(x,1.47,z);
@@ -465,7 +476,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   const site=[[ -45.25,-4.98],[-10.89,-27.81],[2.46,-28.53],[34.86,-27.03],
     [45.29,-12.72],[45.88,27.0],[29.64,38.75],[.61,38.79],[-4.93,33.45],[-5.01,21.15],
     [-23.25,21.27],[-45.02,21.41]];
-  paved(plaza,m.concrete,site,.075,.19);
+  paved(plaza,m.setts,site,.075,.19);
   const redCourt=[[-18.36,-22.55],[-7.25,-23.3],[-5.54,-17.96],[-4.76,-4.82],
     [-19.77,-5.04],[-30.18,-5.33],[-30.16,-13.82],[-22.32,-13.72],[-19.7,-17.55]];
   paved(plaza,m.brick,redCourt,.144,.038);

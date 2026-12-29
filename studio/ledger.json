@@ -914,5 +914,129 @@
     "now": "尺寸改由官方樓宇輪廓取得，縮圖和前庭跟着重做"
    }
   ]
+ },
+ {
+  "piece": "香港喜來登酒店",
+  "id": "sheraton",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 17,
+    "minor": 6
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 4
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "地庫和地鐵樓梯低過路面，單體檢查正常，放進街區卻透過路面露出來",
+    "now": "模型自帶一塊看不見的深度蓋，只在開口留洞（sheraton-close.js）；檢查攔不住，要放進街區從街上看一次"
+   },
+   {
+    "fault": "升降機黑槽正面對，斜看時被旁邊的肋遮住",
+    "now": "凹入的部件要用斜角的照片再比一次"
+   }
+  ]
+ },
+ {
+  "piece": "The ONE",
+  "id": "the-one",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 2.9,
+  "reviews": [
+   {
+    "severe": 4,
+    "moderate": 17,
+    "minor": 6
+   },
+   {
+    "severe": 0,
+    "moderate": 2,
+    "minor": 2
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "近看量對的藍玻璃，遠看變成鮮藍",
+    "now": "遠看另外取色：match.json 的 colours 加一個遠景機位"
+   },
+   {
+    "fault": "複核改正後，窗框反而變粗變暗",
+    "now": "第二輪對照頁把上一版放在旁邊"
+   }
+  ]
+ },
+ {
+  "piece": "九龍酒店",
+  "id": "kowloon-hotel",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.2,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 14,
+    "minor": 6
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 1
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "鏡面圓柱用直紋貼圖做，看起來像條碼",
+    "now": "倒影由着色器按視線計算（kowloon-hotel-close.js），不用貼圖"
+   },
+   {
+    "fault": "街景對照工具沒有把地標的方向交給玻璃，倒影方向錯",
+    "now": "tools/street.html 補上和地圖相同的一步"
+   }
+  ]
+ },
+ {
+  "piece": "香港瑰麗酒店（重做）",
+  "id": "rosewood",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.2,
+  "reviews": [
+   {
+    "severe": 4,
+    "moderate": 18,
+    "minor": 3
+   },
+   {
+    "severe": 0,
+    "moderate": 5,
+    "minor": 2
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "舊模型整座塔只有一片深藍，沒有逐級退台",
+    "now": "先用三個方向的照片量直肋和每一級的高度，草模比對後才做細節"
+   },
+   {
+    "fault": "缺了的樓層其實屬鄰座，單看照片分不清",
+    "now": "先查官方樓宇輪廓，把鄰座放在一起看（npm run street -- --landmark <id>）；鄰座的錯記在鄰座"
+   }
+  ]
  }
 ]

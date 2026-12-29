@@ -9,10 +9,10 @@
   "coordinates": [114.1728845,22.2964084],
   "pinCoordinates": [114.17252,22.29647],
   "heading": 85.98,
-  "height": 59,
-  "breadth": 89,
+  "height": 57,
+  "breadth": 85,
   "color": "#8b8a94",
-  "shape": "彌敦道 36–44 號十七層戰後綜合商住大廈，深挑簷商業基座托起五座獨立塔樓（面向彌敦道的 H 形 A 座及後方兩對十字形 B–E 座），地面設黑麻石金字正門通廊與重慶站扶手梯。",
+  "shape": "彌敦道 36–44 號十七層戰後綜合商住大廈。深簷下是商店、大屏和金字正門，上面十五層長窗帶逐樘不同；後面是兩對相連的十字形 B–C、D–E 座，天台滿佈天井和衛星碟。",
   "credit": "蔡天普發展 · 彌敦道 36–44 號 · 1961 年落成 · 2011 年外牆翻新",
   "builtBy": "bclz19",
   "sources": [
@@ -22,8 +22,8 @@
     ["重慶站雙扶手梯入口近照（2021）","https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E9%87%8D%E6%85%B6%E5%A4%A7%E5%BB%88_ChungKing_Mansion_May_2021_SS2_03.jpg"],
     ["北側後巷冷氣支架與排風槽（2013）","https://commons.wikimedia.org/wiki/File:2013-08-07-chungking-mansion-10.jpg"],
     ["高空鳥瞰五座塔樓與天台（2013）","https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-Panorama2.jpg"],
-    ["地政總署數碼正射影像","https://portal.csdi.gov.hk/"],
-    ["基座輪廓（OSM way 39315991）","https://www.openstreetmap.org/way/39315991"]
+    ["地政總署建築物記錄（經 Esri 中國（香港）轉載）","https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"],
+    ["斜角正面（2026）","https://commons.wikimedia.org/wiki/File:Chungking_Mansions_-_facade_from_Nathan_Road_%282026_JUN%29_-_img_01.jpg"]
   ],
   "views": [
     ["orbit","全幢鳥瞰"],
@@ -32,11 +32,13 @@
     ["cke","重慶站扶手梯"],
     ["alley","北側後巷機架"],
     ["blocks","五座塔樓庭院"],
-    ["roofs","天台與水箱"],
+    ["roofs","天台與衛星碟"],
     ["night","彌敦道夜景"]
   ],
   "scenery": ["chungking_ground"],
+  "props": ["cladding","rooms","weather","roadside"],
   "shadows": true,
+  "occlusion": true,
   "closeUp": [56,30,78],
   "azimuth": 0.28,
   "focusZoom": 17.8,

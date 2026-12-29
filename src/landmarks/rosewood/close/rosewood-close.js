@@ -11,7 +11,7 @@ window.RosewoodClose=k=>{
     fans:street.setts("rosewood_fans",0x3a3937,[.135,.115],{jitter:.38,vary:.6,gap:.009,layer:0}),
     kerb:street.granite(),bronzeDark:clad.metal(std("#4a3a2a",.45,.4),{sky:"#8d7657",town:"#33271c",matte:.45,vary:.06,panel:[3,3],joint:0}),
     soffit:clad.metal(std("#626366",.32,.4),{sky:"#a3a6a9",town:"#4b4c4f",matte:.22,vary:.07,panel:[1.5,3],joint:12,line:"#131314"}),
-    brass:std("#a07c42",.38,.4),chrome:std("#c4c6c8",.2,.6),amber:std("#b8742c",.45,.1,{emissive:"#ff9a34",emissiveIntensity:.75}),glow:std("#ffe9c8",.5,0,{emissive:"#ffc98c",emissiveIntensity:1.1}),charcoal:std("#5a5b5e",.7,.05),bulb:std("#ffe2ad",.5,0,{emissive:"#ffb24d",emissiveIntensity:.9}),lampGlass:std("#c9d2d0",.12,.1,{transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide}),
+    brass:std("#a07c42",.38,.4),chrome:std("#c4c6c8",.2,.6),amber:std("#b8742c",.45,.1,{emissive:"#ff9a34",emissiveIntensity:.75}),glow:std("#ffe9c8",.5,0,{emissive:"#ffc98c",emissiveIntensity:1.1}),charcoal:std("#7b7b7c",.85),bulb:std("#ffe2ad",.5,0,{emissive:"#ffb24d",emissiveIntensity:.9}),lampGlass:std("#c9d2d0",.12,.1,{transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide}),
     lobby:std("#15110d",.12,.1),shopGlass:std("#2a2016",.12,.1),dining:std("#2a2016",.12,.1),fascia:std("#17191c",.6,.1),turf:std("#3c5226",1),soil:std("#3a3027",1),lawnEdge:std("#1d1e20",.35,.1),
     rail:std("#b9c6c6",.1,.1,{transparent:true,opacity:.24,depthWrite:false,side:T.DoubleSide}),joint:std("#6e675d",.9),slabA:std("#cbc3b9",.85),slabB:std("#c4bcb1",.85),apron:street.paving(0x8f8b84,[.6,.3],0),frame:std("#6f695e",.4,.35),iron:std("#1f2123",.5,.4),lace:lace(),pot:std("#17181a",.3,.1)
   });
@@ -78,7 +78,7 @@ window.RosewoodClose=k=>{
   {const w=wall([X,30.9],[X,58.5].map(c=>c));const f=wall([X,60],[X,30.9]);
     for(const z of [31.6,37.3,43,48.7,54.4,59.4])block(door,M.stone,X-.1,X+1.7,Y,13.3,z-.8,z+.8,"tu");
     // the wing over the canopy is the museum's: here only its foot goes on, louvres and dark windows between the same piers
-    {let l=0;for(const z of [59.4,54.4,48.7,43,37.3,31.6]){const a=60-z-.8,b=60-z+.8;if(a>l){f.pane(door,M.slot,l,a,13.4,14.9,-.05);f.pane(door,M.strip,l,a,14.9,16.4,-.05);for(let y=13.55;y<14.85;y+=.2)f.bar(door,M.thin,l,a,y-.03,y+.03,-.05,.06,false);for(let t=l;t<=a+.01;t+=(a-l)/4)f.bar(door,M.post,t-.05,t+.05,14.9,16.4,-.05,.1,true,false);}f.pane(door,M.stone,Math.max(0,a),b,13.3,16.4,1.7);f.side(door,M.stone,Math.max(0,a),13.3,16.4,-.05,1.7);f.side(door,M.stone,b,13.3,16.4,-.05,1.7,true);f.lid(door,M.stone,Math.max(0,a),b,16.4,-.05,1.7);l=b;}f.bar(door,M.canopy,0,f.L,16.3,16.5,-.05,.2);}
+    {let l=0;for(const z of [59.4,54.4,48.7,43,37.3,31.6]){const a=60-z-.8,b=60-z+.8;if(a>l){f.pane(door,M.slot,l,a,13.4,14.9,-.05);f.pane(door,M.strip,l,a,14.9,16.4,-.05);for(let y=13.55;y<14.85;y+=.2)f.bar(door,M.thin,l,a,y-.03,y+.03,-.05,.06,false);for(let t=l;t<=a+.01;t+=(a-l)/4)f.bar(door,M.post,t-.05,t+.05,14.9,16.4,-.05,.1,true,false);}f.pane(door,M.stone,Math.max(0,a),b,13.3,16.46,1.7);f.side(door,M.stone,Math.max(0,a),13.3,16.46,-.05,1.7);f.side(door,M.stone,b,13.3,16.46,-.05,1.7,true);f.lid(door,M.stone,Math.max(0,a),b,16.46,-.05,1.7);l=b;}f.bar(door,M.canopy,0,f.L,16.3,16.5,-.05,.2);}
     f.pane(door,M.charcoal,0,f.L,Y,13.4,.02);f.bar(door,M.canopy,.2,f.L-.2,13.02,13.4,1.7,4.6);f.lid(door,M.soffit,.2,f.L-.2,13.0,0,4.6,false);f.bar(door,M.rail,.2,f.L-.2,13.4,13.44,4.55,4.9);
     for(const [z,kind] of [[34.45,"wall"],[40.15,"doors"],[45.85,"doors"],[51.55,"wall"],[56.9,"glass"]]){const a=60-z-2.05,b=60-z+2.05;
       f.pane(door,M.charcoal,a-.2,b+.2,12.2,13.4,.1);
@@ -105,8 +105,8 @@ window.RosewoodClose=k=>{
     w.pane(shopG,M.dining,a,b,3.35,e,I);w.lid(shopG,M.charcoal,a,b,3.35,I,D);w.lid(shopG,M.charcoal,a,b,e,I,D,false);w.pane(shopG,M.rail,a,b,3.35,e,D);
     for(const [y0,y1] of [[.35,2.5],[3.35,e]]){w.side(shopG,M.slate,a,y0,y1,I,D,true);w.side(shopG,M.slate,b,y0,y1,I,D);}
     // goods on tiers behind the glass; upstairs small lamps and curtains to half height
-    for(let t=a+.35;t<b-.4;t+=1.5+rnd()*.5){const n=2+Math.floor(rnd()*3),q=Math.min(b-.2,t+1.2);for(let j=0;j<n;j++){const h=.35+j*.38;w.bar(shopG,M.cream,t,q,h+.02,h+.07,D-1.1+j*.16,D-.45-j*.05);
-        for(let u=t+.05;u<q-.12;){const m=.1+rnd()*.16,k=.12+rnd()*.2;w.bar(shopG,GOODS[Math.floor(rnd()*GOODS.length)],u,Math.min(q,u+m),h+.07,h+.07+k,D-.95+j*.16,D-.6-j*.05);u+=m+.03+rnd()*.08;}}}
+    for(let t=a+.35;t<b-.4;t+=1.5+rnd()*.5){const n=3+Math.floor(rnd()*2),q=Math.min(b-.2,t+1.2);for(let j=0;j<n;j++){const h=.35+j*.38;w.bar(shopG,M.cream,t,q,h+.02,h+.07,D-1.1+j*.16,D-.45-j*.05);
+        for(let u=t+.05;u<q-.12;){const m=.14+rnd()*.22,k=.18+rnd()*.28;w.bar(shopG,GOODS[Math.floor(rnd()*GOODS.length)],u,Math.min(q,u+m),h+.07,h+.07+k,D-.95+j*.16,D-.6-j*.05);u+=m+.03+rnd()*.08;}}}
     for(let t=a+.7;t<b-.3;t+=1.3){const p=w.at(t,e-.62-rnd()*.25,D-.8);BULBS.push([...p,.1]);rod(shopG,M.iron,[p[0],p[1],p[2]],[p[0],e,p[2]],.012);}
     for(let t=a+.05;t<b-.1;t+=.16)w.pane(shopG,M.curtain,t,t+.17,3.42,3.35+(e-3.35)*.45,D-.12-.05*(Math.round(t/.16)%2));
     for(let n=Math.round((b-a)/1.7),j=0;j<=n;j++){const t=a+(b-a)*j/n;w.bar(shopG,M.iron,t-.035,t+.035,.35,2.5,D,D+.12,true,false);w.bar(shopG,M.iron,t-.035,t+.035,3.35,e,D,D+.12,true,false);}
@@ -150,13 +150,13 @@ window.RosewoodClose=k=>{
     w.bar(corner,M.iron,2.27,4,1.915,1.95,0,.09);w.bar(corner,M.glow,2.3,3.97,1.9,1.915,.02,.08);
     words(corner,w,x+.035,1.5,1.72,.022);
     const C=[-34,-26.9],Z=[-15.4,-7.2],y=4.6;block(corner,M.canopy,C[0]+.1,C[1],y-.02,y+.06,Z[0]+.1,Z[1]-.1,"");
-    for(const [p,q] of [[[C[0],Z[0]],[C[0],Z[1]]],[[C[0],Z[1]],[C[1],Z[1]]],[[C[1],Z[0]],[C[0],Z[0]]]]){const e=wall(p,q);const o=e.n[0]*(C[0]+C[1]-2*p[0])+e.n[1]*(Z[0]+Z[1]-2*p[1])>0?wall(q,p):e;o.bar(corner,M.fin,0,o.L,y-.14,y+.16,-.1,.02);o.pane(corner,M.lace,0,o.L,y-.14,y+.16,.03,[[0,0],[Math.round(o.L/.3),0],[Math.round(o.L/.3),1],[0,1]]);}
+    for(const [p,q] of [[[C[0],Z[0]],[C[0],Z[1]]],[[C[0],Z[1]],[C[1],Z[1]]],[[C[1],Z[0]],[C[0],Z[0]]]]){const e=wall(p,q);const o=e.n[0]*(C[0]+C[1]-2*p[0])+e.n[1]*(Z[0]+Z[1]-2*p[1])>0?wall(q,p):e;o.bar(corner,M.fin,0,o.L,y-.14,y+.16,-.1,.02);o.pane(corner,M.lace,0,o.L,y-.14,y+.16,.07,[[0,0],[Math.round(o.L/.22),0],[Math.round(o.L/.22),1],[0,1]]);}
     for(const z of [-13.4,-9.2])rod(corner,M.fin,[-32.4,y+.1,z],[-27.2,7.7,z],.03);
     for(let i=0;i<4;i++)for(let j=0;j<4;j++){const cx=-33+i*1.55,cz=-14.4+j*2.05;for(const [a,b] of [[0,0],[.34,.4]])ambers.push([cx+a,y-.02,cz+b]);}
     block(corner,M.pot,-29.4,-28,0,.75,-9.6,-8.2,"u");ball(-28.7,1.35,-8.9,.72);}
   // small brackets of metal, each square a frame with a diamond in it
   function lace(){const c=document.createElement("canvas");c.width=c.height=64;const q=c.getContext("2d");q.fillStyle="#b7b4ae";q.fillRect(0,0,64,64);q.strokeStyle="#5a5c5f";q.lineWidth=2;q.strokeRect(2,2,60,60);q.strokeStyle="#77797c";q.strokeRect(7,7,50,50);q.lineWidth=4;q.strokeStyle="#46484b";q.beginPath();q.moveTo(32,16);q.lineTo(48,32);q.lineTo(32,48);q.lineTo(16,32);q.closePath();q.stroke();q.fillStyle="#3b3d40";for(const [x,y] of [[12,12],[52,12],[12,52],[52,52]])q.fillRect(x-2,y-2,4,4);
-    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return new T.MeshStandardMaterial({map:t,roughness:.45,metalness:.3});}
+    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return new T.MeshStandardMaterial({map:t,color:"#f3ece2",roughness:.6});}
   function words(g,w,x,y,width,d){const c=document.createElement("canvas");c.width=1024;c.height=512;const q=c.getContext("2d"),g0=q.createLinearGradient(0,0,0,210);g0.addColorStop(0,"rgba(255,186,120,.95)");g0.addColorStop(.35,"rgba(255,196,140,.45)");g0.addColorStop(1,"rgba(255,205,160,0)");q.fillStyle=g0;q.fillRect(0,0,1024,210);q.fillStyle="#3a332c";q.textAlign="center";q.font='50px "Songti TC","Noto Serif TC",serif';q.letterSpacing="8px";q.fillText("香港瑰麗酒店",512,190);q.font='84px "Optima","Georgia",serif';q.letterSpacing="16px";q.fillText("ROSEWOOD",512,298,740);q.font='42px "Optima","Georgia",serif';q.letterSpacing="10px";q.fillText("HONG KONG",512,386);
     const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;const m=new T.MeshStandardMaterial({map,transparent:true,depthWrite:false,roughness:.6});w.pane(g,m,x-width/2,x+width/2,y-width/4,y+width/4,d,[[0,0],[1,0],[1,1],[0,1]]);}
 
@@ -180,8 +180,8 @@ window.RosewoodClose=k=>{
   G.plant("rosewood");
 
   // ---- night: warm light climbing the ribs from the foot of every tier
-  {const p=[],c=[],ramp=(w,x,y,h,half,s,d)=>{const lv=[[0,1],[.1,1],[.35,.62],[.65,.24],[1,0]];for(let i=1;i<lv.length;i++){const [a,A]=lv[i-1],[b,B]=lv[i],q=[[-half,a,A],[half,a,A],[half,b,B],[-half,b,B]];for(const n of [0,1,2,0,2,3]){const [t,e,l]=q[n];p.push(...w.at(x+t,y+e*h,d));c.push(1*l*s,.7*l*s,.36*l*s);}}},
-      put=(w,x,y,h,s)=>{ramp(w,x,y,h,.31,1.05*s,.58);ramp(w,x,y,h*.7,2.4,.22*s,.6);},glow=(w,x,y,h)=>{ramp(w,x+2.75,y,h,2.4,.42,.24);};
+  {const p=[],c=[],ramp=(w,x,y,h,half,s,d)=>{const lv=[[0,1],[.1,1],[.35,.62],[.65,.24],[1,0]];for(let i=1;i<lv.length;i++){const [a,A]=lv[i-1],[b,B]=lv[i],q=[[-half,a,A],[half,a,A],[half,b,B],[-half,b,B]];for(const n of [0,1,2,0,2,3]){const [t,e,l]=q[n];p.push(...w.at(x+t,y+e*h,d));c.push(1*l*s,.66*l*s,.3*l*s);}}},
+      put=(w,x,y,h,s)=>{ramp(w,x,y,h,.31,1.05*s,.58);ramp(w,x,y,h*.7,2.4,.22*s,.6);},glow=(w,x,y,h)=>{ramp(w,x+2.75,y,h,2.4,.32,.24);};
     for(const {w,x,y0,y1} of RIBS){for(const y of [y0,107.8,175.4,236].filter((y,i)=>i?y>y0+20&&y<y1-10:y1-y0>12))put(w,x,y+.4,y>230?30:15,y>230?1.35:1);if(y1>270&&x+3<w.L)glow(w,x,236,44);}
     // and the stone piers of the podium
     const L1=wall([37.15,10.3],[37.15,-13.35]),SF=wall([-16.4,32.6],[13.5,32.6]),MF=wall([34.2,5.3],[34.2,-24.25]);

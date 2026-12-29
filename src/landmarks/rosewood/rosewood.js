@@ -57,7 +57,7 @@ window.buildRosewood=detail=>{
     glassP:pane("#101215","#626a75","#434c57","#1b1d21",.32,E_,"hotel"),teal:pane("#40585d","#8fa6ac","#6f8d99","#46585c",.32,S_),
     spand:pane("#2b2c31","#96989f","#767c87","#3b3b42",.42,E_),
     screen:pane("#262c34","#97a2ae","#74869a","#373f49",.45,{...E_,pane:[1.3,4.4]}),
-    strip:pane("#14161a","#666f7a","#465362","#1f2226",.34,{...S_,pane:[1.25,3.43]},"corner"),
+    strip:pane("#14161a","#666f7a","#465362","#1f2226",.34,{...S_,pane:[1.25,3.43],tilt:.07},"corner"),
     post:metal("#26282d","#4a4e56","#1d1e21"),slot:metal("#15161a","#2d2f34","#101113",{ribs:{pitch:120,width:60,depth:60,run:"along",behind:.3}}),
     thin:metal("#5e5f63","#77797e","#47484b"),blade:metal("#8f8e8b","#aaa9a6","#6f6e6b"),fin:metal("#cfcbc4","#e0dcd5","#a6a29a"),
     stone:stone("#c9c1b5",[1500,900],far?0:10),cream:stone("#d0c8bb",[1500,900],far?0:8),slate:clad.tile(std("#858378",.9),{color:"#858378",grout:"#3b3f44",size:[620,300],joint:far?0:12,bond:.5,vary:.16,gloss:.02,relief:far?0:1}),hedge:std("#4e5a2c",1),pave:std("#4d4c4b",.95),deck:std("#8d8b85",.95),green:std("#4c5a30",1),canopy:metal("#3a3b3e","#595b5f","#2a2b2d"),
@@ -81,7 +81,7 @@ window.buildRosewood=detail=>{
     if(g1>y0){
       for(const s of [-1,1]){
         const f=(a,b)=>s<0?[x-b,x-a]:[x+a,x+b],[a,b]=f(HW,1.7),[c,d]=f(1.7,2.08),[e,h]=f(2.08,PITCH/2-.31);
-        w.pane(g,M.post,a,b,y0,g1,.14);w.side(g,M.post,s<0?b:a,y0,g1,0,.14,s<0);w.side(g,M.post,s<0?a:b,y0,g1,0,.14,s>0);w.pane(g,glass,c,d,y0,g1,.02);w.pane(g,M.post,e,h,y0,g1,.05);if(!far){w.side(g,M.post,s<0?h:e,y0,g1,-.02,.05,s<0);w.bar(g,M.blade,x+s*1.66-.03,x+s*1.66+.03,y0,g1,.1,.2,true,false);}
+        w.pane(g,M.post,a,b,y0,g1,.14);w.side(g,M.post,s<0?b:a,y0,g1,0,.14,s<0);w.side(g,M.post,s<0?a:b,y0,g1,0,.14,s>0);w.pane(g,glass,c,d,y0,g1,.02);w.pane(g,M.post,e,h,y0,g1,.05);if(!far){w.side(g,M.post,s<0?h:e,y0,g1,-.02,.05,s<0);w.bar(g,M.blade,x+s*1.55-.03,x+s*1.55+.03,y0,g1,.1,.2,true,false);}
       }
       for(const c of CELLS){
         const a=Math.max(c.a,y0),b=Math.min(c.b,g1);if(b-a<.3)continue;const L=x-HW,R=x+HW;
@@ -103,7 +103,7 @@ window.buildRosewood=detail=>{
       for(let i=1;i<ys.length;i++){const a=ys[i-1],b=ys[i],m=a>274?M.screen:glass;w.pane(g,m,x-h,x+h,a+.55,b-.45);w.pane(g,M.spand,x-h,x+h,b-.45,b,.03);w.pane(g,M.spand,x-h,x+h,a,a+.55,.03);
         if(!far)for(const y of [a+.55,b-.45])w.pane(g,M.post,x-h,x+h,y-.035,y+.035,.06);}
       for(const t of [-.68,.68])w.bar(g,M.thin,x+t-.045,x+t+.045,Math.max(yc,y0),y1,0,.22,true,false);
-      for(const t of [-1.78,1.78])w.pane(g,M.thin,x+t-.04,x+t+.04,Math.max(yc,y0),y1,.06);
+      for(const t of [-1.78,1.78])w.pane(g,M.thin,x+t-.04,x+t+.04,Math.max(yc,y0),y1,.1);
     }
   }
   const RIBS=[];
@@ -114,14 +114,14 @@ window.buildRosewood=detail=>{
     for(let i=0;i<n;i++){const y=Math.max(y0,from(i));if(y<y1)bay(g,w,a+(i+.5)*PITCH,y,y1,yc!=null?Math.max(yc,y):null,S);}
     for(let i=0;i<=n;i++){if(i===0&&e0===0||i===n&&e1===0)continue;const y=Math.max(y0,Math.min(from(Math.max(0,i-1)),from(Math.min(n-1,i))));if(y<y1)rib(g,w,a+i*PITCH,y,y1);}
     for(const [end,e,i] of [[0,a,0],[1,b,n-1]])if(e>1){const y=Math.max(y0,from(i)),f=(s,t)=>end?[w.L-t,w.L-s]:[s,t];if(y>=y1)continue;
-      const [r0,r1]=f(-.04,.46);w.bar(g,M.rib,r0,r1,y,y1+.7,-.5,.55,true,true);
+      const [r0,r1]=f(-.16,.46);w.bar(g,M.rib,r0,r1,y,y1+.7,-.5,.55,true,true);
       for(const [s,t,m,d] of [[.46,.74,M.post,.05],[.74,e-.55,TILT[S][0],.02],[e-.55,e-.31,M.post,.05]]){const [k,l]=f(s,t);w.pane(g,m,k,l,y,y1,d);}}
     return w;
   }
   // The recessed corners: nothing but glass, a black line at every floor.
   function strip(g,p,q,S,y0,y1){
     const w=wall(p,q),fl=[y0,...FLOORS.filter(y=>y>y0+1&&y<y1-1),y1],k=far?1:Math.max(1,Math.round(w.L/1.25));
-    for(let i=1;i<fl.length;i++){const a=fl[i-1],b=fl[i];w.pane(g,S!=="E"&&S!=="N"&&a>107&&a<204&&rnd()<TILT[S][1]*.3?M.teal:M.strip,0,w.L,a,b-.2);w.bar(g,M.post,0,w.L,b-.2,b,0,.09,false,!far);w.pane(g,M.post,0,w.L,a+.86,a+.94,.05);
+    for(let i=1;i<fl.length;i++){const a=fl[i-1],b=fl[i];w.pane(g,S!=="E"&&S!=="N"&&a>107&&a<204&&rnd()<TILT[S][1]*.12?M.teal:M.strip,0,w.L,a,b-.2);w.bar(g,M.post,0,w.L,b-.2,b,0,.08,false,!far);w.pane(g,M.post,0,w.L,a+.86,a+.94,.05);
       if(!far)for(let j=1;j<k;j++)w.pane(g,M.post,j*w.L/k-.03,j*w.L/k+.03,a,b-.2,.05);}
     return w;
   }

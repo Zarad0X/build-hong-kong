@@ -424,7 +424,7 @@ window.buildTstGround=function(atlas){
     root.add(traffic);
     // The vehicles on Salisbury Road stand in the middle of its measured lanes, in the direction of the lane: [x, z, turn, 1 for a bus], in the
     // order in which the pier's setting draws them. The four buses and two taxis before those wait at the terminus.
-    const lanes=[[-36.2,-91.4,1.807,0],[163.8,-118.7,1.656,1],[-1.2,-94.1,1.732,0],[93.8,-102.9,1.631,0],[289.8,-124.3,1.639,1],[141.8,-111.2,1.625,0],[271.8,-115.8,1.622,0],[453.8,-158.6,1.827,0],[82.8,-88.8,-1.492,1],[299.8,-107.8,-1.5,0],[169.8,-95.3,-1.528,0],[273.8,-97.7,-1.511,1],[133.8,-97.6,-1.543,0],[-12.2,-84.5,-1.415,0],[399.8,-107.9,-1.387,1],[435.8,-122.5,-1.26,0]];
+    const lanes=[[-36.2,-91.4,1.807,0],[163.8,-118.7,1.656,1],[-1.2,-94.1,1.732,0],[93.8,-102.9,1.631,0],[289.8,-124.3,1.639,1],[141.8,-111.2,1.625,0],[271.8,-115.8,1.622,0],[453.8,-158.6,1.827,0],[82.8,-88.8,-1.492,1],[262,-105.1,-1.5,0],[169.8,-95.3,-1.528,0],[273.8,-97.7,-1.511,1],[133.8,-97.6,-1.543,0],[13.8,-86.2,-1.45,0],[399.8,-107.9,-1.387,1],[435.8,-122.5,-1.26,0]];
     root.updateMatrixWorld(true);
     const parked=[];traffic.traverse(o=>{if(/^star_ferry_(bus|taxi)/.test(o.name)&&o.children.length)parked.push(o);});
     parked.slice(-lanes.length).forEach((o,i)=>{const [x,z,turn]=lanes[i],q=o.parent.worldToLocal(root.localToWorld(v(x,-.38,z)));o.position.x=q.x;o.position.z=q.z;o.position.y=q.y;o.rotation.y=turn-traffic.rotation.y;});

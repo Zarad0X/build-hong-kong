@@ -7,7 +7,7 @@
 // two meshes, one of solid parts whose surface is worked out in a shader and one of painted signs; the small
 // parts have a mesh of their own that is left out from far away.
 window.buildStreetFronts=function(id,eye,shown){
-  const T=window.THREE,{origin,along,make,trade="goods"}=window.HK_STREET_FRONTS[id],root=new T.Group(),[tx,tz]=along;
+  const T=window.THREE,{origin,along,make,trade="goods",early=false}=window.HK_STREET_FRONTS[id],root=new T.Group(),[tx,tz]=along;
   const colour=new T.Color(),linear=c=>{if(Array.isArray(c))return c;colour.set("#"+c);return [colour.r,colour.g,colour.b];};
   const pick=a=>a[Math.floor(rand()*a.length)];
   const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
@@ -262,6 +262,8 @@ window.buildStreetFronts=function(id,eye,shown){
   const ground=(p,c,o={})=>face(VEIL.has(o.kind)?veil:big,p.map(([s,d])=>{const [x,z]=street(s,d);return [x,o.y??.014,z];}),[0,1,0],{kind:"mark",colour:c,dirt:1,...o,uv:p});
   S.line=(s0,d0,s1,d1,c="d9d7cf",wide=.1)=>{const l=Math.hypot(s1-s0,d1-d0),n=[-(d1-d0)/l*wide/2,(s1-s0)/l*wide/2];ground([[s0+n[0],d0+n[1]],[s1+n[0],d1+n[1]],[s1-n[0],d1-n[1]],[s0-n[0],d0-n[1]]],c,{y:.032});};
   S.area=ground;
+  // A face at any slope, its corners [s, d, height]: ramps and raised pavements.
+  S.tilt=(q,o={},want=[0,1,0])=>face(o.small?small:big,q.map(([s,d,y])=>{const [x,z]=street(s,d);return [x,y,z];}),want,{dirt:.5,uv:q.map(([s,d])=>[d,s]),...o});
   S.cover=(s,d,w=.6,l=.6)=>ground([[s-l/2,d-w/2],[s+l/2,d-w/2],[s+l/2,d+w/2],[s-l/2,d+w/2]],"4a4744",{kind:"grille",y:.018});
   S.mark=(s,d,turn,w,l,draw,c)=>{const f=at(s,d,turn),r=paint(w,l,draw,60),p=(u,k)=>{const q=f.P(.5+u,0,k);return [q[0],.021,q[2]];};stick([p(-w/2,l/2),p(w/2,l/2),p(w/2,-l/2),p(-w/2,-l/2)],[0,1,0],r,0);};
   // The kerbs as measured (tools/ground.mjs): `odd` and `even` are k metres in from either kerb, `mid` the middle of the road.
@@ -426,6 +428,8 @@ window.buildStreetFronts=function(id,eye,shown){
   for(const sheet of sheets)sheet.width=sheet.height=0;
   // Small parts are under two pixels wide beyond this distance.
   const centre=new T.Vector3();
+  // Next to a landmark that lays an unseen sheet over the ground (the Sheraton, renderOrder -5), what is low has to be drawn before it.
+  if(early)for(const o of root.children)if(o.renderOrder===0)o.renderOrder=-6;
   root.userData.tell=()=>{for(const o of fine){const {center,radius}=o.geometry.boundingSphere;o.visible=eye.distanceTo(centre.copy(center).applyMatrix4(o.matrixWorld))<(radius+420)*root.matrixWorld.getMaxScaleOnAxis();}};
   root.userData.pictures=pictures;
   return root;

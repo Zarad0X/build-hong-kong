@@ -81,7 +81,7 @@ window.buildSheraton=detail=>{
       float w1=1.-smoothstep(.02,.05,px),w2=1.-smoothstep(.07,.22,px),k_=.55+.20*w2*sin((X+sway)*19.+2.*sin(X*5.+r_*50.))+.24*w1*sin((X+sway)*62.+2.5*sin(X*9.+r_*30.));
       vec3 cloth_=mix(vec3(.09,.16,.125),vec3(.42,.54,.43),clamp(k_,0.,1.))*(.60+.55*cHash(id+14.))*(1.-.35*smoothstep(.62,1.,f_.y));
       float lit_=step(id.x>2047.?.74:.36,cHash(id+9.))*max(0.,1.-cDay);
-      outgoingLight=mix(outgoingLight,outgoingLight*.35+cloth_*.62*max(cDay,.015),cover*.86);outgoingLight+=vec3(1.,.63,.25)*lit_*(.35+.75*cHash(id+4.))*(.7+.45*f_.y)*mix(.35,.25+1.1*k_,cover);`),
+      outgoingLight=mix(outgoingLight,outgoingLight*.35+cloth_*.62*max(cDay,.015),cover*.86);outgoingLight+=vec3(1.,.56,.17)*lit_*(.35+.75*cHash(id+4.))*(.7+.45*f_.y)*mix(.35,.25+1.1*k_,cover);`),
     alu:metal("#b9bab4"),
     ribbon:clad.glass(std("#0f1112",.12,.1),{...view,sky:"#9aa3a4",town:"#2c3031",mirror:.13,pane:[1.24,2.2],joint:far?90:0,line:"#87857d"}),
     dark:clad.glass(std("#1c2022",.12,.1),{...view,town:"#4b5250",mirror:.26,pane:[1.26,3.2],joint:far?80:0,line:"#45403a"}),
@@ -95,12 +95,12 @@ window.buildSheraton=detail=>{
     louvre:clad.metal(std("#77756c",.6,.25),{sky:"#99978d",town:"#5d5b54",ribs:{pitch:150,width:75,depth:80,run:"across",behind:.2},matte:.6,vary:.02,roofs:40,uv:true}),
     slats:clad.metal(std("#3a3a3c",.6,.3),{sky:"#55585a",town:"#29292b",ribs:{pitch:190,width:80,depth:90,run:"across",behind:.12},matte:.5,vary:.02,roofs:40,uv:true}),
     // Expanded metal on the two corners: slanting strands that catch the light over a dark gap; by night lamps behind it glow gold.
-    mesh:over(clad.metal(std("#aeaba3",.55,.3),{sky:"#e6dfd0",town:"#c4bcab",panel:[1.05,3.2],joint:0,matte:.6,vary:.03,roofs:40,uv:true}),"mesh",`
+    mesh:over(clad.metal(std("#aeaba3",.55,.3),{sky:"#dfdacf",town:"#beb8ac",panel:[1.05,3.2],joint:0,matte:.6,vary:.03,roofs:40,uv:true}),"mesh",`
       vec2 q=vUv/vec2(.155,.085);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float px=max(fwidth(vUv.x),fwidth(vUv.y)),e=f.x*.9+f.y,w=clamp(px*7.,.03,.9);
       float hole=(1.-smoothstep(.30-w*.4,.30+w,e))*(1.-.45*smoothstep(.03,.10,px)),lip=smoothstep(.25,.5,fract(q.y))*(1.-smoothstep(.03,.12,px));
       // the sheets are bent in upright waves; close by one looks through the gaps at the frame and the stone behind
       float wv=vUv.x/1.05,s_=.5+.5*sin(wv*6.2832),ed_=1.-smoothstep(.012,.035+px,abs(fract(wv)-.5));if(px<.014&&hole>.62&&cDay>.5)discard;
-      outgoingLight*=(1.-.50*hole)*(.95+.24*lip)*(.93+.12*s_)*(1.+.34*ed_);float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.70,.24)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
+      outgoingLight*=(1.-.50*hole)*(.95+.24*lip)*(.93+.12*s_)*(1.+.34*ed_);float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.64,.17)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
     shop:std(far?"#8e7c5c":"#d8bf90",.7,0,{emissive:"#c79a5a",emissiveIntensity:far?.28:.12}),pale:std("#dfe3e4",.6,0,{emissive:"#ffffff",emissiveIntensity:.10}),blue:std("#1c3a94",.5,0,{emissive:"#1c3a94",emissiveIntensity:.15}),
     fascia:std("#171717",.45,.2),band:metal("#6b6962"),canopy:clad.glass(std("#6c7a70",.15,.05,{transparent:true,opacity:.72,side:T.DoubleSide,depthWrite:false}),{...view,mirror:.25,pane:[.9425,3],joint:far?30:14,line:"#58655c"}),
     arm:metal("#85847b"),deck:std("#a19c91",.95),coat:std("#c9c8c2",.9),pave:std("#c3b9a4",.9),grey:std("#8c8f8c",.85),plant:std("#b9bbb6",.75,.1),lawn:std("#56683c",.95),water:std("#43aedb",.08,.05),deep:std("#2487c6",.08,.05),concrete:std("#a49d92",.92),party:std("#d8cfc6",.88)

@@ -56,13 +56,17 @@ window.buildSheraton=detail=>{
     m.onBeforeCompile=(q,r)=>{before.call(m,q,r);q.fragmentShader=q.fragmentShader.replace("#include <opaque_fragment>",`{${body}\n}\n#include <opaque_fragment>`);};
     m.defines={...m.defines,USE_UV:""};return m;
   }
-  // Granite: dark and light grains that melt into one tone from further off; `runs` adds the grey streaks water leaves under the cornice, the lamps and the window heads.
-  const veined=(m,key,grain,deep,runs)=>far?m:over(m,"granite-"+key,`float px=max(fwidth(vUv.x),fwidth(vUv.y)),n0=1.-smoothstep(.35,1.1,px*${grain.toFixed(1)}),n1=1.-smoothstep(.35,1.1,px*${(grain*.4).toFixed(1)});
-      float g_=(cHash(floor(vUv*${grain.toFixed(1)}))-.5)*n0+(cHash(floor(vUv*${(grain*.4).toFixed(1)}+9.))-.5)*.9*n1;outgoingLight*=1.+${deep.toFixed(2)}*g_*2.-${(deep*1.6).toFixed(2)}*n0*step(.93,cHash(floor(vUv*${(grain*.6).toFixed(1)}+3.)));
-      vec2 b_=vUv*vec2(.9,.35),c_=floor(b_),d_=smoothstep(0.,1.,fract(b_));float cloud=mix(mix(cHash(c_),cHash(c_+vec2(1.,0.)),d_.x),mix(cHash(c_+vec2(0.,1.)),cHash(c_+1.),d_.x),d_.y);outgoingLight*=mix(vec3(.97,.975,.985),vec3(1.03,1.025,1.015),cloud);
-      float sx=vUv.x*2.6,sy=vUv.x*13.,a_=mix(cHash(vec2(floor(sx),1.)),cHash(vec2(floor(sx)+1.,1.)),smoothstep(0.,1.,fract(sx))),e_=mix(cHash(vec2(floor(sy),5.)),cHash(vec2(floor(sy)+1.,5.)),smoothstep(0.,1.,fract(sy)));
-      float s_=0.;s_+=step(vUv.y,14.8)*exp((vUv.y-14.8)*.38);s_+=.6*step(vUv.y,11.7)*exp((vUv.y-11.7)*.6)*step(.45,cHash(vec2(floor(vUv.x/1.885),7.)));s_+=.6*step(vUv.y,5.0)*exp((vUv.y-5.)*.8);
-      outgoingLight*=1.-${(runs*.30).toFixed(2)}*smoothstep(.38,.95,a_)*(.35+.65*e_)*min(1.,s_)*vec3(.92,.98,1.05);`);
+  // Granite: round dark and light grains of several sizes, coarser in the lowest course, that melt into one tone from further off. The joint is a soft
+  // brown line close by and is kept visible from across the road. `runs` adds the grey streaks water leaves; by night the canopy lamps warm the foot of the wall.
+  const veined=(m,key,grain,deep,runs)=>far?m:over(m,"granite-"+key,`float px=max(fwidth(vUv.x),fwidth(vUv.y)),big=${runs?"mix(1.,.42,step(vUv.y,.985))":"1."},g_=0.;
+      for(int i=0;i<4;i++){float k=float(i),fq=${grain.toFixed(1)}*big*(1.-.19*k);vec2 w_=vUv*fq+vec2(k*17.3,k*5.1)+.55*vec2(cWave(vUv*fq*.45+k),cWave(vUv*fq*.45+k+40.)),n_=floor(w_),o_=fract(w_)-.5-.22*(vec2(cHash(n_+k),cHash(n_+k+7.))-.5);
+        float r_=.16+.30*cHash(n_+k+3.),d_=length(o_*vec2(1.,.75+.6*cHash(n_+11.))),on=(1.-smoothstep(r_*.55,r_,d_))*(1.-smoothstep(.4,1.3,px*fq));g_+=on*(cHash(n_+k+19.)<.62?-1.:.55)*(.5+.7*cHash(n_+23.));}
+      outgoingLight*=1.+${deep.toFixed(2)}*g_+${(deep*.35).toFixed(3)}*(cWave(vUv*${(grain*.22).toFixed(1)})-.5)*(1.-smoothstep(.3,1.,px*${(grain*.22).toFixed(1)}));
+      vec2 jt=vUv/vec2(.9425,.985),jd=abs(fract(jt+.5)-.5)*vec2(.9425,.985);float away=smoothstep(.007,.028,px)*(1.-smoothstep(.10,.32,px));outgoingLight*=1.-.40*away*(1.-smoothstep(.2*px,.012+.85*px,min(jd.x,jd.y)));
+      outgoingLight*=mix(vec3(.97,.975,.985),vec3(1.03,1.025,1.015),cWave(vUv*vec2(.9,.35)));
+      float a_=cWave(vec2(vUv.x*2.6,1.5)),e_=cWave(vec2(vUv.x*13.,5.5)),s_=step(vUv.y,14.8)*exp((vUv.y-14.8)*.38)+.6*step(vUv.y,11.7)*exp((vUv.y-11.7)*.6)*step(.45,cHash(vec2(floor(vUv.x/1.885),7.)))+.6*step(vUv.y,5.0)*exp((vUv.y-5.)*.8);
+      outgoingLight*=1.-${(runs*.30).toFixed(2)}*smoothstep(.38,.95,a_)*(.35+.65*e_)*min(1.,s_)*vec3(.92,.98,1.05);
+      outgoingLight+=max(0.,1.-cDay)*(vec3(.085,.075,.060)+vec3(.30,.19,.085)*(1.-smoothstep(1.8,5.2,vUv.y))*(.55+.45*cos((vUv.x-.94)*3.3333)));`);
   const lived=(m,kind,look,glass)=>{if(rooms)rooms(m,kind,look);return clad.glass(m,glass);};
   const metal=(color,more={})=>std(color,.5,.35,more);
   const P=3.77,HS=2.74,Y0=19.95,TOP=57.2,HEAD=Y0+12*HS,D=.7,RY=15.1,CT=16;
@@ -81,26 +85,26 @@ window.buildSheraton=detail=>{
       float w1=1.-smoothstep(.02,.05,px),w2=1.-smoothstep(.07,.22,px),k_=.55+.20*w2*sin((X+sway)*19.+2.*sin(X*5.+r_*50.))+.24*w1*sin((X+sway)*62.+2.5*sin(X*9.+r_*30.));
       vec3 cloth_=mix(vec3(.09,.16,.125),vec3(.37,.48,.35),clamp(k_,0.,1.))*(.60+.55*cHash(id+14.))*(1.-.35*smoothstep(.62,1.,f_.y));
       float lit_=step(id.x>2047.?.74:.36,cHash(id+9.))*max(0.,1.-cDay);
-      outgoingLight=mix(outgoingLight,outgoingLight*.35+cloth_*.50*max(cDay,.015),cover*.86);outgoingLight+=vec3(1.,.56,.17)*lit_*(.35+.75*cHash(id+4.))*(.7+.45*f_.y)*mix(.35,.25+1.1*k_,cover);`),
-    alu:metal("#b9bab4"),
+      outgoingLight=mix(outgoingLight,outgoingLight*.30+cloth_*(id.x>2047.?.44:.29)*max(cDay,.015),cover*.86);outgoingLight+=vec3(1.,.56,.17)*lit_*(.35+.75*cHash(id+4.))*(.7+.45*f_.y)*mix(.35,.25+1.1*k_,cover);`),
+    alu:metal("#a9aba6"),rim:std("#6f716c",.7),
     ribbon:clad.glass(std("#0f1112",.12,.1),{...view,sky:"#9aa3a4",town:"#2c3031",mirror:.13,pane:[1.24,2.2],joint:far?90:0,line:"#87857d"}),
-    dark:clad.glass(std("#1c2022",.12,.1),{...view,town:"#4b5250",mirror:.26,pane:[1.26,3.2],joint:far?80:0,line:"#45403a"}),
+    dark:clad.glass(std("#11151b",.12,.1),{...view,sky:"#46515f",up:"#38424e",town:"#1e252d",mirror:.16,pane:[1.26,3.2],joint:far?50:0,line:"#77756e"}),warm:std("#cbbba4",.88),
     frame:metal("#8b857a"),steel:metal("#8d8c86"),dim:metal("#3a3733"),black:std("#1b1b1c",.6,.2),shaft:std("#4b3a31",.8,.05),lattice:metal("#d2d4d1"),rail:metal("#241c19"),bronze:std("#574a3d",.4,.45),
     car:clad.glass(std("#6b5a48",.1,.2),{...view,sky:"#8f8571",mirror:.25,pane:[.5,1.2],joint:0}),
     // Square stone slabs, .94 by .985 m, laid in line; the joints are open and dark (2023-01-11).
-    stone:veined(clad.tile(std("#c7c0b2",.85),{color:"#c7c0b2",grout:"#4d473e",size:[942.5,985],joint:far?30:24,bond:0,vary:.07,gloss:.03,uv:true}),"stone",330.,.13,1.),
-    foot:veined(clad.tile(std("#a69e90",.85),{color:"#a69e90",grout:"#716a60",size:[942.5,985],joint:9,bond:0,vary:.10,gloss:.04,uv:true}),"foot",150.,.24,0.),
+    stone:veined(clad.tile(std("#c7c0b2",.85),{color:"#c7c0b2",grout:far?"#4d473e":"#8f8576",size:[942.5,985],joint:far?30:11,bond:0,vary:.07,gloss:.03,uv:true}),"stone",400.,.17,1.),
+    foot:veined(clad.tile(std("#a69e90",.85),{color:"#a69e90",grout:"#7b7366",size:[942.5,985],joint:9,bond:0,vary:.10,gloss:.04,uv:true}),"foot",300.,.30,0.),
     coping:std("#d0cac1",.85),lip:metal("#8f887b"),lampbox:metal("#73757a"),slot:std("#2b2b2c",.8),
     fin:std("#e4dfd6",.55,.1),finside:std("#dcd5c8",.55,.1),brown:std("#83705a",.85),umber:std("#6b4d38",.85),
     louvre:clad.metal(std("#77756c",.6,.25),{sky:"#99978d",town:"#5d5b54",ribs:{pitch:150,width:75,depth:80,run:"across",behind:.2},matte:.6,vary:.02,roofs:40,uv:true}),
     slats:clad.metal(std("#3a3a3c",.6,.3),{sky:"#55585a",town:"#29292b",ribs:{pitch:190,width:80,depth:90,run:"across",behind:.12},matte:.5,vary:.02,roofs:40,uv:true}),
     // Expanded metal on the two corners: slanting strands that catch the light over a dark gap; by night lamps behind it glow gold.
     mesh:over(clad.metal(std("#aeaba3",.55,.3),{sky:"#dfdacf",town:"#beb8ac",panel:[1.05,3.2],joint:0,matte:.6,vary:.03,roofs:40,uv:true}),"mesh",`
-      vec2 q=vUv/vec2(.155,.085);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float px=max(fwidth(vUv.x),fwidth(vUv.y)),e=f.x*.9+f.y,w=clamp(px*7.,.03,.9);
+      vec2 q=vUv/vec2(.115,.105);q.x+=.5*mod(floor(q.y),2.);vec2 f=abs(fract(q)-.5);float px=max(fwidth(vUv.x),fwidth(vUv.y)),e=f.x*.9+f.y,w=clamp(px*7.,.03,.9);
       float hole=(1.-smoothstep(.30-w*.4,.30+w,e))*(1.-.45*smoothstep(.03,.10,px)),lip=smoothstep(.25,.5,fract(q.y))*(1.-smoothstep(.03,.12,px));
       // the sheets are bent in upright waves; close by one looks through the gaps at the frame and the stone behind
-      float wv=vUv.x/1.05,s_=.5+.5*sin(wv*6.2832),ed_=1.-smoothstep(.012,.035+px,abs(fract(wv)-.5));if(px<.014&&hole>.62&&cDay>.5)discard;
-      outgoingLight*=(1.-.50*hole)*(.95+.24*lip)*(.93+.12*s_)*(1.+.34*ed_);float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.64,.17)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
+      float wv=vUv.x/.525,s_=.5+.5*sin(wv*3.1416),ed_=1.-smoothstep(.012,.035+px,abs(fract(wv)-.5));if(px<.020&&hole>.50&&cDay>.5)discard;
+      outgoingLight*=(1.-.50*hole)*(.95+.24*lip)*(.90+.16*s_)*(1.+.40*ed_)*(1.-.22*(1.-smoothstep(.02,.05+px,abs(fract(vUv.y/1.6+.5)-.5)*1.6)));float up_=.55+.45*cos(vUv.y*1.96);outgoingLight+=vec3(1.05,.64,.17)*(.30+.55*up_*hole+.25*up_)*max(0.,1.-cDay);`),
     shop:std(far?"#8e7c5c":"#d8bf90",.7,0,{emissive:"#c79a5a",emissiveIntensity:far?.28:.12}),pale:std("#dfe3e4",.6,0,{emissive:"#ffffff",emissiveIntensity:.10}),blue:std("#1c3a94",.5,0,{emissive:"#1c3a94",emissiveIntensity:.15}),
     fascia:std("#171717",.45,.2),band:metal("#6b6962"),canopy:clad.glass(std("#6c7a70",.15,.05,{transparent:true,opacity:.72,side:T.DoubleSide,depthWrite:false}),{...view,mirror:.25,pane:[.9425,3],joint:far?30:14,line:"#58655c"}),
     arm:metal("#85847b"),deck:std("#a19c91",.95),coat:std("#c9c8c2",.9),pave:std("#c3b9a4",.9),grey:std("#8c8f8c",.85),plant:std("#b9bbb6",.75,.1),lawn:std("#56683c",.95),water:std("#43aedb",.08,.05),deep:std("#2487c6",.08,.05),concrete:std("#a49d92",.92),party:std("#d8cfc6",.88)
@@ -112,8 +116,8 @@ window.buildSheraton=detail=>{
   function light(F,u0,u1,v0,v1,side,w=-D,m=M.win){
     const a=++nth*P,k=Math.round((v0-Y0)/HS)*HS;F.plane(m,u0,u1,v0,v1,w,m===M.win?[[a+.1,k+.1],[a+P-.1,k+.1],[a+P-.1,k+HS-.1],[a+.1,k+HS-.1]]:undefined);if(far)return;
     const alu=m===M.win?M.alu:M.frame,f=(a,b,c,d,e=.045)=>F.plane(alu,a,b,c,d,w+e),t=side?side<0?u0+(u1-u0)*.24:u1-(u1-u0)*.24:(u0+u1)/2;
-    f(u0,u1,v0,v0+.09);f(u0,u1,v1-.09,v1);f(u0,u0+.07,v0,v1);f(u1-.07,u1,v0,v1);F.box(alu,t-.06,t+.06,v0+.09,v1-.09,w,w+.07,"btu");
-    if(m===M.win){f(t+(side<0?.09:-.13),t+(side<0?.13:-.09),v0+.09,v1-.09,.02);F.box(M.white,u0,u1,v0-.03,v0+.05,w,w+.13,"bulr");}      // the sliding sash behind the post, and a white sill
+    f(u0,u1,v0,v0+.11);f(u0,u1,v1-.10,v1);f(u0,u0+.10,v0,v1);f(u1-.10,u1,v0,v1);if(m===M.win){const g=(a,b,c,d)=>F.plane(M.rim,a,b,c,d,w+.052);g(u0,u0+.022,v0,v1);g(u1-.022,u1,v0,v1);g(u0,u1,v1-.03,v1);g(u0+.10,u1-.10,v0+.11,v0+.128);}F.box(alu,t-.06,t+.06,v0+.09,v1-.09,w,w+.07,"btu");
+    if(m===M.win){f(t+(side<0?.09:-.13),t+(side<0?.13:-.09),v0+.09,v1-.09,.02);F.box(M.white,u0,u1,v0-.03,v0+.05,w,w+.17,"blr");}      // the sliding sash behind the post, and a white sill
   }
   const sill=(F,a,b,k,y=Y0+k*HS)=>{const m=TONE[Math.max(0,k)];if(k<12){F.plane(m,a,b,y-.14,y+.14,-.03);F.flat(m,a,b,y+.14,-.03,-D);}F.flat(k===12?M.soffit:m,a,b,y-.14,-D,-.03);};
   // piers: [middle, half its width] from the left. `skip(row,bay)` leaves a window out, `from` is the lowest row.
@@ -127,7 +131,7 @@ window.buildSheraton=detail=>{
       if(far&&range(n,i=>open(k,i)).every(Boolean)){F.plane(M.win,a,b,v0,v1,-D,[[0,k*HS+.1],[n*P,k*HS+.1],[n*P,(k+1)*HS-.1],[0,(k+1)*HS-.1]]);continue;}
       for(let i=0;i<n;i++)if(open(k,i)){const l=piers[i],r=piers[i+1];light(F,l[0]+l[1]+splay,r[0]-r[1]-splay,v0,v1,side);}}
   }
-  const belt=(F,u0,u1,w=.12)=>{F.box(M.crown,u0,u1,18.6,20.1,-.1,w,"bu");F.flat(M.shade,u0,u1,18.6,-1.6,w);};
+  const belt=(F,u0,u1,w=.12)=>{F.box(M.crown,u0,u1,18.6,20.1,-.1,w,"bu");F.flat(M.warm,u0,u1,18.6,-1.6,w);};
   const crown=(F,u0,u1,v0=HEAD+.14,v1=TOP,w=0)=>F.box(M.crown,u0,u1,v0,v1,-.35,w,"");
   const solid=(F,u0,u1,v0,v1,w=0,m=M.white)=>F.plane(m,u0,u1,v0,v1,w);
   const strip=(F,u0,u1)=>{F.side(M.white,[u0,0],[u0,-D],20.1,HEAD);F.side(M.white,[u1,-D],[u1,0],20.1,HEAD);for(let k=1;k<=12;k++)sill(F,u0,u1,k);F.flat(M.white,u0,u1,20.1,-.03,-D);for(let k=0;k<12;k++)light(F,u0+.02,u1-.02,Y0+k*HS+.14,Y0+(k+1)*HS-.14,0);};
@@ -199,9 +203,9 @@ window.buildSheraton=detail=>{
   // ==== the storey between podium and tower, set back in the dark ====
   {
     const N=plan(podium,49.5,.65,2.55,.65);N.plane(M.slats,0,N.L,15.6,18.9);N.box(M.slats,N.L-.02,N.L,15.6,18.9,-2.6,0,"btu");plan(podium,2.55,.65,2.55,3.2).plane(M.slats,0,2.55,15.6,18.9);slabTop(podium,M.fascia,2.55,49.5,.65,2.6,18.9);
-    const back=(F,n,m=M.dark)=>{F.plane(m,0,F.L,15.6,18.7);if(!far)for(let i=0;i<=n;i++){const u=F.L*i/n;F.box(M.dim,u-.05,u+.05,15.6,18.6,0,.08,"btu");}};
+    const back=(F,n,m=M.dark)=>{F.plane(m,0,F.L,15.6,18.7);if(!far)for(let i=0;i<=n;i++){const u=F.L*i/n;F.box(M.frame,u-.025,u+.025,15.6,18.6,0,.07,"btu");}};
     back(plan(podium,4,3.2,4,19.6),9);back(plan(podium,4.1,63.4,4.1,69.4),6);
-    const S=plan(podium,4.1,69.4,98.5,69.4),end=41.2;S.plane(M.dark,0,end,15.6,18.7);S.plane(M.brown,end,S.L,15.6,18.7);if(!far)for(let i=0;i<34;i++)S.box(M.dim,i*1.26-.04,i*1.26+.04,15.6,18.6,0,.07,"btu");
+    const S=plan(podium,4.1,69.4,98.5,69.4),end=41.2;S.plane(M.dark,0,end,15.6,18.7);S.plane(M.brown,end,S.L,15.6,18.7);if(!far)for(let i=0;i<34;i++)S.box(M.frame,i*1.26-.022,i*1.26+.022,15.6,18.6,0,.07,"btu");
     for(const i of [1,3,5,7,9,12,14,16,18,20,22,24]){const u=3.65+P*i-4.1;S.box(M.brown,u-.55,u+.55,15.6,18.6,0,.75,"btu");}
     const E=plan(podium,97.1,69.4,97.1,51.9);E.plane(M.umber,0,E.L,15.6,18.7);
   }
@@ -246,7 +250,7 @@ window.buildSheraton=detail=>{
     const c=NX(NM);ashlar(n,0,c,-.08,15.12,HOLES.n);coping(n,0,n.L+.1);fins(n,NX(NM+.65),-.35);for(const x of [20.6,28.2,35.7,47])fins(n,NX(x));
     ashlar(e,0,e.L,-.08,15.12,[]);coping(e,-.1,e.L);fins(e,4.6);fins(e,15.9);
     net(w,SM,w.L+.28,5.46,15.2);net(s,-.28,7,5.46,15.2);net(w,0,WM,MB,15.2);net(n,c,n.L+.28,MB,15.2);
-    canopy(w,11.3,36.6);canopy(w,43.4,w.L+2.1);canopy(w,36.6,43.4,{y:7.95,rise:1.05,reach:3});canopy(s,0,86.3);canopy(s,80,87.4,{y:7.9,rise:.9,reach:2.4});canopy(s,88,s.L-.3,{y:4.6,reach:2.4});canopy(n,NX(50),NX(13.3));
+    canopy(w,11.3,36.6);canopy(w,43.4,w.L+2.1);canopy(w,36.6,43.4,{y:7.95,rise:.10,reach:3});canopy(s,0,86.3);canopy(s,80,87.4,{y:7.9,rise:.9,reach:2.4});canopy(s,88,s.L-.3,{y:4.6,reach:2.4});canopy(n,NX(50),NX(13.3));
     // the backs: plain walls to the neighbour's plot, and the roof of the podium
     plan(podium,52.2,51.9,52.2,.75).plane(M.concrete,0,51.15,-.08,16);plan(podium,98.5,51.9,52.2,51.9).plane(M.concrete,0,46.3,-.08,16);
     slabTop(podium,M.deck,.3,52,.7,51.9,15.55);slabTop(podium,M.deck,.3,98.2,51.9,70.6,15.55);
@@ -318,24 +322,27 @@ window.buildSheraton=detail=>{
     blueSigns.push(...raised(w,65.65,68.95,11.65,14.95,256,256,ring).slice(1),
       ...raised(w,66.5,68.1,6.0,11.3,200,662,(c,W,H,k)=>["そ","ご","う"].forEach((t,i)=>text(c,t,W/2,H*(.18+.32*i),W*.92,k,{font:hei,weight:800}))).slice(1),
       ...raised(w,3.0,7.1,12.7,14.8,512,262,(c,W,H,k)=>{text(c,"崇",W*.25,H*.53,H*.92,k,{font:hei});text(c,"光",W*.75,H*.53,H*.92,k,{font:hei});}).slice(1),
-      ...raised(s,2.2,5.3,7.5,13.5,264,512,(c,W,H,k)=>{text(c,"崇",W/2,H*.25,W*.92,k,{font:hei});text(c,"光",W/2,H*.75,W*.92,k,{font:hei});}).slice(1),
+      ...raised(s,2.2,5.3,8.35,14.35,264,512,(c,W,H,k)=>{text(c,"崇",W/2,H*.25,W*.92,k,{font:hei});text(c,"光",W/2,H*.75,W*.92,k,{font:hei});}).slice(1),
       ...raised(n,NX(9.3),NX(3.7),12.55,14.85,640,263,(c,W,H,k)=>text(c,"SOGO",W/2,H*.53,H*1.02,k,{font:serif,weight:700,wide:W*.98})).slice(1));
     // steel letters on the roof edge and the rope ring on the lifts' hood. The operator's S inside the ring is left out.
-    const S=plan(roof,2.7,70.9,98.5,70.9);if(!solid_(S,5.9,18.7,56.95,58.55,.03,.14,1024,128,(c,W,H)=>text(c,"SHERATON",W/2,H*.54,H*1.22,"#fff",{weight:400,wide:W*.98}),"#5d5f63","#3f4144"))for(const [d,k] of far?[[-.2,"#55575b"]]:[[-.36,"#3f4144"],[-.30,"#3f4144"],[-.24,"#46484b"],[-.18,"#5d5f63"]])poster(S,5.9,18.7,56.95,58.55,d+.4,1024,128,(c,W,H)=>text(c,"SHERATON",W/2,H*.54,H*1.22,k,{weight:400,wide:W*.985}),{...clear,side:T.DoubleSide});
+    const S=plan(roof,2.7,70.9,98.5,70.9);if(!solid_(S,5.6,17.2,56.25,57.75,.03,.14,1024,128,(c,W,H)=>text(c,"SHERATON",W/2,H*.54,H*1.22,"#fff",{weight:400,wide:W*.98}),"#5d5f63","#3f4144"))for(const [d,k] of far?[[-.2,"#55575b"]]:[[-.36,"#3f4144"],[-.30,"#3f4144"],[-.24,"#46484b"],[-.18,"#5d5f63"]])poster(S,5.6,17.2,56.25,57.75,d+.4,1024,128,(c,W,H)=>text(c,"SHERATON",W/2,H*.54,H*1.22,k,{weight:400,wide:W*.985}),{...clear,side:T.DoubleSide});
     const rope=(c,W,H)=>{c.translate(W/2,H/2);c.strokeStyle="#3a352e";c.lineWidth=W*.034;for(const r of [.47,.31]){c.beginPath();c.arc(0,0,W*r,0,7);c.stroke();}c.lineWidth=W*.046;for(let i=0;i<34;i++){c.save();c.rotate(i*Math.PI/17);c.beginPath();c.moveTo(-W*.028,-W*.345);c.lineTo(W*.028,-W*.455);c.stroke();c.restore();}};
     poster(plan(tower,2.7,NZ,2.7,70.9),3.95,7.15,54.95,58.15,1.58,far?128:512,far?128:512,rope,clear);
     const H=plan(roof,7.5,68,95,68);M.hoard=poster(H,.05,H.L-.05,57.75,69.65,.03,far?1024:2048,far?139:279,(c,W,h)=>{const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,"#bdb4d8");g.addColorStop(.5,"#b2a9d2");g.addColorStop(1,"#aaa0cc");c.fillStyle=g;c.fillRect(0,0,W,h);
-      c.fillStyle="#2f49a8";c.beginPath();c.arc(h*1.35,h*.46,h*.34,0,7);c.fill();c.strokeStyle="#c8c6e4";c.lineWidth=h*.05;c.beginPath();c.arc(h*1.35,h*.46,h*.20,.4,4.4);c.stroke();
-      c.fillStyle="#2c2a4e";const q=hk.rng(12),x0=h*1.95,l=W-h*2.4;for(let i=0;i<6;i++)c.fillRect(x0+i*l/6,h*.20,l/6-h*.16,h*.34);for(let x=x0;x<x0+l-h*.2;){const a=h*(.3+.6*q());c.fillRect(x,h*.66,Math.min(a,x0+l-x),h*.12);x+=a+h*.12;}},lit(.10)).material;
+      c.fillStyle="#2f49a8";c.beginPath();c.arc(h*1.62,h*.46,h*.34,0,7);c.fill();c.strokeStyle="#c8c6e4";c.lineWidth=h*.05;c.beginPath();c.arc(h*1.62,h*.46,h*.20,.4,4.4);c.stroke();
+      c.fillStyle="#2c2a4e";const q=hk.rng(12),x0=h*2.2,l=W-h*2.65;for(let i=0;i<6;i++)c.fillRect(x0+i*l/6,h*.20,l/6-h*.16,h*.34);for(let x=x0;x<x0+l-h*.2;){const a=h*(.3+.6*q());c.fillRect(x,h*.66,Math.min(a,x0+l-x),h*.12);x+=a+h*.12;}},lit(.10)).material;
   }
 
-  const K={T,hk,far,root,std,face,block,deck,slabTop,rod,line,plan,range,M,clad,rooms,lived,over,metal,view,P,HS,Y0,TOP,HEAD,D,RY,CT,NM,WM,SM,MB,NX,NE,SX,NZ,R,WALL,HOLES,FINS,pierX,OX,OZ,tower,podium,corner,hotel,shops,roof,garden,ground,poster,clear,lit,text,solid:solid_,raised,sans,hei,serif,blueSigns,canopy,studio:!detail};
+  const K={T,hk,far,root,std,face,block,deck,slabTop,rod,line,plan,range,M,clad,rooms,lived,over,veined,metal,view,P,HS,Y0,TOP,HEAD,D,RY,CT,NM,WM,SM,MB,NX,NE,SX,NZ,R,WALL,HOLES,FINS,pierX,OX,OZ,tower,podium,corner,hotel,shops,roof,garden,ground,poster,clear,lit,text,solid:solid_,raised,sans,hei,serif,blueSigns,canopy,studio:!detail};
   // Planting on the terrace over Nathan Road (2023-01-11): five small trees and clumps along the edge.
   const green=window.HK_PROPS.grove({group:garden,seed:"sheraton"},far?"map":undefined),gx=x=>x-OX,gz=z=>z-OZ;
-  for(const [z,x,high,wide,kind="slender",tint=[.66,.68,.58]] of [[29,2.3,3.0,2.6],[37.5,2.4,2.3,1.9],[45,2.3,3.4,3.3],[51,2.4,3.9,3.8,"terminalia",[.42,.50,.46]],[55.6,2.6,4.6,3.6,"terminalia",[.46,.54,.48]]])green.tree(gx(x),15.6,gz(z),high,{kind,spread:wide,tint,thin:.12,seed:Math.round(z)});
-  green.shrubs([[gx(.75),15.75,gz(1.2)],[gx(.75),15.75,gz(20)]],{height:.8,width:.8,kind:"dark",seed:4});green.shrubs([[gx(1.2),15.7,gz(20.6)],[gx(1.2),15.7,gz(60)]],{height:.9,width:1.1,kind:"green",tint:[.75,.75,.6],seed:5});
+  // Close by the small trees are grown at full size in a group shrunk to a third, so that twigs and leaves are those of a tree three metres high.
+  const KS=far?1:.36,mini=new T.Group();mini.scale.setScalar(KS);if(!far)garden.add(mini);const twig=far?green:window.HK_PROPS.grove({group:mini,seed:"sheraton-roof"});
+  for(const [z,x,high,wide,thin] of [[27.5,2.3,3.4,2.6,.50],[33,2.0,2.3,1.6,.55],[40,2.3,3.1,2.4,.5],[45.5,2.3,4.0,3.2,.45]])twig.tree(gx(x)/KS,15.6/KS,gz(z)/KS,high/KS,{kind:"slender",spread:wide*1.25/KS,tint:[.70,.50,.52],thin:far?thin:thin*.4,seed:Math.round(z)});
+  if(far)for(const [z,h] of [[51.0,5.0],[54.4,4.4]])green.tree(gx(2.4),15.6,gz(z),h,{kind:"terminalia",spread:h*.85,tint:[.34,.36,.40],thin:.1,seed:Math.round(z)});
+  green.shrubs([[gx(.75),15.75,gz(1.2)],[gx(.75),15.75,gz(20)]],{height:.8,width:.8,kind:"dark",seed:4});green.shrubs([[gx(1.2),15.7,gz(20.6)],[gx(1.2),15.7,gz(60)]],{height:.45,width:.8,kind:"green",tint:[.85,.80,.78],seed:5});
   if(far){green.shrubs([[gx(6),R.n,gz(3.4)],[gx(29),R.n,gz(3.4)]],{height:1.6,width:.7,kind:"green",seed:6});green.plant("sheraton_planting");slabTop(ground,M.grey,.3,NM,.3,WM,-.02);}
-  else window.SheratonClose({...K,green,gx,gz});
+  else window.SheratonClose({...K,green,twig,KS,gx,gz});
 
   for(const {parent,material,p,uv} of sheets.values()){
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();

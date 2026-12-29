@@ -183,7 +183,7 @@ window.buildK11=detail=>{
   {const w=lane([[54.5,44.8],[74,36.1]]);skin(mall,M.dusk,w,24.6,27.9,.12);bar(mall,M.bronze,w,27.9,28.05,0,.35);}
   const F1=[[19.9,25],[19.6,46],[21.4,56.2,8],[25.6,54.4],[42.4,49.6],[53,44.4],[73.6,35],[83.6,30.2,7],[83.8,17.6]];
   flute([[38,-21.5],[36.4,-23.2,2],[28.2,-25,6],[26.8,-14],[19.9,25]],32.4,43.7);flute(F1,32.4,42.1,{r:5});{const l=lane([[42.4,49.6],[52,44.9]]);skin(mall,M.dusk,l,33,36.8,.62);bar(mall,M.bronze,l,36.8,37.1,0,.8);bar(mall,M.bronze,l,32.7,33,0,.8);skin(mall,M.rail,l,33,34.1,.78);}
-  const S4=signBox([[55.6,42],[56.2,46.8,.8],[74.3,37.2,.8],[74,33]],14.4,24.4,M.signPale,{rail:false,head:.6,low:M.sign});k11(S4,9.6,18.6,4.4);
+  const S4=signBox([[55.6,42],[56.2,46.8,.8],[74.3,37.2,.8],[74,33]],14.4,24.4,M.signPale,{rail:false,head:.6});k11(S4,9.6,18.6,4.4);
   {// under it a terrace with a window, hung with green on three sides; below that the way through the building
     const l=lane([[57,44.6],[73.6,35.8]]);skin(mall,M.deep,l,10.4,14.4,-1.8);const g=lane([[53.4,42],[54.6,47.5,1.8],[74.6,37.4,1.8],[74.6,34]]);living(g,7.4,10.4,3,{mix:[.16,.2,.22,.1,.16,.1,.06]});bar(mall,M.white,g,7,7.4,-2,.5);bar(mall,M.white,g,6.75,6.9,-2,.35);{const s=lane([along(g,4.6),along(g,g.len-4)].map(p=>[p[0],p[1]]));bar(mall,M.white,s,10.3,10.55,-1,.75);skin(mall,M.signPale,s,10.55,11.7,.6);}ledge(mall,M.deck,g,10.4,-3,.1);ledge(mall,M.soffit,g,7.4,-2,.1,false);
     for(const [a,b] of [[0,9],[g.len-6.6,g.len]]){const q=lane([along(g,a+.1),along(g,b-.1)].map(p=>[p[0],p[1]]));living(q,10.3,14.3,3,{mix:[.2,.2,.26,.14,.06,.12,.02]});}}

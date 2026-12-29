@@ -55,6 +55,18 @@ window.K11Garden=(k,many)=>{
   // steps of pale and grey stone in rings before the two street gates
   for(const [x,z,R] of [[20.6,-29.2,4.2],[-66.2,-20,4.4]])for(let i=0;i<4;i++){flat(mall,i%2?M.white:M.pave,oval(x,z,R*(1-i/4),R*(1-i/4)),.08+i*.045);}
 
+  // ---- the kiosk KUBE (OMA, 2019): a cube of dull gold; a band of glass runs round one corner over the counter, and over it the
+  // cladding of the east side is swung out as an awning (19-09-2024)
+  k.kiosk=g=>{M.zinc=std("#77756f",.8,0);const X=41.5,Y=46.4,A=62.4,B=67.3,E=wall([Y,B],[Y,A]),W=E.L,O=wall([Y,A],[X,A]),S=wall([X,B],[Y,B]),V=wall([X,A],[X,B]),top=5.1,c=1.15,s=2.3;
+    for(const w of [S,V])w.pane(g,M.kube,0,W,0,top);flat(g,M.kube,[[X,A],[X,B],[Y,B],[Y,A]],top);
+    O.pane(g,M.kube,0,W,0,c);O.pane(g,M.kube,0,W,s,top);O.pane(g,M.kube,4.1,W,c,s);O.bar(g,M.black,3.85,4.1,c,s,-.1,.03);E.pane(g,M.kube,0,W,0,c);E.pane(g,M.kube,0,.5,c,s);E.pane(g,M.dusk,.5,W,s,top,-.05);E.pane(g,M.zinc,0,W,s,s+.5,-.03);
+    for(const [w,a,b] of [[E,.5,W],[O,0,3.85]]){w.lid(g,M.kube,a,b,c,-.5,0);w.lid(g,M.dark,a,b,s,-3,0,false);for(let t=a;t<b;t+=.8)w.bar(g,M.zinc,t,t+.02,c,s,-.06,-.03,false,false);}
+    M.shelf=std("#4a2c22",.7,0,{emissive:"#4a2c22",emissiveIntensity:.35});for(const [p,q] of [[[Y-1.9,B],[Y-1.9,A+1.9]],[[Y-1.9,A+1.9],[X,A+1.9]],[[X+.1,B],[X+.1,A]],[[Y,B-.1],[X,B-.1]]]){const h=wall(p,q);h.pane(g,M.shelf,0,h.L,0,s+.1);for(const y of [1.45,1.8,2.1])h.bar(g,M.trim,.1,h.L-.1,y,y+.025,0,.16,false);}flat(g,M.bark,[[X+.1,A+.1],[X+.1,B-.1],[Y-.1,B-.1],[Y-.1,A+.1]],c-.25);
+    {const w=E;w.bar(g,M.trim,1.5,2.3,c,c+.42,-.55,-.1);O.bar(g,M.trim,.9,1.3,c,c+.36,-.5,-.15);}
+    const o=1.45,h=2.75,q=[E.at(0,h,o),E.at(W,h,o),E.at(W,top,0),E.at(0,top,0)];face(g,M.kube,q,[[0,0],[W,0],[W,2.8],[0,2.8]]);face(g,M.kube,[...q].reverse());
+    const u=(t,e)=>{const p=E.at(t,h+(top-h)*e,o*(1-e)+.012);return p;},T0=W-1.9,T1=W-.25,p=[u(T0,.05),u(T1,.05),u(T1,.05+1.65/8/2.76),u(T0,.05+1.65/8/2.76)];k.sign(g,5,p);
+  };
+
   // ---- the low wall on Salisbury Road: pierced with small lozenges, raised letters on it
-  {const w=wall([-12.6,-36],[-38.5,-33.4]),L=[];for(let j=0;j<4;j++)for(let t=.4+(j&1)*.17;t<w.L-.3;t+=.34){const c=w.at(t,.22+j*.2,.005);L.push([...c,.1,.1,.012,0,w.turn,.785]);}many(mall,new T.PlaneGeometry(1,1),std("#9b948a",.9),L,"k11_low_wall_holes");k.lowName(5,w,9.5,1.02,1.25,-.12);wall([36.9,-34.2],[24.7,-23.2]).bar(mall,M.redwood,11.1,13.3,8,9.2,-.4,.25);}
+  {const w=wall([-12.6,-36],[-38.5,-33.4]),L=[];for(let j=0;j<4;j++)for(let t=.4+(j&1)*.17;t<w.L-.3;t+=.34){const c=w.at(t,.22+j*.2,.005);L.push([...c,.1,.1,.012,0,w.turn,.785]);}many(mall,new T.PlaneGeometry(1,1),std("#9b948a",.9),L,"k11_low_wall_holes");k.lowName(6,w,9.5,1.02,1.25,-.12);wall([36.9,-34.2],[24.7,-23.2]).bar(mall,M.redwood,11.1,13.3,8,9.2,-.4,.25);}
 };

@@ -3,7 +3,7 @@
 window.K11Near=k=>{
   const {T,hk,rnd,clad,std,M,mall,face,wall,lane,along,dress,skin,ledge,bar,pane}=k,N={};
   // the screen of a gate, one bay: six rows, small stars above, opening into hexagons below, upright bars at the foot (07-2021)
-  N.weave=hk.canvas(384,1536,(c,w,h)=>{c.fillStyle="#120f0e";c.fillRect(0,0,w,h);c.strokeStyle="#8a8078";const R=h/6,line=(x,y,X,Y)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();};
+  N.weave=hk.canvas(384,1536,(c,w,h)=>{c.fillStyle="#46403b";c.fillRect(0,0,w,h);c.strokeStyle="#c0b5a4";const R=h/6,line=(x,y,X,Y)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();};
     for(let j=0;j<6;j++){const n=[7,6.5,5.5,5,4,3][j],s=w/n/1.732,y0=j*R;c.save();c.beginPath();c.rect(0,y0,w,R);c.clip();if(j===5){c.fillStyle="#4d4641";c.fillRect(0,y0,w,R*.93);}c.lineWidth=w*.0135;
       for(let b=-1;b<R/s/1.5+2;b++)for(let a=-1;a<n+1;a++){const x=(a+(b&1)*.5)*s*1.732,y=y0+b*s*1.5,q=[0,1,2,3,4,5].map(i=>[x+s*Math.sin(i*1.0472),y+s*Math.cos(i*1.0472)]);for(let i=0;i<3;i++)line(...q[i],...q[i+1]);if(j<4)for(let i=0;i<6;i++)if((a*7+b*13+i)%5||j<2)line(x,y,(q[i][0]+q[(i+1)%6][0])/2,(q[i][1]+q[(i+1)%6][1])/2);if(j<3)for(let i=0;i<6;i++)line((q[i][0]+x)/2,(q[i][1]+y)/2,(q[(i+1)%6][0]+x)/2,(q[(i+1)%6][1]+y)/2);}
       if(j===5)for(let i=1;i<7;i++)line(w*i/7,y0,w*i/7,y0+R);c.restore();c.fillStyle="#57504a";c.fillRect(0,y0+R-h*.006,w,h*.012);}c.fillRect(0,0,w*.02,h);c.fillRect(w*.98,0,w*.02,h);});N.weave.colorSpace=T.SRGBColorSpace;N.weave.anisotropy=8;
@@ -44,7 +44,7 @@ window.K11Near=k=>{
   const BEHIND={glass:["hall",{cell:[6,4.6],depth:9,lit:.3,power:.22,wall:[.4,.38,.36],floor:[.3,.28,.26],lamp:[1,.86,.66]}],dusk:["hall",{cell:[5,4.4],depth:8,lit:.45,power:.24,wall:[.42,.37,.31],floor:[.3,.26,.22],lamp:[1,.84,.6]}],suite:["hotel",{cell:[5.6,3.5],lit:.08,lamp:[1,.76,.46],hang:[.4,.3,.05,.15]}],deep:["hotel",{cell:[3.7,4.4],lit:.1,hang:[.3,.3,0,.3]}]};
   N.behind=(rooms,m,kind,how)=>{const [q,o]=BEHIND[kind]??[kind,how];rooms(m,q,{mirror:.02,city:true,...o});};
   // Norfolk pines on Salisbury Road
-  N.pines=(g,L)=>{const p=window.HK_PROPS.garden({group:g,seed:"k11"});L.forEach(([x,z],i)=>p.norfolk(x,0,z,15+i%2*1.4,{age:.55,seed:i+3}));p.plant("pines");};
+  N.pines=(g,L)=>{const p=window.HK_PROPS.garden({group:g,seed:"k11"});L.forEach(([x,z],i)=>p.norfolk(x,0,z,15+i%2*1.4,{age:.4,seed:i+3}));p.plant("pines");};
   // the shop fronts on the harbour
   N.fronts=({shop,cut,SHOPS,portal})=>{const F=wall;
     // gold: fifteen panes in three rows, louvres and blank panels under them, one window with a voile (07-2021, 09-2022)
@@ -59,6 +59,20 @@ window.K11Near=k=>{
     {const w=F([27.4,54.6],[31.2,53.4]);w.bar(mall,M.pier,0,w.L,0,13.7,-2,0);}
     {const w=F([31.6,52.6],[51.4,45.6]);w.pane(mall,M.gucci,0,w.L,3.3,11.4);w.bar(mall,M.white,0,w.L,11.4,13.4,-.6,.35);w.bar(mall,M.fins,0,w.L,13.4,14,-.3,.3);for(let i=0;i<=10;i++){const t=(w.L-.1)*i/10;w.bar(mall,M.jade,t,t+.1,0,11.4,0,.2,true,false);}for(const y of [3.2,7.2])w.bar(mall,M.jade,0,w.L,y,y+.1,0,.18,false);shop(w,.1,w.L-.1,.05,3.2,.03,"bags",{tone:"#dfe6df",depth:4.5});const v=F([51.4,45.6],[54.6,44.3]);v.pane(mall,M.pier,0,v.L,0,13.7);}
   };
+  // the gate from the drive, near its harbour end (03-2023): set back between bronze walls, stone piers with a tube of pierced brass
+  // and a basket of ferns, the K11 board over louvres and doors, then a wall of plants on a bronze foot. The photograph shows the
+  // order and the sizes; how far along the wall it begins is judged from it
+  N.quay=(w,living,k11,SHOPS,BUNCH)=>{const D=-2.6,at=(t,d=0)=>{const p=w.at(t,0,d);return [p[0],p[2]];};
+    w.pane(mall,M.drive,0,1.2,0,8.3);w.pane(mall,M.drive,28.6,w.L,0,8.3);
+    for(const [a,b] of [[1.2,2.9],[8.7,10.5],[15.5,17.1]]){w.bar(mall,M.drive,a,b,0,8.3,D,.12);const t=(a+b)/2;N.tubes.push([w,t]);BUNCH.push(Object.assign(lane([at(t-.5,.2),at(t-.2,.72),at(t+.2,.72),at(t+.5,.2)],.2,false,3),{y:4.5,n:90}));}
+    w.side(mall,M.bronze,2.92,0,8.3,D,.1);w.side(mall,M.bronze,8.68,0,8.3,D,.1,true);w.pane(mall,M.show,2.9,8.7,.1,3.5,D+.05);w.bar(mall,M.dark,2.9,8.7,3.5,3.85,D,D+.3,false);
+    for(const a of [2.95,5.85]){w.pane(mall,M.lattice,a,a+2.8,3.85,8.2,D+.05,[[0,.33],[1,.33],[1,1],[0,1]]);w.bar(mall,M.redwood,a+2.76,a+2.86,0,8.2,D,D+.24,true,false);}
+    SHOPS.push({front:[at(2.9,D),at(8.7,D)],y:[.06,3.5],kind:"clothes",depth:5,tone:"#e9dcc6",density:.8});
+    w.pane(mall,M.bronze,10.5,15.5,0,8.3,-.1);w.bar(mall,M.black,10.9,15.1,4.5,7.75,-.1,.02);for(const [a,b,y,Y] of [[10.7,10.9,4.3,7.95],[15.1,15.3,4.3,7.95],[10.7,15.3,4.3,4.5],[10.7,15.3,7.75,7.95],[10.6,15.4,2.62,2.74]])w.bar(mall,M.bronze,a,b,y,Y,-.1,.12);
+    for(let t=10.8;t<15.2;t+=.17)w.bar(mall,M.bronze,t,t+.08,2.74,4.3,-.1,.04,true,false);for(const t of [11.9,13,14.1])w.pane(mall,M.dark,t,t+.015,0,2.6,-.085);
+    M.copper=std("#c4703e",.45,.2,{emissive:"#ff9a5c",emissiveIntensity:.25});k11(lane([at(10.9),at(15.1)]),1.15,5.55,1.75,.08,true,M.copper);
+    w.bar(mall,M.bronze,17.1,28.6,0,2.35,-.2,.3);for(let t=18.2;t<28.4;t+=1.15)w.pane(mall,M.dark,t,t+.015,0,2.3,.31);w.pane(mall,M.dim,17.1,28.6,2.35,8.3,-.1);living([at(17.2),at(28.5)],2.4,7.85,1,{d:.05,mix:[.3,.3,.12,.18,0,.1,0],lean:.9,round:.1});w.bar(mall,M.lit,17.2,28.5,7.92,8,0,.2,false);
+  };N.tubes=[];
   // the edge of a balcony: a pale band, a dark groove, a lower band with a line of light
   N.edge=(g,l,y)=>{skin(g,M.trim,l,y-.14,y+.14);skin(g,M.slab,l,y-.5,y-.14,-.05);skin(g,M.edge,l,y-.5,y-.44,0);};
   // walls between two flats; here and there the room comes forward to the rail where the edge drops back

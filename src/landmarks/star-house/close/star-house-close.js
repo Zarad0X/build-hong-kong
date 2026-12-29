@@ -10,7 +10,8 @@ window.StarHouseClose=k=>{
   const shopGlass=(cell,more={},look={})=>clad.glass(rooms(std("#8a9494",.12,.1),"shop",{lit:1,cell,...more}),{sky:"#aebabd",up:"#aebabd",town:"#4b5454",mirror:.16,pane:[cell[0],40],at:[0,0],joint:0,line:"#333",tilt:.08,bow:.03,...look});
   const granite=clad.tile(std("#1d1c1e",.45),{color:"#1d1c1e",grout:"#2f2e30",size:[900,600],joint:3,gloss:.12,vary:.2}),stone=clad.tile(std("#a5a6a1",.6),{color:"#a5a6a1",grout:"#878883",size:[900,450],joint:4,vary:.12}),marble=clad.tile(std("#dcd9d2",.3),{color:"#dcd9d2",grout:"#b9b6ae",size:[1100,900],joint:3,vary:.1});
   const bronze=clad.metal(std("#8a7c66",.4,.4),{sky:"#b3a58d",town:"#6f6351",panel:[1.5,1.6],joint:14,line:"#3b342b",matte:.6,vary:.12}),steel=clad.metal(std("#8d8f8f",.35,.5),{sky:"#c5c7c6",town:"#777975",finish:"brushed",matte:.4,vary:.06}),gold=clad.metal(std("#7f6642",.35,.5),{sky:"#c49a5c",town:"#5b4428",finish:"brushed",matte:.4,vary:.15});
-  const m={tread:std("#4a4440",.7),hallGlass:clad.glass(rooms(std("#b8b4a8",.12,.1),"hall",{lit:1,cell:[5,3],wall:[.86,.82,.74],floor:[.72,.69,.62],lamp:[1,.92,.76],power:.42,depth:12}),{sky:"#c8c8c0",up:"#c8c8c0",town:"#7a766c",mirror:.12,pane:[1.25,30],at:[0,0],joint:0,line:"#333"}),drug:shopGlass([2.1,3]),bright:shopGlass([2.6,3],{fill:.9}),jewel:shopGlass([1.7,2.6],{lamp:[1,.84,.6]}),mezz:clad.glass(rooms(std("#6f7a7c",.15,.1),"office",{lit:.6,cell:[4.2,2.2],hang:[0,.3,.2,.2],mirror:.3}),{sky:"#5a6467",up:"#5a6467",town:"#3b4345",mirror:.25,pane:[2.1,30],at:[0,0],joint:22,line:"#37393a",tilt:.1,bow:.05}),
+  const fascia=clad.metal(std("#8f8069",.4,.4),{sky:"#b9ab92",town:"#7a6d59",panel:[.93,9],at:[.3,0],joint:12,line:"#3b342b",matte:.6,vary:.14});
+  const m={tread:std("#4a4440",.7),hallGlass:clad.glass(rooms(std("#b8b4a8",.12,.1),"hall",{lit:1,cell:[5,3],wall:[.86,.82,.74],floor:[.72,.69,.62],lamp:[1,.92,.76],power:.42,depth:12}),{sky:"#c8c8c0",up:"#c8c8c0",town:"#7a766c",mirror:.12,pane:[1.25,30],at:[0,0],joint:0,line:"#333"}),drug:shopGlass([2.1,3]),bright:shopGlass([2.6,3],{fill:.9}),jewel:shopGlass([1.7,2.6],{lamp:[1,.84,.6]}),mezz:clad.glass(rooms(std("#6f7a7c",.15,.1),"office",{lit:.5,cell:[4.2,2.2],hang:[0,0,.12,0],mirror:.06,glass:[.5,.55,.54]}),{sky:"#5a6467",up:"#5a6467",town:"#3b4345",mirror:.25,pane:[2.1,30],at:[0,0],joint:22,line:"#37393a",tilt:.1,bow:.05}),
     slat:std("#6b4a35",.75),mcRed:std("#8d1f22",.6),floor:std("#c9c5ba",.18,.05),floorDark:std("#3a3633",.3),red:std("#6d2226",.95),soft:lamp("#fff3dc",.9),cool:lamp("#f4f7f6",.95),hot:lamp("#fff9ec",1.6),warm:lamp("#ffd694",.8),green:std("#1d6a55",.6),nose:std("#d2b43c",.7),cream:std("#d9cfbd",.85),orange:std("#c96a2c",.6,0,{emissive:"#c96a2c",emissiveIntensity:.25}),teal:paint.wat,brown:std("#4d3d33",.7),inside:std("#2a2725",.85),shutter:clad.metal(std("#a7a7a3",.6,.2),{sky:"#c2c2be",town:"#8c8c88",ribs:{pitch:90,width:60,depth:18,run:"across",behind:.6},matte:.8,vary:.03}),hoard:clad.metal(std("#b5aca1",.7,.05),{sky:"#c3bab0",town:"#a39a8f",panel:[1.22,2.44],at:[21.1,0],joint:5,line:"#7d756c",matte:.9,vary:.04})};
   const stock=(seed,cols,rows,n,back="#f3efe4",cloth)=>{const map=picture(1024,512,(c,w,h)=>{const R=hk.rng(seed);c.fillStyle=back;c.fillRect(0,0,w,h);const H=h/rows;
       for(let j=0;j<rows;j++){let g=c.createLinearGradient(0,j*H,0,(j+1)*H);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#0000002e");c.fillStyle=g;c.fillRect(0,j*H,w,H);let x=2;
@@ -18,7 +19,7 @@ window.StarHouseClose=k=>{
           c.fillStyle="#00000022";c.fillRect(x+W*.8,(j+1)*H-6-t,W*.08,t);x+=W*(cloth?.45:.95);}x+=R()*w/n;}
         c.fillStyle=cloth?"#55524d":"#d9d6ce";c.fillRect(0,(j+1)*H-6,w,6);}});return std("#fff",.6,0,{map,emissive:"#ffffff",emissiveMap:map,emissiveIntensity:.55});},
     fill=(w,mat,a,b,y0,y1,d,n=1)=>w.pane(shops,mat,a,b,y0,y1,d,(t,y)=>[(t-a)/(b-a)*n,(y-y0)/(y1-y0)]);
-  const goods={drug:stock(5,["#e8f1f3","#d95c57","#4d8fc4","#f0c75e","#7fb58a","#f6b7a8","#8a78b8","#ffffff"],6,44),make:stock(6,["#f4d9d3","#c7888d","#e9e6df","#a7c9c5","#d8b46a","#3d3b40"],6,56),wear:stock(7,["#31353f","#47586f","#e4582e","#d8dd44","#6d4c86","#c9cbca","#23262b","#cf3f4a","#7c9aa8"],2,26,"#f4f4f0",true),cases:stock(8,["#3c4a63","#20242c","#8a99ad","#c0c4c8","#5b6d86"],7,40)};
+  const goods={drug:stock(5,["#e8f1f3","#d95c57","#4d8fc4","#f0c75e","#7fb58a","#f6b7a8","#8a78b8","#ffffff","#f4f1ea","#cfe0e6"],8,96),make:stock(6,["#f4d9d3","#c7888d","#e9e6df","#a7c9c5","#d8b46a","#3d3b40"],8,104),wear:stock(7,["#31353f","#47586f","#e4582e","#d8dd44","#6d4c86","#c9cbca","#23262b","#cf3f4a","#7c9aa8"],2,26,"#f4f4f0",true),cases:stock(8,["#3c4a63","#20242c","#8a99ad","#c0c4c8","#5b6d86"],7,40)};
   for(const g of Object.values(goods))for(const t of [g.map])t.wrapS=T.RepeatWrapping;
   Object.assign(M,{shopGranite:granite,shopStone:stone,shopMarble:marble,shopBronze:bronze,shopHoard:m.hoard});
 
@@ -35,6 +36,8 @@ window.StarHouseClose=k=>{
   bar(M.black,X0,-38.2,3.35,4.35,-.2,.3);bar(M.black,X0,-38.2,0,.03,-.2,.2);
   for(const [a,b] of [[-42.6,-41.75],[-39.05,-38.25]]){bar(M.black,a,b,0,7.1,-.4,.02);for(let y=.05;y<7;y+=.14)if(y<3.2||y>4.4)bar(m.slat,a,b,y,y+.095,0,.08,true,false);}
   bar(M.black,-41.75,-39.05,4.35,7.1,-.4,-.06);for(let y=4.5;y<7;y+=.17)bar(M.dark,-41.75,-39.05,y,y+.07,-.06,.04,false,true);
+  {const c=-40.4,line=(pts,mat)=>{for(let i=1;i<pts.length;i++)rod(shops,mat,[c+pts[i-1][0],pts[i-1][1],19.45],[c+pts[i][0],pts[i][1],19.45],.012,.012,5);},w=m.cool,y=lamp("#ffe9a8",1),arc=(f,n)=>Array.from({length:n+1},(_,i)=>f(i/n));      // thin lit outline of a bun and what is in it (2020)
+    line([...arc(u=>[-.95*Math.cos(u*Math.PI),6.12+.55*Math.sin(u*Math.PI)],14),[-.95,6.12]],w);line(arc(u=>[-1.05+2.1*u,5.98+.03*Math.sin(u*25)],20),y);line([[-1,5.86],[1,5.86],[.72,5.5],[.25,5.8],[-1,5.8],[-1,5.86]],y);line([[-.95,5.68],[.4,5.68]],w);line([[-.95,5.68],[-1,5.58],[-.95,5.48],[.95,5.48],[1,5.58],[.9,5.68]],w);line([[-.95,5.4],[.95,5.4],[.92,5.18],[-.92,5.18],[-.95,5.4]],w);}
   bar(m.mcRed,-42.2,-38.7,3.2,3.35,-.1,.5);letters(shops,S,"McDonald's",xs(-40.95),xs(-38.6),3.6,4.05,.3,"#f4f2ec",sans,700,{glow:.5,side:"#8d8b86",deep:.05});
   {const f=.62;steps(-41.75,-39.05,4,f,18.75);block(shops,m.floorDark,-41.75,-39.05,0,f,14.8,18.75,"u");
     cheek(m.orange,-41.75,14.8,19.35,.05,3.2,1);cheek(m.brown,-39.05,14.8,19.35,.05,3.2,-1);
@@ -104,8 +107,8 @@ window.StarHouseClose=k=>{
   // ---- ★ STARHOUSE PLAZA: the lit sign, steps, black ceiling full of lamps, the stair to the basement (it stops at the pavement)
   const B0=-12.95,B1=-4.05,ZP=12.6,C=3.5;
   bar(granite,B0,B0+.35,0,7.1,-.5,.1);
-  const old=paint.old=std("#d3d0c8",.92),ph=[[-12.55,-11.5,5.75,6.95,m.shutter],[-11.1,-8.75,4.95,6.95,null],[-7.6,-4.5,4.95,6.95,m.mezz]];
-  S.punch(shops,old,xs(B0+.35),xs(B1),4.5,7.1,ph.map(([a,b,c,d,g])=>[xs(a),xs(b),c,d,g]),.12,.02);poster(shops,S,xs(-11.1),xs(-8.75),4.95,6.95,-.08,picture(256,230,abstract([["#dfe6ea","#b5c5cc"],["#c44b4b","#f4f4f0","#7e9aa6"]],15)),0,"window");
+  const old=paint.old=std("#d3d0c8",.92),ph=[[-12.55,-11.5,5.75,6.95,m.shutter],[-11.1,-8.75,4.95,6.95,m.mezz],[-7.6,-4.5,4.95,6.95,m.mezz]];
+  S.punch(shops,old,xs(B0+.35),xs(B1),4.5,7.1,ph.map(([a,b,c,d,g])=>[xs(a),xs(b),c,d,g]),.12,.02);
   block(shops,M.steel,-12.95,-5.02,3.58,4.56,19.75,20.05);block(shops,M.steel,-5,-3.95,3.58,4.56,19.75,20.05);block(shops,M.black,-12.95,-3.95,3.45,3.6,19.2,20);
   const PL=wall([-12.95,20.05],[-3.95,20.05]);PL.pane(shops,lamp("#f3f2ee",.55),.06,7.87,3.64,4.5,.01);
   letters(shops,PL,"STARHOUSE",.3,3.42,3.8,4.36,.012,"#cf2f42","\"Helvetica Neue\",Arial",400,{glow:.35,plain:true});letters(shops,PL,"PLAZA",4.55,5.75,3.8,4.34,.012,"#cf2f42","\"Helvetica Neue\",Arial",400,{glow:.35,plain:true});letters(shops,PL,"星光廣場",5.85,7.75,3.8,4.38,.012,"#cf2f42",hei,400,{glow:.35,plain:true});
@@ -167,9 +170,9 @@ window.StarHouseClose=k=>{
   K.bar(shops,m.warm,4.2,10,5.55,5.62,0,.12);
   // ★ the way in from Canton Road: champagne metal overhead, raised name and mark, a lit passage (2021-04)
   const a=10.4,b=19.6,q=wall([43.4,5.75-a],[43.4,5.75-b]),D=6;
-  q.pane(shops,bronze,0,.35,0,6.7,.02);q.pane(shops,bronze,8.9,9.2,0,6.7,.02);q.pane(shops,bronze,.35,8.9,4.6,6.7,.02);q.bar(shops,bronze,-.05,9.2,3.05,4.65,.02,1.05);q.bar(shops,bronze,.35,8.9,2.75,3.05,-.3,.2);for(const t of [2.2,5.1])q.bar(shops,m.cool,t,t+.16,3.1,4.6,1.05,1.06,false,false);
-  letters(shops,q,"STAR HOUSE",6.35,8.55,3.3,3.66,1.05,"#efece2",sans,700,{side:"#8b8574",deep:.08,slices:6});letters(shops,q,"星光行",7.3,8.55,3.84,4.28,1.05,"#efece2",hei,700,{side:"#8b8574",deep:.08,slices:6});
-  {const c=6.72,y=4.07,R=.3,pts=Array.from({length:10},(_,i)=>{const e=Math.PI/2+i*Math.PI/5,r=i%2?R*.42:R;return [c+r*Math.cos(e),y+r*Math.sin(e)];}),mk=std("#efece2",.4,.2);for(let i=0;i<10;i++){const u=pts[i],v=pts[(i+1)%10];face(shops,mk,[q.at(c,y,1.13),q.at(...u,1.13),q.at(...v,1.13)]);face(shops,mk,[q.at(...u,1.05),q.at(...v,1.05),q.at(...v,1.13),q.at(...u,1.13)]);}for(const [y0,y1] of [[y+.2,y+.3],[y-.26,y-.16]])q.bar(shops,mk,c-.42,c+.02,y0,y1,1.05,1.12);}
+  q.pane(shops,bronze,0,.35,0,6.7,.02);q.pane(shops,bronze,8.9,9.2,0,6.7,.02);q.pane(shops,bronze,.35,8.9,4.6,6.7,.02);q.bar(shops,fascia,-.05,10.09,3.05,4.65,.02,1.05);q.bar(shops,bronze,.35,8.9,2.75,3.05,-.3,.2);for(const t of [2.2,5.1])q.bar(shops,m.cool,t,t+.16,3.1,4.6,1.05,1.06,false,false);
+  letters(shops,q,"STAR HOUSE",7.1,9.45,3.28,3.68,1.05,"#efece2",sans,700,{side:"#8b8574",deep:.08,slices:6});letters(shops,q,"星光行",8.05,9.45,3.84,4.32,1.05,"#efece2",hei,700,{side:"#8b8574",deep:.08,slices:6});
+  {const c=7.55,y=4.08,R=.34,pts=Array.from({length:10},(_,i)=>{const e=Math.PI/2+i*Math.PI/5,r=i%2?R*.42:R;return [c+r*Math.cos(e),y+r*Math.sin(e)];}),mk=std("#efece2",.4,.2);for(let i=0;i<10;i++){const u=pts[i],v=pts[(i+1)%10];face(shops,mk,[q.at(c,y,1.13),q.at(...u,1.13),q.at(...v,1.13)]);face(shops,mk,[q.at(...u,1.05),q.at(...v,1.05),q.at(...v,1.13),q.at(...u,1.13)]);}for(const [y0,y1] of [[y+.2,y+.3],[y-.26,y-.16]])q.bar(shops,mk,c-.42,c+.02,y0,y1,1.05,1.12);}
   {const p=(t,d)=>{const v=q.at(t,0,d);return [v[0],v[2]];},fl=(m0,t0,t1,d0,d1,y,up)=>flat(shops,m0,[p(t0,d0),p(t1,d0),p(t1,d1),p(t0,d1)],y,up);
     fl(m.floor,.35,8.9,-D,.1,.04,true);fl(m.red,3.4,5.8,-D,.1,.05,true);fl(steel,.35,8.9,-D,0,2.95,false);for(let i=0;i<4;i++)for(const t of [1.5,4.2,6.6])fl(m.soft,t,t+1.6,-.9-i*1.35,-.7-i*1.35,2.94,false);
     const far_=wall([q.at(.35,0,-D)[0],q.at(.35,0,-D)[2]],[q.at(8.9,0,-D)[0],q.at(8.9,0,-D)[2]]);far_.pane(shops,m.hallGlass,0,far_.L,.04,2.95);for(let i=0;i<=5;i++)far_.bar(shops,M.steel,Math.max(0,far_.L*i/5-.03),Math.min(far_.L,far_.L*i/5+.03),.04,2.95,0,.05,true,false);
@@ -196,7 +199,7 @@ window.StarHouseClose=k=>{
   for(let i=0;i<acs.length;i+=1){const {w,t,W:aw,H,y,d}=acs[i];w.bar(tower,M.dark,t+.06,t+.12,y,y+.06,d-.28,d-.02,false,false);
     if(i%7===0){const r=.018;rod(tower,M.dark,w.at(t+aw+.03,y+.25,d-.2),w.at(t+aw+.16,y+.2,-.55),r,r,4);rod(tower,M.dark,w.at(t+aw+.16,y+.2,-.55),w.at(t+aw+.16,y+1.75,-.62),r,r,4);}}
   // loose cables where bays 5 and 6, 9 and 10 meet the podium (2020-03)
-  for(const [x,y] of [[-24.37,19.6],[-24.3,18.9],[.7,20.1],[-13.3,20.4]]){let p=[x,y+1.3,19.55];for(let i=1;i<7;i++){const n=[x+Math.sin(i*2.3)*.22,y+1.3-i*.42,19.62+.12*Math.sin(i)];rod(tower,M.dark,p,n,.03,.03,5);p=n;}}
+  for(const [x,y,k] of [[-24.37,19.6,1],[-24.2,18.9,2],[.7,20.1,3],[-13.3,20.4,4]]){let p=[x,y+1.3,19.5];for(let i=1;i<=14;i++){const u=i/14,n=[x+.16*Math.sin(u*5.2+k)*u,y+1.3-u*(2+k*.12),19.56+.14*Math.sin(u*3.1)];rod(tower,M.dark,p,n,.022,.022,5);p=n;}}
 
   // ---- roof edge: aerials along Canton Road, rails, small lights on the parapet (2020-05, 2020-10)
   const aerial=(x,z,h=1.9)=>{rod(roof,M.lattice,[x-.25,56.4,z],[x-.25,58.2,z],.035,.035,6);block(roof,M.lattice,x-.12,x+.06,57,57+h,z-.15,z+.15);rod(roof,M.lattice,[x-.25,57.4,z],[x,57.4,z],.025,.025,5);};
@@ -211,8 +214,8 @@ window.StarHouseClose=k=>{
 window.StarHouseAge=({root,hk,M,paint})=>{
   const aged=window.HK_PROPS.weather({hk});
   aged(M.wall,"plaster",{runs:.42,foot:0,broad:.1,patch:.03,grain:.25,top:.45});aged(M.pale,"plaster",{runs:.34,foot:0,broad:.08,patch:.02,grain:.2,top:.5});aged(M.blank,"plaster",{runs:.36,foot:0,broad:.13,patch:.08,grain:.2,top:.4});aged(M.peach,"plaster",{runs:.36,foot:0,broad:.12,patch:.06,grain:.2,top:.4});
-  aged(M.groove,"plaster",{runs:.3,foot:0,broad:.12,patch:0,grain:.2});aged(M.canopy,"plaster",{runs:.4,foot:0,broad:.12,patch:.03,grain:.2,top:.6});aged(M.under,"shade");aged(M.soffit,"paint",{runs:.05});
-  for(const m of [M.deck,M.deckS])aged(m,"tile",{top:.5});aged(paint.old,"paint",{runs:.35,peel:.12,under:"#8f8b83"});
+  aged(M.groove,"plaster",{runs:.3,foot:0,broad:.12,patch:0,grain:.2});aged(M.canopy,"plaster",{runs:.4,foot:0,broad:.12,patch:.03,grain:.2,top:.6});aged(M.soffit,"paint",{runs:.05});
+  for(const m of [M.deck,M.deckS])aged(m,"tile",{top:.5});aged(paint.old,"paint",{runs:.35,peel:.05,under:"#a5a199"});
   for(const m of [M.ac,M.pipe,M.grey,M.lattice])aged(m,"paint",{runs:.2,foot:0,broad:0,patch:0,grain:.05});
   for(const m of [M.shopGranite,M.shopMarble,M.shopBronze])aged(m,"shade");aged(M.shopStone,"stone",{runs:.12,foot:.15,broad:.05});
   aged.finish(root);

@@ -66,12 +66,12 @@ window.buildStarHouse=detail=>{
   const office=(m,cell,more={})=>{rooms?.(m,"office",{cell,lit:.2,hang:[0,.12,.34,.12],slats:.45,mirror:.03,join:.02,...more});return m;};
   const win=(color,sky,town,cell,more={},look={})=>clad.glass(office(std(color,.15,.1),cell,more),{sky,up:sky,town,mirror:far?.4:.28,pane:[1.09,1.1],at:[0,0],joint:0,line:"#4a4846",tilt:.35,bow:.12,...look});
   const M={
-    wall:std("#c9baa7",.93),pale:std("#d2c5b4",.93),peach:std("#d6bda8",.93),groove:std("#7d6958",.95),under:std("#8f8172",.95),blank:std("#cabdac",.93),
+    wall:std("#d5bfb1",.93),pale:std("#e5cfc1",.93),peach:std("#d8bfb0",.93),groove:std("#c6a993",.95),under:std("#dcc5b4",.95),slot:std("#3f352f",.95),blank:std("#d5c3b6",.93),
     canopy:std("#c0a99f",.9),soffit:std("#cfcbc2",.85),deck:std("#8d8a83",.95),deckS:std("#6f756f",.95),line:std("#a08f7e",.95),
     // office windows: each pane one of four
-    w0:win("#1f2426","#4d565b","#262c2e",[1.32,1.2]),w1:win("#343b3d","#636d70","#3a4040",[1.32,1.2],{hang:[0,.35,.3,.3]}),w2:win("#84867f","#989b95","#6c6e67",[1.32,1.2],{hang:[0,.1,.2,.7],lit:.05}),w3:win("#2b3133","#535d61","#30363a",[1.32,1.2],{lit:.75}),
+    w0:win("#1f2426","#4b5051","#262b2c",[1.32,1.2],{glass:[.36,.38,.4]}),w1:win("#343b3d","#626867","#3a3e3d",[1.32,1.2],{hang:[0,.35,.3,.3],glass:[.52,.54,.55]}),w2:win("#84867f","#989b95","#6c6e67",[1.32,1.2],{hang:[0,.1,.2,.7],lit:.05,glass:[.74,.76,.78]}),w3:win("#2b3133","#50575a","#303538",[1.32,1.2],{lit:.75,glass:[.6,.62,.62]}),
     // podium: dark sheets on 3/F and 4/F, clearer glass on 5/F and 2/F
-    p5:win("#333c40","#626e73","#333c3f",[4.6,2.6],{lit:.35},{pane:[1.25,30]}),p4:win("#14171b","#262c31","#171b1f",[4.6,3],{lit:.12,hang:[0,.1,.2,.1]},{pane:[4.6,30],mirror:.22}),p2:win("#2c322f","#525c5a","#2e3431",[4.6,3],{lit:.4,hang:[0,.35,.12,.05]},{pane:[1.9,30]}),
+    p5:win("#333c40","#5a6466","#333a3b",[4.6,2.6],{lit:.35,glass:[.5,.53,.53]},{pane:[1.25,30]}),p4:win("#0f1115","#17191e","#0f1114",[4.6,3],{lit:.12,hang:[0,.1,.2,.1],glass:[.22,.23,.25]},{pane:[4.6,30],mirror:.22}),p2:win("#2c322f","#525c5a","#2e3431",[4.6,3],{lit:.4,hang:[0,.35,.12,.05],glass:[.6,.62,.6]},{pane:[1.9,30]}),
     frame:std("#3d3c3b",.6,.2),light:std("#b9b6ad",.6,.1),ac:std("#cfcdc4",.7),pipe:std("#d8d4ca",.7),black:std("#1c1b1c",.35,.1),steel:std("#b4b5b2",.4,.25),lattice:std("#c9ccca",.55,.3),dark:std("#33322f",.8,.1),grey:std("#8b8c89",.8),
     logoBlue:std("#1f5fb0",.5),logoGrey:std("#8d8f8f",.4,.4),bronze:std("#6d655c",.55,.3)
   };
@@ -83,7 +83,7 @@ window.buildStarHouse=detail=>{
   const X0=-42.64,ZS=19.8,bayX=i=>[X0+BAYS[i-1][0],X0+BAYS[i-1][1]];
   const acs=[];                                                        // filled here, drawn by the near model with fans and pipes
   // One front of bays. framed: how many rows have side fins; rows below stand flush behind the podium's parapet.
-  function grid(w,bays,{framed=13,rows=13,yb,share=.62,plain=false}={}){
+  function grid(w,bays,{framed=13,rows=13,yb,share=.8,plain=false}={}){
     const g=tower,edge=(a,b,e)=>{const s=(b-a)*.3;return [[a,e],[a+s,e+BOW],[b-s,e+BOW],[b,e]];};
     const bow=(a,b,y0,y1,e,cap=BACK,low=BACK)=>{                       // the bowed panel, its ledge and its underside
       const q=edge(a,b,e);
@@ -91,15 +91,15 @@ window.buildStarHouse=detail=>{
       const poly=(y,d,up,m)=>{const p=[...q.map(([t,k])=>w.at(t,y,k)),w.at(b,y,d),w.at(a,y,d)];face(g,m,up?p:p.reverse());};
       poly(y1,cap,true,M.wall);
       if(far)poly(y0,low,false,M.under);
-      else{poly(y0,e-.02,false,M.wall);w.pane(g,M.under,b,a,y0,y0+.2,e-.02);w.level(g,M.under,a,b,y0+.2,low,e-.02,false);
-        for(const k of [.1,.37,.63,.9]){const t=a+(b-a)*k;w.bar(g,M.wall,t-.06,t+.06,y0+.03,y0+.2,e-.32,e-.02,true,true);}}
+      else{poly(y0,e-.02,false,M.wall);w.pane(g,M.slot,b,a,y0,y0+.13,e-.02);w.level(g,M.under,a,b,y0+.13,low,e-.16,false);w.level(g,M.slot,a,b,y0+.13,e-.16,e-.02,false);
+        for(const k of [.1,.37,.63,.9]){const t=a+(b-a)*k;w.bar(g,M.wall,t-.06,t+.06,y0+.03,y0+.13,e-.24,e-.02,true,true);}}
     };
     const yL=row(2)-OH,yU=row(2),yF=yb??row(framed)-P;
     bays.forEach(([a,b,n],i)=>{
       const p=a+LIP,q=b-LIP,ga=i?(a-bays[i-1][1])/2:0,gb=i<bays.length-1?(bays[i+1][0]-b)/2:0;
       for(const [y0,y1,e] of [[yF,yL,0],[yU,TOP,E1]]){
         w.pane(g,M.pale,a,p,y0,y1,e);w.pane(g,M.pale,q,b,y0,y1,e);
-        w.side(g,M.wall,p,y0,y1,BACK,e,1);w.side(g,M.wall,q,y0,y1,BACK,e,-1);w.side(g,M.pale,a,y0,y1,-.5,e,-1);w.side(g,M.pale,b,y0,y1,-.5,e,1);
+        w.side(g,M.wall,p,y0,y1,BACK,e,1);w.side(g,M.wall,q,y0,y1,BACK,e,-1);w.side(g,M.groove,a,y0,y1,-.5,e,-1);w.side(g,M.groove,b,y0,y1,-.5,e,1);
         w.level(g,M.pale,a,p,y1,BACK,e);w.level(g,M.pale,q,b,y1,BACK,e);w.level(g,M.under,a,p,y0,BACK,e,false);w.level(g,M.under,q,b,y0,BACK,e,false);
       }
       if(gb)w.pane(g,M.groove,b,b+2*gb,yF-.02,TOP-.25,-.5);
@@ -117,14 +117,15 @@ window.buildStarHouse=detail=>{
             w.pane(g,f,t,x1,sill,sill+.05,z);w.pane(g,f,t,x1,Y-.05,Y+.01,z);w.pane(g,f,t,t+.045,sill,Y,z);w.pane(g,f,x1-.045,x1,sill,Y,z);
             if(u*13%1<.7){const c=t+(x1-t)*(u*29%1<.7?.5:.32);w.pane(g,f,c-.025,c+.025,sill,Y,z+.005);}}
         }
+        if(!far)w.pane(g,M.under,p,q,Y+.04,Y+.21,BACK-.03);                      // the lintel, up into the soffit
         w.pane(g,M.pale,p,q,lo,sill,BACK+.03);w.level(g,M.pale,p,q,sill,BACK-.06,BACK+.03);
         if(!flush){if(r===framed&&yb!==undefined)bow(p,q,yF,lo,0);else bow(p,q,Y-P,lo,e);}
         else{w.bar(g,M.wall,a-ga,b+gb,lo-1.03,lo,BACK,-.35,false,true);for(const t of [b])if(gb)w.pane(g,M.groove,t,t+2*gb,lo-1.02,lo-.01,-.345);
           w.pane(g,M.pale,a-ga,p,lo,Y+.02,-.44);w.pane(g,M.pale,q,b+gb,lo,Y+.02,-.44);w.side(g,M.pale,p,lo,Y,BACK,-.44,1);w.side(g,M.pale,q,lo,Y,BACK,-.44,-1);}
         // split air conditioners stand on the ledge behind the bowed panel, one to three in a bay
         if(!plain&&rng()<share){
-          const c=1+Math.floor(rng()*2.6);let t=p+.12+rng()*.5;
-          for(let k=0;k<c;k++){const W=rng()<.2?.95:.68+rng()*.16,H=W>.9?.68:.5+rng()*.1;if(t+W>q-.1)break;acs.push({w,t,W,H,y:lo,d:e-.02-rng()*.12,tone:rng()});t+=W+.1+rng()*.55;}
+          const c=1+Math.floor(rng()*3.4);let t=p+.12+rng()*.4;
+          for(let k=0;k<c;k++){const W=rng()<.2?.95:.68+rng()*.16,H=rng()<.03?1.15:W>.9?.68:.5+rng()*.1;if(t+W>q-.1)break;acs.push({w,t,W,H,y:lo,d:e-.02-rng()*.12,tone:rng()});t+=W+.08+rng()*.4;}
         }
       }
     });
@@ -133,7 +134,7 @@ window.buildStarHouse=detail=>{
   const run=(L,n,w,g,s=0)=>Array.from({length:n},(_,i)=>[s+i*(w+g),s+i*(w+g)+w,3]);
   grid(south,BAYS,{yb:18.87});
   grid(west,run(0,6,4.24,.36),{framed:11});
-  grid(east,run(0,5,4.65,.36),{framed:12,share:.7});
+  grid(east,run(0,5,4.65,.36),{framed:12,share:.78});
   // the light wells: the orthophoto shows the same ledges on the walls that face west; the rest is inferred
   const wells=[wall([-11.6,-20.5],[-11.6,3.7]),wall([19.05,-20.5],[19.05,3.7]),wall([-18.1,3.7],[-18.1,-20.5]),wall([12.45,3.7],[12.45,-20.5])];
   for(const w of wells)grid(w,run(0,5,4.4,.45,.3),{share:.4,plain:far});
@@ -165,9 +166,12 @@ window.buildStarHouse=detail=>{
   for(const [x0,x1] of [[-18.1,-11.6],[12.45,19.05]]){const w=wall([x1,3.7],[x0,3.7]);w.punch(tower,M.wall,0,w.L,POD,56.5,far?[]:Array.from({length:13},(_,i)=>[2.2,4.4,row(i+1)-1.3,row(i+1)-.1,i%2?M.w1:M.w0]),.12);}
   for(const [x,z0,z1,s] of [[-11.6,-22.9,-20.5,-1],[19.05,-22.9,-20.5,-1],[-18.1,-21.5,-20.5,1],[12.45,-21.5,-20.5,1]]){const w=s<0?wall([x,z0],[x,z1]):wall([x,z1],[x,z0]);w.pane(tower,M.wall,0,w.L,POD,56.5);}
   // air conditioners: a case with a dark round grille; the near model adds feet and pipes
-  const fan=std("#fff",.7,0,{map:hk.canvas(128,96,(c,w,h)=>{c.fillStyle="#cfcdc4";c.fillRect(0,0,w,h);c.fillStyle="#3b3c3b";c.beginPath();c.arc(w*.4,h*.5,h*.4,0,7);c.fill();c.strokeStyle="#b9b7ae";c.lineWidth=2;for(let r=6;r<h*.4;r+=6){c.beginPath();c.arc(w*.4,h*.5,r,0,7);c.stroke();}c.fillStyle="#8d8c86";for(let i=0;i<9;i++)c.fillRect(w*.76,h*.14+i*h*.08,w*.18,2);})});M.fan=fan;
-  for(const {w,t,W,H,y,d} of acs){const D0=d-.3;
-    w.pane(tower,fan,t,t+W,y+.06,y+.06+H,d,(p,q)=>[(p-t)/W,(q-y-.06)/H]);w.side(tower,M.ac,t,y+.06,y+.06+H,D0,d,-1);w.side(tower,M.ac,t+W,y+.06,y+.06+H,D0,d,1);w.level(tower,M.ac,t,t+W,y+.06+H,D0,d);}
+  const fan=std("#fff",.7,0,{map:hk.canvas(384,96,(c,w,h)=>{c.fillStyle="#cfcdc4";c.fillRect(0,0,w,h);const disc=(x,y,q)=>{c.fillStyle="#2f302f";c.beginPath();c.arc(x,y,q,0,7);c.fill();c.strokeStyle="#77766f";c.lineWidth=1.3;for(let r=5;r<q;r+=5){c.beginPath();c.arc(x,y,r,0,7);c.stroke();}c.fillStyle="#d8d6cd";c.beginPath();c.arc(x,y,5,0,7);c.fill();};
+      disc(50,48,41);c.fillStyle="#8d8c86";for(let i=0;i<9;i++)c.fillRect(100,14+i*8,22,2);
+      c.fillStyle="#34332f";c.fillRect(136,10,112,78);c.strokeStyle="#6b6a64";c.lineWidth=1.5;for(let y=14;y<88;y+=6){c.beginPath();c.moveTo(136,y);c.lineTo(248,y);c.stroke();}
+      disc(320,25,22);disc(320,71,22);})});M.fan=fan;
+  for(const {w,t,W,H,y,d,tone} of acs){const D0=d-.3,v=H>1?2:tone<.45?0:1;
+    w.pane(tower,fan,t,t+W,y+.06,y+.06+H,d,(p,q)=>[(v+.004+.992*(p-t)/W)/3,(q-y-.06)/H]);w.side(tower,M.ac,t,y+.06,y+.06+H,D0,d,-1);w.side(tower,M.ac,t+W,y+.06,y+.06+H,D0,d,1);w.level(tower,M.ac,t,t+W,y+.06+H,D0,d);}
 
   // ---- roofs
   flat(roof,M.deckS,[[-45.65,3.7],[43.05,3.7],[43.05,18.12],[39.4,18.12],[39.4,19.7],[-42.64,19.7],[-42.64,18.12],[-45.65,18.12]],55.9);
@@ -236,15 +240,15 @@ window.buildStarHouse=detail=>{
   const PS=wall([X0,19.35],[39.39,19.35]),PW=wall([-45.6,-22.95],[-45.6,5.1]),PE=wall([43.44,4.75],[43.44,-21.2]);
   const LV=[[8.5,10.7,"p2"],[11.75,13.7,"p4"],[14.77,16.68,"p4"],[17.75,18.95,"p5"]];
   const front=(w,spans,y1,levels,{proud=.09,top=y1}={})=>{
-    w.punch(podium,M.peach,0,w.L,8,y1,spans.flatMap(([a,b],i)=>levels.map(([lo,hi,m])=>[a,b,lo,hi,M[m]])),.2);
+    w.punch(podium,M.peach,0,w.L,8,y1,spans.flatMap(([a,b],i)=>levels(i).map(([lo,hi,m])=>[a,b,lo,hi,M[m]])),.2);
     const cut=[0,...spans.flat(),w.L];for(let i=0;i<cut.length;i+=2)if(cut[i+1]-cut[i]>.08)w.bar(podium,M.pale,cut[i],cut[i+1],8,top,0,proud,true,false);
-    if(!far)for(const [a,b] of spans)for(const [lo,hi,m] of levels){                                   // window frames: posts, a rail, louvres at the head
+    if(!far)for(const [i,[a,b]] of spans.entries())for(const [lo,hi,m] of levels(i)){                                   // window frames: posts, a rail, louvres at the head
       const n=m==="p2"?2:m==="p4"?1:4;w.pane(podium,M.frame,a,b,lo,lo+.07,-.17);w.pane(podium,M.frame,a,b,hi-.07,hi,-.17);for(let k=0;k<=n;k++){const t=a+(b-a)*k/n;w.pane(podium,M.frame,Math.max(a,t-.04),Math.min(b,t+.04),lo,hi,-.165);}
       if(m!=="p2")w.pane(podium,M.frame,a,b,hi-.42,hi-.37,-.165);}
   };
-  front(PS,BAYS.map(([a,b])=>[a+.3,b-.3]),POD,LV,{top:18.87});
-  front(PW,[[.45,4.55],[5.1,9.1],[9.7,13.55],[14.2,18.05],[18.75,22.65],[23.25,25.65]],POD,[[8.3,10.62,"p2"],[11.7,13.5,"p4"],[14.72,16.4,"p5"],[17.4,19.2,"p5"]]);
-  front(PE,[[.45,4.4],[5.05,9.2],[10.05,14],[14.75,18.75],[19.65,23.75]],POD,[[8.35,10.85,"p2"],[11.7,13.75,"p4"],[14.7,16.6,"p4"],[17.5,19.2,"p5"]]);
+  front(PS,BAYS.map(([a,b])=>[a+.3,b-.3]),POD,i=>i<5?[LV[0],LV[1],[14.77,16.68,"p5"],LV[3]]:LV,{top:18.87});
+  front(PW,[[.45,4.55],[5.1,9.1],[9.7,13.55],[14.2,18.05],[18.75,22.65],[23.25,25.65]],POD,()=>[[8.3,10.62,"p2"],[11.7,13.5,"p4"],[14.72,16.4,"p5"],[17.4,19.2,"p5"]]);
+  front(PE,[[.45,4.4],[5.05,9.2],[10.05,14],[14.75,18.75],[19.65,23.75]],POD,()=>[[8.35,10.85,"p2"],[11.7,13.75,"p4"],[14.7,16.6,"p4"],[17.5,19.2,"p5"]]);
   // parapets of the podium: the pale band over 5/F on the two sides
   for(const [w,h] of [[PW,20.6],[PE,20.8]]){w.bar(podium,M.pale,0,w.L,19.45,h,-.2,.12);w.level(podium,M.deck,0,w.L,POD+.02,-3,-.2);}
   wall([43.44,-21.2],[37.4,-21.2]).pane(podium,M.wall,0,6.04,0,POD);wall([37.4,-22.95],[-45.6,-22.95]).pane(podium,M.wall,0,83,0,POD);wall([37.4,-21.2],[37.4,-22.95]).pane(podium,M.wall,0,1.75,0,POD);

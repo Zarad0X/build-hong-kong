@@ -244,7 +244,7 @@ window.buildRegent=function(detail){
       const z=-63-i*7.91,y=at(z)+.16;
       b.sub(x-s*1.3,z,0,y).box(m.granite,0,.17,0,1.7,.45,7.84);
       line.push([x-s*1.3,y+.4,z]);
-      grove.palm(x-s*1.3,y+.35,z,8.3+rand()*2.6,{kind:"royal",seed:i+(s>0?8:0)});
+      grove.palm(x-s*1.3,y+.35,z,8.3+rand()*2.6,{kind:"royal",tint:[.5,.66,.5],seed:i+(s>0?8:0)});
     }
     grove.shrubs(line,{height:.8,width:1.3,kind:"green",seed:s>0?31:32});
   }

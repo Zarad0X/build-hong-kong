@@ -460,6 +460,16 @@ window.SheratonClose=k=>{
   // The single viewer has no street of its own: a strip of pavement that fades. On the map the district draws it.
   if(k.studio){const r=window.HK_PROPS.roadside({hk,group:ground,seed:"sheraton"}),o=[[0,0],[5.75,0],[10.55,0],[52.2,.75],[52.2,51.9],[98.5,51.9],[98.5,70.9],[0,70.9]].map(([x,z])=>[gx(x),gz(z)]);r.fade(o,{surface:"bricks",width:9,out:4,y:0,closed:true,side:-1});r.finish("sheraton_fade");ground.traverse(m=>{if(m.material?.transparent)m.material.depthWrite=true;});}      // else the glass down in the stairwell shows through the pavement
 
+  // On the map the street is laid first and leaves no depth, so what lies under it, the sunken hall and the subway stairs, would show through. An unseen
+  // sheet just under the pavement writes the depth: one sees down through its two openings only. To the pointer and to every measure it is no larger than the hotel.
+  else{
+    const y=-.02,out=80,ring=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]].map(([x,z])=>new T.Vector2(gx(x),gz(z))),shape=new T.Shape(ring(-out,-out,98.5+out,70.9+out));
+    shape.holes=[[5.75,.95,10.55,5.15],[7.95,66,13.9,70.6]].map(o=>new T.Path(ring(...o)));
+    const g=new T.ShapeGeometry(shape),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i),y,p.getY(i));
+    g.computeBoundingSphere();g.boundingBox=new T.Box3(new T.Vector3(gx(0),y,gz(0)),new T.Vector3(gx(98.5),y,gz(70.9)));
+    const lid=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:false}));lid.name="sheraton_lid";lid.renderOrder=-5;lid.frustumCulled=false;lid.raycast=()=>{};ground.add(lid);
+  }
+
   root.userData.afterFinish=()=>{
     rooms.finish(root);const aged=window.HK_PROPS.weather({hk});
     aged(M.white,"paint",{runs:.14,foot:0,broad:.04});aged(M.crown,"paint",{runs:.30,foot:0,broad:.05});for(const t of M.tone)aged(t,"paint",{runs:.05,foot:0,broad:.05});

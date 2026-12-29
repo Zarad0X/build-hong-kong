@@ -3,14 +3,16 @@
 window.K11Close=k=>{
   const {T,hk,rnd,root,mall,roof,artus,M,std,face,block,flat,rect,lane,dress,along,skin,ledge,bar,wall,PORTALS,WOOD,GLOW}=k,P=window.HK_PROPS;
   const many=(g,geo,m,L,name)=>{const i=new T.InstancedMesh(geo,m,L.length),o=new T.Object3D(),c=new T.Color();L.forEach(([x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0,col],n)=>{o.position.set(x,y,z);o.rotation.set(rx,ry,rz,"YXZ");o.scale.set(sx,sy,sz);o.updateMatrix();i.setMatrixAt(n,o.matrix);if(col!==undefined)i.setColorAt(n,c.set(col));});i.name=name;i.castShadow=i.receiveShadow=true;g.add(i);return i;};
+  // a tuft of seven blades for whatever grows in rows
+  const tuft=new T.BufferGeometry();{const p=[];for(let i=0;i<7;i++){const a=i*2.4,c=Math.cos(a),s=Math.sin(a),r=.5+(i%3)*.3;p.push(-s*.28,-.8,c*.28,s*.28,-.8,-c*.28,c*r,.5+(i%2)*.5,s*r);}tuft.setAttribute("position",new T.Float32BufferAttribute(p,3));tuft.computeVertexNormals();M.tuft=std("#ffffff",1,0,{side:T.DoubleSide});}
   const unit=new T.BoxGeometry(1,1,1),drum=new T.CylinderGeometry(1,1,1,12);
 
   // ---- names, only those a dated photograph shows (09-2022, 05-2022, 09-2024, 03-2025), in plain letters
-  const NAMES=[["Cartier","italic 500 92px 'Snell Roundhand','Apple Chancery',cursive","#fbf6ea"],["SAINT LAURENT","700 74px 'Helvetica Neue',Arial,sans-serif","#dcb05c"],["GUCCI","500 92px 'Times New Roman',serif","#3f3c37"],["LOEWE","500 84px 'Times New Roman',serif","#2d2b29"],["GIORGIO ARMANI","500 74px 'Times New Roman',serif","#2d2b29"],["KUBE","500 84px 'Helvetica Neue',Arial,sans-serif","#2a271f"],["VICTORIA DOCK","700 88px 'Helvetica Neue',Arial,sans-serif","#f7f5f0"]];
+  const NAMES=[["Cartier","italic 500 92px 'Snell Roundhand','Apple Chancery',cursive","#fbf6ea"],["SAINT LAURENT","700 74px 'Helvetica Neue',Arial,sans-serif","#dcb05c"],["GUCCI","500 92px 'Times New Roman',serif","#3f3c37"],["LOEWE","500 84px 'Times New Roman',serif","#2d2b29"],["GIORGI","500 74px 'Times New Roman',serif","#2d2b29"],["KUBE","500 84px 'Helvetica Neue',Arial,sans-serif","#2a271f"],["VICTORIA DOCK","700 88px 'Helvetica Neue',Arial,sans-serif","#f7f5f0"]];
   const page=hk.canvas(1024,896,(c,w)=>{c.clearRect(0,0,w,896);c.textAlign="center";c.textBaseline="middle";NAMES.forEach(([t,f,q],i)=>{c.font=f;if(i===6){c.fillStyle="#7d776e";for(let j=1;j<7;j++)c.fillText(t,w/2+j*.8,i*128+66+j*.5,w-20);}c.fillStyle=q;c.fillText(t,w/2,i*128+66,w-20);});});page.colorSpace=T.SRGBColorSpace;page.anisotropy=8;
   M.names=std("#ffffff",.5,.1,{map:page,transparent:true,alphaTest:.35,emissive:"#ffffff",emissiveMap:page,emissiveIntensity:.12});GLOW.push([M.names,.12,1.6]);
   const name=(i,w,t,y,h,d)=>{const s=h*8,v1=1-i/7,v0=1-(i+1)/7;w.pane(mall,M.names,t-s/2,t+s/2,y,y+h,d,[[0,v0],[1,v0],[1,v1],[0,v1]]);};
-  name(0,wall([-13.7,56.2],[-4,56]),4.4,10.7,2,.28);name(1,wall([7.4,55.8],[27.2,53.6]),15,11.95,1.45,.12);name(2,wall([31.6,52.6],[51.4,45.6]),10.3,11.6,1.5,.4);
+  name(0,wall([-13.7,56.2],[-4,56]),4.4,10.7,2,.28);name(1,wall([9.6,55.9],[27.2,53.6]),13.6,11.95,1.35,.12);name(2,wall([31.6,52.6],[51.4,45.6]),10.3,11.6,1.5,.4);
   {const l=lane(k.inset(k.N,.7).slice(1)),[x,z]=along(l,.15),[u,v]=along(l,3),b=wall([x,z],[u,v]);b.bar(mall,M.white,0,b.L,7.2,8.5,-.9,-.5);name(4,b,b.L/2,7.4,.85*b.L/4.3+.1,-.47);}
   {const l=lane(k.inset(k.N,.7).slice(1)),[x,z]=along(l,62),[u,v]=along(l,68.4);name(3,wall([x,z],[u,v]),3.2,3.95,.95,.34);}
   // raised letters on the low white wall; what follows DOCK stands behind a tree in the photograph and is left out
@@ -33,6 +35,9 @@ window.K11Close=k=>{
 
   // ---- what stands behind the shop windows
   {const s=window.K11Boutique({T,group:mall,random:hk.rng(41)});for(const o of k.SHOPS)s.room(o);s.finish("k11_shops");GLOW.push([{set emissiveIntensity(v){s.light(v);}},0,1]);}
+  // water marks on the stone under the planters (09-2024)
+  {const t=hk.canvas(1024,128,(q,w,h)=>{const r=hk.rng(77);q.clearRect(0,0,w,h);for(let i=0;i<190;i++){const x=r()*w,d=h*(.25+r()*r()*.75),l=q.createLinearGradient(0,0,0,d);l.addColorStop(0,`rgba(58,50,42,${.16+r()*.3})`);l.addColorStop(1,"rgba(58,50,42,0)");q.fillStyle=l;q.fillRect(x,0,1.5+r()*r()*22,d);}});t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.anisotropy=8;M.streak=std("#ffffff",.9,0,{map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+    for(const {l,y} of k.HEDGES)if(y<38)for(let i=1;i<l.p.length;i++){const a=l.at(i-1,.02),b=l.at(i,.02),A=l.R[i-1],B=l.L[i],n=[[A[0],0,A[1]],[B[0],0,B[1]]],u=l.s[i-1]/9,v=l.s[i]/9;face(mall,M.streak,[[a[0],y-1.55,a[1]],[b[0],y-1.55,b[1]],[b[0],y-.02,b[1]],[a[0],y-.02,a[1]]],[[u,0],[v,0],[v,1],[u,1]],[n[0],n[1],n[1],n[0]]);}}
   // ---- light: spots under the first tier and the folded ceiling, a line of white at the foot of the glass tubes
   {const L=[],spot=(x,y,z)=>L.push([x,y,z,.16,.03,.16]);const l=lane(k.inset(k.N,1.3).slice(1));for(let t=2;t<l.len;t+=2.2){const [x,z]=along(l,t);spot(x,13.18,z);}for(let i=0;i<46;i++){const z=-49+i*1.9,x=57+(z+49)*.13+(i%3-1)*5.4;spot(x,7.9,z);}
     M.spot=std("#efe6d4",.5,0,{emissive:"#ffe2b4",emissiveIntensity:.5});GLOW.push([M.spot,.5,3]);many(mall,unit,M.spot,L,"k11_spots");}
@@ -44,7 +49,7 @@ window.K11Close=k=>{
 
   // ---- Visual Corridor: mirror tiles hung at every angle in a frame of bronze (Leigh & Orange with K11; 09-2022)
   {const {x0,x1,z0,z1,y}=k.VOID,L=[],C=["#5b6d66","#87958e","#b3b1a4","#b99c5c","#dcd6c2","#2f3a37","#717c80","#cdb478"],n=17,m=18;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x=x0+.9+(x1-x0-1.8)*i/(n-1),z=z0+1.2+(z1-z0-2.4)*j/(m-1)-(x-x0)*.12;if(rnd()<.06)continue;L.push([x,y-.55-rnd()*.5,z,.84,.03,.84,(rnd()-.5)*.55,(rnd()-.5)*.2,(rnd()-.5)*.55,C[Math.floor(rnd()*8)]]);}
-    M.mirror=std("#ffffff",.18,.25,{emissive:"#d8d3b4",emissiveIntensity:.26});many(artus,unit,M.mirror,L,"k11_mirror_tiles");const l=lane([[x0-.4,z1-.2],[x1+.6,z1-2.4],[x1-.4,z0-3.4],[x0-.4,z0+.2]],2.4,true);bar(artus,M.slab,l,y-1.2,y,-.1,.55);skin(artus,M.edge,l,y-1.2,y-1.1,.57);skin(artus,M.dark,dress([...l.p].reverse(),true),y-1.2,y,.1);}
+    M.edge=std("#8b8177",.6,.2,{emissive:"#ffc873",emissiveIntensity:0});k.GLOW.push([M.edge,0,1.5]);M.mirror=std("#ffffff",.18,.25,{emissive:"#d8d3b4",emissiveIntensity:.26});many(artus,unit,M.mirror,L,"k11_mirror_tiles");const l=lane([[x0-.4,z1-.2],[x1+.6,z1-2.4],[x1-.4,z0-3.4],[x0-.4,z0+.2]],2.4,true);bar(artus,M.slab,l,y-1.2,y,-.1,.55);skin(artus,M.edge,l,y-1.2,y-1.1,.57);skin(artus,M.dark,dress([...l.p].reverse(),true),y-1.2,y,.1);}
 
   // ---- the garden arcade: nine ribs, glass between and over them (aerial photograph: 15.6 by 2.9 m)
   {const Y=38.06,cx=-12.1,cz=-9.6,W=15.6,A=.03,co=Math.cos(A),si=Math.sin(A),at=(a,b)=>[cx+a*co+b*si,cz-a*si+b*co],B=1.335,rib=window.makeGardenRib(T);M.rib=std("#86533b",.43,.31);
@@ -58,15 +63,15 @@ window.K11Close=k=>{
     for(const s of [-1,1]){for(let j=-10;j<=10;j++)put(j*.61,(pitch(s*D/2)+Y)/2,s*D/2,.035,pitch(s*D/2)-Y,.12);put(0,pitch(s*D/2)-.1,s*D/2,W,.08,.13);put(0,Y+1.05,s*D/2,W,.05,.08);for(let j=-6;j<=6;j++){const b=j*D/12;put(s*W/2,(pitch(b)+Y)/2,b,.12,pitch(b)-Y,.035);}}
     for(let i=-6;i<=6;i++)put(0,pitch(i*D/12)+.03,i*D/12,W,.05,.05);for(let i=-3;i<=3;i++)L.push([...at(i*2.05,pitch(0)-.1,0),.07,.12,D,Math.atan(.115),A,0]);many(roof,unit,M.bronze,L,"k11_greenhouse_frame");
     const c=[[-W/2,D/2],[W/2,D/2],[W/2,-D/2],[-W/2,-D/2]];c.forEach(([a,b],i)=>{const [u,v]=c[(i+1)%4],q=[at(a,Y,b),at(u,Y,v),at(u,pitch(v),v),at(a,pitch(b),b)];face(roof,M.rail,q);face(roof,M.rail,[...q].reverse());});face(roof,M.rail,c.map(([a,b])=>at(a,pitch(b)+.05,b)));flat(roof,M.bark,c.map(([a,b])=>{const q=at(a,0,b);return [q[0],q[2]];}),Y+.02);
-    const S=[],V=[];for(const b of [-2.6,0,2.6]){S.push([...at(0,Y+.72,b),W-2.4,.1,1.1,0,A,0]);for(const a of [-4.6,0,4.6])S.push([...at(a,Y+.34,b),.08,.68,.9,0,A,0]);for(let i=0;i<34;i++)V.push([...at(-4.9+i*.3,Y+.95+rnd()*.1,b+(rnd()-.5)*.6),.2,.2+rnd()*.16,.2,0,rnd()*3,0,["#6f8f3f","#8fa653","#55753a","#a9a14e"][i%4]]);}many(roof,unit,M.white,S,"k11_benches");many(roof,new T.OctahedronGeometry(1),std("#ffffff",1),V,"k11_seedlings");
+    const S=[],V=[];for(const b of [-2.6,0,2.6]){S.push([...at(0,Y+.72,b),W-2.4,.1,1.1,0,A,0]);for(const a of [-4.6,0,4.6])S.push([...at(a,Y+.34,b),.08,.68,.9,0,A,0]);for(let i=0;i<34;i++)V.push([...at(-4.9+i*.3,Y+.95+rnd()*.1,b+(rnd()-.5)*.6),.2,.2+rnd()*.16,.2,0,rnd()*3,0,["#6f8f3f","#8fa653","#55753a","#a9a14e"][i%4]]);}many(roof,unit,M.white,S,"k11_benches");many(roof,tuft,M.tuft,V,"k11_seedlings");
     // rows of raised crop beds beside it
-    const R=[],G=[];for(let i=0;i<5;i++)for(let j=0;j<3;j++){const x=68.6+i*1.95,z=-7.2+j*2.7;R.push([x,43.92,z,1,.62,2.2]);for(let n=0;n<9;n++)G.push([x+(rnd()-.5)*.7,44.2+rnd()*.1,z-1+n*.25,.19,.22+rnd()*.15,.19,0,rnd()*3,0,["#6f8f3f","#93a94f","#4f6e35"][(i+j+n)%3]]);}many(roof,unit,M.white,R,"k11_crop_boxes");many(roof,new T.OctahedronGeometry(1),std("#ffffff",1),G,"k11_crops");}
+    const R=[],G=[];for(let i=0;i<5;i++)for(let j=0;j<3;j++){const x=68.6+i*1.95,z=-7.2+j*2.7;R.push([x,43.92,z,1,.62,2.2]);for(let n=0;n<9;n++)G.push([x+(rnd()-.5)*.7,44.2+rnd()*.1,z-1+n*.25,.19,.22+rnd()*.15,.19,0,rnd()*3,0,["#6f8f3f","#93a94f","#4f6e35"][(i+j+n)%3]]);}many(roof,unit,M.white,R,"k11_crop_boxes");many(roof,tuft,M.tuft,G,"k11_crops");}
 
   // ---- terraces of the flats and the sky deck: low chairs and tables
   {const L=[];for(const {l,y} of k.SHEETS)for(let t=3;t<l.len;t+=5.4){if(rnd()<.55)continue;const [x,z,a,b]=along(l,t),q=Math.atan2(a,b);L.push([x-a*.95,y+.34,z-b*.95,.62,.4,.6,0,q,0]);}for(const z of [12.8,15.9,18.9,22,25.2])for(const [u,v] of [[-.9,0],[.9,0],[0,.9]])L.push([-82.6+u,35.92,z+v,.55,.6,.55]);many(artus,unit,std("#9f968a",.9),L,"k11_seats");}
 
   // The single viewer has no street of its own: the pavement runs on a few metres and fades.
-  if(k.studio){const g=k.group("forecourt"),r=P.roadside({hk,group:g,seed:"k11"}),o=[[77,-57],[77.4,-26],[86,-17],[86,31],[75,36],[53,46],[27,55],[-14,58],[-52,58],[-82,50],[-86,25],[-85,10],[-81,-8],[-71,-26],[-60,-26],[-33,-30],[-6,-38],[10,-50],[32,-50],[38,-53],[55,-58]];
+  if(k.studio){const g=k.group("forecourt"),r=P.roadside({hk,group:g,seed:"k11"}),o=[[77,-57],[77.4,-26],[86,-17],[86,31],[75,36],[53,46],[27,55],[-14,58],[-52,58],[-82,50],[-86,25],[-85,10],[-81,-8],[-71,-26],[-60,-27],[-40,-36.5],[-6,-38],[10,-50],[32,-50],[38,-53],[55,-58]];
     flat(g,M.pave,o,-.04);r.fade(o,{surface:"bricks",width:4,out:9,y:-.03,closed:true,side:1});r.finish("k11_fade");}
   window.K11Garden(k,many);
   // where the buttons of the viewer stand

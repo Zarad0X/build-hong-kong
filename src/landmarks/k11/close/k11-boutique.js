@@ -21,6 +21,7 @@ window.K11Boutique=({T,group,random})=>{
     const at=(s,d)=>[q0[0]+u[0]*s+v[0]*d,q0[1]+u[1]*s+v[1]*d];
     const box=(s,y,d,w,h,t,color,tilt=0)=>{const [x,z]=at(s,d);BOX.push([x,y0+y+h/2,z,w,h,t,turn+tilt,color]);};
     const figure=(s,d,color,h=1.8)=>{const [x,z]=at(s,d);FIG.push([x,y0,z,h,h,h,turn+(r()-.5),color]);};
+    if(kind==="atrium"){tone="#4a3023";floor="#7a6852";}
     // shell: back wall, two sides, floor, ceiling with a run of lamps
     const up=([x,z],y)=>[x,y,z],wall=(p,q,l)=>quad([up(p,y0),up(q,y0),up(q,y1),up(p,y1)],l.map((t,i)=>t*(i<2?.55:1)),tone);
     // darker towards the corners, joints between the panels of the back wall
@@ -49,8 +50,10 @@ window.K11Boutique=({T,group,random})=>{
       figure(W*.82,depth*.62,pick(["#4a4f57","#b9a88f","#7a3f35"]));figure(W*.82+.75,depth*.45,pick(["#d9d3c6","#2c3036"]));if(W>7)figure(W*.08,depth*.6,"#a9a08f");
       for(const e of [-.3,0,.3]){box(W*.42+e*w,H-.8,depth*.5,.012,.8,.012,"#333");box(W*.42+e*w,H-.98,depth*.5,.24,.18,.24,"#fff0d2");}
     }else if(kind==="atrium"){
-      const R=Math.min(W*.62,depth*.42),cx=W/2,cd=depth*.52;for(let j=0;j<4;j++){const y=2.7+j*1.75;if(y>H-.4)break;for(let i=0;i<=26;i++){const t=-.55+4.25*i/26,s=cx+Math.cos(t)*R*1.25,d=cd-Math.sin(t)*R*.8;if(s<.1||s>W-.1||d<.1)continue;const f=.75+.35*Math.sin(i*.45+j);box(s,y,d,.62,.62,.16,["#a4754c","#b98a5e","#93663f"][(i+j)%3],Math.PI/2-t+3.14);box(s,y-.05,d,.6,.045,.2,f>.8?"#ffdca8":"#8a6a48",Math.PI/2-t+3.14);}}
-      for(const s of [.5,W-.5])for(const d of [2.4,6])box(s,0,d,.5,H,.5,"#c9b397");ORB.push([...at(cx,cd),y0+4.1,1.15]);for(let i=0;i<46;i++)box(.4+r()*(W-.8),2.4+r()*(H-2.8),1+r()*(depth-2),.05,.05,.05,"#fff3d6");
+      const R=Math.min(W*.56,depth*.42),cx=W/2,cd=depth*.5,RED=["#7d3d22","#8f4a2a","#6b3119","#9a5531"];
+      // four broad ribbons of red-brown wood, each swinging out of line with the next, a dark storey between them, a string of lights under each
+      for(let j=0;j<4;j++){const y=2.5+j*1.9;if(y>H-.3)break;for(let i=0;i<=23;i++){const t=-.6+4.35*i/23,q=1+.13*Math.sin(t*2+j*1.7),s=cx+Math.cos(t)*R*1.35*q,d=cd-Math.sin(t)*R*.85*q;if(s<.1||s>W-.1||d<.1)continue;const a=Math.PI/2-t+3.14,h=.85+.35*Math.sin(t*1.6+j*2.1);box(s,y+.25*Math.sin(t*1.3+j),d,.82,h,.14,RED[(i>>1)+j&3],a);box(s,y+.25*Math.sin(t*1.3+j)-.05,d,.82,.05,.2,"#3a1c10",a);if(i&1)box(s,y+.25*Math.sin(t*1.3+j)-.14,d,.07,.07,.07,"#fff0cf",a);}}
+      for(const s of [.4,W-.4])for(const d of [2.4,6])box(s,0,d,.45,H,.45,"#4a2415");ORB.push([...at(cx+.6,cd+.4),y0+H*.62,1.55]);for(let i=0;i<70;i++)box(.4+r()*(W-.8),2.4+r()*(H-2.8),.6+r()*(depth-1.4),.045,.045,.045,"#fff3d6");
       box(cx,0,cd,2.2,.8,1.1,"#8c6a4a");for(let i=0;i<4;i++)figure(1+r()*(W-2),2+r()*(depth-4),pick(CLOTH),1.7);
     }else{                                             // veil
       const d=depth-.28,k=Math.round(W*4),g=[W*.5-.75,W*.5+.75];for(let i=0;i<k;i++){const s=[W*i/k,W*(i+1)/k],f=j=>j&1?.05:-.03;if(s[0]>g[0]&&s[1]<g[1]){continue;}const [p,q]=s.map((t,j)=>at(t,d+f(i+j)));quad([up(p,y0),up(q,y0),up(q,y1),up(p,y1)],[.7,.8,.92,.84].map((t,j)=>t*((i+(j===1||j===2))&1?1:.86)),tone);}
@@ -58,13 +61,13 @@ window.K11Boutique=({T,group,random})=>{
     }
   }
   // near white when unlit rooms stand in the sun outside, brighter at night
-  const skin=new T.MeshBasicMaterial({vertexColors:true}),light=v=>skin.color.setScalar(.66+.5*v);light(0);
+  const skin=new T.MeshBasicMaterial({vertexColors:true}),light=v=>skin.color.setScalar(.84+.34*v);light(0);
   function finish(name="boutique"){
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("color",new T.Float32BufferAttribute(C,3));g.computeVertexNormals();const shell=new T.Mesh(g,skin);shell.name=name+"_rooms";group.add(shell);
     const tone=(q,f)=>{const n=q.attributes.normal,c=[];for(let i=0;i<n.count;i++){const t=f(n.getX(i),n.getY(i),n.getZ(i),q.attributes.position.getY(i));c.push(t,t,t);}q.setAttribute("color",new T.Float32BufferAttribute(c,3));return q;};
     const many=(q,L,s)=>{if(!L.length)return;const m=new T.InstancedMesh(q,skin,L.length),o=new T.Object3D();L.forEach(([x,y,z,w,h,d,a,c],i)=>{o.position.set(x,y,z);o.rotation.set(0,a,0);o.scale.set(w,h,d);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,col.set(c));});m.name=name+s;group.add(m);};
     many(tone(new T.BoxGeometry(1,1,1),(x,y,z)=>y>.5?1.15:y<-.5?.45:z>.5?1:z<-.5?.6:.74),BOX,"_things");
-    if(ORB.length){const q=new T.IcosahedronGeometry(1,2);tone(q,(x,y)=>.95+.3*y);many(q,ORB.map(([x,z,y,s])=>[x,y,z,s,s,s,0,"#e9e2d2"]),"_globes");}
+    if(ORB.length){const q=new T.IcosahedronGeometry(1,2),c=[],n=q.attributes.position.count;for(let i=0;i<n;i+=3){const t=[.45,.75,1,1.25][Math.floor(r()*4)];for(let j=0;j<3;j++)c.push(...(j?[.32*t,.62*t,.58*t]:[1.1*t,.86*t,.48*t]));}q.setAttribute("color",new T.Float32BufferAttribute(c,3));many(q,ORB.map(([x,z,y,s])=>[x,y,z,s,s,s,0,"#ffffff"]),"_globes");}
     // a dressed figure, one metre tall: foot, stem, coat, shoulders, neck, head
     many(tone(new T.LatheGeometry([[.1,0],[.1,.01],[.012,.02],[.012,.3],[.12,.3],[.1,.5],[.075,.62],[.115,.76],[.1,.81],[.03,.835],[.03,.86],[.045,.9],[.04,.96],[0,1]].map(p=>new T.Vector2(...p)),9),(x,y,z,h)=>(.72+.28*z+.1*y)*(h>.83?1.5:1)),FIG,"_figures");
   }

@@ -70,6 +70,11 @@ window.buildStarHouse=detail=>{
   // rain has drawn fine grey lines down the face of the canopies, none as long as the next (2020-03, 2020-10)
   const rain=hk.canvas(1024,128,(c,w,h)=>{c.fillStyle="#f3efec";c.fillRect(0,0,w,h);const r=hk.rng(31);for(let i=0;i<1500;i++){const x=r()*w,l=h*(.18+.9*r()*r()+(r()<.18?.5:0)),b=.8+r()*r()*3.2,a=(.08+r()*.24)*(b>2.4?.6:1),g=c.createLinearGradient(0,0,0,l);g.addColorStop(0,`rgba(58,50,47,${a})`);g.addColorStop(.7,`rgba(64,56,52,${a*.7})`);g.addColorStop(1,"rgba(64,56,52,0)");c.fillStyle=g;c.fillRect(x,0,b,l);}
     const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(70,62,58,.42)");g.addColorStop(.1,"rgba(70,62,58,.08)");g.addColorStop(.88,"rgba(70,62,58,0)");g.addColorStop(1,"rgba(60,52,48,.3)");c.fillStyle=g;c.fillRect(0,0,w,h);});rain.wrapS=T.RepeatWrapping;
+  // old ochre paint on the piers over the canopy: ragged, flaking, gone towards both ends (2020-03, 2020-10); v runs from y 8 to y 11
+  const patched=(seed,k)=>{const t=hk.canvas(256,512,(c,w,h)=>{const r=hk.rng(seed*7);c.fillStyle="#fff";c.fillRect(0,0,w,h);
+    for(let i=0;i<260;i++){const y=h*(.12+.76*r()),m=Math.sin(3.1416*y/h)**.8,x=r()*w,R=14+r()*46,g=c.createRadialGradient(x,y,R*.2,x,y,R);g.addColorStop(0,`rgba(226,204,150,${.17*k*m})`);g.addColorStop(.7,`rgba(222,198,146,${.12*k*m})`);g.addColorStop(1,"rgba(222,198,146,0)");c.fillStyle=g;c.fillRect(x-R,y-R,2*R,2*R);}
+    for(let i=0;i<70;i++){const x=r()*w,y=h*(.1+.8*r());c.fillStyle=["#fffaf4b0","#b99f7e50","#8d786450"][i%3];c.beginPath();c.ellipse(x,y,1+r()*8,2+r()*12,r()*3,0,7);c.fill();}
+    for(let i=0;i<40;i++){c.fillStyle=`rgba(110,92,74,${.05+r()*.1})`;c.fillRect(r()*w,0,1+r()*2,h*(.3+r()*.7));}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/1.5,1/3);t.offset.y=-8/3;return t;};
   const M={
     wall:std("#d5bfb1",.93),pale:std("#e5cfc1",.93),peach:std("#d8bfb0",.93),groove:std("#c6a993",.95),under:std("#dcc5b4",.95),slot:std("#3f352f",.95),blank:std("#d5c3b6",.93),
     canopy:std("#c9b2a8",.9,0,{map:rain}),soffit:std("#cfcbc2",.85),deck:std("#8d8a83",.95),deckS:std("#6f756f",.95),line:std("#a08f7e",.95),
@@ -77,7 +82,7 @@ window.buildStarHouse=detail=>{
     w0:win("#14181a","#33393b","#191d1e",[1.32,1.2],{glass:[.26,.28,.3]}),w1:win("#262c2e","#4b5152","#2a2e2e",[1.32,1.2],{hang:[0,.35,.3,.3],glass:[.42,.44,.45]}),w2:win("#84867f","#989b95","#6c6e67",[1.32,1.2],{hang:[0,.1,.2,.7],lit:.05,glass:[.74,.76,.78]}),w3:win("#262c2d","#485053","#2b3032",[1.32,1.2],{lit:.75,glass:[.56,.58,.58]}),
     // podium: dark sheets on 3/F and 4/F, clearer glass on 5/F and 2/F
     p5:win("#333c40","#5a6466","#333a3b",[4.6,2.6],{lit:.35,glass:[.5,.53,.53]},{pane:[1.25,30]}),p4:win("#0f1115","#17191e","#0f1114",[4.6,3],{lit:.12,hang:[0,.1,.2,.1],glass:[.22,.23,.25]},{pane:[4.6,30],mirror:.22}),p2:win("#2c322f","#525c5a","#2e3431",[4.6,3],{lit:.4,hang:[0,.35,.12,.05],glass:[.6,.62,.6]},{pane:[1.9,30]}),
-    head:std("#1b1a19",.9),tube:std("#fff",.6,0,{map:tubes,alphaTest:.4,emissive:"#ffffff",emissiveMap:tubes,emissiveIntensity:1.7,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}),ochre:std("#cfb285",.93),ochre2:std("#d4b99c",.93),
+    head:std("#1b1a19",.9),tube:std("#fff",.6,0,{map:tubes,alphaTest:.4,emissive:"#ffffff",emissiveMap:tubes,emissiveIntensity:1.7,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}),ochre:std("#e5cfc1",.93,0,{map:patched(5,1)}),ochre2:std("#e5cfc1",.93,0,{map:patched(8,.6)}),
     frame:std("#3d3c3b",.6,.2),light:std("#b9b6ad",.6,.1),ac:std("#cfcdc4",.7),pipe:std("#d8d4ca",.7),black:std("#1c1b1c",.35,.1),steel:std("#b4b5b2",.4,.25),lattice:std("#c9ccca",.55,.3),dark:std("#33322f",.8,.1),grey:std("#8b8c89",.8),
     logoBlue:std("#1f5fb0",.5),logoGrey:std("#8d8f8f",.4,.4),bronze:std("#6d655c",.55,.3)
   };
@@ -109,7 +114,7 @@ window.buildStarHouse=detail=>{
         w.side(g,M.wall,p,y0,y1,BACK,e,1);w.side(g,M.wall,q,y0,y1,BACK,e,-1);w.side(g,M.groove,a,y0,y1,-.5,e,-1);w.side(g,M.groove,b,y0,y1,-.5,e,1);
         w.level(g,M.pale,a,p,y1,BACK,e);w.level(g,M.pale,q,b,y1,BACK,e);w.level(g,M.under,a,p,y0,BACK,e,false);w.level(g,M.under,q,b,y0,BACK,e,false);
       }
-      if(gb)w.pane(g,M.groove,b,b+2*gb,yF-.02,TOP-.25,-.5);
+      if(gb){w.pane(g,M.groove,b,b+2*gb,yF-.02,TOP-.25,-.5);w.pane(g,M.groove,b+2*gb,b,TOP-1.25,TOP-.25,-.52);}
       // row 2 has no fins: the wall runs on between the bays
       w.pane(g,M.pale,a-ga,p,yL,yU,-.44);w.pane(g,M.pale,q,b+gb,yL,yU,-.44);w.side(g,M.pale,p,yL,yU,BACK,-.44,1);w.side(g,M.pale,q,yL,yU,BACK,-.44,-1);
       bow(p,q,A,TOP,E1,E1-.16,E1-.5);w.pane(g,M.wall,b,a,A,TOP,E1-.16);
@@ -185,6 +190,7 @@ window.buildStarHouse=detail=>{
   // ---- roofs
   flat(roof,M.deckS,[[-45.65,3.7],[43.05,3.7],[43.05,18.12],[39.4,18.12],[39.4,19.7],[-42.64,19.7],[-42.64,18.12],[-45.65,18.12]],55.9);
   for(const p of [[[-43.4,-22.95],[-23.96,-22.95],[-23.96,-21.5],[-18.1,-21.5],[-18.1,3.7],[-43.4,3.7]],[[-11.6,-22.9],[6.72,-22.9],[6.72,-21.5],[12.45,-21.5],[12.45,3.7],[-11.6,3.7]],[[19.05,-22.9],[37.4,-22.9],[37.4,-21.2],[43.3,-21.2],[43.3,3.7],[19.05,3.7]]])flat(roof,M.deck,p,55.7);
+  for(const [a,b] of [[43.3,19.05],[12.45,-11.6],[-18.1,-43.4]])wall([a,3.7],[b,3.7]).pane(roof,M.deckS,0,a-b,55.6,55.9);      // the south deck stands .2 m above the wings
   // inner faces and tops of the plain parapets
   const inner=(p,q)=>{const w=wall(q,p);w.pane(roof,M.wall,0,w.L,55.6,56.5,-.18);w.level(roof,M.pale,0,w.L,56.5,-.2,.02);};
   inner([-45.65,5.1],[-45.65,18.12]);inner([43.05,18.1],[43.05,4.75]);inner([-45.65,18.12],[X0,18.12]);inner([39.39,18.12],[43.05,18.12]);for(const [x0,z,x1] of N)inner([x0,z],[x1,z]);
@@ -269,7 +275,7 @@ window.buildStarHouse=detail=>{
   flat(podium,M.deck,[[-24,-22.95],[-11.6,-22.95],[-11.6,3.7],[-18.1,3.7],[-18.1,-21.4],[-24,-21.4]],POD);flat(podium,M.deck,[[6.7,-22.95],[19.05,-22.95],[19.05,3.7],[12.45,3.7],[12.45,-21.4],[6.7,-21.4]],POD);
   // canopies: a deep beige fascia, white underside with square lamps
   const CAN=[[-45.65,18],[-41,21.2],[37.4,21.2],[42.4,18.1]],canopy=(pts,y0,y1,back)=>{for(let i=0;i<pts.length-1;i++){const w=wall(pts[i],pts[i+1]);w.pane(podium,M.canopy,0,w.L,y0,y1,0,(t,y)=>[t/8.5+i*.37,(y-y0)/(y1-y0)]);w.level(podium,M.deck,0,w.L,y1,-.25,0);w.pane(podium,M.deck,w.L,0,y1-.2,y1,-.25);}flat(podium,M.soffit,[...pts,...back],y0,false);flat(podium,M.deck,[...pts,...back],y1-.2);};
-  canopy(CAN,7.35,8.35,[[42.4,17.9],[-45.65,17.9]]);canopy([[43.05,6.3],[44.65,6.1],[44.65,-20.6],[43.3,-20.8]],6.7,7.75,[]);canopy([[-45.6,-23.1],[-47,-23],[-47,4.6],[-45.6,4.8]],7.25,8,[]);
+  canopy(CAN,7.35,8.35,[[42.4,17.9],[-45.65,17.9]]);canopy([[43.05,6.3],[44.65,6.1],[44.65,-20.6],[43.3,-20.8]],6.7,7.75,[]);canopy([[-45.6,-23.1],[-47,-23],[-47,4.6],[-45.6,4.8]],7.25,8,[]);wall([-45.6,4.4],[-45.6,5.2]).pane(podium,M.pale,0,.8,7,8.2);
 
   // ---- street level. The map gets flat fronts in the right colours; the near model builds them out
   const G={S:PS,E:wall([43.05,18.1],[43.05,-21.2]),W:wall([-45.6,-22.95],[-45.6,18.12]),SE:wall([39.39,18.4],[43.05,18.4]),SW:wall([-45.65,18.12],[X0,18.12])};

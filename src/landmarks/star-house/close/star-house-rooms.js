@@ -53,13 +53,13 @@ window.StarHouseRooms=({T,hk,group,settle,std})=>{
 
   // ---- brushed metal: soft upright bands, a fine upright grain, joints, and the light of the lamps above
   // beams: [x, y, width, length, lean, colour, strength], fractions of the sheet; joints: x or {y}
-  const metal=(seed,W,H,base,{light="#ffffff",dark="#000000",bands=16,joints=[],beams=[],strength=1,shade=.35}={})=>hk.canvas(W,H,(c,w,h)=>{
+  const metal=(seed,W,H,base,{light="#ffffff",dark="#000000",bands=16,joints=[],beams=[],strength=1,shade=.35,grain=1}={})=>hk.canvas(W,H,(c,w,h)=>{
     const r=hk.rng(seed*53+1);c.fillStyle=base;c.fillRect(0,0,w,h);
     const hex=(v,a)=>v+Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,"0");
     for(let i=0;i<bands;i++){const x=r()*w,b=w*(.05+r()*.13),g=c.createLinearGradient(x-b,0,x+b,0),v=r()<.5?light:dark,a=(.04+r()*.13)*strength;g.addColorStop(0,hex(v,0));g.addColorStop(.5,hex(v,a));g.addColorStop(1,hex(v,0));c.fillStyle=g;c.fillRect(x-b,0,2*b,h);}
     let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,hex(dark,shade));g.addColorStop(.45,hex(dark,0));g.addColorStop(1,hex(light,.08));c.fillStyle=g;c.fillRect(0,0,w,h);
     for(const [x,y,bw,bl,lean,color,a] of beams){c.save();c.translate(x*w,y*h);c.rotate(lean);c.scale(bw*h,bl*h);g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,hex(color,a));g.addColorStop(.35,hex(color,a*.62));g.addColorStop(1,hex(color,0));c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();}
-    for(let i=0;i<w*1.6;i++){c.fillStyle=r()<.5?"#ffffff09":"#0000000a";const y=r()*h*.6;c.fillRect(r()*w,y,1,h*(.2+r()*.8));}
+    for(let i=0;i<w*1.6;i++){c.fillStyle=r()<.5?hex("#ffffff",.035*grain):hex("#000000",.04*grain);const y=r()*h*.6;c.fillRect(r()*w,y,1,h*(.2+r()*.8));}
     for(const j of joints){c.fillStyle="#1a1512b0";if(typeof j==="number"){c.fillRect(j*w-1,0,2,h);c.fillStyle="#ffffff30";c.fillRect(j*w+1,0,1,h);}else{c.fillRect(0,j.y*h-1,w,2);c.fillStyle="#ffffff30";c.fillRect(0,j.y*h+1,w,1);}}
   });
   const painted=(map,glow=.4,rough=.35,metalness=.1)=>std("#ffffff",rough,metalness,{map,emissive:"#ffffff",emissiveMap:map,emissiveIntensity:glow});

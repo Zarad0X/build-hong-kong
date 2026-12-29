@@ -35,3 +35,6 @@
 - [維基共享：正門夜景（2021-07-22）](<https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_Waterfront_Promenade_near_K11_MUSEA_night_July_2021_SS2_10.jpg>)
 - [維基共享：黃昏（2022-11-09）](<https://commons.wikimedia.org/wiki/File:HK_NWFBus_796P_tour_view_190_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_Salisbury_Road_K11_Musea_mall_evening_November_2022_Px3.jpg>)
 - [維基共享：東南角（2019-03-24）](<https://commons.wikimedia.org/wiki/File:K11_renewing.jpg>)
+- [維基共享：海濱正門（2023-03-04）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_K11_Musea_%E5%95%86%E5%A0%B4_mall_entrance_Promenade_March_2023_Px3.jpg>)
+- [維基共享：車道通海濱的門（2023-03-04）](<https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_Tsim_Sha_Tsui_East_%E6%B5%B7%E6%BF%B1%E5%85%AC%E5%9C%92_Promenade_Waterfront_n_K11_Musea_shopping_mall_March_2023_Px3.jpg>)
+- [維基共享：KUBE 小亭（2024-09-19）](<https://commons.wikimedia.org/wiki/File:Mercedes-Benz_exhibtion_in_K11_Musea_outside_19-09-2024.jpg>)

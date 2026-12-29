@@ -44,7 +44,7 @@ window.K11Near=k=>{
   const BEHIND={glass:["hall",{cell:[6,4.6],depth:9,lit:.3,power:.22,wall:[.4,.38,.36],floor:[.3,.28,.26],lamp:[1,.86,.66]}],dusk:["hall",{cell:[5,4.4],depth:8,lit:.45,power:.24,wall:[.42,.37,.31],floor:[.3,.26,.22],lamp:[1,.84,.6]}],suite:["hotel",{cell:[5.6,3.5],lit:.08,lamp:[1,.76,.46],hang:[.4,.3,.05,.15]}],deep:["hotel",{cell:[3.7,4.4],lit:.1,hang:[.3,.3,0,.3]}]};
   N.behind=(rooms,m,kind,how)=>{const [q,o]=BEHIND[kind]??[kind,how];rooms(m,q,{mirror:.02,city:true,...o});};
   // Norfolk pines on Salisbury Road
-  N.pines=(g,L)=>{const p=window.HK_PROPS.garden({group:g,seed:"k11"});L.forEach(([x,z],i)=>p.norfolk(x,0,z,15+i%2*1.4,{age:.4,seed:i+3}));p.plant("pines");};
+  N.pines=(g,L)=>{const p=window.HK_PROPS.garden({group:g,seed:"k11"});L.forEach(([x,z],i)=>p.norfolk(x,0,z,[17,14.5,15.5][i],{age:.85,spread:[3.5,2.9,3.1][i],bare:.08,seed:i+3}));p.plant("pines");};
   // the shop fronts on the harbour
   N.fronts=({shop,cut,SHOPS,portal})=>{const F=wall;
     // gold: fifteen panes in three rows, louvres and blank panels under them, one window with a voile (07-2021, 09-2022)

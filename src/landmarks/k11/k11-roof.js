@@ -39,7 +39,7 @@ window.K11Roof=k=>{
   {const o=Array.from({length:far?12:26},(_,i)=>{const a=-i/(far?12:26)*6.2832;return [2.4+4.2*Math.cos(a),-7.8+3*Math.sin(a)];}),l=dress([...o,o[0]],true);bar(roof,M.white,l,38,38.6,-.3,0,false);flat(roof,M.green,o.map((_,i)=>l.at(i,-.3)),38.5);if(far)block(roof,M.glass,-19.9,-4.3,38,40.9,-11,-8.2,"u");}
   {const l=lane(k.LAWN,3,true);flat(roof,M.lawnEdge,l.p.slice(1).map((_,i)=>l.at(i,.5)),38.06);flat(roof,M.turf,l.p.slice(1),38.1);}
   M.play=std("#4f9d96",.8);M.playRed=std("#d0824a",.8);M.playBlue=std("#2f7fa6",.8);
-  flat(roof,M.play,lane([[-29,-14],[-25,-19.6],[-14,-20.4],[-7,-18.6],[-7.6,-14],[-15,-12.6],[-22,-13]],2,true).p.slice(1),38.05);flat(roof,M.playRed,lane([[-20,-16.4],[-15,-18],[-11,-16.8],[-13,-14.6],[-18,-14.6]],1,true).p.slice(1),38.11);
+  flat(roof,M.play,lane([[-29,-14],[-25,-19.6],[-14,-20.4],[-7,-18.6],[-7.6,-14],[-15,-12.6],[-22,-13]],2,true).p.slice(1),38.05);flat(roof,far?M.bronze:M.playRed,lane([[-20,-16.4],[-15,-18],[-11,-16.8],[-13,-14.6],[-18,-14.6]],1,true).p.slice(1),38.11);
   for(const [p,a,b] of [[[[-22.4,13.6],[-1.4,13],[-1.4,18.6],[-22.4,18.8]],38,39.9],[[[-18,18.8],[-2.6,18.6],[-2.6,23.4],[-18,23.6]],38,41.2],[[[-29,20],[-22.6,19.6],[-22.6,27],[-29,27.4]],38,42.6]])hut(p,a,b,M.brown);
   hut([[-6.4,-19.3],[-.6,-19],[-.8,-14],[-6.4,-14.2]],38,41.6,M.brown);hut([[-41,-19],[-36,-20],[-35.4,-14.6],[-40.4,-14]],38,42.4,M.brown);hut([[9,-18],[12,-17.6],[11.4,-12],[8,-12.4]],38,40.4,M.brown);
   if(far)for(const [x,z] of [[-47.2,-10],[-47.6,.4]])block(roof,M.dark,x-2.6,x+2.6,40.7,41,z-3.6,z+3.6);
@@ -82,7 +82,7 @@ window.K11Roof=k=>{
   // its deck and its underside, back to the glass
   const plate=(m,l,y,d,up)=>{for(let i=1;i<l.p.length;i++){const q=[l.at(i-1,d),l.at(i,d),l.In[i],l.In[i-1]].map(p=>[p[0],y,p[1]]);if(!up)q.reverse();face(artus,m,q,q.map(p=>[p[0],p[2]]));}};
   const core=(pts,y0,y1)=>{const l=lane(inset(pts.concat([pts[0]]),0).slice(0,-1),3.4,true),q=dress(l.p.map((_,i)=>l.at(i,-1.95)),true);skin(artus,M.suite,q,y0,y1);return q;};
-  M.edge=std("#8b8177",.6,.2,{emissive:"#ffc873",emissiveIntensity:0});k.GLOW.push([M.edge,0,1.5]);M.trim=metal("#aea69c","#c3bcb2","#857d74",{panel:[2.4,2]});M.balcony=clad.glass(std("#5f7076",.1,.1,{transparent:true,opacity:.62,depthWrite:false}),{sky:"#a9bcc6",up:"#74868f",town:"#5a676e",mirror:.45,pane:[1.15,2],at:[0,0],joint:16,line:"#c3ccce",tilt:.3,bow:.1,uv:true});
+  M.edge=std("#8b8177",.6,.2,{emissive:"#ffc873",emissiveIntensity:0});k.GLOW.push([M.edge,0,1.5]);M.trim=metal("#9c958c","#b0a99f","#756e66",{panel:[2.4,2]});M.balcony=clad.glass(std("#5f7076",.1,.1,{transparent:true,opacity:.62,depthWrite:false}),{sky:"#8b9fab",up:"#5f707a",town:"#48545b",mirror:.4,pane:[1.15,2],at:[0,0],joint:16,line:"#a3adb0",tilt:.3,bow:.1,uv:true});
   const SHEETS=[],storey=(pts,y,next,o=0,P=13,hall=false)=>{const l=tray(pts,o,P),b=lane(pts,4.6,true,6);
     if(far)skin(artus,M.trim,l,y-.5,y+.14);else k.near.edge(artus,l,y);
     plate(M.under,l,y-.5,-.03,false);plate(M.slab,l,y+.14,0,true);if(hall){skin(artus,M.link,l,y+.14,next-.5,-.12);return l;}

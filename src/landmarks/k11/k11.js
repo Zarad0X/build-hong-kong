@@ -83,7 +83,7 @@ window.buildK11=detail=>{
     glass:pane("#1c2125","#8799a8","#566878","#2d3236",.42,STREET,"office",{cell:[6,4.6],lit:.25,hang:[.05,.1,.2,0]}),
     dusk:pane("#1a1e21","#687a84","#465760","#23272a",.36,{},"shop",{cell:[5,4.4],lit:.8,power:.35,wall:[.6,.53,.43]}),
     show:far?std("#a79d8d",.6,0,{emissive:"#ffdcae",emissiveIntensity:.12}):pane("#5a5c5e","#77848b","#4e5a60","#33363a",.12,{pane:[2.4,3.4]},"shop",{cell:[4.6,3.8],lit:1,power:.7,wall:[.75,.68,.58]}),
-    suite:pane("#1b2024","#74838f","#4c5963","#272b2f",.38,{pane:[1.35,3.1]},"hotel",{cell:[5.6,3.5],lit:.1,hang:[.4,.3,.05,.15]}),
+    suite:pane("#1b2024","#74838f","#4c5963","#272b2f",.38,{pane:[1.35,3.1]},"hotel",{cell:[5.6,3.5],lit:.08,lamp:[1,.76,.46],hang:[.4,.3,.05,.15]}),
     aqua:pane("#8fa5a8","#d2dfe1","#a9bfc4","#76898c",.42,{pane:[2.4,2.2],joint:0,tilt:.12,bow:.05}),deepAqua:pane("#3a474a","#8fa3a7","#5e7378","#2d3638",.4,{pane:[2.4,2.2],joint:0,tilt:.12,bow:.05}),
     sign:pane("#20302e","#6c8680","#48605b","#1f2b29",.34,{pane:[1.45,4.4],joint:30,line:"#101b19"}),signPale:pane("#7f9594","#c3d0cf","#94a9aa","#66797a",.36,{pane:[1.7,4.2],joint:30}),
     rail:clad.glass(std("#a9bcbd",.1,.1,{transparent:true,opacity:.34,depthWrite:false}),{sky:"#dbe5e6",up:"#aebfc3",town:"#8e9c9d",mirror:.4,pane:[1.6,2],at:[0,0],joint:12,line:"#5b6668",tilt:.2,bow:.05,uv:true}),
@@ -214,7 +214,7 @@ window.buildK11=detail=>{
     for(let j=-33*n;j<27*n;j++)for(let i=-2*n;i<22*n;i++)for(const up of [0,1]){const x=36+i*s+(j&1)*s/2,z=j*h+8,o=up?[[x,z],[x+s,z],[x+s/2,z+h]]:[[x,z],[x+s/2,z+h],[x-s/2,z+h]];if(!o.every(p=>inside(...p)))continue;
       const c=[0,1].map(e=>(o[0][e]+o[1][e]+o[2][e])/3),q=o.map(p=>[c[0]+(p[0]-c[0])*.97,8.05,c[1]+(p[1]-c[1])*.97]),deep=up&&(((i-(j>>1)+j*2)%3)+3)%3===0;
       if(!deep){if(!far)down(M.fold,q);continue;}const turn=rnd()<.45?0:rnd()<.5?1:3;for(let e=0;e<3;e++)down([M.foldLit,M.fold,M.foldDim][turn>2?(e?2:1):(e+turn)%3],[q[e],q[(e+1)%3],[c[0],8.05-s*.26,c[1]]]);}}
-  flat(mall,M.pave,DRIVE,.06);flat(mall,M.pave,[[24.6,-22],[10,-26.6],[-6,-28],[-33.5,-26],[-55,-19.6],[-80,-5],[-85,10],[-85,25],[-82,49],[-63,48],[-52,56.6],[-13,56.4],[-2.8,56],[-1.2,51.8],[7,51.8],[9,55.6],[31,53],[52,45],[57.4,44.2],[52.5,30],[42,2],[37.8,-26]],.03);
+  flat(mall,M.pave,DRIVE,.06);flat(mall,M.pave,[[37.6,-34],[30,-37],[20.6,-34],[12,-31.5],[6,-29.4],[-6,-28],[-33.5,-26],[-56,-20.5],[-60.5,-25],[-71,-25],[-81,-8],[-85,10],[-85,25],[-82,49],[-63,48],[-52,56.6],[-13,56.4],[-2.8,56],[-1.2,51.8],[7,51.8],[9,55.6],[31,53],[52,45],[57.4,44.2],[52.5,30],[42,2],[37.8,-26]],.03);
   for(const [p,q] of [[[57.4,44.2],[52.5,30]],[[52.5,30],[42,2]],[[42,2],[37.8,-26]],[[37.8,-26],[37.8,-33]]]){const w=wall(p,q);w.pane(mall,M.drive,0,w.L,0,8);}
   {const w=wall([83,-17],[84.5,28]);w.pane(mall,M.pier,0,w.L,0,8);const v=wall([42,2],[37.8,-26]),g=wall([52.5,30],[42,2]);v.bar(mall,M.green,2,10.5,2.4,7.4,0,.25);k11(lane([v.at(0,0).filter((_,i)=>i!==1),v.at(v.L,0).filter((_,i)=>i!==1)]),4.4,3.9,2.6,.45,true,M.lit);TUFTS.push({l:lane([[...v.at(2,0).filter((_,i)=>i!==1)],[...v.at(10.5,0).filter((_,i)=>i!==1)]]),y0:2.4,y1:7.4,d:.25});
     v.pane(mall,M.dusk,13,24,0,5.6,.06);g.pane(mall,M.dusk,4,18,0,5.6,.06);for(const [w,a,b] of [[v,13,24],[g,4,18]]){w.bar(mall,M.bronze,a-.3,b+.3,5.6,6,0,.5);for(let t=a;t<=b+.01;t+=(b-a)/6)w.bar(mall,M.bronze,t-.06,t+.06,0,5.6,0,.2,!far,false);}}
@@ -276,8 +276,8 @@ window.buildK11=detail=>{
   {const g=k.group("forecourt"),l=lane(inset(N,-6.6).slice(1)),ring=(x,z,r,n=far?18:40)=>{const o=Array.from({length:n},(_,i)=>{const a=-i/n*6.2832;return [x+r*Math.cos(a),z+r*Math.sin(a)];});return dress([...o,o[0]],true);};
     for(let t=5;t<l.len-3;t+=6.2){const [x,z]=along(l,t);if([4,6].includes(Math.round((t-5)/6.2)))continue;k.grove.tree(x,0,z,6.4+rnd()*1.6,{kind:"acacia",spread:5.4,tint:[1.25,1.08,.72],seed:t});}
     const pines=far?null:P.garden({group:g,seed:"k11"});for(const t of [23,32,41.5]){const [x,z]=along(l,t);if(far)k.grove.tree(x,0,z,13,{kind:"slender",spread:4.6,tint:[.7,.72,.72],seed:t});else pines.norfolk(x,0,z,13+t%3,{age:.35,seed:t});}if(!far)pines.plant("pines");
-    const w=ring(21,-39.5,9);bar(g,M.white,w,0,1.05,-.45,0,false);skin(g,M.white,dress([...w.p].reverse(),true),.05,1.05,.45);flat(g,M.dark,w.p.slice(1).map((_,i)=>w.at(i,-.45)),.05);
-    for(const [x,z,R] of [[20.6,-29.2,4.2]])for(let i=0;i<4;i++){const r=ring(x,z,R*(1-i/4));flat(g,i%2?M.white:M.pave,r.p.slice(1),.035+i*.004);}
+    const w=ring(21,-39.5,9);bar(g,M.white,w,0,1.05,-.45,0,false);skin(g,M.white,dress([...w.p].reverse(),true),.05,1.05,.45);flat(g,M.pier,w.p.slice(1).map((_,i)=>w.at(i,-.45)),.16);flat(g,M.green,w.p.slice(1).map((_,i)=>w.at(i,-3)).filter((p,i)=>p[1]<-40.6),.24);block(g,M.dark,22.4,22.6,.05,1.5,-48.2,-34);k.grove.shrubs([[34.6,.5,-43],[35.6,.5,-42.4]],{height:1.9,width:2.4,kind:"green",seed:41});
+    for(const [x,z,R] of [[20.6,-29.2,4.2],[-66.2,-20,4.4]])for(let i=0;i<4;i++){const r=ring(x,z,R*(1-i/4));flat(g,i%2?M.white:M.pave,r.p.slice(1),.08+i*.045);}
     block(g,M.kube??=clad.metal(std("#b8924e",.35,.6),{sky:"#e8c98a",town:"#8f6c35",matte:.35,vary:.06,panel:[.9,.9],joint:10,line:"#5a431f"}),41.5,46.4,.35,5.5,62.4,67.3);block(g,M.dark,41.9,46,0,.35,62.8,66.9,"tu");}
   // ---- foliage seen from afar and near: one small tuft of leaves, thousands of times
   {const p=[],c=[],r=hk.rng(9);for(let i=0;i<(far?7:8);i++){const a=i*2.4,e=.2+r()*.8,s=.34+r()*.2,x=Math.cos(a)*.36,z=Math.sin(a)*.36,y=(r()-.35)*.5,l=.6+r()*.7,q=[[x,y,z],[x+Math.cos(a+1.5)*s,y+e*.4,z+Math.sin(a+1.5)*s],[x+Math.cos(a)*s*.9,y+(r()-.3)*s*1.6,z+Math.sin(a)*s*.9]];for(const v of q){p.push(...v);c.push(l,l,l);}}
@@ -296,11 +296,11 @@ window.buildK11=detail=>{
     const o=new T.Mesh(q,m);o.castShadow=o.receiveShadow=true;o.name=g.name+"_"+(Object.keys(M).find(k=>M[k]===m)??"part");g.add(o);}
 
   root.userData.detailViews={
-    salisbury:{target:[0,44,-6],theta:-2.7,phi:1.32,span:128,frameWidth:215},harbour:{target:[2,47,30],theta:.3,phi:1.42,span:124,frameWidth:215},
+    salisbury:{target:[0,49,-6],theta:-2.7,phi:1.32,span:146,frameWidth:215},harbour:{target:[2,47,30],theta:.3,phi:1.42,span:124,frameWidth:215},
     entrance:{target:[17,9,-25],theta:-2.75,phi:1.7,distance:34,fieldOfView:58},portal:{target:[62,5,26],theta:.42,phi:1.62,distance:32,fieldOfView:58,exposure:1.2},
     pierwing:{target:[84,22,4],theta:1.05,phi:1.5,distance:58,fieldOfView:48},drive:{target:[57,6,-44],theta:-2.95,phi:1.62,distance:27,fieldOfView:62},
     roofplan:{target:[-1,40,0],theta:0,phi:.12,span:122,frameWidth:190},roof:{target:[-18,39,-2],theta:-2.75,phi:.8,span:52,frameWidth:74},nature:{target:[60,44,-3],theta:2.5,phi:.78,span:44,frameWidth:62},
-    threshold:{target:[17,2.4,-24],theta:-2.8,phi:1.58,distance:11,fieldOfView:52},folds:{target:[60,7.4,-10],theta:-.2,phi:1.86,distance:14,fieldOfView:64},night:{target:[4,38,40],theta:.35,phi:1.5,distance:132,fieldOfView:50,lightScale:[.24,.18,.29],exposure:1.25},
+    threshold:{target:[17,2.4,-24],theta:-2.8,phi:1.58,distance:11,fieldOfView:52},folds:{target:[60,7.4,-10],theta:-.2,phi:1.86,distance:14,fieldOfView:64},night:{target:[4,47,40],theta:.35,phi:1.5,distance:158,fieldOfView:50,lightScale:[.24,.18,.29],exposure:1.25},
     living:{target:[-82,24,18],theta:-1.75,phi:1.42,distance:78,fieldOfView:46},arches:{target:[-11.4,39.5,-9.6],theta:.95,phi:1.36,distance:14,fieldOfView:45},greenhouse:{target:[62,44.8,-3.7],theta:1.42,phi:1.14,distance:19,fieldOfView:45},
     marquee:{target:[0,2.53,5.5],theta:.14,phi:1.68,distance:7.46,fieldOfView:53,exposure:.92},arthouse:{target:[.23,1.95,-2.41],theta:-.035,phi:1.571,distance:10.25,fieldOfView:72,exposure:.77},tickets:{target:[1.26,1.82,-3.83],theta:-.44,phi:1.53,distance:6.65,fieldOfView:57,exposure:.83}
   };

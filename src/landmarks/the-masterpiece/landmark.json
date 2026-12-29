@@ -1,0 +1,180 @@
+{
+  "id": "the-masterpiece",
+  "name": "名鑄與 K11 購物藝術館",
+  "english": "The Masterpiece & K11 Art Mall",
+  "district": "尖沙咀",
+  "year": 2009,
+  "builder": "buildTheMasterpiece",
+  "order": 1049,
+  "coordinates": [
+    114.1738376,
+    22.2975686
+  ],
+  "heading": 41.94,
+  "height": 257,
+  "breadth": 137,
+  "shape": "一幢兩端圓渾的米白色扁長高樓，頂上架着向兩邊斜升的翼形框架；腳下是凹成 S 形的綠玻璃商場，和一個有玻璃天幕的廣場。",
+  "credit": "2009 年落成 · 尖沙咀河內道 18 號",
+  "builtBy": "",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "地圖輪廓",
+      "https://www.openstreetmap.org/way/124697429"
+    ],
+    [
+      "維基百科：落成年份、高度、樓層用途",
+      "https://zh.wikipedia.org/wiki/%E5%90%8D%E9%91%84"
+    ],
+    [
+      "維基百科（英文）：發展商、酒店和商場開業",
+      "https://en.wikipedia.org/wiki/The_Masterpiece"
+    ],
+    [
+      "維基共享：西南面全幢（2013-08）",
+      "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-092.jpg"
+    ],
+    [
+      "維基共享：東北面高處（2012-07）",
+      "https://commons.wikimedia.org/wiki/File:The_Masterpiece_%28Hong_Kong%29.jpg"
+    ],
+    [
+      "維基共享：塔頂（2012-07）",
+      "https://commons.wikimedia.org/wiki/File:The_Masterpiece%2C_58th-67th_floor_%28Hong_Kong%29.jpg"
+    ],
+    [
+      "維基共享：緬甸臺望平台（2022-12）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E7%B7%AC%E7%94%B8%E8%87%BA_Minden_Row_December_2022_Px3_03.jpg"
+    ],
+    [
+      "維基共享：麼地道廣場口（2022-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B2%B3%E5%85%A7%E9%81%93_18_Hanoi_Road_%E8%B3%BC%E7%89%A9%E8%97%9D%E8%A1%93%E9%A4%A8_K11_mall_shop_September_2022_Px3_02.jpg"
+    ],
+    [
+      "維基共享：廣場（2022-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%B2%B3%E5%85%A7%E9%81%93_18_Hanoi_Road_%E8%B3%BC%E7%89%A9%E8%97%9D%E8%A1%93%E9%A4%A8_K11_mall_shop_September_2022_Px3_03.jpg"
+    ],
+    [
+      "維基共享：廣場（2014-08）",
+      "https://commons.wikimedia.org/wiki/File:K11_201408.jpg"
+    ],
+    [
+      "維基共享：加拿分道入口（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:K11_Carnarvon_Road_Entrance_202007.jpg"
+    ],
+    [
+      "維基共享：加拿分道望塔樓（2022-12）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8A%A0%E6%8B%BF%E5%88%86%E9%81%93_Carnarvon_Road_K11_facade_December_2022_Px3.jpg"
+    ],
+    [
+      "維基共享：河內道（2021-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_Hanoi_Road_K11_mall_April_2021_SS2_01.jpg"
+    ],
+    [
+      "維基共享：住宅大堂（2010-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E6%B2%B3%E5%85%A7%E9%81%93_Hanoi_Road_K11_%E9%A6%99%E6%B8%AF%E5%87%B1%E6%82%85%E9%85%92%E5%BA%97_Hyatt_Regency_night_facade.JPG"
+    ],
+    [
+      "維基共享：名鑄門牌（2010-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_Hanoi_Road_K11_%E9%A6%99%E6%B8%AF%E5%87%B1%E6%82%85%E9%85%92%E5%BA%97_Hyatt_Regency_night_The_Masterpiece_name.JPG"
+    ],
+    [
+      "維基共享：泳池平台（2011-04）",
+      "https://commons.wikimedia.org/wiki/File:The_Masterpiece_Swimming_Pool_2011.jpg"
+    ],
+    [
+      "維基共享：麼地道與河內道交界（2022-12）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%BA%BC%E5%9C%B0%E9%81%93%2CMody_Road_Hart_Avenue_n_Hanoi_Road_Ocean_View_Court_December_2022_Px3.jpg"
+    ],
+    [
+      "維基共享：由海上遠望（2020-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Salisbury_Garden_%E6%B5%B7%E6%BF%B1_Waterfront_Promenade_March_2020_SS2_02.jpg"
+    ]
+  ],
+  "focusFrom": {
+    "eye": [
+      -150,
+      330,
+      190
+    ],
+    "look": [
+      -6,
+      10
+    ]
+  },
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "harbour",
+      "海港一面"
+    ],
+    [
+      "crown",
+      "塔頂框架"
+    ],
+    [
+      "refuge",
+      "47 樓隔火層"
+    ],
+    [
+      "pool",
+      "泳池平台"
+    ],
+    [
+      "mody",
+      "麼地道"
+    ],
+    [
+      "piazza",
+      "廣場"
+    ],
+    [
+      "carnarvon",
+      "加拿分道"
+    ],
+    [
+      "hanoi",
+      "住宅大堂"
+    ],
+    [
+      "west",
+      "河內道通道"
+    ],
+    [
+      "night",
+      "夜景"
+    ]
+  ],
+  "scenery": [
+    "masterpiece_streetlevel"
+  ],
+  "occlusion": true,
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "roadside",
+    "street",
+    "grove"
+  ],
+  "shadows": true,
+  "closeUp": [
+    70,
+    30,
+    78
+  ],
+  "azimuth": 0.35,
+  "focusZoom": 16.6,
+  "pinBearing": 200,
+  "short": "名鑄",
+  "color": "#cfc9bb",
+  "viewerLight": {
+    "study": true
+  }
+}

@@ -1,0 +1,94 @@
+// K11 MUSEA · everything above the bands: the garden decks, the stepped glass house at the west end with its pool, and the two
+// K11 ARTUS slabs. Plans: aerial photograph of the Lands Department (0.12 m). Levels: record heights 27.5, 33.1, 33.3 and 43.6 m,
+// the rest from the solved photographs (studio/landmarks/k11.md).
+window.K11Roof=k=>{
+  const {T,far,M,rnd,hk,std,clad,roof,artus,mall,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,bands,hedge,living,pane}=k,P=window.HK_PROPS;
+  const G=k.grove=P.grove({group:k.plants,seed:"k11"},far?"map":undefined);
+  Object.assign(M,{hut:clad.tile(std("#d8d2c6",.85),{color:"#d8d2c6",grout:"#8d877d",size:[1500,3000],joint:far?0:14,bond:0,vary:.04,gloss:.02,uv:true}),brown:clad.tile(std("#a48b6f",.9),{color:"#a48b6f",grout:"#7d6853",size:[900,2400],joint:far?0:10,bond:.5,vary:.07,gloss:.02,uv:true}),
+    louvre:clad.tile(std("#cdc7bc",.8),{color:"#cdc7bc",grout:"#8f897f",size:[2600,430],joint:far?22:26,bond:.5,vary:.05,gloss:.04,uv:true}),gap:std("#2c2a28",.9),tiles:clad.metal(std("#4c5b56",.2,.6),{sky:"#7fa39a",town:"#27332f",matte:.1,vary:.3,panel:[1.2,1.2],joint:14,line:"#1a201e"}),paving:std("#b9b2a6",.95),bark:std("#5d4a39",1)});
+  // a flat-roofed hut: walls, a coping, a bed of stonecrop on it
+  const hut=(pts,y0,y1,m=M.hut,top=M.sedum)=>{const area=pts.reduce((s,p,i)=>{const q=pts[(i+1)%pts.length];return s+p[0]*q[1]-q[0]*p[1];},0),q=area<0?pts:[...pts].reverse();q.forEach((p,i)=>{const w=wall(p,q[(i+1)%q.length]);w.pane(roof,m,0,w.L,y0,y1);w.pane(roof,m,0,w.L,y1-.3,y1,-.3);});flat(roof,m,pts,y1);
+    const l=dress([...q,q[0]],true);flat(roof,top,q.map((_,i)=>l.at(i,-.45)),y1+.14);return q;};
+
+  // ---- decks
+  const garden=[[-4.4,-26.4],[8.8,-26],[13.8,-20.5],[12.6,-8.4],[8.2,.9],[-2,.9],[-2,31.6],[-50,31.6],[-50,-8],[-46,-20.6],[-37.5,-23.6],[-33.2,-24.8],[-29.7,-24],[-20.4,-25.3],[-8,-26.7]];
+  flat(roof,M.deck,garden,38);
+  for(const [p,q] of [[[-2,31.6],[-2,.9]],[[-2,.9],[8.2,.9]]]){const w=wall(p,q);w.bar(roof,M.white,0,w.L,33.1,39,-.3,0);}
+  flat(roof,M.paving,[[-2,1],[8.4,1],[13,-9],[14.6,-13.9],[27,-13.9],[19.9,25],[20,53],[3,53],[3.6,44],[3,31.6],[-2,31.6]],33.1);
+  {const w=wall([26.8,-14],[13.8,-14]);w.pane(roof,M.stone,0,w.L,27.5,33.4);w.pane(roof,M.rail,0,w.L,33.4,34.4,-.1);flat(roof,M.mech,[[26.8,-14],[13.8,-14],[14.6,-20],[10,-26.4],[23.4,-24.8],[27.4,-23.4]],27.5);for(const [x,z] of [[17,-21.5],[19.6,-22],[17.4,-18],[20.4,-18.4],[23.4,-19.4],[23,-16.2]])block(roof,M.hut,x-1,x+1,27.5,29.3,z-1.1,z+1.1,"u");}
+  flat(roof,M.deck,[[28.6,-24.2],[36,-22.8],[38,-21.5],[38,-26],[77.4,-26],[81.4,-16.8],[82,24],[73,31],[53,41],[42,46.5],[25,51.5],[21.5,50],[20,25],[27,-14]],43.58);
+  {const w=wall([62,-26],[38,-26]);w.pane(roof,M.stone,0,w.L,33.3,43.6);const v=wall([20.6,24.6],[20.6,47]);v.pane(roof,M.white,0,v.L,42.1,43.7);}
+  flat(roof,M.deck,[[77,-27],[76.5,-53],[74.3,-54],[59.3,-56.5],[55.1,-56.9],[39,-52.3],[37.3,-50.3],[37.8,-27]],33.3);
+  // east wing: four white plant houses with stonecrop roofs, shrubs along the edges
+  hut(rect(42.6,66.4,-50,-42.8),33.3,40.7);hut(rect(42.6,56.4,-37.4,-28.6),33.3,40.4);hut(rect(50.6,56.4,-33,-28.4),40.4,42.3);hut(rect(64.4,71.2,-40,-30.8),33.3,42.4);
+  if(true)for(const [a,b] of [[[40,-51],[54,-55]],[[56,-55.6],[73,-53.4]],[[39.4,-48],[39.8,-30]],[[58,-41],[63,-30]]])G.shrubs([[a[0],34,a[1]],[b[0],34,b[1]]],{height:3.9,width:1.6,kind:rnd()<.5?"green":"light",seed:a[0]*7});
+  // eighth floor: huts of warm render beside the long white parapet, the greenhouse, the skylight, gardens towards the street
+  hut([[31.8,-9.2],[43.4,-9.2],[43.4,2.4],[33,2.4]],43.6,47.2,M.brown);hut([[43.6,-8.8],[54,-8.8],[54,3.7],[43.6,3.7]],43.6,47.9,M.brown);hut(rect(30.6,36,-17.6,-12.4),43.6,46.8,M.brown);hut(rect(56,60,-18,-13),43.6,46.4);
+  bar(roof,M.white,lane([[36.8,-21.6],[29.6,-22.8,4],[28,-13.5],[21.2,25]].reverse(),2),43.6,44.6,-.2,.2);
+  if(far){block(roof,M.glass,57,65.8,43.6,46.5,-10.2,2.8,"u");}block(roof,M.white,69.4,75,43.6,44.2,-5.2,1.8,"u");flat(roof,M.rail,rect(69.9,74.5,-4.7,1.3),44.26);
+  // seventh floor: the lawn, the playground and its glazed arcade, planted roofs of the cafés
+  k.LAWN=[[-34.6,1.4],[-32.3,-2.3],[-24.1,-4.4],[-13.1,-4.9],[-4.8,-4.2],[-1.6,-1.4],[-1.8,6.6],[-6.5,10],[-19.4,10.5],[-29.1,8.8],[-33.7,5.7]];
+  {const l=lane(k.LAWN,3,true);flat(roof,M.lawnEdge,l.p.slice(1).map((_,i)=>l.at(i,.35)),38.06);flat(roof,M.turf,l.p.slice(1),38.1);}
+  M.play=std("#5fb3a8",.7);M.playRed=std("#c96a55",.7);
+  flat(roof,M.play,lane([[-29,-14],[-25,-19.6],[-14,-20.4],[-7,-18.6],[-7.6,-14],[-15,-12.6],[-22,-13]],2,true).p.slice(1),38.05);flat(roof,M.playRed,lane([[-20,-16.4],[-15,-18],[-11,-16.8],[-13,-14.6],[-18,-14.6]],1,true).p.slice(1),38.07);
+  hut([[-12,-1.2],[-12,-1.3],[-12.1,-1.3]],38,38.05);
+  for(const [p,a,b] of [[[[-22.4,13.6],[-1.4,13],[-1.4,18.6],[-22.4,18.8]],38,39.9],[[[-18,18.8],[-2.6,18.6],[-2.6,23.4],[-18,23.6]],38,41.2],[[[-29,20],[-22.6,19.6],[-22.6,27],[-29,27.4]],38,42.6]])hut(p,a,b,M.brown);
+  hut([[-6.4,-19.3],[-.6,-19],[-.8,-14],[-6.4,-14.2]],38,41.6,M.brown);hut([[-41,-19],[-36,-20],[-35.4,-14.6],[-40.4,-14]],38,42.4,M.brown);hut([[9,-18],[12,-17.6],[11.4,-12],[8,-12.4]],38,40.4,M.brown);
+  // round canopies on the way in from the west
+  for(const [x,z,rx,rz] of [[-47.2,-10,4,5.4],[-47.6,.4,2.6,3.8]]){const o=Array.from({length:far?14:28},(_,i)=>{const a=-i/(far?14:28)*6.2832;return [x+rx*Math.cos(a),z+rz*Math.sin(a)];}),l=dress([...o,o[0]],true);bar(roof,M.bronze,l,40.7,41.05,-.5,0);flat(roof,M.rail,l.p.slice(1).map((_,i)=>l.at(i,-.5)),40.9);flat(roof,M.dark,l.p.slice(1).map((_,i)=>l.at(i,-.5)),40.86,false);for(let i=0;i<4;i++){const a=i*1.57+.7,X=x+Math.cos(a)*rx*.5,Z=z+Math.sin(a)*rz*.5;block(roof,M.bronze,X-.07,X+.07,38,40.8,Z-.07,Z+.07,"tu");}}
+  // the peacock: tail, neck and the steel slide that shows over the edge from the street
+  M.peacock=std("#1f7d5c",.45,.1);M.blue=std("#1f5f9c",.4,.1);M.slide=clad.metal(std("#b9bcba",.2,.6),{sky:"#e6eaea",town:"#7b7f7c",matte:.15,vary:.02,panel:[3,3],joint:0,line:"#17181a"});
+  const tube=(m,pts,r,seg=far?5:9)=>{const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),g=new T.TubeGeometry(c,far?18:48,r,seg,false),o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;o.name="k11_peacock";roof.add(o);};
+  for(let i=0;i<5;i++){const w=wall([-24.6+i*.3,-15.4-i*.7],[-17.6,-16.6-i*.12]);face(roof,M.peacock,[w.at(0,38.1),w.at(0,38.9),w.at(w.L,42.6),w.at(w.L,41.5)]);face(roof,M.peacock,[w.at(w.L,41.5),w.at(w.L,42.6),w.at(0,38.9),w.at(0,38.1)]);}
+  tube(M.blue,[[-17.8,41.2,-16.6],[-16.6,42.4,-16.4],[-15.9,43.6,-16],[-15.2,43.9,-15.6]],.42);tube(M.slide,[[-16.8,41.6,-16],[-14.6,41.8,-17.4],[-12.6,41,-16.6],[-12.8,40.2,-14.6],[-15,39.6,-14],[-16.6,38.9,-15.2],[-15.6,38.4,-17.2],[-13,38.3,-18]],.5);
+
+  // ---- the west end: two glazed storeys, a third set back under a roof garden, the pool on its own cream block
+  {const A=[[-50.4,6],[-50.8,-9.4,3],[-60.6,-11.8,3],[-78.6,-1.6,3],[-79,12],[-78.7,27],[-78.7,46.4,2],[-63,46.4],[-52.6,54.6]];
+    window_(A,33.4,38.4,M.glass);const l=lane(A);flat(roof,M.deck,[[-83,-4],[-61,-17],[-50,-22],[-50,31],[-52,56],[-63,48],[-84,49],[-85,26],[-88,14],[-83.4,2]],33.38);
+    bands([[-50.2,6],[-50.6,-9.7,3],[-60.6,-12.1,3],[-67.4,-8.3]],33.6,2,{first:true,st:1.6,bz:.7,cap:false});
+    bar(roof,M.bronze,l,38.3,39.1,-1,1.25);skin(roof,M.rail,l,39.1,40.15,1.1);window_(A,39.1,43.4,M.glass);bar(roof,M.bronze,l,43.3,44.1,-3,.7);
+    const C=[[-62,-1.4],[-73.8,-1,3],[-75.6,6],[-75.4,27],[-73.4,41,2],[-63,46],[-52.8,54.6]],c=lane(C);window_(C,44.1,47.6,M.aquaGlass??=pane("#5c757a","#bcd2d8","#8fb0ba","#4c5f64",.42,{pane:[1.4,3.6],joint:40}));
+    bar(roof,M.bronze,c,47.5,48.3,-1,.9);skin(roof,M.rail,c,48.3,49.4,.7);const o=lane([[-53,-8],[-61.8,-9.4,3],[-74.5,-1.8]]);bar(roof,M.bronze,o,47.5,48.3,-9,.6);ledge(roof,M.soffit,o,47.5,-9,.6,false);skin(roof,M.rail,o,48.3,49.4,.4);
+    flat(roof,M.deck,[[-75,-1],[-62,-9],[-52.8,-8.6],[-52.8,30],[-45,37],[-46.4,56],[-52.8,55],[-63,46.4],[-73.8,41.4],[-75.8,27],[-76,6]],48.28);
+    const pool=lane([[-52.6,19],[-62.3,19,1.5],[-62.3,-8.2,2.2],[-52.6,-8.2,2.2]].reverse(),2,true);skin(roof,M.cream??=std("#d9cdb4",.8),pool,43.6,49);flat(roof,M.cream,pool.p.slice(1),49);flat(roof,M.pool,rect(-60.9,-54.5,-6.4,15.4),49.04);
+    // towards the lawn and Artus: plain stone
+    for(const [p,q,y0,y1] of [[[-50.6,31],[-50.6,-8],38,43.4],[[-45,56],[-45,37],43.6,48.3],[[-45,37],[-52.8,30],43.6,48.3],[[-52.8,30],[-52.8,18],43.6,48.3]]){const w=wall(p,q);w.pane(roof,M.stone,0,w.L,y0,y1);}flat(roof,M.deck,[[-79,-1.6],[-60.6,-12],[-50.4,-10],[-45,36],[-45,56],[-52,55],[-63,46.4],[-79,46.4]],43.45);
+    const K=[[-71,21.8],[-65.6,21.8],[-65.6,38.6],[-67.4,38.6],[-71,36.3]];hut(K,48.3,53.6);hut(rect(-61.2,-55.3,25,33),48.3,57);hut([[-61,33],[-55.3,33],[-45.8,37.4],[-45.8,44.4],[-52,44.8],[-61,39.6]],48.3,54);
+    for(const [x,z,h] of [[-58,20.5,6.4],[-63.5,14,7],[-66.8,17.8,5.6],[-69.8,12.6,6.2],[-64.6,6.4,5.4],[-70.6,42,4.6]])G.palm(x,48.3,z,h,{kind:"date",reach:2.6,seed:x*3});
+    G.shrubs([[-74.4,48.4,26],[-72.2,48.4,40.4],[-62.4,48.4,45.4],[-53,48.4,53.6]],{height:1.9,width:2,kind:"green",seed:31});G.shrubs([[-72.4,48.4,8],[-73.2,48.4,20]],{height:1.3,width:1.4,kind:"light",seed:32});
+    for(const z of [12.8,15.9,18.9,22,25.2])parasol(-82.4,33.4,z);}
+  function parasol(x,y,z){const o=Array.from({length:far?8:16},(_,i)=>{const a=-i/(far?8:16)*6.2832;return [x+1.45*Math.cos(a),z+1.45*Math.sin(a)];});flat(roof,M.white,o,y+2.6);flat(roof,M.dark,o,y+2.56,false);block(roof,M.dark,x-.04,x+.04,y,y+2.6,z-.04,z+.04,"tu");}
+  // terrace trees: lawn, eighth floor, corridor edge, café roofs
+  for(const [x,z,h,y,kind] of [[-1,3.4,4.6,38.1],[-4.2,6.4,5.6,38.1],[2.4,-3.2,4.4,38],[-43,24,4.4,38],[-24,-9,3.6,38],[40.5,-17,5.4,43.6],[47,-15,6.2,43.6],[52,-20,5.2,43.6],[63,-15,6,43.6],[68,-18,5.6,43.6],[73,-14,5.2,43.6],[77.4,-8,4.6,43.6],[60,8,5,43.6],[53,10,4.4,43.6],[39.4,-12,4.4,43.6]])G.tree(x,y,z,h,{kind:h>5.4?"camphor":"slender",spread:h*.85,seed:x*5+z});
+  for(const [x,z,h] of [[31,19.6,6.6],[36,17,7.4],[41.4,15.6,6.2],[47.6,12.6,6.8]])G.palm(x,43.6,z,h,{kind:"date",reach:2.4,seed:x});
+  for(const [a,b,h,kind] of [[[-46,-19.4],[-34,-23],1,"green"],[[-31,-22.6],[-8,-25],1,"light"],[[44,-22],[60,-22],2.4,"green"],[[62,-22],[78,-18],2.2,"light"],[[79.6,-14],[80,12],1.6,"green"],[[-20,15.8],[-3,15.6],.8,"light"],[[62,6],[78,3],1.8,"green"]])G.shrubs([[a[0],a[0]<0?38.1:43.7,a[1]],[b[0],b[0]<0?38.1:43.7,b[1]]],{height:h,width:1.5,kind,seed:a[0]*3});
+
+  // ================= K11 ARTUS: two slabs of serviced flats, every storey a bronze tray with a glass rail, no two in line
+  const LOW=[47.4,51,54.4],MID=[57.8,61.3,64.8,68.4,71.9],UP=[75.6,79.4,83.3,87.7];
+  const tallLow=[[21,52.4],[83,27.8],[73,6.8],[19.4,28.6]],lowLow=[[-38,53.6],[2.4,53.8],[2.4,33],[-38,32.8]],both=[[-38,53.6],[14,53.4],[83,27.8],[73,6.8],[12.4,31.2],[-38,32.8]],tall=[[14.6,52.6],[83,27.8],[73,6.8],[12.6,31.2]];
+  // the tray of one storey: the plan with rounded ends and a slow wave along both long sides, shifted from floor to floor
+  function tray(pts,f,big){const l=lane(pts,4.6,true,6),n=Math.round(l.len/(far?3.4:1.5)),p=[];for(let i=0;i<n;i++){const t=i/n*l.len,[x,z,a,b]=along(l,t),side=Math.abs(b)>.75,w=side?(big?.62:.42)*Math.tanh(2.4*Math.sin(t*6.2832/(big?17:23)+f*1.9+(b>0?0:1.2))):0;p.push([x+a*w,z+b*w]);}p.push([...p[0]]);return dress(p,true);}
+  const core=(pts,y0,y1)=>{const l=lane(inset(pts.concat([pts[0]]),0).slice(0,-1),3.4,true),q=dress(l.p.map((_,i)=>l.at(i,-1.95)),true);skin(artus,M.suite,q,y0,y1);return q;};
+  const SHEETS=[];
+  const storey=(pts,y,next,f,big)=>{const l=tray(pts,f,big);skin(artus,M.slab,l,y-.5,y+.12);ledge(artus,M.under,l,y-.5,-2.2,0,false);ledge(artus,M.slab,l,y+.12,-2.2,0);skin(artus,M.rail,l,y+.12,y+1.2,-.12);skin(artus,M.dark,l,y+1.2,y+1.26,-.1);SHEETS.push({l,y,next});return l;};
+  core(tallLow,43.6,57.8);core(lowLow,43.6,57.8);core(both,57.8,75.4);core(tall,75.4,93);
+  LOW.forEach((y,i)=>{storey(tallLow,y,y+3.4,i,false);storey(lowLow,y,y+3.4,i+2,false);});storey(tallLow,43.9,47.4,7,false);
+  MID.forEach((y,i)=>storey(both,y,y+3.5,i+4,false));UP.forEach((y,i)=>storey(tall,y,y+4,i,true));
+  for(const [pts,y] of [[both,75.5],[tall,92.9]]){const l=tray(pts,2,y>80);skin(artus,M.slab,l,y-.7,y+.35,.1);ledge(artus,M.under,l,y-.7,-2.2,.1,false);flat(artus,M.deck,l.p.slice(1),y+.35);skin(artus,M.rail,l,y+.35,y+1.4,-.3);}
+  // the passage through it: ceiling of tilted mirror tiles, the bridge with its glass sides (Visual Corridor, 2022-09-18)
+  flat(artus,M.tiles,[[2.4,53.4],[14,53.2],[21.4,50.4],[19.8,28.4],[12.4,31.4],[2.4,33.2]],57.25,false);k.VOID={x0:3,x1:20,z0:33,z1:52,y:57.2};
+  {const s=lane([[1,51.4],[8,52.6],[15,52],[21,49.6]],3),n=lane([[21,40.4],[1,41.4]]);for(const l of [s,n]){bar(artus,M.slab,l,50.2,51,-5.6,0);skin(artus,M.rail,l,51,53.4,-.1);bar(artus,M.dark,l,53.4,53.5,-.15,-.05);}}
+  // rounded west base of the low slab, one storey wider, under a glass-sided terrace
+  {const b=[[-39,55],[-47,55,3],[-47.4,36,3],[-39,33]].reverse(),l=lane(b,3);skin(artus,M.suite,l,43.6,53.2,-.6);for(const y of [47,50.2,53.2])bar(artus,M.slab,l,y-.45,y+.1,-1,.1);skin(artus,M.rail,l,53.3,54.4);flat(artus,M.deck,[[-39,55],[-46.6,54.6],[-46.8,36.4],[-39,33]],53.2);}
+  // plant houses on the two roofs: three pale boxes each, louvres cut out of them like steps
+  function pent(a,b,D,y0,y1,cuts){const w=wall(a,b),v=wall([a[0]-w.n[0]*D+w.u[0]*w.L,a[1]-w.n[1]*D+w.u[1]*w.L],[a[0]-w.n[0]*D,a[1]-w.n[1]*D]);
+    const box=[a,b,...[w.L,0].map(t=>w.at(t,0,-D)).map(p=>[p[0],p[2]])],l=lane(box,1.6,true);skin(artus,M.louvre,l,y0,y1);flat(artus,M.sedum,l.p.slice(1).map((_,i)=>l.at(i,-.7)),y1-.35);skin(artus,M.louvre,dress([...l.p.map((_,i)=>l.at(i,-.7))].reverse(),true),y1-.4,y1);ledge(artus,M.louvre,l,y1,-.7,0);
+    for(const [s,back] of [[w,false],[v,true]]){for(const c of cuts){const t=(back?1-c:c)*s.L;s.bar(artus,M.gap,t-.5,t+.5,y0,y1+.02,-.2,.03,false);}
+      const e=[0,...cuts,1].map(c=>(back?1-c:c)*s.L).sort((p,q)=>p-q),rows=Math.round((y1-y0)/1.15);for(let i=1;i<e.length;i++){const L=e[i-1]+1.6,R=e[i]-1.1;for(let j=0;j<rows;j++){const y=y1-1.5-j*.62;if(y<y0+1)break;const q=L+(R-L)*(j+.4)/rows;back?s.pane(artus,M.gap,L,R-(q-L),y-.3,y,.05):s.pane(artus,M.gap,q,R,y-.3,y,.05);}}}
+    return w;}
+  pent([24.4,42.6],[73.4,21],11.6,93.2,103.3,[.33,.62]);pent([-25.5,48],[9,48],12.6,75.8,81,[.33,.67]);
+  G.shrubs([[-36,75.9,34.5],[-28,75.9,34]],{height:2,width:1.6,kind:"green",seed:8});G.shrubs([[-34,75.9,51],[8,75.9,51]],{height:1.5,width:1.4,kind:"light",seed:9});G.shrubs([[-18,81,42],[4,81,42]],{height:1.6,width:4,kind:"green",seed:10});G.shrubs([[17,93.3,34],[18.4,93.3,42]],{height:2,width:2,kind:"green",seed:11});
+  // the window-cleaning crane on each roof
+  for(const [x,y,z] of [[52,103.3,24],[-14,81,40]]){block(artus,M.hut,x-6,x+6,y+1.3,y+2,z-.5,z+.5);block(artus,M.hut,x-1.6,x+.4,y,y+3.1,z-1,z+1);}
+  k.SHEETS=SHEETS;
+};

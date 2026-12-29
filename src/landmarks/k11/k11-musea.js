@@ -163,7 +163,7 @@ window.buildK11=detail=>{
   const SW=[[-64,49.9],[-62.2,48.4],[-52.8,57.2]];bands([[-85.7,34],[-85.6,50.6,1.2],...SW],12.9,3);hedge(bands([[-83.6,48],[-83.6,50.4,1],...SW],18.9,3,{first:true}),25.5,-.4,.8,4,22);
   hedge(bands([[-79.4,46],[-79.4,49.2,1],...inset(SW,.9)],25.5,2,{first:true}),29.9,-.4,.8,4,20);bands([[-78.4,45],[-78.4,48.4,1],...inset(SW,1.8)],29.9,3,{first:true});
   {const l=lane([[-85.4,23.6],[-85.3,50.3,1.2],[-79,50.2,.05],[-79,48.8]]);skin(mall,M.dusk,l,8.4,12.9,-.6);skin(mall,M.pier,l,0,8.4,-.3);bar(mall,M.white,l,8.2,8.5,-1,.1);}
-  for(const [p,q] of [[[-79.5,-6],[-79.5,49]],[[-79.5,49],[-63,48.5]],[[-63,48.5],[-53,55.6]],[[-53,55.6],[-26,55.6]]]){const w=wall(p,q);w.pane(mall,M.dim,0,w.L,0,13.7);}
+  for(const [p,q] of [[[-79.5,-6],[-79.5,49]],[[-79.5,49],[-63,48.5]],[[-63,48.5],[-53,55.6]],[[-53,55.6],[-26,55.6]]]){const w=wall(p,q);w.pane(mall,p[1]<0?M.dim:M.pier,0,w.L,0,13.7);}
   {const w=wall([-26,55.6],[-16,55.6]);w.pane(mall,M.slot,0,w.L,0,13.7);for(let t=.1;t<w.L;t+=far?.6:.3)w.bar(mall,M.bronze,t,t+.1,0,13.7,0,.22,!far,false);}
 
   // harbour side, west stack: nine bands, then a second stack set back, dark loggias in it

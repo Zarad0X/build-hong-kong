@@ -56,7 +56,7 @@ const standing=()=>{
     if(!value?.isTexture||!value.image||pictures.has(value.source))return;
     const there=renderer.properties.get(value).__webglTexture;if(!there)return;
     let {width,height,depth=1}=value.image;
-    if(!width)[width,height]=HK_PERF.sizes.get(there)??[0,0];
+    if(!width)[width,height]=HK_PERF.sizes.get(there.now??there)??[0,0];
     pictures.set(value.source,(width||0)*(height||0)*(depth||1)*(value.format===1028?1:4)*(value.generateMipmaps?4/3:1));
   };
   scene.traverse(part=>{

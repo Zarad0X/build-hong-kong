@@ -7,42 +7,39 @@ window.KowloonHotelClose=k=>{
   const r=hk.rng(20221217),floor=(g,m,x0,x1,z0,z1,y,k=3)=>face(g,m,[[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]],[[x0/k,-z1/k],[x1/k,-z1/k],[x1/k,-z0/k],[x0/k,-z0/k]]),pick=a=>a[Math.floor(r()*a.length)],lit=(c,i,e=c,rough=.7)=>std(c,rough,0,{emissive:e,emissiveIntensity:i}),pic=(w,h,paint,i=.35,more={})=>{const map=hk.canvas(w,h,paint);return std("#fff",.6,0,{map,emissive:"#fff",emissiveMap:map,emissiveIntensity:i,...more});};
   const see=std("#2c3a3c",.05,.1,{transparent:true,opacity:.16,depthWrite:false}),steel=std("#b9bcbc",.28,.7),lampM=new T.MeshBasicMaterial({color:"#fff1d6"}),gold=new T.MeshBasicMaterial({color:"#ffcf85"}),
     // cream marble in long slabs with fine streaks along them (13.jpg, 15.jpg); black marble with white veins (13.jpg)
-    marble=pic(1024,1024,(c,w,h)=>{for(let j=0;j<4;j++)for(let i=-1;i<2;i++){const x=(i+(j%2)*.5)*w,y=j*h/4,v=r()*9;c.save();c.beginPath();c.rect(x,y,w,h/4);c.clip();c.fillStyle=`rgb(${214+v},${199+v},${174+v})`;c.fillRect(x,y,w,h/4);c.filter="blur(2px)";for(let k=0;k<13;k++){c.strokeStyle=r()>.45?"rgba(158,132,100,.13)":"rgba(246,238,220,.24)";c.lineWidth=4+r()*22;const q=y+r()*h/4;c.beginPath();c.moveTo(x,q);c.bezierCurveTo(x+w/3,q+(r()-.5)*40,x+w*2/3,q+(r()-.5)*40,x+w,q+(r()-.5)*30);c.stroke();}c.restore();c.fillStyle="#a8967a";c.fillRect(x,y,w,1.4);c.fillRect(x,y,1.4,h/4);}},.16,{roughness:.16}),
+    marble=pic(1024,1024,(c,w,h)=>{for(let j=0;j<2;j++)for(let i=0;i<2;i++){const x=i*w/2,y=j*h/2,v=r()*7;c.save();c.beginPath();c.rect(x,y,w/2,h/2);c.clip();c.fillStyle=`rgb(${216+v},${203+v},${180+v})`;c.fillRect(x,y,w/2,h/2);c.filter="blur(5px)";for(let k=0;k<16;k++){c.strokeStyle=r()>.5?"rgba(166,142,112,.10)":"rgba(248,242,228,.20)";c.lineWidth=5+r()*26;const q=y+r()*h/2,d=(r()-.5)*120;c.beginPath();c.moveTo(x,q);c.bezierCurveTo(x+w/6,q+d,x+w/3,q-d*.4,x+w/2,q+d*.6);c.stroke();}c.restore();c.fillStyle="#b3a48c";c.fillRect(x,y,w/2,1.6);c.fillRect(x,y,1.6,h/2);}},.16,{roughness:.16}),
     nero=pic(1024,512,(c,w,h)=>{c.fillStyle="#161616";c.fillRect(0,0,w,h);for(let k=0;k<230;k++){let x=r()*w,y=r()*h,a=.35+r()*.6;c.strokeStyle=`rgba(222,230,236,${.14+r()*r()*.8})`;c.lineWidth=.5+r()*r()*5;c.beginPath();c.moveTo(x,y);for(let q=0;q<9;q++){x+=Math.cos(a)*(16+r()*34);y+=Math.sin(a)*(8+r()*26);a+=(r()-.5)*1.5;c.lineTo(x,y);}c.stroke();}},.10,{roughness:.16}),
     ceil=lit("#cfc7b8",.22,"#ffe9c8"),warm=lit("#b99b74",.30,"#e0a865"),cream=lit("#bfae88",.24,"#e6c88e"),chain=pic(1024,512,(c,w,h)=>{c.fillStyle="#2c241d";c.fillRect(0,0,w,h);for(let x=0;x<w;x+=3+r()*3){const v=60+r()*85;c.fillStyle=`rgba(${v*1.12},${v*.95},${v*.76},.85)`;c.fillRect(x,0,1.2+r()*1.4,h);}for(let i=0;i<14;i++){const x=r()*w,g=c.createLinearGradient(x,0,x+70,0);g.addColorStop(0,"#0000");g.addColorStop(.5,i%2?"#0a080766":"#d9b98033");g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(x,0,70,h);}const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#ffd69a66");g.addColorStop(.35,"#0000");c.fillStyle=g;c.fillRect(0,0,w,h);},.34,{roughness:.5,metalness:.2}),
-    blackStone=clad.tile(std("#1b1a1a",.12,.05),{color:"#1b1a1a",second:"#2c2a29",share:.3,grout:"#0c0c0c",size:[1200,900],joint:3,bond:0,vary:.2,gloss:.35}),carpet=std("#2c2624",.98),soffitDark=std("#23262b",.35,.2),leather=std("#2b2320",.55),wood=std("#7b5a3c",.6),green=std("#4a7430",.8),leafy=std("#2f4b27",.7),young=std("#6d8a3c",.8),greens=[leafy,leafy,green,young],greyPot=std("#7c7b79",.7),mat=std("#463b36",.98),shutterM=clad.metal(std("#a9aba9",.5,.4),{sky:"#c4c7c6",town:"#838684",ribs:{pitch:90,width:62,depth:26,run:"across",behind:.45},matte:.6,vary:.05}),
+    blackStone=clad.tile(std("#1b1a1a",.12,.05),{color:"#1b1a1a",second:"#2c2a29",share:.3,grout:"#0c0c0c",size:[1200,900],joint:3,bond:0,vary:.2,gloss:.35}),carpet=std("#2c2624",.98),soffitDark=std("#23262b",.35,.2),leather=std("#54433a",.5,0,{emissive:"#54433a",emissiveIntensity:.12}),wood=std("#7b5a3c",.6),green=std("#4a7430",.8),leafy=std("#2f4b27",.7),young=std("#6d8a3c",.8),greens=[leafy,leafy,green,young],greyPot=std("#7c7b79",.7),mat=std("#463b36",.98),shutterM=clad.metal(std("#a9aba9",.5,.4),{sky:"#c4c7c6",town:"#838684",ribs:{pitch:90,width:62,depth:26,run:"across",behind:.45},matte:.6,vary:.05}),
     darkMirror=std("#17130f",.2,.3),hoard=std("#d9d5cd",.8),dusk=std("#4a4037",.85,0,{emissive:"#5a4632",emissiveIntensity:.25}),mull=std("#1d1f20",.45,.4),bronze=std("#6b5138",.35,.6);
   Object.assign(M,{nero,dusk,soffitDark,see,steel,marble,ceil,warm,cream,chain,blackStone,carpet,leather,wood,green,leafy,greyPot,mat,shutterM,darkMirror,hoard,mull,bronze});
 
   // ---- ★ polished surfaces of the forecourt: steel columns, stone soffit, black mirror ceiling, marble floor. One ray is followed to
   // the lamps above, the tiles below, the pale fronts across Middle Road or the dark lobby (06.jpg). k: share given back; soft: blur.
-  function polish(m,k,soft=0,edge=0){
+  function polish(m,k,soft=0,edge=0,rise=1){
     hk.shader(m,"kowloon-hotel-polish",`{
-      vec3 ce=qAtlas?qEye:cameraPosition,n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),v=normalize((hkLocal*vec4(isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):hkWorld-ce,0.)).xyz),r=reflect(v,n);
-      float c=abs(dot(n,v)),f=qK.x+qK.z*pow(1.-c,3.);vec3 back=qCourt(hkPos+n*.01,r,max(qK.y,length(fwidth(r))*4.));
-      outgoingLight=mix(outgoingLight,back,min(f,.96));}`,{qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength,qK:{value:new T.Vector3(k,soft,edge)}},`
-      uniform mat4 hkLocal;uniform vec3 qEye,qK;uniform bool qAtlas;uniform float qDay;
+      vec3 ce=qAtlas?qEye:cameraPosition,n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),v=normalize((hkLocal*vec4(isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):hkWorld-ce,0.)).xyz),r=reflect(v,n);r.y*=qK.w;
+      float c=abs(dot(n,v)),f=qK.x+qK.z*pow(1.-c,3.);vec3 back=qCourt(hkPos+n*.01,r,vec3(qK.y,length(fwidth(r)),length(fwidth(hkPos))));
+      outgoingLight=mix(outgoingLight,back,min(f,.96));}`,{qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength,qK:{value:new T.Vector4(k,soft,edge,rise)}},`
+      uniform mat4 hkLocal;uniform vec3 qEye;uniform vec4 qK;uniform bool qAtlas;uniform float qDay;
       float qH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
       float qN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(qH(i),qH(i+vec2(1.,0.)),f.x),mix(qH(i+vec2(0.,1.)),qH(i+1.),f.x),f.y);}
-      vec3 qCourt(vec3 p,vec3 r,float soft){
-        float fine=1.-smoothstep(.12,.7,soft),day=mix(.12,1.,qDay);
-        if(r.y>.002){float t=(${CY.toFixed(3)}-p.y)/r.y;vec2 h=p.xz+r.xz*t;
-          if(h.y<${EAVE.toFixed(2)}&&h.y>-6.2&&abs(h.x)<36.){vec2 g=vec2(h.x+h.y,h.x-h.y)*.7071;float glow=smoothstep(.36,.80,qN(h*1.05)*.62+qN(h*2.3+9.)*.38),scale=.5+.5*cos(g.x*17.45)*cos(g.y*17.45);
-            return mix(vec3(.17,.105,.05),vec3(1.05,.80,.50),glow)*mix(1.,.45+.95*scale,fine);}
-          if(h.y>0.&&h.y<8.5&&abs(h.x)<39.)return vec3(.13,.085,.06)*day;}
-        if(r.y<-.002){float t=-p.y/r.y;vec2 h=p.xz+r.xz*t;
-          if(h.y<${GZ.toFixed(2)}&&h.y>-6.2)return vec3(.42,.32,.22);
-          if(h.y<11.8){vec2 e=abs(fract(h*10.)-.5);return vec3(.30,.20,.155)*mix(.86,1.-.5*step(.42,max(e.x,e.y)),fine)*day;}
-          if(t*r.z<24.)return vec3(.20,.215,.23)*day;}
-        if(r.z>0.){float t=(27.6-p.z)/max(r.z,.02);vec3 h=p+r*t;float x=h.x+18.,gap=smoothstep(1.6,.9,abs(mod(x,17.)-8.5)-.2),
-            win=smoothstep(.36,.28,abs(fract(x/3.4)-.5))*smoothstep(.34,.26,abs(fract(h.y/3.5)-.5));
-          vec3 c=mix(vec3(.50,.585,.65),vec3(.66,.76,.84),smoothstep(12.,40.,h.y));c*=1.-.34*win*fine*step(h.y,38.);c=mix(c,vec3(.10,.12,.14),gap*.75);
-          return mix(c,vec3(.25,.29,.32),smoothstep(40.,90.,abs(h.x))*.7)*day;}
-        vec3 h=p+r*((-6.2-p.z)/min(r.z,-.02));float art=smoothstep(1.0,1.25,h.y)*smoothstep(3.2,2.9,h.y)*smoothstep(-4.6,-3.4,h.x)*smoothstep(15.,13.8,h.x);
-        return mix(vec3(.045,.034,.026),vec3(.62,.36,.15),art*.8);
+      vec3 qCourt(vec3 p,vec3 r,vec3 soft){   // soft: chosen blur, change of the ray and of the place from pixel to pixel
+        float day=mix(.12,1.,qDay),n1=qN(vec2((p.x+r.x*25.)*.22,p.y*.5+r.y*9.));vec3 c,h;
+        if(r.z>0.){h=p+r*((27.6-p.z)/max(r.z,.03));c=mix(vec3(.33,.425,.50),vec3(.62,.735,.83),smoothstep(8.,36.,h.y))*(.86+.22*n1);
+          c=mix(c,vec3(.13,.155,.175),smoothstep(.62,.74,qN(vec2(h.x*.13+5.,1.5)))*.7);c=mix(c,vec3(.24,.28,.31),smoothstep(30.,90.,abs(h.x))*.75)*day;}
+        else{h=p+r*((-6.2-p.z)/min(r.z,-.03));float art=smoothstep(.8,1.4,h.y)*smoothstep(3.4,2.8,h.y)*smoothstep(-5.,-3.,h.x)*smoothstep(15.4,13.,h.x);c=mix(vec3(.055,.042,.032)*(.7+.6*n1),vec3(.55,.33,.15),art*.7);}
+        if(r.y>.002){float t=(${CY.toFixed(3)}-p.y)/r.y;vec2 q=p.xz+r.xz*t,g=vec2(q.x+q.y,q.x-q.y)*.7071;float fine=(1.-smoothstep(.05,.16,t*soft.y+soft.z))*(1.-min(soft.x*1.3,1.)),glow=smoothstep(.36,.80,qN(q*1.05)*.62+qN(q*2.3+9.)*.38);
+          glow=mix(glow,.42,max(smoothstep(.3,.8,soft.x)*.9,smoothstep(.2,.9,t*soft.y)));
+          vec3 up=mix(vec3(.27,.19,.115),vec3(1.0,.80,.55),glow)*mix(1.,.5+.95*(.5+.5*cos(g.x*17.45)*cos(g.y*17.45)),fine);
+          up=mix(up,vec3(.115,.082,.062)*day,smoothstep(4.2,5.2,q.y));c=mix(c,up,smoothstep(7.2,5.5,q.y)*smoothstep(-6.8,-5.8,q.y)*smoothstep(39.,34.,abs(q.x)));}
+        else if(r.y<-.002){float t=-p.y/r.y;vec2 q=p.xz+r.xz*t,e=abs(fract(q*10.)-.5);float fine=1.-smoothstep(.012,.045,t*soft.y+soft.z+soft.x*.05);
+          vec3 tile=vec3(.27,.18,.14)*mix(.86,1.-.5*step(.42,max(e.x,e.y)),fine)*day,g=mix(vec3(.30,.235,.165),tile,smoothstep(${(GZ-.3).toFixed(2)},${(GZ+.3).toFixed(2)},q.y));
+          g=mix(g,vec3(.20,.215,.23)*day,smoothstep(9.,14.,q.y));c=mix(c,g,smoothstep(27.,13.,q.y)*smoothstep(-7.,-5.5,q.y));}
+        return c;
       }`);
   }
-  polish(M.column,.94);polish(M.soffit,.22,0,.5);polish(darkMirror,.62,0,.3);polish(marble,.10,.75,.45);polish(nero,.10,.6,.4);
+  polish(M.column,.94,0,0,.42);polish(M.soffit,.22,0,.5);polish(darkMirror,.24,0,.5);polish(marble,.09,.85,.45);polish(nero,.03,.7,.3);
 
   // ---- cross bars of the folded glass: they stand out a little and show as teeth along the edge (03.jpg)
   for(const w of facets){
@@ -72,18 +69,19 @@ window.KowloonHotelClose=k=>{
       // bulbs stand behind the glass where they happen to be: some fields glow in two places, some in three
       const own=[];for(let i=0,n=2+(r()>.45?1:0);i<n;i++)own.push([(l+(i+.2+r()*.6)/n)*LONG,(b+.2+r()*.6)*PITCH,.45+r()*.55]);
       for(let n=0;n<6;n++)for(let a=0;a<14;a++){const A=l*LONG+.05+(a+.5)*s,B=b*PITCH+.05+(n+.5)*s,x=(A+B)*q,z=(B-A)*q;
-        if(x<-35.1||x>36.2||z>EAVE-.75||z<LZ+.25||(z<GZ+.2&&z>GZ-.2)||(z<GZ&&(x<LX0+.25||x>LX1-.25))||CX.some(p=>Math.hypot(x-p,z-CZ)<CR+.18))continue;
+        if(x<-35.1||x>36.2||(x>31&&z<4.7)||z>EAVE-.75||z<LZ+.25||(z<GZ+.2&&z>GZ-.2)||(z<GZ&&(x<LX0+.25||x>LX1-.25))||CX.some(p=>Math.hypot(x-p,z-CZ)<CR+.18))continue;
         let g=0;for(const [u,v,k] of own)g+=k*Math.exp(-((A-u)**2+(B-v)**2)/.26);spots.push([x,z,Math.min(1,g)]);}}
     // cast glass seen from below: four facets of different tone, soft bent highlights along them, a thin dark edge
-    const cast=hk.canvas(512,256,(c,w,h)=>{[["#8b7650","#d8c191"],["#c9b283","#fff3d2"],["#75633f","#bda577"],["#e0cb9b","#a68f62"]].forEach(([p,q_],i)=>{const x=i*w/4,g=c.createLinearGradient(x,h,x+w/4,0);g.addColorStop(0,p);g.addColorStop(1,q_);c.fillStyle=g;c.fillRect(x,0,w/4+1,h);c.save();c.beginPath();c.rect(x,0,w/4,h);c.clip();c.filter="blur(3px)";
-      for(let j=0;j<9;j++){const y=r()*h;c.strokeStyle=r()>.42?"#fffaf0":"#4a3a20";c.globalAlpha=.16+.34*r();c.lineWidth=3+r()*13;c.beginPath();c.moveTo(x-6,y);c.quadraticCurveTo(x+w/8,y+40+r()*30,x+w/4+6,y+(r()-.5)*24);c.stroke();}c.restore();});c.filter="none";c.globalAlpha=1;c.fillStyle="#2a2012";c.fillRect(0,h-9,w,9);});
+    const cast=hk.canvas(512,256,(c,w,h)=>{[["#7d7262","#d9cdb4"],["#bbae93","#fffaf0"],["#665b4a","#b1a58c"],["#d4c8ad","#988c73"]].forEach(([p,q_],i)=>{const x=i*w/4,g=c.createLinearGradient(x,h,x+w/4,0);g.addColorStop(0,p);g.addColorStop(1,q_);c.fillStyle=g;c.fillRect(x,0,w/4+1,h);c.save();c.beginPath();c.rect(x,0,w/4,h);c.clip();c.filter="blur(3px)";
+      for(let j=0;j<9;j++){const y=r()*h;c.strokeStyle=r()>.42?"#fffaf0":"#4a3a20";c.globalAlpha=.16+.34*r();c.lineWidth=3+r()*13;c.beginPath();c.moveTo(x-6,y);c.quadraticCurveTo(x+w/8,y+40+r()*30,x+w/4+6,y+(r()-.5)*24);c.stroke();}c.filter="blur(1px)";c.globalAlpha=.8;c.fillStyle="#fffdf6";for(let j=0;j<9;j++){c.beginPath();c.ellipse(x+r()*w/4,r()*h,2+r()*7,1.5+r()*2.5,r()*3,0,7);c.fill();}c.restore();});c.filter="none";c.globalAlpha=.55;c.fillStyle="#2a2012";c.fillRect(0,h-6,w,6);});
     const im=new T.InstancedMesh(pyr,new T.MeshBasicMaterial({map:cast}),spots.length);
-    spots.forEach(([x,z,g],i)=>{o.position.set(x,CY-.05,z);o.updateMatrix();im.setMatrixAt(i,o.matrix);const v=.34+.16*r()+1.15*g;im.setColorAt(i,c.setRGB(v,v*(.80+.13*g),v*(.54+.30*g)));});im.name="kowloon-hotel_prisms";court.add(im);}
+    spots.forEach(([x,z,g],i)=>{o.position.set(x,CY-.05,z);o.rotation.set((r()-.5)*.14,0,(r()-.5)*.14);o.updateMatrix();im.setMatrixAt(i,o.matrix);const v=.26+.24*r()*r()+1.45*g*g+.35*g;im.setColorAt(i,c.setRGB(v,v*(.85+.09*g),v*(.64+.22*g)));});im.name="kowloon-hotel_prisms";court.add(im);}
+  block(court,mull,-35.4,31.1,CY-.13,CY+.02,EAVE-.74,EAVE-.67);
   // rings at the foot and head of the columns
-  for(const x of CX){const g=new T.CylinderGeometry(CR+.05,CR+.09,.22,36),m=new T.Mesh(g,marble);m.position.set(x,.13,CZ);m.name="kowloon-hotel_foot";m.receiveShadow=true;court.add(m);const h=new T.Mesh(new T.CylinderGeometry(CR+.03,CR+.03,.10,36,1,true),mull);h.position.set(x,CY-.06,CZ);h.name="kowloon-hotel_head";court.add(h);}
+  const foot=std("#c4b59c",.3);M.foot=foot;for(const x of CX){const g=new T.CylinderGeometry(CR+.05,CR+.09,.22,36),m=new T.Mesh(g,foot);m.position.set(x,.13,CZ);m.name="kowloon-hotel_foot";m.receiveShadow=true;court.add(m);const h=new T.Mesh(new T.CylinderGeometry(CR+.03,CR+.03,.10,36,1,true),mull);h.position.set(x,CY-.06,CZ);h.name="kowloon-hotel_head";court.add(h);}
   // glass wall of the lobby: tall sheets edge to edge, two pairs of sliding doors with dark mats
   const G=wall([-35.5,GZ],[36.6,GZ]),doors=[[33.2,36.4],[47.2,50.4]];
-  G.pane(court,see,7.5,G.L-10.6,.06,CY);G.pane(court,blackStone,0,7.5,0,CY);G.pane(court,blackStone,G.L-10.6,G.L,0,CY);
+  G.pane(court,see,7.5,G.L-10.6,.06,CY);G.pane(court,blackStone,0,7.5,0,CY);G.pane(court,blackStone,G.L-10.6,66.65,0,CY);wall([31.15,GZ],[31.15,4.64]).pane(court,blackStone,0,2.74,0,CY);wall([31.15,4.64],[36.6,4.64]).pane(court,blackStone,0,5.45,0,CY);
   for(let t=7.5;t<=G.L-10.5;t+=1.5)G.bar(court,steel,t-.005,t+.005,.05,CY,0,.012,true,false);G.bar(court,steel,7.5,G.L-10.6,.02,.12,-.03,.04,false);G.bar(court,mull,7.5,G.L-10.6,CY-.12,CY,-.03,.04,false);
   for(const [a,b] of doors){G.bar(court,mull,a-.02,b+.02,2.5,2.57,-.03,.04);for(const t of [a,(a+b)/2,b])G.bar(court,steel,t-.012,t+.012,.05,2.5,-.012,.02,true,false);for(const t of [(a+b)/2-.18,(a+b)/2+.18])rod(court,steel,G.at(t,.85,.12),G.at(t,1.55,.12),.014,.014,8);
     const p=[G.at(a,.06,.05),G.at(b,.06,.05),G.at(b,.06,1.9),G.at(a,.06,1.9)];face(court,mat,p.reverse());face(court,mat,[G.at(a,.06,-.1),G.at(a,.06,-1.7),G.at(b,.06,-1.7),G.at(b,.06,-.1)].reverse());}
@@ -95,8 +93,8 @@ window.KowloonHotelClose=k=>{
     for(const [w,L] of [[west,west.L],[east,east.L]]){const v=w;v.pane(court,chain,0,L,0,CY,0,cu);}
     // behind the desk: a dark recess with sheets of painted glass, washes of orange and yellow on pale grey. It hangs there in 2018
     // (13.jpg) and through the doors in December 2022 (06.jpg); the painting is our own, only its colours are theirs.
-    const wash=pic(2048,400,(c,w,h)=>{const n=8,W0=w/n,box=(x,y,a,b,q,o=1)=>{c.globalAlpha=o;c.fillStyle=q;c.fillRect(x,y,a,b);c.globalAlpha=1;},soft=(x,cols,k,y0,y1)=>{c.filter="blur(3px)";for(let i=0;i<k;i++){const a=20+r()*120,b=18+r()*90;box(x+r()*(W0-a*.6),y0+r()*(y1-y0),a,b,pick(cols),.28+.5*r());}c.filter="none";};
-        c.fillStyle="#cfd3c4";c.fillRect(0,0,w,h);
+    const wash=pic(2048,400,(c,w,h)=>{const n=8,W0=w/n,box=(x,y,a,b,q,o=1)=>{c.globalAlpha=o;c.fillStyle=q;c.fillRect(x,y,a,b);c.globalAlpha=1;},soft=(x,cols,k,y0,y1)=>{c.filter="blur(5px)";for(let i=0;i<k;i++){const a=20+r()*120,b=18+r()*90;box(x+r()*(W0-a*.6),y0+r()*(y1-y0),a,b,pick(cols),.28+.5*r());}c.filter="none";};
+        c.fillStyle="#a9b3a8";c.fillRect(0,0,w,h);
         for(let i=0;i<n;i++){const x=i*W0;c.save();c.beginPath();c.rect(x,0,W0,h);c.clip();
           if(i===0||i===6){soft(x,["#e3c58a","#e8b765","#d9d6bd"],9,h*.25,h*.7);}
           else if(i===1||i===5){box(x,0,W0,h,"#20272c");for(let k=0;k<26;k++)box(x+r()*W0,r()*h,3+r()*16,20+r()*120,pick(["#5f7480","#8b6b3c","#39444b"]),.5);}
@@ -106,7 +104,7 @@ window.KowloonHotelClose=k=>{
           else{box(x,0,W0,h,"#dc9a5c",.7);soft(x,["#d9622f","#c94426","#e8a040","#e6dfc8"],16,0,h*.95);}
           c.restore();box(x-1.5,0,3,h,"#24282a");}
         for(let i=0;i<700;i++)box(r()*w,r()*h,2,3+r()*30,r()>.5?"#ffffff":"#000000",.05);
-        for(let i=0;i<n;i++){if(i===1||i===5)continue;const x=w*(i+.5)/n,q=c.createRadialGradient(x,0,3,x,24,105);q.addColorStop(0,"#fffbe8d0");q.addColorStop(1,"#fff6dc00");c.fillStyle=q;c.fillRect(x-110,0,220,150);}},.42),
+        for(let i=0;i<n;i++){if(i===1||i===5)continue;const x=w*(i+.5)/n,q=c.createRadialGradient(x,0,3,x,24,105);q.addColorStop(0,"#fffbe8d0");q.addColorStop(1,"#fff6dc00");c.fillStyle=q;c.fillRect(x-110,0,220,150);}},.30),
       inner=std("#1b1a19",.6,0,{emissive:"#3a3026",emissiveIntensity:.25}),[n0,n1]=NICHE,shade=lit("#b4561b",.45,"#ff7a24");Object.assign(M,{wash,inner,shade});
     back.pane(court,inner,n0,n1,0,CY,.02);plate(court,back,n0+.6,n1-.6,1.15,3.05,.12,wash);back.bar(court,inner,n0,n1,3.25,CY,0,2.4,true);for(let t=n0+.8;t<n1;t+=1.35)rod(court,lampM,back.at(t,3.24,1.5),back.at(t,3.22,1.5),.07,.07,12);
     for(const t of [n0,n1])back.bar(court,inner,t-.15,t+.15,0,CY,0,2.4,true,false);
@@ -123,11 +121,11 @@ window.KowloonHotelClose=k=>{
     {const oak=lit("#b98a55",.12,"#c98f50"),show=pic(512,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#f4f1e6");g.addColorStop(1,"#d5e2e4");c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle="#20262a";c.lineWidth=7;for(const l of [[0,90,170,90],[170,90,256,220],[256,220,342,90],[342,90,512,90],[256,220,256,256],[120,0,170,90],[392,0,342,90]]){c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke();}},.55);Object.assign(M,{oak,show});
       for(const [x,z,L] of [[14.6,-1.9,2.3],[18.3,-3.1,2.3],[17.6,-.3,1.9]]){block(court,leather,x,x+L,.1,.44,z-.45,z+.45);block(court,leather,x,x+L,.44,.86,z+.27,z+.45);for(const e of [x,x+L-.18])block(court,leather,e,e+.18,.44,.66,z-.45,z+.27);for(let i=1;i<3;i++)block(court,mull,x+L*i/3-.008,x+L*i/3+.008,.44,.452,z-.44,z+.26);
         const t=new T.Mesh(new T.CylinderGeometry(.38,.38,.04,24),oak);t.position.set(x+L/2,.48,z-1);t.name="kowloon-hotel_table";t.castShadow=true;court.add(t);rod(court,mull,[x+L/2,.06,z-1],[x+L/2,.47,z-1],.04,.04,10);}
-      const X=21.6,Z=.05;block(court,nero,X,X+.6,.05,1.08,Z-2.3,Z+1.6);block(court,oak,X-.06,X+.7,1.08,1.13,Z-2.35,Z+1.62);block(court,gold,X-.02,X-.005,.98,1.02,Z-2.2,Z+1.5);
+      const X=23.2,Z=.05;block(court,nero,X,X+.6,.05,1.08,Z-2.3,Z+1.6);block(court,oak,X-.06,X+.7,1.08,1.13,Z-2.35,Z+1.62);block(court,gold,X-.02,X-.005,.98,1.02,Z-2.2,Z+1.5);
       for(let i=0;i<4;i++){const y=.18+i*.2,h=Math.sqrt(Math.max(0,1.62-(1.32-y)**2))*.98;block(court,oak,X-.035,X-.012,y,y+.09,Z-.3-h,Z-.3+h);}
       const ring=new T.Mesh(new T.TorusGeometry(1.33,.075,8,56),oak);ring.scale.z=1.6;ring.rotation.y=Math.PI/2;ring.position.set(X-.05,1.42,Z-.3);ring.name="kowloon-hotel_ring";ring.castShadow=true;court.add(ring);
-      block(court,inner,24.62,24.8,.05,CY-.3,-2.7,1.6,"");face(court,show,[[24.6,1.3,1.4],[24.6,1.3,-2.5],[24.6,2.9,-2.5],[24.6,2.9,1.4]].reverse(),[[1,1],[0,1],[0,0],[1,0]]);
-      for(let i=0;i<5;i++){rod(court,steel,[24.2,1.0,-2.2+i*.75],[24.2,1.32,-2.2+i*.75],.07,.06,10);}block(court,inner,24,24.5,.05,1,-2.6,1.5);
+      block(court,inner,25.42,25.6,.05,CY-.3,-2.7,1.6,"");face(court,show,[[25.4,1.3,1.4],[25.4,1.3,-2.5],[25.4,2.9,-2.5],[25.4,2.9,1.4]].reverse(),[[1,1],[0,1],[0,0],[1,0]]);
+      for(let i=0;i<5;i++){rod(court,steel,[25.1,1.0,-2.2+i*.75],[25.1,1.32,-2.2+i*.75],.07,.06,10);}block(court,inner,24.85,25.35,.05,1,-2.6,1.5);
       // a board on a stand by the doors, picture our own (07.jpg)
       rod(court,post,[-20.6,.06,.6],[-20.6,.8,.6],.025,.025,10);rod(court,post,[-20.6,.06,.6],[-20.6,.08,.6],.2,.2,18);const w=wall([-21,.62],[-20.2,.62]);w.bar(court,hoard,0,.8,.75,1.85,-.02,.02);poster(court,w,"tea",.04,.76,.8,1.8,.045);}
     // seats and low tables to the west, pots with shrubs
@@ -136,7 +134,7 @@ window.KowloonHotelClose=k=>{
     const leaf=(g,[x,y,z,t],l)=>{const u=t+(r()-.5)*1.6,d=(r()-.6)*l*.9,cx=Math.cos(u),cz=Math.sin(u),e=l*.17,p=(k,q,dy)=>[x+cx*l*k-cz*e*q,y+d*k+dy,z+cz*l*k+cx*e*q];face(g,pick(greens),[p(0,0,0),p(.45,1,.012),p(1,0,0),p(.45,-1,.012)]);};k.leaf=leaf;
     const shrub=(x,z,h=1.05)=>{const s=.28;for(const [y0,y1,a,b] of [[.05,h,s*.72,s]])face(court,greyPot,[[x-a,y0,z+a],[x+a,y0,z+a],[x+b,y1,z+b],[x-b,y1,z+b]]),face(court,greyPot,[[x+a,y0,z-a],[x-a,y0,z-a],[x-b,y1,z-b],[x+b,y1,z-b]]),face(court,greyPot,[[x+a,y0,z+a],[x+a,y0,z-a],[x+b,y1,z-b],[x+b,y1,z+b]]),face(court,greyPot,[[x-a,y0,z-a],[x-a,y0,z+a],[x-b,y1,z+b],[x-b,y1,z-b]]);
       for(let i=0;i<9;i++){const t=r()*6.3,l=.25+r()*.2;rod(court,bronze,[x,h-.05,z],[x+l*Math.cos(t),h+.3+r()*.45,z+l*Math.sin(t)],.012,.007,4);}
-      for(let i=0;i<620;i++)leaf(court,(()=>{const t=r()*6.3,f=Math.acos(1-1.75*r()),R=.62*(.45+.55*Math.sqrt(r()))*(.86+.2*Math.sin(t*3+x)),dy=Math.cos(f);return [x+R*Math.sin(f)*Math.cos(t),h+.36+R*.95*dy,z+R*Math.sin(f)*Math.sin(t),t];})(),.10+r()*.07);};
+      for(let i=0;i<820;i++)leaf(court,(()=>{const t=r()*6.3,f=Math.acos(1-1.75*r()),R=.62*(.45+.55*Math.sqrt(r()))*(.86+.2*Math.sin(t*3+x)),dy=Math.cos(f);return [x+R*Math.sin(f)*Math.cos(t),h+.36+R*.95*dy,z+R*Math.sin(f)*Math.sin(t),t];})(),.12+r()*.09);};
     for(const x of [-3.4,2,10.6,16.1])shrub(x,GZ+.62);shrub(12.6,-4.6);shrub(-13,1.1);}
   leafy.side=green.side=young.side=T.DoubleSide;M.young=young;
   // bollards with a red cap along the forecourt (06.jpg), downlights under the stone skirt, planter leaves
@@ -152,9 +150,9 @@ window.KowloonHotelClose=k=>{
 
   // ---- ★ Nathan Road: the way into the arcade (08.jpg, 26 October 2022). t runs north from z = 9.
   const A0=4.5,A1=11.1,AH=3.18,AX=27.5,z_=t=>9-t;
-  const S0=A1+.42,S1=14.45;
+  const jamb=std("#96918a",.35,.15);M.jamb=jamb;const S0=A1+.42,S1=14.45;
   front(shops,EW,blackStone,0,EW.L,0,CEIL,[[A0,A1,0,AH],[S0,S1,.12,3.05]]);
-  for(const [a,b] of [[A0-.09,A0-.002],[A1+.002,A1+.09]])EW.bar(shops,steel,a,b,0,AH-.02,-.2,.08);
+  for(const [a,b] of [[A0-.09,A0-.002],[A1+.002,A1+.09]])EW.bar(shops,jamb,a,b,0,AH-.02,-.2,.08);
   // flat white bricks with deep dark joints (08.jpg; 03.jpg shows them running on to the corner)
   const brick=std("#ffffff",.45,0,{map:hk.canvas(512,512,(c,w,h)=>{c.fillStyle="#2f2d2b";c.fillRect(0,0,w,h);const n=12,B=h/n;for(let j=0;j<n;j++)for(let i=-1;i<3;i++){const x=(i+(j%2)*.5)*w/3+4,y=j*B,v=r()*16,g=c.createLinearGradient(0,y,0,y+B);g.addColorStop(0,`rgb(${226+v},${223+v},${216+v})`);g.addColorStop(1,`rgb(${196+v},${192+v},${184+v})`);c.fillStyle=g;c.fillRect(x,y+4,w/3-7,B-11);}})});M.brick=brick;brick.map.wrapS=brick.map.wrapT=T.RepeatWrapping;
   EW.bar(shops,mull,.5,A0-.32,0,3.5,0,.05);EW.pane(shops,brick,.52,A0-.34,.05,3.46,.075,(t,y)=>[t/1.2,y/1.26]);
@@ -162,11 +160,11 @@ window.KowloonHotelClose=k=>{
     EW.pane(shops,see,S0,S1,y0,H,-.02);for(const t of [S0,(S0+S1)/2,S1])EW.bar(shops,steel,t-.02,t+.02,y0,H-.01,-.05,.03,true,false);for(const y of [1.15,1.95])block(shops,M.white,X0+.02,X0+.42,y,y+.03,z1+.1,z0-.1);
     for(let i=0;i<4;i++)rod(shops,lampM,[38.6,H-.01,z0-.4-i*.7],[38.6,H-.03,z0-.4-i*.7],.07,.07,12);k.rack=()=>k.rail([X0+.75,z0-.25],[X0+.75,z1+.25],1.72);}
   wall([36.6,GZ],[36.6,9]).pane(shops,blackStone,0,7.1,0,CEIL);{const s=wall([36.6,9],[39.6,9]);s.pane(shops,blackStone,0,3,0,CEIL);s.pane(shops,shutterM,.3,2.7,.05,3,.04);}
-  {const plan=window.HK_PROPS.escalator.plan({rise:4.4,step:.8,flights:2,gap:.02}),zs=z_(A0),zn=z_(A1),south_=wall([39.6,zs],[AX,zs]),north_=wall([AX,zn],[39.6,zn]),end=wall([AX,zs],[AX,zn]);
-    floor(shops,marble,AX,41.9,zn,zs,.05);flat(shops,mat,[[40,zs+.3],[41.8,zs+.3],[41.8,zn-.3],[40,zn-.3]],.10);
-    south_.pane(shops,ceil,0,south_.L,0,8.2);for(let t=.15;t<8.4;t+=1.62){south_.bar(shops,steel,t-.03,t+.03,.05,AH-.03,0,.16,true,false);if(t<6.7)south_.pane(shops,see,t+.03,t+1.59,.12,AH-.05,.12);}south_.bar(shops,mull,.1,8.4,.05,.14,0,.17);end.pane(shops,warm,0,end.L,0,8.2);north_.pane(shops,cream,0,north_.L,0,8.2);
+  {const plan=window.HK_PROPS.escalator.plan({rise:4.4,step:.8,flights:2,gap:.02}),zs=z_(A0),zn=z_(A1),south_=wall([39.6,zs],[AX,zs]),north_=wall([AX,zn],[39.6,zn]),end=wall([AX,1.02],[AX,zn]);
+    floor(shops,marble,31.15,41.9,zn,zs,.05);floor(shops,marble,AX,31.15,zn,1.02,.05);flat(shops,mat,[[40,zs+.3],[41.8,zs+.3],[41.8,zn-.3],[40,zn-.3]],.10);
+    south_.pane(shops,ceil,0,8.42,0,AH);for(let t=.15;t<8.4;t+=1.62){south_.bar(shops,jamb,t-.03,t+.03,.05,AH-.03,0,.16,true,false);if(t<6.7)south_.pane(shops,see,t+.03,t+1.59,.12,AH-.05,.12);}south_.bar(shops,mull,.1,8.4,.05,.14,0,.17);end.pane(shops,warm,0,end.L,0,8.2);north_.pane(shops,cream,0,north_.L,0,8.2);
     // low ceiling over the entrance with a stepped tray, open above the flights going up
-    flat(shops,ceil,[[35.4,zs],[39.6,zs],[39.6,zn],[35.4,zn]],AH-.012,false);flat(shops,ceil,[[AX,zs],[35.4,zs],[35.4,1.1],[AX,1.1]],AH-.012,false);wall([35.4,1.1],[35.4,zn]).pane(shops,cream,0,1.1-zn,AH,8.2);wall([AX,1.1],[35.4,1.1]).pane(shops,cream,0,35.4-AX,AH,8.2);flat(shops,ceil,[[AX,1.1],[35.4,1.1],[35.4,zn],[AX,zn]],8.2,false);
+    flat(shops,ceil,[[35.4,zs],[39.6,zs],[39.6,zn],[35.4,zn]],AH-.012,false);flat(shops,ceil,[[31.15,zs],[35.4,zs],[35.4,1.1],[31.15,1.1]],AH-.012,false);wall([35.4,1.1],[35.4,zn]).pane(shops,cream,0,1.1-zn,AH,8.2);wall([AX,1.1],[35.4,1.1]).pane(shops,cream,0,35.4-AX,AH,8.2);flat(shops,ceil,[[AX,1.1],[35.4,1.1],[35.4,zn],[AX,zn]],8.2,false);
     for(const [x,z] of [[38.6,3.4],[38.6,.8],[38.6,-1.2],[36.4,2.6],[36.4,0]])rod(shops,lampM,[x,AH-.03,z],[x,AH-.05,z],.09,.09,12);
     // dark end wall of the landing going down, with an original picture for the restaurant below
     {const w=wall([31.2,zs-.05],[31.2,1.02]),rib=std("#ffffff",.7,0,{map:hk.canvas(64,512,(c,W,h)=>{c.fillStyle="#474240";c.fillRect(0,0,W,h);for(let y=0;y<h;y+=16){c.fillStyle="#2c2827";c.fillRect(0,y,W,3);c.fillStyle="#5d5753";c.fillRect(0,y+3,W,2);}})});M.rib=rib;plate(shops,w,0,w.L,.05,AH-.02,0,rib);flat(shops,dusk,[[31.2,1.02],[37.9,1.02],[37.9,zs-.35],[31.2,zs-.35]],.09);

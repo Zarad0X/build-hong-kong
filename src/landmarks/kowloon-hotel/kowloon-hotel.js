@@ -161,9 +161,9 @@ window.buildKowloonHotel=detail=>{
     const cells=(w,h,x0,y0,L,H,paint)=>{const map=hk.canvas(w,h,paint);map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(1/L,1/H);map.offset.set(-x0/L,-y0/H);return std("#ffffff",.75,0,{map});};
     const dirt=(c,r,w,h,n)=>{for(let i=0;i<n;i++){const x=r()*w,y=r()*h,l=h*(.08+.34*r()),g=c.createLinearGradient(0,y,0,y+l);g.addColorStop(0,`rgba(46,42,32,${.10+.32*r()})`);g.addColorStop(1,"rgba(46,42,32,0)");c.fillStyle=g;c.fillRect(x,y,1+r()*r()*26,l);}};
     M.screen=cells(1024,1024,0,4.92,4.38,4.3,(c,w,h)=>{const r=hk.rng(1701);c.fillStyle="#a7a798";c.fillRect(0,0,w,h);const X=w/8,Y=h/6;
-      for(let i=0;i<8;i++)for(let j=0;j<6;j++){const x=i*X,y=j*Y,v=(r()-.5)*34;c.fillStyle=`rgb(${165+v},${166+v},${150+v})`;c.fillRect(x+7,y+7,X-14,Y-14);c.fillStyle="#6f6f62";c.fillRect(x+7,y+7,X-14,9);c.fillStyle="#d3d2c4";c.fillRect(x+7,y+Y*.62,X-14,12);c.fillStyle="#7d7c6e";c.fillRect(x+7,y+Y*.62+12,X-14,8);c.fillStyle="#cfcec0";c.fillRect(x,y,7,Y);c.fillRect(x,y,X,6);c.fillStyle="#6a695d";c.fillRect(x+7,y+6,5,Y-6);}dirt(c,r,w,h,170);});
-    M.louvre=cells(2048,640,0,5.3,12.06,3.65,(c,w,h)=>{const r=hk.rng(1702);c.fillStyle="#6c6967";c.fillRect(0,0,w,h);for(let i=0;i<24;i++)for(let j=0;j<3;j++){const x=i*w/24,y=j*h/3,v=(r()-.5)*36;c.fillStyle=`rgb(${128+v},${124+v},${122+v})`;c.fillRect(x+3,y+3,w/24-6,h/3-6);}
-      for(let y=0;y<h;y+=13){c.fillStyle="#2f2d2d";c.fillRect(0,y,w,5);c.fillStyle="#b3aeab66";c.fillRect(0,y+5,w,2);}for(let i=0;i<24;i++){c.fillStyle="#8f8b88";c.fillRect(i*w/24,0,5,h);}dirt(c,r,w,h,260);});
+      for(let i=0;i<8;i++)for(let j=0;j<6;j++){const x=i*X,y=j*Y,v=(r()-.5)*34;c.fillStyle=`rgb(${143+v},${142+v},${124+v})`;c.fillRect(x+7,y+7,X-14,Y-14);c.fillStyle="#6f6f62";c.fillRect(x+7,y+7,X-14,9);c.fillStyle="#bdbba9";c.fillRect(x+7,y+Y*.62,X-14,12);c.fillStyle="#7d7c6e";c.fillRect(x+7,y+Y*.62+12,X-14,8);c.fillStyle="#b9b7a6";c.fillRect(x,y,7,Y);c.fillRect(x,y,X,6);c.fillStyle="#6a695d";c.fillRect(x+7,y+6,5,Y-6);}dirt(c,r,w,h,170);});
+    M.louvre=cells(2048,640,0,5.3,12.06,3.65,(c,w,h)=>{const r=hk.rng(1702);c.fillStyle="#6c6967";c.fillRect(0,0,w,h);for(let i=0;i<24;i++)for(let j=0;j<3;j++){const x=i*w/24,y=j*h/3,v=(r()-.5)*36;c.fillStyle=`rgb(${140+v},${122+v},${116+v})`;c.fillRect(x+3,y+3,w/24-6,h/3-6);}
+      for(let y=0;y<h;y+=13){c.fillStyle="#352c2a";c.fillRect(0,y,w,5);c.fillStyle="#bdaea866";c.fillRect(0,y+5,w,2);}for(let i=0;i<24;i++){c.fillStyle="#988c86";c.fillRect(i*w/24,0,5,h);}dirt(c,r,w,h,260);});
   }
   // ---- ★ advertising panels and the interlaced band, drawn on one sheet. Our own pictures after 01.jpg, 02.jpg; no telephone numbers.
   const hei='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',kai='"Kaiti TC","STKaiti","DFKai-SB","Noto Serif TC",serif',serif='"Didot","Bodoni 72","Playfair Display","Times New Roman",serif',script='"Snell Roundhand","Apple Chancery","Segoe Script","URW Chancery L",cursive',latin='"Helvetica Neue","Avenir Next",Arial,sans-serif';
@@ -210,7 +210,7 @@ window.buildKowloonHotel=detail=>{
   // ★ the skirt of stone under the folds, cut by a plane that slants down and inwards
   for(let i=0;i+1<south.length;i++){const [a,b]=[south[i],south[i+1]],w=wall(a,b),A=DROP(a[1]),B=DROP(b[1]);
     face(podium,M.skirt,[w.at(0,A),w.at(w.L,B),w.at(w.L,Y0),w.at(0,Y0)]);
-    face(podium,M.soffit,[[a[0],DROP(EAVE),EAVE],[b[0],DROP(EAVE),EAVE],[b[0],B,b[1]],[a[0],A,a[1]]],[[a[0],EAVE],[b[0],EAVE],[b[0],b[1]],[a[0],a[1]]]);
+    if(a[0]<36.6&&b[0]>-35.5)face(podium,M.soffit,[[a[0],DROP(EAVE),EAVE],[b[0],DROP(EAVE),EAVE],[b[0],B,b[1]],[a[0],A,a[1]]],[[a[0],EAVE],[b[0],EAVE],[b[0],b[1]],[a[0],a[1]]]);
     w.bar(tower,M.line,0,w.L,Y0-.05,Y0+.05,-.05,.05,false);}
   // ★ stone ends with the V of glass in the middle
   for(const s of [1,-1]){

@@ -18,7 +18,7 @@ window.K11Close=k=>{
   {const L=[];for(let i=0;i<90;i++){const a=i*2.4,r=.1+.75*Math.sqrt(i/90);L.push([40.9+Math.cos(a)*r,6.02-r*.9+rnd()*.35+.25,-20+Math.sin(a)*r,.028,.55,.028]);}M.rod=std("#c98a9c",.25,.1,{emissive:"#ff9fbb",emissiveIntensity:.25});many(mall,drum,M.rod,L,"k11_chandelier");block(mall,M.dark,40.6,41.2,6.45,6.55,-20.3,-19.7);block(mall,M.dark,40.88,40.92,6.5,8.1,-20.02,-19.98);}
 
   // ---- the sign boxes: glass on rods with small steel studs, one storey line behind
-  {const L=[],R=[];for(const [pts,y0,y1] of [[[[24.9,-21],[24.6,-23.8],[23.4,-25.2],[9.6,-29.9],[8.4,-24]],15.4,25],[[[-58,-16],[-59.3,-20.9],[-71,-13.9],[-68,-9]],15.4,23.9],[[[-3.3,52],[-3.6,56.4],[7,57.6],[8.6,54]],15.2,23.4],[[[55.6,42],[56.2,46.8],[74.3,37.2],[74,33]],15.6,23.8]]){const l=lane(pts,1.5);
+  {const L=[],R=[];for(const [pts,y0,y1] of [[[[24.9,-21],[24.6,-23.8],[23.4,-25.2],[9.6,-29.9],[8.4,-24]],15.4,25],[[[-60,-15],[-61.1,-19.7],[-75.6,-10.4],[-73.6,-6.5]],15,22.2],[[[-3.3,52],[-3.6,56.4],[7,57.6],[8.6,54]],15.2,23.4],[[[55.6,42],[56.2,46.8],[74.3,37.2],[74,33]],15.6,23.8]]){const l=lane(pts,1.5);
       for(let t=.6;t<l.len;t+=1.45){const [x,z,a,b]=along(l,t);for(let y=y0+.5;y<y1;y+=.95)L.push([x+a*.05,y,z+b*.05,.045,.045,.045]);R.push([x+a*.03,(y0+y1)/2,z+b*.03,.014,y1-y0,.014]);}}
     many(mall,new T.IcosahedronGeometry(1,0),M.steel??=std("#c9cbca",.3,.7),L,"k11_glass_studs");many(mall,unit,M.steel,R,"k11_glass_rods");}
   // ---- gates: frames round the doors, handles, a rail of light over each arch
@@ -51,7 +51,7 @@ window.K11Close=k=>{
     const R=[],G=[];for(let i=0;i<5;i++)for(let j=0;j<3;j++){const x=68.6+i*1.95,z=-7.2+j*2.7;R.push([x,43.92,z,1,.62,2.2]);for(let n=0;n<9;n++)G.push([x+(rnd()-.5)*.7,44.2+rnd()*.1,z-1+n*.25,.19,.22+rnd()*.15,.19,0,rnd()*3,0,["#6f8f3f","#93a94f","#4f6e35"][(i+j+n)%3]]);}many(roof,unit,M.white,R,"k11_crop_boxes");many(roof,new T.IcosahedronGeometry(1,0),std("#ffffff",1),G,"k11_crops");}
 
   // ---- terraces of the flats and the sky deck: low chairs and tables
-  {const L=[];for(const {l,y} of k.SHEETS)for(let t=3;t<l.len;t+=5.4){if(rnd()<.55)continue;const [x,z,a,b]=along(l,t),q=Math.atan2(a,b);L.push([x-a*.95,y+.34,z-b*.95,.62,.4,.6,0,q,0]);}for(const z of [12.8,15.9,18.9,22,25.2])for(const [u,v] of [[-.9,0],[.9,0],[0,.9]])L.push([-82.4+u,33.72,z+v,.55,.6,.55]);many(artus,unit,std("#9f968a",.9),L,"k11_seats");}
+  {const L=[];for(const {l,y} of k.SHEETS)for(let t=3;t<l.len;t+=5.4){if(rnd()<.55)continue;const [x,z,a,b]=along(l,t),q=Math.atan2(a,b);L.push([x-a*.95,y+.34,z-b*.95,.62,.4,.6,0,q,0]);}for(const z of [12.8,15.9,18.9,22,25.2])for(const [u,v] of [[-.9,0],[.9,0],[0,.9]])L.push([-82.6+u,35.92,z+v,.55,.6,.55]);many(artus,unit,std("#9f968a",.9),L,"k11_seats");}
 
   // The single viewer has no street of its own: the pavement runs on a few metres and fades.
   if(k.studio){const g=k.group("forecourt"),r=P.roadside({hk,group:g,seed:"k11"}),o=[[77,-57],[77.4,-26],[86,-17],[86,31],[75,36],[53,46],[27,55],[-14,58],[-52,58],[-82,50],[-86,25],[-85,10],[-81,-8],[-71,-26],[-60,-26],[-33,-30],[-6,-38],[10,-50],[32,-50],[38,-53],[55,-58]];

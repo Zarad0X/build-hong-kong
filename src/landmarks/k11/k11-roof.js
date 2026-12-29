@@ -57,21 +57,29 @@ window.K11Roof=k=>{
     if(!far){const L=16,q=.78;for(let k=0;k<L;k++){const a=k/L*6.2832;box(M.dark,1.6+Math.cos(a)*q,Math.sin(a)*q,.018,.018,38.1,42.3);}for(const y of [38.3,39.3,40.3,41.3,42.2]){const h=new T.Mesh(new T.TorusGeometry(q,.03,5,20).rotateX(Math.PI/2),M.dark),[x,z]=at(1.6,0);h.position.set(x,y,z);h.name="k11_cage_ring";roof.add(h);}}
     const H=[];for(let i=0;i<=22;i++){const a=2.2+i/22*12.2;H.push([...at(-.55+Math.cos(a)*1.05,.45+Math.sin(a)*1.05)]);}const c=new T.CatmullRomCurve3([[...at(.5,.1)],...H].map(([x,z],i)=>new T.Vector3(x,42.6-i*.172,z))),tb=new T.Mesh(new T.TubeGeometry(c,far?26:90,.4,far?5:10,false),M.slide);tb.castShadow=tb.receiveShadow=true;tb.name="k11_peacock_tube";roof.add(tb);}
 
-  // ---- the west end: two glazed storeys, a third set back under a roof garden, the pool on its own cream block
-  {const A=[[-50.4,6],[-50.8,-9.4,3],[-60.6,-11.8,3],[-78.6,-1.6,3],[-79,12],[-78.7,27],[-78.7,46.4,2],[-63,46.4],[-52.6,54.6]];
-    window_(A,33.4,38.4,M.glass);const l=lane(A);flat(roof,M.deck,[[-83,-4],[-61,-17],[-50,-22],[-50,31],[-52,56],[-63,48],[-84,49],[-85,26],[-88,14],[-83.4,2]],33.29);
-    bands([[-50.2,6],[-50.6,-9.7,3],[-60.6,-12.1,3],[-67.4,-8.3]],33.6,2,{first:true,st:1.6,bz:.7,cap:false});
-    bar(roof,M.bronze,l,38.3,39.1,-1,1.25);skin(roof,M.rail,l,39.1,40.15,1.1);window_(A,39.1,43.4,M.glass);bar(roof,M.bronze,l,43.3,44.1,-3,.7);
-    const C=[[-62,-1.4],[-73.8,-1,3],[-75.6,6],[-75.4,27],[-73.4,41,2],[-63,46],[-52.8,54.6]],c=lane(C);window_(C,44.1,47.6,M.aquaGlass??=pane("#59666a","#b2c2c4","#8c9fa3","#4c585a",.42,{pane:[1.4,3.6],joint:40}));
-    bar(roof,M.bronze,c,47.5,48.3,-1,.9);skin(roof,M.rail,c,48.3,49.4,.7);const o=lane([[-53,-8],[-61.8,-9.4,3],[-74.5,-1.8]]);bar(roof,M.bronze,o,47.5,48.3,-9,.6);ledge(roof,M.soffit,o,47.5,-9,.6,false);skin(roof,M.rail,o,48.3,49.4,.4);
-    flat(roof,M.deck,[[-75,-1],[-62,-9],[-52.8,-8.6],[-52.8,30],[-45,37],[-46.4,56],[-52.8,55],[-63,46.4],[-73.8,41.4],[-75.8,27],[-76,6]],48.2);
-    const pool=lane([[-52.6,19],[-62.3,19,1.5],[-62.3,-8.2,2.2],[-52.6,-8.2,2.2]].reverse(),2,true);skin(roof,M.cream??=std("#d9cdb4",.8),pool,43.6,49);flat(roof,M.cream,pool.p.slice(1),49);flat(roof,M.pool,rect(-60.9,-54.5,-6.4,15.4),49.04);
+  // ---- the west end (aerial plan, 03-2023, 09-2024): a glazed storey behind the timber terrace, a wider one on a bronze slab, a third
+  // under the roof garden with the pool on its own cream block; south of them balconies between pale frames, a glass drum, a pergola
+  {flat(roof,M.boards,[[-67,-11],[-81.4,-3.6],[-83.4,-1.6],[-85.2,8],[-87.8,13],[-85.3,23],[-85.3,48.8],[-79,48.8],[-64,48.4],[-52,55],[-52,20],[-56,-11]],35.6);
+    const A=lane([[-67.6,-4],[-68.6,-6.9,.6],[-78,-.7],[-78,27.5,1.6],[-75.6,27.6]]),B=lane([[-50.2,6],[-50.2,-11.6,2.6],[-58.6,-13.6,1.5],[-78.2,-1.1,3],[-78.2,38.8,1.6],[-70,41.7],[-63,46.7],[-52.6,55]]),R=wall([-76.6,27.4],[-76.6,38.4]);
+    skin(roof,M.glass,A,35.6,42.3);bar(roof,M.bronze,A,42.3,43.2,-3,.3);skin(roof,M.rail,A,43.2,44.3,.2);
+    hedge(bands([[-52,-9],[-52.4,-12.2],[-58.6,-13.4],[-68.7,-6.8],[-68.6,-4]],35.6,3,{first:true}),42.2,-.3,.7);
+    skin(roof,M.glass,lane([[-50.4,6],[-50.6,-11.2,2.6],[-58.6,-13,1.5],[-77.8,-.9,3],[-77.8,27.4,0],[-76.6,27.5]]),43.2,46.9);R.pane(roof,M.glass,.9,R.L,37.6,46.9);R.bar(roof,M.bronze,0,.9,43.2,46.9,0,1);for(let t=.9;t<=R.L;t+=1.44)R.bar(roof,M.lit,t-.07,t+.07,37.6,46.9,0,.14,!far,false);
+    for(const [y0,y1] of [[35.6,37.8],[43.4,44.1]]){const l=lane([[-76.4,27.8],[-78.3,28.4,1.2],[-78.3,37.9,1.2],[-76.4,38.5]]);bar(roof,y0>40?M.bronze:M.stone,l,y0,y1,-1.9,0);skin(roof,M.rail,l,y1,y1+1.1,-.08);}
+    bar(roof,M.bronze,B,46.9,47.8,-3,.35);wall([-76.6,38.4],[-70,41.3]).pane(roof,M.glass,0,7.2,35.6,46.9);
+    // the end of that slab runs down in a slope to the drum
+    for(const s of [0,1]){const q=[[-78.5+s*2,47.8,37.8],[-78.5+s*2,46.9,37.2],[-78.5+s*2,41.2,40.2],[-78.5+s*2,41.2,41.2]];face(roof,M.dark,s?q.reverse():q);if(!s)face(roof,M.bronze,[[-76.5,47.8,37.8],[-78.5,47.8,37.8],[-78.5,41.2,41.2],[-76.5,41.2,41.2]].reverse());}
+    {const l=lane([[-76,37.6],[-80,38.2,2],[-80,47.4,2.6],[-73,47.6]]);skin(roof,M.glass,l,35.6,39.9);bar(roof,M.bronze,l,39.9,41.1,-6,.25);skin(roof,M.rail,l,41.1,42.2,.15);}flat(roof,M.boards,[[-79.8,38.4],[-79.8,47.2],[-64,47.4],[-70,41.4]],41.12);
+    for(const [x,z] of [[-85,36.6],[-85,46.2],[-80.4,36.6],[-80.4,46.2]])block(roof,M.dark,x-.08,x+.08,35.6,38.9,z-.08,z+.08,"tu");for(const z of [36.6,39.8,43,46.2])block(roof,M.dark,-85.1,-80.3,38.7,38.95,z-.07,z+.07);for(const x of [-85,-80.4])block(roof,M.dark,x-.08,x+.08,38.7,38.95,36.6,46.2);for(let z=36.9;z<41;z+=far?.8:.4)block(roof,M.hut,-85,-80.4,38.6,38.7,z,z+.22);
+    const C=lane([[-61.8,1.4],[-76.2,1.8,1.6],[-77.6,3.4,1],[-77.6,38.4,1.8],[-70,41.3],[-63,46.3],[-52.6,54.6]]),o=lane([[-52.6,-3.4],[-70,-3.6],[-77.6,-1.4,2.6],[-77.9,38.7,1.8],[-70,41.7],[-63,46.7],[-52.6,55]]);skin(roof,M.aquaGlass=pane("#59666a","#b2c2c4","#8c9fa3","#4c585a",.42,{pane:[1.45,3.5],joint:55}),C,47.8,52.4);bar(roof,M.dark,C,51.1,51.2,0,.1);bar(roof,M.bronze,o,52.4,52.9,-6,.1);skin(roof,M.rail,o,52.9,54,0);
+    flat(roof,M.boards,[[-50.4,-11],[-58.6,-13],[-77.8,-1],[-77.6,38],[-52.6,54]],47.8);flat(roof,M.deck,o.p,52.88);flat(roof,M.boards,[[-76.4,-1.6],[-63,-2.8],[-63,9],[-76.6,9]],52.93);
+    const pool=lane([[-52.6,19],[-62.3,19,1.5],[-62.3,-8.2,2.2],[-52.6,-8.2,2.2]].reverse(),2,true);skin(roof,M.cream??=std("#d9cdb4",.8),pool,47.8,53.8);flat(roof,M.cream,pool.p.slice(1),53.8);flat(roof,M.pool,rect(-60.9,-54.5,-6.4,15.4),53.84);
     // towards the lawn and Artus: plain stone
-    for(const [p,q,y0,y1] of [[[-50.6,31],[-50.6,-8],38,43.4],[[-45,56],[-45,37],43.6,48.3],[[-45,37],[-52.8,30],43.6,48.3],[[-52.8,30],[-52.8,18],43.6,48.3]]){const w=wall(p,q);w.pane(roof,M.stone,0,w.L,y0,y1);}flat(roof,M.deck,[[-79,-1.6],[-60.6,-12],[-50.4,-10],[-45,36],[-45,56],[-52,55],[-63,46.4],[-79,46.4]],43.45);
-    const K=[[-71,21.8],[-65.6,21.8],[-65.6,38.6],[-67.4,38.6],[-71,36.3]];hut(K,48.3,53.6);hut(rect(-61.2,-55.3,25,33),48.3,57);hut([[-61,33],[-55.3,33],[-45.8,37.4],[-45.8,44.4],[-52,44.8],[-61,39.6]],48.3,54);
-    for(const [x,z,h] of [[-58,20.5,6.4],[-63.5,14,7],[-66.8,17.8,5.6],[-69.8,12.6,6.2],[-64.6,6.4,5.4],[-70.6,42,4.6]])G.palm(x,48.3,z,h,{kind:"date",reach:2.6,seed:x*3});
-    G.shrubs([[-74.4,48.4,26],[-72.2,48.4,40.4],[-62.4,48.4,45.4],[-53,48.4,53.6]],{height:1.9,width:2,kind:"green",seed:31});G.shrubs([[-72.4,48.4,8],[-73.2,48.4,20]],{height:1.3,width:1.4,kind:"light",seed:32});
-    for(const z of [12.8,15.9,18.9,22,25.2])parasol(-82.4,33.4,z);}
+    for(const [p,q,y0,y1] of [[[-50.6,31],[-50.6,-8],38,47.8],[[-45,56],[-45,37],43.6,52.9],[[-45,37],[-52.8,30],43.6,52.9],[[-52.8,30],[-52.8,18],43.6,52.9]]){const w=wall(p,q);w.pane(roof,M.stone,0,w.L,y0,y1);}flat(roof,M.deck,[[-52.8,18],[-52.8,30],[-45,37],[-45,56],[-52.6,55]],52.87);
+    const K=[[-71,21.8],[-65.6,21.8],[-65.6,38.6],[-67.4,38.6],[-71,36.3]];hut(K,52.9,58.2);bands(lane([[-55.3,33],[-55.3,25],[-61.2,25],[-61.2,33],[-55.3,33]],.4),52.9,4,{cap:false,foot:false});flat(roof,M.sedum,rect(-61,-55.5,25.2,32.8),61);hut([[-61,33],[-55.3,33],[-45.8,37.4],[-45.8,44.4],[-52,44.8],[-61,39.6]],52.9,58.6);
+    for(const [x,z,h] of [[-68.6,8.4,7.8],[-66,11.6,7],[-70.4,13.2,6.6],[-64.6,16.4,8.6],[-69,20,8.2],[-58,21.5,7]])G.palm(x,52.9,z,h,{kind:"date",reach:2.7,tint:[.62,.68,.6],seed:x*3});
+    for(const [x,z,h] of [[-73.6,26.4,4],[-74.2,31,3.6],[-74,35.6,4.6],[-72,38.8,4]])G.tree(x,52.9,z,h,{kind:"camphor",spread:h*1.05,tint:[.6,.66,.56],seed:z});
+    G.shrubs([[-75,53,23],[-75.4,53,37]],{height:2.4,width:2.2,kind:"green",seed:31});G.shrubs([[-74.8,53,10],[-75,53,21]],{height:1.2,width:1.4,kind:"light",seed:32});G.shrubs([[-72,53,41],[-62.4,53,45.4],[-53,53,53.6]],{height:1.9,width:2,kind:"green",seed:33});
+    for(const z of [12.8,15.9,18.9,22,25.2])parasol(-82.6,35.6,z);}
   function parasol(x,y,z){const o=Array.from({length:far?8:16},(_,i)=>{const a=-i/(far?8:16)*6.2832;return [x+1.45*Math.cos(a),z+1.45*Math.sin(a)];});flat(roof,M.white,o,y+2.6);flat(roof,M.dark,o,y+2.56,false);block(roof,M.dark,x-.04,x+.04,y,y+2.6,z-.04,z+.04,"tu");}
   // terrace trees: lawn, eighth floor, corridor edge, café roofs
   for(const [x,z,h,y,kind] of [[-1,3.4,4.6,38.1],[-4.2,6.4,5.6,38.1],[2.4,-3.2,4.4,38],[-43,24,4.4,38],[-26.4,-10.4,4.2,38],[40.5,-17,5.4,43.6],[47,-15,6.2,43.6],[52,-20,5.2,43.6],[63,-15,6,43.6],[68,-18,5.6,43.6],[73,-14,5.2,43.6],[77.4,-8,4.6,43.6],[60,8,5,43.6],[53,10,4.4,43.6],[39.4,-12,4.4,43.6]])G.tree(x,y,z,h,{kind:h>5.4?"camphor":"slender",spread:h*.85,seed:x*5+z});

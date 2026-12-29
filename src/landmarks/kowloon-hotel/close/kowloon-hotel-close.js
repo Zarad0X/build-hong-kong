@@ -11,35 +11,59 @@ window.KowloonHotelClose=k=>{
     nero=pic(1024,512,(c,w,h)=>{c.fillStyle="#161616";c.fillRect(0,0,w,h);for(let k=0;k<230;k++){let x=r()*w,y=r()*h,a=.35+r()*.6;c.strokeStyle=`rgba(222,230,236,${.14+r()*r()*.8})`;c.lineWidth=.5+r()*r()*5;c.beginPath();c.moveTo(x,y);for(let q=0;q<9;q++){x+=Math.cos(a)*(16+r()*34);y+=Math.sin(a)*(8+r()*26);a+=(r()-.5)*1.5;c.lineTo(x,y);}c.stroke();}},.10,{roughness:.16}),
     ceil=lit("#cfc7b8",.22,"#ffe9c8"),warm=lit("#b99b74",.30,"#e0a865"),cream=lit("#bfae88",.24,"#e6c88e"),chain=pic(1024,512,(c,w,h)=>{c.fillStyle="#2c241d";c.fillRect(0,0,w,h);for(let x=0;x<w;x+=3+r()*3){const v=60+r()*85;c.fillStyle=`rgba(${v*1.12},${v*.95},${v*.76},.85)`;c.fillRect(x,0,1.2+r()*1.4,h);}for(let i=0;i<14;i++){const x=r()*w,g=c.createLinearGradient(x,0,x+70,0);g.addColorStop(0,"#0000");g.addColorStop(.5,i%2?"#0a080766":"#d9b98033");g.addColorStop(1,"#0000");c.fillStyle=g;c.fillRect(x,0,70,h);}const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#ffd69a66");g.addColorStop(.35,"#0000");c.fillStyle=g;c.fillRect(0,0,w,h);},.34,{roughness:.5,metalness:.2}),
     blackStone=clad.tile(std("#1b1a1a",.12,.05),{color:"#1b1a1a",second:"#2c2a29",share:.3,grout:"#0c0c0c",size:[1200,900],joint:3,bond:0,vary:.2,gloss:.35}),carpet=std("#2c2624",.98),soffitDark=std("#23262b",.35,.2),leather=std("#54433a",.5,0,{emissive:"#54433a",emissiveIntensity:.12}),wood=std("#7b5a3c",.6),green=std("#4a7430",.8),leafy=std("#2f4b27",.7),young=std("#6d8a3c",.8),greens=[leafy,leafy,green,young],greyPot=std("#7c7b79",.7),mat=std("#463b36",.98),shutterM=clad.metal(std("#a9aba9",.5,.4),{sky:"#c4c7c6",town:"#838684",ribs:{pitch:90,width:62,depth:26,run:"across",behind:.45},matte:.6,vary:.05}),
-    darkMirror=std("#17130f",.2,.3),hoard=std("#d9d5cd",.8),dusk=std("#4a4037",.85,0,{emissive:"#5a4632",emissiveIntensity:.25}),mull=std("#1d1f20",.45,.4),bronze=std("#6b5138",.35,.6);
+    darkMirror=std("#0c0a09",.18,.2),hoard=std("#d9d5cd",.8),dusk=std("#4a4037",.85,0,{emissive:"#5a4632",emissiveIntensity:.25}),mull=std("#1d1f20",.45,.4),bronze=std("#6b5138",.35,.6);
   Object.assign(M,{nero,dusk,soffitDark,see,steel,marble,ceil,warm,cream,chain,blackStone,carpet,leather,wood,green,leafy,greyPot,mat,shutterM,darkMirror,hoard,mull,bronze});
 
-  // ---- ★ polished surfaces of the forecourt: steel columns, stone soffit, black mirror ceiling, marble floor. One ray is followed to
-  // the lamps above, the tiles below, the pale fronts across Middle Road or the dark lobby (06.jpg). k: share given back; soft: blur.
-  function polish(m,k,soft=0,edge=0,rise=1){
-    hk.shader(m,"kowloon-hotel-polish",`{
-      vec3 ce=qAtlas?qEye:cameraPosition,n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),v=normalize((hkLocal*vec4(isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):hkWorld-ce,0.)).xyz),r=reflect(v,n);r.y*=qK.w;
-      float c=abs(dot(n,v)),f=qK.x+qK.z*pow(1.-c,3.);vec3 back=qCourt(hkPos+n*.01,r,vec3(qK.y,length(fwidth(r)),length(fwidth(hkPos))));
-      back*=qK.x>.5?mix(.42,.84,smoothstep(.05,.75,c)):1.;outgoingLight=mix(outgoingLight,back,min(f,.96));}`,{qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength,qK:{value:new T.Vector4(k,soft,edge,rise)}},`
-      uniform mat4 hkLocal;uniform vec3 qEye;uniform vec4 qK;uniform bool qAtlas;uniform float qDay;
+  // ---- ★ polished surfaces of the forecourt and the lamps above them share one little shader library. qGlow: bulbs behind the cast
+  // glass, wherever they happen to be; qRamp: what the glass makes of them, near black to white.
+  const TILE=.36,PITCH=6*TILE+.12,LONG=14*TILE+.12,LAMPS=`
       float qH(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
       float qN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(qH(i),qH(i+vec2(1.,0.)),f.x),mix(qH(i+vec2(0.,1.)),qH(i+1.),f.x),f.y);}
+      float qGlow(vec2 g,float wide){vec2 z=vec2(1.75,1.14),c=g/z-.5,i=floor(c);float s=0.;for(int k=0;k<4;k++){vec2 o=i+vec2(k&1,k>>1);float h=qH(o+3.);if(h<.74){vec2 d=g-(o+.2+.6*vec2(qH(o+11.),qH(o+9.)))*z;float e=dot(d,d);s+=(.45+.75*h)*(1.7*exp(-e/(.030+wide))+.62*exp(-e/(.24+wide)));}}return s;}
+      vec3 qRamp(float l){vec3 c=mix(vec3(.050,.030,.016),vec3(.40,.265,.13),smoothstep(.02,.42,l));c=mix(c,vec3(.98,.76,.45),smoothstep(.36,.95,l));return mix(c,vec3(2.1,1.95,1.6),smoothstep(.95,1.9,l));}
+      vec2 qDiag(vec2 p){return vec2(p.x-p.y,p.x+p.y)*.70711;}`,
+    EYE=`vec3 ce=qAtlas?qEye:cameraPosition,v=normalize((hkLocal*vec4(isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):hkWorld-ce,0.)).xyz);`,
+    live={qEye:{value:hk.view.eye},qAtlas:hk.view.onMap,qDay:hk.strength},decl="uniform mat4 hkLocal;uniform vec3 qEye;uniform bool qAtlas;uniform float qDay;"+LAMPS;
+  // One ray is followed to the lamps, the tiles, the street with its posts and cars, the next columns or the dark lobby (06.jpg).
+  // k: share given back; soft: blur; edge: more at a flat angle; rise: how far heights are drawn out; slab: size of the panels.
+  function polish(m,k,{soft=0,edge=0,rise=1,slab=[0,0],steel=0}={}){
+    hk.shader(m,"kowloon-hotel-polish-"+steel,`{
+      ${EYE}vec3 n=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);float px=length(fwidth(hkPos)),joint=1.,cloud=1.;
+      if(qS.x>0.){vec2 w=hkPos.xz/qS,i=floor(w),e=(.5-abs(w-i-.5))*qS;n=normalize(n+vec3(qH(i)-.5+(qN(w*3.)-.5)*.5,0.,qH(i+7.)-.5+(qN(w*3.+5.)-.5)*.5)*.07);joint=mix(.16,1.,smoothstep(.005,.013+px,min(e.x,e.y)));cloud=.55+.9*qN(w*.9+i*3.);}
+      vec3 r=reflect(v,n);r.y*=qK.w;float c=abs(dot(n,v)),f=qK.x+qK.z*pow(1.-c,3.);vec3 back=qCourt(hkPos+n*.01,r,vec3(qK.y,length(fwidth(r)),px))*cloud;
+      ${steel?`// eight lobes: each darkens into the groove beside it, where it sees only its neighbour; the lamps draw thin bright lines along it
+      float cx=-30.2+8.643*floor((hkPos.x+30.2)/8.643+.5),l=fract(atan(hkPos.x-cx,hkPos.z-${CZ.toFixed(2)})*1.27324),e=min(l,1.-l);
+      back*=mix(.05,1.,smoothstep(.0,.085,e))*mix(.35,1.,smoothstep(.0,.35,c));
+      back+=vec3(1.25,1.2,1.1)*smoothstep(.985,.999,dot(normalize(vec2(r.x,r.z)),normalize(vec2(sign(r.x)*.92,.39))))*smoothstep(.2,1.2,hkPos.y)*mix(.35,.9,qDay)*smoothstep(4.9,3.6,hkPos.y);`:""}
+      outgoingLight=mix(outgoingLight,back,min(f,.97))*joint;}`,{...live,qK:{value:new T.Vector4(k,soft,edge,rise)},qS:{value:new T.Vector2(...slab)}},decl+`uniform vec4 qK;uniform vec2 qS;
       vec3 qCourt(vec3 p,vec3 r,vec3 soft){   // soft: chosen blur, change of the ray and of the place from pixel to pixel
-        float day=mix(.12,1.,qDay),n1=qN(vec2((p.x+r.x*25.)*.22,p.y*.5+r.y*9.));vec3 c,h;
-        if(r.z>0.){h=p+r*((27.6-p.z)/max(r.z,.03));c=mix(vec3(.33,.425,.50),vec3(.62,.735,.83),smoothstep(8.,36.,h.y))*(.86+.22*n1);
-          c=mix(c,vec3(.13,.155,.175),smoothstep(.62,.74,qN(vec2(h.x*.13+5.,1.5)))*.7);c=mix(c,vec3(.24,.28,.31),smoothstep(30.,90.,abs(h.x))*.75)*day;}
-        else{h=p+r*((-6.2-p.z)/min(r.z,-.03));float art=smoothstep(.8,1.4,h.y)*smoothstep(3.4,2.8,h.y)*smoothstep(-5.,-3.,h.x)*smoothstep(15.4,13.,h.x);c=mix(vec3(.055,.042,.032)*(.7+.6*n1),vec3(.55,.33,.15),art*.7);}
-        if(r.y>.002){float t=(${CY.toFixed(3)}-p.y)/r.y;vec2 q=p.xz+r.xz*t,g=vec2(q.x+q.y,q.x-q.y)*.7071;float fine=(1.-smoothstep(.05,.16,t*soft.y+soft.z))*(1.-min(soft.x*1.3,1.)),glow=smoothstep(.36,.80,qN(q*1.05)*.62+qN(q*2.3+9.)*.38);
-          glow=mix(glow,.42,max(smoothstep(.3,.8,soft.x)*.9,smoothstep(.2,.9,t*soft.y)));
-          vec3 up=mix(vec3(.27,.19,.115),vec3(1.0,.80,.55),glow)*mix(1.,.5+.95*(.5+.5*cos(g.x*17.45)*cos(g.y*17.45)),fine);
-          up=mix(up,vec3(.115,.082,.062)*day,smoothstep(4.2,5.2,q.y));c=mix(c,up,smoothstep(7.2,5.5,q.y)*smoothstep(-6.8,-5.8,q.y)*smoothstep(39.,34.,abs(q.x)));}
-        else if(r.y<-.002){float t=-p.y/r.y;vec2 q=p.xz+r.xz*t,e=abs(fract(q*10.)-.5);float fine=1.-smoothstep(.012,.045,t*soft.y+soft.z+soft.x*.05);
-          vec3 tile=vec3(.27,.18,.14)*mix(.86,1.-.5*step(.42,max(e.x,e.y)),fine)*day,g=mix(vec3(.30,.235,.165),tile,smoothstep(${(GZ-.3).toFixed(2)},${(GZ+.3).toFixed(2)},q.y));
-          g=mix(g,vec3(.20,.215,.23)*day,smoothstep(9.,14.,q.y));c=mix(c,g,smoothstep(27.,13.,q.y)*smoothstep(-7.,-5.5,q.y));}
+        float day=mix(.10,1.,qDay),sharp=1.-min(soft.x*1.4,1.);vec3 c,h;
+        if(r.z>0.){float z=max(r.z,.03),t=(27.6-p.z)/z,w=t*soft.y+soft.z;h=p+r*t;   // the pale fronts across the road: string courses, windows; brighter up the street
+          c=mix(vec3(.30,.44,.56),vec3(.78,.96,1.12),smoothstep(1.,20.,h.y));
+          float f=(1.-smoothstep(.25,1.1,w))*sharp;vec2 q=abs(fract(vec2(h.x/3.3,h.y/3.1))-.5);c*=1.-.62*f*smoothstep(.34,.29,q.x)*smoothstep(.30,.25,q.y);c*=1.-.40*f*smoothstep(.44,.47,q.y);c+=.14*f*smoothstep(.05,.02,abs(q.x-.37));
+          c=mix(c,vec3(1.35,1.45,1.55),smoothstep(45.,48.,abs(h.x))*smoothstep(70.,58.,abs(h.x)));c=mix(c,vec3(.16,.20,.23),smoothstep(66.,90.,abs(h.x)));
+          // posts, trees and people at the kerb, dark against it
+          t=(11.2-p.z)/z;w=t*soft.y+soft.z;vec2 k=vec2(p.x+r.x*t,p.y+r.y*t);float i=floor(k.x/1.55),a=qH(vec2(i,3.)),b=.05+.24*a*a,on=smoothstep(b+w,b-w*.5,abs(k.x-(i+.3+.4*qH(vec2(i,8.)))*1.55))*step(.30,a)*smoothstep(0.,.4,2.2+4.*qH(vec2(i,5.))-k.y)*(1.-smoothstep(.4,1.2,w));
+          c=mix(c,qH(vec2(i,6.))>.7?vec3(.035,.085,.045):vec3(.012,.016,.019),on*.95*sharp);
+          // a car or two, with light on the glass
+          t=(15.-p.z)/z;k=vec2(p.x+r.x*t,p.y+r.y*t);i=floor(k.x/6.4);float u=abs(fract(k.x/6.4)-.5)*6.4,car=step(.45,qH(vec2(i,21.)))*smoothstep(2.3,2.15,u)*smoothstep(1.5,1.4,k.y+.16*u*u);
+          c=mix(c,mix(vec3(.05,.055,.065),vec3(.75,.9,1.),smoothstep(.8,.86,k.y)*smoothstep(1.32,1.26,k.y+.1*u*u)),car*sharp);c*=day;}
+        else{h=p+r*((-6.2-p.z)/min(r.z,-.03));float art=smoothstep(1.,1.2,h.y)*smoothstep(3.1,2.9,h.y)*smoothstep(-3.6,-3.4,h.x)*smoothstep(14.,13.8,h.x);   // the lobby through its glass
+          c=vec3(.020,.015,.012)+vec3(.075,.052,.032)*qN(vec2(h.x*5.,1.));c=mix(c,mix(vec3(.55,.24,.07),vec3(.66,.55,.34),qH(floor(vec2(h.x*.7,h.y*1.6)))),art*.85);
+          float t=(${GZ.toFixed(2)}-p.z)/min(r.z,-.03),x=p.x+r.x*t;c=mix(c,vec3(.30,.36,.38),smoothstep(.035,.015,abs(fract(x/1.5)-.5)*1.5)*.8*sharp);
+          c+=vec3(1.5,1.1,.6)*smoothstep(.17,.05,length(vec2(abs(fract(h.x/1.35)-.5)*1.35,h.y-3.3)))*sharp;}
+        // the columns to the left and right
+        if(abs(r.x)>.2){float t=8.64/abs(r.x),z=(p.z+r.z*t-${CZ.toFixed(2)})/.78;if(abs(z)<1.&&t>1.)c=mix(c,mix(vec3(.02),vec3(.55,.62,.68)*day,smoothstep(.0,.5,z))+vec3(.35,.23,.10)*smoothstep(.2,.0,abs(z+.55)),sharp*smoothstep(1.,.93,abs(z)));}
+        if(r.y>.002){float t=(${CY.toFixed(3)}-p.y)/r.y,w=t*soft.y+soft.z;vec2 q=p.xz+r.xz*t,g=qDiag(q),e=abs(fract(g/.36)-.5);float fine=(1.-smoothstep(.06,.22,w))*sharp;
+          float l=.17+.20*qN(g*1.6)+qGlow(g,.05+w*w+soft.x*.5);vec3 up=qRamp(l*mix(1.,.25+1.15*smoothstep(.49,.30,max(e.x,e.y))*(.6+.8*qH(floor(g/.36))),fine));
+          up=mix(up,vec3(.055,.038,.028)*day,smoothstep(${(EAVE-1.1).toFixed(2)},${(EAVE-.8).toFixed(2)},q.y));c=mix(c,up,smoothstep(6.9,6.3,q.y)*smoothstep(-6.6,-6.,q.y)*smoothstep(38.,35.,abs(q.x)));}
+        else if(r.y<-.002){float t=-p.y/r.y,w=t*soft.y+soft.z;vec2 q=p.xz+r.xz*t,e=abs(fract(q*10.)-.5);float fine=(1.-smoothstep(.012,.05,w))*sharp;
+          vec3 tile=mix(vec3(.10,.066,.05),vec3(.24,.17,.14),smoothstep(3.,8.,q.y))*mix(.84,1.12-.75*smoothstep(.40,.44,max(e.x,e.y)),fine)*day,g=mix(vec3(.25,.19,.125),tile,smoothstep(${(GZ-.1).toFixed(2)},${(GZ+.1).toFixed(2)},q.y));
+          g=mix(g,vec3(.36,.45,.53)*day*(.75+.5*qN(q*vec2(.5,2.))),smoothstep(8.2,9.2,q.y));c=mix(c,g,smoothstep(23.,15.,q.y)*smoothstep(-6.6,-6.,q.y));}
         return c;
       }`);
   }
-  polish(M.column,.94,0,0,.42);polish(M.soffit,.22,0,.5);polish(darkMirror,.24,0,.5);polish(marble,.09,.85,.45);polish(nero,.03,.7,.3);
+  polish(M.column,.97,{rise:.5,steel:1});polish(M.soffit,.40,{edge:.4,slab:[1.4415,1.15]});polish(darkMirror,.34,{edge:.55,slab:[1.4415,1.1]});polish(marble,.12,{soft:.55,edge:.5});polish(nero,.03,{soft:.6,edge:.3});
 
   // ---- cross bars of the folded glass: they stand out a little and show as teeth along the edge (03.jpg)
   for(const w of facets){
@@ -63,20 +87,27 @@ window.KowloonHotelClose=k=>{
   // ---- ★ ceiling of prism lamps: strips of glass pyramids on the diagonal, dark mirror between them (06.jpg, 07.jpg)
   const LX0=-28,LX1=26,LZ=-6.2;
   flat(court,darkMirror,[[-35.5,EAVE],[36.6,EAVE],[36.6,GZ],[LX1,GZ],[LX1,LZ],[LX0,LZ],[LX0,GZ],[-35.5,GZ]],CY+.02,false);
-  // Fields of six ribs side by side, each rib a row of cast glass lozenges; narrow mirror frames only between the fields.
-  {const s=.36,PITCH=6*s+.10,LONG=14*s+.10,pyr=new T.ConeGeometry(s*Math.SQRT1_2,.13,4,1,true);pyr.rotateX(Math.PI);const spots=[],lamps=[],q=Math.SQRT1_2,o=new T.Object3D(),c=new T.Color();
-    for(let b=-24;b<24;b++)for(let l=-14;l<14;l++){
-      // bulbs stand behind the glass where they happen to be: some fields glow in two places, some in three
-      const own=[];for(let i=0,n=2+(r()>.45?1:0);i<n;i++)own.push([(l+(i+.2+r()*.6)/n)*LONG,(b+.2+r()*.6)*PITCH,.45+r()*.55]);
-      for(let n=0;n<6;n++)for(let a=0;a<14;a++){const A=l*LONG+.05+(a+.5)*s,B=b*PITCH+.05+(n+.5)*s,x=(A+B)*q,z=(B-A)*q;
-        if(x<-35.1||x>36.2||(x>31&&z<4.7)||z>EAVE-.75||z<LZ+.25||(z<GZ+.2&&z>GZ-.2)||(z<GZ&&(x<LX0+.25||x>LX1-.25))||CX.some(p=>Math.hypot(x-p,z-CZ)<CR+.18))continue;
-        let g=0;for(const [u,v,k] of own)g+=k*Math.exp(-((A-u)**2+(B-v)**2)/.26);spots.push([x,z,Math.min(1,g)]);}}
-    // cast glass seen from below: four facets of different tone, soft bent highlights along them, a thin dark edge
-    const cast=hk.canvas(512,256,(c,w,h)=>{[["#7d7262","#d9cdb4"],["#bbae93","#fffaf0"],["#665b4a","#b1a58c"],["#d4c8ad","#988c73"]].forEach(([p,q_],i)=>{const x=i*w/4,g=c.createLinearGradient(x,h,x+w/4,0);g.addColorStop(0,p);g.addColorStop(1,q_);c.fillStyle=g;c.fillRect(x,0,w/4+1,h);c.save();c.beginPath();c.rect(x,0,w/4,h);c.clip();c.filter="blur(3px)";
-      for(let j=0;j<9;j++){const y=r()*h;c.strokeStyle=r()>.42?"#fffaf0":"#4a3a20";c.globalAlpha=.16+.34*r();c.lineWidth=3+r()*13;c.beginPath();c.moveTo(x-6,y);c.quadraticCurveTo(x+w/8,y+40+r()*30,x+w/4+6,y+(r()-.5)*24);c.stroke();}c.filter="blur(1px)";c.globalAlpha=.8;c.fillStyle="#fffdf6";for(let j=0;j<9;j++){c.beginPath();c.ellipse(x+r()*w/4,r()*h,2+r()*7,1.5+r()*2.5,r()*3,0,7);c.fill();}c.restore();});c.filter="none";c.globalAlpha=.55;c.fillStyle="#2a2012";c.fillRect(0,h-6,w,6);});
-    const im=new T.InstancedMesh(pyr,new T.MeshBasicMaterial({map:cast}),spots.length);
-    spots.forEach(([x,z,g],i)=>{o.position.set(x,CY-.05,z);o.rotation.set((r()-.5)*.14,0,(r()-.5)*.14);o.updateMatrix();im.setMatrixAt(i,o.matrix);const v=.26+.24*r()*r()+1.45*g*g+.35*g;im.setColorAt(i,c.setRGB(v,v*(.85+.09*g),v*(.64+.22*g)));});im.name="kowloon-hotel_prisms";court.add(im);}
-  block(court,mull,-35.4,31.1,CY-.13,CY+.02,EAVE-.74,EAVE-.67);
+  // Fields of six ribs side by side, each rib a row of cast glass lozenges with a scalloped edge; black frames between the fields only.
+  // The glass is clear: every facet shows another spot of the space behind it, so the light shifts as one walks (06.jpg, 07.jpg, 13.jpg).
+  {const s=TILE,pyr=new T.ConeGeometry(s*Math.SQRT1_2,.15,4,1,true);pyr.rotateX(Math.PI);const spots=[],q=Math.SQRT1_2,o=new T.Object3D(),ZE=EAVE-1.0;
+    for(let b=-24;b<24;b++)for(let l=-14;l<14;l++)for(let n=0;n<6;n++)for(let a=0;a<14;a++){const A=l*LONG+.06+(a+.5)*s,B=b*PITCH+.06+(n+.5)*s,x=(A+B)*q,z=(B-A)*q;
+        if(x<-35.2||x>36.3||(x>30.9&&z<4.7)||z>ZE+.25||z<LZ+.2||(z<GZ&&(x<LX0+.25||x>LX1-.25))||CX.some(p=>Math.hypot(x-p,z-CZ)<CR+.12))continue;spots.push([x,z]);}
+    const lens=new T.MeshBasicMaterial();M.lens=lens;hk.shader(lens,"kowloon-hotel-lens",`{
+      if(hkPos.z>${ZE.toFixed(2)}||abs(hkPos.z-${GZ.toFixed(2)})<.09)discard;
+      ${EYE}vec3 n=normalize(cross(dFdx(hkPos),dFdy(hkPos)));if(n.y>0.)n=-n;
+      vec2 g=qDiag(hkPos.xz),fd=floor(g/vec2(${LONG.toFixed(3)},${PITCH.toFixed(3)})),f=(g-fd*vec2(${LONG.toFixed(3)},${PITCH.toFixed(3)})-.06)/${s},id=floor(f)+fd*vec2(14.,6.),a=fract(f);
+      float px=length(fwidth(g)),near=1.-smoothstep(.02,.10,px),face=dot(sign(n.xz),vec2(1.,2.));
+      vec2 dent=(vec2(qN(g*vec2(24.,8.)+id*3.1),qN(g*vec2(9.,30.)+id*5.3))-.5)*mix(.3,1.,near),nd=qDiag(n.xz),vd=qDiag(v.xz)/max(v.y,.3);
+      float glow=qGlow(g+nd*.26+vd*.10+dent*.30,0.),lobe=smoothstep(-.42,.42,a.x-.55*sin(3.14159*a.y)+.18*dent.x),t=.55+.85*qH(id*1.7+face);
+      float l=(.10+.26*qN(g*.55+4.))*t*mix(.30,1.5,lobe)*(1.+1.5*dent.y)+glow*mix(.42,1.15,lobe)*mix(.7,1.15,t-.5);
+      vec3 c=qRamp(l);
+      c+=vec3(1.5,1.35,1.05)*smoothstep(.80,.90,qN(g*48.+v.xz*22.+n.xz*9.))*(.10+.8*min(glow,1.))*near;   // sparks on the dents
+      c+=vec3(.16,.22,.28)*pow(1.-abs(dot(n,v)),3.)*step(hkPos.z,99.)*mix(.2,1.,qDay)*smoothstep(-3.,4.,hkPos.z);      // a little daylight on the edges towards the street
+      vec2 e=min(a,1.-a)*${s};c*=mix(.10,1.,smoothstep(.003,.013+px,e.y))*mix(.38,1.,smoothstep(.002,.010+px,e.x));
+      outgoingLight=c;}`,live,decl);
+    const im=new T.InstancedMesh(pyr,lens,spots.length);spots.forEach(([x,z],i)=>{o.position.set(x,CY-.055,z);o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.name="kowloon-hotel_prisms";court.add(im);
+    // edge of the lamps towards the street, a flat black channel
+    block(court,mull,-35.4,31.1,CY-.14,CY+.02,ZE-.03,ZE+.03);}
   // rings at the foot and head of the columns
   const foot=std("#c4b59c",.3);M.foot=foot;for(const x of CX){const g=new T.CylinderGeometry(CR+.05,CR+.09,.22,36),m=new T.Mesh(g,foot);m.position.set(x,.13,CZ);m.name="kowloon-hotel_foot";m.receiveShadow=true;court.add(m);const h=new T.Mesh(new T.CylinderGeometry(CR+.03,CR+.03,.10,36,1,true),mull);h.position.set(x,CY-.06,CZ);h.name="kowloon-hotel_head";court.add(h);}
   // glass wall of the lobby: tall sheets edge to edge, two pairs of sliding doors with dark mats

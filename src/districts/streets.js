@@ -5,7 +5,8 @@
 // them; the site build packs every file named here. Where the ordinary buildings end along a slanting street, `within` is the
 // outline of that area inside `blocks`, corner by corner. Areas may overlap: a place belongs to the first area of this
 // list that reaches it, and a later one fills only what is left around it. `paving` is what the pavements are laid with (brick, or
-// concrete slabs when it is left out) and `kerb` how wide the kerbstones are.
+// concrete slabs when it is left out) and `kerb` how wide the kerbstones are;
+// `leaves` darkens or shifts the leaves of its street trees, [red, green, blue], after a photograph.
 window.HK_STREETS=[
   {id:"central-west",coordinates:[114.1575,22.2864],box:[-540,-420,640,500],blocks:[-463,-300,640,434],props:["grove"],
     scripts:["districts/ground/surface.js","districts/ground/central-west.js",
@@ -28,6 +29,11 @@ window.HK_STREETS=[
       "districts/ground/walkways.js","districts/ground/admiralty-walkways.js",
       "districts/ground/fronts.js","districts/ground/admiralty-fronts.js"],
     planting:["districts/ground/trees.js","districts/ground/admiralty-trees.js"]},
+  {id:"tst",coordinates:[114.1722,22.2972],box:[-420,-440,415,400],blocks:[-350,-366,345,262],within:[[-350,262],[-350,-250],[-55.1,-250],[-62.4,-356.2],[53.9,-364.1],[56.8,-320.7],[106.7,-324.1],[110.1,-274.2],[28.3,-268.6],[30,-250],[345,-250],[345,262]],props:["grove"],leaves:[.62,.48,.95],
+    scripts:["districts/ground/surface.js","districts/ground/tst.js",
+      "districts/ground/blocks.js","districts/ground/tst-blocks.js",
+      "districts/ground/fronts.js","districts/ground/old.js","districts/ground/tst-west.js","districts/ground/tst-east.js","districts/ground/tst-north.js","districts/ground/tst-south.js","districts/ground/tst-one.js","districts/ground/tst-lanes.js","districts/ground/tst-park.js","districts/ground/tst-signs.js","districts/ground/tst-fronts.js"],
+    planting:["districts/ground/trees.js","districts/ground/tst-trees.js"]},
 ];
 // The ordinary city from afar, fetched once the opening view stands.
 window.HK_FAR_SCRIPTS=["districts/ground/far-city.js"];

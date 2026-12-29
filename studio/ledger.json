@@ -714,5 +714,205 @@
     "now": "match.json 的 changed 欄會寫進任務單"
    }
   ]
+ },
+ {
+  "piece": "尖沙咀 彌敦道街區（梳士巴利道至金巴利道）",
+  "id": "tst",
+  "kind": "district",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.4,
+  "reviews": [
+   {
+    "severe": 4,
+    "moderate": 15,
+    "minor": 1
+   },
+   {
+    "severe": 1,
+    "moderate": 12,
+    "minor": 3
+   },
+   {
+    "severe": 0,
+    "moderate": 7,
+    "minor": 3
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "照片上讀到的窗格、豎柱、檐口寫錯了層級，工具靜靜丟掉，260 座有 160 座變成通用樣子",
+    "now": "npm run blocks 兩種寫法都收；不認識的欄位就停下（unread）"
+   },
+   {
+    "fault": "路口橫道和路緣照地圖畫，方向和闊度都錯",
+    "now": "measured.mouths：由重新解算的照片把路緣反算到地面，街面由它生成"
+   },
+   {
+    "fault": "相機差幾米，兩次把對的東西當成錯",
+    "now": "解相機時加入路的消失點和地面上的東西，不只用樓角；程式攔不住，靠複核時看地面"
+   },
+   {
+    "fault": "對照工具把海畫在街的北端，兩項嚴重差異其實是工具的錯",
+    "now": "street.html 只在南面畫海"
+   },
+   {
+    "fault": "街尾是空的，被列為嚴重：地圖上那裏有普通城市，預覽頁沒有畫",
+    "now": "street.html 照 HK_FAR_CITY 畫出 1.8 公里內的普通城市，並讓開地標和街區"
+   },
+   {
+    "fault": "九龍的陸地被當成海：程式假定陸地在海岸南面",
+    "now": "surface.js 按海岸線記錄的方向判斷哪一邊是陸地"
+   },
+   {
+    "fault": "站口旁多了一個白盒：手做的出口之外，地圖又畫了一次車站樓",
+    "now": "程式分不出兩者是同一座；手做站口時要從 facts 刪去地圖那一座，靠複核時走一次"
+   },
+   {
+    "fault": "兩件牆落在同一平面，轉動時一格格閃；一區共 1,683 平方米，肉眼只看到一處",
+    "now": "blocks.js 令較矮的樓在較高的牆前停下；npm run flicker -- <街區> 量出其餘"
+   }
+  ]
+ },
+ {
+  "piece": "重慶大廈（精修）",
+  "id": "chungking",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.4,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": null,
+    "minor": null
+   },
+   {
+    "severe": 0,
+    "moderate": 2,
+    "minor": 8
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "按舊模型改，正面層次和基座店舖與近年照片不同",
+    "now": "正面逐層逐窗由有日期的照片寫成表再生成；程式攔不住，靠獨立複核"
+   }
+  ]
+ },
+ {
+  "piece": "名鑄與 K11 購物藝術館",
+  "id": "the-masterpiece",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.5,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": null,
+    "minor": null
+   },
+   {
+    "severe": 1,
+    "moderate": null,
+    "minor": null
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": null
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "店面沒有後牆，由街上看穿到天空",
+    "now": "店面和房間由同一個函式切出，沒有房間就沒有窗；找不到窗的房間會報錯"
+   }
+  ]
+ },
+ {
+  "piece": "國際廣場 iSQUARE",
+  "id": "isquare",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 14,
+    "minor": 5
+   },
+   {
+    "severe": 0,
+    "moderate": 2,
+    "minor": 1
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "窗後房間和舊痕找不到對應的面，靜靜失效",
+    "now": "rooms 和 weather 找不到窗或牆就報錯"
+   }
+  ]
+ },
+ {
+  "piece": "北京道一號",
+  "id": "one-peking",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 15,
+    "minor": 2
+   },
+   {
+    "severe": 0,
+    "moderate": null,
+    "minor": null
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "玻璃量色時連照片裏映着的天空也算進去，顏色偏藍偏亮",
+    "now": "取色時扣去映着的天空"
+   }
+  ]
+ },
+ {
+  "piece": "九龍清真寺（尺寸和前庭）",
+  "id": "kowloon-mosque",
+  "kind": "landmark",
+  "date": "2026-12-29",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.6,
+  "reviews": [
+   {
+    "severe": 0,
+    "moderate": 8,
+    "minor": 5
+   },
+   {
+    "severe": 0,
+    "moderate": 0,
+    "minor": 5
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "舊模型的尺寸和位置不對，街區鋪好路面才看出來",
+    "now": "尺寸改由官方樓宇輪廓取得，縮圖和前庭跟着重做"
+   }
+  ]
  }
 ]

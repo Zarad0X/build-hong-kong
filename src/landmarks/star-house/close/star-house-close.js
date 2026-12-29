@@ -71,13 +71,13 @@ window.StarHouseClose=k=>{
   // framed show cases on both piers, one above the other
   const note=picture(128,160,(c,w,h)=>{c.fillStyle="#d8d6cd";c.fillRect(0,0,w,h);c.fillStyle="#f3f2ec";c.fillRect(w*.2,h*.12,w*.6,h*.66);c.fillStyle="#8b8a84";for(let i=0;i<6;i++)c.fillRect(w*(.3+.03*(i%3)),h*(.22+i*.08),w*(.4-.06*(i%3)),h*.018);});
   const nm=std("#fff",.4,.1,{map:note});
-  for(const [a,b,n,lit] of [[-19.95,-19.3,6,5],[-13.62,-12.97,6,1]])for(let i=0;i<n;i++){const y0=.42+i*.78;bar(M.steel,a,b,y0,y0+.74,.55,.66);if(i===n-1-lit)poster(shops,S,xs(a)+.04,xs(b)-.04,y0+.05,y0+.69,.665,picture(128,160,abstract([["#fff7ee","#f4dfd0"],["#e2906a","#ffffff","#b6cadb"]],30+i)),.6,"case");else S.pane(shops,nm,xs(a)+.04,xs(b)-.04,y0+.05,y0+.69,.665,(t,y)=>[(t-xs(a)-.04)/(b-a-.08),(y-y0-.05)/.64]);}
+  for(const [a,b,n,lit] of [[-19.95,-19.3,6,5],[-13.62,-12.97,6,1]])for(let i=0;i<n;i++){const y0=.42+i*.78;bar(M.steel,a,b,y0,y0+.74,.55,.66);if(i===n-1-lit)poster(shops,S,xs(a)+.04,xs(b)-.04,y0+.05,y0+.69,.665,picture(128,160,abstract([["#fff7ee","#f4dfd0"],["#e2906a","#ffffff","#b6cadb"]],30+i)),.6,"case");else S.pane(shops,nm,xs(a)+.04,xs(b)-.04,y0+.05,y0+.69,.69,(t,y)=>[(t-xs(a)-.04)/(b-a-.08),(y-y0-.05)/.64]);}
   const riser=std("#fff",.6,0,{map:picture(1024,34,(c,w,h)=>{c.fillStyle="#176350";c.fillRect(0,0,w,h);c.fillStyle="#cfe3dc";c.font=`700 21px ${sans}`;c.textBaseline="middle";for(let i=0;i<6;i++)c.fillText("@cosme store",14+i*172,h*.58);})});
   for(let i=0;i<4;i++){const z=19.72+(3-i)*.31,y=F*(i+1)/4;face(shops,riser,[[A0-.2,y-F/4,z],[A1+.2,y-F/4,z],[A1+.2,y,z],[A0-.2,y,z]],[[0,0],[1,0],[1,1],[0,1]]);
     flat(shops,granite,[[A0-.2,z],[A1+.2,z],[A1+.2,z-.31],[A0-.2,z-.31]],y);for(let j=0;j<24;j++){const x=A0-.2+j*(A1-A0+.4)/24;block(shops,j%2?m.nose:M.black,x,x+(A1-A0+.4)/24,y,y+.006,z-.06,z,"ub");}}
   for(const x of [A0-.2,A1+.2]){const e=x<-16?-1:1;wall(e<0?[x,19.35]:[x,20.96],e<0?[x,20.96]:[x,19.35]).pane(shops,granite,0,1.61,0,.17);}
-  flat(shops,m.floor,[[A0,ZB],[A1,ZB],[A1,19.42],[A0,19.42]],F);for(const [a,b] of [[A0,A0+.35],[A1-.35,A1]])flat(shops,m.floorDark,[[a,ZB],[b,ZB],[b,19],[a,19]],F+.004);
-  block(shops,m.floorDark,A0+.5,A1-.5,F,F+.012,17.9,19.3,"u");block(shops,m.red,-18,-14.9,F,F+.016,13.2,17,"u");
+  flat(shops,m.floor,[[A0+.35,ZB],[A1-.35,ZB],[A1-.35,19.42],[A0+.35,19.42]],F);for(const [a,b] of [[A0,A0+.35],[A1-.35,A1]])flat(shops,m.floorDark,[[a,ZB],[b,ZB],[b,19.42],[a,19.42]],F);
+  block(shops,m.floorDark,A0+.5,A1-.5,F,F+.03,17.9,19.3,"u");block(shops,m.red,-18,-14.9,F,F+.03,13.2,17,"u");
   // side walls: the chemist's lit shelves on the left, the money changer on the right
   const ZL=18.2,CL=Y(2.84),LW=wall([A0,19.35],[A0,ZB]),RW=wall([A1,ZB],[A1,19.35]),L=LW.L,back=z=>z-ZB;   // LW runs inwards, RW outwards
   LW.pane(shops,M.black,0,3.65,F,F+.28);fill(LW,goods.drug,.05,3.6,F+.28,Y(2.28),.02,1.3);for(let i=0;i<=4;i++)LW.bar(shops,M.steel,.05+i*.88,.09+i*.88,F+.28,Y(2.28),.02,.06,true,false);
@@ -110,10 +110,10 @@ window.StarHouseClose=k=>{
   const old=paint.old=std("#d3d0c8",.92),ph=[[-12.55,-11.5,5.75,6.95,m.shutter],[-11.1,-8.75,4.95,6.95,m.mezz],[-7.6,-4.5,4.95,6.95,m.mezz]];
   S.punch(shops,old,xs(B0+.35),xs(B1),4.5,7.1,ph.map(([a,b,c,d,g])=>[xs(a),xs(b),c,d,g]),.12,.02);
   block(shops,M.steel,-12.95,-5.02,3.58,4.56,19.75,20.05);block(shops,M.steel,-5,-3.95,3.58,4.56,19.75,20.05);block(shops,M.black,-12.95,-3.95,3.45,3.6,19.2,20);
-  const PL=wall([-12.95,20.05],[-3.95,20.05]);PL.pane(shops,lamp("#f3f2ee",.55),.06,7.87,3.64,4.5,.01);
-  letters(shops,PL,"STARHOUSE",.3,3.42,3.8,4.36,.012,"#cf2f42","\"Helvetica Neue\",Arial",400,{glow:.35,plain:true});letters(shops,PL,"PLAZA",4.55,5.75,3.8,4.34,.012,"#cf2f42","\"Helvetica Neue\",Arial",400,{glow:.35,plain:true});letters(shops,PL,"星光廣場",5.85,7.75,3.8,4.38,.012,"#cf2f42",hei,400,{glow:.35,plain:true});
-  {const mk=picture(256,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle="#cf2f42";c.lineWidth=9;c.lineCap="round";c.beginPath();c.moveTo(38,96);c.bezierCurveTo(110,120,180,96,232,82);c.bezierCurveTo(170,130,120,170,92,216);c.bezierCurveTo(70,248,40,236,52,208);c.stroke();c.beginPath();c.moveTo(132,24);c.bezierCurveTo(116,90,104,140,96,190);c.moveTo(132,24);c.bezierCurveTo(150,90,176,150,214,196);c.moveTo(214,196);c.bezierCurveTo(160,150,100,120,38,96);c.stroke();}),q=new T.Mesh(new T.PlaneGeometry(.8,.8),std("#fff",.5,0,{map:mk,transparent:true,alphaTest:.3,emissive:"#fff",emissiveMap:mk,emissiveIntensity:.35}));q.position.set(...PL.at(3.98,4.07,.014));q.name="star-house_letters";q.userData.sign=true;shops.add(q);}
-  PL.pane(shops,lamp("#5569ae",.4),8,8.94,3.64,4.5,.01);letters(shops,PL,"大家樂",8.12,8.82,3.95,4.22,.012,"#ffffff",hei,700,{glow:.6,plain:true});
+  const PL=wall([-12.95,20.05],[-3.95,20.05]);PL.pane(shops,lamp("#f3f2ee",.55),.06,7.87,3.64,4.5,.03);
+  letters(shops,PL,"STARHOUSE",.3,3.42,3.8,4.36,.034,"#cf2f42","\"Helvetica Neue\",Arial",400,{glow:.35,plain:true});letters(shops,PL,"PLAZA",4.55,5.75,3.8,4.34,.034,"#cf2f42","\"Helvetica Neue\",Arial",400,{glow:.35,plain:true});letters(shops,PL,"星光廣場",5.85,7.75,3.8,4.38,.034,"#cf2f42",hei,400,{glow:.35,plain:true});
+  {const mk=picture(256,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle="#cf2f42";c.lineWidth=9;c.lineCap="round";c.beginPath();c.moveTo(38,96);c.bezierCurveTo(110,120,180,96,232,82);c.bezierCurveTo(170,130,120,170,92,216);c.bezierCurveTo(70,248,40,236,52,208);c.stroke();c.beginPath();c.moveTo(132,24);c.bezierCurveTo(116,90,104,140,96,190);c.moveTo(132,24);c.bezierCurveTo(150,90,176,150,214,196);c.moveTo(214,196);c.bezierCurveTo(160,150,100,120,38,96);c.stroke();}),q=new T.Mesh(new T.PlaneGeometry(.8,.8),std("#fff",.5,0,{map:mk,transparent:true,alphaTest:.3,emissive:"#fff",emissiveMap:mk,emissiveIntensity:.35}));q.position.set(...PL.at(3.98,4.07,.036));q.name="star-house_letters";q.userData.sign=true;shops.add(q);}
+  PL.pane(shops,lamp("#5569ae",.4),8,8.94,3.64,4.5,.03);letters(shops,PL,"大家樂",8.12,8.82,3.95,4.22,.034,"#ffffff",hei,700,{glow:.6,plain:true});
   // inside
   flat(shops,M.black,[[B0,ZP],[B1,ZP],[B1,19.4],[B0,19.4]],C,false);const disc=(x,z,y,r=.09)=>flat(shops,m.hot,Array.from({length:10},(_,i)=>[x+r*Math.cos(i*.6283),z+r*Math.sin(i*.6283)]),y,false);
   for(let i=0;i<9;i++)for(let j=0;j<6;j++)if(i!==5)disc(B0+.8+i*.95+(j%2)*.3,13.2+j*1.05,C-.012);for(let i=0;i<8;i++)disc(B0+.7+i*1.08,19.68,3.44,.06);
@@ -132,6 +132,7 @@ window.StarHouseClose=k=>{
   block(shops,granite,-8.6,-7.75,0,C,18.9,19.75);block(shops,M.steel,-8.95,-8.6,.8,3.2,17.4,18.8);for(const s of [0,1]){const w=s?wall([-8.95,17.45],[-8.95,18.75]):wall([-8.6,18.75],[-8.6,17.45]);poster(shops,w,.06,1.24,.95,3.05,.01,picture(256,448,abstract([["#3f9a3d","#6fbd4c","#2f7a3a"],["#e9f2dc","#9fd07a","#c98b4d"]],17)),.6,"lightbox");}
   {const w=wall([-8.55,19.75],[-7.75,19.75]);w.bar(shops,M.steel,.02,.78,.35,2.55,0,.14);poster(shops,w,.07,.73,.42,2.48,.145,picture(256,700,abstract([["#e98ab6","#f4b6cf","#f8dce6"],["#3f8fd2","#f1c93f","#232323"]],18)),.6,"lightbox");
     const c=[-7.9,3,20.2],n=24,ring=d=>Array.from({length:n},(_,i)=>[c[0]+d,c[1]+.4*Math.sin(i/n*6.283),c[2]+.4*Math.cos(i/n*6.283)]),g=lamp("#1f7a4d",.5);face(shops,g,ring(-.09));face(shops,g,ring(.09).reverse());rod(shops,M.black,[c[0]-.09,c[1],c[2]],[c[0]+.09,c[1],c[2]],.42,.42,n);}
+  flat(shops,m.floorDark,[[-8.75,ZP],[-7.75,ZP],[-7.75,19.5],[-8.75,19.5]],.05);
   // right half: the floor meets the pavement; the heads of two escalators that go down
   flat(shops,m.floorDark,[[-7.75,ZP],[B1,ZP],[B1,19.5],[-7.75,19.5]],.05);for(const x of [-6.9,-5.75,-4.6]){for(const [z,y0,y1] of [[16.6,.05,1.0]]){block(shops,M.steel,x-.12,x+.12,.05,.35,13,z,"u");block(shops,paint.red,x-.04,x+.04,.35,.93,13,z-.25);rod(shops,M.black,[x,1,13],[x,1,z-.3],.05,.05,8);rod(shops,M.black,[x,1,z-.3],[x,.72,z],.05,.05,8);rod(shops,M.black,[x,.72,z],[x,.42,z-.15],.05,.05,8);}}
   for(const x of [-6.32,-5.17])block(shops,m.shutter,x-.45,x+.45,.05,.075,13,17.2,"u");
@@ -144,7 +145,7 @@ window.StarHouseClose=k=>{
   shopBay(9,lamp("#efe9df",.5),m.bright);shopBay(10,lamp("#f09a3e",.45),m.drug);shopBay(11,paint.blue,null,{d:.62});
   {const [a,b]=bayX(11);pane(m.shutter,a+.15,b-.15,.12,3.45,-.06);bar(paint.red,b-1.7,b-.2,2.35,3.55,-.02,.03);for(const [p,q,u,v] of [[-1.07,-.83,2.45,3.45],[-1.45,-.45,2.83,3.07]])pane(paint.white,b+p,b+q,u,v,.035);}
   {const [a,b]=bayX(12);const w=wall([a,16.3],[b,16.3]);bar(granite,b,b+.62,0,7.1,-.3,.12);w.pane(shops,m.inside,0,w.L,0,7);for(const [x,s] of [[a,1],[b,-1]]){const q=wall(s>0?[x,19.35]:[x,16.3],s>0?[x,16.3]:[x,19.35]);q.pane(shops,granite,0,q.L,0,7);}flat(shops,m.inside,[[a,16.3],[b,16.3],[b,19.4],[a,19.4]],7,false);flat(shops,m.floorDark,[[a,16.3],[b,16.3],[b,19.5],[a,19.5]],.03);
-    rod(shops,M.pipe,[b-1.1,.03,19.1],[b-1.1,7,19.1],.055,.055,10);w.bar(shops,M.steel,1.6,4,.05,2.6,0,.06);w.pane(shops,M.black,1.7,2.75,.12,2.5,.07);w.pane(shops,M.black,2.85,3.9,.12,2.5,.07);}
+    rod(shops,M.pipe,[b-1.1,.03,19.1],[b-1.1,7,19.1],.055,.055,10);w.bar(shops,M.steel,1.6,4,.05,2.6,0,.06);w.pane(shops,M.black,1.7,2.75,.12,2.5,.09);w.pane(shops,M.black,2.85,3.9,.12,2.5,.09);}
   {const [a,b]=bayX(13);bar(granite,b,21.1,0,7.1,-.3,.12);S.punch(shops,granite,xs(a),xs(b),3.4,7.1,[[xs(a)+.3,xs(b)-.3,4.95,6.85,m.mezz]],.12,.02);bar(M.black,a,b,0,.28,-.2,.1);pane(m.shutter,a+.05,b-.05,.28,3.4,-.06);bar(paint.white,a+.6,b-.9,.4,3.1,-.05,.01);}
   for(const i of [14,15]){const [a,b]=bayX(i);S.punch(shops,granite,xs(a)-.32,xs(b),4.6,7.1,[[xs(a)+.3,xs(b)-.3,4.95,6.85,m.mezz]],.12,.02);}
   {const z=20.0,w=wall([21.1,z],[30.36,z]);w.pane(shops,m.hoard,0,w.L,.06,4.85);w.pane(shops,M.dark,0,w.L,0,.06,-.01);wall([21.1,19.35],[21.1,z]).pane(shops,m.hoard,0,.65,0,4.85);wall([30.36,z],[30.36,19.35]).pane(shops,paint.white,0,.65,0,4.85);w.level(shops,M.dark,0,w.L,4.85,-.65,0);
@@ -156,11 +157,11 @@ window.StarHouseClose=k=>{
   const strips=clad.glass(rooms(std("#4a4640",.15,.1),"shop",{lit:.8,cell:[3,2],lamp:[1,.8,.45],fill:.2}),{sky:"#8d9696",up:"#8d9696",town:"#4a4c4a",mirror:.28,pane:[3,30],at:[0,0],joint:0,line:"#333",tilt:.08,bow:.03});
   holes(S,stone,xs(30.4),xs(39.39),[[xs(31.2),xs(34),4.95,6.9,strips],[xs(34.9),xs(37.95),4.95,6.9,strips],[xs(31.1),xs(34.1),.08,3.35,m.jewel],[xs(34.9),xs(37.95),.35,3.35,m.jewel]]);lon(S,xs(30.4),xs(39.39));
   for(const [a,b] of [[31.2,34],[34.9,37.95]])for(let x=a+.12;x<b;x+=.26)pane(m.inside,x,x+.12,4.95,6.72,-.17);
-  bar(paint.shopWood=std("#a5794c",.55),31.1,32,.08,3.35,-.2,-.1);bar(M.frame,32.96,33.04,.08,3.35,-.2,-.1);pane(paint.white,38.3,39.1,.7,3.3,.04);
+  bar(paint.shopWood=std("#a5794c",.55),31.1,32,.08,3.35,-.2,-.1);bar(M.frame,32.96,33.04,.08,3.35,-.2,-.1);pane(paint.white,38.3,39.1,.7,3.3,.06);
   letters(shops,S,"LONGINES",xs(33.1),xs(36.1),4.02,4.45,.16,"#eceae4",serif,600,{side:"#55565a",glow:.25,deep:.07});
   holes(G.SE,stone,0,G.SE.L,[]);wall([39.39,19.35],[39.39,18.4]).pane(shops,stone,0,.95,0,7.4);lon(G.SE,0,G.SE.L+.02);G.SE.bar(shops,M.grey,.5,2.3,.55,3.4,.03,.12);poster(shops,G.SE,.56,2.24,.62,3.33,.125,picture(256,410,abstract([["#2d3a4a","#8093a5","#dfe2df"],["#f0ede4","#516a80","#a9b6be"]],41)),.45,"lightbox");
   const E=G.E;                                                         // t = 18.1 − z
-  holes(E,stone,-.3,12.3,[[2.5,6,4.95,7,strips],[1.1,5.1,.35,3.3,m.jewel],[6.3,11.4,.35,3.3,m.jewel]]);E.bar(shops,stone,-.3,12.3,3.62,4.75,-.05,.16);for(let t=2.6;t<6;t+=.26)E.pane(shops,m.inside,t,t+.12,4.95,6.8,-.17);E.pane(shops,m.shutter,6,7,4.95,7,.035);
+  holes(E,stone,-.3,12.3,[[2.5,6,4.95,7,strips],[1.1,5.1,.35,3.3,m.jewel],[6.3,11.4,.35,3.3,m.jewel]]);E.bar(shops,stone,-.3,12.3,3.62,4.75,-.05,.16);for(let t=2.6;t<6;t+=.26)E.pane(shops,m.inside,t,t+.12,4.95,6.8,-.17);E.pane(shops,m.shutter,6,7,4.95,7,.06);
   E.bar(shops,M.black,7.4,11.8,4.95,7.1,.03,.16);poster(shops,E,7.45,11.75,5,7.05,.17,picture(512,244,abstract([["#8fb0c6","#dfe6e6","#24324a"],["#f5f1e6","#3e5a78","#c3a474"]],42)),.5,"lightbox");letters(shops,E,"LONGINES",3.4,6.6,3.98,4.42,.16,"#eceae4",serif,600,{side:"#55565a",glow:.25,deep:.07});
   // dark sign box of the bookshop and the restaurant's dark window above the corner
   EE.bar(shops,M.shopSign,6.45,11,8.15,10.05,0,.35);letters(shops,EE,"誠品生活",7.75,9.9,8.95,9.42,.352,"#e9e6df",song,600,{plain:true});letters(shops,EE,"the eslite spectrum",8,9.65,8.62,8.8,.352,"#e9e6df",serif,500,{plain:true});for(const [x,y] of [[7.28,9.18],[7.14,9.02],[7.42,9.02]])EE.pane(shops,m.cool,x,x+.13,y,y+.13,.353);
@@ -174,9 +175,9 @@ window.StarHouseClose=k=>{
   letters(shops,q,"STAR HOUSE",7.1,9.45,3.28,3.68,1.05,"#efece2",sans,700,{side:"#8b8574",deep:.08,slices:6});letters(shops,q,"星光行",8.05,9.45,3.84,4.32,1.05,"#efece2",hei,700,{side:"#8b8574",deep:.08,slices:6});
   {const c=7.55,y=4.08,R=.34,pts=Array.from({length:10},(_,i)=>{const e=Math.PI/2+i*Math.PI/5,r=i%2?R*.42:R;return [c+r*Math.cos(e),y+r*Math.sin(e)];}),mk=std("#efece2",.4,.2);for(let i=0;i<10;i++){const u=pts[i],v=pts[(i+1)%10];face(shops,mk,[q.at(c,y,1.13),q.at(...u,1.13),q.at(...v,1.13)]);face(shops,mk,[q.at(...u,1.05),q.at(...v,1.05),q.at(...v,1.13),q.at(...u,1.13)]);}for(const [y0,y1] of [[y+.2,y+.3],[y-.26,y-.16]])q.bar(shops,mk,c-.42,c+.02,y0,y1,1.05,1.12);}
   {const p=(t,d)=>{const v=q.at(t,0,d);return [v[0],v[2]];},fl=(m0,t0,t1,d0,d1,y,up)=>flat(shops,m0,[p(t0,d0),p(t1,d0),p(t1,d1),p(t0,d1)],y,up);
-    fl(m.floor,.35,8.9,-D,.1,.04,true);fl(m.red,3.4,5.8,-D,.1,.05,true);fl(steel,.35,8.9,-D,0,2.95,false);for(let i=0;i<4;i++)for(const t of [1.5,4.2,6.6])fl(m.soft,t,t+1.6,-.9-i*1.35,-.7-i*1.35,2.94,false);
+    fl(m.floor,.35,8.9,-D,.1,.04,true);fl(m.red,3.4,5.8,-D,.1,.07,true);fl(steel,.35,8.9,-D,0,2.95,false);for(let i=0;i<4;i++)for(const t of [1.5,4.2,6.6])fl(m.soft,t,t+1.6,-.9-i*1.35,-.7-i*1.35,2.94,false);
     const far_=wall([q.at(.35,0,-D)[0],q.at(.35,0,-D)[2]],[q.at(8.9,0,-D)[0],q.at(8.9,0,-D)[2]]);far_.pane(shops,m.hallGlass,0,far_.L,.04,2.95);for(let i=0;i<=5;i++)far_.bar(shops,M.steel,Math.max(0,far_.L*i/5-.03),Math.min(far_.L,far_.L*i/5+.03),.04,2.95,0,.05,true,false);
-    const n=wall(p(8.9,-D),p(8.9,0)),s=wall(p(.35,0),p(.35,-D));for(const w of [n,s]){w.pane(shops,bronze,0,w.L,0,2.95);fill(w,w===n?goods.wear:goods.cases,.4,w.L-1.5,.35,2.6,.02);for(let i=0;i<=5;i++){const t=.4+(w.L-1.9)*i/5;w.bar(shops,m.cool,t-.02,t+.02,.35,2.6,.02,.05,false,false);}}
+    const n=wall(p(8.9,-D),p(8.9,0)),s=wall(p(.35,0),p(.35,-D));for(const w of [n,s]){w.pane(shops,bronze,0,w.L,0,2.95);fill(w,w===n?goods.wear:goods.cases,.4,w.L-1.5,.35,2.6,.05);for(let i=0;i<=5;i++){const t=.4+(w.L-1.9)*i/5;w.bar(shops,m.cool,t-.02,t+.02,.35,2.6,.05,.08,false,false);}}
     poster(shops,n,n.L-1.3,n.L-.2,.45,2.6,.03,picture(256,500,abstract([["#b0222b","#cf3b3b","#f3f1ec"],["#f0c040","#ffffff","#2f3f86"]],43)),.55,"lightbox");}
   // white marble pier, then the medicine shop: blue fascia on two levels, shelves of goods behind glass
   K.pane(shops,marble,19.6,20.7,0,6.7,.02);const c0=20.7,c1=26.6;
@@ -186,11 +187,11 @@ window.StarHouseClose=k=>{
   letters(shops,K,"藥",c0+.85,c0+1.65,3.5,4.2,.95,"#c1272d",hei,700,{side:"#7d161a",deep:.06});{const n=30,R=.62,mk=paint.red;for(let i=0;i<n;i++){const f=e=>[c0+1.25+R*Math.cos(e),3.85+R*Math.sin(e)],h=e=>[c0+1.25+(R-.07)*Math.cos(e),3.85+(R-.07)*Math.sin(e)],u=i/n*6.283,v=(i+1)/n*6.283;face(shops,mk,[K.at(...h(u),1),K.at(...f(u),1),K.at(...f(v),1),K.at(...h(v),1)]);}}
   letters(shops,K,"政府註冊",c0+.4,c0+2.5,2.6,2.92,.302,"#ffffff",hei,700,{plain:true});letters(shops,K,"免稅正貨",c0+3.2,c0+5.3,2.6,2.92,.302,"#ffffff",hei,700,{plain:true});for(const [u,v,y0,y1] of [[2.78,2.92,2.58,2.94],[2.67,3.03,2.69,2.83]])K.pane(shops,paint.red,c0+u,c0+v,y0,y1,.303);
   for(let i=0;i<6;i++)disc(43.95,5.75-c0-.5-i*.95,2.99,.08);
-  K.punch(shops,M.wall,19.6,26.95,4.6,6.7,[],.1);K.bar(shops,M.dark,20.2,26.7,4.75,6.6,.02,.3);poster(shops,K,20.3,26.6,4.82,6.53,.305,picture(700,190,abstract([["#e8c3bd","#f3e2da","#d59c98"],["#ffffff","#c9807f","#f6d9cc"]],44)),.15,"poster");
+  K.punch(shops,M.wall,20.7,26.95,4.6,6.7,[],.1);K.bar(shops,M.dark,20.2,26.7,4.75,6.6,.02,.3);poster(shops,K,20.3,26.6,4.82,6.53,.305,picture(700,190,abstract([["#e8c3bd","#f3e2da","#d59c98"],["#ffffff","#c9807f","#f6d9cc"]],44)),.15,"poster");
 
   // ---- Ocean Terminal side, below its canopy: no close photograph of 2020; grey blocks, a black band, dark windows (2013, 2022)
   const W=G.W,wh=[];for(let i=0;i<6;i++)wh.push([1.2+i*4.6,4.4+i*4.6,.9,3.5,m.mezz]);
-  W.punch(shops,stone,0,28,0,4.6,wh,.15);W.bar(shops,M.black,0,28,4.6,7.3,-.1,.04);W.pane(shops,stone,28,31.2,0,8,.02);W.punch(shops,M.black,31.2,W.L,0,8,[[36.4,39.9,.6,3.2,m.bright],[32,34.4,.5,2.9,null]],.2,.03);W.pane(shops,paint.cosme,32,34.4,.5,2.9,-.15);W.bar(shops,paint.cosme,31.4,34.9,3.2,4.6,.03,.2);letters(shops,W,"@cosme store",31.8,34.5,3.65,4.1,.2,"#cfe0da",sans,700,{plain:true});for(let y=3.4;y<7.6;y+=.14)W.bar(shops,m.slat,35.4,W.L,y,y+.095,.03,.1,false,false);
+  W.punch(shops,stone,0,28,0,4.6,wh,.15);W.bar(shops,M.black,0,28,4.6,7.3,-.1,.04);W.pane(shops,stone,28,31.2,0,8,.02);W.punch(shops,M.black,31.2,W.L,0,7.32,[[36.4,39.9,.6,3.2,m.bright],[32,34.4,.5,2.9,null]],.2,.03);W.pane(shops,paint.cosme,32,34.4,.5,2.9,-.15);W.bar(shops,paint.cosme,31.4,34.9,3.2,4.6,.03,.2);letters(shops,W,"@cosme store",31.8,34.5,3.65,4.1,.2,"#cfe0da",sans,700,{plain:true});for(let y=3.4;y<7.6;y+=.14)W.bar(shops,m.slat,35.4,W.L,y,y+.095,.03,.1,false,false);
 
   // ---- pipes, hoses, cameras on the plain strips and the podium
   const pipe=(x,z,y0,y1,r=.085,m0=M.pipe,s=2.86)=>{rod(tower,m0,[x,y0,z],[x,y1,z],r,r,12);for(let y=y0+.6;y<y1;y+=s)rod(tower,m0,[x,y-.07,z],[x,y+.07,z],r*1.35,r*1.35,12);};

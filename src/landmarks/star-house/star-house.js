@@ -75,6 +75,7 @@ window.buildStarHouse=detail=>{
     frame:std("#3d3c3b",.6,.2),light:std("#b9b6ad",.6,.1),ac:std("#cfcdc4",.7),pipe:std("#d8d4ca",.7),black:std("#1c1b1c",.35,.1),steel:std("#b4b5b2",.4,.25),lattice:std("#c9ccca",.55,.3),dark:std("#33322f",.8,.1),grey:std("#8b8c89",.8),
     logoBlue:std("#1f5fb0",.5),logoGrey:std("#8d8f8f",.4,.4),bronze:std("#6d655c",.55,.3)
   };
+  Object.assign(M.line,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});             // a joint drawn on the wall
   const rng=hk.rng(1967);
 
   // ---- levels. Row 1 is the top storey of windows; the opening is 1.8 m high, the parapet under it bows out
@@ -120,7 +121,7 @@ window.buildStarHouse=detail=>{
         if(!far)w.pane(g,M.under,p,q,Y+.04,Y+.21,BACK-.03);                      // the lintel, up into the soffit
         w.pane(g,M.pale,p,q,lo,sill,BACK+.03);w.level(g,M.pale,p,q,sill,BACK-.06,BACK+.03);
         if(!flush){if(r===framed&&yb!==undefined)bow(p,q,yF,lo,0);else bow(p,q,Y-P,lo,e);}
-        else{w.bar(g,M.wall,a-ga,b+gb,lo-1.03,lo,BACK,-.35,false,true);for(const t of [b])if(gb)w.pane(g,M.groove,t,t+2*gb,lo-1.02,lo-.01,-.345);
+        else{w.bar(g,M.wall,a-ga,b+gb,lo-1.03,lo,BACK,-.35,false,true);for(const t of [b])if(gb)w.pane(g,M.groove,t,t+2*gb,lo-1.02,lo-.01,-.32);
           w.pane(g,M.pale,a-ga,p,lo,Y+.02,-.44);w.pane(g,M.pale,q,b+gb,lo,Y+.02,-.44);w.side(g,M.pale,p,lo,Y,BACK,-.44,1);w.side(g,M.pale,q,lo,Y,BACK,-.44,-1);}
         // split air conditioners stand on the ledge behind the bowed panel, one to three in a bay
         if(!plain&&rng()<share){
@@ -155,7 +156,7 @@ window.buildStarHouse=detail=>{
   const NR=wall([-42.7,5.1],[-45.65,5.1]);
   NR.punch(tower,M.wall,0,NR.L,8,56.5,Array.from({length:16},(_,i)=>[1.35,2.2,51.95-2.85*i,53.35-2.85*i,M.w0]),.12);
   if(!far)for(let i=0;i<16;i++){NR.bar(tower,M.pale,1.2,2.35,51.83-2.85*i,51.95-2.85*i,0,.09);NR.bar(tower,M.pale,1.2,2.35,53.35-2.85*i,53.45-2.85*i,0,.06);}
-  for(const [w,x0,x1] of [[M.blank,43.0,43.45]])wall([x0,4.75],[x1,4.75]).pane(tower,w,0,x1-x0,0,56.5);
+  wall([43,4.7],[43.45,4.7]).pane(tower,M.blank,0,.45,0,56.5);
   for(const [a,b] of [[-43.15,X0],[39.39,39.95]])wall([a,19.35],[b,19.35]).pane(podium,M.pale,0,b-a,7.3,POD+.2);
   
   block(tower,M.wall,42.6,43.42,20.8,56.5,-21.2,-20.2);block(tower,M.wall,-43.6,-42.7,19.3,56.5,-23,-22.4);
@@ -187,7 +188,7 @@ window.buildStarHouse=detail=>{
   // ---- the long screen on the roof and the white lattice at its ends
   const SCR=[-36,33,57.5,66.8,16.9];
   block(roof,M.grey,SCR[0],SCR[1],SCR[2],SCR[3],SCR[4]-.8,SCR[4],"f");
-  const picture=(w,h,paint)=>hk.canvas(w,h,paint),poster=(g,w,a,b,y0,y1,d,map,glow,name)=>{const m=new T.Mesh(new T.PlaneGeometry(b-a,y1-y0),std("#fff",.6,0,{map,...(glow?{emissive:"#ffffff",emissiveMap:map,emissiveIntensity:glow}:{})}));m.position.set(...w.at((a+b)/2,(y0+y1)/2,d));m.rotation.y=w.turn;m.name="star-house_"+name;m.receiveShadow=true;g.add(m);return m;};
+  const picture=(w,h,paint)=>hk.canvas(w,h,paint),poster=(g,w,a,b,y0,y1,d,map,glow,name)=>{const m=new T.Mesh(new T.PlaneGeometry(b-a,y1-y0),std("#fff",.6,0,{map,...(glow?{emissive:"#ffffff",emissiveMap:map,emissiveIntensity:glow}:{})}));m.position.set(...w.at((a+b)/2,(y0+y1)/2,d+.025));m.rotation.y=w.turn;m.name="star-house_"+name;m.receiveShadow=true;g.add(m);return m;};
   // adverts change: ours are our own pictures and carry no words
   const harbour=picture(2048,276,(c,w,h)=>{let g=c.createLinearGradient(0,0,w,0);[["0","#1d6f8c"],[".3","#3fa7a6"],[".62","#f0b65a"],["1","#d9553f"]].forEach(([k,v])=>g.addColorStop(+k,v));c.fillStyle=g;c.fillRect(0,0,w,h);
     for(let i=0;i<9;i++){c.fillStyle=["#ffffff2c","#0c3c5a38","#ffe9b83a"][i%3];c.beginPath();c.moveTo(0,h);for(let x=0;x<=w;x+=16)c.lineTo(x,h*(.42+i*.06)+Math.sin(x*.004*(1+i*.23)+i*1.7)*h*.12);c.lineTo(w,h);c.fill();}

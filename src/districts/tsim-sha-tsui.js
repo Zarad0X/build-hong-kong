@@ -427,7 +427,7 @@ window.buildTstGround=function(atlas){
     // Its buses and taxis are plain boxes, for the pier's own viewer. On the map those of the terminus and of Salisbury Road are the shared ones
     // (ground/tst-traffic.js, in the metres of the area `tst`); they arrive after the ground, which stands without them.
     // Its asphalt takes the warm grey of the streets it runs into.
-    const boxes=[];traffic.traverse(o=>{if(/^star_ferry_(bus_terminus_vehicle|taxi)$/.test(o.name))boxes.push(o);for(const m of [o.material].flat())if(m?.color?.getHexString()==="848a89")m.color.set("#84796a");});for(const o of boxes)o.removeFromParent();
+    const boxes=[];traffic.traverse(o=>{if(/^star_ferry_(bus_terminus_vehicle|taxi)$/.test(o.name))boxes.push(o);for(const m of [o.material].flat())if(m?.color?.getHexString()==="848a89")m.color.set("#7f7a72");});for(const o of boxes)o.removeFromParent();
     const cars=new T.Group();cars.name="street_traffic";cars.position.set(203.807,-.38,-384.512);root.add(cars);
     Promise.all([window.HK_LOADER.loadProps(["bus","taxi"],"map"),window.HK_LOADER.files(window.HK_STREETS.flatMap(s=>s.planting??[]).filter(f=>/tst-traffic/.test(f)))]).then(()=>{
       const all=window.buildStreetTraffic("tst");all.traverse(o=>{if(o.isMesh&&!o.renderOrder&&!o.material.transparent)o.renderOrder=-6;});cars.add(all);cars.updateMatrixWorld(true);

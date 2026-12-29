@@ -1038,5 +1038,81 @@
     "now": "先查官方樓宇輪廓，把鄰座放在一起看（npm run street -- --landmark <id>）；鄰座的錯記在鄰座"
    }
   ]
+ },
+ {
+  "piece": "K11 MUSEA（重做）",
+  "id": "k11",
+  "kind": "landmark",
+  "date": "2026-12-30",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 4,
+    "moderate": 16,
+    "minor": 4
+   },
+   {
+    "severe": 1,
+    "moderate": 13,
+    "minor": 13
+   },
+   {
+    "severe": 0,
+    "moderate": 4,
+    "minor": 21
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "玻璃盒旁和西面底層可以一眼看穿整座樓，gaps 沒有報",
+    "now": "gaps 只找 50 厘米以內、後面沒有別的面的縫；闊口要由行人高度沿外牆走一圈看"
+   },
+   {
+    "fault": "共用 rooms 的貨架在名店櫥窗裏像書架",
+    "now": "名店用 k11 的 close/ 做法，第二座用到時抽成共用部件"
+   }
+  ]
+ },
+ {
+  "piece": "梳士巴利道街面（半島酒店至尖東）",
+  "id": "tst",
+  "kind": "district",
+  "date": "2026-12-30",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3.4,
+  "reviews": [
+   {
+    "severe": 5,
+    "moderate": 13,
+    "minor": 2
+   },
+   {
+    "severe": 1,
+    "moderate": 14,
+    "minor": 7
+   },
+   {
+    "severe": 0,
+    "moderate": 5,
+    "minor": 7
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "對照工具沒有載入海旁圖層，青年會不見、玻璃館變成方塊，第一輪按錯的畫面打分",
+    "now": "npm run street 照地圖載入海旁和地標高度；由用戶發現，不是檢查發現"
+   },
+   {
+    "fault": "海旁一直用舊的方盒巴士和的士，共用的真車早已做好",
+    "now": "改用 HK_PROPS.bus、HK_PROPS.taxi；加新共用部件時搜一次還有誰用舊的"
+   },
+   {
+    "fault": "太空館旁畫了照片沒有的花槽和樹",
+    "now": "街區第一輪就把路口照片和旁邊地標的地盤一起比"
+   }
+  ]
  }
 ]

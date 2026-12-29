@@ -39,7 +39,7 @@ window.buildTstGround=function(atlas){
   const cube=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,10);
   const stone=(color,roughness=.85,extra={})=>new T.MeshStandardMaterial({color,roughness,side:T.DoubleSide,...extra});
   const granite=stone("#a49d8c"),kerb=stone("#d7d3c4"),band=stone("#756d62"),paving=stone("#c9beaa");
-  const road=stone("#4f5558"),paint=stone("#ece3ce"),ochre=stone("#d9ae44");
+  const road=stone(atlas?"#504b44":"#4f5558"),paint=stone("#ece3ce"),ochre=stone("#d9ae44");
   const zinc=stone("#a4afb3",.46,{metalness:.38}),iron=stone("#3f5157",.48),timber=stone("#936443"),black=stone("#243136");
   const sand=stone("#e3d0bb"),rose=stone("#cb9f8d"),white=stone("#ece8d9"),glass=stone("#456975",.31);
   const panes=stone("#91b6bd",.29,{transparent:true,opacity:.43,depthWrite:false});
@@ -426,7 +426,8 @@ window.buildTstGround=function(atlas){
     root.add(traffic);
     // Its buses and taxis are plain boxes, for the pier's own viewer. On the map those of the terminus and of Salisbury Road are the shared ones
     // (ground/tst-traffic.js, in the metres of the area `tst`); they arrive after the ground, which stands without them.
-    const boxes=[];traffic.traverse(o=>{if(/^star_ferry_(bus_terminus_vehicle|taxi)$/.test(o.name))boxes.push(o);});for(const o of boxes)o.removeFromParent();
+    // Its asphalt takes the warm grey of the streets it runs into.
+    const boxes=[];traffic.traverse(o=>{if(/^star_ferry_(bus_terminus_vehicle|taxi)$/.test(o.name))boxes.push(o);for(const m of [o.material].flat())if(m?.color?.getHexString()==="848a89")m.color.set("#84796a");});for(const o of boxes)o.removeFromParent();
     const cars=new T.Group();cars.name="street_traffic";cars.position.set(203.807,-.38,-384.512);root.add(cars);
     Promise.all([window.HK_LOADER.loadProps(["bus","taxi"],"map"),window.HK_LOADER.files(window.HK_STREETS.flatMap(s=>s.planting??[]).filter(f=>/tst-traffic/.test(f)))]).then(()=>{
       const all=window.buildStreetTraffic("tst");all.traverse(o=>{if(o.isMesh&&!o.renderOrder&&!o.material.transparent)o.renderOrder=-6;});cars.add(all);cars.updateMatrixWorld(true);

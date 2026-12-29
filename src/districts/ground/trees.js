@@ -1,8 +1,8 @@
 // Street trees between the landmarks, grown by the shared kit (HK_PROPS.grove). Positions and crown
 // widths are measured; heights follow from the width, and the species is a broad-leaved street tree or
 // a royal palm. A dozen trees are grown once and set out again and again, turned and sized a little
-// differently. Each tree has its leaves while the eye is within `reach` metres of it, the nearest `most`.
-window.buildStreetTrees=function(id,{reach=420,most=340}={}){
+// differently. Each tree has its leaves while the eye is within `reach` metres of it, the nearest `most` trees and `low` shrubs.
+window.buildStreetTrees=function(id,{reach=420,most=240,low=400}={}){
   const T=window.THREE,root=new T.Group(),eye=new T.Vector3(),sizes=[2,2.6,3.3,4.2],{leaves=[1,1,1]}=window.HK_STREETS?.find(s=>s.id===id)??{};
   const models=[...sizes.flatMap(r=>[["camphor",1],["camphor",2],[r<2.3?"paperbark":"acacia",3]].map(([kind,seed])=>({r,h:3.6+r*1.6,kind,seed}))),{r:1.7,h:9.5,kind:"palm",seed:1},{r:1.7,h:10.5,kind:"palm",seed:2},...[1,4,7,9].map(seed=>({r:2.1,h:7,kind:"foxtail",seed})),
     // Shrubs of a planter, where an area sets them out itself: two green ones and one with bronze leaves.
@@ -24,7 +24,7 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
   const trees=window.HK_STREET_TREES[id].map(([x,z,r,palm])=>planted(x/10,0,z/10,r/10,palm));
   // What an area sets out itself: shrubs [x, y, z, width, height, 1 for bronze leaves 2 for a tuft, 4 for a sunlit one or 5 for one in the dark of a crown], and trees that stand on a terrace or in a garden: [x, y, z, crown radius, as the fourth value of a street tree, 3].
   // A fourth value of .5 is a broad-leaved tree in flower, light yellow-green.
-  for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){if(bronze===3){trees.push(planted(x,y,z,wide,high));continue;}const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,dark:bronze===5,n:bronze===4?tufts+2:bronze===2||bronze===5?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||bronze>3||wide>2.5?1:3)+(bronze===2||bronze>3?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
+  for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){if(bronze===3){trees.push(planted(x,y,z,wide,high));continue;}const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,low:true,dark:bronze===5,n:bronze===4?tufts+2:bronze===2||bronze===5?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||bronze>3||wide>2.5?1:3)+(bronze===2||bronze>3?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
   const lump=n=>tufts&&(n===tufts+1||n===tufts+2)?tufts:n===bushes+1?bushes:tiers&&n===tiers?5:n>5&&n<9?n-3:n===11?5:n,counts=models.map((_,n)=>trees.filter(tree=>tree.n===n).length),lumps=models.map((_,n)=>trees.filter(tree=>lump(tree.n)===n).length);
   const enlarged=({n,matrix})=>{const m=models[n],l=models[lump(n)];return m===l||!m.h?matrix:matrix.clone().scale(new T.Vector3(m.r/l.r,m.h/l.h,m.r/l.r));};
   const middle=new T.Vector3(),wide=new T.Sphere();for(const t of trees)middle.add(t);middle.y=0;middle.divideScalar(trees.length||1);
@@ -78,7 +78,8 @@ window.buildStreetTrees=function(id,{reach=420,most=340}={}){
     if(!near)return;
     // Every tree changes at a distance of its own, so no ring moves across the streets.
     for(const tree of trees)tree.d=Math.hypot(at.x-tree.x,at.y,at.z-tree.z)*tree.early;
-    const close=allowed?trees.filter(tree=>tree.d<reach).sort((a,b)=>a.d-b.d).slice(0,most):[],taken=new Set(close);
+    // Trees and the many low shrubs are counted apart: a hedge must not take the leaves of the trees above it.
+    const close=(small,n)=>trees.filter(tree=>!tree.low===!small&&tree.d<reach).sort((a,b)=>a.d-b.d).slice(0,n),taken=new Set(allowed?[...close(false,most),...close(true,low)]:[]);
     near.set(taken);far.set(new Set(trees.filter(tree=>!taken.has(tree))));
   };
   return root;

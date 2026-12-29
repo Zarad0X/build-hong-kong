@@ -24,7 +24,7 @@ make(kit){
     for(let u=2;u<F.L;u+=4.4)F.box(u-.13,u+.13,h-1.7,h-1.42,0,.22,{colour:"dedcd4",kind:"paint",skip:"b",small:true});
     for(let u=15-run;u<F.L;u+=15)F.plane(u-.09,u+.09,0,h+.9,.012,{colour:"2f2c29"});run=(run+F.L)%15;});
   // Earth under the trees, and the dark safety surface of the playground (from above, 2022-06).
-  for(const ring of WOODS)flat(ring,FLOOR(ring[0][0])+.04,{colour:"5d6844",kind:"plaster",dirt:.8});flat([[246.6,178.6],[245.3,187.9],[240.4,193.1],[236.3,198.2],[243,201.2],[247.8,199.8],[273.1,188.7],[275.2,185.8],[270.6,180],[257,179.4]],10.16,{colour:"5f4540",kind:"plaster",dirt:.6});
+  for(const ring of WOODS)flat(ring,FLOOR(ring[0][0])+.04,{colour:"5d6844",kind:"pebble",dirt:0});flat([[246.6,178.6],[245.3,187.9],[240.4,193.1],[236.3,198.2],[243,201.2],[247.8,199.8],[273.1,188.7],[275.2,185.8],[270.6,180],[257,179.4]],10.16,{colour:"5f4540",kind:"pebble",dirt:0});
   // The deck: it reaches over the pavement at the corner and crosses the mouth of Chatham Road South (seen from below on 2022-05-04, from above on 2025-03-05).
   const DECK=[[290.1,186.5],[290.4,181],[289.6,174],[294,173.4],[297.5,170],[310,155.2],[331.8,144.6],[337.4,160.7],[296.3,180.4],[293.9,187.3]],top=10.1,low=6.4;
   flat(DECK,top,{colour:"8d9290",kind:"tile",dirt:.5});flat(DECK,low,{colour:"57534e",kind:"plaster",dirt:.8},-1);

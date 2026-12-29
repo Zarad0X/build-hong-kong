@@ -18,6 +18,19 @@ window.tstSite={
     ["quay","九龍公眾碼頭"],["walk","海濱長廊"],["gallery","有蓋通道"],["museum","太空館"],["art","藝術館海旁"],["entry","藝術館入口"],["salisbury","梳士巴利道"],["hotel","半島車庭"],["heritage","1881 古蹟群"],["plan","俯瞰街區"],["night","維港夜色"]]
 };
 
+// Planted beds of the promenade: {ring, trees: [[x, z, height]]}, in the metres of the site. On the map their trees and shrubs are grown with
+// those of the streets (ground/tst-garden.js, which has Salisbury Garden too); the single-model viewer grows them itself.
+window.tstBeds=(()=>{
+  const oval=(x,z,w,d,n=16)=>Array.from({length:n},(_,i)=>[x+w*Math.cos(i*2*Math.PI/n),z+d*Math.sin(i*2*Math.PI/n)]),bed=(ring,...trees)=>({ring,trees});
+  return [bed([[-67,30],[-64,41],[-58,51],[-54,55],[-47,48]]),bed([[-48,60],[-40,65],[-29,69],[-22,70],[-42,53]]),
+    bed([[-98,-41],[-91,-22],[-84,-6],[-80,-16],[-79,-41]],[-89,-27,8],[-84,-36,9]),bed([[-82,-5],[-73,-12],[-59,-8],[-65,0],[-76,6]],[-72,-5,7],[-77,-1,6]),
+    bed([[104,-76],[130,-85],[143,-83],[128,-72],[117,-61]],[126,-72,10],[119,-70,8.5],[113,-76,8]),
+    ...[[93,28,8],[93,42,7],[102,53,7.4],[81,43,8.2],[77,31,6.6]].map(([x,z,h])=>bed(oval(x,z,2.78,2.41),[x,z,h])),
+    ...[[100,14,6],[110,44,5],[89,49,5.6],[81,13,4.6],[229,-29,5.4],[251,4,5.8],[255,15,4.8],[252,38,5.2],[230,51,6]].map(([x,z,h])=>bed(oval(x,z,2.18,2.13),[x,z,h])),
+    ...[145,150,155,161,194,201,207].map((x,i)=>bed(oval(x,55-(x-145)*.084,2.25,1.31),[x,55-(x-145)*.084,5.4+i%3*.8])),
+    bed(oval(523,-8,4.21,4.21),[523,-8,6.68]),bed([[475,2.3],[475,-.35],[508,-2.6],[508,.21]])];
+})();
+
 window.buildTstGround=function(atlas){
   const T=window.THREE,root=new T.Group(),v=(x,y,z)=>new T.Vector3(x,y,z);
   root.name="tst_common_ground";
@@ -172,47 +185,18 @@ window.buildTstGround=function(atlas){
     box(paint,x,.061,z,3.22,.025,.132,.077);
   }
   const ring=(x,z,w,d)=>Array.from({length:24},(_,i)=>[x+w*Math.cos(i*pi/12),z+d*Math.sin(i*pi/12)]);
-  const spray=hk.spray(311,28),ball=new T.IcosahedronGeometry(1,0);
-  const greens=["#405e39","#648339","#4b7335","#778942","#385d41"].map(c=>stone(c,.96));
-  const tips=greens.map(m=>stone(m.color.clone().multiplyScalar(1.37),.94,{vertexColors:true}));
-  function tree(x,z,h){
-    if(!atlas)hk.contact(root,x,.06,z,h*1.1,h,.65);
-    const a=v(x,0,z),b=v(x+.18,h*.65,z-.16);
-    line(timber,a,b,h*.027);
-    for(let i=0;i<11;i++){
-      const angle=2.4*i,r=h*(.102+rand()*.204),q=v(x+Math.cos(angle)*r,h*(.65+rand()*.34),z+Math.sin(angle)*r);
-      line(timber,b.clone().multiplyScalar(1).setY(h*.44),q,.067);
-      const m=(i+Math.floor(x*x))%5;
-      put(ball,greens[m],q,v(h*.234,h*.192,h*.212),angle);
-      put(spray,tips[m],q.clone().add(v(0,h*.088,0)),v(h*.282,h*.248,h*.274),angle);
-    }
-  }
-  function garden(outline,trees){
+  // Beds: kerb and earth. In the viewer the shared kit grows what stands in them.
+  const grown=!atlas&&window.HK_PROPS?.grove?window.HK_PROPS.grove({group:root,seed:"tst"},"close"):null;
+  function tree(x,z,h,kind="camphor"){hk.contact(root,x,.06,z,h*1.1,h,.65);grown?.tree(x,0,z,h,{kind,spread:h*.8,seed:Math.round(x+z)&7});}
+  for(const {ring:outline,trees} of window.tstBeds){
     slab(kerb,outline,-.084,.26);
-    const mid=outline.reduce((a,[x,z])=>a.add(v(x,0,z)),v(0,0,0)).divideScalar(outline.length);
-    slab(grass,outline.map(([x,z])=>[.934*x+.066*mid.x,.934*z+.066*mid.z]),.262,.284);
-    for(const [x,z,h] of trees)tree(x,z,h);
-    for(let j=0;j<outline.length;j++){
-      const [x,z]=outline[j],[a,b]=outline[(j+1)%outline.length],n=Math.floor(Math.hypot(x-a,z-b)/.62);
-      for(let i=0;i<n;i++){
-        const p=v(x+(a-x)*i/n,.49,z+(b-z)*i/n).lerp(mid,.132);
-        const s=.32+rand()*.32;
-        put(ball,greens[i%5],p,v(.61,s,.56),i);
-        if(!atlas||i%2===0)put(spray,tips[i%5],p.clone().setY(.65),v(.69,s+.22,.69),i);
-      }
-    }
+    const mid=outline.reduce((a,[x,z])=>a.add(v(x,0,z)),v(0,0,0)).divideScalar(outline.length),inner=outline.map(([x,z])=>[.934*x+.066*mid.x,.934*z+.066*mid.z]);
+    slab(grass,inner,.262,.284);
+    if(!atlas)for(const q of trees)tree(...q);
+    grown?.shrubs([...inner,inner[0]].map(([x,z])=>[x+(mid.x-x)*.08,.27,z+(mid.z-z)*.08]),{height:.8,kind:"green",seed:3});
   }
-  garden([[-67,30],[-64,41],[-58,51],[-54,55],[-47,48]],[]);
-  garden([[-48,60],[-40,65],[-29,69],[-22,70],[-42,53]],[]);
-  garden([[-98,-41],[-91,-22],[-84,-6],[-80,-16],[-79,-41]],[[-89,-27,8],[-84,-36,9]]);
   // The road opens towards the junction with Canton Road.
   slab(road,[[-80.4,-85.1],[-83.2,-84.3],[-83.2,-66.9],[-98.2,-64.5],[-87.2,-52.5],[-77.6,-49.5],[-77,-56.9]],-.075,.042);
-  garden([[-82,-5],[-73,-12],[-59,-8],[-65,0],[-76,6]],[[-72,-5,7],[-77,-1,6]]);
-  garden([[104,-76],[130,-85],[143,-83],[128,-72],[117,-61]],[ [117,-73,8],[123,-74,6],[130,-79,7]]);
-  for(const [x,z] of [[224,-63],[224,-51],[224,-37],[93,28],[93,42],[102,53],[81,43],[77,31]])garden(ring(x,z,2.78,2.41),[[x,z,6+rand()*3]]);
-  for(const [x,z] of [[100,14],[110,44],[89,49],[81,13],[114,-56],[229,-29],[233,-22],[251,4],[255,15],[252,38],[230,51]]){
-    garden(ring(x,z,2.18,2.13),[[x,z,4.2+rand()*2.2]]);
-  }
   const seat=(x,y,z,a=0)=>{
     for(const s of [-1,1])box(iron,x+s*Math.cos(a)*1.09,y+.245,z-s*Math.sin(a)*1.09,.13,.49,.62,a);
     for(let i=-2;i<=2;i++)box(timber,x+i*.135*Math.sin(a),y+.515,z+i*.135*Math.cos(a),2.74,.072,.116,a);
@@ -347,31 +331,24 @@ window.buildTstGround=function(atlas){
   slab(paving,eastCourt,-2.65,.017,wall);
   rail([[460,6],[530,2]],.017,true);
   path(granite,[[459,4],[526,-1],[549,-20],[593,-73]],.033,1.57,.034);
-  garden(ring(523,-8,4.21,4.21),[[523,-8,6.68]]);
-  garden([[475,2.3],[475,-.35],[508,-2.6],[508,.21]],[]);
-  const lawn=ring(262,-12,14.32,25.28);
-  garden(lawn,[[252,-23,7.1],[253,-2,6.5],[263,-32,8.1]]);
-  for(const r of [11.6,12.4,13.9,16.42]){
-    const loop=ring(259,25,r,r*.82);
-    path(r===13.9?granite:band,loop.concat([loop[0]]),.017,r===13.9?1.15:.154,.043);
-  }
-  garden([[279,23],[280,-35],[288,-44],[293,-41],[290,-19],[291,8]],[[282,14,7],[284,1,8.3],[284,-9,7.7],[285,-18,9],[285,-28,6]]);
-  garden([[236,-44],[240,-66],[256,-73],[271,-70.5],[265,-50]],[[242,-57,8],[244,-63,10],[252,-68,8.7],[261,-63,6.7],[260,-54,7]]);
-  for(let i=2;i<7;i++){
-    const x=306+i*3.1,z=-80+i*4.7;
-    garden(ring(x,z,2.8,2.51),[[x,z,8.2+rand()*2.9]]);
+  // Salisbury Garden is in the area `tst` as well (ground/tst-garden.js). The viewer has its outlines: lawn, pavilion, the two service blocks, trees.
+  if(!atlas){
+    const at=ps=>ps.map(([x,z])=>[x+203.807,z-384.512]);
+    slab(kerb,at([[69.4,344],[66.3,354],[67.3,367.1],[71.5,378],[77,385],[81,386.2],[85,385],[91.4,376],[94.3,361],[91.6,347],[89.6,342.8],[81.6,345],[72.8,344.4]]),0,.3);
+    slab(grass,at([[70,345],[67,354],[68,367],[72,377.4],[77.4,384.3],[81,385.4],[84.6,384.3],[90.7,375.7],[93.5,361],[91,347.6],[89.2,343.7],[81.6,345.8],[73,345.2]]),.3,.42);
+    slab(panes,ring(282.1,-60.4,11.6,8.3),.1,8.4);slab(zinc,ring(282.1,-60.4,13.9,10.4),8.5,9.1);
+    for(const [ps,h] of [[[[40.3,309.6],[51.8,308.9],[52.2,314.8],[54.4,314.6],[55.1,327.4],[43,328]],4.9],[[[106.6,313.1],[108.4,308.9],[111.6,308.7],[114.2,331.7],[106.4,332.2]],7.9]]){slab(timber,at(ps),0,h*.5);slab(white,at(ps),h*.5,h);}
+    for(const [x,z,h] of [[34.4,301.5,8],[35.6,307.6,8.4],[35,314.4,7.6],[36.8,321,8],[34.6,327.4,7.4],[17,322,7.6],[17.8,341,8],[47,346,6.4],[52,351,6.2],[98,316,7],[101.6,320,7.4],[102.6,328.6,7]])tree(x+203.807,z-384.512,h,"terminalia");
+    for(const [x,z] of [[108,352],[114,358],[108,366],[122,346],[130,340],[139,336],[140,346],[168,334],[168,346]])tree(x+203.807,z-384.512,9.5);
   }
   rail([[272.89,45.46],[310.1,2.16],[309.7,-3.78],[324.81,-4.73],[329.98,60.59]],0,true);
-  path(kerb,[[257,47],[278,26],[298,1],[294,-43],[293,-69]],-.012,4.03,.091);
   for(let i=0;i<9;i++){
     const x=249+i*2.38;
     for(let j=0;j<4;j++)box(timber,x,.49,40.41+.159*j,2.24,.089,.121);
     for(const s of [-1,1])box(iron,x+s*.84,.21,40.64,.111,.47,.58);
   }
-  garden([[314,-18],[321,-19],[326,-54],[309,-72],[300,-63]],[[317,-26,6],[315,-35,8],[312,-43,7],[315,-55,9],[308,-61,8]]);
   for(let x of [145,150,155,161,194,201,207]){
     const z=55-(x-145)*.084;
-    garden(ring(x,z,2.25,1.31),[[x,z,5.26+rand()*2.21]]);
     if(x%2)seat(x,0,z+1.69,.076);
   }
   for(let i=0;i<45;i++){
@@ -381,7 +358,7 @@ window.buildTstGround=function(atlas){
   for(let x of [123,125,128,142,165,171,177,191,193,195,206,211,220,227,242]){
     walker(x,0,-8.5+rand()*5,pi*.74,1);
   }
-  garden(ring(-179,-91,4,26),Array.from({length:4},(_,j)=>[-179+Math.sin(j),-91+26*((j+.5)*.5-1),6+rand()*2.61]));
+  grown?.plant("tst");
   // Neighbouring buildings use measured footprints and simplified elevations.
   const blue=stone("#49616c",.36),sill=stone("#b8ada4"),ivory=stone("#dcd8c8");
   hk.glass("street",blue,.39,56,2.12);

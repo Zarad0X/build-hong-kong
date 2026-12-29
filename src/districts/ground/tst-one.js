@@ -1,9 +1,5 @@
-// 彌敦道北端：The ONE、美敦大廈、The Mira、栢麗購物大道。逐幢照有日期的照片做，出處見 studio/districts/tst.md。
+// 彌敦道北端：美敦大廈、The Mira、栢麗購物大道。逐幢照有日期的照片做，出處見 studio/districts/tst.md。
 // s 由 (13, 200) 起沿彌敦道向北，d 向西為正。招牌只寫照片拍到的字，廣告畫面是自畫的占位圖。
-// The ONE was measured in photographs whose cameras were fitted to the recorded outlines: one from a roof in Peking Road
-// (2020-07, the whole tower), one from Kowloon Park (2011-10), one from the pavement opposite (2020-12) and one from
-// Granville Road (2020-11); its look of 2026-01 is compared with a view from the south. Levels are the record's: terrace
-// 118.4, tower 155.14 and stone slab 163.1 m above datum, less the 9.5 m of the street in front.
 (window.HK_TST_SIDES??={}).one=(()=>{
 const old=window.HK_STREET_OLD(41),spot=(s,d)=>[13-.0678*s-.9977*d,200-.9977*s+.0678*d];
 // The banyans of the Government's register of old trees, YTM/26 to YTM/16: place, height and girth on record (OpenStreetMap © contributors, ODbL);
@@ -22,10 +18,6 @@ const crowns=old.grow(BANYANS,{place:spot,foot:s=>s<562?.7:.12,low:1.7,level:.45
   const v=[x+25.54,y-1.39,z+266.6],f=[.7506,.5376,-.3845],r=[.4559,0,.89],to=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],far=to(v,f);return far<.5||far>9||(to(v,r)+w*.6)/far<-.17;});
 return {
 cuts:[
-  [495.2,-16,485.2,-16.1],[485.2,-16.1,485.7,-18.8],[485.7,-18.8,469.5,-21.9],[469.5,-21.9,479.6,-74.7],[479.6,-74.7,485.1,-100.4],[485.1,-100.4,510.4,-95.4],[510.4,-95.4,505.5,-70],[505.5,-70,498.1,-31.3],[498.1,-31.3,495.2,-16],
-  [485.1,-100.4,488.7,-122.9],[488.7,-122.9,495.1,-121.7],[495.1,-121.7,495.4,-122.9],[495.4,-122.9,514.8,-119.3],[514.8,-119.3,510.4,-95.4],
-  [476.5,-16,468.4,-16],[468.4,-16,469.5,-21.9],[469.5,-21.9,477.3,-20.3],[477.3,-20.3,476.5,-16],
-  [485.2,-16.1,483,-16.1],[483,-16.1,483.5,-19.1],[483.5,-19.1,485.7,-18.8],
   [452.4,-14.9,442,-14.8],[458.2,-44.9,452.4,-14.9],[550.2,-16.3,495.2,-16],[558.5,-76.3,550.2,-16.3],
   [404.6,18.2,539.4,16.7],[404.5,34.2,404.6,18.2],[539.4,16.7,539.5,33.4]],
 // Hedges in the stone planters under the banyans (2022-07, 2022-08, 2026-07).
@@ -38,151 +30,6 @@ make({front,street,odd,even,mid,letter,rand,pipe}){
   const pane=(F,u0,u1,v0,v1,c,w=0,dirt=0)=>F.plane(u0,u1,v0,v1,w,{kind:"glass",colour:c,dirt,uv:[[0,1.5],[1,1.5],[1,1.8],[0,1.8]]});
   // A straight round-edged bar between two places of a wall, from w0 out to w1; its long edges are closed.
   const strut=(F,u0,v0,u1,v1,wide,w0,w1,o)=>{const l=Math.hypot(u1-u0,v1-v0),x=-(v1-v0)/l*wide/2,y=(u1-u0)/l*wide/2,p=[u0-x,v0-y],q=[u1-x,v1-y],r=[u1+x,v1+y],s=[u0+x,v0+y];F.slab((v1-v0)*(u1-u0)>0?[s,p,q,r]:[p,s,r,q],w0,w1,o);};
-
-  // ==== The ONE, 100 ====
-  {
-    const W=front(485.7,-18.8,469.5,-21.9),S=front(469.5,-21.9,479.6,-74.7),X=front(479.6,-74.7,485.1,-100.4),E=front(485.1,-100.4,510.4,-95.4);
-    const white={colour:"dfe3e5",kind:"metal",dirt:.12},tan={colour:"d0bda9",kind:"stone",dirt:.18},grey={colour:"8f9396",kind:"stone",dirt:.2},STEP=1.466;
-    const ledge=(F,v,h=.35,out=.35)=>F.box(0,F.L,v,v+h,0,out,{...white,skip:"blr"});
-    // Glass of a storey or more: dark panes, thin frames.
-    const sheet=(F,v0,v1,c,rows,{step=STEP,off=0,u0=0,u1=F.L,frame="9fb0ba"}={})=>{pane(F,u0,u1,v0,v1,c);bars(F,u0,u1,v0,v1,step,range(rows-1,i=>v0+(v1-v0)*(i+1)/rows),frame,{off});};
-    // The mosaic: opaque white, grey and blue panes, read off the photographs row by row from the top.
-    const TONE={W:["dbe2ec","paint"],G:["7d828d","paint"],B:["1d4590","glass"]};
-    const mosaic=(F,rows,edges,first,{u0=0,tone={}}={})=>{F.plane(u0,F.L,edges.at(-1),edges[0],0,{colour:"1c2631",kind:"metal"});
-      rows.forEach((row,j)=>{const wide=i=>i?first+(i-1)*STEP:0;for(let i=0;wide(i)<F.L-.05;i++){const k=row[i<row.length?i:(i*7+j*3)%row.length],a=Math.max(u0,wide(i)),b=Math.min(F.L,wide(i+1));if(b-a<.08)continue;const [c,kind]=tone[k]??TONE[k],shade=k==="B"?pick(["1d4590","17397c","2650a0","122d62"]):c;
-        F.plane(a+.03,b-.03,edges[j+1]+.03,edges[j]-.03,.03,{kind,colour:shade,dirt:kind==="glass"?0:.12,uv:[[0,1.5],[1,1.5],[1,1.8],[0,1.8]]});}});};
-    const west="BGBWBWWWBWW WBBGGGBBBBW BWBBWGWWGGB BBBWBBBWBBB BBWWBBBBBBB GGGGBGGGWWG BBGBWWBGGWW BBWWWGGWWBW BGBGBBWWBBB BBBWWBBBBGB BBBBBBGGBBB GWWWWBGBWWW GWGGBBWWBBW GBBGGGWBBBG BBBBWGGGBWB BBWWBBBGBWB BBBWBWBBBBB WGGGBGGBWWW WBWWBBWWWGG GGBWWGBBBBB BWGBGGBWWBB BBBWBBBWBBB BBWBBWBBWBB WWWBWWWGWWW WBGGBBWGGGG BBWWWGGGWWW GBWBBBWWBBB BBBGGBBBBGB BBBBBWGGBBB WWBGWWWBGGW".split(" ");
-    const south="WBBBWWBBWWBBWWBBWBBBBBWBBBGBWWBBBBBG WWBBBBWWBBWWWBBBWWBBBBWWBBBWWBBWWBBB BBBBBBBBBBBBWWWBWBBWBBBWBBBBBBBBBBBB BBWBBBBBBBBBBWBBBBBBWBBBBWWBBBBWBBBB GBBWBWBBBBBWBBBBBWWBBBBBWBBBBBBBBBBB BBBBBBWWBBBWWWBBBWBBBBBBBBWBBBBWWBBB WBBWWWBBWBBBBBBWWWBBWWBBWWWWGBBBBBBG WWWWBBBBWWWWWBWWBBBBWBBBBWBBBBWWWBBB BBWBBBWWBBBBWBBBBBWBBBWBBWBBBWBBBBBB BBBBBBBWBBBBBBBBWBBBBWWBBBBBBBBBBBBB BBWWBBBBBBBWWBBBWBBBBBWBBBBBBBBWBBBB WBBWBBBBBWWWBBWWWWWBBBWBBWBBWBWWBBBG WBBBWBBBWBBBBWWBBBBBWWBBWWWWWBBBBBBG BBBWWWBBWWBWWBBBBBBBBWBWBBBBBBBBBBBB BBBBWBBBBBBBWWWBBBBBBWBBBBBBBBBBBBBB GGWBBBBBBBBBBBWWBWWBBBBBWBBBGWBGGBBB BBBBBBBBBBBBBBBBBBBBBWWWBBWBBWWWWGWB WWWBBBWBBBBBBBBBWBBBBBWBB BBBBWWBBWWBBWWBWWBBBBBWBB BBBWWBBWWBBBWBBBWWBBBBWBB BBBBBBWBBBBWBBBBBBBWWBBBWW BBBBBBBBBBBBBWWWBBBBBBBBB BBBWWBBBBBBBBBWBBBBBBBBWB WWWWBBBBBBBBWBWWBWBBBWBBB BBWBWWWBWBBBWWBBBWWBWWBBW WWWBWBBBWWBBBWWBWBBWWBBBB BBBBWWWWBBBBBBBBBBBBWBWBB BBBBBBBBBBBBBBBBBBBBBBWBB BBBWBBBGBBBWWGBGWBWWBBBBB WWWBBBBBBBWWBBWWWBWBBBBBB".split(" ");
-    const lowW="BBWBWBGBBGB GBWWGGGWWGB BBBWGWBWBBB BBBWBBGBWBB GWWGBBGWWBG BBBGBBWBWBB BBGGBWBBBBB".split(" "),lowS="BBWBWGBGWGWGGWGGWW BWWGGBBWGBWWWWWGGW BBWGBBBWGGBWGBGWGW BBBGBWBWBBBWBWGWGW GWGGWWBWBBWWWWGWWG BBGBBWBWBBBBWGGGWG BBGBWBGBBWBGGGWGWG".split(" ");
-    const high=range(31,i=>79.8-i*.8865),low=[31.6,30.2,28.6,26.1,24.4,22.85,20.4,18.4];
-    mosaic(W,west,high,1.44);mosaic(S,south,high,.33);mosaic(W,lowW,low,1.44);mosaic(S,lowS,low,.33,{tone:{W:["bfcadb","paint"],G:["69738a","paint"]}});
-    for(const F of [W,S,X]){for(const v of [18.2,31.7,35.5,52.85,80.05,94])F!==X&&ledge(F,v);
-      if(F!==X){sheet(F,32.05,35.5,"1f3f74",2);sheet(F,35.85,47.9,"2f6290",5);sheet(F,47.9,52.85,"1a3a6c",2);sheet(F,80.4,94,"2f6290",6);}}
-    // East of the step in the wall: glass with grey panels, the lattice and its glass above.
-    sheet(X,0,80.2,"2c4c74",34,{step:STEP});for(let i=0;i<120;i++){const a=Math.floor(rand()*17)*STEP,b=Math.floor(rand()*32)*2.359;X.plane(a+.05,a+STEP-.05,b+.05,b+2.31,.02,{colour:pick(["8f989c","7c858a","a9b0b2"]),kind:"paint",dirt:.15});}ledge(X,80.05,.3);sheet(X,80.4,94,"2f6290",6);
-    for(const [a,b] of [[4.5,13]])for(const v of [28.3,22.6])S.box(a,b,v,v+.3,.03,.08,{colour:"3a4048",kind:"metal"});
-    // The slanting lattice: white tubes before the glass, crossing at every angle.
-    const tubes=(F,list,wide=.42,u0=0)=>{for(const [a,b,c,d] of list)strut(F,a+u0,b,c+u0,d,wide,.12,.5,{...white,colour:"e6e9ea"});};
-    tubes(W,[[.87,91.1,3.2,93.6],[3.2,93.5,8.9,88],[1.6,92,16.1,88.5],[2,87.4,16.1,91.1],[.87,88.2,8.45,80.5],[9.4,87.5,15.95,80.95],[2.3,87.5,16.1,87.52],[9.08,80.5,9.09,93.8],
-      [0,48.8,16.3,47.6],[2.4,48.1,5.7,35.9],[3.6,48.1,16.3,44.6],[9.7,48,6.65,35.8],[14.7,47.5,8.25,35.9],[0,45,7.4,40.6],[8.9,39.8,15.6,36]]);
-    tubes(S,[[0,91.4,10.6,94.1],[0,88.9,27.4,82.4],[3.4,94.1,7.2,81],[12,94.1,8.6,81],[15.95,94.1,2.6,80.7],[10.9,94.1,31.2,82.7],[20,94.1,23.3,82.2],[36,94.1,24,82.1],[39.45,94.1,36.7,83.05],[40.3,94.1,43.35,83.5],[36.7,94.1,53.7,88.4],[53.7,91.5,45.5,83.5],[53.4,94.1,51.25,84.1],[3,87.8,53.7,87.85],
-      [0,47.1,32,49.1],[1.5,46.9,3.75,36.7],[2.25,45.5,9.75,45.1],[11.25,47.25,4.5,36],[15,47.25,5,36],[0,44.25,27.75,35.75],[13,47.25,16.25,35.75],[15,47,21.5,35.5],[23.25,48,10.5,35.75],[27.25,48.25,24,35.75],[13.25,35.75,29.75,39.75],[26.25,44,30.5,44.75],[16.5,34.5,21.25,18]]);
-    S.slab([[0,80.2],[53.7,80.3],[53.7,84.1],[0,80.5]],.02,.1,{kind:"glass",colour:"27466e"});strut(S,0,80.4,53.7,84.1,.6,.1,.55,{...white,colour:"e6e9ea"});
-    tubes(X,[[0,84.2,24,87],[2,94,12,85.4],[9.5,94,14.5,86],[21.8,94,18.4,81],[0,90.6,20,86.6],[14,94,19.8,86.8],[0,88.6,8,94]]);
-    W.plane(4.5,11.3,39.6,42,.03,{colour:"8a9399",kind:"shutter"});
-
-    // The stone slab at the north-west corner: plain tan stone from the pavement to the billboard, louvres let into it.
-    const N1=front(495.2,-16,485.2,-16.1),R=front(485.2,-16.1,485.7,-18.8),R2=front(485.35,-16.1,485.35,-24.6);
-    const louvres=(F,list)=>{for(const [a,b,c,d] of list)F.plane(a,b,c,d,.02,{colour:"a08f7e",kind:"shutter",dirt:.2});};
-    N1.plane(0,N1.L,18,153.6,0,tan);R.plane(0,R.L,18.2,109,0,tan);R2.plane(0,R2.L,109,153.6,0,tan);
-    louvres(N1,[[.5,2.8,137.4,146.1],[.6,4.3,131.9,137.2],[.5,4.3,126.4,130.7],[.5,4.3,119.8,124.1],[.4,2.8,117.7,118.6],[4.6,7.3,117.7,118.6],[7.5,8.7,110,114.3],[7.5,9.5,102.4,106.7],[7.5,9.5,94.8,99.1],[7.5,9.5,86.5,90.8],[.5,2.6,78.5,82.8]]);
-    louvres(R2,[[1.4,3.9,132.2,136.5],[1.4,3.9,126.7,131.1],[1.4,3.9,121.3,125.7],[1.4,2.7,110.3,114.8],[5.2,6.5,133.3,136.5]]);
-    N1.box(0,N1.L,153.3,153.6,-.4,0,{...tan,skip:"b"});for(const v of [96,121,126.5,137.5])N1.box(-.14,.14,v,v+.5,0,.9,{colour:"2b2c2e",kind:"metal",small:true});
-    // Its foot on Nathan Road: a tall column of advertisement panels, a louvre, a framed window; shops under the edge.
-    N1.box(4.05,9.65,12.3,35,0,.06,{colour:"8c8f90",kind:"metal"});
-    [["b0303a","2a2c30","e9e4da"],["2d4256","c9b25a","dfe6ea"],["ece9ee","b3447a","8f8a94"],["d9694e","f2e6dc","f2e6dc"],["efece6","e07a3e","4a4744"]].forEach(([g,x,y],i)=>{const a=[30.65,26.6,22.25,17.85,12.4][i],b=[34.85,30.4,26.35,22,17.6][i];N1.sign(4.15,9.55,a,b,{w:.05,deep:.05,ground:g,side:"8c8f90",px:40,draw:(c,w,h)=>{c.fillStyle="#"+x;c.beginPath();if(i%2)c.ellipse(w*.5,h*.36,w*.2,h*.2,0,0,7);else for(let k=0;k<3;k++)c.arc(w*(.28+.24*k),h*(.34+.1*(k%2)),h*.13,0,7);c.fill();c.strokeStyle="#"+y;c.lineWidth=h*.05;c.beginPath();for(let k=0;k<=20;k++)c.lineTo(w*(.18+.032*k),h*(.74+.07*Math.sin(k*.7+i)));c.stroke();}});});N1.box(4.1,9.6,9.3,11.7,.0,.05,{colour:"8d8478",kind:"shutter"});
-    N1.sign(4.2,9.5,5,8.95,{w:.02,deep:.12,ground:"23262a",px:60,draw:(c,w,h)=>{const t=c.createLinearGradient(0,0,w,h);t.addColorStop(0,"#c3d0dc");t.addColorStop(1,"#8ea3b8");c.fillStyle=t;c.fillRect(w*.03,h*.04,w*.94,h*.92);c.fillStyle="rgba(52,60,74,.75)";c.beginPath();c.ellipse(w*.62,h*.5,w*.16,h*.3,.3,0,7);c.fill();}});
-    {const a=N1.shop(.35,4.6,{top:3.9,type:"glass",frame:"2a2b2c",room:"d9d2c4",sells:"wear",goods:.5}),b=N1.shop(5.2,9.7,{top:3.9,type:"glass",frame:"2a2b2c",room:"e2d9c8",sells:"jewels",goods:.7});N1.wall(0,N1.L,0,18,[a,b],tan);N1.box(.2,9.85,4,4.75,0,.3,{colour:"303234",kind:"metal"});}
-
-    // Behind the lattice: the band of upright louvres with its three white rails and its rounded corner.
-    const at=(a,t)=>[469.5+.1879*a+.9822*t,-21.9-.9822*a+.1879*t],arc=(a,t,r,n)=>range(n+1,i=>{const k=i/n*Math.PI/2;return [a+r-r*Math.cos(k),t+r-r*Math.sin(k)];});
-    const run=(pts,f)=>pts.slice(1).map((p,i)=>{const F=front(...at(...pts[i]),...at(...p));f(F,i);return F;});
-    const rim=[[.5,16.4],...arc(.5,.5,3.2,7),[53.8,.5],[80,.9],[80,26.2]];
-    run(rim,F=>{F.plane(0,F.L,94.3,109,0,{colour:"74777b",kind:"slats",dirt:.2,uv:[[0,0],[F.L*1.1,0],[F.L*1.1,14],[0,14]]});F.plane(0,F.L,94.3,109,-.06,{colour:"3d4045",kind:"metal"});for(const [v,h,w] of [[94.7,.5,.3],[100.3,.4,.16],[102.5,.4,.16],[108.4,.95,.4]])F.box(0,F.L,v,v+h,-.1,w,{...white,skip:"blr"});
-      F.plane(0,F.L,109.3,110.7,.1,{kind:"glass",colour:"a9c0c4",dirt:-1});F.box(0,F.L,110.68,110.76,.06,.14,{...white,small:true,skip:"b"});if(F.L>6)for(let u=1.4;u<F.L;u+=1.46)F.plane(u-.03,u+.03,109.2,110.7,.12,{colour:"c9ced0",kind:"metal",small:true});});
-
-    // ---- The tower on the terrace: rounded decks, glass set back in steps, three white frames. ----
-    const deck=(pts,v0,v1,back,o,{top="9a9c9a",under="a9aba9"}={})=>{run(pts,(F,i)=>{F.plane(0,F.L,v0,v1,0,o);const p=pts[i],q=pts[i+1];if(Math.abs(p[0]-q[0])>.02&&p[1]<back){street.area([at(...p),at(...q),at(q[0],back),at(p[0],back)],top,{kind:"stone",y:v1});const t=(p[1]+q[1])/2,B=front(...at(p[0],0),...at(q[0],0));flat(B,0,B.L,v0+.004*(i%2),-back,-t,{colour:under,kind:"stone",light:.82});}});};
-    const rail=(pts,v,c="b5c7c6")=>run(pts,F=>{F.plane(0,F.L,v,v+1.15,-.12,{kind:"glass",colour:c,dirt:-1});F.box(0,F.L,v+1.12,v+1.2,-.17,-.07,{...white,small:true,skip:"b"});});
-    const storey=(pts,v0,v1,c,rows=2)=>run(pts,F=>sheet(F,v0,v1,c,rows,{step:1.3,frame:"8ea1ad",off:F.L>3?.65:0}));
-    const stone={colour:"9b9fa1",kind:"stone",dirt:.2},GLASS="355a78";
-    // Terrace level: a dark wall far back, planting along the rail, white columns up to the deck or the glass box over them.
-    run([[5.8,14.8],[5.8,8],[20,8],[20,6],[53,6],[53,26]],F=>{F.plane(0,F.L,109,120,0,{colour:"45413d",kind:"stone"});for(let u=1;u<F.L-2;u+=4.2)F.plane(u,u+2.8,109.1,112.4,.03,{kind:"glass",colour:"27343c"});});
-    const box=(a,t,w,l,v0,v1,o=white)=>{const F=front(...at(a-w/2,t),...at(a+w/2,t));F.box(0,F.L,v0,v1,-l,0,{...o,skip:""});};
-    for(const [a,v] of [[7.5,120],[14,120],[22.8,113.4],[31.5,113.4],[40.3,113.4],[52.4,113.4]])box(a,2.6,1.75,1.75,109,v,{...white,dirt:.2});
-    storey([[25,9],[25,3],[53.8,3],[53.8,26]],114.4,120,GLASS,3);deck([[24.6,9],[24.6,2.7],[54,2.7],[54,26]],113.3,114.4,26,{...stone});
-    for(const [a,b] of [[3,24],[27,37],[41,79]])run([[a,1.5],[b,1.6]],F=>{F.box(0,F.L,109,109.7,-.8,0,{colour:"77787a",kind:"stone"});F.leaves(.2,F.L-.2,109.7,-.4,{high:.9,wide:.8,n:Math.round(F.L*9),size:3});});
-    const B=[[.3,15.2],...arc(.3,.2,6,9),[54.4,.2],[54.4,26]];deck(B,120.1,121.9,26,{...white,colour:"b9bdbe",kind:"stone"},{under:"b9bcbb"});rail(B,121.9);
-    storey([[2.6,15],...arc(2.6,4,4.5,5),[53.8,4],[53.8,26]],121.9,126,GLASS,2);
-    for(const [a,b] of [[4,8.5],[16,20.5],[25.5,30],[34.5,39],[42,46]])run([[a,3.9],[b,3.9]],F=>{for(let u=.1;u<F.L-.3;u+=.62)F.box(u,u+.5,122,124.6,0,.1,{colour:"d6dadb",kind:"metal",skip:"bu"});});
-    const A=[[2.2,15],...arc(2.2,3.4,5,7),[53.9,3.4],[53.9,26]];deck(A,126,127.9,26,stone);rail(A.slice(0,-1),127.9);
-    // Balconies between slab and first frame, one above the other a little further back; east of the third frame the floors come forward.
-    const east=t=>[...arc(35,t,3.4,5),[53.8,t],[53.8,26]],bay=[[127.9,132.1,133.9,8.5],[133.9,138.3,140.3,9.3],[140.3,144.4,147.4,10]];
-    for(const [v0,v1,v2,t] of bay){storey([[11.5,14],[11.5,t+1.6],[35.2,t+1.6]],v0,v1,GLASS,2);deck([[11,14],...arc(11,t-.6,3.4,5),[35.4,t-.6]],v1,v2,15,stone);
-      storey([[35,14],...east(3.9)],v0,v1,GLASS,3);deck([[34.8,14],...arc(34.8,3.7,3.5,5),[54,3.7],[54,26]],v1,v2,26,stone);
-      run([[13,t+1.5],[17,t+1.5]],F=>{for(let u=0;u<F.L;u+=.7)F.box(u,u+.55,v0+.1,v0+2.7,0,.1,{colour:"d6dadb",kind:"metal",skip:"bu"});});}
-    for(const [v,t] of [[133.9,8.7],[140.3,9.5]])rail([[11.2,14],...arc(11.2,t-.7,3.2,5),[14,t-.7]],v);
-    // The glass box beside the slab, and the roof storey behind grey louvres.
-    storey([[5.8,15],[5.8,8.4],[11.4,8.4],[11.4,14]],127.9,147.4,"2f5674",10);street.area([at(5.8,8.4),at(11.4,8.4),at(11.4,16),at(5.8,16)],"8f9193",{kind:"plaster",y:147.45});
-    run([[12,14],[12,11.5],[35,11.5],[35,5.4],[53.4,5.4],[53.4,26]],F=>F.plane(0,F.L,147.4,152.6,0,{colour:"8d9194",kind:"shutter",dirt:.2}));street.area([at(5.8,8.4),at(53.6,4),at(53.6,26),at(5.8,26)],"9c9d9b",{kind:"plaster",y:147.425});
-    // The frames: a leg down to the terrace deck, a beam from its head back to the slab.
-    const post={colour:"dcdfe0",kind:"stone",dirt:.12};
-    for(const a of [14.95,23.75,32.55]){box(a,4,1.7,1.8,128,153.6,post);box(a,5.8,1.7,19.5,150.3,153.6,post);}
-    for(const a of [41.4,53.5])box(a,4,1.6,1.6,147.4,153.6,post);
-    run([[14.95,4.4],[53.5,4.4]],F=>{for(const v of [153.2])F.box(18,F.L,v,v+.3,-.3,0,post);for(let u=19.6;u<F.L;u+=1.6)F.box(u,u+.16,147.4,153.2,-.3,-.1,{colour:"c6cacb",kind:"metal"});});
-    run([[5.6,14.9],[14.2,14.9]],F=>{F.box(0,F.L,150.3,153.6,-1.7,0,post);});
-
-    // ---- North side: mauve panels with upright stripes of blue glass (2012-10), seen over the hotel. ----
-    const NA=front(498.1,-31.3,495.2,-16),NB=front(505.5,-70,498.1,-31.3),NC=front(510.4,-95.4,505.5,-70),mauve={colour:"b3aeb8",kind:"stone",dirt:.15};
-    NA.plane(0,NA.L,0,153.6,0,mauve);NB.plane(0,NB.L,0,153.6,0,mauve);NC.plane(0,NC.L,0,109,0,mauve);
-    const stripe=(F,a,b,v0,v1)=>pane(F,a,b,v0,v1,"5c82b0",.03);for(const u of [5.5,14.5,20,29.5,35])stripe(NB,u,u+3.1,14,u>33?122:147);for(const u of [2.5,9])stripe(NA,u,u+2.6,14,u>8?112:140);for(const u of [3,11,19])stripe(NC,u,u+3,30,100);
-    const NE=front(...at(53.8,3.8),...at(53.8,26.2));NE.plane(0,NE.L,109,113.3,0,{colour:"6f7173",kind:"stone"});
-    street.area([at(6,14.9),at(53.8,14.9),at(53.8,26.2),at(0,26.2)],"a2a3a1",{kind:"plaster",y:152.9});
-    // East end above the annex.
-    sheet(E,41.7,94.3,"3f6788",24);E.plane(17,E.L,41.7,94.3,.05,mauve);
-
-    // ---- The billboard on the roof: a truss 7 m deep, its two long sides one picture each (what it shows changes; ours is our own). ----
-    const k=[.1874,-.9823],p0=[487.9,-16.5],p1=[494.9,-16.5],L=55.7,far=p=>[p[0]+k[0]*L,p[1]+k[1]*L],BS=front(...p0,...far(p0)),BN=front(...far(p1),...p1),BW=front(...p1,...p0),BE=front(...far(p0),...far(p1)),steel={colour:"3b3e42",kind:"metal",dirt:.3};
-    const picture=(c,w,h)=>{const t=c.createLinearGradient(0,0,w,h);t.addColorStop(0,"#c8553d");t.addColorStop(.25,"#b43a78");t.addColorStop(.7,"#8a3f97");t.addColorStop(1,"#6a4aa6");c.fillStyle=t;c.fillRect(0,0,w,h);c.fillStyle="rgba(255,196,120,.85)";c.beginPath();c.arc(w*.2,h*.48,h*.3,0,7);c.fill();c.lineWidth=h*.09;c.strokeStyle="rgba(250,240,248,.9)";c.beginPath();for(let i=0;i<=60;i++){const x=w*(.34+.6*i/60),y=h*(.5+.24*Math.sin(i*.42));i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();};
-    for(const F of [BS,BN]){F.sign(0,F.L,155.6,168.6,{w:0,deep:.25,ground:"8a3f97",side:"2c2e31",glow:.25,px:22,draw:picture});F.plane(0,F.L,155.6,168.6,-.12,{...steel});F.box(0,F.L,155.4,155.65,-.3,.5,{...steel,skip:"b"});}
-    for(const F of [BW,BE]){for(const u of [.15,F.L-.15])F.box(u-.13,u+.13,155.5,168.7,-.2,0,steel);for(let i=0;i<5;i++){const a=155.6+i*2.6;F.box(0,F.L,a,a+.18,-.2,0,steel);strut(F,i%2?0:F.L,a,i%2?F.L:0,a+2.6,.18,-.18,-.02,steel);}F.box(0,F.L,168.5,168.7,-.2,0,steel);}
-    street.area([p0,far(p0),far(p1),p1],"4a4d50",{kind:"metal",y:168.65});
-    for(let u=3;u<L;u+=7)for(const F of [BS,BN])F.box(u-.3,u+.3,152.9,155.5,-.7,-.1,{...steel,colour:"b7b3ac"});
-    BW.pipe([[1,168.7,-.5],[1,170.6,-.5],[.2,171,2.4]],.09,{colour:"8f9294"});
-
-    // ---- The sign box on the corner and the entrance beside it (2020-12, 2022-08). ----
-    const C=front(476.5,-16,468.4,-16),CS=front(468.4,-16,469.5,-21.9),CN=front(477.3,-20.3,476.5,-16),M=front(483.5,-19.1,477.3,-20.3),K=front(485.2,-16.1,483,-16.1),KS=front(483,-16.1,483.5,-19.1);
-    const pale={colour:"b9c4b6",kind:"metal",dirt:.2},gold={colour:"b7b19b",kind:"metal",dirt:.2};
-    // Louvres as one band round the corner: blades from end to end before the frames (2020-11, 2022-08).
-    const BAND=[9.8,12],blades=(F,u0,u1,v0,v1,w)=>{F.plane(u0,u1,v0,v1,w-.1,{colour:"33342f",kind:"metal"});const n=Math.round((v1-v0)/.18);for(let i=0;i<n;i++){const v=v0+(v1-v0)*(i+.2)/n;F.box(u0,u1,v,v+.085,w-.09,w+.05,{colour:"9a9c97",kind:"metal",dirt:.2,skip:"b"});}};
-    // Curtains of bamboo strips behind the upper glass, two rows of them.
-    const bamboo=(F,u0,u1)=>{for(const [a,b] of [[12.65,14.2],[14.25,16.95]])F.plane(u0,u1,a,b,.03,{colour:"cda98a",kind:"curtain",dirt:.1,light:.95});};
-    for(const [F,n] of [[C,6],[CS,4],[CN,3]]){
-      for(const [a,b,c] of F===CS?[[16.95,17.8,"b9bda6"],[14.2,16.95,"54493c"],[12.6,14.2,"4a4036"],[12,12.6,"a9b498"],[7.35,9.9,"10151c"],[5.95,7.35,"10151c"]]:[[17.1,17.8,0],[14.55,17.1,"d3d1c1"],[12.85,14.55,"cfcdbd"],[11.95,12.85,"c3c3b4"],[7.35,9.9,0],[5.95,7.35,0]]){pane(F,0,F.L,a,b,"33454b");if(c)F.plane(.05,F.L-.05,a+.08,b-.05,.012,{colour:c,kind:"paint",dirt:.2});F.box(0,F.L,b-.05,b+.05,0,.1,{...pale,skip:"b",small:true});}
-      F.box(0,F.L,17.75,18.25,-.1,.35,white);F.plane(0,F.L,4.4,5.95,.02,{colour:"b9cbbb",kind:"paint",dirt:.15});
-      for(let i=0;i<=n;i++){const u=F.L*i/n;F.box(Math.max(0,u-.05),Math.min(F.L,u+.05),4.4,17.8,0,.16,{...pale,skip:"b"});}blades(F,0,F.L,...BAND,.26);if(F===CS){bamboo(F,2.95,F.L-.05);F.box(.45,1.15,12.65,16.95,.01,.05,{colour:"d6d2c4",kind:"plaster"});}flat(F,0,F.L,4.4,-2.6,0,{colour:"c8c6bf",light:.8});}
-    // The two parts of its name: a thin silver script with a wide arc over it, and red capitals.
-    C.sign(.7,3.7,9.7,13.2,{w:.36,deep:.08,ground:null,glow:.12,px:120,draw:(c,w,h)=>{c.strokeStyle="#c9ced0";c.lineCap="round";c.lineWidth=h*.022;c.beginPath();c.ellipse(w*.62,h*.34,w*.42,h*.28,-.35,Math.PI*.95,Math.PI*1.98);c.stroke();letter(c,w,h,["The",.56,.70,.42,"#c9ced0",{serif:true,italic:true,weight:400}]);}});
-    C.sign(3.5,7.2,9.95,11.8,{w:.36,deep:.1,ground:null,glow:.35,px:120,lines:[["ONE",.5,.54,1.02,"#d8325c",{latin:true,weight:400,fit:1}]]});
-    {const o={colour:"cbbf9f",kind:"metal",dirt:.2},G=front(476.8,-18.2,468.8,-18.2),g=G.shop(.4,7.6,{top:3.5,type:"glass",panes:4,frame:"b3a273",room:"e4dcc8",sells:"wear",goods:.5,inside:3.4});G.wall(0,G.L,0,4.4,[g],o);G.box(0,G.L,3.55,4.3,0,.12,{colour:"b5a67f",kind:"slats"});for(const u of [.1,C.L-.35])C.box(u,u+.28,0,4.4,-.3,0,pale);}
-    // Bay between box and stone: glass, a louvre, and over the doors a white panel with the name in it (2022-08).
-    pane(M,0,M.L,9,18.2,"3c5560");M.plane(.1,M.L-.1,11.5,16.1,.012,{colour:"cfcdbd",kind:"paint",dirt:.2});bars(M,0,M.L,9,18.2,1.55,[11.4,13.8,16.2],"b9c4b6");M.plane(0,M.L,7.3,9,.02,{colour:"55585a",kind:"shutter"});M.box(0,M.L,17.75,18.25,0,.3,white);
-    M.box(0,M.L,4,4.4,-.2,2.9,{colour:"c9ccc9",kind:"metal"});M.sign(.7,5.8,4.55,7.25,{w:2.2,deep:.2,ground:"f1f1ee",side:"c9ccc9",glow:.3,px:80,draw:(c,w,h)=>{for(let i=0;i<9;i++){c.fillStyle=["#d8a0a8","#a8bfa0","#c9b48c","#a9b7cc"][i%4];c.beginPath();c.arc(w*(.1+.1*i),h*(.78+.08*(i%2)),h*.05,0,7);c.fill();}letter(c,w,h,["The",.27,.36,.42,"#8a8d90",{serif:true,italic:true,weight:400}]);letter(c,w,h,["ONE",.63,.38,.40,"#d8325c",{latin:true,weight:400}]);}});
-    {const g=M.shop(.3,6,{top:3.9,type:"open",room:"d8d2c6",goods:0,inside:1.4,floor:"a9a49a"});M.wall(0,M.L,0,7.3,[g],{colour:"8f9694",kind:"metal"});M.plane(0,M.L,0,3.9,-1.7,{colour:"5b5650",kind:"room",light:.8});}
-    for(const F of [K,KS]){F.plane(0,F.L,0,18.2,0,tan);F.box(0,F.L,17.9,18.25,-.1,.1,white);}KS.plane(.3,KS.L-.3,9,12,.02,{colour:"8d8478",kind:"shutter"});KS.box(.3,KS.L-.3,4.8,8.6,0,.08,{colour:"5f7f8c",kind:"glass"});
-    // South wall on Granville Road: the pale-framed front of the lower floors, 21.5 m long.
-    {const u1=21.5,o={...gold,skip:"b"},LIT=13;pane(S,LIT,u1,12.6,18.05,"3a352c",.02);S.plane(0,4.1,4.4,9.8,.02,{colour:"10151c",kind:"paint"});pane(S,4.1,u1,4.4,9.8,"181c20",.02);
-      S.plane(0,u1,12,12.6,.1,{colour:"a9b498",kind:"paint",dirt:.2});bamboo(S,0,LIT);S.plane(2.66,4.06,12.6,16.95,.05,{colour:"b5b38e",kind:"paint",dirt:.15});S.plane(0,4.1,16.95,18.05,.05,{colour:"b5b99c",kind:"paint",dirt:.15});blades(S,4.1,LIT,16.95,18.05,.16);blades(S,0,u1,...BAND,.26);
-      for(let i=0;i<9;i++)S.box(LIT+.5+i*.92,LIT+.62+i*.92,16.2+.5*(i%2),16.28+.5*(i%2),.03,.05,{colour:"fff0cf",kind:"lamp",small:true});
-      for(const [a,b,list] of [[4.4,9.8,[4.4,6.9]],[12,18.1,[12,12.6,14.2,16.95,18.05]]]){for(let u=1.18;u<=u1;u+=STEP)S.box(u-.05,u+.05,a,b,.05,.34,o);for(const v of list)S.box(0,u1,v-.045,v+.045,.05,.2,o);}
-      // The name runs from the corner box on to this wall: both stand in one line.
-      CS.sign(1.88,8,7.15,8.65,{w:.1,deep:.05,ground:null,glow:.3,lines:[["BEAUTY BAZAAR",.5,.5,.62,"#e9e6dd",LATIN]]});CS.sign(3.7,6.2,5.98,6.45,{w:.1,deep:.05,ground:null,glow:.3,lines:[["HARVEY NICHOLS",.5,.5,.86,"#e9e6dd",LATIN]]});
-      for(const [c,u] of [["鮨",1.75],["千",4.7],["寿",7.4]])S.sign(u-.6,u+.6,14.1,15.6,{w:.36,deep:.08,ground:null,glow:.45,lines:[[c,.5,.5,.92,"#fbf3dc",{kai:true}]]});
-      // Lit pictures behind the lower glass; they change, so these are our own.
-      [["b3202c","e9dfd2"],["d8c6b2","b98b72"],["b3202c","d9b06a"],["cfc8c0","6d3b46"]].forEach(([g,c],i)=>{const u=4.2+i*4.4;S.sign(u,u+2.75,5.3,9.6,{w:.045,deep:.02,ground:g,glow:.55,px:26,draw:(x,w,h)=>{x.fillStyle="#f1ebe2";x.fillRect(0,0,w,h*.2);x.fillStyle="#"+c;x.beginPath();x.ellipse(w*.52,h*.58,w*(i%2?.3:.22),h*.24,.3,0,7);x.fill();x.fillStyle="rgba(255,255,255,.35)";x.fillRect(w*.2,h*.84,w*.6,h*.05);}});});
-      // Shops with a floor to walk on: shelves standing off the back wall, goods on them, a low table in the middle. 推斷：貨品沒有照片。
-      const stocked=(a,b)=>{const top=3.5,z=-.22,back=z-2.4,hole=S.shop(a,b,{top,type:"glass",frame:"2b2c2d",room:"d9cdb8",goods:0,inside:1.5}),f=(p,q,v,h,w0,w1,c,x={})=>S.box(p,q,v,v+h,w0,w1,{colour:c,kind:"paint",small:true,skip:"bu",light:.85,...x}),tones=pick([["e8e2d6","cbbfae","8f8272"],["2e2d2e","6b6764","d8d2c8"],["efe9e0","c9a9a0","8c5d5a"]]);
-        const wall=z-1.5;for(let k=0;k<4;k++){const v=.55+k*.62;f(a+.15,b-.15,v,.035,wall+.02,wall+.42,"f0e8d8");for(let u=a+.25;u<b-.4;){const wide=.16+.3*rand(),h=.16+.28*rand();if(rand()<.82)f(u,u+wide,v+.035,h,wall+.06,wall+.2+.18*rand(),pick(tones));u+=wide+.04+.1*rand();}}
-        const m=(a+b)/2;f(m-.75,m+.75,.02,.74,z-.95,z-.4,"8b6a4a");for(let i=0;i<5;i++)f(m-.65+i*.27,m-.45+i*.27,.76,.08+.16*rand(),z-.85,z-.55,pick(tones));return hole;};
-      const shops=range(4,i=>stocked(1.4+i*5.1,5.7+i*5.1));S.wall(0,u1,0,4.4,shops,{colour:"3a3b3b",kind:"metal"});S.box(0,u1,3.7,4.35,0,.4,gold);
-      sheet(S,4.4,18.2,"223a58",6,{u0:u1});S.plane(u1,S.L,9,10.6,.04,{colour:"5a5d60",kind:"shutter"});const more=range(6,i=>i===3?S.shop(u1+.6+i*5.2,u1+4.9+i*5.2,{top:3.5,type:"shutter"}):stocked(u1+.6+i*5.2,u1+4.9+i*5.2));S.wall(u1,S.L,0,4.4,more,{colour:"b9b3a6",kind:"stone"});S.box(u1,S.L,3.75,4.4,0,.3,{colour:"8f9294",kind:"metal"});}
-    // The annex on Carnarvon Road (2017-11, 2025-07): mosaic over a glass bay, a tan wall with advertisement cloths.
-    {const Q=front(485.1,-100.4,488.7,-122.9),V=front(488.7,-122.9,495.1,-121.7),Y=front(495.4,-122.9,514.8,-119.3),Z=front(514.8,-119.3,510.4,-95.4),steps=[41.4,39.2,37,34.8,32.6,30.4,28.2,26,23.8,21.6,19.4];
-      for(const F of [Q,V]){mosaic(F,south.slice(3,13).map(r=>r.replace(/BBB/g,"BGW")),steps,1.2);F.box(0,F.L,41.2,41.75,-.2,.2,white);F.box(0,F.L,19,19.4,0,.7,white);sheet(F,13.2,19,"6d8583",3);F.box(0,F.L,12.8,13.2,0,.7,white);F.plane(0,F.L,11,12.8,.02,{colour:"4a4d4d",kind:"shutter"});sheet(F,4.4,11,"4d5e5f",4);F.box(0,F.L,3.9,4.4,0,.3,pale);}
-      const q=range(4,i=>Q.shop(.6+i*5.5,5.2+i*5.5,{top:3.5,type:"glass",frame:"2b2c2d",room:"ddd2bd",sells:"wear",goods:.5}));Q.wall(0,Q.L,0,3.9,q,{colour:"3d3f3f",kind:"metal"});V.wall(0,V.L,0,3.9,[V.shop(.9,5.6,{top:3.3,type:"open",room:"e3cfae",goods:0,inside:1.2})],{colour:"4c5355",kind:"metal"});V.sign(1.2,5.3,3.35,4.35,{w:.3,deep:.08,ground:null,glow:.4,lines:[["The",.26,.5,.7,"#d9dcdd",{serif:true,italic:true,weight:400}],["ONE",.66,.54,.8,"#d8325c",{latin:true,weight:400}]]});
-      Y.plane(0,Y.L,0,41.7,0,tan);Z.plane(0,Z.L,0,41.7,0,tan);Y.box(0,1.6,0,41.7,0,.1,{colour:"9fb3b0",kind:"glass"});for(const [u,cs] of [[2.2,["d9cfe0","6d4a90","2b2540","e6c7a0","cfd9d2","df6a2c"]],[8,["3d2a63","8d6ab0","d9d4e6","c9a15a","5a7f4a","eceae4"]],[13.6,["b23a4e","e9e2d4","7a2b30","dcd6c4","3c2a26","f0dca8"]]])cs.forEach((c,i)=>Y.box(u,u+5.4,8+i*5.2,13+i*5.2,0,.08,{colour:c,kind:"paint",dirt:.15,skip:"b"}));}
-    for(const F of [W,S,C,N1,M])F.foot(1.2);
-  }
 
   // ==== 美敦大廈 Milton Mansion, 96: ribbons of dark windows between pale walls, a screen of pierced blocks over the door (2020-03, 2022-08). ====
   // Measured in the photograph of 2022-08-31: canopy 5.4 to 6.1 m, storeys of 3.5 m, the floors above 5 m back from Nathan Road.

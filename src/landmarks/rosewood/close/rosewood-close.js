@@ -93,8 +93,9 @@ window.RosewoodClose=k=>{
   const X=-15.75;
   {const w=wall([X,30.9],[X,58.5].map(c=>c));const f=wall([X,60],[X,30.9]);
     for(const z of [31.6,37.3,43,48.7,54.4,59.4])block(door,M.porch,X-.1,X+1.7,Y,13.3,z-.8,z+.8,"tu");
-    // the wing over the canopy is the museum's: here only its foot goes on, louvres and dark windows between the same piers
-    {let l=0;for(const z of [59.4,54.4,48.7,43,37.3,31.6]){const a=60-z-.8,b=60-z+.8;if(a>l){f.pane(door,M.slot,l,a,13.4,14.9,-.05);f.pane(door,M.strip,l,a,14.9,16.4,-.05);for(let y=13.55;y<14.85;y+=.2)f.bar(door,M.thin,l,a,y-.03,y+.03,-.05,.06,false);for(let t=l;t<=a+.01;t+=(a-l)/4)f.bar(door,M.post,t-.05,t+.05,14.9,16.4,-.05,.1,true,false);}f.pane(door,M.stone,Math.max(0,a),b,13.3,16.46,.45);f.side(door,M.stone,Math.max(0,a),13.3,16.46,-.05,.45);f.side(door,M.stone,b,13.3,16.46,-.05,.45,true);l=b;}f.bar(door,M.canopy,0,f.L,16.34,16.52,-.05,.5);}
+    // the wing over the canopy is the museum's: here only its foot goes on, louvres and dark windows between the same piers,
+    // closed level by one band of stone in the plane of the piers
+    {let l=0;for(const z of [59.4,54.4,48.7,43,37.3,31.6]){const a=60-z-.8,b=60-z+.8;if(a>l){f.pane(door,M.slot,l,a,13.4,14.9,-.05);f.pane(door,M.strip,l,a,14.9,15.96,-.05);for(let y=13.55;y<14.85;y+=.2)f.bar(door,M.thin,l,a,y-.03,y+.03,-.05,.06,false);for(let t=l;t<=a+.01;t+=(a-l)/4)f.bar(door,M.post,t-.05,t+.05,14.9,15.96,-.05,.1,true,false);}f.pane(door,M.stone,Math.max(0,a),b,13.3,15.96,.45);f.side(door,M.stone,Math.max(0,a),13.3,15.96,-.05,.45);f.side(door,M.stone,b,13.3,15.96,-.05,.45,true);l=b;}f.bar(door,M.stone,0,f.L,15.96,16.52,-.05,.45);}
     f.pane(door,M.wallDark,0,f.L,Y,13.4,.02);f.bar(door,M.canopy,.2,f.L-.2,13.02,13.4,1.7,4.6);f.lid(door,M.soffit,.2,f.L-.2,13.0,0,4.6,false);f.bar(door,M.rail,.2,f.L-.2,13.4,13.44,4.55,4.9);
     for(const [z,kind] of [[34.45,"wall"],[40.15,"doors"],[45.85,"doors"],[51.55,"wall"],[56.9,"glass"]]){const a=60-z-2.05,b=60-z+2.05;
       f.pane(door,M.wallDark,a-.2,b+.2,12.2,13.4,.1);

@@ -330,7 +330,7 @@ window.SheratonClose=k=>{
   green.plant("sheraton_planting");
 
   // The single viewer has no street of its own: a strip of pavement that fades. On the map the district draws it.
-  if(k.studio){const r=window.HK_PROPS.roadside({hk,group:ground,seed:"sheraton"}),o=[[0,0],[5.75,0],[10.55,0],[52.2,.75],[52.2,51.9],[98.5,51.9],[98.5,70.9],[0,70.9]].map(([x,z])=>[gx(x),gz(z)]);r.fade(o,{surface:"bricks",width:4,out:5,y:0,closed:true,side:1});r.finish("sheraton_fade");}
+  if(k.studio){const r=window.HK_PROPS.roadside({hk,group:ground,seed:"sheraton"}),o=[[0,0],[5.75,0],[10.55,0],[52.2,.75],[52.2,51.9],[98.5,51.9],[98.5,70.9],[0,70.9]].map(([x,z])=>[gx(x),gz(z)]);r.fade(o,{surface:"bricks",width:6,out:4,y:0,closed:true,side:-1});r.finish("sheraton_fade");}
 
   root.userData.afterFinish=()=>{
     rooms.finish(root);const aged=window.HK_PROPS.weather({hk});

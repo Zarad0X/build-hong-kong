@@ -41,6 +41,6 @@ make(kit){
   for(const [x,z] of [[334,158],[330,148]])facing([x,z],[0,1]).pipe([[.5,0,0],[.5,low,0]],.6,{colour:"8f8c85",kind:"stone",sides:16});
   // The garden's terrace stands on a plain wall behind the trees of the pavement.
   const GARDEN=[[410.6,109.4],[381.9,130.3],[353.1,152],[341.9,158.5],[333.4,162.6],[331.4,156.6],[333.2,143],[336,134.8],[340.6,131.1],[347.6,116.4],[348.7,88.8],[351.4,57.6],[357.4,48.8],[357.1,23.4],[392.2,28.4],[393.9,45.1],[396.2,58.7],[404.9,68.5],[418.6,83.9],[418.6,89.8],[404.1,100.3]];
-  void split;void pick;skirt(GARDEN,0,11,{colour:"a7a197",kind:"stone",dirt:.7});flat(GARDEN,top,{colour:"cfc9bd",kind:"stone",dirt:.4});
+  void split;void pick;skirt(GARDEN,0,11,{colour:"a7a197",kind:"stone",dirt:.7});flat(GARDEN,top-.04,{colour:"cfc9bd",kind:"stone",dirt:.4});
 }};
 })();

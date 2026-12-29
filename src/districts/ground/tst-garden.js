@@ -106,7 +106,7 @@ make(kit){
   // The block west of the drop-off, with the stepped fountain before it; the lavatories and plant east of the pavilion, one storey higher.
   const FOUNT=[45.4,309.4];
   clad([[40.3,309.6],[51.8,308.9],[52.2,314.8],[54.4,314.6],[55.1,327.4],[43,328],[42.5,318.2],[40.7,318.3]],G,2.7,4.95,{north:1.85});
-  {const arc=k=>Array.from({length:15},(_,i)=>{const t=PI+i/14*PI;return [FOUNT[0]+5.1*k*Math.cos(t),FOUNT[1]+.1+5*k*Math.sin(t)];}),dark={colour:"2a3036",kind:"stone",dirt:.25};
+  {const arc=k=>Array.from({length:15},(_,i)=>{const t=PI+i/14*PI;return [FOUNT[0]+5.1*k*Math.cos(t),FOUNT[1]+.1-(1-k)*.4+5*k*Math.sin(t)];}),dark={colour:"2a3036",kind:"stone",dirt:.25};
     const ringOf=(a,b)=>[...a,...b.slice().reverse()],o=arc(1),i1=arc(.9);skirt([...o],G,G+.55,dark);flat(ringOf(o,i1),G+.55,{colour:"343b42",kind:"stone",dirt:.15});flat(i1,G+.44,{colour:"11171a",kind:"glass",dirt:.2});
     for(let k=0;k<6;k++){const a=arc(.84-.075*k);skirt(a,G+.44,G+.62+k*.15,{colour:"1b2023",kind:"stone",dirt:.2});flat(a,G+.62+k*.15,{colour:"1f2629",kind:k%2?"stone":"glass",dirt:.2});}}
   clad([[105.7,319.2],[106.9,319.2],[106.6,313.1],[108,313],[108.4,308.9],[111.6,308.7],[111.9,314],[112.8,318.8],[113.5,318.8],[114.2,331.7],[106.4,332.2]],G,3.7,7.9);

@@ -273,7 +273,7 @@ window.buildK11=detail=>{
     for(const {l,y,d,drop,a,b} of HEDGES)for(let t=a;t<b;t+=far?.8:.18){const [x,z,u,v]=along(l,t),hang=rnd()<.55,o=hang?.42:(rnd()-.6)*.5;put(x+u*(d+o),y+(hang?-drop*1.5*rnd()**1.4:.12+rnd()*.35),z+v*(d+o),(far?1.05:.6)*(.7+rnd()*.6),hang?1.5:.95,rnd());}
     // Living walls: plants stand in slanting drifts, each kind with its own thickness, their edges broken by leaves (05-2022,
     // 03-2023, 09-2024). kinds: dark fern, green, fresh, yellow, brown, lime, rust; mix: the share of each on this wall
-    {const KIND=[[0x525c3c,.02],[0x68764a,.16],[0x8aa04e,.28],[0xdcc872,.46],[0x6e5c46,0],[0xb4c066,.4],[0xb07f4a,.12]],V=[],U=[],C=[],I=[],h=(i,j,s)=>{const v=Math.sin(i*127.1+j*311.7+s*74.7)*43758.5453;return v-Math.floor(v);},
+    {const KIND=[[0x5e6449,.02],[0x686e52,.16],[0x868f5c,.28],[0xccbc82,.46],[0x6e5c46,0],[0xa4a870,.4],[0xb07f4a,.12]],V=[],U=[],C=[],I=[],h=(i,j,s)=>{const v=Math.sin(i*127.1+j*311.7+s*74.7)*43758.5453;return v-Math.floor(v);},
       soft=(x,y,s)=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3-2*a),v=b*b*(3-2*b);return (h(i,j,s)*(1-u)+h(i+1,j,s)*u)*(1-v)+(h(i,j+1,s)*(1-u)+h(i+1,j+1,s)*u)*v;};
       LIVING.forEach(({l,y0,y1,gap=l.gap,mix=[.26,.2,.2,.14,.06,.12,.02],round=.8,d=.1,lean=.3,thin=1},S)=>{const ca=Math.cos(lean),sa=Math.sin(lean),g=far?1.5:.7,nu=Math.ceil(l.len/g),nv=Math.ceil((y1-y0)/g),base=V.length/3;
         const kind=(t,y)=>{const p=t*ca+y*sa,q=y*ca-t*sa,w=soft(p/6,q/5,S)*4+soft(p/1.7,q/1.7,S+31)*1.1;let n=1/(1+Math.exp((.5-soft(p/9+S*3.7,(q*thin+w)/2.3,S+11)*.76-soft(p/4,(q*thin+w)/1.4,S+5)*.24)*11)),i=0;for(const m of [4,0,1,2,5,3,6]){n-=mix[m]??0;i=m;if(n<0)break;}return i;};

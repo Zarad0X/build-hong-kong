@@ -155,7 +155,7 @@ window.KowloonHotelClose=k=>{
   for(const [a,b] of [[A0-.09,A0-.002],[A1+.002,A1+.09]])EW.bar(shops,jamb,a,b,0,AH-.02,-.2,.08);
   // flat white bricks with deep dark joints (08.jpg; 03.jpg shows them running on to the corner)
   const brick=std("#ffffff",.45,0,{map:hk.canvas(512,512,(c,w,h)=>{c.fillStyle="#2f2d2b";c.fillRect(0,0,w,h);const n=12,B=h/n;for(let j=0;j<n;j++)for(let i=-1;i<3;i++){const x=(i+(j%2)*.5)*w/3+4,y=j*B,v=r()*16,g=c.createLinearGradient(0,y,0,y+B);g.addColorStop(0,`rgb(${226+v},${223+v},${216+v})`);g.addColorStop(1,`rgb(${196+v},${192+v},${184+v})`);c.fillStyle=g;c.fillRect(x,y+4,w/3-7,B-11);}})});M.brick=brick;brick.map.wrapS=brick.map.wrapT=T.RepeatWrapping;
-  EW.bar(shops,mull,.5,A0-.32,0,3.5,0,.05);EW.pane(shops,brick,.52,A0-.34,.05,3.46,.075,(t,y)=>[t/1.2,y/1.26]);
+  EW.bar(shops,mull,.5,A0-.32,0,3.5,0,.05);EW.pane(shops,brick,.52,A0-.34,.05,3.46,.11,(t,y)=>[t/1.2,y/1.26]);
   {const X0=37.1,z0=z_(S0),z1=z_(S1),pale=lit("#d9d6cd",.42,"#f3f1e8"),H=3.05,y0=.12;M.pale=pale;const B=wall([X0,z0],[X0,z1]);B.pane(shops,pale,0,B.L,y0,H);wall([39.6,z0],[X0,z0]).pane(shops,pale,0,39.6-X0,y0,H);wall([X0,z1],[39.6,z1]).pane(shops,pale,0,39.6-X0,y0,H);flat(shops,pale,[[X0,z0],[39.6,z0],[39.6,z1],[X0,z1]],y0+.005);flat(shops,ceil,[[X0,z0],[39.6,z0],[39.6,z1],[X0,z1]],H,false);
     EW.pane(shops,see,S0,S1,y0,H,-.02);for(const t of [S0,(S0+S1)/2,S1])EW.bar(shops,steel,t-.02,t+.02,y0,H-.01,-.05,.03,true,false);for(const y of [1.15,1.95])block(shops,M.white,X0+.02,X0+.42,y,y+.03,z1+.1,z0-.1);
     for(let i=0;i<4;i++)rod(shops,lampM,[38.6,H-.01,z0-.4-i*.7],[38.6,H-.03,z0-.4-i*.7],.07,.07,12);k.rack=()=>k.rail([X0+.75,z0-.25],[X0+.75,z1+.25],1.72);}
@@ -189,7 +189,7 @@ window.KowloonHotelClose=k=>{
     for(const z of [1.35,-.45,-2]){rod(shops,steel,[38.7,.06,z],[38.7,1.15,z],.025,.025,8);rod(shops,steel,[38.7,.06,z],[38.7,.09,z],.17,.17,16);block(shops,hoard,38.72,38.74,1.05,1.32,z-.2,z+.2);}
   }
   // the pale beam with the arcade's name, lit from behind; gold cove above it
-  EW.bar(shops,M.white,A0-.35,A1+.5,AH,AH+.56,.004,.35);
+  EW.bar(shops,M.white,A0-.35,A1+.5,AH-.03,AH+.56,.004,.35);
   {const d=.375,y=AH+.17,B=A0-.35,geo='"Avenir Next","Futura","Century Gothic","Helvetica Neue",Arial,sans-serif',o={side:"#54585e",deep:.035,spread:true,halo:"#bcd9ff"};
     letters(shops,EW,"THE KOWLOON HOTEL",B+.12,B+3.15,y-.01,y+.23,d,"#1c1d22",geo,500,o);letters(shops,EW,"購物商場",B+3.62,B+4.78,y-.02,y+.23,d,"#1c1d22",fonts.hei,500,{...o,halo:"#dfeaff"});
     letters(shops,EW,"KPM",B+5.03,B+5.54,y,y+.21,d,"#c58a3c",geo,700,{side:"#7a5526"});letters(shops,EW,"九龍半島醫學中心",B+5.98,B+7.26,y+.01,y+.18,d,"#7a5236",fonts.hei,600,{side:"#3b271a"});

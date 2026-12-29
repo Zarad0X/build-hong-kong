@@ -142,6 +142,7 @@ window.SheratonClose=k=>{
 
   // ==== the way into the hotel (2022-10-19): eleven steps of black stone, scrolled rails, four steel doors, a chequered wall ====
   const LX=5.0,FLOOR=1.78;                                       // the plane of the doors and the floor behind them
+  const steel=std("#55575a",.28,.4,{emissive:"#4a4b4c",emissiveIntensity:.2});   // the polished rails and grilles of 2022-10-19
   {
     const g=hotel,F=WALL.w;F.g=g;const a=36.95,b=43,mid=(a+b)/2,n=11,rise=FLOOR/n;
     const slate=clad.tile(std("#565c60",.35,0,{emissive:"#565c60",emissiveIntensity:.35}),{color:"#565c60",grout:"#17181a",size:[620,600],joint:4,bond:0,vary:.10,gloss:.25,uv:true}),dark=std("#1f2022",.3,.1,{emissive:"#1f2022",emissiveIntensity:.3}),
@@ -166,12 +167,12 @@ window.SheratonClose=k=>{
       D.rod(st,[[right?v-.16:u+.16,y0+.9,.13],[right?v-.16:u+.16,y0+2.2,.13]],.02,8);}
     // two wrought rails: a brass bar, an iron one, bent bars between, and a scroll at the foot
     for(const s of [-1,1]){const u=mid+s*.80,lo=[.02+2*rise,-.65],hi=[FLOOR+.10,-3.25],at=(t,h,o=0)=>F.at(u+o,lo[0]+(hi[0]-lo[0])*t+h,lo[1]+(hi[1]-lo[1])*t);
-      for(const [h,o,r,m] of [[.98,.08,.032,C.brass],[.98,-.08,.036,C.iron],[.80,0,.022,C.iron],[.16,0,.022,C.iron]])rod(g,m,at(0,h,o),at(1,h,o),r,8);
-      for(let i=0;i<=15;i++){const t=i/15;rod(g,C.iron,at(t,i%5?.16:-.12),at(t,.98),i%5?.011:.02,5);if(i<15){const e=1/30;line(g,C.iron,[at(t,.16),at(t+e*.6,.42),at(t+e*1.4,.56),at(t+e*2,.80)],.009,4);rod(g,C.iron,at(t+e,.82),at(t+e,.97),.008,4);}}
-      const scroll=[];for(let i=0;i<=26;i++){const t=i/26*Math.PI*3.4,r=.34*(1-i/32);scroll.push(F.at(u,lo[0]+.98-.36+r*Math.cos(t),lo[1]+.12+r*Math.sin(t)));}line(g,C.iron,scroll,.024,6);for(const o of [-.08,.08])line(g,C.iron,[at(0,.98,o),F.at(u+o,lo[0]+.96,lo[1]+.16),F.at(u+o,lo[0]+.88,lo[1]+.28),F.at(u+o,lo[0]+.78,lo[1]+.24)],.05,8);
-      line(g,C.iron,[at(1,.98),F.at(u,FLOOR+1.08,-3.45),F.at(u,FLOOR+.96,-3.55)],.035,8);}
+      for(const [h,o,r,m] of [[.98,.08,.032,C.brass],[.98,-.08,.036,steel],[.80,0,.022,steel],[.16,0,.022,steel]])rod(g,m,at(0,h,o),at(1,h,o),r,8);
+      for(let i=0;i<=15;i++){const t=i/15;rod(g,steel,at(t,i%5?.16:-.12),at(t,.98),i%5?.011:.02,5);if(i<15){const e=1/30;line(g,steel,[at(t,.16),at(t+e*.6,.42),at(t+e*1.4,.56),at(t+e*2,.80)],.009,4);rod(g,steel,at(t+e,.82),at(t+e,.97),.008,4);}}
+      const scroll=[];for(let i=0;i<=26;i++){const t=i/26*Math.PI*3.4,r=.34*(1-i/32);scroll.push(F.at(u,lo[0]+.98-.36+r*Math.cos(t),lo[1]+.12+r*Math.sin(t)));}line(g,steel,scroll,.024,6);for(const o of [-.08,.08])line(g,steel,[at(0,.98,o),F.at(u+o,lo[0]+.96,lo[1]+.16),F.at(u+o,lo[0]+.88,lo[1]+.28),F.at(u+o,lo[0]+.78,lo[1]+.24)],.05,8);
+      line(g,steel,[at(1,.98),F.at(u,FLOOR+1.08,-3.45),F.at(u,FLOOR+.96,-3.55)],.035,8);}
     // latticed planters with fan palms at both sides of the doors, stepped blocks before them
-    for(const [u,v] of [[a+.05,a+1.25],[b-1.25,b-.05]]){const w0=-4.6,w1=-3.45,y=FLOOR;for(const [p,q_] of [[[u,w1],[v,w1]],[[v,w1],[v,w0]],[[u,w0],[u,w1]]]){const A=F.at(p[0],0,p[1]),B=F.at(q_[0],0,q_[1]),S=plan(g,A[0],A[2],B[0],B[2]);S.plane(dark,.06,S.L-.06,y,y+1.0,-.10);for(let i=0;i<=6;i++)S.box(C.iron,S.L*i/6-.02,S.L*i/6+.02,y,y+1.3,-.02,.02,"b");for(let i=0;i<=6;i++)S.box(C.iron,0,S.L,y+.05+i*.20,y+.08+i*.20,-.02,.02,"b");}
+    for(const [u,v] of [[a+.05,a+1.25],[b-1.25,b-.05]]){const w0=-4.6,w1=-3.45,y=FLOOR;for(const [p,q_] of [[[u,w1],[v,w1]],[[v,w1],[v,w0]],[[u,w0],[u,w1]]]){const A=F.at(p[0],0,p[1]),B=F.at(q_[0],0,q_[1]),S=plan(g,A[0],A[2],B[0],B[2]);S.plane(dark,.06,S.L-.06,y,y+1.0,-.10);for(let i=0;i<=6;i++)S.box(steel,S.L*i/6-.02,S.L*i/6+.02,y,y+1.3,-.02,.02,"b");for(let i=0;i<=6;i++)S.box(steel,0,S.L,y+.05+i*.20,y+.08+i*.20,-.02,.02,"b");}
       const p=F.at((u+v)/2,0,-4.0);fanPalm(p[0],FLOOR+1.45,p[2],1.35,.60,10,Math.round(u));}
     for(const [i,j,h] of [[0,0,.55],[0,1,.85],[1,1,1.1],[0,2,1.25],[1,2,1.5],[1,0,.75]])F.box(tread,b-.42*(i+1),b-.42*i,.02,.02+rise+h,-1.0-.42*j,-.58-.42*j,"b");
     // steel plate and leopard lamps on the pier to the right
@@ -183,7 +184,7 @@ window.SheratonClose=k=>{
   // ==== the lobby behind the doors (photographs of 2012 and 2019; where it lies in the plan is a guess) ====
   {
     const g=hotel,x0=LX+.05,x1=22.5,z0=33.6,z1=46.4,y=FLOOR,top=8.7,cream=warm("#d9c7a2",.34),black=warm("#1c1614",.10,.35),wall=clad.tile(warm("#bf9d68",.36),{color:"#bf9d68",grout:"#7a5f3a",size:[1200,1040],joint:6,bond:0,vary:.07,gloss:.06,uv:true}),beamM=warm("#5e4c37",.3),
-      marble=std("#fff",.18,.02,{map:texture([2.4,2.4],256,256,(c,W,H)=>{c.fillStyle="#e4d8bd";c.fillRect(0,0,W,H);const r=hk.rng(9);c.fillStyle="#a07a52";for(const [x,y_] of [[0,0],[.5,.5]]){c.beginPath();c.moveTo(W*(x+.25),H*y_);c.lineTo(W*(x+.5),H*(y_+.25));c.lineTo(W*(x+.25),H*(y_+.5));c.lineTo(W*x,H*(y_+.25));c.fill();}c.globalAlpha=.12;c.strokeStyle="#6b4a2c";for(let i=0;i<40;i++){c.beginPath();const a=r()*W,b=r()*H;c.moveTo(a,b);c.bezierCurveTo(a+30*r(),b+20,a-20,b+40*r(),a+40*r(),b+60);c.stroke();}}),emissive:"#d9c7a2",emissiveIntensity:.22});
+      marble=std("#fff",.18,.02,{map:texture([2.4,2.4],256,256,(c,W,H)=>{c.fillStyle="#d6c39b";c.fillRect(0,0,W,H);const r=hk.rng(9);c.fillStyle="#8f6a45";for(const [x,y_] of [[0,0],[.5,.5]]){c.beginPath();c.moveTo(W*(x+.25),H*y_);c.lineTo(W*(x+.5),H*(y_+.25));c.lineTo(W*(x+.25),H*(y_+.5));c.lineTo(W*x,H*(y_+.25));c.fill();}c.globalAlpha=.12;c.strokeStyle="#6b4a2c";for(let i=0;i<40;i++){c.beginPath();const a=r()*W,b=r()*H;c.moveTo(a,b);c.bezierCurveTo(a+30*r(),b+20,a-20,b+40*r(),a+40*r(),b+60);c.stroke();}}),emissive:"#d9c7a2",emissiveIntensity:.22});
     marble.emissiveMap=marble.map;
     slabTop(g,marble,x0,x1,z0,z1,y+.005);block(g,black,x0,x1,y+.005,y+.02,z0,z0+.5);block(g,black,x0,x1,y+.005,y+.02,z1-.5,z1);
     under(g,Q.taupe,x0,x1,z0,z1,top);for(let x=x0+1.1;x<x1;x+=1.9)block(g,beamM,x-.11,x+.11,top-.22,top-.01,z0,z1,"");for(let z=z0+1;z<z1;z+=1.9)block(g,beamM,x0,x1,top-.20,top-.01,z-.11,z+.11,"");
@@ -254,7 +255,7 @@ window.SheratonClose=k=>{
     // the round-nosed beam with its blue letters, and the gallery's rail on top
     const nose=range(9,i=>{const t=-Math.PI/2+i*Math.PI/8;return [.46+.46*Math.sin(t),.30*Math.cos(t)];});for(let i=0;i<8;i++){const [y0,d0]=nose[i],[y1,d1]=nose[i+1];face(g,C.beam,[[PX1,y0,BZ-d0],[PX0,y0,BZ-d0],[PX0,y1,BZ-d1],[PX1,y1,BZ-d1]],[[0,i*.18],[PX1-PX0,i*.18],[PX1-PX0,(i+1)*.18],[0,(i+1)*.18]]);}
     plan(g,PX1,BZ,PX0,BZ).box(C.bandGrey,0,PX1-PX0,.92,GF,-.4,.12);under(g,Q.white,PX0-1,PX1+.5,BZ,18.5,.0);
-    {const F=plan(g,PX1,BZ-.32,PX0,BZ-.32),l=F.L;for(const [w_,c_,i_] of [[.02,"#2f6dff",1],[.10,"#dff1ff",1.1]]){const m=poster(F,l/2-1.05,l/2+1.05,.12,.82,w_,512,171,(c,W,H)=>{if(w_<.05){c.shadowColor=c_;c.shadowBlur=W*.03;c.lineJoin="round";c.strokeStyle=c_;c.save();c.font=`700 ${H*.92}px ${serif}`;c.textAlign="center";c.textBaseline="middle";c.translate(W/2,H*.54);c.scale(W*.90/c.measureText("SOGO").width,1);c.lineWidth=H*.12;c.strokeText("SOGO",0,0);c.restore();}else text(c,"SOGO",W/2,H*.54,H*.92,c_,{font:serif,weight:700,wide:W*.90});},clear);m.material.emissive.set(c_);m.material.emissiveMap=m.material.map;m.material.emissiveIntensity=i_;}
+    {const F=plan(g,PX1,BZ-.32,PX0,BZ-.32),l=F.L;for(const [w_,c_,i_] of [[.02,"#18a4ff",1],[.10,"#c4f0ff",1.1]]){const m=poster(F,l/2-1.05,l/2+1.05,.12,.82,w_,512,171,(c,W,H)=>{if(w_<.05){c.shadowColor=c_;c.shadowBlur=W*.03;c.lineJoin="round";c.strokeStyle=c_;c.save();c.font=`700 ${H*.92}px ${serif}`;c.textAlign="center";c.textBaseline="middle";c.translate(W/2,H*.54);c.scale(W*.90/c.measureText("SOGO").width,1);c.lineWidth=H*.12;c.strokeText("SOGO",0,0);c.restore();}else text(c,"SOGO",W/2,H*.54,H*.92,c_,{font:serif,weight:700,wide:W*.90});},clear);m.material.emissive.set(c_);m.material.emissiveMap=m.material.map;m.material.emissiveIntensity=i_;}
       const R_=plan(g,PX1,BZ+.02,PX0,BZ+.02);R_.plane(C.rim,0,R_.L,GF,GF+1);R_.rod(C.chrome,[[0,GF+1.03,0],[R_.L,GF+1.03,0]],.026,8);}
     // the hall below: cream floor with a black and cream chequered carpet of marble, red mats, glass doors at the end
     const hall=warm("#cdb995",.30),dia=std("#fff",.25,0,{map:texture([.6,.6],128,128,(c,W,H)=>{c.fillStyle="#e6d9b8";c.fillRect(0,0,W,H);c.fillStyle="#1d1a17";c.save();c.translate(W/2,H/2);c.rotate(Math.PI/4);c.fillRect(-W*.62,-H*.09,W*1.24,H*.18);c.rotate(Math.PI/2);c.fillRect(-W*.62,-H*.09,W*1.24,H*.18);c.restore();}),emissive:"#e6d9b8",emissiveIntensity:.18});dia.emissiveMap=dia.map;

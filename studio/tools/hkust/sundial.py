@@ -101,22 +101,22 @@ def add_pydata(name, verts, faces):
 
 # ---------------------------------------------------------------------------
 # 1. MAIN N-S MERIDIAN FLAME-CRESCENT BLADE (Blender X-Z plane; -X=North, +X=South)
-#    Fuller, bolder sweep verified against Sundial.JPG (2008) & 科大火鸡 (2011):
-#    Broad South crescent prow (+2.74, 3.16) through flat-seated keel (0, 0.0)
-#    sweeping out to deep full North belly (-2.56, 3.10) and soaring reverse-S tip (-1.84, 8.50).
+#    Sleeker, taller, crisply tapered silhouette verified against Sundial.JPG (2008) & 科大火鸡 (2011):
+#    Graceful South crescent prow (+2.68, 3.24) through flat-seated keel (0, 0.0)
+#    sweeping out to taut North belly (-2.34, 3.26) and soaring sharp reverse-S tip (-1.74, 8.72).
 # ---------------------------------------------------------------------------
 meridian_outer = sample_chain([
-    ((2.74, 3.16), (2.78, 1.32), (1.58, 0.02), (0.00, 0.00)),
-    ((0.00, 0.00), (-1.78, -0.02), (-2.62, 1.24), (-2.42, 3.36)),
-    ((-2.42, 3.36), (-2.18, 5.02), (-1.42, 6.46), (-1.38, 7.42)),
-    ((-1.38, 7.42), (-1.42, 7.96), (-1.62, 8.32), (-1.84, 8.50)),
+    ((2.68, 3.24), (2.68, 1.34), (1.48, 0.02), (0.00, 0.00)),
+    ((0.00, 0.00), (-1.62, -0.02), (-2.44, 1.26), (-2.26, 3.44)),
+    ((-2.26, 3.44), (-2.02, 5.18), (-1.34, 6.66), (-1.32, 7.64)),
+    ((-1.32, 7.64), (-1.38, 8.18), (-1.56, 8.54), (-1.74, 8.72)),
 ], [16, 16, 14, 10])
 
 meridian_inner = sample_chain([
-    ((2.74, 3.16), (2.06, 1.90), (1.18, 1.36), (0.28, 1.38)),
-    ((0.28, 1.38), (-0.44, 1.44), (-0.86, 2.52), (-1.08, 3.86)),
-    ((-1.08, 3.86), (-1.22, 5.14), (-0.98, 6.26), (-1.12, 7.30)),
-    ((-1.12, 7.30), (-1.26, 7.88), (-1.54, 8.28), (-1.84, 8.50)),
+    ((2.68, 3.24), (2.06, 1.96), (1.16, 1.38), (0.28, 1.40)),
+    ((0.28, 1.40), (-0.42, 1.48), (-0.84, 2.58), (-1.06, 3.96)),
+    ((-1.06, 3.96), (-1.20, 5.28), (-1.00, 6.46), (-1.12, 7.52)),
+    ((-1.12, 7.52), (-1.26, 8.10), (-1.50, 8.50), (-1.74, 8.72)),
 ], [16, 16, 14, 10])
 
 n_m = len(meridian_outer)
@@ -125,10 +125,10 @@ for i in range(n_m):
     t = i / (n_m - 1)
     if t < 0.34:
         s = t / 0.34
-        hw = 0.018 + 0.252 * math.sin(s * math.pi * 0.5) ** 0.82
+        hw = 0.015 + 0.205 * math.sin(s * math.pi * 0.5) ** 0.85
     else:
         s = (t - 0.34) / 0.66
-        hw = 0.015 + 0.255 * (1.0 - s) ** 1.32
+        hw = 0.012 + 0.208 * (1.0 - s) ** 1.38
     meridian_hw.append(hw)
 
 v1, f1 = build_architectural_blade(meridian_outer, meridian_inner, meridian_hw, lambda x, y, z: (x, y, z))
@@ -142,11 +142,11 @@ lat_rad = math.radians(22.34)
 gx, gz = -math.cos(lat_rad), math.sin(lat_rad)
 ux, uz = math.sin(lat_rad), math.cos(lat_rad)
 
-cx0, cz0 = 0.38, 3.86
+cx0, cz0 = 0.38, 3.92
 R_in = 1.98
-R_out = 3.92
+R_out = 3.72
 n_eq = 52
-ang_max = math.radians(82.0)
+ang_max = math.radians(84.0)
 
 eq_outer = []
 eq_inner = []
@@ -156,13 +156,13 @@ for i in range(n_eq + 1):
     a = s * ang_max
     ca, sa = math.cos(a), math.sin(a)
     bell = math.cos(s * math.pi * 0.5)
-    r_o = R_in + (R_out - R_in) * (bell ** 0.66)
+    r_o = R_in + (R_out - R_in) * (bell ** 0.70)
     r_tip_flare = 0.22 * (abs(s) ** 2.0)
     r_i = R_in + r_tip_flare
     r_o = max(r_i + 0.03, r_o + r_tip_flare * 0.65)
     eq_outer.append((r_o * sa, -r_o * ca))
     eq_inner.append((r_i * sa, -r_i * ca))
-    eq_hw.append(0.022 + 0.308 * (bell ** 0.62))
+    eq_hw.append(0.018 + 0.242 * (bell ** 0.66))
 
 eq_verts = []
 eq_faces = []

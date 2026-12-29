@@ -24,7 +24,7 @@
     ["清水灣校園高空鳥瞰（2011 年 8 月，Wikimedia）", "https://commons.wikimedia.org/wiki/File:HKUST_campus_view_looking_from_above.jpg"],
     ["OSM 學術大樓輪廓", "https://www.openstreetmap.org/relation/3174704"]
   ],
-  "props": ["tree", "garden", "street", "roadside", "bus"],
+  "props": ["tree", "garden", "grove", "street", "roadside", "bus", "weather"],
   "azimuth": 0.54,
   "focusZoom": 15.65,
   "pinBearing": 72,
@@ -48,6 +48,7 @@
     "hkust_fountain_and_water"
   ],
   "shadows": true,
+  "occlusion": true,
   "mapShot": [10, 56, 78, 54, 17.55],
   "viewerLight": {
     "study": true,

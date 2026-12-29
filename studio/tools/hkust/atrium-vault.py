@@ -17,15 +17,16 @@ from export_mesh import write_mesh
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 # Verified Atrium skylight geometry (LandsD Z20 ortho + File:Academic Building Hall Ceiling - panoramio.jpg):
-# 12 modular bays along 33.4 m E-W length (bay = 2.7833 m), 12 curved arch bays across 31.6 m N-S span.
+# 12 modular bays along 33.4 m E-W length (bay = 2.7833 m), 14 curved arch bays across 31.6 m N-S span.
+# Shallow single-direction cylindrical barrel vault (rise 3.8 m) with slender painted-white tubular struts (19.jpg!).
 SPAN_X = 31.6
 BAY_Y = 33.4 / 12.0
-RISE = 7.2
-TRUSS_DEPTH = 0.92
+RISE = 3.8
+TRUSS_DEPTH = 0.62
 R_OUT = (0.25 * SPAN_X * SPAN_X + RISE * RISE) / (2.0 * RISE)
 Z_CTR = RISE - R_OUT
 HALF_ANG = math.asin((0.5 * SPAN_X) / R_OUT)
-NX = 12
+NX = 14
 
 bm = bmesh.new()
 
@@ -63,31 +64,31 @@ inner = [arch_pt(ix + 0.5, 0.0, TRUSS_DEPTH) for ix in range(NX)]
 inner_prev = [arch_pt(ix + 0.5, y0, TRUSS_DEPTH) for ix in range(NX)]
 inner_next = [arch_pt(ix + 0.5, y1, TRUSS_DEPTH) for ix in range(NX)]
 
-# Outer primary arch rib at y0 & closing rib at y1 (slightly thinner so adjacent bays seat cleanly)
+# Outer primary arch rib at y0 & closing rib at y1 (slender bright-white tubular steel matching 19.jpg!)
 for ix in range(NX):
-    add_strut(outer0[ix], outer0[ix + 1], 0.105)
-    add_strut(outer1[ix], outer1[ix + 1], 0.088)
+    add_strut(outer0[ix], outer0[ix + 1], 0.058)
+    add_strut(outer1[ix], outer1[ix + 1], 0.048)
 
 # Outer longitudinal glazing purlins spanning y0 -> y1
 for ix in range(NX + 1):
-    r_tube = 0.125 if ix in (0, NX) else 0.092
+    r_tube = 0.072 if ix in (0, NX) else 0.052
     add_strut(outer0[ix], outer1[ix], r_tube)
 
 # Inner space-frame arch chords (connecting inner pyramid apices along X)
 for ix in range(NX - 1):
-    add_strut(inner[ix], inner[ix + 1], 0.078)
+    add_strut(inner[ix], inner[ix + 1], 0.046)
 
 # Inner longitudinal bottom chords spanning bay length (connect seamlessly to neighboring instanced bays!)
 for ix in range(NX):
-    add_strut(inner_prev[ix], inner_next[ix], 0.075)
+    add_strut(inner_prev[ix], inner_next[ix], 0.044)
 
 # Pyramidal tetrahedral web diagonals from each inner node to its 4 outer corners
 for ix in range(NX):
     p_in = inner[ix]
-    add_strut(p_in, outer0[ix], 0.060)
-    add_strut(p_in, outer0[ix + 1], 0.060)
-    add_strut(p_in, outer1[ix], 0.060)
-    add_strut(p_in, outer1[ix + 1], 0.060)
+    add_strut(p_in, outer0[ix], 0.034)
+    add_strut(p_in, outer0[ix + 1], 0.034)
+    add_strut(p_in, outer1[ix], 0.034)
+    add_strut(p_in, outer1[ix + 1], 0.034)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 mesh = bpy.data.meshes.new("AtriumSpaceFrameBay")

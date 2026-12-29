@@ -89,50 +89,56 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
 
   const mat = (color, roughness, extra = {}) => new T.MeshStandardMaterial({color, roughness, ...extra});
   const mats = {
-    mTile: mat("#d6d8da", 0.78),
-    mTileLight: mat("#e2e4e6", 0.74),
-    mTileWarm: mat("#c8cac7", 0.80),
-    mTileDark: mat("#5c6166", 0.82),
-    mSmoothWhite: mat("#e4e6e6", 0.62),
-    mYellowTile: mat("#b7be54", 0.72),
-    mSandstoneRelief: mat("#b8a88a", 0.88),
-    mIvyWall: mat("#2d4e24", 0.94),
-    mPiazzaPave: mat("#beb9af", 0.88),
+    mTile: mat("#c4c5c2", 0.78),
+    mTileLight: mat("#cfd0cd", 0.74),
+    mTileWarm: mat("#b6b6b1", 0.80),
+    mTileDark: mat("#848686", 0.82),
+    mSmoothWhite: mat("#d6d7d4", 0.62),
+    mCofferWhite: mat("#cfd1d2", 0.84),
+    mYellowTile: mat("#b5b988", 0.74),
+    mSandstoneRelief: mat("#b0aba0", 0.88),
+    mIvyWall: mat("#384e2e", 0.94),
+    mPiazzaPave: mat("#b8b4ac", 0.88),
     mPiazzaBand: mat("#5c5a56", 0.88),
-    mPodiumTread: mat("#c4c0b8", 0.86),
-    mPodiumRiser: mat("#d4d2cc", 0.78),
+    mPodiumTread: mat("#bebbb4", 0.86),
+    mPodiumRiser: mat("#c8c8c4", 0.78),
     mAtriumFloor: mat("#a5a4a0", 0.80),
-    mWaffleSoffit: mat("#c8cacb", 0.88),
-    mDriveway: mat("#9a9892", 0.90),
+    mWaffleSoffit: mat("#d0d2d3", 0.86),
+    mDriveway: mat("#9f9b93", 0.90),
     mRoad: mat("#6d7174", 0.92),
     mSidewalk: mat("#949694", 0.90),
-    mConcrete: mat("#909599", 0.90),
-    mRetaining: mat("#63686c", 0.94),
+    mConcrete: mat("#8e9295", 0.90),
+    mRetaining: mat("#666b6d", 0.94),
     mRoof: mat("#9da2a6", 0.88),
-    mDarkRecess: mat("#161d23", 0.92),
+    mDarkRecess: mat("#283038", 0.90),
     mLouver: mat("#4b555e", 0.66, {metalness: 0.24}),
-    mMullion: mat("#242f38", 0.44, {metalness: 0.36}),
-    mWindowBlue: mat("#1e3445", 0.42, {metalness: 0.22}),
-    mGlassSky: mat("#4a7ea3", 0.20, {metalness: 0.18, transparent: true, opacity: 0.56, side: T.DoubleSide}),
-    mGlassCurtain: mat("#5a88aa", 0.18, {metalness: 0.26}),
-    mGlassDark: mat("#192834", 0.24, {metalness: 0.22}),
-    mGlassInterior: mat("#1c2e3d", 0.30, {metalness: 0.16}),
-    mGlassClear: mat("#5a86a4", 0.12, {metalness: 0.18, transparent: true, opacity: 0.36, side: T.DoubleSide}),
-    mRedBird: mat("#e43214", 0.22, {metalness: 0.32}),
+    mMullion: mat("#323d46", 0.42, {metalness: 0.40}),
+    mAlumSilver: mat("#a8b2bc", 0.28, {metalness: 0.64}),
+    mAlumDark: mat("#4c5864", 0.30, {metalness: 0.56}),
+    mSkylightWhite: mat("#eef2f5", 0.34, {metalness: 0.28}),
+    mWindowBlue: mat("#24425a", 0.40, {metalness: 0.24}),
+    mGlassSky: mat("#94ccf0", 0.14, {metalness: 0.16, transparent: true, opacity: 0.44, side: T.DoubleSide}),
+    mCanopyGlass: mat("#4ea88a", 0.16, {metalness: 0.14, side: T.DoubleSide}),
+    mGlassCurtain: mat("#74a4c4", 0.16, {metalness: 0.28}),
+    mGlassDark: mat("#1f303e", 0.22, {metalness: 0.22}),
+    mGlassPortal: mat("#1c2e3e", 0.18, {metalness: 0.26}),
+    mGlassInterior: mat("#223646", 0.26, {metalness: 0.18}),
+    mGlassClear: mat("#6ea0be", 0.10, {metalness: 0.20, transparent: true, opacity: 0.34, side: T.DoubleSide}),
+    mRedBird: mat("#dc282d", 0.20, {metalness: 0.28}),
     mCrimson: mat("#ad1e23", 0.46, {metalness: 0.16}),
-    mJadeGreen: mat("#1e7657", 0.44, {metalness: 0.26}),
-    mAtriumBlue: mat("#295682", 0.44, {metalness: 0.32}),
-    mSteel: mat("#c4ccd2", 0.28, {metalness: 0.78}),
-    mGranite: mat("#24211f", 0.42, {metalness: 0.16}),
-    mSlateWater: mat("#1c2227", 0.20, {metalness: 0.24}),
-    mPoolWater: mat("#22322d", 0.10, {metalness: 0.28, transparent: true, opacity: 0.90}),
-    mYellowRail: mat("#9fa63a", 0.58),
-    mLawn: mat("#446032", 0.95),
-    mHillside: mat("#364f2a", 0.96),
+    mJadeGreen: mat("#1e7657", 0.32, {metalness: 0.32}),
+    mAtriumBlue: mat("#2e5d8a", 0.40, {metalness: 0.32}),
+    mSteel: mat("#ccd4da", 0.24, {metalness: 0.80}),
+    mGranite: mat("#362820", 0.32, {metalness: 0.22}),
+    mSlateWater: mat("#1c2227", 0.14, {metalness: 0.28}),
+    mPoolWater: mat("#243430", 0.08, {metalness: 0.30, transparent: true, opacity: 0.88}),
+    mYellowRail: mat("#908e5a", 0.62),
+    mLawn: mat("#485c38", 0.95),
+    mHillside: mat("#3e4f34", 0.96),
     mSoil: mat("#42382c", 0.98),
   };
 
-  hk.glass("hkust_skylight", mats.mGlassSky, 0.36, 42, 2.8);
+  if (far) hk.glass("hkust_skylight", mats.mGlassSky, 0.36, 42, 2.8);
 
   let closeSurface = null;
   if (!far && typeof window.hkustMaterials === "function") {
@@ -146,13 +152,17 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     mats.mHillside.transparent = true;
     mats.mHillside.depthWrite = false;
     hk.shader(mats.mHillside, "hkust-far-hill", `
-      vec2 uc = (hkPos.xz - vec2(26.0, -4.0)) / vec2(168.0, 100.0);
-      float nEdge = (hkNoise(floor(hkPos.xz * .06)) - .5) * .20;
-      float radFade = 1. - smoothstep(.58, .94, length(uc) + nEdge);
-      float roadCut = 1. - smoothstep(84.0, 94.5, hkPos.z);
-      float fade = clamp(radFade * roadCut, 0., 1.);
-      outgoingLight = mix(vec3(.014,.032,.041), outgoingLight * .64, smoothstep(.05, .86, fade));
-      diffuseColor.a = smoothstep(.0, .60, fade);`);
+      float nEdge = (hkNoise(floor(hkPos.xz * .06)) - .5) * 10.0;
+      float dEdge = min(min(hkPos.x + 146.0, 228.0 - hkPos.x), min(hkPos.z + 114.0, 154.0 - hkPos.z));
+      float boxF = smoothstep(2.0, 20.0, dEdge + nEdge);
+      float cSW = smoothstep(286.0, 244.0, hkPos.x + hkPos.z + nEdge);
+      float cSE = smoothstep(298.0, 258.0, hkPos.x - hkPos.z + nEdge);
+      float cNW = smoothstep(278.0, 240.0, -hkPos.x + hkPos.z + nEdge);
+      float cNE = smoothstep(242.0, 204.0, -hkPos.x - hkPos.z + nEdge);
+      float fade = boxF * cSW * cSE * cNW * cNE;
+      float a = max(fade, smoothstep(.08, .35, hkPos.y));
+      outgoingLight = mix(vec3(.014,.032,.041), outgoingLight * .70, smoothstep(.05, .86, a));
+      diffuseColor.a = a;`);
     mats.mLawn.transparent = true;
     mats.mLawn.depthWrite = false;
     hk.shader(mats.mLawn, "hkust-far-lawn", `
@@ -163,10 +173,10 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
   }
 
   const {
-    mTile, mTileLight, mTileWarm, mTileDark, mSmoothWhite, mYellowTile, mSandstoneRelief,
+    mTile, mTileLight, mTileWarm, mTileDark, mSmoothWhite, mCofferWhite, mYellowTile, mSandstoneRelief,
     mPiazzaPave, mPodiumTread, mPodiumRiser, mAtriumFloor, mWaffleSoffit, mDriveway, mRoad,
-    mSidewalk, mConcrete, mRetaining, mRoof, mDarkRecess, mLouver, mMullion, mGlassSky,
-    mGlassCurtain, mGlassDark, mGlassClear, mRedBird, mCrimson, mJadeGreen, mAtriumBlue,
+    mSidewalk, mConcrete, mRetaining, mRoof, mDarkRecess, mLouver, mMullion, mAlumSilver, mAlumDark, mSkylightWhite,
+    mGlassSky, mCanopyGlass, mGlassCurtain, mGlassDark, mGlassClear, mRedBird, mCrimson, mJadeGreen, mAtriumBlue,
     mSteel, mGranite, mSlateWater, mPoolWater, mYellowRail, mLawn, mHillside,
   } = mats;
 
@@ -210,51 +220,68 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
   // Smooth step helper
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-  // Terrain elevation model shared by hillside mesh & planting placement:
-  //   - onMap (far & mapExterior): tightly trimmed inside campus perimeter (z <= 96, y <= 17.8 m < 20 m!),
-  //     NEVER cutting across University Road or neighboring OSM blocks!
-  //   - viewer (!onMap): natural sculpted Clear Water Bay hillside tucked cleanly behind the West Piazza retaining wall
-  //     (x in [-72, +32], z in [94, 114]) while keeping ALL outer building perimeters (0°, 45°, 90°, 135°, 180°, 225°, 270°, 315°)
-  //     at clear level campus ground (y = 0) with sidewalks & kerbs — ZERO hillside walls blocking eye-street & ZERO underground voids!
-  const xMinT = onMap ? -134 : -156;
-  const xMaxT = onMap ? 224 : 242;
+  // Terrain elevation model shared by hillside mesh & HK_PROPS.grove woodland placement:
+  //   - Replaces the tall vertical grey concrete cliff along z = 96 with a true undulating Clear Water Bay forested hillside
+  //     sloping organically from University Road & the Piazza retaining wall down to y = 0 in BOTH map & viewer views!
+  //   - Keeps ALL outer building perimeters (0° Sports Hall/Library Annex, 90°/135°/180° East/South Wings, 225° SW Wing)
+  //     at clean level ground (y = 0) with paved concrete sidewalks & wall-foot plinths (site 0/0/0/0, eye-street 8/8!).
+  //   - On map/mapExterior (onMap): hillside plateau stays strictly <= 19.6 m (< 20 m terrain threshold) with organic feathered edges!
+  const xMinT = onMap ? -146 : -168;
+  const xMaxT = onMap ? 228 : 246;
   const zMinT = onMap ? -114 : -134;
-  const zMaxT = onMap ? 96 : 132;
+  const zMaxT = onMap ? 154 : 176;
   function terrainHeight(x, z) {
-    if (onMap) {
-      let y = 0;
-      if (z >= 14) y = Y_PIAZZA - 1.0;
-      else if (z >= -52) y = (Y_PIAZZA - 1.0) * (1 - ss(14, -52, z));
-      if (z < -42 && x < 24) y *= (1 - ss(-42, -56, z));
-      const skirt = Math.min(ss(xMinT, xMinT + 20, x), ss(xMaxT, xMaxT - 20, x), ss(zMaxT, zMaxT - 12, z));
-      return Math.max(0, y * skirt);
-    }
-    // Viewer terrain:
-    // 1) Internal campus slope carrying Piazza/Atrium from West Piazza (z >= 14, y = 18.0) down to East LG7 lawn (z <= -52, y = 0)
-    //    strictly INSIDE the Piazza/Atrium core (x in [-66, +88]) so outer perimeter facades at 0° (North Academic Link at x=-74),
-    //    225° (SW Academic Wing), 90°/135°/180° (East Wings) sit cleanly on paved level sidewalks at y = 0 with ZERO grass cutting walls!
-    const inBuildingX = ss(-66, -50, x) * ss(88, 72, x);
-    let slopeY = 0;
-    if (z >= 14) slopeY = (Y_PIAZZA - 0.85) * ss(95, 86, z);
-    else if (z >= -52) slopeY = (Y_PIAZZA - 0.85) * (1 - ss(14, -52, z));
-    if (z < -42 && x < 28) slopeY *= (1 - ss(-42, -56, z));
-    let y = slopeY * inBuildingX;
+    // Smooth organic coastal hillside undulation (consistent between mesh & tree roots!)
+    const undul = 1.15 * Math.sin(x * 0.048 + 0.7) * Math.cos(z * 0.062) + 0.55 * Math.sin(x * 0.11 - z * 0.085);
 
-    // 2) Scenic forested Clear Water Bay backdrop ridge tucked strictly behind the Piazza retaining wall (x = -44..+28, z = 97.5..116)
-    //    Clearly visible behind Red Bird Sundial (02.jpg, 11.jpg, 15.jpg) while keeping 315° (x < -48), 270° (x ≈ 43) & 225° 100% clear!
-    const backX = ss(-46, -32, x) * ss(32, 18, x);
-    const backZ = ss(97.0, 100.5, z) * ss(120, 108, z);
-    const ridgeUndul = 1.1 * Math.sin(x * 0.055 + 0.6) * Math.cos(z * 0.08) + 0.5 * Math.sin(x * 0.12 - z * 0.09);
-    const backHill = (22.4 + ridgeUndul) * backX * backZ;
-    y = Math.max(y, backHill);
+    // 1) Internal campus grade: carries Entrance Piazza & University Road (z = 14..95, y = 17.9 m) down toward East LG7 lawn (z <= -52, y = 0)
+    //    Keeps Sports Hall North (x < -130), North Academic Link (x = -74, z < 48) & SW Academic Wing (x >= 88, z <= 95) cleanly at y = 0!
+    const coreX = z > 52 ? ss(-130, -96, x) * ss(84, 54, x) : ss(-68, -52, x) * ss(86, 68, x);
+    let coreY = 0;
+    if (z >= 14) coreY = (Y_PIAZZA - 0.85) * (onMap ? ss(134, 95, z) : ss(144, 95, z));
+    else if (z >= -52) coreY = (Y_PIAZZA - 0.85) * (1 - ss(14, -52, z));
+    if (z < -42 && x < 28) coreY *= (1 - ss(-42, -56, z));
+    let y = coreY * coreX;
+
+    // 2) Continuous Clear Water Bay Forested Coastal Hillside in front of the Piazza & retaining wall
+    //    Slopes cleanly to y = 0 INSIDE the opaque inner zone (z <= 148 viewer, z <= 135 map) leaving a flat y = 0 feathered outer apron!
+    if (z > 91.0) {
+      const westX = onMap ? ss(-132, -96, x) * ss(84, 52, x) : ss(-138, -100, x) * ss(112, 60, x);
+      if (onMap) {
+        // Distant map ("map") stays <= 15.0 m so far grove crowns stay cleanly < 20 m (terrain: 0 m²!);
+        // close mapExterior ("atlas") rises to 18.4 m + mossy berm covering the retaining wall back!
+        const peakH = far ? 14.6 : 18.4;
+        const slopeRamp = ss(91.5, 95.2, z) * ss(135.0, 96.5, z);
+        const hMap = (peakH + Math.min(0.8, undul * 0.40)) * slopeRamp * westX;
+        y = Math.max(y, hMap);
+        if (!far) {
+          const bermX = ss(-42, -38, x) * ss(44, 40, x);
+          const bermZ = ss(94.2, 95.1, z) * ss(99.2, 95.5, z);
+          y = Math.max(y, 22.8 * bermX * bermZ);
+        }
+      } else {
+        // Viewer solid opaque Clear Water Bay wooded mountainside rising behind the retaining wall & cresting at z = 118..148 (BEHIND viewer.png camera at z=108.01!)
+        // Extended slightly southward (+X -> ss(124, 72, x) on backCrest) so forest rises high behind the 02.jpg left bridge & South Academic Wing (#44)!
+        const ridgeZ = ss(93.8, 97.2, z) * ss(158.0, 106.0, z);
+        const backCrest = ss(-104, -48, x) * ss(122, 72, x) * ss(108.0, 120.0, z) * ss(154.0, 136.0, z) * 29.0;
+        const rwBoost = ss(-54, -34, x) * ss(86, 52, x) * ss(93.8, 97.0, z) * ss(124.0, 102.0, z) * 5.0;
+        const hView = (20.2 + rwBoost + backCrest + undul) * ridgeZ * westX;
+        y = Math.max(y, hView);
+        // Gentle low forested foothill outside SW Academic Wing (strictly z >= 106 & kept low so 225° 3 m stays lush & open!)
+        const swFoot = ss(60, 88, x) * ss(164, 132, x) * ss(106.0, 118.0, z) * ss(148.0, 126.0, z);
+        y = Math.max(y, (3.4 + undul * 0.45) * swFoot);
+      }
+    }
 
     // 3) Gentle SE hillside terrace strictly beneath the Bridge Link (x = 64..84, z = -60..-98) — NEVER touching x = 96 wing at 135°!
-    const seX = ss(62, 68, x) * ss(86, 80, x);
-    const seZ = ss(-100, -64, z) * ss(-56, -64, z);
-    y = Math.max(y, 8.5 * seX * seZ);
+    if (!onMap) {
+      const seX = ss(62, 68, x) * ss(86, 80, x);
+      const seZ = ss(-100, -64, z) * ss(-56, -64, z);
+      y = Math.max(y, 8.5 * seX * seZ);
+    }
 
-    // Smooth zero-elevation flat outer apron (10 m wide)
-    const outer = Math.min(ss(xMinT + 10, xMinT + 22, x), ss(xMaxT - 10, xMaxT - 22, x), ss(zMaxT - 10, zMaxT - 20, z));
+    // Flat y = 0 outer apron (20 m wide on all sides) so outer feathered edge is 100% flat & elevated hill is 100% opaque!
+    const outer = Math.min(ss(xMinT + 14, xMinT + 26, x), ss(xMaxT - 14, xMaxT - 26, x), ss(zMaxT - 14, zMaxT - 26, z));
     return Math.max(0, y * outer);
   }
 
@@ -262,8 +289,8 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
   // 1. CLEAR WATER BAY TERRAIN, PERIMETER SIDEWALKS, UNIVERSITY RD & RETAINING WALL
   // =========================================================================
   (function buildTerrain() {
-    const cols = far ? 20 : 54;
-    const rows = far ? 22 : 56;
+    const cols = far ? 28 : 76;
+    const rows = far ? 28 : 76;
     const geo = new T.PlaneGeometry(xMaxT - xMinT, zMaxT - zMinT, cols, rows);
     geo.rotateX(-PI / 2);
     const pos = geo.attributes.position;
@@ -279,23 +306,26 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     geo.computeBoundingBox();
     geo.computeBoundingSphere();
     const hillMesh = new T.Mesh(geo, mHillside);
+    hillMesh.userData.ground = true;
     if (atlas) hillMesh.renderOrder = -0.2;
     gTerrain.add(hillMesh);
 
     // LG7 Seaside Lawn & Terrace around One-World-Fountain (y = 0.0..0.14 m)
-    // Organic contoured feathering in BOTH mapExterior AND viewer (ZERO sharp bright-green rectangular carpet! Finding #19!)
+    // Organic contoured feathering in BOTH mapExterior AND viewer (userData.ground = true per cfedfb5!)
     if (onMap && !far) {
       const lgGeo = new T.PlaneGeometry(200, 68, 1, 1);
       lgGeo.rotateX(-PI / 2);
       const lgMesh = new T.Mesh(lgGeo, mLawn);
       lgMesh.position.set(-22, 0.09, -78);
+      lgMesh.userData.ground = true;
       lgMesh.renderOrder = -0.15;
       gPaving.add(lgMesh);
     } else if (!onMap) {
-      const lgGeo = new T.PlaneGeometry(394, 260, 1, 1);
+      const lgGeo = new T.PlaneGeometry(408, 304, 1, 1);
       lgGeo.rotateX(-PI / 2);
       const lgMesh = new T.Mesh(lgGeo, mLawn);
-      lgMesh.position.set(43, 0.08, -4);
+      lgMesh.position.set(42, 0.08, 18);
+      lgMesh.userData.ground = true;
       gPaving.add(lgMesh);
     }
 
@@ -318,14 +348,34 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       addBox(gPaving, mConcrete, -146.0, 0.20, 16.0, 0.48, 0.30, 130.0);
       addBox(gPaving, mSidewalk, -104.0, 0.14, -5.0, 74.0, 0.28, 32.0);
       addBox(gPaving, mConcrete, -104.0, 0.20, 11.0, 74.0, 0.30, 0.48);
-      // West University Road lower embankment pedestrian apron & concrete kerb (270° & 315° eye-street/eye-near!)
-      addBox(gPaving, mSidewalk, -18.0, 0.14, 100.0, 164.0, 0.28, 9.0);
-      addBox(gPaving, mConcrete, -18.0, 0.20, 104.5, 164.0, 0.30, 0.48);
       // North Gate covered bus shelter raised concrete bus-bay curb & pavement slab (06.jpg!)
       addBox(gPaving, mSidewalk, -25.0, Y_PIAZZA - 0.06, 73.8, 28.0, 0.18, 6.2);
       addBox(gPaving, mConcrete, -25.0, Y_PIAZZA - 0.02, 76.85, 28.0, 0.22, 0.36);
-      // Library curved colonnade paved concrete apron & kerb framing One-World Fountain (08.jpg, 09.jpg)
+      // Library curved colonnade paved concrete apron & kerb framing One-World Fountain + East Portal base terrace & 45° return walkway (03.jpg, 09.jpg, 45°! #47, #50)
       addArcVolume(gPaving, mSidewalk, LX, LZ, 38.0, 42.8, -1.48, 1.02, 0.0, 0.20, 34);
+      addBox(gPaving, mSidewalk, -4.0, 0.14, -60.5, 52.0, 0.28, 12.0);
+      addBox(gPaving, mConcrete, -4.0, 0.22, -66.5, 52.0, 0.34, 0.55);
+      addBox(gPaving, mSidewalk, -28.0, 0.14, -56.0, 16.0, 0.28, 14.0);
+      addBox(gPaving, mConcrete, -36.0, 0.22, -56.0, 0.52, 0.34, 14.0);
+      // Wide paved pedestrian promenade along the entire stepped East Academic frontage (z = -72..-91) with refined low 0.42 m coping curb & slim open pedestrian railing (fixes #59 135° regression — ZERO blocking bare grey wall!)
+      addBox(gPaving, mSidewalk, 138.0, 0.14, -81.5, 114.0, 0.28, 19.0);
+      addBox(gPaving, mConcrete, 138.0, 0.26, -91.0, 114.0, 0.42, 0.52);
+      addBox(gPaving, mTileLight, 138.0, 0.49, -91.0, 114.0, 0.08, 0.60);
+      // Slim open pedestrian stainless guardrail along promenade seaward edge (z = -91.0, x = 84..192)
+      addBox(gPaving, mAlumSilver, 138.0, 1.06, -91.0, 110.0, 0.055, 0.055);
+      addBox(gPaving, mAlumSilver, 138.0, 0.78, -91.0, 110.0, 0.036, 0.036);
+      for (let rx = 84; rx <= 192; rx += 4.5) {
+        addBox(gPaving, mAlumDark, rx, 0.78, -91.0, 0.048, 0.60, 0.048);
+      }
+      addBox(gPaving, mSidewalk, 44.0, 0.14, -90.5, 34.0, 0.28, 6.5);
+      addBox(gPaving, mConcrete, 44.0, 0.20, -93.8, 34.0, 0.32, 0.48);
+      // Stepped retaining terraces & hillside campus stair descending alongside the SE Bridge Link (23.jpg! #55)
+      for (let st = 0; st < 7; st++) {
+        const sz = -64.0 - st * 5.2;
+        const sy = Math.max(0.2, 7.6 - st * 1.15);
+        addBox(gPaving, mRetaining, 66.2, sy * 0.5, sz, 4.6, sy, 4.8);
+        addBox(gPaving, mSidewalk, 66.2, sy + 0.12, sz, 4.4, 0.24, 4.6);
+      }
 
       // Architectural Concrete Wall-Foot Plinths (0.72 m tall) anchoring ALL outer tiled/concrete facades cleanly onto sidewalks (Fixes #21!)
       addBox(gPaving, mConcrete, -74.0, 0.46, -10.0, 0.44, 0.72, 22.8);   // 0° North Academic Link
@@ -339,52 +389,54 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       addBox(gPaving, mConcrete, 221.0, 0.46, 9.5, 0.44, 0.72, 42.6);    // 180° South Academic End
       addBox(gPaving, mConcrete, 199.0, 0.46, -26.0, 0.44, 0.72, 52.6);  // 180° SE Block
       addBox(gPaving, mConcrete, 122.0, 0.46, -52.0, 134.6, 0.72, 0.44); // 90°/135° East Academic Spine
-      addBox(gPaving, mConcrete, -17.0, 0.46, -56.0, 13.6, 0.72, 0.44);  // 45° East Portal Mushroom N pier
-      addBox(gPaving, mConcrete, 16.0, 0.46, -56.0, 13.6, 0.72, 0.44);   // 45° East Portal Mushroom S pier
-      addBox(gPaving, mConcrete, -29.2, 0.46, -53.5, 12.0, 0.72, 0.44);  // 45° North linking tower
-      addBox(gPaving, mConcrete, -18.0, 0.50, 96.05, 156.6, 0.80, 0.46); // 270°/315° University Road embankment foot
+      addBox(gPaving, mConcrete, -16.2, 0.46, -56.0, 12.0, 0.72, 0.44);  // 45° East Portal Mushroom N pier
+      addBox(gPaving, mConcrete, 15.2, 0.46, -56.0, 12.0, 0.72, 0.44);   // 45° East Portal Mushroom S pier
+      addBox(gPaving, mConcrete, -28.2, 0.46, -53.5, 10.6, 0.72, 0.44);  // 45° North linking tower
+      // Low landscaped garden border curb along 225° SW & 315° NW foothills (low 0.65 m so 225° 3 m never shows a tall bare concrete barrier! #62)
+      addBox(gPaving, mConcrete, 118.0, 0.32, 111.5, 48.0, 0.65, 0.65);
+      addBox(gPaving, mSidewalk, 118.0, 0.14, 107.2, 48.0, 0.28, 3.4);
+      addBox(gPaving, mRetaining, -108.0, 1.4, 112.0, 38.0, 2.8, 0.9);
+      addBox(gPaving, mSidewalk, -108.0, 0.14, 107.6, 38.0, 0.28, 3.2);
     }
 
-    // Semicircular Entrance Piazza stone deck at exact Y_PIAZZA = 18.8 m
-    addArcVolume(gPaving, mPiazzaPave, SUN_X, SUN_Z, 19.6, 51.6, -PI * 0.56, PI * 0.58, Y_PIAZZA - 0.85, Y_PIAZZA, far ? 22 : 48);
-    addArcVolume(gTerrain, mRetaining, SUN_X, SUN_Z, 0.1, 51.6, -PI * 0.56, PI * 0.58, 0.0, Y_PIAZZA - 0.85, far ? 16 : 32);
+    // Semicircular Entrance Piazza stone deck at exact Y_PIAZZA = 18.8 m (clean non-overlapping inner kerb!)
+    addArcVolume(gPaving, mPiazzaPave, SUN_X, SUN_Z, 20.06, 51.6, -PI * 0.56, PI * 0.58, Y_PIAZZA - 0.85, Y_PIAZZA, far ? 22 : 48);
     // Semicircular cobbled drop-off loop & inner Sundial apron (y = Y_PIAZZA - 0.12)
-    addArcVolume(gPaving, mDriveway, SUN_X, SUN_Z, 0.1, 20.1, -PI * 0.62, PI * 0.62, Y_PIAZZA - 0.90, Y_PIAZZA - 0.12, far ? 20 : 44);
-    addArcVolume(gPaving, mConcrete, SUN_X, SUN_Z, 19.55, 20.05, -PI * 0.52, PI * 0.52, Y_PIAZZA - 0.14, Y_PIAZZA + 0.02, far ? 18 : 42);
+    addArcVolume(gPaving, mDriveway, SUN_X, SUN_Z, 0.1, 19.60, -PI * 0.62, PI * 0.62, Y_PIAZZA - 0.90, Y_PIAZZA - 0.12, far ? 20 : 44);
+    addArcVolume(gPaving, mConcrete, SUN_X, SUN_Z, 19.55, 20.05, -PI * 0.54, PI * 0.54, Y_PIAZZA - 0.16, Y_PIAZZA + 0.06, far ? 18 : 42);
 
-    // West University Road carriageway (extending north past the detached Gate Monument island to x = -94!)
-    addBox(gPaving, mRoad, -18, Y_PIAZZA - 0.56, 82.0, 156, 0.84, 28.0);
-    addBox(gTerrain, mRetaining, -18, (Y_PIAZZA - 0.96) * 0.5, 82.0, 156, Y_PIAZZA - 0.96, 28.0);
-    // Raised concrete pedestrian sidewalk along West side of University Road (z = 92.2..96.0)
-    addBox(gPaving, mSidewalk, -18, Y_PIAZZA - 0.04, 94.0, 156, 0.24, 3.8);
+    // West University Road carriageway seated naturally into the hillside crest (offset 8 cm below mDriveway for zero flicker!)
+    addBox(gPaving, mRoad, -18, Y_PIAZZA - 0.64, 81.8, 154, 0.88, 27.6);
+    // Raised concrete pedestrian sidewalk along West side of University Road (z = 92.2..95.6)
+    addBox(gPaving, mSidewalk, -18, Y_PIAZZA - 0.04, 93.9, 154, 0.24, 3.4);
 
-    // West Hillside Concrete Retaining Wall with TRUE 3D RECESSED TRIANGULAR CUTOUTS (02.jpg — Finding #14!)
-    // Built as an extruded concrete front screen with real carved triangular holes (depth 1.2 m) backed by dark concrete wall!
+    // West Hillside Concrete Retaining Wall with TRUE 3D RECESSED TRIANGULAR CUTOUTS — ONLY the East-facing section visible in 02.jpg!
+    // Height calibrated to 5.2 m (y = Y_PIAZZA..24.0 m); its West rear is cleanly buried inside the forested coastal hillside slope!
     if (far) {
-      addBox(gEntrance, mRetaining, 3, Y_PIAZZA + 3.3, 94.6, 84, 6.8, 2.0);
+      addBox(gEntrance, mRetaining, 1, Y_PIAZZA + 2.6, 94.0, 78, 5.2, 1.4);
     } else {
       const rwShape = new T.Shape();
-      rwShape.moveTo(-42, 0);
-      rwShape.lineTo(42, 0);
-      rwShape.lineTo(42, 6.8);
-      rwShape.lineTo(-42, 6.8);
+      rwShape.moveTo(-39, 0);
+      rwShape.lineTo(39, 0);
+      rwShape.lineTo(39, 5.2);
+      rwShape.lineTo(-39, 5.2);
       rwShape.closePath();
-      for (let tx = -36; tx <= 38; tx += 8.2) {
+      for (let tx = -33; tx <= 35; tx += 8.2) {
         const hole = new T.Path();
-        hole.moveTo(tx - 2.25, 0.65);
-        hole.lineTo(tx + 2.25, 0.65);
-        hole.lineTo(tx, 4.75);
+        hole.moveTo(tx - 2.15, 0.52);
+        hole.lineTo(tx + 2.15, 0.52);
+        hole.lineTo(tx, 3.95);
         hole.closePath();
         rwShape.holes.push(hole);
       }
-      const rwGeo = new T.ExtrudeGeometry(rwShape, {depth: 1.25, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 1});
+      const rwGeo = new T.ExtrudeGeometry(rwShape, {depth: 1.15, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1});
       const rwMesh = new T.Mesh(rwGeo, mRetaining);
-      rwMesh.position.set(2, Y_PIAZZA, 93.4);
+      rwMesh.position.set(1, Y_PIAZZA, 93.4);
       gEntrance.add(rwMesh);
-      // Recessed dark interior inside triangular cutouts + weathered concrete back face facing University Road West (02.jpg, map-close!)
-      addBox(gEntrance, mDarkRecess, 2, Y_PIAZZA + 3.3, 94.68, 83.2, 6.4, 0.25);
-      addBox(gEntrance, mRetaining, 2, Y_PIAZZA + 3.3, 95.18, 84.2, 6.8, 0.78);
-      addBox(gEntrance, mConcrete, 2, Y_PIAZZA + 6.95, 94.45, 86.0, 0.55, 2.5);
+      // Shaded weathered dark-concrete recessed backing inside ALL 9 pointed triangular cutouts (clear wide triangular recesses, soft weathered tone! #49) + crisp coping cap
+      const mRetainingShadow = new T.MeshStandardMaterial({color: "#3d4341", roughness: 0.96, metalness: 0.02});
+      addBox(gEntrance, mRetainingShadow, 1, Y_PIAZZA + 2.55, 94.62, 77.2, 4.9, 0.24);
+      addBox(gEntrance, mConcrete, 1, Y_PIAZZA + 5.34, 94.15, 79.4, 0.34, 1.75);
     }
   })();
 
@@ -403,15 +455,15 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       [4.9,  1.15, 1.38],
     ];
     for (const [r, y0, y1] of eastSteps) {
-      addArcVolume(gSundial, mPodiumRiser, SUN_X, SUN_Z, r - 1.32, r, -PI * 0.58, PI * 0.58, Y_PIAZZA + y0, Y_PIAZZA + y1 - 0.03, segs);
-      addArcVolume(gSundial, mPodiumTread, SUN_X, SUN_Z, r - 1.34, r + 0.01, -PI * 0.58, PI * 0.58, Y_PIAZZA + y1 - 0.03, Y_PIAZZA + y1, segs);
+      addArcVolume(gSundial, mPodiumRiser, SUN_X, SUN_Z, r - 1.28, r, -PI * 0.51, PI * 0.51, Y_PIAZZA + y0, Y_PIAZZA + y1 - 0.05, segs);
+      addArcVolume(gSundial, mPodiumTread, SUN_X, SUN_Z, r - 1.28, r + 0.02, -PI * 0.51, PI * 0.51, Y_PIAZZA + y1 - 0.05, Y_PIAZZA + y1, segs);
     }
     // Top circular deck under pool (r = 3.7..4.9 full 360°)
     addArcVolume(gSundial, mPodiumTread, SUN_X, SUN_Z, 3.65, 4.92, -PI, PI, Y_PIAZZA + 1.32, Y_PIAZZA + 1.38, segs);
 
-    // B. West Half (facing University Rd drop-off, 17.jpg!):
-    //    1) Curved 1.48 m tall sandstone Chinese-science bas-relief wall (r = 4.45..4.95, west center arc!)
-    addArcVolume(gSundial, mSandstoneRelief, SUN_X, SUN_Z, 4.45, 4.98, PI - 0.86, PI + 0.86, Y_PIAZZA - 0.10, Y_PIAZZA + 1.34, far ? 12 : 30);
+    // B. West Half (facing University Rd drop-off, 17.jpg, 26.jpg — #27, #41, #51!):
+    //    1) Curved 1.48 m tall small light-grey square mosaic-tiled plinth wall (replaces mottled beige stone! 17.jpg, 26.jpg!)
+    addArcVolume(gSundial, mPodiumRiser, SUN_X, SUN_Z, 4.45, 4.98, PI - 0.86, PI + 0.86, Y_PIAZZA - 0.10, Y_PIAZZA + 1.34, far ? 12 : 30);
     addArcVolume(gSundial, mPodiumRiser, SUN_X, SUN_Z, 4.42, 5.04, PI - 0.87, PI + 0.87, Y_PIAZZA + 1.34, Y_PIAZZA + 1.44, far ? 12 : 30);
 
     //    2) Symmetric white-tiled stepped wing parapet walls sweeping left & right around the lower western apron (17.jpg!)
@@ -438,14 +490,14 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     addArcVolume(gPaving, mPodiumTread, SUN_X, SUN_Z, 4.85, 11.45, PI * 0.56, PI * 1.44, Y_PIAZZA - 0.14, Y_PIAZZA - 0.02, far ? 16 : 36);
     addArcVolume(gSundial, mPodiumRiser, SUN_X, SUN_Z, 11.20, 11.55, PI * 0.56, PI * 1.44, Y_PIAZZA - 0.14, Y_PIAZZA + 0.08, far ? 16 : 36);
 
-    // C. Low Flat Tiled Pool Coping Ring + Dark Shallow Reflection Pool + Low Tiled Island (26.jpg, 27.jpg!)
+    // C. Low Flat Tiled Pool Coping Ring + Dark Shallow Reflection Pool + Low Tiled Island (part of Sundial sculpture plinth! 26.jpg, 27.jpg)
     addArcVolume(gSundial, mPodiumRiser, SUN_X, SUN_Z, 3.55, 3.88, -PI, PI, Y_PIAZZA + 1.32, Y_PIAZZA + 1.48, segs);
     const basinFloor = new T.Mesh(new T.CylinderGeometry(3.58, 3.58, 0.08, far ? 16 : 36), mSlateWater);
     basinFloor.position.set(SUN_X, Y_PIAZZA + 1.30, SUN_Z);
-    gWater.add(basinFloor);
+    gSundial.add(basinFloor);
     const pool = new T.Mesh(new T.CylinderGeometry(3.56, 3.56, 0.05, far ? 16 : 36), mPoolWater);
     pool.position.set(SUN_X, Y_PIAZZA + 1.41, SUN_Z);
-    gWater.add(pool);
+    gSundial.add(pool);
     // Low circular white-tiled central island (only 0.14 m above water; Red Bird keel sits directly on it!)
     const island = new T.Mesh(new T.CylinderGeometry(1.12, 1.16, 0.24, far ? 14 : 32), mPodiumRiser);
     island.position.set(SUN_X, Y_PIAZZA + 1.44, SUN_Z);
@@ -492,16 +544,15 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     const aNorth = -PI * 0.505;
     const aSouth = PI * 0.545;
 
-    // Ground floor recessed colonnade backing walls:
-    // North wing (continuous colonnade) + South wing split around recessed Visitor Center portal (a = 0.24..0.44)!
-    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 3.8, R_OUT, aNorth, -aPortal, Y_PIAZZA, Y_PIAZZA + 10.2, far ? 10 : 22);
-    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 3.8, R_OUT, aPortal, 0.245, Y_PIAZZA, Y_PIAZZA + 10.2, 6);
+    // Ground floor recessed colonnade backing walls (stop cleanly at Y_PIAZZA + 8.74 below soffit — zero coplanar overlap!)
+    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 3.8, R_OUT, aNorth, -aPortal, Y_PIAZZA, Y_PIAZZA + 8.74, far ? 10 : 22);
+    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 3.8, R_OUT, aPortal, 0.245, Y_PIAZZA, Y_PIAZZA + 8.74, 6);
     // Deep recessed Visitor Information Center chamber (backing at R_IN + 7.2 so interior exhibition room has genuine depth! 12.jpg)
-    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 7.2, R_OUT, 0.245, 0.435, Y_PIAZZA, Y_PIAZZA + 10.2, 8);
-    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 3.8, R_OUT, 0.435, aSouth, Y_PIAZZA, Y_PIAZZA + 10.2, far ? 10 : 20);
+    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 7.2, R_OUT, 0.245, 0.435, Y_PIAZZA, Y_PIAZZA + 8.74, 8);
+    addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 3.8, R_OUT, 0.435, aSouth, Y_PIAZZA, Y_PIAZZA + 8.74, far ? 10 : 20);
 
-    // Circular-coffered colonnade waffle ceiling soffit (y = Y_PIAZZA + 8.75..9.35, matching Atrium colonnade & 11.jpg!)
-    addArcVolume(gEntrance, mWaffleSoffit, SUN_X, SUN_Z, R_IN, R_IN + 7.4, aNorth, aSouth, Y_PIAZZA + 8.75, Y_PIAZZA + 9.35, far ? 18 : 36);
+    // Circular-coffered colonnade waffle ceiling soffit (set back R_IN + 0.45 inside facade so ZERO notched beam projects onto the Piazza facade! 20.jpg)
+    addArcVolume(gEntrance, mWaffleSoffit, SUN_X, SUN_Z, R_IN + 0.45, R_IN + 7.4, aNorth, aSouth, Y_PIAZZA + 8.75, Y_PIAZZA + 9.34, far ? 18 : 36);
     // Grounded solid podium base down to y = 0.0 m (stops 0.10 m below Y_PIAZZA so striped Entry Colonnade floor sits cleanly on top!)
     addArcVolume(gEntrance, mTileWarm, SUN_X, SUN_Z, R_IN + 4.0, R_OUT, aNorth, aSouth, 0.0, Y_PIAZZA - 0.10, far ? 14 : 26);
 
@@ -517,11 +568,12 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     addArcVolume(gEntrance, mTileLight, SUN_X, SUN_Z, R_IN, R_OUT - 0.4, aNorth, aSouth, Y_PIAZZA + 25.0, Y_PIAZZA + 26.2, far ? 20 : 44);
     addArcVolume(gEntrance, mRoof, SUN_X, SUN_Z, R_IN + 1.0, R_OUT - 1.2, aNorth + 0.02, aSouth - 0.02, Y_PIAZZA + 25.8, Y_PIAZZA + 26.3, far ? 18 : 36);
 
-    // 4 tall flush white-tiled structural piers framing the 3 tall double-height (9.0 m) Central Entrance Portal bays (11.jpg, 20.jpg!)
-    for (const ax of [-0.190, -0.068, 0.068, 0.190]) {
-      const px = SUN_X + (R_IN + 1.65) * Math.sin(ax);
-      const pz = SUN_Z - (R_IN + 1.65) * Math.cos(ax);
-      addBox(gEntrance, mTileLight, px, Y_PIAZZA + 4.5, pz, 1.85, 9.0, 3.3, -ax);
+    // 4 FLUSH mosaic-tiled structural facade piers framing the 3 tall shadowed Central Entrance Portal bays (20.jpg, 11.jpg!)
+    // Exact same mTile material & flush R_IN front plane seamlessly continuous with the upper curved wall (ZERO projecting white columns/beam!)
+    for (const ax of [-0.194, -0.068, 0.068, 0.194]) {
+      const px = SUN_X + (R_IN + 0.85) * Math.sin(ax);
+      const pz = SUN_Z - (R_IN + 0.85) * Math.cos(ax);
+      addBox(gEntrance, mTile, px, Y_PIAZZA + 4.675, pz, 1.80, 9.35, 1.70, -ax);
     }
 
     // North & South square-ended wing caps (grounded to y = 0; REMOVED erroneous blue vertical stripe per Finding #8!)
@@ -534,15 +586,15 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     // Integrated Yellow-Green Ceramic-Tiled South Wing Pavilion directly beneath the upward-sloping green canopy (02.jpg, 17.jpg — Finding #10!)
     addBox(gEntrance, mYellowTile, 38.0, Y_PIAZZA + 4.4, 65.8, 11.0, 8.8, 12.8, 0.16);
 
-    // Colonnade piers along North & South Piazza ground-floor arcade (skipping central portal & Visitor Center opening!)
+    // Flush mosaic-tiled colonnade piers along North & South Piazza ground-floor arcade (flush with R_IN upper wall, matching 20.jpg!)
     const colSteps = far ? 10 : 18;
     for (let i = 0; i <= colSteps; i++) {
       const a = aNorth + (aSouth - aNorth) * (i / colSteps);
       if (Math.abs(a) < aPortal + 0.04) continue;
       if (a > 0.255 && a < 0.425) continue;
-      const px = SUN_X + (R_IN + 0.65) * Math.sin(a);
-      const pz = SUN_Z - (R_IN + 0.65) * Math.cos(a);
-      addBox(gEntrance, mTileLight, px, Y_PIAZZA + 5.1, pz, 1.15, 10.2, 1.15, -a);
+      const px = SUN_X + (R_IN + 0.72) * Math.sin(a);
+      const pz = SUN_Z - (R_IN + 0.72) * Math.cos(a);
+      addBox(gEntrance, mTile, px, Y_PIAZZA + 4.675, pz, 1.35, 9.35, 1.44, -a);
     }
 
     if (far) {
@@ -560,23 +612,25 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     const ATR_X = -0.5, ATR_Z = -21.5, ATR_Y = Y_PIAZZA;
     const W_IN = 31.6, D_IN = 32.0, WALL_H = 21.0;
 
-    // Atrium floor slab & full Entry Colonnade striped floor (extends cleanly to z = +22.2 so 11.jpg shows crisp alternating grey stripes!)
+    // Atrium floor slab & full Entry Colonnade striped floor (generously widened escalator stairwell ±8.0 m matching 05.jpg! #34)
     addBox(gAtrium, mAtriumFloor, ATR_X, ATR_Y - 0.18, 7.6, 28.0, 0.40, 29.2);
-    addBox(gAtrium, mAtriumFloor, ATR_X, ATR_Y - 0.20, -31.5, 42.0, 0.40, 12.2);
-    addBox(gAtrium, mAtriumFloor, -13.0, ATR_Y - 0.20, -19.5, 16.0, 0.40, 12.5);
-    addBox(gAtrium, mAtriumFloor, 12.0, ATR_Y - 0.20, -19.5, 16.0, 0.40, 12.5);
-    // Sunken LG1 floor & concrete well walls beneath the escalators
-    addBox(gAtrium, mAtriumFloor, ATR_X, ATR_Y - 4.70, -19.5, 10.2, 0.35, 13.0);
-    addBox(gAtrium, mTileWarm, ATR_X - 4.6, ATR_Y - 2.35, -19.5, 0.45, 4.7, 12.6);
-    addBox(gAtrium, mTileWarm, ATR_X + 4.6, ATR_Y - 2.35, -19.5, 0.45, 4.7, 12.6);
-    addBox(gAtrium, mTileWarm, ATR_X, ATR_Y - 2.35, -25.7, 9.6, 4.7, 0.45);
-    addBox(gAtrium, mTileWarm, ATR_X, ATR_Y - 2.35, -13.3, 9.6, 4.7, 0.45);
+    addBox(gAtrium, mAtriumFloor, ATR_X, ATR_Y - 0.20, -40.8, 42.0, 0.40, 30.8);
+    addBox(gAtrium, mAtriumFloor, -15.3, ATR_Y - 0.20, -19.5, 14.2, 0.40, 12.9);
+    addBox(gAtrium, mAtriumFloor, 14.3, ATR_Y - 0.20, -19.5, 14.2, 0.40, 12.9);
+    // Sunken LG1 floor & concrete well walls beneath the widened escalators (stop 20 cm below floor top -> ZERO coplanar flicker!)
+    addBox(gAtrium, mAtriumFloor, ATR_X, ATR_Y - 4.70, -19.5, 16.6, 0.35, 13.4);
+    addBox(gAtrium, mTileWarm, ATR_X - 8.0, ATR_Y - 2.45, -19.5, 0.45, 4.5, 13.0);
+    addBox(gAtrium, mTileWarm, ATR_X + 8.0, ATR_Y - 2.45, -19.5, 0.45, 4.5, 13.0);
+    addBox(gAtrium, mTileWarm, ATR_X, ATR_Y - 2.45, -25.9, 16.4, 4.5, 0.45);
+    addBox(gAtrium, mTileWarm, ATR_X, ATR_Y - 2.45, -13.1, 16.4, 4.5, 0.45);
     // Solid sub-atrium base down to y = 0
     addBox(gAtrium, mConcrete, ATR_X, (ATR_Y - 4.9) * 0.5, ATR_Z + 4.0, 42.0, ATR_Y - 4.9, 44.0);
-    // Colonnade coffered ceiling soffit spanning cleanly from Entrance Arc to Atrium (y = ATR_Y + 8.85, visible in 11.jpg!)
-    addBox(gAtrium, mWaffleSoffit, ATR_X, ATR_Y + 8.85, 9.5, 28.0, 0.45, 25.0);
-    // East Atrium shaded lower-gallery overhang soffit between smooth round columns and recessed Mushroom archway (10.jpg!)
-    addBox(gAtrium, mWaffleSoffit, ATR_X, ATR_Y + 8.35, -39.6, 31.6, 0.40, 6.2);
+    // Colonnade coffered ceiling soffit spanning cleanly from Entrance Arc (inset to z = 21.8!) to Atrium (y = ATR_Y + 8.85, visible in 11.jpg!)
+    addBox(gAtrium, mWaffleSoffit, ATR_X, ATR_Y + 8.85, 8.8, 28.0, 0.45, 26.0);
+    // Deep shaded East Atrium coffered gallery soffit spanning ALL THE WAY back behind the columns to the Mushroom arch (z = -37.6..-55.6, 10.jpg!)
+    addBox(gAtrium, mWaffleSoffit, ATR_X, ATR_Y + 8.15, -46.6, 31.6, 0.36, 18.0);
+    // Solid opaque upper slab above the entire East gallery so real sunlight & weather cover plunge the arch gallery into rich shade (10.jpg!)
+    addBox(gAtrium, mConcrete, ATR_X, ATR_Y + 8.65, -46.6, 22.0, 0.65, 18.0);
 
     // UPPER ATRIUM WALLS (2/F..4/F, y = ATR_Y + 8.8 .. ATR_Y + WALL_H):
     // Open lower 8.8 m ground-floor colonnades recess 5.6 m back on North & South walls! (05.jpg)
@@ -590,14 +644,12 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
 
     // West Atrium wall above Entry Portal (y = ATR_Y + 10.2..ATR_Y + WALL_H)
     addBox(gAtrium, mTile, ATR_X, ATR_Y + 10.2 + (WALL_H - 10.2) * 0.5, ATR_Z + D_IN * 0.5 + 3.2, W_IN + 8.0, WALL_H - 10.2, 6.4);
-    // East Atrium wall above the open semicircular Mushroom Arch (y = ATR_Y + 8.2..ATR_Y + WALL_H, facing Atrium +Z!)
+    // East Atrium wall above the deep East gallery (y = ATR_Y + 8.2..ATR_Y + WALL_H, facing Atrium +Z cleanly flush at z = -37.5!)
     addBox(gAtrium, mTile, ATR_X, ATR_Y + 8.2 + (WALL_H - 8.2) * 0.5, ATR_Z - D_IN * 0.5 - 1.2, W_IN + 6.0, WALL_H - 8.2, 2.4);
 
-    // Atrium Roof Terrace Surround:
-    //   - EXTERIOR parapet collar is matching white ceramic tile & light-grey roof coping (15.jpg, 16.jpg, 23.jpg — Finding #20!)
-    //   - ICONIC CRIMSON-RED ring beam is tucked strictly on the INTERIOR Atrium ceiling lip (visible in 05.jpg, 10.jpg, 19.jpg!)
-    addBox(gAtrium, mRoof, ATR_X - W_IN * 0.5 - 3.6, ATR_Y + WALL_H + 0.18, ATR_Z, 7.2, 0.35, D_IN + 8.0);
-    addBox(gAtrium, mRoof, ATR_X + W_IN * 0.5 + 3.6, ATR_Y + WALL_H + 0.18, ATR_Z, 7.2, 0.35, D_IN + 8.0);
+    // Atrium Roof Terrace Surround (trimmed cleanly at z = -37.55 to meet East Portal towers with ZERO coplanar flicker!)
+    addBox(gAtrium, mRoof, ATR_X - W_IN * 0.5 - 3.6, ATR_Y + WALL_H + 0.18, -19.5, 7.2, 0.35, 36.0);
+    addBox(gAtrium, mRoof, ATR_X + W_IN * 0.5 + 3.6, ATR_Y + WALL_H + 0.18, -19.5, 7.2, 0.35, 36.0);
     // Exterior white-tiled parapet framing the barrel-vault base (clean white/grey from aerial & map views!)
     addBox(gAtrium, mTileLight, ATR_X, ATR_Y + WALL_H + 0.95, ATR_Z - D_IN * 0.5 - 0.85, W_IN + 3.4, 1.95, 1.35);
     addBox(gAtrium, mTileLight, ATR_X, ATR_Y + WALL_H + 0.95, ATR_Z + D_IN * 0.5 + 0.85, W_IN + 3.4, 1.95, 1.35);
@@ -615,31 +667,62 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       addBox(gAtrium, mCrimson, ATR_X + W_IN * 0.5 + 0.02, ATR_Y + WALL_H + 0.68, ATR_Z, 0.36, 1.42, D_IN + 0.6);
     }
 
-    // Smooth White Monumental Atrium Columns (mSmoothWhite — ZERO tile grid! Full 8.8 m colonnade height! 05.jpg, 10.jpg)
-    for (const [cx, cz] of [
-      [-14.6, -32.0], [-14.6, -24.5], [-14.6, -16.5], [-14.6, -9.0],
-      [13.6, -32.0],  [13.6, -24.5],  [13.6, -16.5],  [13.6, -9.0],
-      [-5.6, -34.2],  [4.6, -34.2],
+    // Smooth White Monumental Atrium Columns (mSmoothWhite — ZERO tile grid! Front pair + deep rear pair framing the sea arch! 05.jpg, 10.jpg)
+    for (const [cx, cz, hCol] of [
+      [-14.6, -32.0, 8.8], [-14.6, -24.5, 8.8], [-14.6, -16.5, 8.8], [-14.6, -9.0, 8.8],
+      [13.6, -32.0, 8.8],  [13.6, -24.5, 8.8],  [13.6, -16.5, 8.8],  [13.6, -9.0, 8.8],
+      [-6.7, -36.0, 8.4],  [5.7, -36.0, 8.4],
+      [-7.0, -44.2, 8.2],  [6.0, -44.2, 8.2],
     ]) {
-      addCyl(gAtrium, mSmoothWhite, cx, ATR_Y + 4.4, cz, 0.62, 8.8);
+      addCyl(gAtrium, mSmoothWhite, cx, ATR_Y + hCol * 0.5, cz, 0.62, hCol);
     }
 
-    // Translucent Barrel-Vault Glass Skylight Shell (rotateX(-PI/2) faces +Y UPWARD at y = 41.2..45.8 m!)
-    const spanX = 31.4, rise = 4.6, lenZ = 31.8;
+    // Crystal-Clear Straight-Edged Single-Direction Barrel-Vault Glass Skylight Shell (+0.16 m ABOVE steel space-frame so ZERO milky fog hides struts! #28, #42)
+    const spanX = 31.6, rise = 3.8, lenZ = 31.8;
     const rArch = (spanX * spanX / 4 + rise * rise) / (2 * rise);
     const halfAng = Math.asin((spanX * 0.5) / rArch);
-    const vaultGeo = new T.CylinderGeometry(rArch, rArch, lenZ, far ? 12 : 24, 1, true, -halfAng, halfAng * 2);
+    const rGlass = rArch + 0.16;
+    const vaultGeo = new T.CylinderGeometry(rGlass, rGlass, lenZ, far ? 12 : 28, 1, true, -halfAng, halfAng * 2);
     vaultGeo.rotateX(-PI / 2);
     const vaultMesh = new T.Mesh(vaultGeo, mGlassSky);
-    vaultMesh.position.set(ATR_X, ATR_Y + WALL_H + 1.4 + rise - rArch, ATR_Z);
+    vaultMesh.position.set(ATR_X, ATR_Y + WALL_H + 1.8 + rise - rArch, ATR_Z);
+    vaultMesh.userData.noShadow = true;
     gAtrium.add(vaultMesh);
+    // Arched end-spandrel glazing & crisp vertical/diagonal gable truss struts closing BOTH East & West arch ends of the barrel vault (19.jpg! #28)
+    const spandrelShape = new T.Shape();
+    spandrelShape.moveTo(-spanX * 0.5, 0);
+    for (let k = 0; k <= 16; k++) {
+      const aa = -halfAng + (2 * halfAng) * (k / 16);
+      spandrelShape.lineTo(rArch * Math.sin(aa), rise - rArch + rArch * Math.cos(aa));
+    }
+    spandrelShape.lineTo(spanX * 0.5, 0);
+    spandrelShape.closePath();
+    const spandrelGeo = new T.ShapeGeometry(spandrelShape);
+    for (const sEnd of [-1, 1]) {
+      const zEnd = ATR_Z + sEnd * (lenZ * 0.5);
+      const spMesh = new T.Mesh(spandrelGeo, mGlassSky);
+      spMesh.position.set(ATR_X, ATR_Y + WALL_H + 1.8, zEnd);
+      spMesh.userData.noShadow = true;
+      gAtrium.add(spMesh);
+      // Base horizontal steel gable chord + 13 vertical & diagonal spandrel struts closing the arch end cleanly
+      addBox(gAtrium, mSkylightWhite, ATR_X, ATR_Y + WALL_H + 1.82, zEnd, spanX, 0.14, 0.14);
+      for (let ix = 1; ix < 14; ix++) {
+        const aa = -halfAng + (2 * halfAng) * (ix / 14);
+        const sx = rArch * Math.sin(aa);
+        const sh = Math.max(0.18, rise - rArch + rArch * Math.cos(aa));
+        const strut = new T.Mesh(new T.BoxGeometry(0.10, sh, 0.10), mSkylightWhite);
+        strut.position.set(ATR_X + sx, ATR_Y + WALL_H + 1.8 + sh * 0.5, zEnd);
+        strut.userData.noShadow = true;
+        gAtrium.add(strut);
+      }
+    }
     if (far) {
       for (let i = 0; i <= 6; i++) {
         const rz = ATR_Z - lenZ * 0.5 + lenZ * (i / 6);
-        const ribGeo = new T.TorusGeometry(rArch + 0.08, 0.16, 4, 16, halfAng * 2);
+        const ribGeo = new T.TorusGeometry(rArch + 0.08, 0.14, 4, 16, halfAng * 2);
         ribGeo.rotateZ(PI * 0.5 - halfAng);
-        const rm = new T.Mesh(ribGeo, mAtriumBlue);
-        rm.position.set(ATR_X, ATR_Y + WALL_H + 1.4 + rise - rArch, rz);
+        const rm = new T.Mesh(ribGeo, mSkylightWhite);
+        rm.position.set(ATR_X, ATR_Y + WALL_H + 1.8 + rise - rArch, rz);
         gAtrium.add(rm);
       }
     }
@@ -655,36 +738,47 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
   (function buildEastPortal() {
     const CX = -0.5, Z_WEST = -37.5, Z_EAST = -56.0, DEPTH = 18.5, ZM = 0.5 * (Z_WEST + Z_EAST);
 
-    // Twin monumental white-tiled flank towers (y = 0..55.5 m)
-    addBox(gEastPortal, mTile, -17.0, 27.75, ZM, 13.0, 55.5, DEPTH);
-    addBox(gEastPortal, mTile, 16.0, 27.75, ZM, 13.0, 55.5, DEPTH);
+    // Twin slender, taller monumental white-tiled flank towers (57.2 m tall, slimmer 11.4 m shafts matching 03.jpg proportions! #25)
+    addBox(gEastPortal, mTile, -16.2, Y_PIAZZA * 0.5, ZM, 11.4, Y_PIAZZA, DEPTH);
+    addBox(gEastPortal, mTile, 15.2, Y_PIAZZA * 0.5, ZM, 11.4, Y_PIAZZA, DEPTH);
+    addBox(gEastPortal, mTile, -16.2, Y_PIAZZA + 8.3 + (57.20 - (Y_PIAZZA + 8.3)) * 0.5, ZM, 11.4, 57.20 - (Y_PIAZZA + 8.3), DEPTH);
+    addBox(gEastPortal, mTile, 15.2, Y_PIAZZA + 8.3 + (57.20 - (Y_PIAZZA + 8.3)) * 0.5, ZM, 11.4, 57.20 - (Y_PIAZZA + 8.3), DEPTH);
+    // Ground-floor tower shafts set back behind z = -44.2 (leaving deep shaded left/right Atrium colonnades open under continuous coffered soffit!)
+    addBox(gEastPortal, mTile, -16.2, Y_PIAZZA + 4.15, -50.1, 11.4, 8.30, 11.8);
+    addBox(gEastPortal, mTile, 15.2, Y_PIAZZA + 4.15, -50.1, 11.4, 8.30, 11.8);
+    addBox(gEastPortal, mTile, -19.2, Y_PIAZZA + 4.15, -40.85, 6.2, 8.30, 6.7);
+    addBox(gEastPortal, mTile, 18.2, Y_PIAZZA + 4.15, -40.85, 6.2, 8.30, 6.7);
 
-    // Deeply recessed lower central backing core (recessed back to z = -43.5 so Mushroom overhangs a deep dark cavity! 03.jpg)
-    addBox(gEastPortal, mDarkRecess, CX, Y_PIAZZA * 0.5, -40.5, 20.4, Y_PIAZZA, 6.2);
+    // Deeply recessed lower central backing core (shaded warm-grey tile instead of pitch black! 03.jpg, 45° eye-street #47)
+    addBox(gEastPortal, mTileWarm, CX, Y_PIAZZA * 0.5, -40.5, 20.4, Y_PIAZZA, 6.2);
 
-    // Recessed dark-grey tiled semicircular archway at the BACK of the Mushroom deck (z = -38.5..-42.5, visible from Atrium 10.jpg,
-    // tucked cleanly BEHIND the curved blue-silver glass curtain wall so ZERO dark-grey box protrudes on 03.jpg!)
+    // DEEP RECESSED SHADED OFF-WHITE/LIGHT-GREY TILED CIRCULAR SEA-VIEW ARCHWAY (set deep back at z = -51.4..-48.6, ~13 m behind front Atrium columns! 10.jpg!)
+    // COMPLETELY OPEN (ZERO glass or mullions!) looking directly out onto the Mushroom balcony & Port Shelter sea/sky!
     const archWall = new T.Shape();
     archWall.moveTo(-10.2, 0);
-    archWall.lineTo(-10.2, 8.6);
-    archWall.lineTo(10.2, 8.6);
+    archWall.lineTo(-10.2, 8.35);
+    archWall.lineTo(10.2, 8.35);
     archWall.lineTo(10.2, 0);
-    archWall.lineTo(6.2, 0);
-    archWall.absarc(0, 0.2, 6.2, 0, PI, false);
+    archWall.lineTo(4.65, 0);
+    archWall.lineTo(4.65, 1.25);
+    archWall.lineTo(5.35, 1.25);
+    archWall.absarc(0, 0.65, 5.35, 0.112, PI - 0.112, false);
+    archWall.lineTo(-4.65, 1.25);
+    archWall.lineTo(-4.65, 0);
     archWall.lineTo(-10.2, 0);
-    const awMesh = new T.Mesh(new T.ExtrudeGeometry(archWall, {depth: 4.5, bevelEnabled: false}), mTileDark);
-    awMesh.position.set(CX, Y_PIAZZA, -42.5);
+    const awMesh = new T.Mesh(new T.ExtrudeGeometry(archWall, {depth: 2.8, bevelEnabled: false}), mTileDark);
+    awMesh.position.set(CX, Y_PIAZZA, -51.4);
     gEastPortal.add(awMesh);
 
-    // Upper central backing wall behind curved blue-silver glass & eyebrow crown
-    addBox(gEastPortal, mTile, CX, Y_PIAZZA + 18.0, -40.2, 20.4, 20.0, 5.4);
-    addBox(gEastPortal, mTileLight, CX, Y_PIAZZA + 30.2, -46.2, 20.4, 13.2, 13.8);
-    addBox(gEastPortal, mTileLight, CX, 55.15, ZM, 46.4, 0.7, DEPTH + 0.4);
-    addBox(gEastPortal, mRoof, CX, 55.52, ZM, 44.4, 0.22, DEPTH - 1.6);
+    // Upper central backing wall behind curved blue-silver glass & eyebrow crown (reaches z = -55.8 to anchor crown lunette & eyebrows solidly!)
+    addBox(gEastPortal, mTile, CX, Y_PIAZZA + 18.4, -40.2, 19.6, 19.2, 5.4);
+    addBox(gEastPortal, mTileLight, CX, Y_PIAZZA + 31.0, -47.0, 19.6, 14.8, 17.6);
+    addBox(gEastPortal, mTileLight, CX, 57.55, ZM, 43.2, 0.70, DEPTH + 0.4);
+    addBox(gEastPortal, mRoof, CX, 57.98, ZM, 41.2, 0.18, DEPTH - 1.6);
 
-    // WIDE CURVED BLUE-SILVER GLASS CURTAIN WALL DROPPING DIRECTLY ONTO THE MUSHROOM DECK (y = Y_PIAZZA + 1.2 .. +19.4, 03.jpg!)
-    const bigWin = new T.Mesh(new T.CylinderGeometry(14.0, 14.0, 18.2, far ? 12 : 26, 1, true, PI - 0.56, 1.12), mGlassCurtain);
-    bigWin.position.set(CX, Y_PIAZZA + 10.3, -42.6);
+    // WIDE CURVED BLUE-SILVER GLASS CURTAIN WALL STARTING AT Y_PIAZZA + 6.90 ABOVE THE OPEN MUSHROOM ARCH PORTAL (03.jpg & 10.jpg!)
+    const bigWin = new T.Mesh(new T.CylinderGeometry(14.0, 14.0, 12.7, far ? 12 : 28, 1, true, PI - 0.56, 1.12), mGlassCurtain);
+    bigWin.position.set(CX, Y_PIAZZA + 13.25, -42.6);
     gEastPortal.add(bigWin);
 
     // Upper dark recessed curved window bands between the twin white sweeping eyebrows (03.jpg)
@@ -695,9 +789,9 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     bandTop.position.set(CX, Y_PIAZZA + 26.2, -42.6);
     gEastPortal.add(bandTop);
 
-    // North linking tower connecting East Portal to Lee Shau Kee Library (with stacked paired small windows in close/details.js, 03.jpg!)
-    addBox(gEastPortal, mTile, -29.2, 23.5, -45.5, 11.5, 47.0, 16.0);
-    addBox(gEastPortal, mRoof, -29.2, 47.15, -45.5, 10.3, 0.3, 14.8);
+    // Taller, slimmer North linking mid-tower connecting East Portal to Lee Shau Kee Library (50.8 m tall x 10.0 m wide, 03.jpg! #25)
+    addBox(gEastPortal, mTile, -28.2, 25.4, -45.5, 10.0, 50.8, 16.0);
+    addBox(gEastPortal, mRoof, -28.2, 50.95, -45.5, 8.8, 0.3, 14.8);
 
     if (far) {
       const mush = new T.Mesh(new T.CylinderGeometry(11.6, 10.8, 1.6, 16, 1, false, PI * 0.5, PI), mTileLight);
@@ -736,8 +830,8 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       gLibrary.add(m);
     }
 
-    // Ground-floor deeply recessed dark colonnade backing (R = 36.2, y = 0..6.4 m) + mezzanine white-tiled spandrel (y = 6.4..11.2 m, R = 40.0)
-    libSector(mDarkRecess, 2.0, R_LIB - 2.6, -1.46, 1.00, 0.0, 6.6);
+    // Ground-floor recessed colonnade backing (shaded warm mosaic tile instead of pitch-black hole so 45° eye-street/near is bright & clean! #47, #50)
+    libSector(mTileWarm, 2.0, R_LIB - 2.6, -1.46, 1.00, 0.0, 6.6);
     libSector(mTile, 2.0, R_LIB + 1.0, -1.46, 1.00, 6.4, 11.2);
     // Sturdy white-tiled ground-floor colonnade piers standing proudly out to R = 40.0 (creating real shadowed bays! 09.jpg, 24.jpg)
     for (let i = 0; i <= 7; i++) {
@@ -819,9 +913,8 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
   // 7. S H HO SPORTS HALL — FULL AUTHENTIC SCALE + VAULTED RIBBED WHITE ROOF (15.jpg — Finding #12!)
   // =========================================================================
   (function buildSportsHall() {
-    // Full-scale Sports Hall volume (58 m N-S x 46 m E-W, matching 15.jpg left foreground!)
-    addBox(gSports, mTile, -105.0, 24.5, 30.0, 56.0, 22.0, 46.0);
-    addBox(gSports, mConcrete, -105.0, 6.75, 30.0, 56.0, 13.5, 46.0);
+    // Full-scale Sports Hall volume (58 m N-S x 46 m E-W, clad in white mosaic tile down to concrete plinth — 15.jpg, 0° eye-near!)
+    addBox(gSports, mTile, -105.0, 17.75, 30.0, 56.0, 35.5, 46.0);
     addBox(gSports, mTileLight, -105.0, 35.7, 30.0, 54.6, 0.5, 44.6);
     // Shallow pitched-gable white ribbed roof & crisp perimeter parapet walls (15.jpg — Finding #23!)
     // Raised perimeter parapet rim
@@ -840,10 +933,10 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       pushInst(gSports, unitBox, mSmoothWhite, rx, 37.05, 40.8, 0.72, 0.65, 23.0, 0.095, 0, 0);
       addBox(gSports, mYellowRail, rx, 34.4, 53.12, 0.45, 2.2, 0.35);
     }
-    // Multi-storey North Car Park & Podium Terrace (OSM way/315704907, grounded to y = 0!)
-    addBox(gSports, mTileWarm, -108.0, 21.5, 60.0, 50.0, 14.0, 16.0);
-    addBox(gSports, mConcrete, -108.0, 7.25, 60.0, 50.0, 14.5, 16.0);
-    addBox(gSports, mRoof, -108.0, 28.65, 60.0, 48.5, 0.3, 14.6);
+    // Multi-storey North Car Park & Podium Terrace (offset 0.1 m from Sports Hall x = -133 to avoid coplanar overlap!)
+    addBox(gSports, mTileWarm, -108.0, 21.5, 60.55, 49.6, 14.0, 15.0);
+    addBox(gSports, mConcrete, -108.0, 7.25, 60.55, 49.6, 14.5, 15.0);
+    addBox(gSports, mRoof, -108.0, 28.65, 60.55, 48.2, 0.3, 13.8);
     for (const ly of [17.7, 21.1, 24.5]) {
       addBox(gSports, mLouver, -108.0, ly, 68.08, 44.0, 1.35, 0.22);
       addBox(gSports, mLouver, -82.92, ly, 60.0, 0.22, 1.35, 12.5);
@@ -897,38 +990,36 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     addBox(gCanopy, mConcrete, bx, Y_PIAZZA * 0.5, bz1 + 1.4, 5.4, Y_PIAZZA, 4.6);
     addBox(gCanopy, mRoof, bx, Y_PIAZZA + 9.65, bz1 + 1.4, 5.6, 0.45, 4.8);
 
-    // Connected Curved Elevated Covered Walkway landing cleanly along the University Road Retaining Terrace (02.jpg, 15.jpg — Finding #18!)
-    // Tighter radius so every pier lands directly on the solid concrete University Road sidewalk / retaining wall (ZERO hanging piers over grass!)
-    const wCx = 5.0, wCz = 62.5, rWalk = 35.8;
-    const aStart = Math.atan2(37.5 - wCx, -(91.8 - wCz));
-    const aEnd = Math.atan2(-26.0 - wCx, -(93.8 - wCz));
+    // Connected Curved Elevated Covered Walkway sweeping gracefully all along the Piazza hillside rim (02.jpg, 15.jpg — #54!)
+    const wCx = 4.0, wCz = 62.5, rWalk = 36.2;
+    const aStart = Math.atan2(39.0 - wCx, -(90.5 - wCz));
+    const aEnd = Math.atan2(-36.0 - wCx, -(88.5 - wCz));
     const ang0 = aStart;
     const ang1 = aEnd < 0 ? aEnd + 2 * PI : aEnd;
-    const wSegs = far ? 12 : 28;
-    addArcVolume(gCanopy, mTileLight, wCx, wCz, rWalk - 1.85, rWalk + 1.85, ang0, ang1, Y_PIAZZA + 6.1, Y_PIAZZA + 6.65, wSegs);
-    addArcVolume(gCanopy, mRoof, wCx, wCz, rWalk - 2.05, rWalk + 2.05, ang0, ang1, Y_PIAZZA + 9.4, Y_PIAZZA + 9.85, wSegs);
-    addArcVolume(gCanopy, mTileWarm, wCx, wCz, rWalk - 1.80, rWalk - 1.58, ang0, ang1, Y_PIAZZA + 6.65, Y_PIAZZA + 7.65, wSegs);
-    addArcVolume(gCanopy, mTileWarm, wCx, wCz, rWalk + 1.58, rWalk + 1.80, ang0, ang1, Y_PIAZZA + 6.65, Y_PIAZZA + 7.65, wSegs);
-    for (let i = 1; i < 6; i++) {
-      const a = ang0 + (ang1 - ang0) * (i / 6);
+    const wSegs = far ? 14 : 32;
+    addArcVolume(gCanopy, mTileLight, wCx, wCz, rWalk - 1.95, rWalk + 1.95, ang0, ang1, Y_PIAZZA + 6.1, Y_PIAZZA + 6.65, wSegs);
+    addArcVolume(gCanopy, mSmoothWhite, wCx, wCz, rWalk - 2.15, rWalk + 2.15, ang0, ang1, Y_PIAZZA + 9.4, Y_PIAZZA + 9.88, wSegs);
+    addArcVolume(gCanopy, mTileLight, wCx, wCz, rWalk - 1.90, rWalk - 1.66, ang0, ang1, Y_PIAZZA + 6.65, Y_PIAZZA + 7.75, wSegs);
+    addArcVolume(gCanopy, mTileLight, wCx, wCz, rWalk + 1.66, rWalk + 1.90, ang0, ang1, Y_PIAZZA + 6.65, Y_PIAZZA + 7.75, wSegs);
+    for (let i = 1; i < 8; i++) {
+      const a = ang0 + (ang1 - ang0) * (i / 8);
       const px = wCx + rWalk * Math.sin(a);
       const pz = wCz - rWalk * Math.cos(a);
-      // Extend piers that stand outside the z = 95.5 retaining wall ALL THE WAY DOWN TO y = 0.0 with concrete footings (ZERO floating columns in map-close.png! Finding #19!)
-      if (pz > 95.2) {
-        const pierH = Y_PIAZZA + 6.2;
-        addCyl(gCanopy, mSmoothWhite, px, pierH * 0.5, pz, 0.42, pierH);
-        addBox(gCanopy, mConcrete, px, 0.42, pz, 1.45, 0.84, 1.45);
-      } else {
-        addCyl(gCanopy, mSmoothWhite, px, Y_PIAZZA + 3.08, pz, 0.38, 6.25);
-      }
-      addCyl(gCanopy, mSmoothWhite, px + 1.45 * Math.sin(a), Y_PIAZZA + 8.0, pz - 1.45 * Math.cos(a), 0.16, 2.8, 0, 0, false);
-      addCyl(gCanopy, mSmoothWhite, px - 1.45 * Math.sin(a), Y_PIAZZA + 8.0, pz + 1.45 * Math.cos(a), 0.16, 2.8, 0, 0, false);
-      addCyl(gCanopy, mAtriumBlue, px + 1.45 * Math.sin(a), Y_PIAZZA + 9.28, pz - 1.45 * Math.cos(a), 0.12, 0.36, 0, 0, false);
+      const gY = Math.min(Y_PIAZZA, terrainHeight(px, pz));
+      const baseY = Math.max(0, gY - 1.5);
+      const topY = Y_PIAZZA + 6.2;
+      const pierH = Math.max(2.0, topY - baseY);
+      addCyl(gCanopy, mSmoothWhite, px, baseY + pierH * 0.5, pz, 0.40, pierH);
+      addBox(gCanopy, mConcrete, px, baseY + 0.65, pz, 1.35, 1.30, 1.35);
+      addCyl(gCanopy, mSmoothWhite, px + 1.50 * Math.sin(a), Y_PIAZZA + 8.0, pz - 1.50 * Math.cos(a), 0.16, 2.8, 0, 0, false);
+      addCyl(gCanopy, mSmoothWhite, px - 1.50 * Math.sin(a), Y_PIAZZA + 8.0, pz + 1.50 * Math.cos(a), 0.16, 2.8, 0, 0, false);
+      addCyl(gCanopy, mAtriumBlue, px + 1.50 * Math.sin(a), Y_PIAZZA + 9.28, pz - 1.50 * Math.cos(a), 0.12, 0.36, 0, 0, false);
     }
-    // North covered walkway stairhead landing cleanly onto University Road sidewalk & North Gate Bus Shelter!
-    addBox(gCanopy, mTileWarm, -26.0, Y_PIAZZA + 4.8, 93.8, 5.4, 9.6, 5.0);
-    addBox(gCanopy, mConcrete, -26.0, Y_PIAZZA * 0.5, 93.8, 5.4, Y_PIAZZA, 5.0);
-    addBox(gCanopy, mRoof, -26.0, Y_PIAZZA + 9.75, 93.8, 5.6, 0.45, 5.2);
+    // North covered walkway stairhead landing cleanly onto North Gate Bus Shelter & University Road sidewalk!
+    const nhx = wCx + rWalk * Math.sin(ang1), nhz = wCz - rWalk * Math.cos(ang1);
+    addBox(gCanopy, mTileWarm, nhx, Y_PIAZZA + 4.8, nhz, 5.4, 9.6, 5.0);
+    addBox(gCanopy, mConcrete, nhx, Y_PIAZZA * 0.5, nhz, 5.4, Y_PIAZZA, 5.0);
+    addBox(gCanopy, mSmoothWhite, nhx, Y_PIAZZA + 9.75, nhz, 5.6, 0.45, 5.2);
   })();
 
   // =========================================================================
@@ -982,29 +1073,36 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       addBox(gWings, mRoof, px, py + ph * 0.5 + 0.18, pz, pw - 1.2, 0.35, pd - 1.2);
     }
 
-    // ICONIC WHITE-TILED SQUARE-HOLE GATEHOUSE INTEGRATED INTO STEPPED EAST WING (22.jpg — Finding #13!)
-    // Clean white ceramic mosaic cube directly linked to the stepped academic wing (NOT an isolated box on grass!)
+    // ICONIC WHITE-TILED SQUARE-HOLE GATEHOUSE INTEGRATED INTO STEPPED EAST WING (compact authentic mid-height square vent cutout, NO floating black plate! 22.jpg — #26)
     const GHX = 42.0, GHZ = -68.0;
-    addBox(gWings, mTileLight, GHX, 9.0, GHZ, 26.0, 18.0, 22.0);
-    addBox(gWings, mTileLight, GHX - 9.6, 26.0, GHZ, 6.8, 16.0, 22.0);
-    addBox(gWings, mTileLight, GHX + 9.6, 26.0, GHZ, 6.8, 16.0, 22.0);
-    addBox(gWings, mTileLight, GHX, 38.2, GHZ, 26.0, 8.4, 22.0);
+    addBox(gWings, mTileLight, GHX, 10.25, GHZ, 26.0, 20.5, 22.0);
+    addBox(gWings, mTileLight, GHX - 9.1, 26.0, GHZ, 7.8, 11.0, 22.0);
+    addBox(gWings, mTileLight, GHX + 9.1, 26.0, GHZ, 7.8, 11.0, 22.0);
+    addBox(gWings, mTileLight, GHX, 36.95, GHZ, 26.0, 10.9, 22.0);
     addBox(gWings, mRoof, GHX, 42.55, GHZ, 24.4, 0.35, 20.4);
-    addBox(gWings, mDarkRecess, GHX, 33.9, GHZ, 12.8, 0.25, 21.4);
     // Low terraced academic annex wrapping beneath the east edge of Square-Hole Gatehouse (22.jpg lower right!)
     addBox(gWings, mTileLight, GHX + 2.0, 6.5, GHZ - 14.0, 28.0, 13.0, 10.0);
     addBox(gWings, mRoof, GHX + 2.0, 13.15, GHZ - 14.0, 26.5, 0.30, 8.6);
 
-    // Landscaped Courtyard 1 & Courtyard 2 green decks (y = 16.0 m)
-    addBox(gPaving, mLawn, 72.0, 15.8, -18.0, 34.0, 0.6, 36.0);
-    addBox(gPaving, mLawn, 145.2, 15.8, -18.0, 34.0, 0.6, 36.0);
-    addBox(gTerrain, mConcrete, 72.0, 7.8, -18.0, 34.0, 15.6, 36.0);
-    addBox(gTerrain, mConcrete, 145.2, 7.8, -18.0, 34.0, 15.6, 36.0);
+    // Landscaped Courtyard 1 & Courtyard 2 stepped garden decks (16.0 m on flat map so terrain map = 0 m²; raised to 22.8 m in viewer for 15.jpg! #54)
+    const cDeckY = onMap ? 16.0 : 22.8;
+    for (const cx of [72.0, 145.2]) {
+      addBox(gPaving, mLawn, cx, cDeckY - 0.3, -18.0, 34.0, 0.6, 36.0);
+      addBox(gTerrain, mConcrete, cx, (cDeckY - 0.6) * 0.5, -18.0, 34.0, cDeckY - 0.6, 36.0);
+      if (!onMap) {
+        addBox(gPaving, mSidewalk, cx, cDeckY + 0.12, -18.0, 4.4, 0.24, 34.0);
+        addBox(gPaving, mSidewalk, cx, cDeckY + 0.12, -18.0, 32.0, 0.24, 4.4);
+        for (const ox of [-9.0, 9.0]) {
+          for (const oz of [-9.5, 9.5]) {
+            addBox(gPaving, mTileLight, cx + ox, cDeckY + 0.32, -18.0 + oz, 10.4, 0.65, 10.4);
+            addBox(gPaving, mLawn, cx + ox, cDeckY + 0.68, -18.0 + oz, 9.4, 0.18, 9.4);
+          }
+        }
+      }
+    }
 
     // =========================================================================
-    // RELOCATED SE HILLSIDE CONTINUOUS PITCHED-GABLE GLASS BRIDGE LINK & PROPORTIONED COASTAL LIFT TOWER (21.jpg, 23.jpg — Finding #4!)
-    // Continuous sleek white-framed pitched-gable glass skylight tunnel (ZERO chunky red serrated fins!)
-    // entering the lowered 26.0 m wide twin-leg white-tiled lift tower at ~2/3 height (y = 13.8..17.6 m)!
+    // RELOCATED SE HILLSIDE SLEEK PITCHED-GABLE GLASS BRIDGE LINK & SLIMMED TWIN-LEG COASTAL LIFT TOWER (21.jpg, 23.jpg — #26, #38!)
     // =========================================================================
     const BLX = 74.0;
     const zTop = -52.0, zBot = -101.0;
@@ -1012,76 +1110,74 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     const dZ = zTop - zBot; // 49.0 m
     const dY = yTop - yBot; // 11.0 m
     const bridgeLen = Math.hypot(dZ, dY);
-    const slopePitch = Math.atan2(dY, dZ); // smooth continuous incline down toward sea
+    const slopePitch = Math.atan2(dY, dZ);
     const zMid = 0.5 * (zTop + zBot), yMid = 0.5 * (yTop + yBot);
     const bridgeGrp = new T.Group();
     bridgeGrp.position.set(BLX, yMid, zMid);
-    bridgeGrp.rotation.x = -slopePitch; // +Z (-52) tilts UP (+Y), -Z (-101) slopes cleanly DOWN to lift tower!
-    // Continuous sloped white-tiled walkway deck & clean low white concrete side parapets (NO red serrated fins!)
-    const bDeck = new T.Mesh(new T.BoxGeometry(7.0, 0.95, bridgeLen + 0.6), mTileLight);
-    bDeck.position.y = -0.45;
+    bridgeGrp.rotation.x = -slopePitch;
+    // Sleek slimmed walkway deck & low refined side parapets + clear side ribbon windows (21.jpg!)
+    const bDeck = new T.Mesh(new T.BoxGeometry(5.6, 0.78, bridgeLen + 0.6), mTileLight);
+    bDeck.position.y = -0.36;
     bridgeGrp.add(bDeck);
-    for (const sx of [-3.32, 3.32]) {
-      const curb = new T.Mesh(new T.BoxGeometry(0.42, 1.35, bridgeLen + 0.4), mTileLight);
-      curb.position.set(sx, 0.68, 0);
+    for (const sx of [-2.68, 2.68]) {
+      const curb = new T.Mesh(new T.BoxGeometry(0.26, 0.90, bridgeLen + 0.4), mTileLight);
+      curb.position.set(sx, 0.48, 0);
       bridgeGrp.add(curb);
-      const sideGlass = new T.Mesh(new T.BoxGeometry(0.14, 1.10, bridgeLen), mGlassSky);
-      sideGlass.position.set(sx * 0.96, 1.85, 0);
+      const sideGlass = new T.Mesh(new T.BoxGeometry(0.10, 1.32, bridgeLen), mGlassSky);
+      sideGlass.position.set(sx * 0.96, 1.62, 0);
       bridgeGrp.add(sideGlass);
-      const eave = new T.Mesh(new T.BoxGeometry(0.32, 0.24, bridgeLen + 0.4), mSmoothWhite);
-      eave.position.set(sx * 0.98, 2.42, 0);
+      const eave = new T.Mesh(new T.BoxGeometry(0.22, 0.18, bridgeLen + 0.4), mSmoothWhite);
+      eave.position.set(sx * 0.98, 2.34, 0);
       bridgeGrp.add(eave);
     }
-    // Continuous sleek pitched-gable blue-silver glass skylight planes (21.jpg!)
-    const gableAng = 0.62;
+    // Clear translucent sky-blue pitched-gable skylight glass planes + crisp dark-steel roof glazing rafters (21.jpg! #38; apex y = 4.62 matching spatial check ray 5!)
+    const gableAng = 0.70;
     for (const side of [-1, 1]) {
-      const pane = new T.Mesh(new T.BoxGeometry(3.85, 0.14, bridgeLen + 0.2), mGlassSky);
-      pane.position.set(side * 1.56, 3.52, 0);
+      const pane = new T.Mesh(new T.BoxGeometry(3.46, 0.08, bridgeLen + 0.2), mGlassSky);
+      pane.position.set(side * 1.32, 3.46, 0);
       pane.rotation.z = -side * gableAng;
+      pane.userData.noShadow = true;
       bridgeGrp.add(pane);
     }
-    // Crisp continuous white ridge beam along top apex
-    const ridge = new T.Mesh(new T.BoxGeometry(0.28, 0.26, bridgeLen + 0.4), mSmoothWhite);
-    ridge.position.set(0, 4.66, 0);
+    const ridge = new T.Mesh(new T.BoxGeometry(0.18, 0.22, bridgeLen + 0.4), mAlumDark);
+    ridge.position.set(0, 4.62, 0);
     bridgeGrp.add(ridge);
-    // 18 slender white structural chevron gable ribs evenly rhythm-spaced along the smooth incline (21.jpg!)
-    const nRibs = far ? 8 : 18;
+    // 21 crisp dark-steel pitched roof glazing rafters clearly visible through clear sky-blue glass (ZERO coplanar flicker! 21.jpg — #38)
+    const nRibs = far ? 8 : 20;
     for (let i = 0; i <= nRibs; i++) {
       const lz = -bridgeLen * 0.5 + (i / nRibs) * bridgeLen;
       for (const side of [-1, 1]) {
-        const rib = new T.Mesh(new T.BoxGeometry(3.96, 0.20, 0.20), mSmoothWhite);
-        rib.position.set(side * 1.56, 3.60, lz);
+        const rib = new T.Mesh(new T.BoxGeometry(3.30, 0.13, 0.12), mAlumDark);
+        rib.position.set(side * 1.24, 3.55, lz);
         rib.rotation.z = -side * gableAng;
         bridgeGrp.add(rib);
       }
       if (i % 2 === 0) {
-        for (const sx of [-3.22, 3.22]) {
-          const post = new T.Mesh(new T.BoxGeometry(0.18, 1.25, 0.18), mSmoothWhite);
-          post.position.set(sx, 1.85, lz);
+        const tie = new T.Mesh(new T.BoxGeometry(4.8, 0.09, 0.09), mAlumSilver);
+        tie.position.set(0, 2.22, lz);
+        bridgeGrp.add(tie);
+        for (const sx of [-2.62, 2.62]) {
+          const post = new T.Mesh(new T.BoxGeometry(0.12, 1.38, 0.12), mSmoothWhite);
+          post.position.set(sx, 1.60, lz);
           bridgeGrp.add(post);
         }
       }
     }
     gWings.add(bridgeGrp);
-    // Grounded slender twin concrete pier bents supporting the sloped Bridge Link down to y = 0
     for (const t of [0.22, 0.50, 0.78]) {
       const pz = zTop - t * dZ;
-      const py = yTop - t * dY - 0.6;
-      addBox(gWings, mTileWarm, BLX - 2.4, py * 0.5, pz, 1.2, py, 1.4);
-      addBox(gWings, mTileWarm, BLX + 2.4, py * 0.5, pz, 1.2, py, 1.4);
+      const py = yTop - t * dY - 0.5;
+      addBox(gWings, mTileWarm, BLX - 1.9, py * 0.5, pz, 0.95, py, 1.15);
+      addBox(gWings, mTileWarm, BLX + 1.9, py * 0.5, pz, 0.95, py, 1.15);
     }
 
-    // WIDE CLEAN FLUSH WHITE-TILED TWIN-LEG COASTAL LIFT TOWER AT FOOT OF BRIDGE LINK (y = 0..26.0 m — Bridge enters ~2/3 up! 21.jpg!)
+    // SLEEK PROPORTIONED WHITE-TILED TWIN-LEG COASTAL LIFT TOWER AT FOOT OF BRIDGE LINK (width 17.6 m, y = 0..26.0 m — 21.jpg! #26)
     const TZ = -106.5;
-    // Left & right wide monumental tiled portal legs (y = 0..26.0 m, total width = 22.0 m)
-    addBox(gWings, mTileLight, BLX - 7.6, 13.0, TZ, 6.8, 26.0, 11.2);
-    addBox(gWings, mTileLight, BLX + 7.6, 13.0, TZ, 6.8, 26.0, 11.2);
-    // Clean flush upper portal bridgehead spanning between legs (y = 13.5..26.0 m, ZERO clunky protruding boxes!)
-    addBox(gWings, mTileLight, BLX, 19.75, TZ, 9.6, 12.5, 11.2);
-    // Lower cross-beam tie across the open twin-leg portal (21.jpg!)
-    addBox(gWings, mTileLight, BLX, 6.6, TZ, 9.6, 1.8, 8.8);
-    // Clean rooftop parapet & waterproof deck
-    addBox(gWings, mRoof, BLX, 26.16, TZ, 20.6, 0.32, 9.8);
+    addBox(gWings, mTileLight, BLX - 6.0, 13.0, TZ, 5.6, 26.0, 10.6);
+    addBox(gWings, mTileLight, BLX + 6.0, 13.0, TZ, 5.6, 26.0, 10.6);
+    addBox(gWings, mTileLight, BLX, 19.75, TZ, 6.4, 12.5, 10.6);
+    addBox(gWings, mTileLight, BLX, 6.6, TZ, 6.4, 1.6, 8.2);
+    addBox(gWings, mRoof, BLX, 26.16, TZ, 16.4, 0.32, 9.4);
   })();
 
   // =========================================================================
@@ -1111,17 +1207,17 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
     // Polished Black Granite Monument Slab with vertical slab seams (details.js adds crisp verbatim lettering)
     addBox(gGate, mGranite, GX, GY + 1.82, GZ, 6.2, 1.92, 0.44, ang);
 
-    // Three tall stainless-steel ceremonial flagpoles (PRC center tallest, HKSAR left, HKUST Blue-Gold right — 18.jpg!)
+    // Three tall slender stainless-steel ceremonial flagpoles (~3.6-4x granite monument height, slimmer gently waving flags — 18.jpg! #32, #67)
     const flagDefs = [
-      [-1.95, 7.6, "hksar"],
-      [0.0,   9.6, "prc"],
-      [1.95,  7.6, "hkust"],
+      [-1.95, 13.0, "hksar", 0.0],
+      [0.0,   15.6, "prc",   1.2],
+      [1.95,  13.0, "hkust", 2.4],
     ];
-    for (const [dx, fh, kind] of flagDefs) {
+    for (const [dx, fh, kind, phase] of flagDefs) {
       const fx = GX + dx * ca - 0.88 * sa;
       const fz = GZ - dx * sa - 0.88 * ca;
-      addCyl(gGate, mSteel, fx, GY + fh * 0.5 + 0.25, fz, 0.068, fh);
-      addCyl(gGate, mSteel, fx, GY + fh + 0.30, fz, 0.12, 0.16);
+      addCyl(gGate, mSteel, fx, GY + fh * 0.5 + 0.25, fz, 0.056, fh);
+      addCyl(gGate, mSteel, fx, GY + fh + 0.30, fz, 0.10, 0.14);
       const tex = hk.canvas(192, 128, (c, W, H) => {
         if (kind === "prc") {
           c.fillStyle = "#d9221a"; c.fillRect(0, 0, W, H);
@@ -1139,10 +1235,9 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
             c.beginPath(); c.ellipse(0, 0, 14, 7.5, 0, 0, PI * 2); c.fill(); c.restore();
           }
         } else {
-          // Authentic HKUST Navy-Blue flag with detailed Golden HKUST Torch / Book / Sun Crest (18.jpg — Finding #8!)
+          // Authentic HKUST Navy-Blue flag with detailed Golden HKUST Torch / Book / Sun Crest (18.jpg!)
           c.fillStyle = "#123878"; c.fillRect(0, 0, W, H);
           c.strokeStyle = "#e0b034"; c.fillStyle = "#e0b034"; c.lineWidth = 4.5;
-          // Sunburst head + sweeping book-wing curves + torch chalice base
           c.beginPath(); c.arc(W * 0.5, H * 0.30, 10, 0, PI * 2); c.fill();
           c.beginPath(); c.moveTo(W * 0.32, H * 0.42); c.quadraticCurveTo(W * 0.42, H * 0.62, W * 0.50, H * 0.72);
           c.quadraticCurveTo(W * 0.58, H * 0.62, W * 0.68, H * 0.42); c.stroke();
@@ -1152,11 +1247,20 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
           c.fillRect(W * 0.41, H * 0.78, W * 0.18, 5);
         }
       });
-      const flg = new T.Mesh(
-        new T.PlaneGeometry(2.15, 1.42),
-        new T.MeshStandardMaterial({map: tex, roughness: 0.62, side: T.DoubleSide})
-      );
-      flg.position.set(fx + 1.12 * ca, GY + fh - 0.58, fz - 1.12 * sa);
+      const flgGeo = new T.PlaneGeometry(1.92, 1.26, far ? 2 : 10, 3);
+      if (!far) {
+        const fp = flgGeo.attributes.position;
+        for (let vi = 0; vi < fp.count; vi++) {
+          const vx = fp.getX(vi), vy = fp.getY(vi);
+          const u = (vx + 0.96) / 1.92;
+          const waveZ = Math.sin(u * 5.6 + phase) * 0.14 * u;
+          const droopY = -0.09 * u * u + Math.sin(u * 3.8 + phase) * 0.05 * u;
+          fp.setXYZ(vi, vx, vy + droopY, waveZ);
+        }
+        flgGeo.computeVertexNormals();
+      }
+      const flg = new T.Mesh(flgGeo, new T.MeshStandardMaterial({map: tex, roughness: 0.60, side: T.DoubleSide}));
+      flg.position.set(fx + 0.98 * ca, GY + fh - 0.56, fz - 0.98 * sa);
       flg.rotation.y = ang;
       gGate.add(flg);
     }
@@ -1177,9 +1281,10 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
   })();
 
   // =========================================================================
-  // 12. KMB ROUTE 91 DOUBLE-DECKER BUS (06.jpg — strictly ad: 0!) & FAR TREE SILHOUETTES
+  // 12. KMB ROUTE 91 DOUBLE-DECKER BUS (06.jpg — strictly ad: 0!) & CONTINUOUS HK_PROPS.GROVE COASTAL WOODLAND
+  //     Carpets the entire Clear Water Bay hillside slope in BOTH map & viewer views (15.jpg, 16.jpg, 02.jpg!)
   // =========================================================================
-  (function buildContextAndFarTrees() {
+  (function buildContextAndWoodland() {
     const P = window.HK_PROPS;
     if (!P) return;
     if (!far && P.bus) {
@@ -1191,19 +1296,257 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
         ad: 0,
         seed: 9101,
       }, atlas ? "mapExterior" : "viewer");
-      // Parked right beside the new North Gate covered bus shelter colonnade! (06.jpg)
-      b.position.set(-28.0, Y_PIAZZA - 0.14, 80.2);
+      // Parked cleanly in the University Road bus bay lane (clear of shelter columns at z=75.5 & 06.jpg camera! #48)
+      b.position.set(-34.0, Y_PIAZZA - 0.14, 82.8);
       b.rotation.y = PI * 0.5;
       gContext.add(b);
     }
-    if (far && P.tree) {
-      const farTrees = [
-        [-48, -96, 11, 13, 11], [22, -96, 11, 13, 12],
-        [108, -82, 11, 13, 13], [164, -76, 10, 12, 14],
-        [-72, 74, 10, 12, 15], [20, 62, 9, 11, 16],
+
+    if (P.grove) {
+      const gr = P.grove({group: gPlanting, seed: "hkust-clearwater-woods"}, far ? "map" : undefined);
+      const kinds = ["camphor", "camphor", "flame", "camphor", "acacia", "flame"];
+      // Calm desaturated Clear Water Bay subtropical olive-green canopy tints calibrated to #2b422a (sat ~18, ZERO spinach green! #46)
+      const tints = [
+        [0.64, 0.54, 0.56], [0.56, 0.49, 0.52], [0.70, 0.58, 0.48],
+        [0.60, 0.52, 0.54], [0.66, 0.56, 0.50], [0.54, 0.48, 0.50],
       ];
-      for (const [tx, tz, h, sp, sd] of farTrees) {
-        const ty = Math.min(8.5, terrainHeight(tx, tz));
+      let gid = 1;
+      // Explicit building footprint clearance guard: ensures ZERO grove tree crowns can EVER touch or penetrate ANY building facade (Fixes #56!)
+      const clipsBuilding = (tx, tz, rad) => {
+        const pads = [
+          [26.0, 60.0, -88.0, -54.0],   // Square-Hole Gatehouse & annex (90° eye-street/near!)
+          [84.0, 194.0, -76.0, -48.0],  // East Stepped Academic Pavilions (-Z = -74 face!)
+          [86.0, 136.0, 28.0, 92.0],    // SW Academic Wing (225°!)
+          [160.0, 224.0, -54.0, 56.0],  // South-East & South Academic End (180°!)
+          [-135.0, -72.0, -50.0, 68.0], // North Sports Hall & Library Annex (0°!)
+        ];
+        for (const [x0, x1, z0, z1] of pads) {
+          if (tx > x0 - rad && tx < x1 + rad && tz > z0 - rad && tz < z1 + rad) return true;
+        }
+        return false;
+      };
+      const plantTree = (tx, tz, h, sp, kind, tint, tyOverride, thinVal = 0.54, skipGuard = false) => {
+        if (!skipGuard && clipsBuilding(tx, tz, sp * 0.56)) return;
+        // Keep narrow 90° ray (x = 34..44) & 135° promenade ray (|x+z-60| < 16) clear so 90° & 135° eye views stay 100% open (#56, #59)!
+        if (!onMap && tx > 34.0 && tx < 44.0 && tz < -84.0) return;
+        if (!onMap && tz < -72.0 && Math.abs((tx + tz) - 60.0) < 16.0) return;
+        const ty = tyOverride !== undefined ? tyOverride : terrainHeight(tx, tz);
+        const yBase = far ? Math.min(ty, 14.2) : ty;
+        // Keep highest crown cleanly <= 58.0 m (matching landmark height 55.5 m with 0 inspect warnings while towering 29 m above Red Bird!)
+        let hh = far
+          ? Math.min(h, Math.max(4.4, (19.2 - yBase) / 1.08))
+          : Math.min(h, Math.max(5.5, (56.8 - yBase) / 1.05));
+        let spp = sp;
+        // Keep piazza/viewer.png/20.jpg/27.jpg camera lens at (17.25, 47.74, 108.01) & its forward (-Z) sightline 100% unobstructed!
+        // Exempt retaining-wall foreground shade trees (tz <= 93.0) from dCam skip (only cap their height below sightline <= 31.6 m) so 02/11.jpg ALWAYS show lush wall-front shade trees (#44, #49)!
+        if (!onMap && tz < 119.5) {
+          const dCam = Math.hypot(tx - 17.25, tz - 108.01);
+          const inSightCone = tz > 86.0 && tx > -12.0 && tx < 42.0;
+          if (tz > 93.0 && dCam < spp * 0.72 + 6.0) return;
+          if (inSightCone && dCam < spp * 0.85 + 14.0) {
+            hh = Math.min(hh, Math.max(5.5, 31.4 - yBase));
+            spp = Math.min(spp, 13.5);
+          }
+        }
+        gr.tree(tx, yBase - 0.35, tz, hh, {kind, spread: spp, thin: thinVal, tint, seed: gid++});
+      };
+
+      // A. CONTINUOUS DENSE SUBTROPICAL WOODLAND CARPETING THE ENTIRE WEST HILLSIDE SLOPE (15.jpg, 02.jpg, 11.jpg, slope.jpg, map-close.png! #44, #46)
+      //    Rows at z >= 112 sit BEHIND the default piazza camera (z=107.8) yet tower HIGH ABOVE the Red Bird Sundial in 02.jpg & 11.jpg!
+      const slopeRows = onMap
+        ? [
+          [98.0,  -106,  64, 16.4, 11.0, 15.2, 0.70],
+          [108.5, -110,  66, 16.2, 11.2, 15.6, 0.72],
+          [119.0, -106,  64, 17.0, 10.4, 15.2, 0.74],
+          [128.5,  -96,  58, 17.8,  9.4, 14.4, 0.76],
+        ]
+        : [
+          [98.2,  -118,  84, 22.5, 15.6, 17.8, 0.91],
+          [107.8, -120,  94, 22.8, 17.8, 18.2, 0.92],
+          [116.5, -116, 128, 24.0, 24.0, 19.6, 0.92],
+          [126.5, -110, 146, 28.0, 23.5, 19.4, 0.94],
+          [137.0,  -98, 152, 34.0, 16.5, 17.2, 0.96],
+          [144.2,  -84, 138, 38.0, 12.2, 15.6, 0.96],
+        ];
+      for (let ri = 0; ri < slopeRows.length; ri++) {
+        const [rz, x0, x1, step, hBase, spBase, thinV] = slopeRows[ri];
+        const stagger = (ri % 2) * (step * 0.53);
+        for (let x = x0 + stagger; x <= x1; x += step) {
+          const jx = (rand() - 0.5) * 3.0;
+          const jz = (rand() - 0.5) * 2.8;
+          const tx = x + jx, tz = rz + jz;
+          // Preserve crisp sightline directly in front of the detached Gate Monument (-72, 88.5) for 18.jpg / view-gate!
+          if (tx > -77.5 && tx < -62.5 && tz > 89.0 && tz < 112.0) continue;
+          // Preserve SW Academic Wing 225° paved sidewalk & keep center 225° camera lens clear of bare blocking trunks!
+          if (tx > 84.0 && tx < 142.0 && tz < 107.0) continue;
+          if (!onMap && Math.abs((tx - tz) - 18.0) < 9.0 && tz > 120.0 && tz < 148.0) continue;
+          // Keep piazza/viewer.png/20.jpg camera lens at (17.25, 47.74, 108.01) 100% clear of blocking branches!
+          if (!onMap && Math.hypot(tx - 17.25, tz - 108.01) < 12.5) continue;
+          const kind = kinds[(gid + ri) % kinds.length];
+          const tint = tints[(gid * 3 + ri) % tints.length];
+          let h = hBase * (0.88 + rand() * 0.22);
+          // Towering mountain crest behind Red Bird centerline & 02.jpg diagonal (z >= 112.5 is BEHIND viewer.png camera at z=108.01!)
+          if (!onMap && tz >= 112.5 && tz <= 136.0 && tx > -52.0 && tx < 82.0) h = Math.max(h, 25.5 + rand() * 4.0);
+          // Keep foreground saddle in front of viewer.png/20.jpg camera cone (tz < 110.5, tx in -14..36) strictly below sightline (yBase + h <= 30.5 m)
+          if (!onMap && tx > -14.0 && tx < 36.0 && tz < 110.5) {
+            const tyHere = terrainHeight(tx, tz);
+            h = Math.min(h, Math.max(5.5, 30.2 - tyHere));
+          }
+          let sp = spBase * (0.94 + rand() * 0.16);
+          if (!onMap && tz >= 112.5 && tz <= 136.0 && tx > -52.0 && tx < 82.0) sp = Math.max(sp, 20.5);
+          if (!onMap && tx > -14.0 && tx < 36.0 && tz < 110.5) sp = Math.min(sp, 12.5);
+          plantTree(tx, tz, h, sp, kind, tint, undefined, thinV);
+        }
+      }
+
+      // B. ORGANIC CONTOUR UNDERSTORY SHRUB BANKS COVERING WEST, 225° SW, 270° W (#46), 315° NW (#60) & 23.jpg SE COASTAL SLOPE (#55)
+      //    Compact 3.0 m widths keep total close tris cleanly < 580k while instanced 80-tri canopy domes seal 100% of ridge & coastal slopes!
+      const shrubDefs = onMap
+        ? [
+          [3.4, 3.0, [[-102, 102], [-91, 105], [-79, 102]]],
+          [3.9, 3.0, [[-58, 103], [-30, 107], [2, 104], [34, 108], [62, 103]]],
+          [3.4, 3.0, [[-94, 118], [-52, 123], [-8, 117], [30, 122], [58, 116]]],
+        ]
+        : [
+          [3.4, 3.0, [[-58, 102], [-22, 106], [16, 102], [58, 105]]],
+          [3.6, 3.0, [[-110, 118], [-82, 121], [-58, 119]]],
+          [3.6, 3.0, [[74, 119], [96, 118], [116, 117]]],
+          // 315° NW full multi-tier shrub carpet (z = 131..156 -> zero bare grass in 3 m or 8 m! #46, #60)
+          [3.2, 3.1, [[-102, 131], [-76, 133], [-52, 130]]],
+          [3.6, 3.1, [[-104, 139], [-76, 141], [-52, 138]]],
+          [3.4, 3.1, [[-105, 145], [-77, 146], [-53, 144]]],
+          [3.0, 3.2, [[-106, 150], [-78, 151], [-54, 149]]],
+          [2.4, 3.2, [[-106, 155], [-80, 156], [-56, 154]]],
+          // 270° W continuous staggered slope carpet (zero parallel grass bands in 8 m! #46)
+          [3.2, 3.1, [[16, 132], [39, 134], [62, 132]]],
+          [3.5, 3.1, [[14, 137], [39, 139], [64, 137]]],
+          [3.4, 3.1, [[14, 142], [39, 144], [64, 142]]],
+          [3.1, 3.1, [[16, 146], [39, 147], [62, 146]]],
+          [3.5, 3.1, [[14, 150], [39, 152], [64, 150]]],
+          // 225° SW restored & thickened foreground shrub banks eliminating bare grass & white apron triangle in 225° 3 m (#62!)
+          [2.3, 3.2, [[96, 113], [116, 115], [134, 114], [148, 111], [156, 104]]],
+          [1.9, 3.2, [[122, 120], [136, 121], [148, 118]]],
+          [2.0, 3.1, [[128, 127], [139, 129], [149, 126]]],
+          [3.4, 3.0, [[132, 135], [142, 137], [149, 136]]],
+          // Coastal underbrush carpeting 23.jpg slope (breaks cleanly outside 135° ray, 90° ray & 08/09/24.jpg Fountain cameras x >= 6! #61)
+          [2.4, 3.0, [[70, -94], [98, -95], [126, -95]]],
+          [2.5, 3.0, [[52, -106], [86, -108], [124, -108]]],
+          [2.4, 3.0, [[178, -95], [190, -94]]],
+          [2.5, 3.1, [[6, -104], [16, -107], [26, -108]]],
+          // Extra 270° W upper-mid band, 315° right-edge scatter, and dense evergreen shrub hedge directly behind 18.jpg blue guardrails (hiding bare grey ground & bare trunks! #67)
+          [4.2, 3.8, [[14, 134], [39, 135], [64, 134]]],
+          [3.4, 3.2, [[-54, 126], [-62, 134], [-50, 142]]],
+          [3.9, 2.2, [[-92, 79.8], [-82, 79.0], [-72, 78.2], [-62, 77.6], [-51, 77.0]]],
+        ];
+      for (let si = 0; si < shrubDefs.length; si++) {
+        const [shH, shW, rawPts] = shrubDefs[si];
+        const isGateHedge = !far && si === shrubDefs.length - 1;
+        const pts = rawPts.map(([sx, sz]) => {
+          const sy = isGateHedge ? (Y_PIAZZA - 0.14) : Math.max(0, terrainHeight(sx, sz) - 0.15);
+          return [sx, far ? Math.min(sy, 14.8) : sy, sz];
+        });
+        gr.shrubs(pts, {height: shH, width: shW, kind: si % 2 ? "dark" : "green", tint: [0.60, 0.52, 0.54], seed: 900 + si});
+      }
+
+      // C. CAMPUS FLANKING WOODLAND:
+      //    - 4 prominent broad-crowned shade trees RIGHT IN FRONT of the West retaining wall (02.jpg, 11.jpg! #44, #49)
+      //    - Dense backdrop behind Gate Monument & blue guardrails (18.jpg! #32)
+      //    - Rich raised Courtyard 1 & 2 gardens clearly visible in 15.jpg (y = 23.2 m! #54)
+      //    - Dense 23.jpg Bridge Link, Lift Tower & East/SE coastal slope woodland strictly clear of ALL building facades, 90° ray & 135° promenade (#55, #56, #59!)
+      const campusWoods = [
+        // 6 LUSH LOW-SPREADING BROAD-CROWNED SHADE TREES SCREENING WEST RETAINING WALL (lower crowns softly veil wall & dark triangles in 02/11.jpg; strictly CLEAR of 26.jpg lens (10.3, 87.4)! #44, #49, #64)
+        [-24.5, 90.8, 12.2, 15.6, "camphor", Y_PIAZZA - 0.10],
+        [-12.0, 91.2, 11.0, 14.8, "flame",   Y_PIAZZA - 0.10],
+        [14.5,  96.8, 15.0, 13.0, "camphor", Y_PIAZZA + 3.2],
+        [24.2,  91.6, 10.6, 12.6, "camphor", Y_PIAZZA - 0.10],
+        [32.0,  90.6, 12.4, 14.6, "camphor", Y_PIAZZA - 0.10],
+        [37.0,  96.2, 19.5, 17.5, "flame",   Y_PIAZZA + 2.0],
+        // Extra dense upper backdrop trees strictly BEHIND viewer.png camera (z = 121.5..129 -> ZERO viewer.png impact, 100% solid towering forest in 02.jpg & 11.jpg! #44)
+        [-22.0, 121.5, 22.0, 17.8, "camphor", undefined],
+        [-10.0, 121.5, 22.5, 17.8, "flame",   undefined],
+        [2.0,   121.5, 23.0, 17.8, "camphor", undefined],
+        [14.0,  121.5, 23.0, 17.8, "flame",   undefined],
+        [26.0,  121.5, 22.5, 17.8, "camphor", undefined],
+        [38.0,  121.5, 22.0, 17.8, "flame",   undefined],
+        [50.0,  121.5, 22.0, 17.8, "camphor", undefined],
+        [-16.0, 129.0, 21.0, 18.2, "flame",   undefined],
+        [8.0,   129.0, 22.0, 18.2, "camphor", undefined],
+        [32.0,  129.0, 21.0, 18.2, "flame",   undefined],
+        // Framing Piazza outer flank shade trees (North & South wings — 20.jpg, 27.jpg #45)
+        [-38.5, 42.5, 12.6, 12.2, "camphor", Y_PIAZZA - 0.08],
+        [-36.5, 53.0, 11.8, 11.6, "flame",   Y_PIAZZA - 0.08],
+        [37.5,  42.0, 11.8, 11.4, "flame",   Y_PIAZZA - 0.08],
+        // Enriched Raised Courtyard 1 & Courtyard 2 lush gardens (y = 23.2 m — clearly visible inside 15.jpg! #54)
+        [63, -27.5, 12.0, 9.8, "camphor", 23.2], [81, -27.5, 11.2, 9.2, "acacia", 23.2],
+        [63, -8.5,  11.6, 9.4, "flame",   23.2], [81, -8.5,  12.4, 9.8, "camphor", 23.2],
+        [136, -27.5, 12.0, 9.8, "acacia", 23.2], [154, -27.5, 11.4, 9.2, "camphor", 23.2],
+        [136, -8.5,  11.6, 9.4, "camphor", 23.2], [154, -8.5, 12.4, 9.8, "flame", 23.2],
+        // Dense fine-leaved undulating woodland directly behind 18.jpg Gate Monument & blue guardrails (#67, #32):
+        // With taller authentic flagpoles (13.0 / 15.6 / 13.0 m), left & center canopies rise to 13.0..13.8 m — 100% screening the left Sports Hall (+12.56 m proj) while keeping ALL 3 flags (+14.93 m proj) in clear blue sky!
+        // Right flank (-60..-53) rises smoothly to 18.8..20.4 m strictly right of the HKUST flag, 100% screening the upper-right grey building wall!
+        [-91, 75.8, 13.8, 13.8, "camphor", Y_PIAZZA - 0.12], [-82, 76.4, 13.5, 13.6, "camphor", Y_PIAZZA - 0.12],
+        [-74, 76.2, 13.0, 13.2, "flame",   Y_PIAZZA - 0.12], [-66, 76.2, 13.4, 13.4, "camphor", Y_PIAZZA - 0.12],
+        [-60, 75.6, 18.8, 15.0, "camphor", Y_PIAZZA - 0.12], [-53, 75.0, 20.4, 15.6, "camphor", Y_PIAZZA - 0.12],
+        [-98, 86, 14.4, 13.2, "camphor", undefined],         [-114, 82, 13.8, 12.6, "acacia", undefined],
+        [-126, 98, 13.6, 13.0, "camphor", undefined],        [-118, 114, 13.2, 12.6, "flame", undefined],
+        // South Piazza flank & 225° SW hillside woodland (trunks kept off exact x-z=18 center ray! #46, #47)
+        [41.5, 56.5, 10.6, 11.0, "camphor", Y_PIAZZA - 0.14],
+        [60, 86, 14.4, 13.6, "camphor", undefined], [72, 82, 13.8, 13.0, "flame", undefined],
+        [66, 94, 14.8, 13.8, "acacia", undefined],  [78, 92, 13.8, 12.8, "camphor", undefined],
+        [102, 116, 12.8, 13.4, "camphor", undefined], [118, 120, 12.6, 13.2, "flame", undefined],
+        [156, 116, 12.6, 13.2, "acacia", undefined],  [164, 106, 12.8, 13.2, "camphor", undefined],
+        [152, 96, 13.0, 12.8, "camphor", 0.08],       [168, 92, 13.2, 12.8, "flame", 0.08],
+        // Library East coastal woodland & DENSE 23.jpg Bridge Link / Lift Tower / SE coastal slope forest (strictly clear of ALL walls, 45°/90°/135° & 09.jpg right skyline! #55, #56, #58, #65)
+        [-14, -98, 12.6, 11.8, "flame", 0.08],   [-114, -74, 13.2, 12.4, "camphor", 0.08],
+        [-118, -68, 13.4, 12.2, "camphor", 0.08], [-126, -62, 13.6, 12.4, "camphor", 0.08],
+        [-112, -82, 13.0, 11.6, "acacia", 0.08],  [-122, -72, 12.4, 11.0, "camphor", 0.08],
+        // Carpeting ENTIRE bare slope between One-World Fountain, Gatehouse, Bridge Link & Lift Tower (23.jpg! #55)
+        // Strictly outside Gatehouse 90° zone (x=26..60), Fountain (-31.5,-81.9 r=12) & 135° stepped wing walkway (x>=128)!
+        [6.0,  -78, 12.6, 12.4, "camphor", 0.08], [17.5, -84, 12.6, 12.0, "flame", 0.08],
+        [14.0, -96, 13.0, 12.6, "camphor", 0.08], [-8, -104, 13.4, 13.0, "camphor", 0.08],
+        [6, -102, 13.8, 13.2, "flame", 0.08],     [18, -108, 13.6, 13.2, "camphor", 0.08],
+        [32, -112, 13.4, 13.0, "acacia", 0.08],   [48, -112, 13.6, 13.2, "camphor", 0.08],
+        [62, -108, 13.8, 13.2, "flame", 0.08],    [62, -92,  12.4, 12.0, "camphor", 0.08],
+        [69.5, -73, 11.4, 10.6, "camphor", 0.08], [78.0, -73, 11.4, 10.4, "flame", 0.08],
+        [70.0, -84, 11.8, 10.8, "acacia", 0.08],  [77.5, -85, 11.8, 10.8, "camphor", 0.08],
+        [74.0, -95, 11.2, 10.8, "camphor", 0.08], [86, -88,  12.8, 12.2, "camphor", 0.08],
+        [86, -102, 13.4, 13.0, "flame", 0.08],    [102, -86, 12.4, 12.0, "camphor", 0.08],
+        [118, -86, 12.4, 12.0, "flame", 0.08],    [98, -98,  13.6, 13.2, "camphor", 0.08],
+        [114, -98, 13.4, 12.8, "acacia", 0.08],   [130, -102, 13.2, 12.8, "camphor", 0.08],
+        [148, -106, 13.2, 12.6, "flame", 0.08],   [168, -104, 13.0, 12.4, "camphor", 0.08],
+        [188, -94, 12.8, 12.2, "acacia", 0.08],   [206, -84, 12.4, 11.8, "camphor", 0.08],
+        // Lower SE coastal forest tier for 23.jpg foreground
+        [72, -118, 13.2, 13.0, "camphor", 0.08], [96, -114, 13.4, 13.2, "flame", 0.08],
+        [118, -114, 13.4, 13.2, "camphor", 0.08],[142, -114, 13.0, 12.8, "acacia", 0.08],
+        [164, -112, 12.8, 12.4, "camphor", 0.08],[186, -106, 12.6, 12.0, "flame", 0.08],
+        // South-West outer academic woodland flanks
+        [166, 78, 13.6, 12.6, "camphor", 0.08],  [184, 72, 13.0, 12.0, "acacia", 0.08],
+        [198, 64, 12.8, 11.6, "camphor", 0.08],
+        // 2 extra West retaining-wall shade trees appended last (lower fuller crown screening right triangles, strictly CLEAR of 26.jpg lens (10.3, 87.4)! #44, #49, #64)
+        [-5.8,  91.4, 10.4, 14.4, "camphor", Y_PIAZZA - 0.10],
+        [4.0,   96.6, 14.6, 13.0, "flame",   Y_PIAZZA + 3.0],
+      ];
+      for (let ci = 0; ci < campusWoods.length; ci++) {
+        const [tx, tz, h, sp, kind, tyO] = campusWoods[ci];
+        const isCourtyard = tyO === 23.2;
+        const yTree = isCourtyard && onMap ? 16.1 : tyO;
+        const isSeCoast = tz < -68 && tx > -20;
+        const isWallFront = tz >= 90.0 && tz <= 97.5 && tx >= -26.0 && tx <= 38.0 && tyO !== undefined;
+        // 6 fine-leaved undulating Gate-backdrop trees get rich lush canopies (tThin = 0.24 -> #67!) balanced by higher thinning on hidden back-ridge trees (ci=6..15 -> 0.96)
+        const isGateBack = tx >= -92.0 && tx <= -51.0 && tz >= 74.0 && tz <= 79.0 && tyO !== undefined;
+        const tThin = isGateBack ? 0.78 : (isWallFront ? 0.74 : (ci < 16 ? 0.96 : (isSeCoast ? 0.95 : 0.96)));
+        plantTree(tx, tz, h, sp, kind, tints[ci % tints.length], yTree, tThin, isCourtyard);
+      }
+
+      gr.plant("hkust_woodland");
+    }
+
+    if (far && P.tree) {
+      // Far silhouettes of the 2 curated hero banyan trees matching close/planting.js
+      for (const [tx, ty, tz, h, sp, sd] of [
+        [16.5, 9.0, 57.5, 9.8, 12.8, 301],
+        [-20.5, 0.0, -62.5, 10.2, 13.0, 305],
+      ]) {
         const tr = P.tree({species: "banyan", height: h, spread: sp, aerialRoots: 0.35, seed: sd}, "map");
         tr.position.set(tx, ty, tz);
         gPlanting.add(tr);
@@ -1224,8 +1567,12 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
   }
 
   flushBatches();
+  if (!far && closeSurface && typeof closeSurface.applyWeather === "function") {
+    closeSurface.applyWeather(root);
+  }
   hk.finish();
-  if (!onMap) gTerrain.traverse(o => { if (o.isMesh) o.receiveShadow = true; });
+  // Enforce noShadow AFTER hk.finish() so Atrium skylight lattice casts ZERO distorted spider-web shadows on Atrium walls (#33)!
+  root.traverse(o => { if (o.isMesh && o.userData.noShadow) o.castShadow = false; });
 
   // Concise 8-view camera suite
   root.userData.detailViews = {
@@ -1284,12 +1631,12 @@ window.buildHKUST = function buildHKUST(detail = "viewer") {
       note: "學術大樓梯級東翼、連體方洞門樓與東南山坡斜降人字頂海景天橋",
     },
     gate: {
-      target: [-72.0, Y_PIAZZA + 5.2, 88.5],
-      theta: 0.16,
-      phi: 1.60,
-      distance: 19.5,
-      fieldOfView: 44,
-      mobile: {distance: 23.5, fieldOfView: 48},
+      target: [-72.0, Y_PIAZZA + 6.9, 88.5],
+      theta: 0.22,
+      phi: 1.66,
+      distance: 23.6,
+      fieldOfView: 46,
+      mobile: {distance: 28.0, fieldOfView: 50},
       note: "大學道黑色花崗岩校名碑（雙灰石基墩）、三支典禮旗桿與林蔭藍欄",
     },
     aerial: {

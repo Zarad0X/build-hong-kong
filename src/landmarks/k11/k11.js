@@ -70,9 +70,10 @@ window.buildK11=detail=>{
   const leafy=hk.canvas(512,512,(c,w,h)=>{const r=hk.rng(63),tones=[[66,84,36],[90,112,44],[118,134,48],[152,146,56],[82,70,40],[56,72,34],[104,120,54],[128,112,50]];c.fillStyle="#39461f";c.fillRect(0,0,w,h);
     for(let i=0;i<9500;i++){const x=r()*w,y=r()*h,k=Math.sin(x/w*12.566+Math.sin(y/h*6.283)*1.6)+Math.sin(y/h*18.85+x/w*6.283+1.2)*.9,t=tones[Math.max(0,Math.min(7,Math.floor((k+1.9)/3.8*8+(r()-.5)*1.5)))],l=.55+r()*.75,s=1.5+r()*3.5;c.fillStyle=`rgb(${t.map(v=>v*l|0)})`;for(const dx of [0,x<8?w:-w])for(const dy of [0,y<8?h:-h]){if(x+dx>-9&&x+dx<w+9&&y+dy>-9&&y+dy<h+9){c.beginPath();c.ellipse(x+dx,y+dy,s,s*.55,r()*3.1,0,6.3);c.fill();}}}});
   leafy.colorSpace=T.SRGBColorSpace;leafy.wrapS=leafy.wrapT=T.RepeatWrapping;leafy.anisotropy=8;leafy.repeat.set(1/17,1/17);
+  const lawn=hk.canvas(256,256,(c,w)=>{const r=hk.rng(8);c.fillStyle="#66813c";c.fillRect(0,0,w,w);for(let i=0;i<9000;i++){c.fillStyle=["#5a7434","#748f45","#6b8740","#83944c"][i&3];c.globalAlpha=.5;c.fillRect(r()*w,r()*w,1.4,2.6);}});lawn.colorSpace=T.SRGBColorSpace;lawn.wrapS=lawn.wrapT=T.RepeatWrapping;lawn.repeat.set(.2,.2);
   // the arabesque of the gates: octagons and small squares; the second picture is the light behind it
   const weave=bg=>{const t=hk.canvas(128,128,(c,w)=>{c.fillStyle=bg?"#ffd9a0":"#16110e";c.fillRect(0,0,w,w);c.strokeStyle=bg?"#000":"#8b8076";c.lineWidth=9;c.strokeRect(0,0,w,w);const o=(x,y,r,n,a)=>{c.beginPath();for(let i=0;i<=n;i++){const q=a+i/n*6.2832;c.lineTo(x+Math.cos(q)*r,y+Math.sin(q)*r);}c.stroke();};
-    c.lineWidth=7;o(64,64,44,8,.3927);o(64,64,20,4,0);for(const x of [0,128])for(const y of [0,128])o(x,y,30,4,0);c.beginPath();for(const [p,q,u,v] of [[64,0,64,22],[64,106,64,128],[0,64,22,64],[106,64,128,64]]){c.moveTo(p,q);c.lineTo(u,v);}c.stroke();});t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/1.05,1/1.05);t.anisotropy=8;return t;};
+    c.lineWidth=7;o(64,64,44,8,.3927);o(64,64,20,4,0);for(const x of [0,128])for(const y of [0,128])o(x,y,30,4,0);c.beginPath();for(const [p,q,u,v] of [[64,0,64,22],[64,106,64,128],[0,64,22,64],[106,64,128,64]]){c.moveTo(p,q);c.lineTo(u,v);}c.stroke();});t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/.62,1/.62);t.anisotropy=8;return t;};
   // four pictures of our own for the places where advertisements change
   const art=hk.canvas(512,512,(c,w)=>{const r=hk.rng(5),S=256,Q=[["#cfd8cf","#3f6f63","#8fb3a4"],["#e6e0d2","#b0503a","#d9a441"],["#43407c","#8d8bd0","#e2b84f"],["#2b2f36","#5d7f8c","#c9b48c"]];Q.forEach((q,i)=>{const X=i%2*S,Y=(i>>1)*S;c.save();c.beginPath();c.rect(X,Y,S,S);c.clip();c.fillStyle=q[0];c.fillRect(X,Y,S,S);for(let n=0;n<26;n++){c.fillStyle=q[1+(n&1)];c.globalAlpha=.35+r()*.5;c.beginPath();const x=X+r()*S,y=Y+r()*S,k=12+r()*46;if(i%2)c.arc(x,y,k*.6,0,6.3);else c.ellipse(x,y,k,k*.35,r()*3,0,6.3);c.fill();}c.restore();});});art.colorSpace=T.SRGBColorSpace;
   const M={
@@ -87,14 +88,15 @@ window.buildK11=detail=>{
     sign:pane("#20302e","#6c8680","#48605b","#1f2b29",.34,{pane:[1.45,4.4],joint:30,line:"#101b19"}),signPale:pane("#7f9594","#c3d0cf","#94a9aa","#66797a",.36,{pane:[1.7,4.2],joint:30}),
     rail:clad.glass(std("#a9bcbd",.1,.1,{transparent:true,opacity:.34,depthWrite:false}),{sky:"#dbe5e6",up:"#aebfc3",town:"#8e9c9d",mirror:.4,pane:[1.6,2],at:[0,0],joint:12,line:"#5b6668",tilt:.2,bow:.05,uv:true}),
     slab:metal("#8b8177","#a0968b","#665e56",{panel:[3.3,2]}),under:std("#786f66",.8),white:std("#ddd5c7",.85),
-    green:std("#ffffff",1,0,{map:leafy}),deck:clad.tile(std("#9b9184",.95),{color:"#9b9184",grout:"#716a61",size:[1200,600],joint:far?0:8,bond:.5,vary:.05,gloss:.02,uv:true}),wood:std("#6f5a48",.9),turf:std("#64803a",1),sedum:std("#82903f",1),mech:std("#3d3f41",.9),pool:std("#2fb2b8",.25),
-    fold:clad.metal(std("#8b8680",.3,.5),{sky:"#c4c2bd",town:"#6b655e",matte:.35,vary:.1,panel:[3,3],joint:0,line:"#17181a"}),timber:clad.metal(std("#6b5c50",.6,.2),{sky:"#94846f",town:"#5a4d40",matte:.75,vary:.12,panel:[.3,2.6],joint:9,line:"#2a221c",uv:true}),slot:metal("#1a1b1d","#2f3134","#111214"),deep:pane("#15191d","#56626e","#3a4550","#1d2125",.32,{pane:[1.1,4]},"hotel",{cell:[3.7,4.4],lit:.1,hang:[.3,.3,0,.3]}),
+    green:std("#ffffff",1,0,{map:leafy}),deck:clad.tile(std("#9b9184",.95),{color:"#9b9184",grout:"#716a61",size:[1200,600],joint:far?0:8,bond:.5,vary:.05,gloss:.02,uv:true}),wood:std("#6f5a48",.9),turf:std("#ffffff",1,0,{map:lawn}),sedum:std("#e9edb4",1,0,{map:leafy}),mech:std("#3d3f41",.9),pool:std("#2fb2b8",.25),
+    foldLit:std("#efe6d6",.45,.2,{emissive:"#efe3cd",emissiveIntensity:.34}),foldDim:std("#77716a",.4,.4,{emissive:"#8d867c",emissiveIntensity:.2}),fold:clad.metal(std("#8b8680",.3,.5,{emissive:"#b1aaa0",emissiveIntensity:.27}),{sky:"#dedcd7",town:"#7b756d",matte:.3,vary:.1,panel:[3,3],joint:0,line:"#17181a"}),timber:clad.metal(std("#8c7a69",.6,.15,{emissive:"#8c7a69",emissiveIntensity:.12}),{sky:"#ab9a84",town:"#77685a",matte:.75,vary:.12,panel:[.3,2.6],joint:9,line:"#2a221c",uv:true}),slot:metal("#1a1b1d","#2f3134","#111214"),deep:pane("#15191d","#56626e","#3a4550","#1d2125",.32,{pane:[1.1,4]},"hotel",{cell:[3.7,4.4],lit:.1,hang:[.3,.3,0,.3]}),
     goldGlass:pane("#a99a7c","#ddd3bd","#b9ab8f","#8a7b60",.22,{pane:[1.95,2.2],joint:60,line:"#6b5d45"}),
     black:clad.metal(std("#1f1f21",.3,.3),{sky:"#4b4f54",town:"#19191b",matte:.35,vary:.03,panel:[1.6,3.4],joint:8,line:"#0b0b0c",uv:true}),gold:metal("#9a8a6c","#bfae8f","#6f6047",{panel:[2.2,4.6],joint:30,line:"#4b3f2c"}),gucci:pane("#3b6d5c","#8fb5a6","#5f8d7d","#335a4c",.28,{pane:[2.05,4.4],joint:90,line:"#cfcabd"}),
     lattice:std("#ffffff",.6,.3,{map:weave(false),emissive:"#ffffff",emissiveMap:weave(true),emissiveIntensity:.02}),lit:std("#efe9dc",.6,0,{emissive:"#fff0d8",emissiveIntensity:.18}),stud:std("#8a6f50",.45,.45,{emissive:"#fff1d6",emissiveIntensity:.03}),ads:std("#ffffff",.5,0,{map:art,emissive:"#ffffff",emissiveMap:art,emissiveIntensity:.12}),
-    pave:clad.tile(std("#7d766e",.95),{color:"#7d766e",grout:"#5a544e",size:[1200,220],joint:far?0:7,bond:.5,vary:.12,gloss:.03,uv:true}),lawnEdge:std("#d3cbbf",.85)
+    pave:clad.tile(std("#a08971",.95),{color:"#a08971",grout:"#71604e",size:[1200,220],joint:far?0:7,bond:.5,vary:.12,gloss:.03,uv:true}),lawnEdge:std("#d3cbbf",.85)
   };
-  const HEDGES=[],TUFTS=[];                       // hanging planters: lane, height, how far it hangs; single bushes
+  M.drive=stone("#e6dac7",{size:[2000,620]});M.drive.emissive.set("#cfc2ae");M.drive.emissiveIntensity=.12;
+  const HEDGES=[],TUFTS=[],BUNCH=[];                       // hanging planters: lane, height, how far it hangs; single bushes
   const hedge=(l,y,d=-.35,drop=.7,a=.4,b=l.len-.4)=>{HEDGES.push({l,y,d,drop,a,b});if(b-a>l.len*.8){ledge(mall,M.green,l,y+.12,d-.9,d+.2);}};
 
   // ---- walls of stone bands with a strip of bronze fins between every two
@@ -206,18 +208,19 @@ window.buildK11=detail=>{
 
   // ---- the drive: folded metal ceiling, stone piers at the street, timber-clad piers hung with plants inside
   const DRIVE=[[38,-50],[42.5,-53.4],[55.1,-56.9],[59.3,-56.5],[74,-53.9],[76.4,-52],[77.4,-26],[83,-17],[84.6,28],[76.4,34],[57.4,44.2],[52.5,30],[42,2],[37.6,-27]];
-  {const inside=(x,z)=>{let k=false;DRIVE.forEach((a,i)=>{const b=DRIVE.at(i-1);if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])k=!k;});return k;},s=2.6,h=s*.866,y=(i,j)=>7.95+((i*7+j*13)%5+5)%5*.02;
-    flat(mall,M.soffit,DRIVE,8.1,false);
-    for(let j=-66;j<54;j++)for(let i=-2;i<40;i++)for(const up of [0,1]){const x=36+i*s+(j&1)*s/2,z=j*h*.999+8,q=up?[[x,z],[x+s,z],[x+s/2,z+h]]:[[x,z],[x+s/2,z+h],[x-s/2,z+h]];if(!q.every(p=>inside(...p)))continue;
-      const c=[(q[0][0]+q[1][0]+q[2][0])/3,(q[0][1]+q[1][1]+q[2][1])/3],k=rnd(),d=k<.34?.55:k<.5?.28:0;if(!d&&far)continue;const tip=[c[0]+(rnd()-.5)*.9,8-d,c[1]+(rnd()-.5)*.9];
-      for(let e=0;e<3;e++){const a=q[e],b=q[(e+1)%3],t=[[a[0],8.02,a[1]],[b[0],8.02,b[1]],tip],o=(b[0]-a[0])*(tip[2]-a[1])-(b[1]-a[1])*(tip[0]-a[0]);face(mall,M.fold,o>0?t.reverse().reverse():[t[1],t[0],t[2]]);}}}
+  {const inside=(x,z)=>{let k=false;DRIVE.forEach((a,i)=>{const b=DRIVE.at(i-1);if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])k=!k;});return k;},s=far?2.6:1.3,h=s*.866,n=2.6/s,down=(m,t)=>face(mall,m,(t[1][0]-t[0][0])*(t[2][2]-t[0][2])-(t[1][2]-t[0][2])*(t[2][0]-t[0][0])>0?t:[t[1],t[0],t[2]]);
+    // regular triangles of 1.3 m with an open joint; every third one is drawn down to a point, each of its three sides takes the light differently
+    flat(mall,M.soffit,DRIVE,8.12,false);
+    for(let j=-33*n;j<27*n;j++)for(let i=-2*n;i<22*n;i++)for(const up of [0,1]){const x=36+i*s+(j&1)*s/2,z=j*h+8,o=up?[[x,z],[x+s,z],[x+s/2,z+h]]:[[x,z],[x+s/2,z+h],[x-s/2,z+h]];if(!o.every(p=>inside(...p)))continue;
+      const c=[0,1].map(e=>(o[0][e]+o[1][e]+o[2][e])/3),q=o.map(p=>[c[0]+(p[0]-c[0])*.97,8.05,c[1]+(p[1]-c[1])*.97]),deep=up&&(((i-(j>>1)+j*2)%3)+3)%3===0;
+      if(!deep){if(!far)down(M.fold,q);continue;}for(let e=0;e<3;e++)down([M.foldLit,M.fold,M.foldDim][e],[q[e],q[(e+1)%3],[c[0],8.05-s*.26,c[1]]]);}}
   flat(mall,M.pave,DRIVE,.06);flat(mall,M.pave,[[24.6,-22],[10,-26.6],[-6,-28],[-33.5,-26],[-55,-19.6],[-80,-5],[-85,10],[-85,25],[-82,49],[-63,48],[-52,56.6],[-13,56.4],[-2.8,56],[-1.2,51.8],[7,51.8],[9,55.6],[31,53],[52,45],[42,2],[37.8,-26]],.03);
-  for(const [p,q] of [[[57.4,44.2],[52.5,30]],[[52.5,30],[42,2]],[[42,2],[37.8,-26]],[[37.8,-26],[37.8,-33]]]){const w=wall(p,q);w.pane(mall,M.dim,0,w.L,0,8);}
+  for(const [p,q] of [[[57.4,44.2],[52.5,30]],[[52.5,30],[42,2]],[[42,2],[37.8,-26]],[[37.8,-26],[37.8,-33]]]){const w=wall(p,q);w.pane(mall,M.drive,0,w.L,0,8);}
   {const w=wall([83,-17],[84.5,28]);w.pane(mall,M.pier,0,w.L,0,8);const v=wall([42,2],[37.8,-26]),g=wall([52.5,30],[42,2]);v.bar(mall,M.green,2,10.5,2.4,7.4,0,.25);k11(lane([v.at(0,0).filter((_,i)=>i!==1),v.at(v.L,0).filter((_,i)=>i!==1)]),4.4,3.9,2.6,.45,true,M.lit);TUFTS.push({l:lane([[...v.at(2,0).filter((_,i)=>i!==1)],[...v.at(10.5,0).filter((_,i)=>i!==1)]]),y0:2.4,y1:7.4,d:.25});
     v.pane(mall,M.dusk,13,24,0,5.6,.06);g.pane(mall,M.dusk,4,18,0,5.6,.06);for(const [w,a,b] of [[v,13,24],[g,4,18]]){w.bar(mall,M.bronze,a-.3,b+.3,5.6,6,0,.5);for(let t=a;t<=b+.01;t+=(b-a)/6)w.bar(mall,M.bronze,t-.06,t+.06,0,5.6,0,.2,!far,false);}}
   const post=(x,z,a,b,m,y1=8,turn=0)=>{const l=lane([[-a,b],[a,b],[a,-b],[-a,-b]].map(([u,v])=>[x+u*Math.cos(turn)+v*Math.sin(turn),z-u*Math.sin(turn)+v*Math.cos(turn)]),.7,true,far?2:5);skin(mall,m,l,0,y1);return l;};
-  const PIERS=[[38.9,-50.3],[39.2,-41.8],[39.6,-33.4],[71.6,-51.4]],WOOD=[[57.5,-33],[60,-19],[62.6,-5],[65.4,9],[68.4,23]];
-  for(const [x,z] of PIERS)post(x,z,1.55,1.75,M.pier);for(const [x,z] of WOOD){const l=post(x,z,1.5,1.1,M.timber,8,.2);TUFTS.push({l,y0:5.4,y1:8,d:.12,k:1.6});}
+  const PIERS=[[38.9,-50.3],[39.2,-41.8],[39.6,-33.4]],WOOD=[[57.5,-33],[60,-19],[62.6,-5],[65.4,9],[68.4,23]];
+  for(const [x,z] of PIERS)post(x,z,1.55,1.75,M.pier);for(const [x,z] of WOOD){const l=post(x,z,1.5,1.1,M.timber,8,.2);const at=(u,v)=>[x+u*Math.cos(.2)+v*Math.sin(.2),z-u*Math.sin(.2)+v*Math.cos(.2)];BUNCH.push(lane([at(1.5,.3),at(1.5,-1.1),at(-.3,-1.1)],.7,false,3));if(!far)k11(lane([at(1.3,-1.1),at(-1.4,-1.1)]),1,3.7,.95,.08,true,M.lit);}
   {const w=wall([40.4,-52.08],[37.4,-52.08]);k11(lane([[40.2,-52.1],[37.6,-52.1]]),.55,2.2,1.05,.05,false,M.dark);}
 
   // ================= the street and harbour fronts under the bands
@@ -230,7 +233,7 @@ window.buildK11=detail=>{
     const lo=tile(62,68.4,0,13.4,M.white,-.2);for(let t=.3;t<lo.L;t+=.42)lo.bar(mall,M.bronze,t,t+.12,5.2,13,-.2,.02,false,false);lo.pane(mall,M.dusk,.3,lo.L-.3,.2,3.6,.02);lo.bar(mall,M.white,-.1,lo.L+.1,3.7,5.1,0,.3);}
   // the portals: arched stone heads over a dark metal lattice and tall doors. p,q its ends; n arches
   const PORTALS=[];
-  function portal(p,q,n,top,spring=top-1.7){const w=wall(p,q),s=w.L/n;PORTALS.push({w,s,n,top,spring});w.pane(mall,M.lattice,0,w.L,0,top,-.7);w.pane(mall,M.pier,-1.7,0,0,top+.5,-.72);w.pane(mall,M.pier,w.L,w.L+1.7,0,top+.5,-.72);
+  function portal(p,q,n,top,spring=top-1.7){const w=wall(p,q),s=w.L/n;PORTALS.push({w,s,n,top,spring});w.pane(mall,M.lattice,0,w.L,0,top,-.7);w.pane(mall,M.pier,-1.7,0,0,top+.5,-.72);w.pane(mall,M.pier,w.L,w.L+4.6,0,top+.5,-.72);
     for(let i=0;i<n;i++){const a=i*s+.12,b=(i+1)*s-.12,r=(b-a)/2,k=far?4:9,c=[];for(let j=0;j<=k;j++){const t=Math.PI*(1-j/k);c.push([a+r+Math.cos(t)*r,spring+Math.sin(t)*r*.95]);}
       for(let j=1;j<c.length;j++)face(mall,M.pier,[w.at(c[j-1][0],c[j-1][1]),w.at(c[j][0],c[j][1]),w.at(c[j][0],top),w.at(c[j-1][0],top)]);for(const [u,v] of [[i*s,a],[b,(i+1)*s]])w.pane(mall,M.pier,u,v,spring-1.2,top);
       w.bar(mall,M.bronze,i*s-.07,i*s+.07,0,spring-1.2,-.7,.02,true,false);w.pane(mall,M.show,a,b,.1,3,-.62);w.bar(mall,M.bronze,a,b,3,3.4,-.7,-.4,false);}
@@ -261,21 +264,31 @@ window.buildK11=detail=>{
   frame([82,17.6],[81.4,-16.8],26.9,40.9,3.5,6,5.5,4.15,27,39.1,[[32.6,38.4],[27.2,31.2]]);
   for(const [p,q,a,b] of [[[80.5,24],[85.45,24],13.7,26.9],[[84.8,-17],[82.6,-17],8.9,26.9],[[81.4,-16.8],[77.4,-26],26.9,40.9],[[77.4,-26],[62,-26],33.3,43.6],[[82.6,-17],[82.4,-26.4],8,26.9],[[82.4,-26.4],[77.3,-26.4],8,33.4]]){const w=wall(p,q);w.pane(mall,M.stone,0,w.L,a,b);}
   flat(mall,M.deck,[[82,24],[85.4,24],[84.8,-17],[82.4,-26.4],[77.4,-26.4],[81.4,-16.8]],26.88);
-  {const l=lane([[84.6,30],[84.4,17.6],[82.4,17.4],[81.8,-17]],1);bar(mall,M.dark,l,40.9,42.6,-3,.7);hedge(lane([[84.3,22],[83.8,-15]]),26.9,.4,.1);}
+  {const l=lane([[82.4,17.8],[81.8,-17]]);bar(mall,M.dark,l,40.9,42.6,-3,.7);hedge(lane([[84.3,22],[83.8,-15]]),26.9,.4,.1);}
 
   if(!window.K11Roof)throw new Error("k11-roof.js is missing");
-  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,TUFTS,STUDS,PORTALS,WOOD,PIERS,GLOW:[[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.02,.9],[M.ads,.12,.8]],DRIVE,N,group};
+  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,TUFTS,STUDS,PORTALS,WOOD,PIERS,GLOW:[[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.02,.9],[M.ads,.12,.8],[M.goldGlass,0,.75],[M.gucci,0,.3],[M.signPale,0,.12]],DRIVE,N,group};
   window.K11Roof(k);if(!far&&window.K11Close)window.K11Close(k);
   const P=window.HK_PROPS;
-  if(k.grove)k.grove.plant("plants");
 
+  // ---- on Salisbury Road: pale flowering trees and Norfolk pines before the wall, the ringed well, the mosaic circle; on the
+  // harbour side the golden kiosk (OMA, 2019)
+  {const g=k.group("forecourt"),l=lane(inset(N,-6.6).slice(1)),ring=(x,z,r,n=far?18:40)=>{const o=Array.from({length:n},(_,i)=>{const a=-i/n*6.2832;return [x+r*Math.cos(a),z+r*Math.sin(a)];});return dress([...o,o[0]],true);};
+    for(let t=5;t<l.len-3;t+=6.2){const [x,z]=along(l,t);if([4,6].includes(Math.round((t-5)/6.2)))continue;k.grove.tree(x,0,z,6.4+rnd()*1.6,{kind:"acacia",spread:5.4,tint:[1.25,1.08,.72],seed:t});}
+    const pines=far?null:P.garden({group:g,seed:"k11"});for(const t of [23,32,41.5]){const [x,z]=along(l,t);if(far)k.grove.tree(x,0,z,13,{kind:"slender",spread:4.6,tint:[.7,.72,.72],seed:t});else pines.norfolk(x,0,z,13+t%3,{age:.35,seed:t});}if(!far)pines.plant("pines");
+    const w=ring(21,-39.5,9);bar(g,M.white,w,0,1.05,-.45,0,false);skin(g,M.white,dress([...w.p].reverse(),true),.05,1.05,.45);flat(g,M.dark,w.p.slice(1).map((_,i)=>w.at(i,-.45)),.05);
+    for(const [x,z,R] of [[20.6,-29.2,4.2]])for(let i=0;i<4;i++){const r=ring(x,z,R*(1-i/4));flat(g,i%2?M.white:M.pave,r.p.slice(1),.035+i*.004);}
+    block(g,M.kube??=clad.metal(std("#b8924e",.35,.6),{sky:"#e8c98a",town:"#8f6c35",matte:.35,vary:.06,panel:[.9,.9],joint:10,line:"#5a431f"}),41.5,46.4,.35,5.5,62.4,67.3);block(g,M.dark,41.9,46,0,.35,62.8,66.9,"tu");}
   // ---- foliage seen from afar and near: one small tuft of leaves, thousands of times
   {const p=[],c=[],r=hk.rng(9);for(let i=0;i<(far?7:13);i++){const a=i*2.4,e=.2+r()*.8,s=.34+r()*.2,x=Math.cos(a)*.36,z=Math.sin(a)*.36,y=(r()-.35)*.5,l=.6+r()*.7,q=[[x,y,z],[x+Math.cos(a+1.5)*s,y+e*.4,z+Math.sin(a+1.5)*s],[x+Math.cos(a)*s*.9,y+(r()-.3)*s*1.6,z+Math.sin(a)*s*.9]];for(const v of q){p.push(...v);c.push(l,l,l);}}
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("color",new T.Float32BufferAttribute(c,3));g.computeVertexNormals();
-    const items=[],put=(x,y,z,s,h,t)=>items.push([x,y,z,s,h,t]),TONES=[0x5f7a34,0x7f9440,0x4b6430,0x93994a,0x6d6a3a,0x55703c];
+    const items=[],put=(x,y,z,s,h,t)=>items.push([x,y,z,s,h,t]),TONES=[0x5f7a34,0x7f9440,0x4b6430,0x93994a,0x6d6a3a,0x55703c,0xd8cc3c];
     for(const {l,y,d,drop,a,b} of HEDGES)for(let t=a;t<b;t+=far?.8:.2){const [x,z,u,v]=along(l,t),hang=rnd()<.4,o=hang?.42:(rnd()-.6)*.5;put(x+u*(d+o),y+(hang?-drop*rnd():.12+rnd()*.35),z+v*(d+o),(far?1.05:.5)*(.7+rnd()*.6),hang?1.5:.95,rnd());}
     for(const {l,y0,y1,d=.1,k=1} of TUFTS){const n=l.len*(y1-y0)*(far?.3:1.75)*k;for(let i=0;i<n;i++){const [x,z,u,v]=along(l,.2+rnd()*(l.len-.4)),y=y0+.2+rnd()*(y1-y0-.3);put(x+u*(d+.05),y,z+v*(d+.05),(far?.95:.5)*(.6+rnd()*.7),1,.5+.5*Math.sin(y*.55+x*.3+z*.35)*.8+(rnd()-.5)*.5);}}
-    const m=new T.InstancedMesh(g,std("#ffffff",1,0,{vertexColors:true,side:T.DoubleSide}),items.length),o=new T.Object3D(),q=new T.Color();items.forEach(([x,y,z,s,h,t],i)=>{o.position.set(x,y,z);o.rotation.set(0,rnd()*6.3,0);o.scale.set(s,s*h,s);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,q.setHex(TONES[Math.max(0,Math.min(5,Math.floor(t*6)))]).multiplyScalar(.75+rnd()*.5));});m.name="k11_leaves";m.castShadow=!far;m.receiveShadow=true;plants.add(m);}
+    // the bunches on the piers of the drive: yellow in the light at the top, long and dark towards the end
+    for(const l of BUNCH)for(let i=0,n=far?34:620;i<n;i++){const e=rnd(),[x,z,u,v]=along(l,l.len*(.5+(e-.5)*.96)),L=3.1*(.45+.55*Math.sin(e*3.1416))*(.75+.25*Math.sin(e*23)),f=rnd()**.8,d=.08+.3*(1-f)*rnd();put(x+u*d,8-L*f,z+v*d,(far?.85:.24)*(.8+rnd()*.5),1.6,f<.3?(rnd()<.65?1.05:.55):f<.42?.55:.1+rnd()*.4*(1.2-f));}
+    const m=new T.InstancedMesh(g,std("#ffffff",1,0,{vertexColors:true,side:T.DoubleSide}),items.length),o=new T.Object3D(),q=new T.Color();items.forEach(([x,y,z,s,h,t],i)=>{o.position.set(x,y,z);o.rotation.set(0,rnd()*6.3,0);o.scale.set(s,s*h,s);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,q.setHex(TONES[Math.max(0,Math.min(6,Math.floor(t*6)))]).multiplyScalar(.75+rnd()*.5));});m.name="k11_leaves";m.castShadow=!far;m.receiveShadow=true;plants.add(m);}
+  k.grove.plant("plants");
   // ---- the studs of the letters
   for(const m of new Set(STUDS.map(s=>s.m))){const L=STUDS.filter(s=>s.m===m),g=new T.CylinderGeometry(1,1,.22,far?8:12),i=new T.InstancedMesh(g,m,L.length),o=new T.Object3D();g.rotateX(Math.PI/2);L.forEach((s,n)=>{o.position.set(s.x,s.y,s.z);o.rotation.set(0,s.a,0);o.scale.set(s.r,s.r,Math.max(.5,s.r*2));o.updateMatrix();i.setMatrixAt(n,o.matrix);});i.name="k11_letters";mall.add(i);}
   // ---- build the gathered polygons
@@ -288,7 +301,7 @@ window.buildK11=detail=>{
     pierwing:{target:[84,22,4],theta:1.05,phi:1.5,distance:58,fieldOfView:48},drive:{target:[57,6,-44],theta:-2.95,phi:1.62,distance:27,fieldOfView:62},
     roofplan:{target:[-1,40,0],theta:0,phi:.12,span:122,frameWidth:190},roof:{target:[-14,39,2],theta:-.5,phi:.72,span:52,frameWidth:74},nature:{target:[50,45,-3],theta:-.9,phi:.62,span:44,frameWidth:64},
     threshold:{target:[17,2.4,-24],theta:-2.8,phi:1.58,distance:11,fieldOfView:52},folds:{target:[60,7.4,-10],theta:-.2,phi:1.86,distance:14,fieldOfView:64},night:{target:[2,24,40],theta:.42,phi:1.5,distance:105,fieldOfView:50,lightScale:[.24,.18,.29],exposure:1.25},
-    living:{target:[-85,20,18],theta:-2,phi:1.42,distance:58,fieldOfView:46},arches:{target:[2,39.6,-7.2],theta:1.2,phi:1.4,distance:12.5,fieldOfView:45},greenhouse:{target:[61.3,45,-3.7],theta:-1.9,phi:1.2,distance:17,fieldOfView:45},
+    living:{target:[-85,20,18],theta:-2,phi:1.42,distance:58,fieldOfView:46},arches:{target:[-11.4,39.5,-9.6],theta:.95,phi:1.36,distance:14,fieldOfView:45},greenhouse:{target:[62,44.8,-3.7],theta:1.42,phi:1.14,distance:19,fieldOfView:45},
     marquee:{target:[0,2.53,5.5],theta:.14,phi:1.68,distance:7.46,fieldOfView:53,exposure:.92},arthouse:{target:[.23,1.95,-2.41],theta:-.035,phi:1.571,distance:10.25,fieldOfView:72,exposure:.77},tickets:{target:[1.26,1.82,-3.83],theta:-.44,phi:1.53,distance:6.65,fieldOfView:57,exposure:.83}
   };
   // Night: warm studs, lit shops and lattice, the stone in darkness (07-2021, 11-2022)

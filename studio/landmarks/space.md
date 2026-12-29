@@ -7,3 +7,9 @@
 以中銀的地圖及單體精度對照 ?map=space 的曲面與 ?building=space&view=ceramic 的接縫，lobby 核對柱與雙語牌相對位置，entrance 查入口高差。共 8 個單體角度。[同機位對照](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/tst-before-after.png)及[重拍與測試](https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/README.md)。地圖及街區共用道路，單體另有街景。
 
 2026-12-30：館外的樹和灌木原為光滑綠球，改用共用 `grove`。東北角（彌敦道口對面）按 [2022-10-26 照片](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Hong_Kong_Space_Museum_tree_October_2022_Px3.jpg)是紅磚地，原有的花槽、樹和長椅刪去。館外地面：入口一邊紅褐磚（2021-07-22 照片）、圓頂一邊灰藍石磚，圓頂腳下加紅磚邊；沿梳士巴利道的欄杆和路燈由街區畫，這裏刪去。其餘花槽、樹種和高度沿用舊模型，未核實。照片上圓頂東南面的紅磚螺旋梯和腳下的水池還沒有做。
+
+## 空間抽查
+
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 東北角是平地，沒有樹和花槽 | 38.9,12,-18.8 | 0,-1,0 | 11.7 | 12.1 |

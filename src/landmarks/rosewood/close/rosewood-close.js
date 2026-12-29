@@ -13,7 +13,7 @@ window.RosewoodClose=k=>{
     soffit:clad.metal(std("#4b4a49",.5,.3),{sky:"#77746f",town:"#343332",matte:.4,vary:.08,panel:[1.5,3],joint:10,line:"#1b1b1c"}),
     brass:std("#b08f52",.42,.25),bulb:std("#ffe2ad",.5,0,{emissive:"#ffb24d",emissiveIntensity:.9}),lampGlass:std("#c9d2d0",.12,.1,{transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide}),
     lobby:std("#1c1712",.12,.1),shopGlass:std("#2a2016",.12,.1),dining:std("#2a2016",.12,.1),fascia:std("#17191c",.6,.1),turf:std("#3c5226",1),soil:std("#3a3027",1),lawnEdge:std("#1d1e20",.35,.1),
-    rail:std("#b9c6c6",.1,.1,{transparent:true,opacity:.24,depthWrite:false,side:T.DoubleSide}),slabA:std("#c3b9ab",.85),slabB:std("#bbb1a2",.85),apron:street.paving(0x8f8b84,[.6,.3],0),plaque:std("#cdbb9b",.6),frame:std("#6f695e",.4,.35),iron:std("#1f2123",.5,.4),pot:std("#17181a",.3,.1)
+    rail:std("#b9c6c6",.1,.1,{transparent:true,opacity:.24,depthWrite:false,side:T.DoubleSide}),joint:std("#6e675d",.9),slabA:std("#c3b9ab",.85),slabB:std("#bbb1a2",.85),apron:street.paving(0x8f8b84,[.6,.3],0),plaque:std("#cdbb9b",.6),frame:std("#6f695e",.4,.35),iron:std("#1f2123",.5,.4),pot:std("#17181a",.3,.1)
   });
   rooms(M.lobby,"hall",{lit:1,lamp:[1,.78,.5],wall:[.30,.22,.15],floor:[.2,.16,.13],power:.16,cell:[3.4,4.6],mirror:.03,city:true});
   rooms(M.shopGlass,"shop",{lit:1,power:.3,lamp:[1,.86,.64],wall:[.62,.55,.44],mirror:.03,city:true,cell:[4.2,3]});rooms(M.dining,"hotel",{lit:1,mirror:.03,city:true,cell:[4.2,2.6],hang:[.35,.1,0,0],power:.2,wall:[.45,.38,.3],lamp:[1,.81,.56]});
@@ -92,7 +92,7 @@ window.RosewoodClose=k=>{
     if(i<9)sign(shopG,w,"FORTNUM & MASON",(a+b)/2,2.93,Math.min(b-a-.5,5.4),D+.27,.3);
     for(let t=a+1;t<b;t+=2.4){const p=w.at(t,e-.06,-.7);drums.push([p[0],p[1],p[2]]);}
     w.bar(shopG,M.cream,a,b,0,.5,.7,1.15);leavesBox(w,a,b,.5,1.05,.72,1.13);});
-  function leavesBox(w,a,b,y0,y1,d0,d1){w.bar(plants,M.hedge,a,b,y0-.1,y1-.06,d0+.05,d1-.05);leaves(w,a,b,y0,y1,d1-.12,16,.28);for(let i=0;i<(b-a)*9;i++)leaf(w.at(a+rnd()*(b-a),y1-.02,d0+rnd()*(d1-d0)),[0,1,0],.28);}
+  function leavesBox(w,a,b,y0,y1,d0,d1){w.bar(plants,M.hedge,a,b,y0-.1,y1-.06,d0+.05,d1-.05);leaves(w,a,b,y0,y1,d1-.1,60,.28);for(let i=0;i<(b-a)*26;i++)leaf(w.at(a+rnd()*(b-a),y1-.02,d0+rnd()*(d1-d0)),[0,1,0],.28);}
   // solid illuminated letters: a lit face before three dark ones
   function sign(g,w,text,x,y,width,d,size){
     const key="rosewood-"+text;sign.maps??={};const map=sign.maps[key]??=(()=>{const c=document.createElement("canvas");c.width=1024;c.height=96;const x=c.getContext("2d");x.font='bold 84px "Bodoni 72","Times New Roman",serif';x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff";x.fillText(text,512,50,1010);const t=new T.CanvasTexture(c);t.anisotropy=8;return t;})();
@@ -115,7 +115,7 @@ window.RosewoodClose=k=>{
 
   // ---- Salisbury Road corner: the wall with the plaque, a glass canopy on ties, amber lamps, clipped ball in a planter
   {const A=[-27.9,-19.9],B=[-27.4,-14.8],w=wall(A,B),x=3.1;
-    {const deep=.03;w.pane(corner,M.iron,0,w.L,0,7.8,-.02);let y=0,n=0;while(y<7.7){for(const [hh,len] of [[.86,1.75],[.21,1.95]]){const y1=Math.min(7.8,y+hh);let t=-((n*.62)%len);n++;while(t<w.L){const a=Math.max(0,t),e=Math.min(w.L,t+len);if(e-a>.05)w.pane(corner,n%2?M.slabA:rnd()<.5?M.slabB:M.slabA,a+.006,e-.006,y+.006,y1-.006,deep*.5);t+=len;}y=y1;}}}
+    {const deep=.03;w.pane(corner,M.joint,0,w.L,0,7.8,-.02);let y=0,n=0;while(y<7.7){for(const [hh,len] of [[.86,1.75],[.21,1.95]]){const y1=Math.min(7.8,y+hh);let t=-((n*.62)%len);n++;while(t<w.L){const a=Math.max(0,t),e=Math.min(w.L,t+len);if(e-a>.05)w.pane(corner,n%2?M.slabA:rnd()<.5?M.slabB:M.slabA,a+.006,e-.006,y+.006,y1-.006,deep*.5);t+=len;}y=y1;}}}
     w.pane(corner,M.plaque,x-.95,x+.95,1.35,2.35,.03);w.bar(corner,M.bronzeDark,x-.97,x+.97,2.33,2.4,0,.12);
     block(corner,M.slabA,-27.55,-26.3,0,7.8,-15.5,-14.3,"tu");
     words(corner,w,x,1.85,1.7,.045);
@@ -146,9 +146,9 @@ window.RosewoodClose=k=>{
   G.plant("rosewood");
 
   // ---- night: pink-white light climbing the ribs from the foot of every tier
-  {const p=[],c=[],ramp=(w,x,y,h,half,s,d)=>{const lv=[[0,1],[.1,1],[.35,.62],[.65,.24],[1,0]];for(let i=1;i<lv.length;i++){const [a,A]=lv[i-1],[b,B]=lv[i],q=[[-half,a,A],[half,a,A],[half,b,B],[-half,b,B]];for(const n of [0,1,2,0,2,3]){const [t,e,l]=q[n];p.push(...w.at(x+t,y+e*h,d));c.push(1*l*s,.8*l*s,.62*l*s);}}},
+  {const p=[],c=[],ramp=(w,x,y,h,half,s,d)=>{const lv=[[0,1],[.1,1],[.35,.62],[.65,.24],[1,0]];for(let i=1;i<lv.length;i++){const [a,A]=lv[i-1],[b,B]=lv[i],q=[[-half,a,A],[half,a,A],[half,b,B],[-half,b,B]];for(const n of [0,1,2,0,2,3]){const [t,e,l]=q[n];p.push(...w.at(x+t,y+e*h,d));c.push(1*l*s,.74*l*s,.62*l*s);}}},
       put=(w,x,y,h,s)=>{ramp(w,x,y,h,.31,1.05*s,.58);ramp(w,x,y,h*.6,1.1,.16*s,.6);};
-    for(const {w,x,y0,y1} of RIBS){for(const y of [y0,107.8,175.4,236].filter((y,i)=>i?y>y0+20&&y<y1-10:y1-y0>12))put(w,x,y+.4,13,1);}
+    for(const {w,x,y0,y1} of RIBS){for(const y of [y0,107.8,175.4,236].filter((y,i)=>i?y>y0+20&&y<y1-10:y1-y0>12))put(w,x,y+.4,y>230?22:13,y>230?1.25:1);}
     // and the stone piers of the podium
     const L1=wall([37.15,10.3],[37.15,-13.35]),SF=wall([-16.4,32.6],[13.5,32.6]),MF=wall([34.2,5.3],[34.2,-24.25]);
     for(const x of [.6,5.85,11.5,17.1,22.7])ramp(L1,x,.6,12,.5,.5,.03);for(let x=.8;x<30;x+=5.5)ramp(SF,x,17,13,.8,.55,.03);for(const x of [1.2,7,12.4,17.8,23.1,28.4])ramp(MF,x,16.1,12,.7,.5,.03);

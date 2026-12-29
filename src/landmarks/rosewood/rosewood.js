@@ -200,6 +200,10 @@ window.buildRosewood=detail=>{
   for(const [p,q] of [[[-17.6,-22.6],[-27.9,-19.9]],...(far?[[[-27.9,-19.9],[-27.4,-14.8]]]:[]),[[-27.4,-14.8],[-23,-14.8]],[[-23,-14.8],[-23,-6]]]){const w=wall(p,q);w.pane(podium,M.stone,0,w.L,0,7.8);}
   {const w=wall([-5.5,-24],[-17.6,-22.6]);w.pane(podium,M.post,0,w.L,0,7.8);}
 
+  // the side towards the museum: closed under the court and under the tower
+  {const w=wall([-16.4,-6],[-16.4,80.4]);w.pane(podium,M.canopy,0,34.7,0,11.4);w.pane(podium,M.canopy,34.7,w.L,0,8.9);const s=wall([-23,-6],[-16.4,-6]);s.pane(podium,M.stone,0,s.L,0,11.4);}
+  flat(podium,M.canopy,rect(-24.48,-5.5,-28.4,22.5),11.43,false);
+
   // ---- the hotel's court, nine metres over the promenade, and the shop under its curved edge
   const Y=9,EDGE=[[37.1,10.3],[36.2,13.5],[33.9,19.2],[31.1,24.7],[26.4,33.1],[21.2,41.1],[15.3,48.8],[9,56],[1.7,63.5],[-5.6,71],[-12.7,78.3],[-16.4,80.4]],rise=[6.6,6.9,7.4,7.9,8.5,Y,Y,Y,Y,Y,Y,Y];
   if(far)flat(court,M.pave,[...EDGE,[-16.4,28.7],[18.7,28.7],[18.7,21.9],[25.2,21.9],[25.2,5],[37.1,5]],[...rise,Y,Y,8.6,8.3,6.2,6.2]);

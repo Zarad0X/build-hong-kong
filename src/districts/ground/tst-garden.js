@@ -37,8 +37,10 @@ make(kit){
   for(const x of [23,34.5])flat([[x-.35,297.2],[x+.35,297.2],[x+.35,371],[x-.35,371]],G+.02,{colour:"a9a498",kind:"stone",dirt:.05});
   // The drop-off at the level of the road: small grey setts for vehicles, slabs inside the loop (2021-07-22, satellite 2022-06).
   const OUT=[[49.5,290.7],[52.6,296],[56,303],[60,308],[66,309.5],[85,308],[100,305],[108,301],[111,293],[112.6,288.2]],IN=[[62,290.1],[63,296],[66,297.5],[78,297.7],[88,297.4],[95,296.5],[101,294.5],[104,291.5],[104.4,288.4]];
-  flat([[46.2,291.2],[62,290.4],[62,293.4],[104.4,291.6],[104.4,288.4],[113.4,288.4],[114.4,292.8],[113.6,299],[109.5,306],[100,311],[66,311],[60,309.8],[53,301],[51.4,297],[46.2,297.3]],.142,{colour:STONE,kind:"stone",dirt:.05,mark:.4});
-  flat([[62,293.4],[104.4,291.6],[104,293],[101,295],[95,297],[88,298],[78,298.2],[66,298],[62.6,296.4]],.146,{colour:"9a968e",kind:"stone",dirt:.05});
+  flat([[46.2,290.75],[49.6,290.45],[62,290.4],[62,293.4],[104.4,291.6],[104.4,288.4],[113.4,288.4],[114.4,292.8],[113.6,299],[109.5,306],[100,311],[66,311],[60,309.8],[53,301],[51.4,297],[46.2,297.3]],.142,{colour:STONE,kind:"stone",dirt:.05,mark:.4});
+  // Up from the pavement to the square, about .2 m (推斷: only the two heights are known).
+  {const o={colour:STONE,kind:"stone",dirt:.05,mark:.4};street.tilt([[...sd([46.2,295.1]),.146],[...sd([51,295.1]),.146],[...sd([51.5,296.7]),G+.014],[...sd([46.2,297]),G+.014]],o,[0,1,0]);street.tilt([[...sd([51,295.1]),.146],[...sd([52.2,295.9]),.146],[...sd([51.5,296.7]),G+.014]],o,[0,1,0]);}
+  flat([[62,292.2],[104.4,290.4],[104,293],[101,295],[95,297],[88,298],[78,298.2],[66,298],[62.6,296.4]],.146,{colour:"9a968e",kind:"stone",dirt:.05});
   flat([...OUT,...IN.slice().reverse()],.152,{colour:"73716d",kind:"tile",dirt:.05,mark:.3});
   for(const [p,q] of [[OUT[0],IN[0]],[IN.at(-1),OUT.at(-1)]]){const v=[p[0]-q[0],p[1]-q[1]],l=Math.hypot(...v),n=[-v[1]/l,v[0]/l],k=n[1]<0?1:-1,on=a=>[a[0]+n[0]*k*1.1,a[1]+n[1]*k*1.1];street.tilt([[...sd(p),.152],[...sd(q),.152],[...sd(on(q)),.006],[...sd(on(p)),.006]],{colour:"73716d",kind:"tile",dirt:.1});}
   // The island of the drop-off: dark slabs, a pale edge, dashed yellow lines on both sides, a chevron at its western end.
@@ -96,7 +98,7 @@ make(kit){
       for(let k=0;k<m;k++){const a=pt(k,1),b=pt(k+1,1),c=pt(k+1,0),d=pt(k,0),up=Math.sin((k+.5)/m*PI*2),q=[a,b,c,d].map(p=>{const [x,y,z]=F.P(...p);return [...sd([x,z]),y];});street.tilt(q,{colour:"e2ddd0",kind:"plaster",dirt:.28,small:true,light:up>0?.74:1},F.N(-Math.cos((k+.5)/m*PI*2)*.6,-up*.6,.8));}
       const hole=Array.from({length:m},(_,k)=>pt(k,0)).map(p=>{const [x,y,z]=F.P(...p);return [...sd([x,z]),y];});for(let k=1;k<m-1;k++)street.tilt([hole[0],hole[k],hole[k+1]],{colour:"2e3a25",kind:"plaster",dirt:.6,small:true},F.N(0,0,1));
       if(green&&u>.2&&u<L-.2)F.leaves(u-.18,u+.18,v-.1,.16,{high:.24,wide:.22,n:5,size:1.5});}};
-  const slats=(F,v0,v1)=>{F.plane(0,F.L,v0,v1,0,{colour:"251b16"});const n=Math.round(F.L/.34);for(let k=0;k<n;k++)F.box(F.L*(k+.2)/n,F.L*(k+.75)/n,v0,v1,0,.07,{colour:pick(["4a352b","412d25","533c30"]),kind:"paint",skip:"bud",small:true,dirt:.4});};
+  const slats=(F,v0,v1)=>{F.plane(0,F.L,v0,v1,0,{colour:"251b16"});const n=Math.round(F.L/.34);for(let k=0;k<n;k++)F.box(F.L*(k+.2)/n,F.L*(k+.75)/n,v0,v1,0,.07,{colour:pick(["4a352b","412d25","533c30"]),kind:"paint",skip:"bud",small:true,dirt:.08});};
   const clad=(ring,base,mid,top,{north=null}={})=>{const r=right(ring);r.forEach((p,i)=>{const q=r[(i+1)%r.length],F=wall(q,p);if(F.L<.5){F.plane(0,F.L,base,top,0,{colour:"b9b3a4",kind:"paint"});return;}
       if(north&&F.N(0,0,1)[2]<-.9&&F.L>6){comb(F,north,top,true);F.plane(0,F.L,base,north,0,{colour:"26292c",kind:"stone"});}else{slats(F,base,mid);comb(F,mid,top);}});
     flat(r,top,{colour:"8e908b",kind:"pebble",dirt:.1});};

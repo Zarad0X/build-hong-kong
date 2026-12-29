@@ -130,7 +130,9 @@ make({front,street,letter,rand}){
     // Small white squares along both sides, and yellow ribbed slabs where the crossing meets the pavement or the refuge (2023-01-11, 2025-08-01).
     const l=far(a,c),u=[(c[0]-a[0])/l,(c[1]-a[1])/l],w=far(a,b),v=[(b[0]-a[0])/w,(b[1]-a[1])/w];for(const [p,k] of [[a,-.55],[b,.55]])for(let t=.5;t<l;t+=1.05){const m=[p[0]+u[0]*t+v[0]*k,p[1]+u[1]*t+v[1]*k];line([m[0]-v[0]*.12,m[1]-v[1]*.12],[m[0]+v[0]*.12,m[1]+v[1]*.12],WHITE,.2);}
     for(const [p,q,k] of [[a,b,-1],[c,d,1]]){const on=(o,t)=>[o[0]+u[0]*k*t,o[1]+u[1]*k*t],e=on(between(p,q,.5),1),isle=isles.find(([,r])=>within(r,e)),south=KERB.some((o,i)=>i&&(()=>{const f=KERB[i-1],L2=far(f,o),t=((e[0]-f[0])*(o[0]-f[0])+(e[1]-f[1])*(o[1]-f[1]))/L2;return t>0&&t<L2&&Math.abs((e[0]-f[0])*(o[1]-f[1])-(e[1]-f[1])*(o[0]-f[0]))/L2<2;})()),y=isle?(e[0]<-150?.32:CURB)+.008:south?.158:.014,rise=south&&!isle?.045:0;
-      street.tilt([[...sd(on(p,.75)),y],[...sd(on(q,.75)),y],[...sd(on(q,1.55)),y+rise],[...sd(on(p,1.55)),y+rise]],{colour:"b79a4e",kind:"pebble",dirt:0});}}
+      // On a refuge the slabs end where its kerb does.
+      const cut=(m,n)=>{if(!isle)return m;for(let t=0;t<.95;t+=.05){const e=between(m,n,t);if([.7,1.6].every(k2=>within(isle[1],on(e,k2))))return between(m,n,t?t+.04:0);}return null;},P=cut(p,q),Q=cut(q,p);if(!P||!Q)continue;
+      street.tilt([[...sd(on(P,.75)),y],[...sd(on(Q,.75)),y],[...sd(on(Q,1.55)),y+rise],[...sd(on(P,1.55)),y+rise]],{colour:"b79a4e",kind:"pebble",dirt:0});}}
   // Yellow boxes: the outline and two sets of lines across it.
   const BOXES=[[[-273.5,296.5],[-263.6,296],[-263,307.5],[-267,308.7]],[[-171.4,276.8],[-138.6,273.6],[-138.2,286.4],[-169.5,290]],[[-65.2,293.6],[-47.7,292.3],[-47.5,295],[-65,295.7]],[[.9,261.8],[27.3,259.5],[30.5,273.4],[.5,277]],[[128.3,280.2],[141.3,279.4],[141.5,282.3],[151.8,281.2],[152.4,284.2],[150.2,286.9],[128.4,287]],[[323.6,182.7],[323.2,196.4],[333.2,224.5],[308.6,234.6],[304,210],[301.8,199.5]]];
   for(const ring of BOXES){
@@ -170,7 +172,7 @@ make({front,street,letter,rand}){
   words([281.7,235],[.86,-.5],["STOP"],2.2,2);
   // Covers and patches, where the pictures of 2020 to 2023 show some. 推斷：確實位置。
   for(const [x,z] of [[-9.7,284.5],[-13,286.4],[-52,277.5],[-60,289.4],[-205,302.6],[-209,300.4],[-222,304.4],[-216,289.2],[20,270.4],[64,284.2],[75,266],[97,282.6],[118,262.4],[160,277],[186,273.4],[243,228.2],[262,247.2],[296,226],[340,214],[-88,277.4],[-112,291]])street.cover(...sd([x,z]),.75,.6);
-  for(const [x,z,w,l,c] of [[-12.6,288.4,1.1,8,"4c5254"],[-206,303.4,5,2.4,"6d6e6b"],[24,287,3.2,5,"555855"],[66,262,2.6,7,"565957"],[104,281,3,9,"5a5d5b"],[176,275.6,3.2,8,"555856"],[-58,272.6,3,7,"585b59"],[-110,276,2.8,9,"545755"],[330,218,3.4,9,"535654"]]){const t=[1,-.12],n=Math.hypot(...t),u=[t[0]/n,t[1]/n],q=(a,b)=>sd([x+u[0]*a-u[1]*b,z+u[1]*a+u[0]*b]);street.area([q(-l/2,-w/2),q(l/2,-w/2),q(l/2,w/2),q(-l/2,w/2)],c,{kind:"paint",y:.01,dirt:.9});}
+  for(const [x,z,w,l,c] of [[-12.6,288.4,1.1,8,"4a4946"],[-206,303.4,5,2.4,"53514d"],[24,287,3.2,5,"4d4b48"],[66,262,2.6,7,"4e4c49"],[104,281,3,9,"504e4a"],[176,275.6,3.2,8,"4c4b48"],[-58,272.6,3,7,"4f4d4a"],[-110,276,2.8,9,"4b4a47"],[330,218,3.4,9,"4c4a47"]]){const t=[1,-.12],n=Math.hypot(...t),u=[t[0]/n,t[1]/n],q=(a,b)=>sd([x+u[0]*a-u[1]*b,z+u[1]*a+u[0]*b]);street.area([q(-l/2,-w/2),q(l/2,-w/2),q(l/2,w/2),q(-l/2,w/2)],c,{kind:"pebble",y:.01,dirt:.12});}
 
   // ==== 燈柱。 ====
   // Black twin lamps with half-round shades on curled arms, 14 m: places solved from the photographs of 2021-07-22, 2022-05-04 and 2022-10-26

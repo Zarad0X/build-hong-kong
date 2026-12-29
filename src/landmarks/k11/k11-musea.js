@@ -81,7 +81,7 @@ window.buildK11=detail=>{
     glass:pane("#1c2125","#8799a8","#566878","#2d3236",.42,STREET,"glass"),
     dusk:pane("#1a1e21","#687a84","#465760","#23272a",.36,{},"dusk"),
     show:far?std("#a79d8d",.6,0,{emissive:"#ffdcae",emissiveIntensity:.12}):clad.glass(std("#c2cccc",.1,.1,{transparent:true,opacity:.16,depthWrite:false}),{sky:"#c9d6da",up:"#7d8d92",town:"#5d686b",mirror:.3,pane:[2.4,4.6],at:[0,0],joint:12,line:"#2c2d2e",tilt:.15,bow:.05,uv:true}),
-    suite:pane("#2c3238","#a3afba","#75808a","#4a5259",.42,{pane:[1.35,3.1],joint:80,line:"#8e8a85"},"suite"),
+    suite:pane("#171b1f","#5e6d7c","#3a4550","#20262b",.16,{pane:[1.2,3.1],joint:80,line:"#2b2d2f"},"suite"),north:pane("#1f2730","#8fa3b5","#4a5967","#12161a",.24,{pane:[1.2,3.5],joint:170,line:"#14171a"},"suite"),
     sign:pane("#20302e","#6c8680","#48605b","#1f2b29",.34,{pane:[1.45,4.4],joint:30,line:"#101b19"}),signPale:pane("#7f9594","#c3d0cf","#94a9aa","#66797a",.36,{pane:[1.7,4.2],joint:30}),
     rail:clad.glass(std("#a9bcbd",.1,.1,{transparent:true,opacity:.34,depthWrite:false}),{sky:"#dbe5e6",up:"#aebfc3",town:"#8e9c9d",mirror:.4,pane:[1.6,2],at:[0,0],joint:12,line:"#5b6668",tilt:.2,bow:.05,uv:true}),
     slab:metal("#6f675f","#857c73","#524c46",{panel:[3.3,2]}),under:std("#968a7e",.85,0,{emissive:"#968a7e",emissiveIntensity:.18}),white:std("#ddd5c7",.85),
@@ -269,7 +269,7 @@ window.buildK11=detail=>{
   {const l=lane([[82.4,17.8],[81.8,-17]]);bar(mall,M.dark,l,40.9,42.6,-3,.7);hedge(lane([[84.3,22],[83.8,-15]]),26.9,.4,.1);}
 
   if(!window.K11Roof)throw new Error("k11-roof.js is missing");
-  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,STUDS,PORTALS,WOOD,PIERS,near,FLUTES,SHOPS,GLOW:[[M.marble,.14,1.5],[M.tube,.05,.34],[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.05,.55],[M.ads,.12,.8],[M.goldGlass,0,.75],[M.signPale,0,.12]],DRIVE,N,group};
+  const k={T,far,studio:!detail,hk,rnd,clad,M,std,root,mall,roof,artus,plants,face,block,flat,rect,lane,dress,along,picture,skin,ledge,bar,inset,wall,window_,flute,bands,hedge,living,pane,metal,rooms,HEDGES,STUDS,PORTALS,WOOD,PIERS,near,FLUTES,SHOPS,GLOW:[[M.marble,.14,1.5],[M.tube,.05,.34],[M.lit,.18,1.7],[M.stud,.03,2.6],[M.lattice,.05,.55],[M.ads,.12,.8],[M.goldGlass,0,.75],[M.signPale,0,.12]],DRIVE,N,group};
   window.K11Roof(k);if(!far&&window.K11Close)window.K11Close(k);
   const P=window.HK_PROPS;
 

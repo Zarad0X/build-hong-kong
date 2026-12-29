@@ -1,10 +1,10 @@
 // K11 MUSEA above the bands: garden decks, the stepped glass house at the west end, the two K11 ARTUS slabs. Plans: aerial photograph;
 // levels: record heights 27.5, 33.1, 33.3 and 43.6 m, the rest from solved photographs (studio/landmarks/k11.md).
 window.K11Roof=k=>{
-  const {T,far,M,rnd,hk,std,clad,roof,artus,mall,face,block,flat,rect,lane,dress,along,skin,ledge,bar,inset,wall,window_,bands,hedge,living,pane,metal}=k,P=window.HK_PROPS;
+  const {T,far,M,rnd,hk,std,clad,roof,artus,mall,face,block,flat,rect,lane,dress,along,picture,skin,ledge,bar,inset,wall,window_,bands,hedge,living,pane,metal}=k,P=window.HK_PROPS;
   const G=k.grove=P.grove({group:k.plants,seed:"k11"},far?"map":undefined);
   Object.assign(M,{hut:clad.tile(std("#d8d2c6",.85),{color:"#d8d2c6",grout:"#8d877d",size:[1500,3000],joint:far?0:14,bond:0,vary:.04,gloss:.02,uv:true}),brown:clad.tile(std("#a48b6f",.9),{color:"#a48b6f",grout:"#7d6853",size:[900,2400],joint:far?0:10,bond:.5,vary:.07,gloss:.02,uv:true}),
-    louvre:clad.tile(std("#cdc7bc",.8),{color:"#cdc7bc",grout:"#8f897f",size:[2600,430],joint:far?22:26,bond:.5,vary:.05,gloss:.04,uv:true}),gap:std("#2c2a28",.9),tiles:clad.metal(std("#4c5b56",.2,.6),{sky:"#7fa39a",town:"#27332f",matte:.1,vary:.3,panel:[1.2,1.2],joint:14,line:"#1a201e"}),paving:clad.tile(std("#a89a86",.95),{color:"#a89a86",grout:"#7d705f",size:[1200,600],joint:far?0:8,bond:.5,vary:.06,gloss:.03,uv:true}),bark:std("#5d4a39",1)});
+    louvre:clad.tile(std("#bbb2a6",.8),{color:"#bbb2a6",grout:"#6a635a",size:[2600,430],joint:far?30:40,bond:.5,vary:.05,gloss:.04,uv:true}),gap:std("#2c2a28",.9),tiles:clad.metal(std("#4c5b56",.2,.6),{sky:"#7fa39a",town:"#27332f",matte:.1,vary:.3,panel:[1.2,1.2],joint:14,line:"#1a201e"}),paving:clad.tile(std("#a89a86",.95),{color:"#a89a86",grout:"#7d705f",size:[1200,600],joint:far?0:8,bond:.5,vary:.06,gloss:.03,uv:true}),bark:std("#5d4a39",1)});
   // a flat-roofed hut: walls, a coping, a bed of stonecrop on it
   const hut=(pts,y0,y1,m=M.hut,top=M.sedum)=>{const area=pts.reduce((s,p,i)=>{const q=pts[(i+1)%pts.length];return s+p[0]*q[1]-q[0]*p[1];},0),q=area<0?pts:[...pts].reverse();q.forEach((p,i)=>{const w=wall(p,q[(i+1)%q.length]);w.pane(roof,m,0,w.L,y0,y1);w.pane(roof,m,0,w.L,y1-.3,y1,-.3);});flat(roof,m,pts,y1);
     const l=dress([...q,q[0]],true);flat(roof,top,q.map((_,i)=>l.at(i,-.45)),y1+.14);return q;};
@@ -77,16 +77,20 @@ window.K11Roof=k=>{
   // half a length on; the top five swing twice as often (03-2019, 09-2022)
   const tallLow=[[21,52.4],[83,27.8],[73,6.8],[19.4,28.6]],lowLow=[[-38,53.6],[-2.2,53.8],[-2.2,33],[-38,32.8]],both=[[-38,53.6],[14,53.4],[83,27.8],[73,6.8],[12.4,31.2],[-38,32.8]],tall=[[14.6,52.6],[83,27.8],[73,6.8],[12.6,31.2]];
   // how far the balcony stands out at a point of the edge: c along the side, o the rhythm of the floor
-  const swing=(x,z,a,b,o,P)=>{const k=Math.min(1,Math.max(0,(Math.abs(b)-.76)/.14));if(!k)return [0,0];const se=Math.abs(a)>.2,c=b>0?(se?(x-21)*.93-(z-52.4)*.37:x+2.2):(se?(70-x)*.93:14-x),s=((c/P+o)%1+1)%1;return [k*((s<.7?(s/.7)**1.15:.5+.5*Math.cos((s-.7)/.3*3.1416))-.45)*(b<0?.9:se?(P<9?1.15:2):1.4),s];};
-  function tray(pts,o,P){const l=lane(pts,4.6,true,6),p=[],In=[],S=[0,.32,.62,.7,.77,.84,.91,far?.99:.97].filter((_,i)=>!far||i%2===0||i===3);let q=-1,at=-9,turn=[9,9];for(let t=0;t<l.len;t+=.12){const [x,z,a,b]=along(l,t),[w,s]=swing(x,z,a,b,o,P),i=S.filter(v=>v<=s).length;if(i!==q&&t-at>.35||a*turn[0]+b*turn[1]<(far?.86:.95)||t-at>9){p.push([x+a*w,z+b*w]);In.push([x-a*2.1,z-b*2.1]);q=i;at=t;turn=[a,b];}}p.push([...p[0]]);In.push(In[0]);return Object.assign(dress(p,true),{In});}
+  let low=false; // the lower half of the street side is straight, with narrow balconies; above it short noses fade out to the right
+  const swing=(x,z,a,b,o,P)=>{const k=Math.min(1,Math.max(0,(Math.abs(b)-.76)/.14));if(!k)return [0,0];const se=Math.abs(a)>.2,wave=s=>s<.7?(s/.7)**1.15:.5+.5*Math.cos((s-.7)/.3*3.1416);if(b<0){const s=(((se?(70-x)*.93:14-x)/12+o*.3)%1+1)%1;return [k*(low?-1.1:(s<.14?Math.sqrt(1-(1-s/.14)**2):(1-(s-.14)/.86)**1.3)*1.7-.85),s];}const s=(((se?(x-21)*.93-(z-52.4)*.37:x+2.2)/P+o)%1+1)%1;return [k*(wave(s)-.45)*(se?(P<9?1.15:2):1.4),s];};
+  function tray(pts,o,P){const l=lane(pts,4.6,true,6),p=[],In=[],S=[0,.32,.62,.7,.77,.84,.91,far?.99:.97].filter((_,i)=>!far||i%2===0||i===3),V=far?[0,.05,.14,.6]:[0,.02,.05,.09,.14,.3,.5,.75];let q=-1,at=-9,turn=[9,9];for(let t=0;t<l.len;t+=.12){const [x,z,a,b]=along(l,t),[w,s]=swing(x,z,a,b,o,P),i=(b<0?V:S).filter(v=>v<=s).length;if(i!==q&&t-at>.35||a*turn[0]+b*turn[1]<(far?.86:.95)||t-at>9){p.push([x+a*w,z+b*w]);In.push([x-a*2.1,z-b*2.1]);q=i;at=t;turn=[a,b];}}p.push([...p[0]]);In.push(In[0]);return Object.assign(dress(p,true),{In});}
   // its deck and its underside, back to the glass
-  const plate=(m,l,y,d,up)=>{for(let i=1;i<l.p.length;i++){const q=[l.at(i-1,d),l.at(i,d),l.In[i],l.In[i-1]].map(p=>[p[0],y,p[1]]);if(!up)q.reverse();face(artus,m,q,q.map(p=>[p[0],p[2]]));}};
-  const core=(pts,y0,y1)=>{const l=lane(inset(pts.concat([pts[0]]),0).slice(0,-1),3.4,true),q=dress(l.p.map((_,i)=>l.at(i,-1.95)),true);skin(artus,M.suite,q,y0,y1);return q;};
-  M.edge=std("#8b8177",.6,.2,{emissive:"#ffc873",emissiveIntensity:0});k.GLOW.push([M.edge,0,1.5]);M.trim=metal("#9c958c","#b0a99f","#756e66",{panel:[2.4,2]});M.balcony=clad.glass(std("#5f7076",.1,.1,{transparent:true,opacity:.62,depthWrite:false}),{sky:"#8b9fab",up:"#5f707a",town:"#48545b",mirror:.4,pane:[1.15,2],at:[0,0],joint:16,line:"#a3adb0",tilt:.3,bow:.1,uv:true});
-  const SHEETS=[],storey=(pts,y,next,o=0,P=13,hall=false)=>{const l=tray(pts,o,P),b=lane(pts,4.6,true,6);
-    if(far)skin(artus,M.trim,l,y-.5,y+.14);else k.near.edge(artus,l,y);
-    plate(M.under,l,y-.5,-.03,false);plate(M.slab,l,y+.14,0,true);if(hall){skin(artus,M.link,l,y+.14,next-.5,-.12);return l;}
-    skin(artus,M.balcony,l,y+.14,y+1.2,-.12);if(!far)skin(artus,M.dark,l,y+1.2,y+1.26,-.1);
+  const plate=(m,l,y,d,up)=>{for(let i=1;i<l.p.length;i++){const q=[l.at(i-1,d),l.at(i,d),l.In[i],l.In[i-1]].map(p=>[p[0],y,p[1]]);if(!up)q.reverse();const u=[l.s[i-1]/2.4,l.s[i]/2.4];face(artus,m,q,up?q.map(p=>[p[0],p[2]]):[[u[0],1],[u[1],1],[u[1],0],[u[0],0]]);}};
+  const core=(pts,y0,y1)=>{const l=lane(inset(pts.concat([pts[0]]),0).slice(0,-1),3.4,true),q=dress(l.p.map((_,i)=>l.at(i,-1.95)),true);for(let i=1;i<q.p.length;i++){const A=q.R[i-1],B=q.L[i],[a,b]=[q.p[i-1],q.p[i]];face(artus,A[1]<-.7?M.north:M.suite,[[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]]],[[q.s[i-1],y0],[q.s[i],y0],[q.s[i],y1],[q.s[i-1],y1]]);}return q;};
+  M.edge=std("#8b8177",.6,.2,{emissive:"#ffc873",emissiveIntensity:0});k.GLOW.push([M.edge,0,1.5]);M.trim=metal("#9c958c","#b0a99f","#756e66",{panel:[2.4,2]});M.balcony=clad.glass(std("#5f7283",.1,.1,{transparent:true,opacity:.55,depthWrite:false}),{sky:"#8d9fae",up:"#4c5b68",town:"#20272d",mirror:.24,pane:[1.15,2],at:[0,0],joint:16,line:"#a3adb0",tilt:.3,bow:.1,uv:true});
+  // its edge: a pale strip, a dark groove, a narrower lip, a dark line; the underside is pale at the lip and dark at the glass (09-2022)
+  const lines=picture(8,64,(c,w,h)=>{c.fillStyle="#fff";c.fillRect(0,0,w,h);c.fillStyle="#0c0c0c";for(const [y,t] of [[0,4],[28,6],[56,8]])c.fillRect(0,y,w,t);}),fade=picture(64,64,(c,w,h)=>{const l=c.createLinearGradient(0,0,0,h);[[0,"#2a2826"],[.45,"#847d76"],[1,"#d8d0c6"]].forEach(([t,q])=>l.addColorStop(t,q));c.fillStyle=l;c.fillRect(0,0,w,h);c.fillStyle="rgba(0,0,0,.3)";c.fillRect(0,0,1.5,h);});
+  fade.wrapS=T.RepeatWrapping;M.lip=std("#cbc4ba",.55,.1,{map:lines,emissive:"#c98a3c",emissiveMap:lines,emissiveIntensity:0});k.GLOW.push([M.lip,0,.3]);M.eave=std("#8f857c",.8,0,{map:fade,emissive:"#8f857c",emissiveMap:fade,emissiveIntensity:.34});
+  const edge=(l,y0,y1,d=0)=>{for(let i=1;i<l.p.length;i++){const a=l.at(i-1,d),b=l.at(i,d),A=l.R[i-1],B=l.L[i],n=[[A[0],0,A[1]],[B[0],0,B[1]]];face(artus,M.lip,[[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]]],[[0,0],[1,0],[1,1],[0,1]],[n[0],n[1],n[1],n[0]]);}};
+  const SHEETS=[],storey=(pts,y,next,o=0,P=13,hall=false)=>{low=y<61;const l=tray(pts,o,P),b=lane(pts,4.6,true,6);
+    edge(l,y-.5,y+.14);plate(M.eave,l,y-.5,-.03,false);plate(M.slab,l,y+.14,0,true);if(hall){skin(artus,M.link,l,y+.14,next-.5,-.12);return l;}
+    skin(artus,M.balcony,l,y+.14,y+1.2,-.12);if(!far)skin(artus,M.dark,l,y+1.19,y+1.28,-.1);
     if(!far)k.near.party(artus,b,y,next,o,P,swing);
     SHEETS.push({l,y,next});return l;};
   M.link=clad.glass(std("#6d9298",.1,.1,{transparent:true,opacity:.55,depthWrite:false}),{sky:"#cfe0e3",up:"#8fb0b6",town:"#7a9298",mirror:.42,pane:[1.6,4],at:[0,0],joint:14,line:"#5b6668",tilt:.2,bow:.05,uv:true});
@@ -94,7 +98,7 @@ window.K11Roof=k=>{
   for(const [y,n,o] of [[43.9,47.4,.05],[47.4,51,.05],[51,54.4,.55],[54.4,57.8,.55],[57.8,61.3,.08]]){storey(tallLow,y,n,o);storey(lowLow,y,n,o,17,y===51);}{const l=tray(lowLow,0,17);bar(artus,M.slab,l,39.6,40.5,-2.2,0);}
   for(const [y,n,o] of [[64.8,68.4,.62],[68.4,71.9,.1],[71.9,75.4,.1]])storey(both,y,n,o);storey([[21,50.8],[83,27.8],[73,6.8],[19.4,30]],61.3,64.8,.08);storey([[-38,53.6],[-4,53.8],[-4,33],[-38,32.8]],61.3,64.8,.08,17);
   for(const [y,n,o] of [[75.6,79.4,.1],[79.4,83.3,.1],[83.3,87.7,.1],[87.7,92.4,.12]])storey(tall,y,n,o,8.4);
-  for(const [pts,y,P] of [[both,75.5,13],[tall,92.9,8.4]]){const l=tray(pts,.12,P);skin(artus,M.trim,l,y-.5,y+.35,.1);plate(M.under,l,y-.5,.1,false);flat(artus,M.deck,l.p.slice(1),y+.35);skin(artus,M.balcony,l,y+.35,y+1.5,-.3);}
+  for(const [pts,y,P] of [[both,75.5,13],[tall,92.9,8.4]]){const l=tray(pts,.12,P);edge(l,y-.5,y+.35,.1);plate(M.eave,l,y-.5,.1,false);flat(artus,M.deck,l.p.slice(1),y+.35);skin(artus,M.balcony,l,y+.35,y+1.5,-.3);}
   // the opening: a storey without balconies over it, a bronze rim, a ceiling of tilted mirror tiles; across it the glass-sided link
   k.VOID={x0:-1.8,x1:19.4,z0:33.4,z1:52.6,y:61.25};
   for(const p of [[[-4.4,53.5],[14,53.2,3],[23,49.8]],[[21.6,28.4],[12.4,31.6,2],[-4.4,33.2]]]){const l=lane(p);skin(artus,M.suite,l,61.7,64.4,-.25);bar(artus,M.slab,l,60.9,61.75,-2,.1);}

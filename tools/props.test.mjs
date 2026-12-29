@@ -485,6 +485,7 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   // Two leaves with a bar of 6 cm between them are one window; the next window is .5 m away.
   const root=new T.Group(),mesh=new T.Mesh(sheet([0,.7,0,1.2],[.76,1.46,0,1.2],[1.96,2.66,0,1.2]),glass);mesh.rotation.y=.7;root.add(mesh);
   assert.equal(rooms.finish(root).windows,2);
+  assert.throws(()=>rooms.finish(new T.Group()),/no pane/);
   const at=(name,i)=>Array.from(mesh.geometry.attributes[name].array.slice(i*3,i*3+3)).map(v=>+v.toFixed(3));
   assert.deepEqual(at("roomMid",0),[.73,.6,0]);assert.deepEqual(at("roomMid",6),[.73,.6,0]);assert.deepEqual(at("roomAlong",0),[.73,0,0]);assert.deepEqual(at("roomUp",0),[0,.6,0]);assert.deepEqual(at("roomMid",12),[2.31,.6,0]);
   // Copies count one by one, a box has a pane on each side, and level glass holds no room.

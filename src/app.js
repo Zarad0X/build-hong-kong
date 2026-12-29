@@ -267,8 +267,8 @@
     // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
     // A few at a time (src/steps.js), and then each is asked for its inputs, which waits for the graphics card.
     // What has been made comes before what is still to be made, so models appear one after another and not all at the end.
-    async function compiled(model,wanted=()=>true,later=false){
-      if(!renderer)return;
+    async function shaded(model,wanted=()=>true,later=false){
+      if(!renderer)return new Set();
       const rank=later?1:-.5;
       const parts=[],worn=new Set(),programs=new Set(),pause=ms=>new Promise(done=>setTimeout(done,ms));
       model.traverse(part=>{if(part.material)parts.push(part);});
@@ -284,7 +284,11 @@
       // To ask is to wait for all that was sent to the card before: seldom while the map moves.
       while(wanted()&&performance.now()-from<1500&&[...programs].some(program=>!program.isReady()))await pause(moving()?250:20);
       await work.add((function*(){for(const program of programs){if(!wanted())return;if(program.isReady()){program.getUniforms();yield;}}})(),rank);
-      if(later)return;
+      return worn;
+    }
+    async function compiled(model,wanted=()=>true,later=false){
+      const worn=await shaded(model,wanted,later),pause=ms=>new Promise(done=>setTimeout(done,ms));
+      if(later||!renderer)return;
       // Its pictures go to the card during the next few frames, not all in the one that first shows it.
       const mine=new Set();
       if(wanted())for(const material of worn)for(const value of [...picturesOf(material),...Object.values(renderer.properties.get(material).uniforms??{}).map(u=>u?.value)])
@@ -294,6 +298,13 @@
       for(const picture of mine)uploads.delete(picture);
       if(wanted())emptyCanvases(worn,model);
     }
+    // Streets the visitor starts with are shown as soon as their shaders are made: the card would otherwise hold up the
+    // first picture for half a second. Their pictures are seen to when the opening is over.
+    const settled=models=>{
+      const all=()=>Promise.all(models.map(model=>compiled(model)));
+      if(moved)return all();
+      setTimeout(all,4000);return Promise.all(models.map(model=>shaded(model)));
+    };
     // The card has its own copy of the pictures of a finished model; the canvases they were painted on are as large again,
     // twice over. Those are emptied, except where another model may ask for them (HK_KEPT).
     function emptyCanvases(materials,model){
@@ -820,9 +831,10 @@
         const again=()=>{setTimeout(()=>map.triggerRepaint(),30100);return performance.now()+30000;};
         if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
           street.busy=true;
-          // The district under the middle of the screen comes first, its neighbours with the landmarks, in turn.
+          // The district under the middle of the screen comes first, its neighbours with the landmarks, in turn,
+          // and one a kilometre off, across the harbour, after them: the plain city stands there meanwhile.
           const middle=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0),x=(middle.x-origin.x)/metre,z=(middle.y-origin.y)/metre,{min,max}=street.bounds;
-          const rank=x>min.x&&x<max.x&&z>min.z&&z<max.z?-2:-1;
+          const away=Math.hypot(Math.max(min.x-x,0,x-max.x),Math.max(min.z-z,0,z-max.z)),rank=away?away>1000?0:-1:-2;
           // The planted beds of the surface come from the list of trees, if that arrives.
           Promise.all([window.HK_LOADER.files(street.scripts,street.id),window.HK_LOADER.files(street.planting).catch(()=>{})]).then(()=>{
             return work.add((function*(){
@@ -831,7 +843,7 @@
               parts.push(street.blocks&&(yield* window.stepsOf(window.buildStreetBlocks,street.id)));
               return parts;
             })(),rank);
-          }).then(async parts=>{for(const part of parts)if(part)window.HK_WEAR.all(part);if(moved)await Promise.all(parts.filter(Boolean).map(part=>compiled(part)));return parts;}).then(([model,walks,city])=>{
+          }).then(async parts=>{for(const part of parts)if(part)window.HK_WEAR.all(part);await settled(parts.filter(Boolean));return parts;}).then(([model,walks,city])=>{
             street.model=model;
             model.position.copy(street.point);model.scale.setScalar(street.scale);
             scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
@@ -860,7 +872,7 @@
           street.growing=true;
           Promise.all([window.HK_LOADER.loadProps(street.props,"map"),window.HK_LOADER.files(street.planting)]).then(()=>{
             const trees=window.buildStreetTrees(street.id);
-            return moved?compiled(trees).then(()=>trees):trees;
+            return settled([trees]).then(()=>trees);
           }).then(trees=>{
             street.trees=trees;
             trees.position.copy(street.point);trees.scale.setScalar(street.scale);scene.add(trees);trees.updateMatrixWorld(true);map.triggerRepaint();

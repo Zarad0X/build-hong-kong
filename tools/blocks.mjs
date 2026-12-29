@@ -4,9 +4,12 @@
 //   overpass.json  an Overpass answer with geometry (`out geom`) for ways and relations with `building`
 //   facts.json     {"<w|r><osm id>": {kind, wall, glass, roof, by, parts: [{h, base, floors, ring?}]}}, in metres
 //                  above the street; a part without its own ring has the outline of the building, and may
-//                  have its own kind, wall and glass. `words` of a building or a part: what else makes it itself,
-//                  the list is at the top of src/districts/ground/blocks.js. A building without an entry is left out and listed
-//   trees.json     [[x, z, crown radius, 1 for a palm], ...] in metres; those within reach of a landmark's
+//                  have its own kind, wall and glass. What else makes a building or a part itself (window, piers, ledges ...: the list is
+//                  at the top of src/districts/ground/blocks.js) stands beside those or in `words`; a part's own goes before the building's. A building without an entry is left out and listed
+//                  `signs` of a building: [{text, side: "N|E|S|W", along: 0 to 1 from the left as seen from the street, low, high, wide, ink, board, projecting,
+//                  date}], each read in the dated photograph that `by` names -> <id>-signs.js and studio/districts/<id>.signs.json
+//   trees.json     [[x, z, crown radius, 1 for a palm or the height of its trunk in decimetres], ...] in metres; a palm with a
+//                  height was measured where it stands, a planter in the road for one, and is not moved; those within reach of a landmark's
 //                  own planting or walls are left out, and those on a carriageway are moved to its edge or
 //                  left out -> <id>-trees.js
 //                  `by` says where its colours come from: the date of a photograph, or "satellite"
@@ -100,6 +103,22 @@ export function offRoad([x,z],lines){
 }
 export const allowed=.12;   // a landmark's canopy or a shared wall may reach this far into an outline
 
+const FINISH=["window","frame","hue","skin","dirt","ac","piers","belts","plinth","shops","boards","round","cut","bays","fins","ledges","rim"],
+  FACT=["kind","wall","glass","roof","by","name","checked","parts","signs","words"],PART=["h","base","floors","ring","kind","wall","glass","roof","words"];
+const pick=o=>({...Object.fromEntries(Object.entries(o).filter(([k])=>FINISH.includes(k))),...o.words});
+// What a part looks like beyond its colours: its own finishes over those of the building, of which it keeps what lies between its foot and its top.
+export function finishes(f,part){
+  const all=pick(f),{base,h}=part,own=pick(part),span=v=>{const from=Math.max(v.from??0,base),to=Math.min(v.to??h,h);return to-from>1?{...v,from,to}:null;};
+  if(all.ledges)all.ledges=all.ledges.filter(([y])=>y>=base-.1&&y<=h+1.5);
+  if(all.belts)all.belts=all.belts.filter(([a,b])=>b>base&&a<h);
+  for(const k of ["bays","fins"])if(all[k])all[k]=span(all[k]);
+  if(base>0){delete all.plinth;delete all.boards;delete all.shops;}
+  const out=Object.fromEntries(Object.entries({...all,...own}).filter(([,v])=>v!==null&&!(Array.isArray(v)&&!v.length)));
+  return Object.keys(out).length?out:null;
+}
+// A field nobody reads is a finish that silently goes missing: 160 of the 260 houses of Tsim Sha Tsui once lost theirs so.
+export const unread=facts=>Object.entries(facts).flatMap(([k,f])=>[[f,FACT],...(f.parts??[]).map(p=>[p,PART])].flatMap(([o,known])=>[...Object.keys(o).filter(n=>!known.includes(n)&&!FINISH.includes(n)),...Object.keys(o.words??{}).filter(n=>!FINISH.includes(n))].map(n=>`${k} ${f.name??""}: "${n}" is not a field the blocks know`)));
+
 async function main(){
   const [id,osm,table,planted]=process.argv.slice(2);
   if(!table){console.log("npm run blocks -- <id> <overpass.json> <facts.json>");process.exit(1);}
@@ -120,23 +139,43 @@ async function main(){
       if(c.share>allowed){left.push(`${key} ${t["name:en"]??t.name??""} ${Math.round(c.share*100)}% ${c.by}`);continue;}
       const f=facts[key];if(!f||c.area<12){none.push(`${key} ${t["name:en"]??t.name??""} ${c.area} m²`);continue;}
       seen.add(mark);   // the same outline is sometimes recorded twice
-      for(const part of f.parts)rows.push([e.id,part.base,part.h,part.floors,part.kind??f.kind,part.wall??f.wall,part.glass??f.glass,part.roof??f.roof,(part.ring?[part.ring]:[ring,...holes]).map(r=>r.flatMap(([x,z])=>[Math.round(x*10),Math.round(z*10)])),...(part.words??f.words?[part.words??f.words]:[])]);
+      for(const part of f.parts)rows.push([e.id,part.base,part.h,part.floors,part.kind??f.kind,part.wall??f.wall,part.glass??f.glass,part.roof??f.roof,(part.ring?[part.ring]:[ring,...holes]).map(r=>r.flatMap(([x,z])=>[Math.round(x*10),Math.round(z*10)])),...[finishes(f,part)].filter(Boolean)]);
     }
   }
   rows.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   const ctx=await atlasContext();await ctx.HK_LOADER.files(["districts/ground/surface.js",`districts/ground/${id}.js`]);
-  const {decks,streets}=ctx.buildStreetGround(id,{box:place.box}).userData,checked=Object.fromEntries(Object.entries(facts).filter(([,f])=>f.checked).map(([k,f])=>[k.slice(1),f.checked])),wrong=doubts(rows,decks,checked);
+  const {decks,streets}=ctx.buildStreetGround(id,{box:place.box}).userData,checked=Object.fromEntries(Object.entries(facts).filter(([,f])=>f.checked).map(([k,f])=>[k.slice(1),f.checked])),wrong=[...unread(facts),...doubts(rows,decks,checked)];
   for(const key of new Set(rows.map(r=>r[0]))){const [k,f]=Object.entries(facts).find(([k])=>k.slice(1)===String(key));if(!f.checked&&(!f.by||f.by==="guess"))wrong.push(`${k} ${f.name??""}: its colours have no source (by)`);}
   if(wrong.length){console.log("Not written. These facts disagree:\n  "+wrong.join("\n  "));process.exit(1);}
   await writeFile(path.join(source,`districts/ground/${id}-blocks.js`),`// Ordinary buildings of ${id}: outlines from OpenStreetMap (© OpenStreetMap contributors, ODbL), heights and colours as\n// explained in docs/blocks.md. [osm id, foot, top, floors, kind, wall, glass, roof, outlines in decimetres]\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_BLOCK_DATA??={})[${JSON.stringify(id)}]=[\n${rows.map(r=>JSON.stringify(r)).join(",\n")}\n];\n`);
+  await writeSigns(id,rows,facts);
   console.log(`${new Set(rows.map(r=>r[0])).size} buildings in ${rows.length} parts written; ${left.length} belong to landmarks; ${none.length} without facts or too small`);
   if(planted){
-    const near=await landmarkCover(origin,place.box,true),under=await walkways(id),others=await treesBefore(all,id),kept=JSON.parse(await readFile(planted)).flatMap(([x,z,...more])=>{const at=offRoad([x,z],streets);return at?[[...at,...more]]:[];}).filter(([x,z,r])=>{if(under.some(b=>beside(b,x,z)<b.half+Math.min(2.4,r*.5)))return false;if(others.some(([a,b,c])=>Math.hypot(x-a,z-b)<Math.max(3,(r+c)*.6)))return false;if(x<place.box[0]+20||x>place.box[2]-20||z<place.box[1]+20||z>place.box[3]-20)return false;const n=Math.ceil(r*.7);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(near.has(Math.floor(x+a)+","+Math.floor(z+b)))return false;return true;});
+    const near=await landmarkCover(origin,place.box,true),under=await walkways(id),others=await treesBefore(all,id),kept=JSON.parse(await readFile(planted)).flatMap(([x,z,...more])=>{const at=more[1]>1?[x,z]:offRoad([x,z],streets);return at?[[...at,...more]]:[];}).filter(([x,z,r])=>{if(under.some(b=>beside(b,x,z)<b.half+Math.min(2.4,r*.5)))return false;if(others.some(([a,b,c])=>Math.hypot(x-a,z-b)<Math.max(3,(r+c)*.6)))return false;if(x<place.box[0]+20||x>place.box[2]-20||z<place.box[1]+20||z>place.box[3]-20)return false;const n=Math.ceil(r*.7);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(near.has(Math.floor(x+a)+","+Math.floor(z+b)))return false;return true;});
     kept.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
-    await writeFile(path.join(source,`districts/ground/${id}-trees.js`),`// Street trees of ${id}: [x, z, crown radius in decimetres, 1 for a palm], in decimetres east and south.\n// Crowns seen on aerial pictures and trees recorded on OpenStreetMap (© OpenStreetMap contributors, ODbL); see docs/blocks.md.\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_STREET_TREES??={})[${JSON.stringify(id)}]=${JSON.stringify(kept.map(([x,z,r,p])=>[Math.round(x*10),Math.round(z*10),Math.round(r*10),p]))};\n`);
+    await writeFile(path.join(source,`districts/ground/${id}-trees.js`),`// Street trees of ${id}: [x, z, crown radius in decimetres, 1 for a palm or the height of its trunk], in decimetres east and south.\n// Crowns seen on aerial pictures and trees recorded on OpenStreetMap (© OpenStreetMap contributors, ODbL); see docs/blocks.md.\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_STREET_TREES??={})[${JSON.stringify(id)}]=${JSON.stringify(kept.map(([x,z,r,p])=>[Math.round(x*10),Math.round(z*10),Math.round(r*10),p]))};\n`);
     console.log(`${kept.length} trees written`);
   }
   console.log("landmarks:\n  "+left.join("\n  "));console.log("left out:\n  "+none.join("\n  "));
+}
+// Lettering read in photographs, on the longest wall that looks the way it was seen, at the height it hangs.
+async function writeSigns(id,rows,facts){
+  const list=[],from={},ways={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
+  for(const [key,f] of Object.entries(facts))for(const {text,side,along,low,high,wide,ink,board,projecting,date} of f.signs??[]){
+    const part=rows.find(r=>r[0]===Number(key.slice(1))&&r[1]<=(low+high)/2&&r[2]>=(low+high)/2);
+    if(!part)continue;
+    if(!text||!date||!ways[side]||!(high>low))throw new Error(`${key}: a sign needs text, side, low, high and the date of its photograph`);
+    const ring=part[8][0],n=ring.length/2,at=i=>[ring[(i%n)*2],ring[(i%n)*2+1]],turn=Math.sign(Array.from({length:n},(_,i)=>{const [a,b]=at(i),[c,d]=at(i+1);return a*d-c*b;}).reduce((a,b)=>a+b,0));
+    // From the street a wall runs left to right with the building behind it.
+    const walls=Array.from({length:n},(_,i)=>{const p=at(i),q=at(i+1),l=Math.hypot(q[0]-p[0],q[1]-p[1]);return {ends:turn>0?[q,p]:[p,q],l,out:[turn*(q[1]-p[1])/l,-turn*(q[0]-p[0])/l]};}).filter(w=>w.out[0]*ways[side][0]+w.out[1]*ways[side][1]>.7);
+    if(!walls.length)continue;
+    const wall=walls.reduce((a,b)=>b.l>a.l?b:a);
+    list.push([...wall.ends[0],...wall.ends[1],along,low,high,wide,text,ink,board,projecting?1:0,date]);(from[key]??=[f.by]).push(text);
+  }
+  if(!list.length)return;
+  await writeFile(path.join(source,`districts/ground/${id}-signs.js`),`// Signs of the ordinary buildings of ${id}: the wall from left to right (decimetres), place along it, foot, top, width, words,\n// colours, 1 if it stands out over the street, month of the photograph (studio/districts/${id}.signs.json).\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_STREET_SIGNS??={})[${JSON.stringify(id)}]=${JSON.stringify(list).replaceAll("],[","],\n[")};\n`);
+  await writeFile(path.join(source,`../studio/districts/${id}.signs.json`),"{\n"+Object.entries(from).map(([k,v])=>`${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")+"\n}\n");
+  console.log(`${list.length} signs written`);
 }
 // Trees that the areas before this one have already planted, in its own metres.
 async function treesBefore(all,id){

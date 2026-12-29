@@ -212,6 +212,8 @@ window.HK_PROPS.rooms = function({ hk, seed = 1 }) {
       }
       const d = done.get(g); o.geometry = d.geometry; found += d.windows * (o.isInstancedMesh ? o.count : 1);
     });
+    // Run before the meshes were made, it would leave every window blank and say nothing.
+    if (materials.size && !done.size) throw new Error("HK_PROPS.rooms: finish() found no pane under this root. Build the meshes first.");
     return { windows: found };
   };
   rooms.night = night;

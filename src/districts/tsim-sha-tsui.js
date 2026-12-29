@@ -361,47 +361,6 @@ window.buildTstGround=function(atlas){
     walker(x,0,-8.5+rand()*5,pi*.74,1);
   }
   grown?.plant("tst");
-  // Neighbouring buildings use measured footprints and simplified elevations.
-  const blue=stone("#49616c",.36),sill=stone("#b8ada4"),ivory=stone("#dcd8c8");
-  hk.glass("street",blue,.39,56,2.12);
-  function frontage(x,z,yaw,w,d,h,steps,kind){
-    const c=Math.cos(yaw),s=Math.sin(yaw);
-    const unit=(m,u,y,t,W,H,D)=>box(m,x+c*u+s*t,y,z-s*u+c*t,W,H,D,yaw);
-    unit(kind?ivory:sill,0,h/2-.25,0,w,h+.5,d);   // down to the pavement of the street, which lies lower than the garden
-    for(let i=0;i<4;i++){
-      const width=i%2?d:w,r=(i%2?w:d)/2,a=yaw+i*pi/2;
-      const on=(m,u,y,offset,W,H,D)=>box(m,x+Math.cos(a)*u+Math.sin(a)*(r+offset),y,z-Math.sin(a)*u+Math.cos(a)*(r+offset),W,H,D,a);
-      for(let j=0;j<steps;j++){
-        const dh=h/steps,mid=(j+.54)*dh;
-        on(j<3?glass:blue,0,mid,.046,width-.41,dh*(j<3?.78:.59),.114);
-        on(j<3?band:kerb,0,mid-dh*.323,.14,width+.37,.18,.36);
-        if(j>2&&kind)on(ivory,0,mid+dh*.31,.19,width+.54,.21,.52);
-      }
-      const n=Math.floor(width/(kind?2.76:2.14));
-      for(let j=0;j<=n;j++){
-        const t=(j/n-.5)*(width-.39);
-        on(kind?kerb:zinc,t,h/2,.14,j%4?.091:.29,h,.22);
-        if(j<n)on(black,t+width/n*.52,4.63,.12,.046,8.9,.17);
-      }
-      on(kerb,0,h+.43,0,width+.3,.97,.42);
-      on(iron,0,4.13,.29,width+.3,.29,.99);
-    }
-    for(let j=0;j<Math.floor(w/5);j++){
-      const t=(j+.5)*5-w/2;
-      unit(zinc,t,h+.77,0,3.72,1.52,4.37);
-      unit(black,t,h+1.57,0,3.45,.11,4.12);
-      for(let k=-4;k<=4;k++)unit(sill,t,h+1.69,k*.42,3.61,.087,.107);
-    }
-  }
-  frontage(83.1,-125.68,.077,39.45,16,53.56,16,1);
-  frontage(79.1,-178.87,.077,39.45,16,53.56,16,1);
-  frontage(93.31,-153.81,.077,15.64,37.76,53.56,16,1);
-  frontage(73.38,-152.41,.077,24.22,37.45,13.39,4,1);
-  frontage(-124,-103.17,.222,88.71,43.97,53.81,18,0);
-  for(const [x,z,a,label,width,y] of [[83.79,-117.16,.077,"THE SALISBURY    YMCA",20,8.96],[-119,-81.1,.222,"星  光  行     STAR  HOUSE",28,8.82]]){
-    box(iron,x,y,z,width+2,2.09,.43,a);
-    hk.lettering(root,label,width,1.63,x+.27*Math.sin(a),y,z+.27*Math.cos(a),a,"#f8e2b5","Georgia");
-  }
   for(const [x,z,h] of [[80,-41,13.61],[82,3,10.41]]){
     for(let i=0;i<4;i++){
       box(iron,x+i*2.67-4,h+.61,z,2.42,1.21,4.36,.083);

@@ -40,7 +40,11 @@ test("the templates hold a sheet that still has to be filled in",async()=>{
   }
 });
 
-test("the list of notes from before the feature sheet only shrinks",()=>assert(oldForm.size<=125));
+test("the list of notes from before the feature sheet only shrinks",async()=>{
+  assert(oldForm.size<=122);
+  const remade=[];for(const id of oldForm) if(/^## 特徵表/m.test(await at(`studio/landmarks/${id}.md`).catch(()=>""))) remade.push(id);
+  assert.deepEqual(remade,[],"these notes have a feature sheet now; take them out of tools/old-form.json");
+});
 
 const view=(n,over={})=>({eye:[0,1.6,n],to:[0,3,0],file:n+".jpg",date:"2025-01",page:"https://example.org/"+n,...over});
 const spec={district:"central-west",views:{a:view(1),b:view(2),c:view(3),d:{eye:[0,1,0],to:[1,1,1]}}};

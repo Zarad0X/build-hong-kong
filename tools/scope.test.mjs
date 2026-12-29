@@ -5,7 +5,7 @@ import {classify, fromFork, verdict} from "./scope.mjs";
 
 test("a landmark with its notes, thumbnail, recipe and budget record passes",()=>{
   const v=verdict(classify(["src/landmarks/po-lin/landmark.json","src/landmarks/po-lin/close/chiwen.js","src/thumbs/po-lin.png",
-    "studio/landmarks/po-lin.md","studio/tools/po-lin/chiwen.py","tools/map-budget.json"]));
+    "studio/landmarks/po-lin.md","studio/tools/po-lin/chiwen.py","tools/map-budget.json","tools/old-form.json"]));
   assert.deepEqual(v,{problems:[],warnings:[]});
 });
 test("a landmark with a change to shared code fails; shared code alone passes",()=>{

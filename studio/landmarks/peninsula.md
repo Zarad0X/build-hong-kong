@@ -170,6 +170,12 @@
 
 ## 空間抽查
 
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 正門走得進去：由前院穿過門口，直到大堂裏面才碰到東西 | 3.15,2.2,30 | 0,0,-1 | 30 | 36 |
+| 前院是凹入的：由街上射入到二樓簷篷 | 0,14,60 | 0,0,-1 | 45 | 50 |
+| 兩翼伸到街邊：同一高度，翼樓正面近二十米 | 36,14,60 | 0,0,-1 | 26 | 29 |
+
 - 五處入口（正門、梳士巴利道拱廊兩個、中間道兩個和辦公大樓、彌敦道、漢口道）都用射線查過：離門內地面 0.3 米和 1.0 米高，穿過門口只碰到玻璃。梳士巴利道五級台階到 1.05 米；彌敦道三級到 0.51 米，級數由 [2022-11](https://commons.wikimedia.org/wiki/File:HK_NWFBus_796P_tour_view_180_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Peninsula_Hotel_shop_Chanel_evening_November_2022_Px3_02.jpg) 看到、每級高度是推斷；中間道和行人路齊平。
 - 正中門口走進大堂，門寬 1.5 米；大堂地面 1.05 米，院子由 0.37 米斜上來。
 - 地盤只包括酒店牆內和自己的前院，邊緣就是酒店的牆和梳士巴利道的行人路線；彌敦道和梳士巴利道的行人路屬於 tst 街區。中間道街區沒有畫，所以近景補了一條灰色小磚行人路，向外淡出，種兩棵樹（[2024-09](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) 同日的 [2024-09](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_Peninsula_Hotel_September_2024_R12S_03.jpg) 看得到大樹和有支架的小樹）；[2022-12](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_04.jpg) 的火焰樹在對面行人路，不在地盤。

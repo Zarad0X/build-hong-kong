@@ -135,7 +135,7 @@ window.PeninsulaClose=k=>{
     },
     // every other material still darkens under porches and eaves, so that shade has one colour on all of them
     age(){const aged=window.HK_PROPS.weather({hk}),done=new Set(),say=(ms,kind,o)=>{for(const m of ms)if(m&&!done.has(m)){done.add(m);aged(m,kind,o);}};
-      say([M.wall,M.trim],"stone",{runs:.16,foot:.06,broad:.07,grain:.2});say([M.low],"stone",{runs:.2,foot:.2,broad:.08,grain:.2});say([M.white],"stone",{runs:.1,broad:.05,grain:.25});say([M.cap],"stone",{runs:.25,top:.35,broad:.1});
+      say([M.wall,M.trim],"stone",{runs:.16,foot:.06,broad:.07,grain:.2});say([M.low],"stone",{runs:.2,foot:.2,broad:.08,grain:.2});say([M.white],"stone",{runs:.1,broad:.05,grain:.25});say([M.lion,M.mane,M.plinth],"stone",{runs:0,broad:.08,grain:.3,top:.08});say([M.cap],"stone",{runs:.25,top:.35,broad:.1});
       root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.isMeshStandardMaterial&&!m.transparent&&m.emissiveIntensity*(m.emissive.r+m.emissive.g)<.02&&!/grove|garden/.test(o.name)&&!done.has(m)){say([m],m.metalness>.05||/dark|black|bronze/.test(o.name)?"paint":"stone",{runs:0,foot:0,broad:0,patch:0,grain:0,top:0});}});
       aged.finish(root);}
   };

@@ -90,8 +90,8 @@ window.PeninsulaCourt=k=>{
   const upstairs=(w,posts,parapets)=>{w.pane(court,cafe,0,w.L,8.56,12.05,-.12);for(const t of posts)w.bar(court,M.trim,t-.13,t+.13,8.55,12.05,-.14,.1,"tu");w.bar(court,M.trim,0,w.L,11.92,12.08,-.12,.12,"e");for(let i=0;i<posts.length-1;i++){const a=posts[i]+.13,b=posts[i+1]-.13;w.pane(court,blind,a,b,11.25,11.95,-.05,[[0,0],[Math.round((b-a)/.52)||1,0],[Math.round((b-a)/.52)||1,1],[0,1]]);w.bar(court,M.bronze,a,b,9.86,9.92,-.12,-.05,"e");}for(const [a,b] of parapets)sill(w,court,a,b);};
   both(MID,s=>{
     const w=wall([MID,VZ],[VX,VZ]),v=wall([VX,VZ],[VX,VS]),e=wall([VX,VS],[IE,VS]),T0=c=>c-MID;
-    const door={a:T0(1.55),b:T0(4.55),y0:GF,y1:5.18},A=[9.28,15.15].map(c=>({a:T0(c)-1.42,b:T0(c)+1.42,y0:GF,y1:6.45,arch:true}));
-    w.holed(court,M.low,0,w.L,0,8.55,[door,...A]);jambs(w,court,M.trim,door,.5);for(const o of A){jambs(w,court,M.trim,o,.45);w.pane(court,clear,o.a,o.b,o.y0,o.y1-1.42,-.4);lunette(w,court,clear,(o.a+o.b)/2,o.y1-1.42,1.42,-.4);w.bar(court,M.bronze,o.a,o.b,o.y1-1.5,o.y1-1.4,-.42,-.34,"e");w.bar(court,M.bronze,o.a,o.b,o.y0,o.y0+.5,-.42,-.32,"eu");for(const [p,q] of [[o.a,o.a+.09],[o.b-.09,o.b]])w.bar(court,M.bronze,p,q,o.y0,o.y1-1.42,-.42,-.32,"tu");fan(w,(o.a+o.b)/2,o.y1-1.42,1.44,2.1,.08,15,court);}
+    const door={a:T0(1.55),b:T0(4.55),y0:GF,y1:5.18},gods={a:0,b:1.16,y0:1.18,y1:4.95},A=[9.28,15.15].map(c=>({a:T0(c)-1.42,b:T0(c)+1.42,y0:GF,y1:6.45,arch:true}));
+    w.holed(court,M.low,0,w.L,0,8.55,[gods,door,...A]);jambs(w,court,M.trim,door,.5);for(const o of A){jambs(w,court,M.trim,o,.45);w.pane(court,clear,o.a,o.b,o.y0,o.y1-1.42,-.4);lunette(w,court,clear,(o.a+o.b)/2,o.y1-1.42,1.42,-.4);w.bar(court,M.bronze,o.a,o.b,o.y1-1.5,o.y1-1.4,-.42,-.34,"e");w.bar(court,M.bronze,o.a,o.b,o.y0,o.y0+.5,-.42,-.32,"eu");for(const [p,q] of [[o.a,o.a+.09],[o.b-.09,o.b]])w.bar(court,M.bronze,p,q,o.y0,o.y1-1.42,-.42,-.32,"tu");fan(w,(o.a+o.b)/2,o.y1-1.42,1.44,2.1,.08,15,court);}
     for(const x of [door.a+.05,door.a+.75,door.b-.75,door.b-.05])w.bar(court,M.bronze,x-.045,x+.045,GF,door.y1,-.5,-.38,"tu");w.bar(court,M.bronze,door.a,door.b,3.75,3.87,-.5,-.38,"e");w.pane(court,clear,door.a,door.a+.75,GF,door.y1,-.45);w.pane(court,clear,door.b-.75,door.b,GF,door.y1,-.45);w.pane(court,clear,door.a+.75,door.b-.75,3.87,door.y1,-.45);for(const x of [door.a+.85,door.b-.85])w.bar(court,gold,x-.02,x+.02,GF+.6,GF+1.9,-.42,-.36,"");
     base(w,T0(5),w.L,A.map(o=>[o.a,o.b]));lanterns(w,T0(12.2));
     const H=[16,22.4,28.85].map(c=>({c,a:v.of(c)-1.42,b:v.of(c)+1.42,y0:2.1,y1:6.6,arch:true}));v.holed(court,M.low,0,v.L,0,8.55,H);
@@ -111,44 +111,14 @@ window.PeninsulaCourt=k=>{
     for(const x of [5.05,7.4,11.1,13.3])face(court,M.trim,[[x-.03,12.1,VZ],[x+.03,12.1,VZ],[x+.03,12.85,14.1],[x-.03,12.85,14.1]]);
   });
   {const v=wall([2*MID-VX,VS],[2*MID-VX,VZ]),at=(z,y,s,h,w)=>letters({text:s,font:SER,weight:600,at:v.at(v.of(z),y,1.675),turn:v.turn,height:h,width:w,depth:.012,off:.004,colour:"#e6ebe4"});at(28.85,4.43,"STEFANO RICCI",.13,1.15);at(22.4,4.43,"STEFANO RICCI",.13,1.15);at(16,4.47,"JACOB&CO",.13,.82);at(16,4.33,"GENEVE",.06,.36);}
-  // carved door gods between the two doors, in gilt wood on glass
-  {const w=wall([-.62,VZ+.02],[.82,VZ+.02]),g=pic(256,700,(c,w,h)=>{c.fillStyle="#c8c4b4";c.fillRect(0,0,w,h);const q=hk.rng(77);for(const s of [0,1])for(let i=0;i<190;i++){const y=h*(.06+.9*q()),r=w*(.03+.05*q()),x=w*(s?.52+.42*q():.06+.42*q());c.strokeStyle=i%4?"#7a4a22":"#c08a3c";c.lineWidth=2.5+4*q();c.beginPath();c.arc(x,y,r,q()*6,q()*6+3.6);c.stroke();}
-      for(const s of [.28,.72]){c.fillStyle="#3a2413";c.beginPath();c.arc(w*s,h*.17,w*.075,0,7);c.fill();c.fillStyle=s<.5?"#e9e2d2":"#c98a55";c.beginPath();c.arc(w*s,h*.155,w*.05,0,7);c.fill();c.fillStyle="#5d3819";c.fillRect(w*s-3,h*.03,6,h*.8);c.beginPath();c.arc(w*s,h*.05,w*.05,0,7);c.fill();}},{roughness:.5});
-    w.pane(court,g,.1,1.34,1.15,4.95,.02,[[0,0],[1,0],[1,1],[0,1]]);for(const [a,b,y0,y1] of [[0,.1,1.05,5.05],[1.34,1.44,1.05,5.05],[0,1.44,1.05,1.15],[0,1.44,4.95,5.05]])w.bar(court,M.bronze,a,b,y0,y1,0,.07);
-    for(const s of [-1,1])for(const y of [2.35,2.85])inst(court,box,gold,[MID+s*5.2,y,VZ+.05],0,[.42,.36,.05]);}
+  window.PeninsulaLobby({...k,warm,GF,court,opal,gold,clear});
 
   // ---- the porch: four roof lights, downlights, three posts at each corner; two marble lions under it
   {const x0=-7.55,x1=7.35,z1=20.5,y=5.28;const w=wall([x0,z1],[x1,z1]);for(const v of [w,wall([x1,z1],[x1,VZ]),wall([x0,VZ],[x0,z1])]){v.bar(court,lip,-.05,v.L+.05,6.12,6.3,0,.08);v.bar(court,lip,0,v.L,5.24,5.34,0,.05);for(let i=0;i<v.L/.13;i++)v.bar(court,M.black,i*.13+.02,i*.13+.075,6.14,6.27,.08,.1,"etu");}
     block(court,metal,x0+.1,x1-.1,6.2,6.24,VZ,z1-.1);for(const sx of [-1,1])for(const z of [15,17.7]){block(court,skyPane,-.1+sx*3.3-1.7,-.1+sx*3.3+1.7,y-.03,y-.005,z-.85,z+.85);for(const [a,b,c,d] of [[-1.8,1.8,-.95,-.85],[-1.8,1.8,.85,.95],[-1.8,-1.7,-.85,.85],[1.7,1.8,-.85,.85]])block(court,lip,-.1+sx*3.3+a,-.1+sx*3.3+b,y-.07,y,z+c,z+d);}
     for(const x of [-6.6,-4,-1.4,1.2,3.8,6.4])for(const z of [13.8,16.35,19.6])inst(court,box,lamp,[x,y-.015,z],0,[.16,.03,.16]);
     const post=cyl(.17,.17,14);for(const s of [-1,1])for(const [a,b] of [[0,0],[.44,0],[.22,-.42]])inst(court,post,metal,[-.1+s*(6.5+a),(GF-.1+y)/2,14.75+b],0,[1,y-GF+.1,1]);
-    const lion=window.makeHotelLion?.(T);if(lion)for(const s of [-1,1]){const x=-.1+s*6.25,z=16.1;for(const [h0,h1,q] of [[.95,1.2,1.34],[1.2,1.75,1.16],[1.75,1.88,1.26]])block(court,marble,x-q*.5,x+q*.5,h0,h1,z-q*.62,z+q*.62);inst(court,lion,marble,[x,1.88,z],-PI/2+s*.05,1.02);}
     hk.contact?.(court,-.1,GF+.02,17,14.5,7,.5);}
-
-  // ---- the lobby: gilt coffers, white columns, palms, tables. Walk in through either door.
-  {const g=court,F0=GF,H=7.35,x0=-16.9,x1=17.1,z0=-3.4,z1=12.75,cream=warm("#cbb894",.16),gilt=warm("#a87a34",.3,.45),brown=warm("#4a2f19",.15),capm=warm("#61421f",.2),wood=std("#4a2f1d",.5),cloth=warm("#a28d6e",.12),linen=warm("#d6ccb9",.14),pink=warm("#d98a93",.2);
-    const stoneFloor=pic(512,512,(c,w,h)=>{c.fillStyle="#b39f7e";c.fillRect(0,0,w,h);const q=hk.rng(5);for(let i=0;i<4;i++)for(let j=0;j<4;j++){c.fillStyle=`rgba(${q()>.5?"255,248,230":"140,110,70"},${.05+.09*q()})`;c.fillRect(i*w/4,j*h/4,w/4,h/4);}c.strokeStyle="#8a7450";c.lineWidth=2;for(let i=0;i<=4;i++){c.beginPath();c.moveTo(i*w/4,0);c.lineTo(i*w/4,h);c.moveTo(0,i*h/4);c.lineTo(w,i*h/4);c.stroke();}},{roughness:.22});stoneFloor.emissive=new T.Color("#8a7450");stoneFloor.emissiveIntensity=.12;glow.push([stoneFloor,.12,.35]);
-    face(g,stoneFloor,[[x0,F0,z1+.04],[x1,F0,z1+.04],[x1,F0,z0],[x0,F0,z0]],[[0,0],[9,0],[9,5],[0,5]]);
-    const pilas=pic(128,256,(c,w,h)=>{c.fillStyle="#d2c09c";c.fillRect(0,0,w,h);c.fillStyle="#a98f5e";c.fillRect(0,h*.2,w,h*.02);c.fillRect(0,h*.02,w,h*.03);c.strokeStyle="#9f8758";c.lineWidth=2;c.strokeRect(w*.14,h*.27,w*.72,h*.6);});pilas.emissive=new T.Color("#b09a6c");pilas.emissiveIntensity=.2;glow.push([pilas,.2,.55]);
-    for(const [p,q] of [[[x0,z0],[x1,z0]],[[x1,z0],[x1,z1]],[[x0,z1],[x0,z0]]]){const w=wall(p,q);w.pane(g,pilas,0,w.L,F0,H,0,[[0,0],[w.L/3,0],[w.L/3,1],[0,1]]);}
-    {const w=wall([x1,z1-.01],[x0,z1-.01]),o=[];for(const s of [-1,1]){for(const [c,h,y,arch] of [[3.05-MID,1.5,5.18,false],[9.28-MID,1.42,6.45,true],[15.15-MID,1.42,6.45,true]]){const t=w.of(MID+s*c);o.push({a:t-h,b:t+h,y0:F0,y1:y,arch});if(arch)fan(w,t,y-h,h+.02,h+.3,.05,19,g);}}w.holed(g,cream,0,w.L,F0,H,o);}
-    // carved beams both ways, panels of gold between
-    const lace=pic(128,64,(c,w,h)=>{c.fillStyle="#b98a3e";c.fillRect(0,0,w,h);c.strokeStyle="#5b3a1a";c.lineWidth=5;for(let i=0;i<4;i++){c.beginPath();c.arc(w*(i+.5)/4,h*(i%2?.36:.64),w*.1,0,7);c.stroke();}c.fillStyle="#6b4520";c.fillRect(0,0,w,h*.12);c.fillRect(0,h*.88,w,h*.12);});lace.emissive=new T.Color("#7a5522");lace.emissiveIntensity=.5;glow.push([lace,.5,.8]);
-    face(g,gilt,[[x0,H,z0],[x1,H,z0],[x1,H,z1],[x0,H,z1]]);
-    const beam=(X0,X1,Z0,Z1,y)=>{for(const p of [[[X0,Z1],[X1,Z1]],[[X1,Z1],[X1,Z0]],[[X1,Z0],[X0,Z0]],[[X0,Z0],[X0,Z1]]]){const w=wall(...p);w.pane(g,lace,0,w.L,y,H,0,[[0,0],[w.L/1.2,0],[w.L/1.2,1],[0,1]]);}face(g,cream,[[X0,y,Z0],[X1,y,Z0],[X1,y,Z1],[X0,y,Z1]]);};
-    const CX=[-13.4,-8,-2.6,2.8,8.2,13.6],CZ=[7.6,1.6];for(const z of [...CZ,-3.1])beam(x0,x1,z-.32,z+.32,H-.85);for(const x of CX)for(const [a,b] of [[z0+.6,1.28],[1.92,7.28],[7.92,z1]])beam(x-.28,x+.28,a,b,H-.75);for(let i=0;i<13;i++){const x=x0+1.35+i*2.7;for(const [a,b] of [[1.92,7.28],[7.92,z1]])if(!CX.some(c=>Math.abs(c-x)<.5))beam(x-.13,x+.13,a,b,H-.3);}
-    const cap=merge([[box,0,.07,0,1.05,.14,1.05],[box,0,.92,0,1.2,.14,1.2],[cyl(.7,.48,8,false),0,.5,0,1,.7,1],...[0,1,2,3].flatMap(i=>[[new T.SphereGeometry(.17,6,5),.5*Math.cos(i*PI/2+PI/4),.72,.5*Math.sin(i*PI/2+PI/4)],[new T.SphereGeometry(.15,6,5),.52*Math.cos(i*PI/2),.4,.52*Math.sin(i*PI/2),1,1.5,1]])]);
-    for(const x of CX)for(const z of CZ){block(g,cream,x-.42,x+.42,F0+.55,H-1.7,z-.42,z+.42,"tu");block(g,cream,x-.55,x+.55,F0,F0+.55,z-.55,z+.55,"u");for(const [a,b,c,d] of [[-.3,-.1,.46,.46],[.1,.3,.46,.46]]){face(g,pilas,[[x+a,F0+.7,z+c],[x+b,F0+.7,z+c],[x+b,H-1.8,z+d],[x+a,H-1.8,z+d]]);}inst(g,cap,capm,[x,H-1.72,z]);}
-    // chandeliers of ten globes
-    const ring=new T.TorusGeometry(.55,.035,5,18);ring.rotateX(PI/2);const globe=new T.SphereGeometry(.11,8,6),rod=cyl(.02,.02,5),stem=lathe([[.02,0],[.13,.1],[.05,.25],[.15,.42],[.04,.6],[.03,.9]],8);
-    for(const x of [-10.7,-5.3,.1,5.5,10.9])for(const z of [10.2,4.6]){const y=4.7;inst(g,ring,brown,[x,y,z]);inst(g,stem,brown,[x,y-.25,z]);inst(g,rod,brown,[x,(y+H)/2+.3,z],0,[1,H-y-.6,1]);for(let i=0;i<8;i++){const a=i*PI/4;inst(g,globe,opal,[x+.62*Math.cos(a),y+.16,z+.62*Math.sin(a)]);if(i<4)inst(g,box,brown,[x,y,z],a,[1.1,.03,.03]);}}
-    // tables laid for tea on the two sides, the way through left open
-    const leg=cyl(.04,.04,6),chair=merge([[box,0,.42,0,.58,.12,.56],[box,0,.78,-.25,.56,.66,.09],[box,-.28,.6,.02,.07,.07,.5],[box,.28,.6,.02,.07,.07,.5]]),feet=merge([-1,1].flatMap(a=>[-1,1].map(b=>[box,a*.24,.19,b*.23,.05,.38,.05])));
-    for(const [x,z] of [[-14.6,10.6],[-11.2,10.4],[-7.2,10.7],[-14.8,5],[-10.8,4.4],[-6,4.6],[7.4,10.7],[11.3,10.4],[14.8,10.6],[6.4,4.6],[11,4.4],[15,5]]){block(g,linen,x-.5,x+.5,F0+.68,F0+.76,z-.5,z+.5);inst(g,leg,wood,[x,F0+.34,z],0,[1.4,.68,1.4]);inst(g,box,wood,[x,F0+.04,z],.5,[.5,.05,.5]);for(let i=0;i<4;i++){const a=i*PI/2+.18,p=[x+.95*Math.sin(a),F0,z+.95*Math.cos(a)];inst(g,chair,cloth,p,a+PI);inst(g,feet,wood,p,a+PI);}for(const [a,b,q] of [[-.2,.15,.11],[.22,-.12,.09]])inst(g,globe,white,[x+a,F0+.78,z+b],0,[q/.11,.35,q/.11]);}
-    // carpeted stairs at the back, a round table with flowers in the middle
-    for(let i=0;i<9;i++)block(g,i%2?capm:brown,-2.4,2.6,F0,F0+.17*(i+1),z0,z0+.3*(9-i),"u");for(const s of [-2.55,2.75])block(g,gilt,s-.05,s+.05,F0+1,F0+1.08+1.2,z0,z0+.1);
-    inst(g,cyl(.7,.7,20,false),linen,[MID,F0+.78,6],0,[1,.05,1]);inst(g,cyl(.2,.32,12),wood,[MID,F0+.38,6],0,[1,.76,1]);const vase=lathe([[.12,0],[.2,.25],[.1,.55],[.16,.7]],10);inst(g,vase,white,[MID,F0+.8,6]);for(let i=0;i<26;i++){const a=i*2.4,r=.36*Math.sqrt(i/26);inst(g,globe,i%3?linen:pink,[MID+r*Math.cos(a),F0+1.78+.22*(1-i/26),6+r*Math.sin(a)],0,.9);}
-  }
 
   // ---- the forecourt. Water jets and small trees come from shared parts.
   {const lift=z=>z<20.5?GF-.06:z<33.4?GF-.06-(z-20.5)/12.9*.62:Math.max(.03,.37-(z-33.4)*.075);
@@ -174,8 +144,6 @@ window.PeninsulaCourt=k=>{
       const D=s>0?32.8:-32.6;for(const [p,r] of s>0?[[25.3,29.4],[36.2,40.9]]:[[-41,-36],[-29.2,-25.2]]){for(let i=0;i<3;i++){block(ground,white,p-.2,r+.2,0,.35+.32*(2-i),33.2+i*1.05,34.25+i*1.05,"u");clipped(p-.1,r+.1,33.3+i*1.05,34.2+i*1.05,.33+.32*(2-i),.95+.32*(2-i),1.05-.1*(i%2));}}
       for(const e of [-1,1])green.palm(D+e*2.95,.3,36.9,2.5,{kind:"date",reach:1.3,lean:.12,seed:e+3*s+5});}
     block(ground,white,-7.2,6.6,.35,.75,31.1,32.2,"u");clipped(-7,6.4,31.2,32.1,.74,1.65,1);
-    // lobby palms in brown jars
-    const jar=lathe([[.2,0],[.34,.1],[.42,.4],[.36,.62],[.4,.7],[.3,.68]],12),clay=std("#6b3a22",.35);for(const [x,z,r] of [[-3.9,8.9,1],[4.1,8.9,2],[-9.4,8.9,3],[9.6,8.9,4],[-3.9,2.9,5],[4.1,2.9,6]]){inst(court,jar,clay,[x,GF,z]);green.palm(x,GF+.6,z,2.1,{kind:"fan",reach:.95,seed:r});}
     green.plant("peninsula_green");pots.plant("peninsula_clip");
     // the hotel's green cars wait beside the porch
     const parts=window.kowloonParts?.(null,"peninsula");if(parts){const glaz=std("#171c1e",.1,.2);parts.m.glass=glaz;const paint=parts.material("#12382c",.22,{metalness:.35});parts.hk.satin?.(paint,.3);parts.car(-10.6,20.9,.12,paint,GF-.12);parts.car(9.4,22.6,PI+.16,paint,.92);parts.finish();const o=parts.root;o.traverse(q=>{q.castShadow=q.receiveShadow=true;});ground.add(o);}

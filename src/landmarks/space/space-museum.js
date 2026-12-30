@@ -201,7 +201,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   const deck=[...nIn.slice(0).reverse().filter(p=>p[1]>-19.1||p[0]<-12),[-8.35,-19.1],...east,...Array.from({length:far?6:12},(_,i)=>{const n=far?6:12,a=dome(lerp(5.1,10.5,i/(n-1)),H.roof,-.25);return [a[0],a[2]];}),[2.2,15.9],[-5.6,15.9],[-6.4,21.3],[-44.4,21.3]].map(p=>[p[0],p[1]]);
   flat(roof,M.roof,deck,H.roof);
   flat(entrance,M.soffit,[[-8.35,-19.1],...east,[-15.6,-4.3],...nIn.filter(p=>p[1]>-19&&p[1]<-9).reverse()],H.box,true);
-  {const p=[[-44.9,-4.7],[-15.6,-5.2],[-15.6,-2.9],[-43,-2.2],[-43,14.7],[-21,14.7],[-21,18.4],[-6,18.4],[-6,21.3],[-44.4,21.3]];flat(wing,M.soffit,p,p.map(([,z])=>lerp(H.foot,HS.foot,(z+4.8)/26.5)+.02),true);}
+  {const p=[[-45.2,-4.8],[-15.6,-5.2],[-15.6,-2.9],[-43,-2.2],[-43,14.7],[-21,14.7],[-21,18.4],[-6,18.4],[-6,21.3],[-44.4,21.3],[-44.8,21.7]];flat(wing,M.soffit,p,p.map(([,z])=>lerp(H.foot,HS.foot,(z+4.8)/26.5)+.02),true);}
   // The bridge over the entrance: its north face, and the parapet that hollows out along the dome.
   wall(entrance,M.wall,[-.5,-19.1],[-8.75,-19.1],H.box,H.top);
   for(let i=1,u=0;i<east.length;i++){const a=east[i-1],b=east[i],inn=offset(east,.38);u=wall(entrance,M.wall,b,a,H.box,H.top,-u-3);wall(entrance,M.wall,inn[i-1],inn[i],H.roof,H.top);flat(entrance,M.edge,[a,b,inn[i],inn[i-1]],H.top);}

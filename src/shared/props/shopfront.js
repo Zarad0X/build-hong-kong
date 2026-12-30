@@ -14,7 +14,7 @@ window.HK_PROPS.shopfront = window.HK_PROPS.shopfront || (() => {
   const OPTIONS = { at: [0, 0, 0], turn: 0, width: null, head: null, bays: null, floor: 0, steps: "front", setback: .12, sill: 0, transom: null, grid: [1, 1],
     frame: "#1c1d1f", frameWidth: .06, base: "#3a3b3d", reveal: "#8d8a84", fascia: null, depth: 4, ceiling: null,
     wall: "#e6e0d4", back: null, flooring: "tile", floorColour: "#b9b2a6", ceilingColour: "#e9e6df", lamps: "spots", light: "neutral",
-    sells: null, tones: null, stock: .9, window: null, figures: 0, header: null, cards: null, lit: false, stands: true };
+    sells: null, tones: null, fittings: null, stock: .9, window: null, figures: 0, header: null, cards: null, lit: false, stands: true };
   const FASCIA = { height: null, out: .1, colour: "#1c1d1f", under: "none" };
   const BAYS = ["glass", "door", "open", "wall", "shutter"], SELLS = ["clothes", "bags", "shoes", "cosmetics", "medicine", "drinks", "books", "phones", "jewels", "food", "nothing"];
   // What stands right behind the glass when the photograph does not say.
@@ -30,7 +30,7 @@ window.HK_PROPS.shopfront = window.HK_PROPS.shopfront || (() => {
     if (o.transom !== null) number("transom, above the pavement,", o.transom, o.floor + 1.9, o.head - .2);
     if (!(Array.isArray(o.grid) && o.grid.length === 2)) wrong("grid is [panes across, panes up] in one bay of glass."); whole("grid, across,", o.grid[0], 1, 12); whole("grid, up,", o.grid[1], 1, 8);
     for (const k of ["frame", "base", "reveal", "wall", "floorColour", "ceilingColour"]) colour(k, o[k]);
-    for (const k of ["back", "header", "cards"]) if (o[k] !== null) colour(k, o[k]);
+    for (const k of ["back", "header", "cards", "fittings"]) if (o[k] !== null) colour(k, o[k]);
     if (typeof o.stands !== "boolean") wrong("stands is false where the caller furnishes the middle of the floor, else true.");
     if (typeof o.lit !== "boolean") wrong("lit is true where strips of light run up the uprights, else false.");
     one("flooring", o.flooring, ["tile", "wood", "plain"]); one("lamps", o.lamps, ["spots", "tubes", "panels", "pendants", "off"]); one("light", o.light, ["warm", "neutral", "cool"]);
@@ -72,7 +72,7 @@ window.HK_PROPS.shopfront = window.HK_PROPS.shopfront || (() => {
         if (kind === "wall" || kind === "shutter") quad(x0, x1, 0, p.head, z, kind === "wall" ? base : rgb("#8f908e"));
         else { const s = kind === "glass" ? p.sillTop : p.floor; if (s > .02) quad(x0, x1, 0, s, z, base); quad(x0, x1, s, p.head, z, kind === "open" ? mix(room, [0, 0, 0], .25) : room); if (x0 > -w + .01) quad(x0 - .04, x0 + .04, s, p.head, z + .03, frame); }
       }
-      if (p.setback > .2) { const c = rgb(p.reveal), e = w - .01; for (const s of [-1, 1]) b.face([[s * e, 0, z], [s * e, 0, 0], [s * e, p.head, 0], [s * e, p.head, z]], [-s, 0, 0], c); b.face([[-w, p.head - .01, z], [w, p.head - .01, z], [w, p.head - .01, 0], [-w, p.head - .01, 0]], [0, -1, 0], c); if (p.floor > .05) { b.face([[-w, 0, 0], [w, 0, 0], [w, p.floor, z], [-w, p.floor, z]], [0, 1, 1], rgb(p.floorColour)); } }
+      if (p.setback > .2) { const c = rgb(p.reveal), e = w - .01; for (const s of [-1, 1]) b.face([[s * e, 0, z], [s * e, 0, 0], [s * e, p.head, 0], [s * e, p.head, z]], [-s, 0, 0], c); b.face([[-w, p.head - .01, z], [w, p.head - .01, z], [w, p.head - .01, 0], [-w, p.head - .01, 0]], [0, -1, 0], c); if (p.floor > .05) { b.face([[-w, 0, 0], [w, 0, 0], [w, p.floor, z], [-w, p.floor, z]], [0, 1, 1], rgb(p.base)); } }
       if (p.fascia) { const { y0, y1, out, colour } = p.fascia, c = rgb(colour); quad(-w, w, y0, y1, out, c); b.face([[-w, y0, 0], [w, y0, 0], [w, y0, out], [-w, y0, out]], [0, -1, 0], c); b.face([[-w, y1, 0], [w, y1, 0], [w, y1, out], [-w, y1, out]], [0, 1, 0], c);
         for (const s of [-1, 1]) b.face([[s * w, y0, 0], [s * w, y0, out], [s * w, y1, out], [s * w, y1, 0]], [s, 0, 0], c); }
     }

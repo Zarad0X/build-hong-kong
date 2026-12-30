@@ -232,8 +232,8 @@ shop.finish(group);
 
 - `at` 是行人路面、牆面上、開口正中；正面向 +Z，再轉 `turn`。**牆要自己留出 `width` × `head` 的洞**，店面填滿它。`shop()` 傳回的 `place(fascia.middle)` 是招牌正中，給招牌字用。
 - 必填：`width`、`head`（行人路到楣底）、`bays`（由街上看，左至右：`glass`、`door`、`open`、`wall`、`shutter`，可寫 `[種類, 米]`）、`sells`（`clothes`、`bags`、`shoes`、`cosmetics`、`medicine`、`drinks`、`books`、`phones`、`jewels`、`food`；`nothing` 是空房間）。
-- 門面：`floor`（室內高出多少，會自動做梯級；`steps:"none"` 由地標自己做）、`setback`、`sill`、`transom`、`grid`（每格玻璃再分幾塊）、`frame`、`frameWidth`（0 是無框）、`lit`（豎框有燈帶）、`base`、`reveal`、`fascia`。
-- 店內：`tones`（貨物的顏色）、`stock`（多滿）、`window`（玻璃後面：`figures`、`cases`、`blocks`、`table`、`nothing`）、`header`、`cards`（貨架頂帶和價牌的顏色）、`lamps`、`light`、`flooring`、`wall`、`back`、`depth`、`ceiling`；`stands:false` 留空中間的地面給自己做的東西。飾櫃用 `depth:.62`。
+- 門面：`floor`（室內高出多少，會自動做梯級；`steps:"none"` 由地標自己做）、`setback`、`sill`、`transom`、`grid`（每格玻璃再分幾塊）、`frame`、`frameWidth`（0 是無框）、`lit`（豎框有燈帶）、`base`（腳座和梯級的顏色）、`reveal`、`fascia`。
+- 店內：`tones`（貨物的顏色）、`fittings`（貨架和衣架的顏色）、`stock`（多滿）、`window`（玻璃後面：`figures`、`cases`、`blocks`、`table`、`nothing`）、`header`、`cards`（貨架頂帶和價牌的顏色）、`lamps`、`light`、`flooring`、`wall`、`back`、`depth`、`ceiling`；`stands:false` 留空中間的地面給自己做的東西。飾櫃用 `depth:.62`。
 - 看不出的才用預設：進深、天花高度、框寬、貨有多滿。數值不可能（例如梯級放不進 `setback`）會報錯。
 
 ### `cladding({hk, across, roofs, seed})`

@@ -4,7 +4,7 @@
 window.HK_PROPS.shopfront.near = (() => {
   const { pile, rgb, rng, clamp, scale3 } = window.HK_PROPS.lib, PI = Math.PI, kits = new WeakMap();
   // What a face shows, worked out in the shader from its uv and its size in metres. Finer than a pixel it fades to its mean.
-  const K = { plain: 0, packet: 1, bottle: 2, cloth: 3, folded: 4, planks: 5, tiles: 6, board: 7, spot: 8, glow: 9, book: 10, screen: 11, wash: 12, slats: 13, floor: 15, skin: 16 };
+  const K = { plain: 0, packet: 1, bottle: 2, cloth: 3, folded: 4, planks: 5, tiles: 6, board: 7, spot: 8, glow: 9, book: 10, screen: 11, wash: 12, slats: 13, floor: 15 };
   const TONES = {
     clothes: ["#23262b", "#3b4759", "#d9d5cb", "#6a4a38", "#8b8f90", "#a7a08f", "#4a5546", "#7c2f33", "#c7b7a2", "#1c1d20"],
     bags: ["#2a2422", "#7a4a2c", "#b98d5e", "#d8cdbb", "#8d2b30", "#3d4a5c", "#c9a27e", "#5b5f55"], shoes: ["#1f1f21", "#e8e5de", "#6b4229", "#3a4a63", "#a23434", "#b9a88c", "#7d8488"],
@@ -21,8 +21,8 @@ window.HK_PROPS.shopfront.near = (() => {
       vec3 d=mix(c,ink,step(.84,vUv.y)*step(.5,fract(t*7.)));d=mix(d,mix(ink,c,print*.8),panel);c=mix(mix(c,ink,.22),d,fade);
     }else if(k==2.){ // a bottle or a jar, round
       float s=2.*vUv.x-1.;vec3 d=c*(.40+.75*sqrt(max(0.,1.-s*s)));d+=.35*c.g*(1.-smoothstep(.06,.12,abs(s+.42)));d=mix(d,vec3(dot(c,vec3(.33)))*.6+.4*vec3(c.g),.75*step(.22,vUv.y)*step(vUv.y,.58)*(1.-abs(s)*.4));c=d;
-    }else if(k==3.||k==16.){ // cloth: folds that run down, a hem where it ends
-      float a=hsValue(vec2(m.x*34.+sd*31.,m.y*1.6+sd*7.)),b=hsValue(vec2(m.x*13.+sd*17.,m.y*3.1));c*=mix(1.,.62+.40*a+.34*b,1.-smoothstep(.01,.05,px));if(k==3.)c*=1.-.25*(1.-smoothstep(.012,.014+f2.y,abs(m.y-.03)))*step(px,.01);
+    }else if(k==3.){ // cloth: folds that run down, a hem where it ends
+      float a=hsValue(vec2(m.x*34.+sd*31.,m.y*1.6+sd*7.)),b=hsValue(vec2(m.x*13.+sd*17.,m.y*3.1));c*=mix(1.,.62+.40*a+.34*b,1.-smoothstep(.01,.05,px));c*=1.-.25*(1.-smoothstep(.012,.014+f2.y,abs(m.y-.03)))*step(px,.01);
     }else if(k==4.){ // a folded pile
       float y=m.y/.042,r=floor(y),fade=1.-smoothstep(.012,.035,f2.y),t=hsHash(vec2(r,sd));vec3 d=mix(c,t<.3?c*.45:t<.5?vec3(max(c.r,max(c.g,c.b)))*.95:c*(.8+.4*t),.85)*(.55+.55*sin(3.14*fract(y)));c=mix(c*.85,d,fade);
     }else if(k==5.||k==6.||k==15.){
@@ -69,7 +69,7 @@ window.HK_PROPS.shopfront.near = (() => {
 
   function build(p, B, seed) {
     const r = rng(`${seed}:${p.sells}:${p.width}:${p.at}`), W = p.width / 2, V = W - .006, zf = p.front, fl = p.floor > .05 ? p.floor : p.floor + .012, top = p.head, ceil = p.ceiling, D = p.depth, lamp = LIGHT[p.light], off = p.lamps === "off";
-    const tones = (p.tones ?? TONES[p.sells]).map(rgb), any = () => tones[Math.floor(r() * tones.length)], white = rgb("#f3f1ec"), dark = rgb("#1f2022"), chrome = [.62, .62, .61], wood = rgb("#9a7048"), pale = rgb("#ddd6c8");
+    const tones = (p.tones ?? TONES[p.sells]).map(rgb), any = () => tones[Math.floor(r() * tones.length)], white = rgb("#f3f1ec"), dark = rgb("#1f2022"), chrome = [.62, .62, .61], wood = rgb("#9a7048"), pale = rgb("#ddd6c8"), bars = p.fittings ? rgb(p.fittings) : chrome;
     // Light in the room at a point: strongest on the upper walls, less in corners and towards the back, a little daylight by the glass.
     const glow = (x, y, z) => { const u = clamp((y - fl) / (ceil - fl)), d = zf - z, e = Math.min(W - Math.abs(x), D - d), near = clamp(e / .5); return (off ? .10 : .56 + .32 * u * (2 - u)) * (.72 + .28 * near * (2 - near)) * (1 - .10 * clamp(d / D)) + .10 * Math.exp(-Math.max(0, d) / 1.1); };
     const lit = (q, c, k) => q.map(v => { const g = glow(...v) * k; return c.map((x, i) => x * g * lamp[i]); });
@@ -114,11 +114,14 @@ window.HK_PROPS.shopfront.near = (() => {
       for (const e of [-1, 1]) { put(F, [[t + e * s * 1.42, y - h * .78, o + .06], [t + e * s * 1.12, y - h * .80, o + .06], [t + e * s * .90, y - .10, o + .078], [t + e * s * .92, y - .055, o + .078]], [0, 0, 1], c, .84, K.cloth, .1, h); } };
     const dummy = (F, t, y, o, suit) => { const [a, b] = [any(), any()], skin = rgb("#cfc7ba"), pose = Math.floor(r() * 3), skirt = r() < .3, h = v => y + v;
       box(F, t - .15, t + .15, y, h(.012), o - .15, o + .15, chrome, { faces: "ft" });
-      for (const e of [-1, 1]) lump(F, t + e * .078, o, [[h(.012), .045, .10, 0, .03], [h(.07), .038, .05], [h(.5), .056, .06], [h(.93), .088, .092]], skirt ? skin : suit ? a : b, 6, skirt ? 0 : K.skin);
-      if (skirt) lump(F, t, o, [[h(.52), .22, .17], [h(.80), .18, .14], [h(1.02), .135, .10]], b, 10, K.skin);
-      lump(F, t, o, [[h(.84), .165, .115], [h(1.08), .135, .10], [h(1.30), .175, .12], [h(1.43), .165, .09], [h(1.49), .06, .055]], a, 10, K.skin);
-      for (const e of [-1, 1]) { const bent = pose === 1 && e > 0, w = pose === 2 ? .10 : .03; lump(F, t + e * .205, o, bent ? [[h(1.02), .036, .04, -e * .07, .20], [h(1.12), .042, .05, e * .05, .03], [h(1.42), .052, .058, -e * .03]] : [[h(.80), .030, .035, e * w, .05], [h(1.12), .042, .046, e * w * .6], [h(1.42), .052, .058, -e * .03]], a, 6, K.skin); if (!bent) lump(F, t + e * (.205 + w), o + .05, [[h(.70), .018, .03], [h(.80), .026, .032]], skin, 5); }
-      lump(F, t, o, [[h(1.47), .047, .05], [h(1.55), .05, .056], [h(1.62), .073, .09], [h(1.71), .076, .092], [h(1.77), .055, .07], [h(1.80), .008, .01]], skin, 8); };
+      for (const e of [-1, 1]) { const ahead = pose ? 0 : e * .07; lump(F, t + e * .085, o, [[h(.012), .042, .095, 0, .03 + ahead], [h(.06), .040, .07, 0, .015 + ahead], [h(.10), .046, .052, 0, ahead], [h(.48), .058, .064, 0, ahead * .55], [h(.90), .082, .098]], skirt ? skin : suit ? a : b, 8, 0); }
+      if (skirt) lump(F, t, o, [[h(.50), .215, .165], [h(.72), .19, .15], [h(.90), .165, .125], [h(1.04), .13, .10]], b, 12);
+      lump(F, t, o, [[h(.80), .165, .125], [h(.92), .160, .120], [h(1.08), .132, .098], [h(1.24), .158, .118], [h(1.36), .172, .110], [h(1.43), .150, .082], [h(1.475), .085, .060], [h(1.50), .052, .052]], a, 12);
+      if (suit || r() < .4) { const under = suit ? white : skin, rows = [[1.10, .004, .109], [1.24, .026, .123], [1.36, .046, .115], [1.43, .056, .087], [1.465, .060, .070]]; for (let i = 0; i < 4; i++) { const [[y0, w0, z0], [y1, w1, z1]] = [rows[i], rows[i + 1]]; put(F, [[t - w0, h(y0), o + z0], [t + w0, h(y0), o + z0], [t + w1, h(y1), o + z1], [t - w1, h(y1), o + z1]], [0, .2, 1], under, .95, 0, .1, .1); } }
+      for (const e of [-1, 1]) { const bent = pose === 1 && e > 0, w = pose === 2 ? .09 : .025, top_ = [[h(1.33), .050, .058, -e * .012], [h(1.41), .046, .054, -e * .030], [h(1.452), .022, .034, -e * .058]];
+        lump(F, t + e * .205, o, bent ? [[h(1.03), .030, .034, -e * .10, .20], [h(1.06), .040, .046, e * .02, .09], [h(1.13), .044, .050, e * .045, .015], ...top_] : [[h(.82), .031, .036, e * w, .055], [h(1.10), .040, .046, e * w * .7, .012], ...top_], a, 8);
+        lump(F, t + e * (bent ? .105 : .205 + w), o + (bent ? .20 : .055), bent ? [[h(1.00), .012, .03], [h(1.04), .024, .036, 0, .02]] : [[h(.67), .010, .022, 0, .012], [h(.74), .017, .036, 0, .008], [h(.83), .022, .026]], skin, 6); }
+      lump(F, t, o, [[h(1.46), .050, .052], [h(1.555), .046, .052, 0, .006], [h(1.585), .056, .072, 0, .014], [h(1.65), .070, .092, 0, .010], [h(1.715), .074, .094, 0, .002], [h(1.765), .058, .074, 0, -.002], [h(1.795), .024, .034, 0, -.004], [h(1.80), .002, .002, 0, -.004]], skin, 10); };
 
     // ---- furniture
     const goodsOn = (F, a, b, y, high, o, deep, kind) => { // one board of goods, their fronts at o; `high` is the free height over it
@@ -135,13 +138,13 @@ window.HK_PROPS.shopfront.near = (() => {
         if (kind === "books" && r() < .06) t += .05 + .1 * r(); } };
     const ROWS = { bags: .46, shoes: .30, clothes: .36, jewels: .30, phones: .34, books: .33, drinks: .31, cosmetics: .27, medicine: .25 };
     // Shelves on a base line: back, uprights, boards with a light edge, goods, price cards.
-    const shelves = (F, a, b, y0, y1, kind, { deep = .36, back = true, board = kind === "books" || kind === "bags" ? wood : pale, from = 0 } = {}) => { const n = Math.max(1, Math.round((y1 - y0) / ROWS[kind])), H = (y1 - y0) / n, m = Math.max(1, Math.round((b - a) / 1.1)), o = from + deep, bc = scale3(rgb(p.back ?? p.wall), .82);
+    const shelves = (F, a, b, y0, y1, kind, { deep = .36, back = true, board = p.fittings ? rgb(p.fittings) : kind === "books" || kind === "bags" ? wood : pale, from = 0 } = {}) => { const n = Math.max(1, Math.round((y1 - y0) / ROWS[kind])), H = (y1 - y0) / n, m = Math.max(1, Math.round((b - a) / 1.1)), o = from + deep, bc = scale3(rgb(p.back ?? p.wall), .82);
       
       for (let i = 0; i <= m; i++) { const t = clamp(a + (b - a) * i / m, a + .012, b - .012); box(F, t - .012, t + .012, y0, y1, from + .02, o - .004, scale3(board, .8), { faces: "flrt" }); }
       for (let j = 0; j < n; j++) { const y = y0 + H * j; if (back) box(F, a, b, y, y + H, from + .004, from + .02, bc, { faces: "f", dim: .84, hi: .62, lo: .9 }); for (let i = 0; i < m; i++) { const s = a + (b - a) * i / m + .012 + (i ? 0 : .012), e = a + (b - a) * (i + 1) / m - .012 - (i === m - 1 ? .012 : 0); box(F, s, e, y, y + .022, from + .02, o, board, { faces: j ? "ftu" : "ft", lo: 1.05 }); goodsOn(F, s, e, y + .022, H - .022, o - .02, deep, kind);
           if (p.cards && r() < .35) { const x = s + (e - s) * (.1 + .7 * r()), c = rgb(p.cards); box(F, x, x + .10, y - .035, y + .035, o + .002, o + .006, c, { faces: "f", dim: 1.1 }); } } }
       if (y1 < fl + 2.6) box(F, a, b, y1, y1 + .022, from + .004, o, board, { faces: "ftu" }); };
-    const rail = (F, a, b, y, len, o = .32, stand = 0) => { box(F, a, b, y, y + .025, o - .012, o + .012, chrome, { faces: "ftu" }); if (stand) for (const t of [a, b - .025]) box(F, t, t + .025, stand, y, o - .012, o + .012, chrome); else for (const t of [a + .02, b - .04]) box(F, t, t + .02, y + .001, y + .024, 0, o - .012, chrome, { faces: "lrt" });
+    const rail = (F, a, b, y, len, o = .32, stand = 0) => { box(F, a, b, y, y + .025, o - .012, o + .012, bars, { faces: "ftu" }); if (stand) for (const t of [a, b - .025]) box(F, t, t + .025, stand, y, o - .012, o + .012, bars); else for (const t of [a + .02, b - .04]) box(F, t, t + .02, y + .001, y + .024, 0, o - .012, bars, { faces: "lrt" });
       let t = a + .06, c = any(); while (t < b - .10) { if (r() < .5) c = any(); const w = .03 + .035 * r(); if (r() < p.stock) garment(F, t, y + .012, o, w, len * (.86 + .2 * r()), c); t += w + .012 + .03 * r(); } };
     const table = (F, a, b, y0, h, i, o, c = wood) => { box(F, a, b, y0 + h - .04, y0 + h, i, o, c, { faces: "flrtu" }); for (const t of [a + .04, b - .09]) for (const d of [i + .04, o - .09]) box(F, t, t + .05, y0, y0 + h - .04, d, d + .05, scale3(c, .8), { faces: "flrb" }); };
     // A block to walk round: goods to the street and to the back.
@@ -206,7 +209,7 @@ window.HK_PROPS.shopfront.near = (() => {
       const cheek = rgb(p.reveal), bar = Math.max(fw, .03), M = B.metal, edge = W - .006; // the wall may have edges of its own in the hole: stay clear of them
       for (const s of [-1, 1]) plate(B.paint, [[s * edge, 0, zf], [s * edge, 0, 0], [s * edge, top, 0], [s * edge, top, zf]], [-s, 0, 0], cheek, p.setback, top, 0, 1);
       plate(B.paint, [[-W, top - .006, zf], [W, top - .006, zf], [W, top - .006, 0], [-W, top - .006, 0]], [0, -1, 0], cheek, p.width, p.setback);
-      const stone = scale3(rgb(p.floorColour), .85); if (p.steps) for (let i = 0; i < p.steps; i++) { const h = p.floor / p.steps, z0 = -i * p.going, z1 = i === p.steps - 1 ? zf : z0 - p.going; plate(B.paint, [[-W, i * h, z0], [W, i * h, z0], [W, (i + 1) * h, z0], [-W, (i + 1) * h, z0]], [0, 0, 1], scale3(stone, .8), p.width, h, 0, 1); plate(B.paint, [[-W, (i + 1) * h, z0], [W, (i + 1) * h, z0], [W, (i + 1) * h, z1], [-W, (i + 1) * h, z1]], [0, 1, 0], stone, p.width, p.going); }
+      const stone = p.steps ? rgb(p.base) : scale3(rgb(p.floorColour), .85); if (p.steps) for (let i = 0; i < p.steps; i++) { const h = p.floor / p.steps, z0 = -i * p.going, z1 = i === p.steps - 1 ? zf : z0 - p.going; plate(B.paint, [[-W, i * h, z0], [W, i * h, z0], [W, (i + 1) * h, z0], [-W, (i + 1) * h, z0]], [0, 0, 1], scale3(stone, .8), p.width, h, 0, 1); plate(B.paint, [[-W, (i + 1) * h, z0], [W, (i + 1) * h, z0], [W, (i + 1) * h, z1], [-W, (i + 1) * h, z1]], [0, 1, 0], stone, p.width, p.going); }
       else { if (fl <= .05) plate(B.paint, [[-W, 0, 0], [W, 0, 0], [W, fl, 0], [-W, fl, 0]], [0, 0, 1], stone, p.width, fl); plate(B.paint, [[-W, fl, 0], [W, fl, 0], [W, fl, zf], [-W, fl, zf]], [0, 1, 0], stone, p.width, p.setback); }
       const post = Math.max(fw, .012), upright = i => i === 0 ? [-W, -W + post] : i === p.bays.length ? [W - post, W] : [p.bays[i].x0 - post / 2, p.bays[i].x0 + post / 2], thin = fw === 0, dz = thin ? .012 : .05;
       for (let i = 0; i <= p.bays.length; i++) { const [a, b] = upright(i), next = [p.bays[i - 1], p.bays[i]].filter(Boolean); if (next.every(b => b.kind === "open")) continue; solid(M, a, b, fl, top, zf - dz - .004, zf + dz + .004, thin ? chrome : frame, "flrb"); if (p.lit) { const m = (a + b) / 2, h = post * .3, z = zf + dz + .012; box(base(0, 0, 1, 0), m - h, m + h, fl + .02, top - .02, zf + dz + .004, z, white, { faces: "flr", kind: K.glow, side: K.glow, dim: 1.4 }); } }

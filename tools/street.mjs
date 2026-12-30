@@ -6,7 +6,7 @@
 //   npm run street -- <views.json> --open [port]   walk about in it, with the photographs beside it
 //   npm run street -- <views.json> --where <view> col,row …   where in the street the foot of something in a photograph is,
 //                                                  from the view's "size" [w, h] and "marks" [[s, d, height, col, row], …]
-//   npm run street -- <views.json> --answer f.json the reviewer's answer: checked, averaged, ready for the ledger
+//   npm run street -- <views.json> --answer f.json the reviewer's answer: checked, counted, ready for the ledger
 //   npm run street -- --landmark <id> [any of the above but --where, --answer]   a landmark in its area, among its neighbours,
 //                                                  from the cameras of its own photographs (npm run match, "hint"). `fov` here is up and down; in match it is across
 //
@@ -103,17 +103,17 @@ export async function areaProblems(spec,note){
   return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets.filter(r=>!r.slabs),buildings,stands},note);
 }
 
-export function answerProblems(spec,answer){
-  const out=[],asked=Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>n);
+export function answerProblems(answer){
+  const out=[];
   if(!answer.reviewer?.trim())out.push("reviewer: who looked.");
-  for(const n of asked)if(!(answer.views?.[n]?.likeness>=1&&answer.views[n].likeness<=5))out.push(`views.${n}.likeness: 1 to 5.`);
-  (answer.findings??[]).forEach((f,i)=>{if(!levels.includes(f.severity)||!(f.cause in causes)||!f.real||!f.model||!f.fix)out.push(`findings[${i}]: severity, cause, real, model and fix.`);});
+  if(!Array.isArray(answer.findings))out.push("findings: the list of differences, [] when there is none.");
+  else answer.findings.forEach((f,i)=>{if(!levels.includes(f.severity)||!(f.cause in causes)||!f.real||!f.model||!f.fix)out.push(`findings[${i}]: severity, cause, real, model and fix.`);});
   return out;
 }
-export function summary(spec,answer){
-  const seen=Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>answer.views[n].likeness),found=answer.findings??[],by={};
+export function summary({findings:found}){
+  const by={};
   for(const f of found)by[f.cause]=(by[f.cause]??0)+1;
-  return {likeness:Math.round(seen.reduce((a,b)=>a+b,0)/seen.length*10)/10,review:Object.fromEntries(levels.map(l=>[l,found.filter(f=>f.severity===l).length])),causes:by};
+  return {review:Object.fromEntries(levels.map(l=>[l,found.filter(f=>f.severity===l).length])),causes:by};
 }
 
 // A landmark's photographs and their cameras (shots/<id>/match.json: its own metres, fov across the picture) as views of the area it stands in.
@@ -162,10 +162,10 @@ async function main([file,...args]){
   }
   if(!own&&mode!=="--answer"){const wrong=await areaProblems(spec,await readFile(path.join(root,`studio/districts/${spec.district}.md`),"utf8").catch(()=>""));assert(!wrong.length,"The ground does not agree with what was measured (docs/blocks.md):\n  "+wrong.join("\n  "));}
   if(mode==="--answer"){
-    const answer=JSON.parse(await readFile(path.resolve(args[1]),"utf8")),wrong=answerProblems(spec,answer);
+    const answer=JSON.parse(await readFile(path.resolve(args[1]),"utf8")),wrong=answerProblems(answer);
     assert(!wrong.length,"The answer cannot be used as it is:\n  "+wrong.join("\n  "));
-    for(const l of levels)for(const f of (answer.findings??[]).filter(f=>f.severity===l))console.log(`${l}  ${f.view??""} ${JSON.stringify(f.at??"")}\n   實景：${f.real}\n   模型：${f.model}\n   改法：${f.fix}（${causes[f.cause]}）`);
-    console.log("\nFor studio/ledger.json: "+JSON.stringify(summary(spec,answer)));return;
+    for(const l of levels)for(const f of answer.findings.filter(f=>f.severity===l))console.log(`${l}  ${f.view??""} ${JSON.stringify(f.at??"")}\n   實景：${f.real}\n   模型：${f.model}\n   改法：${f.fix}（${causes[f.cause]}）`);
+    console.log("\nFor studio/ledger.json: "+JSON.stringify(summary(answer)));return;
   }
   for(const [n,v] of Object.entries(spec.views))if(v.file)await access(path.join(photos,v.file)).catch(()=>{throw new Error(`${n}: put ${v.file} (${v.page}) in shots/street/${name}/photos/.`);});
   if(mode==="--look")args.slice(1).forEach((t,i)=>{const [eye,to,fov]=t.split(";");spec.views["look-"+(i+1)]={eye:eye.split(",").map(Number),to:to.split(",").map(Number),fov:Number(fov??60)};});
@@ -192,7 +192,7 @@ async function main([file,...args]){
     console.log(`shots/street/${name}/: ${pages.join(", ")} (${made.length} views).`);
     if(!mode&&!own){
       const prompt=await readFile(path.join(root,"studio/prompts/street-reviewer.md"),"utf8");
-      await writeFile(path.join(out,"brief.md"),`# ${name} · 獨立複核\n\n對照頁在 \`shots/street/${name}/\`：${pages.join("、")}。機位檔：\`${path.relative(root,path.resolve(file))}\`。\n\n${prompt}\n要打分的角度：${Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>n).join("、")}\n`);
+      await writeFile(path.join(out,"brief.md"),`# ${name} · 獨立複核\n\n對照頁在 \`shots/street/${name}/\`：${pages.join("、")}。機位檔：\`${path.relative(root,path.resolve(file))}\`。\n\n${prompt}\n有照片的角度：${Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>n).join("、")}\n`);
       console.log(`Look at the pages yourself first. Then give a fresh reviewer shots/street/${name}/brief.md and a path for the answer.`);
     }
   }finally{await viewer.close();await server.close();}

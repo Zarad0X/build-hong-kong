@@ -35,8 +35,7 @@ test("an answer goes into the record without touching cameras or colours",()=>{
   assert.equal(m.reviews[0].reviewer,"","the record handed in is left alone");
   assert.throws(()=>applyAnswer(next,{reviewer:"丙"},"k"),/already has an answer/);
   assert.throws(()=>applyAnswer(m,{reviewer:"乙"},"other"),/model has changed/);
-  const scored=v=>applyAnswer({...m,sheet:true},{reviewer:"乙",likeness:v,verdicts:all(),findings:[finding()]},"k").reviews[0].likeness;
-  assert.equal(scored(3),3);for(const v of [undefined,0,6])assert.throws(()=>scored(v),/likeness/);
+  assert(applyAnswer({...m,sheet:true},{reviewer:"乙",verdicts:all(),findings:[finding()]},"k"),"no score is asked for");
 });
 
 test("a later answer settles every difference it was asked about",()=>{

@@ -73,13 +73,13 @@ window.buildPeninsula=detail=>{
   const WALL="#cfcdc3",TRIM="#d9d6cc",glassy=(c,look,more={})=>clad.glass(lived(std(c,.12,.1),look),{sky:"#5a6167",up:"#4a5056",town:"#2b2f33",mirror:far?.4:.14,pane:[1.2,2.1],at:[0,0],joint:0,line:"#2a2c2e",tilt:.12,bow:.1,...more});
   const M={
     wall:stone(WALL,[1150,510]),low:stone("#cbc9c0",[14000,520],{joint:40,grout:"#6f6d66",bond:0,vary:.02}),trim:std(TRIM,.8),
-    white:stone("#cfcec6",[16000,600],{joint:80,grout:"#74736c",bond:0,relief:40}),cap:std("#cfccc4",.75),
-    glass:glassy("#24282b",{lit:.1,hang:[.3,.1,.02,.05],mirror:.1,cloth:["#8f8a7e","#a39d90","#7e7a70","#948d80"],glass:"#6b6a62",power:.6,lamp:"#ffae5a"}),tglass:clad.glass(lived(std("#23282c",.12,.1),{lit:.1,power:.6,lamp:"#ffae5a",hang:[.14,.06,.05,.03],cell:[1.9,3.3],mirror:.1,cloth:["#77746c","#8b877d","#6d6a63","#7c786e"],glass:"#66655d"}),{sky:"#4a4c57",up:"#393a44",town:"#1e1e25",mirror:far?.45:.2,pane:[1.2,3.3],at:[0,46.1],joint:far?70:0,line:"#a9adab",tilt:.08,bow:.08}),
+    white:stone("#cfcec6",[16000,600],{joint:80,grout:"#85847c",bond:0,relief:30}),cap:std("#cfccc4",.75),
+    glass:glassy("#24282b",{lit:.1,hang:[.3,.1,.02,.05],mirror:.1,cloth:["#8f8a7e","#a39d90","#7e7a70","#948d80"],glass:"#6b6a62",power:.6,lamp:"#ffd5a0"}),tglass:clad.glass(lived(std("#23282c",.12,.1),{lit:.0,power:.0,lamp:"#ffae5a",hang:[.14,.06,.05,.03],cell:[1.9,3.3],mirror:.1,cloth:["#77746c","#8b877d","#6d6a63","#7c786e"],glass:"#66655d"}),{sky:"#4a4c57",up:"#393a44",town:"#1e1e25",mirror:far?.45:.2,pane:[1.2,3.3],at:[0,46.1],joint:far?70:0,line:"#a9adab",tilt:.08,bow:.08}),
     dark:std("#3b3f43",.6,.15),bronze:std("#62584c",.55,.15),black:std("#26211e",.5,.15),steel:std("#b9bcba",.45,.35),
     green:std("#1f8a6b",.85),navy:std("#2a5a86",.85),teal:std("#28544f",.8,0,{side:T.DoubleSide}),teal2:std("#38685f",.8,0,{side:T.DoubleSide}),brown:std("#4a2a1d",.55),dish:std("#d7d9d6",.6,0,{side:T.DoubleSide}),cove:std("#d3c8b4",.75,0,far?{}:{emissive:new T.Color("#8f7f66"),emissiveIntensity:.16}),slate:std("#767d79",.9),plant:std("#5c5f61",.85),timber:std("#8f7f6d",.85),
     dim:far?null:clad.glass(std("#191b1c",.12,.1),{sky:"#4b5155",up:"#33383b",town:"#1c1f21",mirror:.2,pane:[1,1.5],at:[0,0],joint:0,line:"#222",tilt:.2,bow:.2}),
     dark2:clad.glass(std("#1c2f31",.12,.1),{sky:"#7b9698",up:"#4d6a6d",town:"#233b3d",mirror:.36,pane:[1.35,6],at:[0,0],joint:far?0:40,line:"#7d8683",tilt:.1,bow:.12}),
-    hedge:std("#33421f",.95),pave:far?std("#5a5957",.95):clad.tile(std("#565553",.9),{color:"#565553",grout:"#33322f",size:[105,105],joint:9,vary:.16})
+    hedge:std("#33421f",.95),pave:far?std("#656461",.95):clad.tile(std("#62615e",.9),{color:"#62615e",grout:"#3a3936",size:[105,105],joint:9,vary:.16})
   };
   // Greek key and small square flowers in turn, in shallow relief: two of each in one picture
   const key=(c,w,h)=>{c.fillStyle="#cbc9c0";c.fillRect(0,0,w,h);const u=w/32,Y=y=>h*(.16+.68*y);c.lineWidth=u*1.5;c.strokeStyle="#a5a298";
@@ -301,7 +301,7 @@ window.buildPeninsula=detail=>{
     hotel:{target:[0,55,0],theta:-.397,phi:1.45,span:151,frameWidth:133,mobile:{span:157,frameWidth:118}},
     court:{target:[0,20,16],theta:.024,phi:1.854,distance:63,fieldOfView:54,mobile:{distance:95,fieldOfView:57}},
     drive:{target:[0,5,12],theta:.62,phi:1.66,distance:27,fieldOfView:52,mobile:{distance:36,fieldOfView:58}},
-    lobby:{target:[-3.5,3.6,4],theta:.86,phi:1.63,distance:11,fieldOfView:74},
+    lobby:{target:[2.5,5.6,4],theta:1.65,phi:1.84,distance:11,fieldOfView:78},
     lions:{target:[-6.2,2.4,17],theta:.6,phi:1.62,distance:6.5,fieldOfView:48},
     veranda:{target:[-14.5,10.4,15],theta:.55,phi:1.6,distance:15,fieldOfView:50},
     pavilion:{target:[32,24,32],theta:.5,phi:1.85,distance:44,fieldOfView:58},

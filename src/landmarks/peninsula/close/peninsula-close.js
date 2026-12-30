@@ -2,10 +2,10 @@
 // Shop fronts, lobby, court and roof furniture are in peninsula-court.js. Sizes are read off the photographs in studio/landmarks/peninsula.md.
 window.PeninsulaClose=k=>{
   const {T,hk,M,std,pic,clad,rooms,face,both,block,flat,wall,lunette,strip,arc,bulge,groups,root,W,LIST,TOPS,ROW,DD,FIRST,ARCH,DOOR,R,SPRING,SILL,openings,MID,X0,X1,S,N,IE,IW,C,VX,VZ,VS}=k,PI=Math.PI;
-  const {hotel,tower,court}=groups,glow=[[M.cove,.16,.62]],wash=[];
+  const {hotel,tower,court}=groups,glow=[[M.cove,.16,.44]],wash=[];
   // painted metal of the canopies in panels; stone brackets lit from within the cornice after dark; joints; plain stone of the ground floor
   M.canopy=clad.metal(std("#59626a",.5,.2),{sky:"#7d8487",town:"#474d50",panel:[1.5,3],joint:9,line:"#2a2f34",matte:.65});
-  M.bracket=std("#d9d6cc",.8,0,{emissive:new T.Color("#ffc47c"),emissiveIntensity:0});glow.push([M.bracket,0,.26]);M.gold=std("#d0a45e",.4,.35,{emissive:new T.Color("#ffce84"),emissiveIntensity:0});glow.push([M.gold,0,1]);
+  M.bracket=std("#d9d6cc",.8,0,{emissive:new T.Color("#ffc47c"),emissiveIntensity:0});glow.push([M.bracket,0,.17]);M.gold=std("#d0a45e",.4,.35,{emissive:new T.Color("#ffce84"),emissiveIntensity:0});glow.push([M.gold,0,1]);
   // panes with a room behind them keep the colour of its lamp, so the weathering leaves them alone
   for(const m of [M.glass,M.tglass])m.userData.room=true;
   M.grout=std("#75736b",.95);M.plain=clad.tile(std("#cbc9c0"),{color:"#cbc9c0",grout:"#cbc9c0",size:[14000,5200],joint:1,vary:0});M.light=std("#c3c6c4",.5,.2);
@@ -22,7 +22,7 @@ window.PeninsulaClose=k=>{
   const scroll=(()=>{const q=[[0,0],[1.36,0],[1.44,-.1],[1.4,-.3],[1.2,-.42],[.9,-.5],[.66,-.68],[.56,-.95],[.56,-1.2],[.4,-1.42],[.16,-1.48],[0,-1.36]],s=new T.Shape(q.map(a=>new T.Vector2(...a))),g=new T.ExtrudeGeometry(s,{depth:.24,bevelEnabled:false});g.rotateY(-PI/2);return merge([[g,.42],[g,-.18],[box,0,-.045,.72,1.02,.09,1.5]]);})();
   const shell=merge([[(()=>{const s=new T.Shape();s.moveTo(-.3,0);for(let i=0;i<=8;i++){const a=PI*(1-i/8);s.lineTo(.3*Math.cos(a),.1+.36*Math.sin(a));}s.lineTo(.3,0);const g=new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:false});g.translate(0,0,-.05);return g;})()],[cyl(.07,.07,6,false),0,.17,.04,1,.14,1,PI/2]]);
   // a console over each arch: a slab with a shield bent over its top, a swelling ribbed body, a laurel garland slung from two scrolls, a fluted tongue
-  const keystone=(()=>{const S=(pts,w)=>{const s=new T.Shape();pts.forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));const g=new T.ExtrudeGeometry(s,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(-PI/2);return g;},ball=new T.SphereGeometry(1,5,4),body=[];
+  const keystone=(()=>{const S=(pts,w)=>{const s=new T.Shape();pts.forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));const g=new T.ExtrudeGeometry(s,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(-PI/2);return g;},ball=new T.SphereGeometry(1,4,3),body=[];
     for(let i=0;i<9;i++){const a=i/8,q=PI*a;body.push([.3+.24*Math.sin(q*.9+.25),.22-.62*a]);}
     const L=[[S([[0,.62],[.4,.62],[.52,.5],[.55,.2],[.3,.16],[0,.16]],.66)],[box,0,.63,.24,.76,.08,.54],[S([[0,.2],...body,[0,-.42]],.5)],[S([[0,-.36],[.34,-.36],[.27,-1],[0,-1]],.42)]];
     for(const x of [-.14,0,.14])for(let i=0;i<7;i++){const a=i/6,q=PI*a;L.push([ball,x,.17-.56*a,.31+.24*Math.sin(q*.9+.25),x?.05:.085,.055,.03]);}
@@ -35,7 +35,7 @@ window.PeninsulaClose=k=>{
   const rosette=pic(256,256,(c,w,h)=>{c.fillStyle="#cfccc2";c.fillRect(0,0,w,h);const L=(x,y,a,b,s)=>{c.fillStyle=s;c.fillRect(x*w,y*h,a*w,b*h);};L(0,0,1,.06,"#dedcd4");L(0,.94,1,.06,"#dedcd4");L(.24,.12,.52,.76,"#a7a499");L(.28,.16,.44,.68,"#cbc8be");L(0,.0,.2,1,"#bdbab0");L(.8,.0,.2,1,"#bdbab0");
     c.save();c.translate(w/2,h/2);for(let i=0;i<8;i++){c.rotate(PI/4);c.fillStyle="#f0eee6";c.beginPath();c.ellipse(0,-h*.15,w*.05,h*.1,0,0,7);c.fill();c.strokeStyle="#7c7a71";c.lineWidth=3;c.stroke();}c.fillStyle="#8a877d";c.beginPath();c.arc(0,0,w*.045,0,7);c.fill();c.restore();});
   const flute=pic(64,16,(c,w,h)=>{c.fillStyle="#dcdad2";c.fillRect(0,0,w,h);for(let i=0;i<5;i++){const x=w*(.1+i*.165);c.fillStyle="#97958c";c.fillRect(x,0,w*.05,h);c.fillStyle="#bcb9b0";c.fillRect(x+w*.05,0,w*.05,h);}});
-  const louvre=pic(16,128,(c,w,h)=>{for(let i=0;i<8;i++){const y=i*h/8,g=c.createLinearGradient(0,y,0,y+h/8);g.addColorStop(0,"#e3e1d9");g.addColorStop(.5,"#b8b5ac");g.addColorStop(.52,"#2d2c2a");g.addColorStop(1,"#3a3936");c.fillStyle=g;c.fillRect(0,y,w,h/8);}});
+  const louvre=pic(16,512,(c,w,h)=>{for(let i=0;i<8;i++){const y=i*h/8,g=c.createLinearGradient(0,y,0,y+h/8);g.addColorStop(0,"#e3e1d9");g.addColorStop(.5,"#b8b5ac");g.addColorStop(.52,"#2d2c2a");g.addColorStop(1,"#3a3936");c.fillStyle=g;c.fillRect(0,y,w,h/8);}});louvre.map.anisotropy=16;
   const blind=pic(128,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle="#3f463f";c.fillRect(0,0,w,h*.62);for(let i=0;i<4;i++){c.beginPath();c.arc(w*(i+.5)/4,h*.62,w/8,0,PI);c.fill();}c.fillStyle="#59615a";c.fillRect(0,0,w,h*.06);},{alphaTest:.5,side:T.DoubleSide});
   rosette.emissive=new T.Color("#ffbe72");rosette.emissiveMap=rosette.map;rosette.emissiveIntensity=0;glow.push([rosette,0,.75]);
   const EXTRA={fret,rosette,flute,louvre,blind};
@@ -155,8 +155,8 @@ window.PeninsulaClose=k=>{
         const long=["south","courtE","courtW","east","west","pavE","pavW","northE","northW"].map(n=>W[n]),inner=n=>n==="south"||n==="courtE"||n==="courtW";
         // light from the cornice falls down the wall and fades; in the court a second, weaker one rises from the roof of the awning. In the inner corners the sheets stop where they meet.
         const trim=(n,d)=>n==="south"?[d,W[n].L-d]:n==="courtE"?[d,W[n].L]:n==="courtW"?[0,W[n].L-d]:[-d,W[n].L+d];
-        add("eaves",fade(false),.42,["south","courtE","courtW","east","west","pavE","pavW","northE","northW"].map(n=>[W[n],...trim(n,.46),inner(n)?25:31.8,37.7,.46]));
-        add("awningroof",fade(true),.36,["south","courtE","courtW"].map(n=>[W[n],...trim(n,.3),14.95,27,.3]));
+        add("eaves",fade(false),.28,["south","courtE","courtW","east","west","pavE","pavW","northE","northW"].map(n=>[W[n],...trim(n,.46),inner(n)?25:31.8,37.7,.46]));
+        add("awningroof",fade(true),.27,["south","courtE","courtW"].map(n=>[W[n],...trim(n,.3),14.95,27,.3]));
         const lod=[];for(const n of ["pavE","pavW"]){const w=W[n],m=w.of(n==="pavE"?32.8:-32.6);for(const y of [9,14.6,19.05,23.4,27.75])for(const s of [-1,1])lod.push([w,m+s*1.72-.34,m+s*1.72+.34,y,y+3.4,.06]);}add("loggias",fade(true),.85,lod);
         const dots=[];for(const w of [more.tw.s1,more.tw.s2])for(const y of more.TROW)for(const c of more.COL)for(const s of [-1,1])for(const e of [-1,1]){const x=w.of(s*c+e*1.62);if(x>.2&&x<w.L-.2)dots.push([w,x-.17,x+.17,y-1.98,y-1.55,.18]);}add("lamps",fade(true),1.5,dots);add("porch",fade(false),.3,k.verandahWalls.map(w=>[w,.12,w.L-.12,2.4,7.3,.12]));}
       for(const {g,geo,m,poses} of sets.values()){const o=new T.InstancedMesh(geo,m,poses.length);poses.forEach((p,i)=>o.setMatrixAt(i,p));o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();o.castShadow=o.receiveShadow=true;o.name=g.name+"_set";g.add(o);}

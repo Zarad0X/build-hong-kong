@@ -41,6 +41,9 @@ def spiral(cx, cz, y, r, turns, sign=1, start=0., tall=.0, n=16):
 def mane(p):
     d = smin(ball(p, (.05, 0, 1.19), (.36, .35, .385)), ball(p, (-.09, 0, 1.0), (.27, .33, .25)), .12)
     return smin(d, ball(p, (.2, 0, .93), (.24, .29, .17)), .1)
+def crown(p):
+    """What the curls lie on: the mane and, in front of the ears, the skull."""
+    return smin(mane(p), ball(p, (.33, 0, 1.30), (.24, .24, .22)), .06)
 
 def lion(p):
     x, y, z = p; ay = abs(y); s = [x, ay, z]
@@ -98,18 +101,19 @@ def lion(p):
     band = np.abs(length((x - .1) / 1.0, (z - 1.42) / 1.05) - .705) - .017
     d = np.where((z < .84) & (z > .62) & (x > .05), np.minimum(d, smax(band, d - .016, .006)), d)
     def vase(sd):
-        q = [x - .235, (y * sd) - .335, z]; r = length(q[0], q[1])
-        prof = np.interp(z, [.36, .4, .47, .54, .555, .575, .6, .62, .66, .7], [.006, .03, .066, .078, .07, .082, .07, .026, .034, .012])
-        ribs = np.where(z < .54, .0055 * np.cos(np.arctan2(q[1], q[0]) * 14), 0)
+        q = [x - .25, (y * sd) - .375, z]; r = length(q[0], q[1])
+        prof = np.interp(z, [.36, .4, .47, .54, .555, .575, .6, .62, .66, .7], [.008, .036, .08, .094, .08, .1, .084, .03, .042, .014])
+        ribs = np.where(z < .54, .008 * np.cos(np.arctan2(q[1], q[0]) * 14), 0)
         return np.maximum((r - prof - ribs) * .7, np.maximum(.36 - z, z - .7))
     d = np.minimum(d, np.minimum(vase(1), vase(-1)))
+    d = np.minimum(d, rope(s, [(.2, .33, .8), (.24, .372, .75), (.25, .378, .69)], .03, .022))           # the ribbon it hangs from
     # tail: long combed locks over the hind quarter, ending in curls
     for k, (a, b, c) in enumerate([(-.5, .2, .56), (-.52, .1, .6), (-.53, 0, .62), (-.44, .28, .53)]):
         lock = rope(s, [(a, b, c), (a - .06, b + .02, c - .16), (a - .035, b + .045, c - .33), (a + .05, b + .06, .08)], .075, .05)
-        comb = .0105 * np.cos((np.arctan2(s[1] - b, x - a) * 9) + z * 14); d = smin(d, lock + comb, .014)
+        comb = .014 * np.cos((np.arctan2(s[1] - b, x - a) * 9) + z * 14); d = smin(d, lock + comb, .014)
     for q in [(-.61, .1, .47), (-.63, .0, .33), (-.62, .17, .3), (-.6, .07, .17), (-.56, .23, .14), (-.52, .3, .36)]: d = smin(d, ball(s, q, (.068, .066, .068)), .012)
     # incised hair of the hind leg
-    hair = ((x > -.52) & (x < -.18) & (z > .08) & (z < .42) & (ay > .24)); d = d + np.where(hair, .0095 * np.cos((x + .35 * np.sin(z * 5)) * 120), 0) * np.clip((ay - .24) * 25, 0, 1)
+    hair = ((x > -.52) & (x < -.18) & (z > .08) & (z < .42) & (ay > .24)); d = d + np.where(hair, .015 * np.cos((x + .06 * np.sin(z * 19)) * 112), 0) * np.clip((ay - .24) * 25, 0, 1)
     # the ball under the paw, with ribbons
     orb = length(x - .485, y - .24, z - .15) - .15; orb -= .007 * np.sign(np.cos(np.arctan2(z - .15, x - .485) * 4 + 9 * (y - .24))) * (np.abs(y - .24) < .13)
     d = np.minimum(d, orb)
@@ -157,17 +161,24 @@ shade = np.zeros(len(v))
 for r in (.015, .035, .07): shade += np.clip(1 - at(v + nor * r) / r, 0, 1.4) / 3
 cav = np.clip(255 * (1.06 - .95 * shade), 70, 255).astype(np.uint8)
 # the mane in rows of curls, from the crown to the shoulders; the face and the chest are left free
-curls = []; gold = 0
-for row, th in enumerate(np.linspace(.0, 2.35, 13)):
-    k = max(1, int(round(2 * np.pi * np.sin(th) * .37 / .125)))
+curls = []
+def curl(o, d0, size, spin):
+    s = .7
+    for _ in range(70): s -= float(crown([np.array(q) for q in o + d0 * s])) * .8
+    p = o + d0 * s; e = 1e-3; g = np.array([float(crown([np.array(q) for q in p + e * b])) - float(crown([np.array(q) for q in p - e * b])) for b in np.eye(3)]); g /= np.linalg.norm(g)
+    x, y, z = p; face = x > .5 or (x > .3 and z < 1.3 + .5 * (x - .3)) or (abs(y) > .2 and .15 < x < .33 and 1.27 < z < 1.45) or (x > .16 and z < 1.27)
+    if face or any(np.linalg.norm(p - c[0]) < .062 for c in curls): return
+    curls.append((p, [round(float(q), 3) for q in (x, z, -y, g[0], g[2], -g[1], size, spin % 6.28)]))
+for row, th in enumerate(np.linspace(.0, 2.35, 12)):
+    k = max(1, int(round(2 * np.pi * np.sin(th) * .37 / .138)))
     for i in range(k):
-        ph = (i + .5 * (row % 2)) / k * 2 * np.pi; d0 = np.array([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)]); o = np.array([.0, 0, 1.17])
-        if d0[0] > .5 - .4 * max(0, d0[2]) ** 2 or (d0[2] < -.45 and d0[0] > .1): continue
-        s = .62
-        for _ in range(60): s -= float(mane([np.array(q) for q in o + d0 * s])) * .8
-        p = o + d0 * s; e = 1e-3; g = np.array([float(mane([np.array(q) for q in p + e * b])) - float(mane([np.array(q) for q in p - e * b])) for b in np.eye(3)]); g /= np.linalg.norm(g)
-        if abs(p[1]) > .2 and p[0] > .16 and p[2] > 1.26: continue
-        curls.append([round(float(q), 3) for q in (p[0], p[2], -p[1], g[0], g[2], -g[1], .077 + .011 * np.sin(row * 2.1 + i * 1.7), (i * 2.4 + row) % 6.28)])
+        ph = (i + .5 * (row % 2)) / k * 2 * np.pi; d0 = np.array([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)])
+        if d0[2] < -.45 and d0[0] > .1: continue
+        curl(np.array([.0, 0, 1.17]), d0, .09 + .012 * np.sin(row * 2.1 + i * 1.7), i * 2.4 + row)
+for row, x in enumerate((.3, .39, .47)):                             # smaller ones over the crown, in front of the ears, down to the brow
+    for i in range(-3, 4):
+        a = (i + .5 * (row % 2)) * .42; curl(np.array([x, 0, 1.28]), np.array([.12 * row, np.sin(a), np.cos(a)]) / np.linalg.norm([.12 * row, 1]), .068 - .006 * row, i * 2.4 + row)
+curls = [c[1] for c in curls]
 raw = b"".join([np.round(v[:, [0, 2, 1]] * [1, 1, -1] * 1e4).astype("<i2").tobytes(), t.astype("<u2").tobytes(), cav.tobytes()])
 print("lion", len(v), "vertices", len(t), "triangles", len(curls), "curls")
 Path(sys.argv[-1]).write_text("""// Generated by studio/tools/hotel-stone.py from an original distance field.

@@ -21,12 +21,12 @@ window.SpaceMuseumCrab={
     this.feet.forEach(([x,z],i)=>{
       const R=Math.hypot(x,z),o=V(x/R,0,z/R),t=V(-o.z,0,o.x),at=(r,y)=>V(X+o.x*r,y,Z+o.z*r),K=R-.02;
       // thigh: three pieces, sagging a little between the boss under the plate and the knee
-      const thigh=[[.13,-.10,.05,.05],[.17,-.10,.062,.06],[.32,-.125,.068,.062],[.41,-.13,.072,.066],[.56,-.125,.070,.066],[.69,-.105,.066,.062],[.80,-.09,.070,.064],[K-.06,-.085,.082,.074]].filter(k=>k[0]<K);
+      const thigh=[[.13,-.10,.05,.05],[.17,-.105,.062,.06],[.32,-.142,.068,.062],[.41,-.150,.072,.066],[.56,-.140,.070,.066],[.69,-.110,.066,.062],[.80,-.09,.066,.060],[K-.06,-.075,.072,.066]].filter(k=>k[0]<K);
       loft(M.bronze,thigh.map(([r,y,a,b,c=0])=>[at(r,Y+y),a,b,c]),t);
       const seam=(p,q,a,b,cut)=>loft(M.bore,[[p,a,b,cut],[q,a,b,cut]],t);
-      seam(at(.402,Y-.13),at(.410,Y-.13),.0735,.0675,.012);seam(at(.684,Y-.105),at(.691,Y-.105),.0675,.0635,-.014);seam(at(R+.005,1.099),at(R+.005,1.092),.0825,.0665,.006);
+      seam(at(.402,Y-.149),at(.410,Y-.150),.0735,.0675,.012);seam(at(.684,Y-.112),at(.691,Y-.110),.0675,.0635,-.014);seam(at(R+.005,1.099),at(R+.005,1.092),.0825,.0665,.006);
       // knee, a big round knob, and the neck below it
-      loft(M.bronze,[[-.10,.0,.02],[-.095,.055,.05],[-.07,.085,.075],[-.02,.10,.085],[.05,.095,.082],[.10,.07,.065],[.115,.03,.03]].map(([s,a,b])=>[at(K+.005+s*.35,Y-.10-s),a,b]),t);
+      loft(M.bronze,[[-.085,.0,.02],[-.08,.048,.044],[-.055,.074,.066],[-.01,.086,.074],[.05,.082,.071],[.10,.062,.058],[.115,.03,.03]].map(([s,a,b])=>[at(K+.005+s*.35,Y-.10-s),a,b]),t);
       // upper shin: two pieces, the lower one a sleeve cut on the slant
       loft(M.bronze,[[1.41,.045,.045],[1.37,.062,.056],[1.30,.080,.064],[1.16,.084,.067],[1.09,.081,.065],[1.02,.082,.067],[.955,.080,.066,.05],[.95,.066,.052,.05]].map(([y,a,b,c=0])=>[at(R+.005,y),a,b,c]),t);
       // lower shin and foot
@@ -58,9 +58,9 @@ window.SpaceMuseumCrab={
     // Forty years of weather: pale grey green above, blue black below, run down in streaks.
     const AGE=(low,high)=>`{vec3 p=hkPos;float up=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz).y,a=atan(p.x-${X.toFixed(2)},p.z-${Z.toFixed(2)});
       float s=bNoise(vec2((p.x+p.z)*38.+bNoise(p.xy*9.)*2.,p.y*3.2+(p.x-p.z)*2.))*.6+bNoise(vec2((p.x-p.z)*90.,p.y*9.))*.4,b=bNoise(p.xz*7.+p.y*5.)*.6+bNoise(vec2(p.x*23.+p.z*17.,p.y*21.))*.4;
-      float k=clamp(${low}+${high}*(.55*s+.45*b)+.22*up,0.,1.);outgoingLight*=mix(vec3(.26,.32,.32),mix(vec3(.72,.80,.76),vec3(1.08,1.04,.94),smoothstep(.3,.75,b)),smoothstep(.10,.75,k));}`;
+      float k=clamp(${low}+${high}*(.55*s+.45*b)+.22*up,0.,1.);float v=bNoise(vec2((p.x*1.3+p.z)*46.,p.y*1.5+(p.x-p.z)*3.))*.65+bNoise(vec2((p.x-p.z)*31.,p.y*4.))*.35;outgoingLight*=mix(vec3(.40,.47,.45),vec3(1.04),smoothstep(.34,.56,v+.18*up));outgoingLight*=mix(vec3(.26,.32,.32),mix(vec3(.72,.80,.76),vec3(1.08,1.04,.94),smoothstep(.3,.75,b)),smoothstep(.10,.75,k));}`;
     const DECL=`uniform mat4 hkLocal;float bHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}float bNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(bHash(i),bHash(i+vec2(1.,0.)),f.x),mix(bHash(i+vec2(0.,1.)),bHash(i+1.),f.x),f.y);}`;
-    hk.shader(M.bronze,"space-bronze-v2",AGE(".08","1.30"),{},DECL);hk.shader(M.bronzeDark,"space-bronze-v2d",AGE("-.18","1.35"),{},DECL);hk.shader(M.verdigris,"space-bronze-v2g",AGE("-.25","1.3"),{},DECL);
+    hk.shader(M.bronze,"space-bronze-v2",AGE(".08","1.30"),{},DECL);hk.shader(M.bronzeDark,"space-bronze-v2d",AGE("-.08","1.32"),{},DECL);hk.shader(M.verdigris,"space-bronze-v2g",AGE("-.25","1.3"),{},DECL);
     for(const [m,l] of lots){const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(l.p,3));q.setAttribute("normal",new T.Float32BufferAttribute(l.n,3));const o=new T.Mesh(q,m);o.name="space_museum_crab_"+(m===M.bronze?"upper":m===M.bore?"holes":m===M.verdigris?"feet":"legs");g.add(o);}
   },
 };

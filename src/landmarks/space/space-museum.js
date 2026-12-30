@@ -51,7 +51,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   const HALL_LIGHT=!far&&window.SpaceMuseumHall?.light||"";
   if(HALL_LIGHT)for(const m of [M.wall,M.brick])hk.shader(m,"space-hall-v2",HALL_LIGHT);
   const tile=(m,size,color,grout,joint,more={})=>clad.tile(m,{color,grout,size,joint,relief,vary:.05,uv:true,...more});
-  tile(M.wall,[72,208],"#c6aba0","#1f1714",10,{vary:.05,relief:0});M.slope=std("#d0b09d",.62);tile(M.slope,[72,208],"#d0b09d","#2d2320",9,{gloss:.03});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
+  tile(M.wall,[72,208],"#c6aba0","#1f1714",10,{vary:.05,relief:0});M.slope=std("#d0b09d",.62);tile(M.slope,[72,208],"#d0b09d","#2d2320",9,{gloss:.03});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,208],"#a38a7a","#1e1816",20,{vary:.03,relief:0});
   tile(M.brick,[140,140],"#775e54","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.plinth,[238,238],"#8f7467","#3d302b",13,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
   tile(M.tread,[1200,600],"#b2847a","#94695f",6,{vary:.05,gloss:0});tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#a78a7e","#2d2320",9);tile(M.floor,[200,200],"#5b4a37","#1f1a15",20,{vary:.16});tile(M.roof,[300,300],"#cfa588","#93806f",10,{vary:.05});
   clad.glass(M.glass,{sky:"#5f6d73",up:"#3f4a50",town:"#191c1d",mirror:.42,pane:[1.45,2.4],at:[0,.75],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
@@ -142,16 +142,16 @@ window.buildHongKongSpaceMuseum=detail=>{
 
   // ---- ★ the spiral stair: two upright ribbons of tile on one path, plastered below
   const S={x:41.4,z:-5.3,out:2.4,in:1.08,a0:135,sweep:295,run:4.55,floor:[.5,4.55]};
-  const rise=t=>t,floorAt=t=>lerp(...S.floor,rise(t)),topAt=t=>floorAt(t)+.97+.18*t,underAt=t=>Math.max(.46,topAt(t)-1.45),underIn=t=>Math.max(.46,topAt(t)-1.72);
+  const rise=t=>t,floorAt=t=>lerp(...S.floor,rise(t)),topAt=t=>floorAt(t)+.97+.18*t,soft=v=>.46+.5*(v+Math.sqrt(v*v+.12)),underAt=t=>soft(topAt(t)-1.91),underIn=t=>soft(topAt(t)-2.45);
   {
     const n=far?40:92,line=r=>{const p=[];for(let i=0;i<=n;i++){const f=(S.a0+S.sweep*i/n)*Math.PI/180;p.push([S.x+r*Math.cos(f),S.z+r*Math.sin(f),i/n]);}const f=(S.a0+S.sweep)*Math.PI/180,e=p.at(-1);p.push([e[0]-Math.sin(f)*S.run,e[1]+Math.cos(f)*S.run,1]);return p;};
     const W=.13,o0=line(S.out),o1=line(S.out-W),i1=line(S.in+W),i0=line(S.in),q=(p,y)=>[p[0],y,p[1]];
     const ribbon=(m,a,flip,y0,y1)=>{for(let i=1,s=0;i<a.length;i++){const p=a[i-1],r=a[i],l=Math.hypot(r[0]-p[0],r[1]-p[1]),v=[q(p,y0(p[2])),q(r,y0(r[2])),q(r,y1(r[2])),q(p,y1(p[2]))],t=[[s,v[0][1]],[s+l,v[1][1]],[s+l,v[2][1]],[s,v[3][1]]];face(stair,m,flip?[v[1],v[0],v[3],v[2]]:v,flip?[t[1],t[0],t[3],t[2]]:t);s+=l;}};
-    const lay=(m,a,b,h,down,k=1,hb=h)=>{for(let i=1,s=0;i<a.length;i++){const l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1])*k,v=[q(a[i-1],h(a[i-1][2])),q(a[i],h(a[i][2])),q(b[i],hb(b[i][2])),q(b[i-1],hb(b[i-1][2]))],w=Math.hypot(b[i][0]-a[i][0],b[i][1]-a[i][1]),t=[[s,0],[s+l,0],[s+l,w],[s,w]];face(stair,m,down?[v[1],v[0],v[3],v[2]]:v,down?[t[1],t[0],t[3],t[2]]:t);s+=l;}};
+    const lay=(m,a,b,h,down,k=1,hb=h)=>{for(let i=1,s=0;i<a.length;i++){const l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1])*k,v=[q(a[i-1],h(a[i-1][2])),q(a[i],h(a[i][2])),q(b[i],hb(b[i][2])),q(b[i-1],hb(b[i-1][2]))],w=Math.hypot(b[i][0]-a[i][0],b[i][1]-a[i][1]),t=[[s,0],[s+l,0],[s+l,w],[s,w]];face(stair,m,down?v:[v[1],v[0],v[3],v[2]],down?t:[t[1],t[0],t[3],t[2]]);s+=l;}};
     // Walking up, the outer ribbon is on the left: its outside faces left.
     ribbon(M.wall,o0,true,underAt,topAt);ribbon(M.wall,o1,false,floorAt,topAt);ribbon(M.wall,i1,true,floorAt,topAt);ribbon(M.wall,i0,false,underIn,topAt);
     if(!far){const grow_=(l,d)=>offset(l,d).map((p,i)=>[p[0],p[1],l[i][2]]);for(const [l,flip] of [[o0,true],[o1,false],[i1,true],[i0,false]]){const e=grow_(l,flip?-.006:.006),lo=l===o0?underAt:l===i0?underIn:null;ribbon(M.cap,e,flip,t=>topAt(t)-.072,topAt);if(lo)ribbon(M.cap,e,flip,lo,t=>lo(t)+.072);}}
-    lay(M.edge,o0,o1,topAt,false);lay(M.edge,i1,i0,topAt,false);lay(M.plaster,o0,i0,underAt,true,1,underIn);
+    lay(M.edge,o0,o1,topAt,false);lay(M.edge,i1,i0,topAt,false);if(far)lay(M.plaster,o0,i0,underAt,true,1,underIn);S.under=[underAt,underIn];
     if(far)lay(M.paving,o1,i1,floorAt,false);
     for(const [a,b] of [[o0,o1],[i1,i0]])wall(stair,M.wall,[a[0][0],a[0][1]],[b[0][0],b[0][1]],.46,topAt(0));
     // The bridge from the pavement and the landing under the stair.
@@ -271,7 +271,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   if(far)hedge([[-11,-18.2],[-13,-18],[-15.2,-17.6]],.55,{height:1.15,width:1.3,kind:"green",seed:5});
   hedge([[-14.6,-8],[-16.6,-6],[-18.5,-4.8],[-23,-4.8],[-43,-5]],.45,{height:.6,width:.6,kind:"green",seed:6});
   // the clump of yellow palms: many thin stems, long hanging fronds, some of them brown
-  [[-17.9,-17.5,6.6],[-18.4,-17,6.1],[-18.8,-17.8,5.7],[-18.2,-18.3,5.2],[-17.5,-18.1,4.6],[-19.2,-17.1,4.4],[-17.3,-16.9,3.7],[-18.9,-18.5,3.4],[-17.9,-16.6,3]].forEach(([x,z,h],i)=>grow.palm(x,.4,z,h,{kind:"royal",reach:2.5,lean:.10+.05*(i%4),tint:i%4===2?[1.15,.80,.5]:[.72,.70,.55],seed:i+1}));
+  [[-17.9,-17.5,6.6],[-18.4,-17,6.1],[-18.8,-17.8,5.7],[-18.2,-18.3,5.2],[-17.5,-18.1,4.6],[-19.2,-17.1,4.4],[-17.3,-16.9,3.7],[-18.9,-18.5,3.4],[-17.9,-16.6,3]].forEach(([x,z,h],i)=>far&&grow.palm(x,.4,z,h,{kind:"royal",reach:2.5,lean:.10+.05*(i%4),tint:i%4===2?[1.15,.80,.5]:[.72,.70,.55],seed:i+1}));
   grow.cover([[-17.4,-16.4],[-20.4,-15.6],[-20.4,-19],[-17,-19]],{y:.4,height:.6,kind:"dark",seed:7});
   grow.tree(-34.6,.1,-9.2,14,{kind:"camphor",spread:18,tint:[.68,.74,.72],seed:8});
   grow.plant("garden");

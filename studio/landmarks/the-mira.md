@@ -60,6 +60,117 @@
 | 天井、東面和背面 | U 形天井向南；牆和窗沒有照片 | [地政總署記錄](https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71)、[Esri Wayback 2025-07-31](https://livingatlas.arcgis.com/wayback/) | 推斷 | 素牆加每房一窗；未核實 | 未做：沒有照片，只做素牆和推斷的窗；未核實 |
 | 周邊：街道、樹、鄰樓 | 路面、欄杆、The ONE 和香檳大廈由街區做；橫過金巴利道、通往美麗華廣場一期的天橋屬於本模型，連兩面「mira place」字、橋頂射燈和橋底板縫 | [2022-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_Mira_Place_shopping_mall_footbridge_April_2022_Px3_08.jpg)、[2022-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_Mira_Shopping_mall_footbridge_April_2022_Px3_01.jpg)、[2020-03](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_near_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Miraplace_mall_March_2020_SS2_04.jpg) | 照片 | 橋闊 4.9 米、y 9.7–15.1 米、長約 16.6 米，收在一期的牆線 | 近似：西緣在 u 36.8 米，是兩個機位解出 36.2–36.5 和街區量得 39.0 之間的取值，差約 2 米，未核實；單體檢視的行人路是示意 |
 
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2022-08
+
+建模者 Claude Opus 5.6（建模）
+
+草模對照 2026-12-30，6 張照片：窗後黑底和窗玻璃疊在同一平面，窗變成黑塊，黑底退後；北面灰磚每塊改窄到約 0.5 米；半圓筒鋼環的間距按 b062 重數；正門波浪板右側改為捲下的輪廓；天橋接口加高；鰭片、玻璃磚和灰磚的顏色偏綠偏藍，照 2022-08-31 的照片改暖
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | 獨立複核子代理（Claude Opus 5.6） | 6952d97915f9dee5afec | 街上 8、近牆 8 |
+| 2 | 待填 | c9ce21f33ca3f3a3a9ed | 街上 8、近牆 8 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) 灰磚外框、白色直條、黑色裙樓和右偏的天台字牌位置一致。只由遠景機位判斷，沒有看地圖截圖；屋頂由空中看沒有照片可比（沿用第 1 輪） |
+| 街上看 | 待填 | 待填 |
+| 走近看 | 待填 | 待填 |
+| 體量與比例 | 合格 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) L 形主樓、轉角筒、三層高鰭片裙樓、彌敦道約六個開間（16.jpg）和裙樓頂線都對得上。低層被樹遮住，樓層總數沒有逐層數完（沿用第 1 輪） |
+| 金屬 | 待填 | 待填 |
+| 玻璃 | 待填 | 待填 |
+| 石材磚瓦 | 待填 | 待填 |
+| 標誌構件 | 待填 | 待填 |
+| 入口與地面層 | 待填 | 待填 |
+| 室內 | 待填 | 待填 |
+| 綠植 | 待填 | 待填 |
+| 周邊 | 待填 | 待填 |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 金巴利道天橋 | 周邊 | [2022-04-09](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_Mira_Place_shopping_mall_footbridge_April_2022_Px3_08.jpg) | 白色鋁板密封天橋橫跨金巴利道，窗帶上有「mira place」大字，橋頂有射燈（42.jpg 2022-04、01.jpg 2020-03） | 只伸出約一個窗格長就截斷的白盒，沒有字，由街上看像一件掛在鰭片牆外的方塊 | 嚴重 | 把橋做到對面橋頭或至少過了路中：白鋁板分縫、連續窗帶、兩面「mira place」立體字、橋底金屬板和橋頂射燈；若對街的樓未建，橋端用地圖灰體收住，不要露出斷口【建模者】橋的西緣取本樓 u 36.8 米：01、03.jpg 兩個機位解出 36.2–36.5，街區量得 39.0，差約 2 米未核實 | 1 | 建模者稱已處理 |
+| 酒店大堂（由金巴利道玻璃門看得見，也走得進去） | 室內 | [2020-11-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E7%BE%8E%E9%BA%97%E8%8F%AF%E9%85%92%E5%BA%97_Miramer_Hotel_November_2020_SS2_03.jpg) | 深色亮面石地有清楚倒影，黑色鏡面天花、暖金色燈光，長接待櫃枱正面發光，圓形發光柱，黑絨帶（40.jpg、39.jpg，2020-11）；另有花紋地毯、黑漆茶几和紫色靠墊沙發 | 灰色方格啞光地，全黑天花只浮着三段白色弧形燈，一塊白方柱、一條白長盒和幾個紅黑綠方塊 | 嚴重 | 先改材質：地面換深色亮面石並有倒影，天花用黑色反光面加暖色小射燈，櫃枱正面用自發光暖色漸變；方柱改圓柱；方塊座椅改成黑漆茶几和深色長座，補絨帶柱 | 1 | 建模者稱已處理 |
+| 二至四樓鰭片牆 | 標誌構件 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | 鰭片由上到下是連續順滑的 S 形薄片，波峰寬而柔和，邊線細，像水波；頂上有一條薄壓頂 | 波峰尖、斜面直，連成一排排鋸齒「人」字紋；鰭片側面又闊又平，看起來像一級級厚板；遠看（14.jpg）也是折線 | 一般 | 波形改用平滑正弦並放寬波峰，降低斜向相位差和起伏深度，每片縱向加段數；鰭片減薄、加密，前緣做淺色圓角高光。先對準 03.jpg 右半幅再鋪開 | 1 | 建模者稱已處理 |
+| 雨棚下層的鰭片（酒店門右側） | 標誌構件 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | 右段鰭片接近直立，只有輕微彎曲，暖木色，沒有明顯橫向波峰 | 用了和上層一樣強的波浪，還有大塊菱形明暗，縫隙偏橄欖色 | 一般 | 這一段的波幅減到上層約三分一，取消橫向相位差；縫內底色改暖褐 | 1 | 建模者稱已處理 |
+| 酒店大門上方的鰭片門簾 | 入口與地面層 | [2020-07-21](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_1-23_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_MiraPlace_July_2020_SS2_09.jpg) | 細密鰭片由兩側牆面連續翻捲到門頂，像布幕多次垂下，底面有暖黃燈光 | 只有一個大垂波，板片又少又厚，右側是一塊平的白色端面，像方盒；底面沒有燈光 | 一般 | 門頂和兩側共用同一組曲線，片數加倍，波峰改為三至四個並深淺不一；去掉平的端面；門頂底面加暖色洗牆光 | 1 | 建模者稱已處理 |
+| 酒店大門門框 | 入口與地面層 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | 大門是深色玻璃配亮面不鏽鋼細框，門後透出暖光；右側有發光的 the mira 立牌（02.jpg） | 藍灰色粗框，玻璃和門廊都是暗灰，看不出營業中 | 一般 | 門框改窄並用反光不鏽鋼，門後加暖色自發光背景；門廊天花補小射燈 | 1 | 建模者稱已處理 |
+| 轉角玻璃筒腳下 | 街上看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | 不鏽鋼筒之下是連續的白色簷口，簷下一幅大廣告一直接到 COACH 黑牆（13.jpg 同） | 筒下多出一座由簷底落到地面的深灰方格磚墩，把廣告牆截短 | 一般 | 刪去方墩，簷口連到 COACH 黑牆，廣告板向右延長補滿；保留簷下陰影 | 1 | 建模者稱已處理 |
+| 金巴利道 DONKI 櫥窗 | 街上看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | 玻璃後是亮着暖黃燈的店：企鵝吉祥物貼紙、OPEN 和多張密排海報、黃色大字、條紋簷篷，窗腰有黑色橫帶 | 一塊平塗橄欖黃板印白色「DON DON DONKI」，四張模糊色塊海報，一條黃線，後面空無一物 | 一般 | 字改為黃色立體字（見 11.jpg）；玻璃後用 HK_PROPS.rooms 或分層貼圖做貨架、暖光和海報，海報用原創圖案；黃線改黑色腰帶 | 1 | 建模者稱已處理 |
+| 金巴利道 DONKI 的敞開店口 | 街上看 | [2022-04-09](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_Mira_Place_Donki_basement_April_2022_Px3.jpg) | 木條天花、藍白條紋簷篷、黃色 DON DON DONKI 大字、貼滿彩色海報的扶手和檔口、粉紅裙板（2022-04） | 黑洞裏一塊沒有字的黃色長方形和一個黑盒 | 一般 | 先補木條天花和暖光，再用一兩張分層貼圖做檔口、扶手和海報；黃板改成真的字【建模者】粉紅花裙帶只見於 2022-04 的 11.jpg；本模型是 2022-08，03.jpg 同一位置看不見，所以不畫；其餘照做 | 1 | 建模者稱已處理 |
+| 彌敦道 mira place 2 入口 | 街上看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) | 橙框內有店名牌和亮着的店面，黃框較窄，門後有黃色 DONKI 圖案；字母是鏡面金屬，由黑漸變到紅，大小一致；上方牆是暖灰石 | 兩個門框內幾乎全黑；「mira」全黑、「place」全紅、「2」特別高大；上方牆是藍灰平塗；最右是一大塊空白白牆 | 一般 | 門框內加亮的店面貼圖和天花燈；「2」縮到和字母同高，字改鏡面並做黑到紅漸變；上方牆換暖灰石板分縫；右邊白牆補豎條百葉（照片中黃框右側） | 1 | 建模者稱已處理 |
+| DESCENTE 黑色豎紋牆 | 街上看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) | 深炭灰色，凹凸豎紋清楚；左右各有一條較亮、帶橫縫的深藍灰壁柱 | 接近全黑，豎紋由街角看完全消失（14.jpg），兩側壁柱和牆連成一片 | 一般 | 底色提亮為炭灰，豎紋加受光邊；壁柱另用藍灰面磚材質和橫縫（顏色未量，改後要量） | 1 | 建模者稱已處理 |
+| COACH 玻璃磚 | 玻璃 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | 規則的正方小格，磚面半透明、有厚度，縫是淺色，後面透出燈光，逐格明暗不同；彌敦道一面偏灰白 | 大小不一的錯縫黃色瓷片，不透光，縫偏深；飽和度 26，照片 19 | 一般 | 貼圖改成等距方格、淺灰縫，每格加內折射高光和中心亮、邊緣暗的漸變；飽和度減約三成，彌敦道一面再淡一些 | 1 | 建模者稱已處理 |
+| 彌敦道客房窗 | 玻璃 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) | 每扇窗是四邊齊全的細黑框，右側有一條窄開窗；開間中央一條豎梃，每層有橫梃 | 窗只有上邊和兩側的粗黑影，像「冂」字，底邊沒有框；中央疊了兩三條豎線，橫梃不成層 | 一般 | 窗框改成四邊等寬的細框加右側窄扇，減少窗洞深度或陰影；中央只留一條豎梃，每層補橫梃【建模者】照 14.jpg 和 44.jpg 拉正後量：兩扇窗之間其實有兩根豎梃，中間夾着約 0.9 米闊的窄玻璃，所以不是一根；其餘照做 | 1 | 建模者稱已處理 |
+| 彌敦道左邊兩個開間最低一排窗 | 玻璃 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | 最低一排窗和上面各層一樣，下面直接接大玻璃 | 左邊兩個開間各多出一條實心黑色橫帶（14、16 兩個角度都看到） | 一般 | 查這兩格窗是否被大玻璃遮了一半或貼圖缺格，改回完整的窗【建模者】14.jpg 拉正後看到最北一組和第二組左格確有一條約 0.35 米高的薄百葉，所以縮薄保留，沒有完全刪去 | 1 | 建模者稱已處理 |
+| 彌敦道頂層窗帶 | 玻璃 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) | 每個開間是一條連續的長窗，窗與窗之間只有一段灰磚 | 切成一格格分開的小方窗，間隔平均 | 一般 | 按開間合併成長條窗，內部只留細豎梃 | 1 | 建模者稱已處理 |
+| 金巴利道客房玻璃 | 玻璃 | [2020-03-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_near_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Miraplace_mall_March_2020_SS2_04.jpg) | 深藍到近黑的反光玻璃，黑色窗框分明，逐塊反射天空和鄰樓 | 一片均勻的淺天藍，窗框弱；上段有一團白色光斑，窗格隨之消失 | 一般 | 窗間板調深並加逐塊反射差別，窗框改深色；降低高光強度，避免整片泛白（此面未量色） | 1 | 建模者稱已處理 |
+| 深灰磚牆 | 石材磚瓦 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | 中性深灰，接縫細而不顯眼，磚面有反光漸變和淺淺的逐塊差別 | 偏藍（#2c3235，照片 #3a3c3b），接縫又亮又均勻，近看像白線方格紙；西面起伏 2.4，照片 11.7 | 一般 | 底色轉中性灰並略提亮；接縫亮度減約一半；加逐塊色差、由上而下的反光漸變和簷口下水痕 | 1 | 建模者稱已處理 |
+| 白色外牆板 | 石材磚瓦 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) | 光滑白色飾板，直縫橫縫清楚，成兩列長方板 | 像清水混凝土，有雲狀灰斑，板縫幾乎看不見；亮度 82，照片 96（照片曝光偏高） | 一般 | 去掉雲斑，換成光滑白板加清楚的深灰板縫，逐塊只作微差；水痕只放在窗角和頂部簷口下；不必追到照片的過曝亮度 | 1 | 建模者稱已處理 |
+| 金巴利道白色長帶 | 石材磚瓦 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | 油漆面有細裂紋、起泡、修補和底邊污漬，近看很舊 | 只有均勻的大塊雲斑，太亮（77，照片 65） | 輕微 | 加細裂紋、補灰方塊和底邊滴水痕，減少雲斑 | 1 | 建模者稱已處理 |
+| 轉角頂上的「the mira HONG KONG」 | 標誌構件 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | 玻璃筒頂停在字的下面，「the mira」和「HONG KONG」都完整可讀 | 玻璃筒頂升到字的位置，遮住「e」的下半和「HONG KONG」 | 一般 | 筒頂降低約一層的三分一，或把字上移並稍向外，令兩行字完全露出 | 1 | 建模者稱已處理 |
+| 天台「the mira」字牌 | 標誌構件 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) | 米灰底板配深一級的灰色立體字，在九龍公園也讀得到，下有 HONG KONG | 字和底板幾乎同色，遠看只剩淡影，HONG KONG 看不見；板面起伏 0.6，照片 7.4 | 一般 | 字的正面調成中灰並加深側影，底板略減亮，補板縫和舊字印 | 1 | 建模者稱已處理 |
+| 轉角玻璃筒和不鏽鋼筒 | 金屬 | [2020-03-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_near_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Miraplace_mall_March_2020_SS2_04.jpg) | 橫箍是細的灰色反光金屬；下段不鏽鋼板有直橫分縫，反射街景，板面微微不平 | 橫箍是粗的米白啞光圈，由遠處看成一圈圈白線；鋼筒是柔和的褐色漸變，細紋理 0.8，照片 3.9 | 一般 | 橫箍減細並換不鏽鋼材質；鋼筒加拉絲細紋、逐塊反射偏差和更清楚的板縫 | 1 | 建模者稱已處理 |
+| 櫥窗和海報裏的人像 | 走近看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | COACH 是兩幅接近落地的真人時裝海報，櫥窗內暖光、貨架和貨品密（12.jpg、43.jpg，2022-07） | 兩個沒有五官的平塗人形，海報矮一截；各店假人都是同一個灰白方塊人，貨架稀疏、背景黑 | 一般 | 海報用原創的寫實剪影並拉高到接近門楣；假人換兩三種姿勢和有皺褶的衣服；櫥窗後加暖色貨架貼圖和天花射燈 | 1 | 建模者稱已處理 |
+| mille mele 紅色店面 | 街上看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | 店名白字發光；下面是凹入的店口和櫃枱，右邊紅牆印滿淡色店徽圖案，圓牌內有字 | 字小而不發光；一道灰白玻璃門貼在平紅牆上，牆上是三排小黑點，圓牌空白 | 輕微 | 字放大並自發光；店口凹入並加暖光；小點換成淡色原創圖案；看不清的字留空 | 1 | 建模者稱已處理 |
+| COACH 馬車標誌和 DESCENTE 箭頭標誌 | 街上看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) | DESCENTE 字下有很大的淡金色箭頭，是這幅牆最搶眼的東西；COACH 字上有金色馬車（14.jpg） | 只有字，字下留空 | 輕微 | 若專案規定不畫營辦商標誌，就在說明寫明是刻意留空，並把 DESCENTE 字移到箭頭原來的構圖中心；COACH 字改暖金色（照片是金色，模型偏白） | 1 | 建模者稱已處理 |
+| 金巴利道路面和路邊 | 周邊 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | 店前只有很窄的一級行人路，之後就是柏油車道、黃線和白線 | 一大片灰紅磚鋪地伸到車道的位置，沒有路緣和標線，邊緣漸隱到底色 | 一般 | 磚地縮到店前窄行人路，外加路緣石，其餘改柏油並畫黃線；彌敦道轉角用灰色方磚（14.jpg） | 1 | 建模者稱已處理 |
+| 街上的欄杆、路牌和花槽 | 周邊 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | 轉角有連續的行人欄杆、柱墩、三角警告牌和金巴利道路牌，彌敦道旁有一排灰色花槽 | 街面完全空着 | 輕微 | 用共用道具補欄杆、路牌柱和花槽，按 14.jpg 的位置放；保留原因：欄杆、路牌和花槽屬於街區（彌敦道），由街區那邊做，本模型不放街道道具 | 1 | 保留 |
+| 彌敦道店前和平台花槽 | 綠植 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) | 各店柱前有修剪成錐形的小柏樹盆栽；平台欄杆後是深灰格柵，只零星露出矮灌木（03.jpg） | 店前沒有盆栽；平台是褐色實板，散落的藤葉像浮在欄杆外面 | 一般 | 店前按柱位放三四盆共用錐形小樹；平台板改深灰直條格柵，葉子收到格柵後並成簇 | 1 | 建模者稱已處理 |
+| 東面和背面近地牆身 | 走近看 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_16-20_Kimberley_Road_%E9%A6%99%E6%AA%B3%E5%A4%A7%E5%BB%88_Champagne_Court_August_2022_Px3_02.jpg) | 東端緊貼一座粉紅舊唐樓，地面有連續店舖，鰭片牆旁只見一小段白牆 | 東、南、背面由地面起是幾層高的空白混凝土牆，沒有門、管或鄰樓 | 輕微 | 貼着鄰樓的一段用鄰樓灰體遮住；其餘牆身沒有照片，保持簡單並寫明未核實，只加後門、水管等有依據的東西；保留原因：沒有這幾面的照片，不加虛構的門、管和鄰樓；只保留素牆、板縫和舊化，並寫明未核實 | 1 | 保留 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| HONG KONG | 照片讀得到 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) |
+| DESCENTE | 照片讀得到 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) |
+| COACH | 照片讀得到 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) |
+| NEW YORK | 照片讀得到 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) |
+| DON DON | 照片讀得到 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) |
+| DONKI | 照片讀得到 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) |
+| DON DON DONKI | 照片讀得到 | [2022-04-09](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_Mira_Place_Donki_basement_April_2022_Px3.jpg) |
+| mille mele | 照片讀得到 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) |
+| Tokyo | 照片讀得到 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) |
+| EXPRESS | 待填 | 待填 |
+| CHECK-OUT | 待填 | 待填 |
+| DROP & GO | 待填 | 待填 |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 灰磚北面 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | #3a3c3b | #393a3a | 太平滑：細紋理 1.3，照片 7.6 | — |
+| 鰭片 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | #a8997b | #a4947a | 接近 | — |
+| 帶下鰭片 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) | #443120 | #63543f | 太亮：亮度 37，照片 22（先確認兩邊同是受光面或同是陰影） | — |
+| 灰磚北面 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #383739 | #404345 | 太乾淨：大片深淺起伏 1.4，照片 3.9，缺污漬、水痕或修補的色差；太平滑：細紋理 1.0，照片 6.3 | — |
+| 灰磚西面 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #7b7c78 | #807b77 | 接近 | 照片那一框由上而下漸亮，看來是低角度反光（推斷） |
+| 鰭片 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #948467 | #a19178 | 接近 | — |
+| 白帶 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #a39e8a | #c1bcb0 | 太亮：亮度 76，照片 65（先確認兩邊同是受光面或同是陰影） | kb2208 和 b035 同一條帶接近；這張整體較暗 |
+| 玻璃磚 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #918264 | #bfa981 | 太亮：亮度 70，照片 55（先確認兩邊同是受光面或同是陰影） | 照片裏面透出店內燈光，逐格不同 |
+| 不鏽鋼筒 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #51483f | #4d4840 | 太平滑：細紋理 1.2，照片 3.9 | — |
+| 黑板 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #1c1b20 | #0d0d0f | 接近 | — |
+| 白板 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) | #bebab2 | #cecdc9 | 太乾淨：大片深淺起伏 0.7，照片 3.6，缺污漬、水痕或修補的色差 | 照片曝光偏高，白板接近全白 |
+| G2000 鰭條 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) | #888383 | #857e79 | 太平滑：細紋理 10.9，照片 27.7 | — |
+| 鰭片 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | #d0c7b2 | #b9b19d | 接近 | — |
+| 白帶 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | #cfd0ca | #c0bbaf | 接近 | kb2208 和 b035 同一條帶接近；這張整體較暗 |
+| 下排鰭片 | [2022-08-31](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) | #6e5e48 | #60523a | 接近 | — |
+| 鰭片 | [2020-03-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_near_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Miraplace_mall_March_2020_SS2_04.jpg) | #ad977c | #a6967e | 接近 | — |
+| 白帶 | [2020-03-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_near_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Miraplace_mall_March_2020_SS2_04.jpg) | #b2a593 | #c1bcb1 | 接近 | kb2208 和 b035 同一條帶接近；這張整體較暗 |
+| 灰磚西面 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) | #888282 | #827d77 | 接近 | 照片那一框由上而下漸亮，看來是低角度反光（推斷） |
+| 字牌 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) | #e0dbd6 | #c9c5bf | 大：太乾淨：大片深淺起伏 0.6，照片 7.4，缺污漬、水痕或修補的色差 | 照片板面有舊字印和接縫；板色已對上 |
+| 白板 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) | #f8f1ed | #d0ceca | 太暗：亮度 83，照片 96（先確認兩邊同是受光面或同是陰影） | 照片曝光偏高，白板接近全白 |
+| 窗間玻璃西 | [2023-04-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) | #cdd2da | #b2bec6 | 接近 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
@@ -70,8 +181,8 @@
 ## 現況
 
 - 第一輪獨立複核 3/5（嚴重 2、一般 22、輕微 5），已改，見「差異清單」；第二輪未做。
-- 遠景 10,529 三角面、53 次繪製、40 KB；近景約 11.8 萬三角面，圖片記憶體約 34 MB。
+- 遠景 10,529 三角面、53 次繪製、40 KB；近景約 11.9 萬三角面，圖片記憶體約 35 MB。
 - 自評（1–5）：[2022-08](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_11.jpg) 4、[2022-08](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_August_2022_Px3_10.jpg) 4、[2022-08](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shops_August_2022_Px3_01.jpg) 4、[2022-08](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Mira_Place_mall_August_2022_Px3.jpg) 4、[2020-03](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_near_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_Miraplace_mall_March_2020_SS2_04.jpg) 4、[2023-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%9C%92_Kln_Park_April_2023_Px3_26.jpg) 4、[2020-07](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%87%91%E5%B7%B4%E5%88%A9%E9%81%93_1-23_Kimberley_Road_%E7%BE%8E%E9%BA%97%E8%8F%AF%E5%BB%A3%E5%A0%B4_MiraPlace_July_2020_SS2_09.jpg) 3.5。
-- 用時：第一輪約 60 分鐘、約 90 萬 token；第二次修改約 @MIN 分鐘、約 60 萬 token（連讀圖，估計）。
+- 用時：第一輪約 60 分鐘、約 90 萬 token；第二次修改約 31 分鐘、約 60 萬 token（連讀圖，估計）。
 - 航拍：地政總署的地圖伺服器沒有回應，改看 Esri 衛星圖。
 - 未核實：東面、南面、天井的牆和窗；天台機電的高度；金巴利道 u 41 米以東的店；彌敦道的路面有約半米坡度，地圖是平的，沒有做；2022 年的大堂；天橋的準確位置。

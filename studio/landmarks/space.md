@@ -10,6 +10,16 @@
 
 維護者豁免（2026-12-30，模型版本 3d946b064c192a57ebad）：以上改動沒有做獨立複核，只由製作者對過照片；整座模型也從未做過獨立實景對照。
 
+## 專屬構件與工法
+
+2026-12-30 按現有生成器補記，造型沒有因此改動。沒有 Blender 構件。
+
+| 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
+|---|---|---|---|---|---|---|---|---|---|
+| 偏心蛋形穹頂 | measured | parametric | https://www.openstreetmap.org/way/184731572 | 188 段平面輪廓和 64 層截面放樣，輪廓由地圖取點 | - | landmarks/space/space-museum.js | - | shell | 外形按平面及照片推算，未做測量；未做獨立實景對照 |
+| 穹頂接縫與陶瓷面 | surface | material | https://hk.space.museum/image/homepage_banner/homepage001.jpg | 兩向接縫沿殼面法線偏移，近頂點收細 | - | landmarks/space/space-museum.js | - | ceramic | 接縫間距為視覺近似 |
+| 紅磚台階與入口 | measured | parametric | https://www.discoverhongkong.com/content/dam/dhk/data/poi/media/h/hong-kong-space-museum/hong-kong-space-museum-01.jpg | 台階、平台和斜道都是直線重複構件 | - | landmarks/space/space-museum.js | - | entrance | 斜道尺寸和指示牌排版為視覺近似；圓頂旁的紅磚螺旋梯和水池未做 |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |

@@ -499,6 +499,8 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   // A seed may be a name, as in the other kits; a number that is not one would paint every room black.
   const seedOf=seed=>{const own=ctx.makeHKFinishes(new T.Group(),undefined),q=ctx.HK_PROPS.rooms({hk:own,seed})(new T.MeshStandardMaterial(),"shop"),s={uniforms:{},vertexShader:"#include <common>\n#include <project_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};q.onBeforeCompile(s);return s.uniforms.rSeed.value;};
   assert.equal(seedOf(18),18);assert.ok(Number.isInteger(seedOf("a street"))&&seedOf("a street")!==seedOf("a square"));
+  const paint=wall=>{const s={uniforms:{},vertexShader:"#include <common>\n#include <begin_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};rooms(new T.MeshStandardMaterial(),"shop",{wall}).onBeforeCompile(s);return s.uniforms.rWall.value.toArray().map(n=>+n.toFixed(3)).join();};
+  assert.equal(paint("#ffffff"),"1,1,1");assert.equal(paint([.5,.4,.3]),"0.5,0.4,0.3");
   assert.throws(()=>rooms(new T.MeshStandardMaterial(),"cave"),/home, hotel/);assert.throws(()=>rooms(new T.MeshBasicMaterial()),/MeshStandardMaterial/);
   const map=await atlasContext();await map.HK_LOADER.loadProps(["rooms"],"map");assert.throws(()=>map.HK_PROPS.rooms({}),/close detail only/);
 });

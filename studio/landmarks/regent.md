@@ -27,3 +27,23 @@ WGS84 經度 114.17404406，緯度 22.29343657，登記朝向 -3.667°。沿用�
 本機打包版 Chrome 桌面 1372 × 890 與觸控模擬 390 × 844，檢查街區十一處點選、單體預設、旋轉、縮放回切、2D／3D、深連結和重開。未在低階手機實機測量。驗收命令見[海濱回歸工具](https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/README.md)。
 
 鏡面渲染早於透明材質時，玻璃、噴泉和店名會消失。僅在這批場景延後水面繪製，復測噴泉、餐廳和夜景。 回退時按同一版本一併還原模型註冊、街區接縫、相機和縮圖。線上校驗使用 `npm run pages:check`。
+
+2026-12-30：棕櫚車道由 20 米收窄到 12.6 米（車道約 8 米，衛星圖），磚色調暗；棕櫚和灌木改用共用 `grove`。坡道其餘形狀沿用舊模型，未核實。
+
+維護者豁免（2026-12-30，模型版本 0062a411ce9d304bb14f）：以上改動沒有做獨立複核，只由製作者對過衛星圖；整座模型也從未做過獨立實景對照。
+
+## 專屬構件與工法
+
+2026-12-30 按現有生成器補記，造型沒有因此改動。沒有 Blender 構件。
+
+| 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
+|---|---|---|---|---|---|---|---|---|---|
+| 折角客房窗帶與三層退台 | measured | parametric | https://www.openstreetmap.org/way/100220083 | 窗帶沿地圖折線放樣，13、15、17 層逐級退 | - | landmarks/regent/regent.js | - | ribbon | 層數和層高由地圖分段及外觀估計；未做獨立實景對照 |
+| 棕櫚車道 | measured | parametric | https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer | 車道是等闊的帶，闊度由衛星圖量；樹用共用部件 | - | landmarks/regent/regent.js | - | palms | 闊度 12.6 米、車道約 8 米；坡道其餘形狀沿用舊模型，未核實 |
+| 噴泉車庭 | measured | parametric | https://hongkong.regenthotels.com/wp-content/uploads/sites/266/2025/10/Regent-Hong-Kong-Fact-Sheet-EN-2025-1.pdf#page=2 | 水池和水柱是迴轉體，車庭是紅磚平面 | - | landmarks/regent/regent.js | - | fountain | 水線和燈光按外觀估計 |
+
+## 空間抽查
+
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 棕櫚車道的路面在半途 | -37.7,14,-90 | 0,-1,0 | 11.1 | 11.6 |

@@ -874,5 +874,25 @@
     "minor": 5
    }
   ]
+ },
+ {
+  "piece": "半島酒店（重做）",
+  "id": "peninsula",
+  "kind": "landmark",
+  "date": "2026-12-30",
+  "minutes": null,
+  "tokens": null,
+  "reviews": [
+   {
+    "severe": 3,
+    "moderate": 20,
+    "minor": 4
+   },
+   {
+    "severe": 0,
+    "moderate": 2,
+    "minor": 2
+   }
+  ]
  }
 ]

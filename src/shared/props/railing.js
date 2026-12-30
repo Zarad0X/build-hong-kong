@@ -26,8 +26,8 @@ window.HK_PROPS.railing = window.HK_PROPS.railing || (() => {
     if (o.infill === null) wrong(`say what fills it: ${INFILL.join(", ")}.`); one("infill", o.infill, INFILL); for (const k of ["finish", "topFinish"]) if (!o[k]?.isMaterial && !(k === "topFinish" && o[k] === null)) one(k, o[k], ["paint", "steel"]);
     if (o.posts === null) wrong("posts is the distance between them in metres, or 0 for sheets of glass that stand in a channel."); if (o.posts !== 0) number("posts", o.posts, .3, 4);
     if (o.posts === 0 && !["glass", "solid"].includes(o.infill)) wrong(`only glass or solid panels stand without posts, not "${o.infill}".`);
-    if (o.posts && o.fixings === null) wrong('fixings is what shows where the posts meet the floor and the panels: "none", "plates", "clamps", or ["plates", "clamps"].');
-    const fixings = o.fixings === null ? [] : [o.fixings].flat(); fixings.forEach(f => one("fixings", f, ["none", "plates", "clamps"])); if (fixings.length && !o.posts) wrong("fixings belong to posts."); if (fixings.includes("clamps") && !["glass", "mesh", "solid"].includes(o.infill)) wrong("clamps hold panels: glass, mesh or solid.");
+    if (o.fixings === null) wrong(o.posts ? 'fixings is what shows where the posts meet the floor and the panels: "none", "plates", "clamps", or ["plates", "clamps"].' : 'fixings is what the glass stands in: "channel", or "none" where it goes straight into the floor.');
+    const fixings = [o.fixings].flat(); fixings.forEach(f => one("fixings", f, o.posts ? ["none", "plates", "clamps"] : ["none", "channel"])); if (fixings.includes("clamps") && !["glass", "mesh", "solid"].includes(o.infill)) wrong("clamps hold panels: glass, mesh or solid.");
     if (o.gap === null) { if (o.posts && ["glass", "mesh", "solid"].includes(o.infill)) wrong("gap is the opening between the floor and the panels, 0 where they reach it."); o.gap = .1; }
     one("postShape", o.postShape, ["square", "round", "flat"]); one("topShape", o.topShape, ["round", "square", "flat", "none"]); one("handrailSide", o.handrailSide, [1, -1]);
     if (o.topShape === "none" && o.infill !== "glass" && o.infill !== "solid") wrong("only glass or a solid panel does without a top rail.");
@@ -74,7 +74,7 @@ window.HK_PROPS.railing = window.HK_PROPS.railing || (() => {
       for (const g of p.legs) { const e = q => [q, q].map((v, i) => v.map((x, k) => x + g.side[k] * (i ? w : -w))), [a0, a1] = e(g.a), [b0, b1] = e(g.b), h = p.height, l = h - 2 * w;
         b.face([up(a0, h), up(b0, h), up(b1, h), up(a1, h)], [0, 1, 0], tc); for (const [s, q, r] of [[-1, a0, b0], [1, a1, b1]]) b.face([up(q, l), up(r, l), up(r, h), up(q, h)], g.side.map(v => v * s), tc);
         const sheet = (y0, y1, k) => { for (const s of [-1, 1]) b.face([up(g.a, y0), up(g.b, y0), up(g.b, y1), up(g.a, y1)].map(v => v.map((x, i) => x + g.side[i] * s * .012)), g.side.map(v => v * s), k); };
-        if (p.infill === "solid") sheet(p.gap, l, rgb(p.panel ?? p.colour)); else if (p.infill === "glass") { if (!p.posts) sheet(0, .09, c); } else for (const r of p.rails.slice(0, 1)) sheet(r - .02, r + .02, c); }
+        if (p.infill === "solid") sheet(p.gap, l, rgb(p.panel ?? p.colour)); else if (p.infill === "glass") { if (p.fixings.includes("channel")) sheet(0, .09, c); } else for (const r of p.rails.slice(0, 1)) sheet(r - .02, r + .02, c); }
       if (p.infill !== "solid") p.stands.forEach((q, i) => { const g = q.leg, h = p.under, w_ = Math.max(p.post, .05) / 2, m = [q.at[0], q.floor, q.at[2]]; for (const [d, n] of [[g.dir, g.side], [g.side, g.dir]]) for (const s of [-1, 1]) b.face([[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([x, y]) => [m[0] + d[0] * x * w_, y ? q.at[1] + h : m[1], m[2] + d[2] * x * w_]), n.map(v => v * s), c); }); }
     const T = window.THREE, mesh = new T.Mesh(b.geometry(), new T.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .2 })); mesh.name = "railings"; return [mesh];
   }

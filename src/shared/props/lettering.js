@@ -10,7 +10,7 @@ window.HK_PROPS = window.HK_PROPS || {};
 window.HK_PROPS.lettering = window.HK_PROPS.lettering || (() => {
   const { accepting, pile } = window.HK_PROPS.lib;
   // Estimated where a photograph rarely tells: depth, distance from the wall, colour of the sides.
-  const OPTIONS = { text: null, font: null, weight: 700, italic: false, spacing: 0, vertical: false, at: [0, 0, 0], turn: 0, height: null, width: null,
+  const OPTIONS = { text: null, font: null, weight: 700, italic: false, round: 0, spacing: 0, vertical: false, at: [0, 0, 0], turn: 0, height: null, width: null,
     depth: .05, off: 0, colour: null, side: null, finish: "paint", sideFinish: null, shade: null, light: "none", lightColour: "#fff3dc", board: null };
   const BOARD = { width: null, height: null, depth: .1, colour: null, lit: false, both: false };
   const { all, number, one, colour, point, wrong } = accepting("lettering", OPTIONS), boardOf = accepting("lettering", BOARD);
@@ -27,12 +27,13 @@ window.HK_PROPS.lettering = window.HK_PROPS.lettering || (() => {
       if (t.trim()) { box[0] = Math.min(box[0], px - m.actualBoundingBoxLeft); box[1] = Math.min(box[1], py - m.actualBoundingBoxAscent); box[2] = Math.max(box[2], px + m.actualBoundingBoxRight); box[3] = Math.max(box[3], py + m.actualBoundingBoxDescent); } return m.width; };
     if (o.vertical) signs.forEach((t, i) => { const w = real ? x.measureText(t).width : 150; add(t, -w / 2, i * 200 * (1.06 + o.spacing)); }); else if (o.spacing) { let t = 0; for (const s of signs) t += add(s, t, 0) + 200 * o.spacing; } else add(o.text, 0, 0);
     if (!(box[2] - box[0] > 1 && box[3] - box[1] > 1)) wrong(`${JSON.stringify(o.text)} leaves no ink in ${o.font}.`);
-    return { font: x.font, put, box, aspect: (box[2] - box[0]) / (box[3] - box[1]) };
+    const e = o.round * 100; box[0] -= e; box[1] -= e; box[2] += e; box[3] += e;
+    return { font: x.font, swell: o.round * 200, put, box, aspect: (box[2] - box[0]) / (box[3] - box[1]) };
   }
 
   function plan(given) {
     const o = all(given); if (typeof o.text !== "string" || !o.text.trim()) wrong("text is what the photograph shows, letter for letter."); if (typeof o.font !== "string" || !o.font.trim()) wrong('font is the typeface nearest to the photograph, such as "Georgia,serif".');
-    if (o.height === null) wrong("height is that of the ink, from the lowest edge of the letters to the highest."); number("height", o.height, .015, 20); number("weight", o.weight, 100, 900, ""); number("spacing", o.spacing, -.2, 3, " of the size of the letters"); number("turn", o.turn, -10, 10, ""); point("at", o.at);
+    if (o.height === null) wrong("height is that of the ink, from the lowest edge of the letters to the highest."); number("height", o.height, .015, 20); number("weight", o.weight, 100, 900, ""); number("round", o.round, 0, .15, " of the size of the letters"); number("spacing", o.spacing, -.2, 3, " of the size of the letters"); number("turn", o.turn, -10, 10, ""); point("at", o.at);
     number("depth", o.depth, 0, 1.5); number("off", o.off, 0, .6); if (o.colour === null) wrong("colour is that of the face of the letters."); for (const k of ["colour", "lightColour", "side"]) if (o[k] !== null) colour(k, o[k]); for (const k of ["finish", "sideFinish"]) if (!o[k]?.isMaterial && !(k === "sideFinish" && o[k] === null)) one(k, o[k], ["paint", "steel"]); one("light", o.light, ["none", "face", "halo", "both"]);
     if (o.off && !o.depth) wrong("only letters with a depth stand off from the wall."); if (["halo", "both"].includes(o.light) && !(o.depth + o.off >= .02)) wrong("light behind the letters needs depth and off of 0.02 or more together.");
     if (o.shade !== null) number("shade", o.shade, 0, 1, ""); if (typeof o.vertical !== "boolean" || typeof o.italic !== "boolean") wrong("vertical and italic are true or false.");
@@ -46,7 +47,7 @@ window.HK_PROPS.lettering = window.HK_PROPS.lettering || (() => {
   // The ink in pixels, `high` of them from top to bottom, with a margin of m all round.
   function ink(p, high, m = 2, colour_ = "#fff", paint = null) {
     const wide = Math.max(4, Math.round(high * p.width / p.height)), k = Math.min(1, 4000 / wide), W = Math.round(wide * k), H = Math.max(4, Math.round(high * k)), [c, x] = paint ?? canvas(W + 2 * m, H + 2 * m), [x0, y0, x1, y1] = p.lay.box, [ox, oy] = paint ? paint[2] : [m, m];
-    x.save(); x.setTransform(W / (x1 - x0), 0, 0, H / (y1 - y0), ox - x0 * W / (x1 - x0), oy - y0 * H / (y1 - y0)); x.font = p.lay.font; x.fillStyle = colour_; x.textBaseline = "alphabetic"; x.textAlign = "left"; for (const [t, a, b] of p.lay.put) x.fillText(t, a, b); x.restore();
+    x.save(); x.setTransform(W / (x1 - x0), 0, 0, H / (y1 - y0), ox - x0 * W / (x1 - x0), oy - y0 * H / (y1 - y0)); x.font = p.lay.font; x.fillStyle = colour_; x.textBaseline = "alphabetic"; x.textAlign = "left"; if (p.lay.swell) { x.strokeStyle = colour_; x.lineWidth = p.lay.swell; x.lineJoin = x.lineCap = "round"; } for (const [t, a, b] of p.lay.put) { x.fillText(t, a, b); if (p.lay.swell) x.strokeText(t, a, b); } x.restore();
     return { canvas: c, x, W, H, m };
   }
 

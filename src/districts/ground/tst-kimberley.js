@@ -262,6 +262,34 @@ make(kit){
   street.post(...put(71.1,s),3.1,"d59a1c");
   for(const [u,v] of [[95.2,s-1.6],[110.6,s-1.6]])street.plate(...put(u,v),NOR,{v:2.2,w:.62,h:.62,round:true,draw:(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle="#c5282c";c.beginPath();c.arc(w/2,h/2,w*.49,0,7);c.fill();c.fillStyle="#f1f1ec";c.fillRect(w*.16,h*.42,w*.68,h*.16);}});
   street.name(...put(92.4,s-.5),NOR,["Kimberley Road","金巴利道","62-28","20-16"]);
+  // ---- The corner of Nathan Road (2022-08-31): places cast back from one photograph, checked on the hotel's corner. ----
+  {
+    const GREEN="2c4238",W=(u,v)=>[u*.9762-v*.2169,-u*.2169-v*.9762],toNW=W(-.68,.73),name=(u,v,a,b)=>street.name(...put(u,v),SOU,["Kimberley Road","金巴利道",a,b]);
+    // Galvanised rails between dark green posts, on the island and along the kerb of Nathan Road.
+    const rail=pts=>{pts.slice(1).forEach((q,i)=>{const F=on(...pts[i],...q,false).F;for(const v of [1.05,.62,.2])F.pipe([[0,v,0],[F.L,v,0]],.02,metal(TUBE,{sides:5}));});for(const q of pts){const [x,z]=K(...q);pipe([[x,0,z],[x,1.17,z]],.05,{colour:GREEN,kind:"paint",sides:8,cap:true});}};
+    const along=(s0,s1,d,n)=>range(n+1,i=>{const s=s0+(s1-s0)*i/n,x=13-.0678*s-.9977*d,z=200-.9977*s+.0678*d;return [x*.9762-(z+358.4)*.2169,-(x*.2169+(z+358.4)*.9762)];});
+    rail([[-13.5,11.3],[-12.6,9.9],[-11.7,8.9]]);rail([[-15.7,3.5],[-16.1,2.3],[-16.4,1.1],[-16.6,-.1]]);rail(along(551.4,542.4,-9.6,5));rail(along(515.8,498,-9.6,9));
+    fence([[3.8,-5.7],[-1,-4.8]]);fence([[-8.6,-2.9],[-11.4,-2.6]]);
+    for(const q of [[-13.1,-2.8],[-14.7,-3.3]]){const [x,z]=K(...q);pipe([[x,0,z],[x,1.05,z]],.075,{colour:GREEN,kind:"paint",sides:10,cap:true});}
+    // Faceted grey troughs with a small conifer in each, one after the other along the kerb.
+    for(const [i,q] of along(541,517,-10.05,13).entries()){const g={colour:pick(["8d9091","858889"]),kind:"stone",dirt:.6},dark={...g,colour:"6b6e70"},light={...g,colour:"a9acac"},ways=[[-.9977,-.0678],[.9977,.0678]].map(to=>facing(K(...q),to,1.62));
+      for(const F of ways){F.slab([[.12,0],[1.5,0],[1.62,.42],[0,.42]],0,.27,g);F.slab([[0,.42],[1.62,.42],[1.5,.8],[.12,.8]],0,.27,g);F.slab([[.12,0],[.8,.42],[.8,.42],[0,.42]],.27,.285,dark);F.slab([[.8,.42],[1.62,.42],[1.5,.8],[1.5,.8]],.27,.285,light);F.slope(.12,1.5,.8,0,.8,.27,{colour:"5b4c3c",kind:"stone"});}
+      const [x,z]=K(...q);for(const [v0,v1,r] of [[.8,1.15,.24],[1.05,1.42,.18],[1.32,1.75,.11]])pipe([[x,v0,z],[x,v1,z]],[r,.02],{colour:i%3?"2f4a30":"3a5534",kind:"cloth",sides:7,dirt:.8});}
+    // Signs: danger ahead with the plate for a car and a walker under it, keep left on the island's nose, restricted hours, the road's name twice.
+    const D=facing(K(-12.8,10.9),toNW),post=metal("7f8486",{sides:8,cap:true});D.pipe([[.5,0,0],[.5,3.25,0]],.045,post);{const B=facing(K(-12.8,10.9),toNW.map(v=>-v));B.slab([[.15,2.59],[.85,2.59],[.5,3.2],[.5,3.2]],-.05,-.045,metal("8b8f90"));B.plane(.27,.73,2.2,2.52,-.045,metal("8b8f90"));}
+    D.sign(.14,.86,2.58,3.22,{w:.05,deep:.01,ground:null,draw:(c,w,h)=>{c.clearRect(0,0,w,h);const tri=(k,f)=>{c.fillStyle=f;c.beginPath();c.moveTo(w*.5,h*(.02+k*1.1));c.lineTo(w*(.99-k),h*(.98-k*.55));c.lineTo(w*(.01+k),h*(.98-k*.55));c.fill();};tri(0,"#c2272c");tri(.13,"#f1f0ea");c.fillStyle="#17181a";c.beginPath();c.arc(w*.5,h*.66,h*.15,0,7);c.fill();}});
+    D.sign(.27,.73,2.2,2.52,{w:.05,deep:.01,ground:null,draw:(c,w,h)=>{c.fillStyle="#f1f0ea";c.fillRect(0,0,w,h);c.fillStyle="#17181a";c.beginPath();c.arc(w*.26,h*.22,h*.09,0,7);c.fill();c.fillRect(w*.21,h*.32,w*.1,h*.5);c.fillRect(w*.5,h*.45,w*.38,h*.27);c.fillRect(w*.56,h*.27,w*.26,h*.2);for(const x of [.58,.8]){c.beginPath();c.arc(w*x,h*.74,h*.09,0,7);c.fill();}}});
+    {const disc=(F,v,ru,rv,w,o)=>{const at=k=>[.5+ru*Math.cos(k*PI/6),v+rv*Math.sin(k*PI/6)];for(const k of [0,1,2,3,4,5]){const a=k-3;F.slab([at(6-a),at(a),at(a+1),at(5-a)],w-.004,w,o);}};
+      const [x,z]=K(-15.7,4.3);pipe([[x,0,z],[x,.16,z]],[.26,.2],{colour:"222426",kind:"rubber",sides:14,cap:true});pipe([[x,.1,z],[x,.3,z]],.06,{colour:"222426",kind:"rubber",sides:8});
+      for(const [F,k] of [[facing(K(-15.7,4.3),toNW),1],[facing(K(-15.7,4.3),toNW.map(v=>-v)),0]]){disc(F,.78,.21,.6,.04,{colour:"d99a1e",kind:"paint",dirt:.2});if(k){disc(F,1.12,.17,.17,.05,{colour:"2467ad",kind:"paint"});F.slab([[.44,1.04],[.47,1.01],[.6,1.17],[.57,1.2]],.05,.056,{colour:"f1f0ea",kind:"paint"});F.slab([[.41,.99],[.52,1],[.52,1.03],[.41,1.1]],.05,.056,{colour:"f1f0ea",kind:"paint"});}}}
+    street.post(...put(-8.8,9.9),3.4,"d59a1c");street.plate(...put(-8.8,9.9),face(toNW),{v:2.35,w:.5,h:.95,post:false,draw:(c,w,h)=>{c.fillStyle="#e39a1d";c.fillRect(0,0,w,h*.46);c.fillStyle="#eceae4";c.fillRect(0,h*.46,w,h*.54);c.fillStyle="#1f4f9c";c.beginPath();c.arc(w/2,h*.23,w*.3,0,7);c.fill();c.strokeStyle="#c5282c";c.lineWidth=w*.07;c.stroke();c.beginPath();c.moveTo(w*.3,h*.12);c.lineTo(w*.7,h*.34);c.stroke();letter(c,w,h,["上午 7",.5,.6,.15,"#1d1f22"]);letter(c,w,h,["下午 7",.5,.84,.15,"#1d1f22"]);}});
+    name(-7,7.6,"","");name(-8.3,-3.2,"","");street.post(...put(-10.9,-3.4),3.1,"d59a1c");
+    // Yellow line round the north corner, words for those who cross both branches, giving way to Nathan Road.
+    const bend=[[-13.8,10.3],[-12.8,8.9],[-11.4,7.9],[-9,7],[-4,6.3],[4,6.1]];bend.slice(1).forEach((q,i)=>street.line(...sd(K(...bend[i])),...sd(K(...q)),YELLOW,.12));
+    const say=(u,v,en,zh,to)=>street.mark(...sd(K(u,v)),to,2.6,.95,(x,w,h)=>{x.globalAlpha=.75;letter(x,w,h,[en,.5,.3,.42,"#d6d4cc",{latin:true,weight:700,fit:.9}]);letter(x,w,h,[zh,.5,.74,.42,"#d6d4cc"]);x.globalAlpha=1;});
+    say(-10.6,6.4,"LOOK RIGHT","望右",NOR);say(-11,3.6,"LOOK LEFT","望左",SOU);
+    for(let i=0;i<5;i++)for(const k of [0,.35]){const v=-.9-i*.62;street.line(...sd(K(-17.3+k,v)),...sd(K(-17.3+k,v-.36)),WHITE,.2);}
+  }
   // The fire hydrant by Nathan Road (2022-04-09).
   {const [x,z]=K(5.5,6.9);pipe([[x,0,z],[x,.75,z]],.11,{colour:"b3261f",kind:"paint",sides:12,cap:true});pipe([[x-.2,.5,z],[x+.2,.5,z]],.07,{colour:"b3261f",kind:"paint",sides:10,cap:true});}
 }};

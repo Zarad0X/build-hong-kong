@@ -1,7 +1,7 @@
 // Nathan Road from Middle Road to Cameron Road: what stands in the street, from the measurements in
 // studio/districts/tst.views.json and the photographs listed in studio/districts/tst.md.
 // s runs north from (13, 200), d is positive on the west (odd) side. The buildings are in tst-west, tst-east and tst-north.
-(window.HK_STREET_FRONTS??={}).tst={origin:[13,200],along:[-.0678,-.9977],trade:"beauty",
+(window.HK_STREET_FRONTS??={}).tst={origin:[13,200],along:[-.0678,-.9977],trade:"beauty",early:true,
 cuts:Object.values(window.HK_TST_SIDES).flatMap(side=>side.cuts),
 // The shrubs of the four planters, one beside another, some with bronze leaves (2022-07, 2022-12, 2023-02): [x, y, z, width, height, bronze].
 shrubs:Object.values(window.HK_TST_SIDES).flatMap(side=>side.shrubs??[]).concat([97.3,98.5,99.7,100.8].map((s,i)=>[13+s*-.0678-11.6*.9977,.55,200+s*-.9977+11.6*.0678,1.5,.85+.15*(i%2),0]),[[41,98,0,.6,.56,.95],[139,179,0,.5,.56,1.05],[181,214,-.3,.45,.56,1.2],[216,280,0,.5,.7,1.1],[317,402,-.05,.6,.7,1.15]].flatMap(([a,b,mid,half,y,every])=>{
@@ -87,7 +87,7 @@ make(kit){
     for(const k of [1,-1]){F.pipe([[.5,11.1,0],[.5+k*.45,11.75,0],[.5+k*.85,11.9,0],[.5+k*1.12,11.75,0],[.5+k*1.15,11.55,0]],.028,g);F.pipe([[.5+k*1.15,11.6,0],[.5+k*1.15,11.42,0],[.5+k*1.15,11.3,0]],[.10,.26],g);F.pipe([[.5+k*1.15,11.3,0],[.5+k*1.15,11.05,0]],[.26,.24],{colour:"d9d8cb",kind:"lamp",sides:12});F.pipe([[.5+k*1.15,11.05,0],[.5+k*1.15,10.88,0]],[.24,.09],{colour:"cfcec0",kind:"lamp",sides:12,cap:true});}}
   // Signals (2022-07 to 2026-01): on both kerbs and in the middle, one head for drivers and one across the street for people.
   const signal=(s,d,turn,men)=>{const side=d>2?"odd":d<-2?"even":null;if(side)street.post(side,s,Math.abs(d-kerb(side,s)),3.7,"6a7072");else{const F=facing(s,d,0);F.pipe([[.5,0,0],[.5,3.7,0]],.05,{colour:"6a7072",sides:8,cap:true});}
-    if(turn!==null)street.signal(s,d,turn);for(const t of men)street.signal(s,d,t,{v:2.3,man:true});const F=facing(s,d,men[0]??0);F.box(.42,.58,.95,1.25,.05,.17,{colour:"d8a51c",kind:"paint",skip:"",small:true});};
+    if(turn!==null)street.signal(s,d,turn,{lit:"green"});for(const t of men)street.signal(s,d,t,{v:2.3,man:true,lit:"red"});const F=facing(s,d,men[0]??0);F.box(.42,.58,.95,1.25,.05,.17,{colour:"d8a51c",kind:"paint",skip:"",small:true});};
   signal(113.4,8.7,PI,[-PI/2]);signal(109.7,-1.3,PI,[PI/2]);signal(115.6,-.4,PI,[PI/2]);facing(119.4,-.3,0).pipe([[.5,0,0],[.5,1,0]],.065,{colour:"1d302b",sides:10,cap:true});signal(111,-8.3,null,[PI/2]);signal(136.4,8.2,null,[-PI/2]);signal(136.4,0,0,[-PI/2]);signal(136.4,-8.6,0,[PI/2]);
   signal(284.4,7.9,PI,[-PI/2]);signal(284.9,0,PI,[PI/2]);signal(297.2,-8.6,0,[PI/2]);signal(297,0,0,[-PI/2]);signal(313.6,0,0,[]);signal(314.4,-8.7,0,[]);
 

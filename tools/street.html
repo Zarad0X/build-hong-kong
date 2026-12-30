@@ -60,7 +60,7 @@ window.done=(async()=>{
     const near=spots.some(p=>Math.hypot(p[0]-x,p[2]-z)<(l.breadth??40)/2+70);
     try{
       await HK_LOADER.load(l.id,near?"close":"map");const m=buildHongKongLandmark(l.id,near?"mapExterior":"map");
-      m.position.set(x,0,z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);stood.push(m);m.updateMatrixWorld(true);m.userData.facade?.view?.toLocal.copy(m.matrixWorld).invert();m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
+      m.position.set(x,.38+(m.userData.mapDatum??l.mapDatum??0),z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);stood.push(m);m.updateMatrixWorld(true);m.userData.facade?.view?.toLocal.copy(m.matrixWorld).invert();m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
     }catch(error){failed.push(l.id+": "+error.message);}
     dirty=2;
   }

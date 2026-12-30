@@ -80,14 +80,7 @@
 
 ## 專屬構件與工法
 
-沒有 Blender 構件：圓頂是一條算得出的曲面，其餘都是直身磚牆，程式砌的邊線更準。
-
-| 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
-|---|---|---|---|---|---|---|---|---|---|
-| 蛋形圓頂 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg | 截面表由照片求解，斜格、磚和水痕按圓點座標在著色器裏畫，任何距離都不靠貼圖 | - | landmarks/space/space-museum.js | - | shell | 頂部 18 米以上沒有近照 |
-| 螺旋梯 | measured | parametric | https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg | 兩幅欄板沿同一條路徑拉出，頂線和底線由照片量 | - | landmarks/space/space-museum.js | - | stair | 級數是推算 |
-| 懸空弧牆 | measured | parametric | https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,360.jpg | 弧線取自地政記錄，橫帶的高度由照片量 | - | landmarks/space/space-museum.js | - | entrance | 西段被樹擋住 |
-| 《伏波將軍》 | sculptural | parametric | https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg | 八條腳都是分節的橢圓柱，照照片逐節放 | - | landmarks/space/close/space-crab.js | - | crab | 背面沒有照片 |
+沒有 Blender 構件：圓頂是一條算得出的曲面，其餘都是直身磚牆，程式砌的邊線更準。各件的做法見特徵表。《伏波將軍》是雕像，按製作手冊應在 Blender 造；這裏用程式按 2018 年照片逐節放樣，未符合這一條，日後可改做。
 
 ## 差異清單
 
@@ -99,55 +92,61 @@
 
 草模對照 2026-12-30，12 張照片：和照片並排後改了：圓頂面的朝向；北面弧牆改直一點（中段向西移約 1 米）；三角磚台和台階向東移 1.5 米，台階由五級改為六級；名牌牆向西延長；南面弧牆降低約 0.8 米；銅雕由水池西南角改到南面池邊（25.3, 34.9），高度由 4.5 米改為 2.7 米；連接圓頂的部分移到端柱後面；燈槽在小橋處斷開。
 
+交付版本 3a2343c93e5f5e971092：#1 #2 #3 #5 #6 #7 #8 #9 #10 #12 #13 #16 #17 #20 #21 #22 #23 #24 #25
+
 ### 複核輪次
 
 | 輪次 | 複核者 | 模型版本 | 行人視角 |
 |---|---|---|---|
 | 1 | 獨立複核子代理（Claude Opus 5.6） | 91354947fa16c7b53b27 | 街上 8、近牆 8 |
-| 2 | 待填 | 9a78989be418534161f4 | 街上 8、近牆 8 |
+| 2 | 獨立複核子代理（Claude Opus 5.6） | 9a78989be418534161f4 | 街上 8、近牆 8 |
 
 ### 逐項結論
 
 | 標準 | 結論 | 依據 |
 |---|---|---|
 | 地圖遠看 | 合格 | [2020-10-07](https://image.hkhl.hk/f/1024p0/0x0/100/none/f6e1835480119909b55c90356b0fc454/2023-12/_2020100722365661254.jpg) 高處看，灰白穹頂、粉紅弧形翼樓、獨立高柱、八角形水池和紅色台階的位置與明暗分塊一致。深色地圖上的樣子沒有圖，未看。（沿用第 1 輪） |
-| 街上看 | 待填 | 待填 |
-| 走近看 | 待填 | 待填 |
+| 街上看 | 不合格 | 西端簷下仍看得穿到樹和天空（#3）。其餘沿街各邊已走過：北面兩幅直身海報、橫窗、海報框和告示與 49 的位置大致相同；西面海報架對得上 54；東面和正門沒有新問題；南面西段沒有近照。 |
+| 走近看 | 不合格 | 水面已是水，但磚格約大一倍，遠處發白（#1）。噴水只餘小處。 |
 | 體量與比例 | 合格 | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) 翼樓的斜頂線、伸出的高柱、兩道黑縫夾一道百葉帶、挑空高度和穹頂露出的部分都對得上；57、58 的穹頂輪廓也一致。（沿用第 1 輪） |
-| 金屬 | 待填 | 待填 |
-| 玻璃 | 待填 | 待填 |
-| 石材磚瓦 | 待填 | 待填 |
-| 標誌構件 | 待填 | 待填 |
-| 入口與地面層 | 待填 | 待填 |
-| 室內 | 待填 | 待填 |
-| 綠植 | 待填 | 待填 |
+| 金屬 | 不合格 | 欄杆的套環和雙柱有了，材質仍像灰藍油漆管（#13）。 |
+| 玻璃 | 合格 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) 入口玻璃逐塊有反光，門有框和磨砂花點，看得到裏面；只是比照片略淺（#12，輕微）。 |
+| 石材磚瓦 | 合格 | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) 瓷磚直縫、色差、兩道黑縫和百葉帶都對得上；牆的量色 #ac958c → #948077，同一色相，模型較暗。穹頂白天的顏色接近。餘下 #9、#10 是輕微。 |
+| 標誌構件 | 合格 | [2018-01-09](https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg) 螃蟹雕塑的平板身、分節腳、螺孔和兩隻鉗都認得出；旋轉梯的燈已歸位。餘下 #2、#20 是輕微。 |
+| 入口與地面層 | 合格 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) 淺粉紅級面配窄灰防滑條，平台、導盲磚、門牌、輪椅牌和扶手的位置對得上。 |
+| 室內 | 不合格 | 布局和字已對，但光線灰冷，地毯像棋盤，展板遠比 45 稀疏（#5）。依據仍是 2020 年的照片。 |
+| 綠植 | 不合格 | 草地和灌木已改善；棕櫚樹形不對（#17），榕樹樹幹近看露出截斷的枝端（新差異）。 |
 | 周邊 | 照片不足 | 只有單體圖，街道和鄰樓按規定不算；沒有放在地圖上的圖，邊界和行人路是否接得上未能判斷。穹頂上的恐龍圖案（35、36，2022 年 9 至 10 月）在 2023-01 的 38 拍到的一面看不到，屬臨時裝飾，模型不做是對的。（沿用第 1 輪） |
 
 ### 差異
 
 | 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
 |---|---|---|---|---|---|---|---|---|
-| 水池的水面 | 走近看 | [2018-01-09](https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg) | 黃褐色的水，有波紋和倒影，水下磚格隨水波扭曲，雕塑腳有清楚的長倒影；18、50、52 都一樣 | 灰褐色啞面磚地，磚紋模糊，幾乎沒有倒影和波光，像抽乾的池 | 嚴重 | 水面改為黃褐色：反射（天空、對岸和蛋形圓頂）在著色器裏逐點求交，細波紋令倒影破碎，池底 0.2 米方磚隨波扭曲，只在腳邊由上往下看才清楚；銅雕八條腳有倒影。由高處和地圖看是水色。機位按 10、50、52 解出 | 1 | 建模者稱已處理 |
-| 池中螃蟹雕塑 | 標誌構件 | [2018-01-09](https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg) | 身是平的長方板，蟹腳由圓潤的段節相接，每段有一列圓孔釘；兩隻大鉗橫放在直臂上，鉗口有齒；青銅有直向的黑、綠、灰白舊痕 | 身是幾塊尖角碎片，關節接口呈鋸齒，鉗又短又小，幾乎沒有圓孔；表面是一圈圈模糊的橫向色帶 | 嚴重 | 按 10 解出的機位逐節量，再用 52 核對：平板身、摺起的背甲、八條圓潤段節的腳、直臂上橫放的兩隻鉗、螺孔、斜接縫、直流銅鏽。高度由 2.7 改為約 2.4 米，位置移 0.7 米到（24.75, 34.45） | 1 | 建模者稱已處理 |
-| 西端上層與底層的接口 | 街上看 | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Cultural_Centre_May_2022_Px3_02.jpg) | 上層牆身懸挑在底層之上，底面封實，下面是有燈的通道；39 也見到連續的天花 | 上層牆腳和底層簷板之間有一道空隙，看得穿天空；39 的同角度圖還見到兩個方箱懸在空中 | 嚴重 | 補回樓板底和簷底，順牆腳斜度接到底層牆；屋頂設備不再由下面露出。gaps 沒有縫 | 1 | 建模者稱已處理 |
-| 西端底層牆面 | 街上看 | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Cultural_Centre_May_2022_Px3_02.jpg) | 粉紅瓷磚牆前有一排深色直身海報架，左邊有海報和通往入口的有蓋通道，旁邊有一座灰色小亭 | 整幅純黑長方，沒有分格、反光或內容，由 3 米外看只是黑色一片 | 嚴重 | 換成粉紅瓷磚牆、有天花燈的通道、六個獨立深色海報架、門和壁燈；上面大畫面是原創圖。54 左邊的灰色小亭未能確定屬本館，沒有做 | 1 | 建模者稱已處理 |
-| 大堂的光線、陳設和展廳入口 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_44.jpg) | 暖黃光，曲牆瓷磚有燈的亮點；深藍圓拱左邊是大而發白光的「宇宙展覽廳 Hall of The Cosmos」，門洞在右；周圍有發光展板、圍欄、導盲磚和高窗日光 | 灰冷均勻的光，空地面，啞面磚；字細而暗，在門洞右邊；門洞和上層圓洞都是純黑 | 嚴重 | 按 45 的左右重做：深藍星空拱在圓頂磚牆上，兩個有深度的圓洞，發光白字在入口左邊；暖光、有光澤的瓷磚、地毯色差、導盲磚、展板、圍欄。只有 2020 年照片 | 1 | 建模者稱已處理 |
-| 上層天象廳入口 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_47.jpg) | 圓拱有厚的淺色內框，裏面有「何鴻燊天象廳 STANLEY HO SPACE THEATRE」、櫃台、燈和屏幕；天橋欄板是星雲圖案 | 圓洞裏是純黑，沒有字、櫃台或燈；欄板是深藍星點 | 一般 | 圓拱加厚成淺框，洞後有入口牆、門、弧形櫃台和燈，字按 47；欄板是原創星雲圖 | 1 | 建模者稱已處理 |
-| 詢問處 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_46.jpg) | 灰藍大板牆、金屬底的長牌、灰色弧形櫃台，枱面有屏幕、單張和告示，前面有圍欄柱；門前有地墊和導盲磚，牆上有明喉 | 深海軍藍板、小牌、近白色空櫃台，沒有任何枱面物品；導盲磚只有一條淡虛線 | 一般 | 板牆調淺調灰，金屬底字牌，灰色弧形櫃台、枱面物品、圍欄柱、地墊和導盲磚；揮春是臨時的，不做 | 1 | 建模者稱已處理 |
-| 大堂樓梯 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_48.jpg) | 寬樓梯，每級有光亮金屬邊，玻璃欄板，粗的拋光扶手；旁邊是整面高窗 | 窄梯，灰藍圓管扶手，深灰半透明欄板，周圍是實牆；兩張圖未必完全同一位置 | 一般 | 按 48 的機位重砌：加寬梯級、窄金屬級邊、清玻璃欄板、雙管不鏽鋼扶手、梯台和第二段、高窗窗框 | 1 | 建模者稱已處理 |
-| 粉紅瓷磚的縫和收口 | 石材磚瓦 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | 直身長磚，直縫是均勻的粗黑線，橫縫較幼；旋轉梯上下邊緣各有一列小收口磚 | 直縫忽粗忽幼，大多很淡，零星幾條特別黑；邊緣直接切斷，沒有收口磚 | 一般 | 直縫不勻是共用瓷磚的凹凸選項隨機填縫，本館改為不用；縫一致為黑褐色，橫縫較幼。牆頂底和梯邊有收口磚 | 1 | 建模者稱已處理 |
-| 穹頂的舊痕 | 石材磚瓦 | [2021-07-28](https://www.hkcd.com/userfiles/1627712265.jpg) | 整體是均勻的暖灰白，上半的菱形肋比磚面深，遠看清楚；直向水痕不明顯。38（2023-01）的近處磚面也大致乾淨 | 下半有許多由節點流下的深色直痕，上半的菱形肋反而很淡，頂部有一塊亮斑 | 一般 | 水痕減弱減少，上半的肋加深，頂上不再反白；圓頂在六張照片量色，差別見量色表 | 1 | 建模者稱已處理 |
-| 正門台階和平台 | 入口與地面層 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) | 淺粉紅級面，級邊是窄的灰色防滑條；平台有細磚縫和導盲磚 | 每級有一道粗黑邊，級面和平台是平滑的磚紅色，近看沒有磚縫 | 一般 | 級咀改窄灰防滑條，級面和平台調淺，加大磚縫、色差、污漬和導盲磚；按 19 解出的機位核對 | 1 | 建模者稱已處理 |
-| 入口玻璃牆和門 | 玻璃 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) | 深色玻璃映着天花燈，窗框是光亮金屬；46 見到門的下半有磨砂圖案 | 玻璃近乎全透明，沒有逐塊反光；門扇像幾塊淺灰膠片 | 一般 | 玻璃逐塊偏轉、有天空和對面樓的反光，調深；門扇有框，下半是磨砂圓點膜 | 1 | 建模者稱已處理 |
-| 戶外欄杆 | 金屬 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | 有反光的不鏽鋼管，立柱多為雙管並有接頭，柱腳落在平台和台階上 | 均勻的灰藍啞面單管；前面兩支立柱看來落在台階外側 | 一般 | 改為有反光的不鏽鋼：粗頂管、套環、底座、接頭雙立柱，入口用片狀立柱，柱腳落在級面 | 1 | 建模者稱已處理 |
-| 門牌和館名的字 | 街上看 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) | 「梳士巴利道十號 10 Salisbury Road」是粗身立體字，舊而偏灰，佔去牆端大半闊度，下面有藍色輪椅指示牌；館名英文也是粗體 | 字較小、較幼、純黑而沒有厚度感；英文字形是幾何圓體，沒有輪椅牌 | 一般 | 改較粗黑體、深灰色、有厚度；門牌按 19 量出寬 1.43 米和高度；補輪椅指示牌 | 1 | 建模者稱已處理 |
-| 通道牆上的海報 | 街上看 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_night_January_2023_Px3.jpg) | 一幅大的三段式節目海報，旁邊一幅較窄的時間表，光亮金屬框，牆上有小檢修門 | 一排大小相同、間距相同的深色星球圖，灰藍框，沒有時間表 | 一般 | 西牆改為一大（分三段）一窄（節目表和座位圖樣式），不鏽鋼框，原創內容；北面通道另按 49 解出的機位補三個海報框、告示和售票窗，內容各不同 | 1 | 建模者稱已處理 |
-| 南面底層 | 街上看 | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,363.jpg) | 懸挑下是有柱的深色凹位，隱約有白色欄柵或設備，看得出前後深度 | 近乎純黑的長牆貼近外緣，白色橫條欄柵在 221° 視角看來懸在牆前，下端沒有着地 | 一般 | 按 52 量白色百葉欄（兩幅實門、腳落地）、柱、深色玻璃和實牆；玻璃後只有暗房。西半段沒有近照，保持簡單 | 1 | 建模者稱已處理 |
-| 名牌牆一帶的植物 | 綠植 | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_July_2021_SS2_01.jpg) | 牆前是幾團修剪成圓形的灌木和大片龜背葉，棕櫚是多莖密叢，葉長而下垂，有枯黃 | 牆前是一條同色的葉帶；棕櫚只有幾支粗莖，頂部葉短而硬，像椰樹，全是鮮綠 | 一般 | 灌木改為大小不一的圓球叢，加龜背葉；棕櫚改為九株高低不同，部分黃褐。共用樹種沒有細幹散尾葵，幹仍偏粗 | 1 | 建模者稱已處理 |
-| 草地和射燈 | 綠植 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_33.jpg) | 草地疏落，露出泥色和落葉，灌木高低不一；地上是灰白色小射燈 | 平塗的綠色地面，只有一列平齊綠籬；射燈是放大了的黑色方塊 | 一般 | 草地加枯黃和泥斑；射燈縮小，灰白色，裝在支架上；綠籬高低有變化 | 1 | 建模者稱已處理 |
-| 屋頂天窗和設備 | 體量與比例 | [日期不明](https://media.timeout.com/images/103814230/image.jpg) | 斜面上是參差的淺級形條紋，左邊有一個長方槽口；屋面有清楚的大方格，末端有圓筒形通風口（照片日期不明，較舊） | 條紋像一條條凸起的板，斜面有大片髒斑，沒有槽口；屋面方格很淡，設備是方箱，沒有圓筒 | 輕微 | 斜面磚條改淺改薄，補東腳長方孔，去掉髒斑和誤生的黑線，方格加深。圓筒通風口只見於舊照片，沒有較新航拍可核對，沒有補 | 1 | 建模者稱已處理 |
-| 旋轉梯的燈和梯底 | 標誌構件 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | 梯頂欄牆上有一盞黃色圓球燈連射燈；梯底是平滑彎曲的粉紅底面 | 同一角度看不到燈（其他角度有），梯底只露出很薄的一片 | 輕微 | 燈按 38 移到外側欄板；梯底加厚，補平滑底面 | 1 | 建模者稱已處理 |
-| 池邊噴水 | 走近看 | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,277.jpg) | 細而散開的水線，落水處有碎白水花和漣漪 | 光滑的白色彎管，落點是一塊平的白圓片 | 輕微 | 水線改幼、半透明和斷續，落點有碎水花和小漣漪 | 1 | 建模者稱已處理 |
+| 水池的水面 | 走近看 | [2018-01-09](https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg) | 黃褐色的水，有波紋和倒影，水下磚格隨水波扭曲，雕塑腳有清楚的長倒影；18、50、52 都一樣 | 已有黃褐水色、波紋和倒影，近看像水。但池底磚格約是照片的兩倍大（10 的圓盤前緣，同樣放大後照片直縫約隔 55 像素，模型約 105），縫又粗又黑；38、18、52 的遠處水面發白，38 的照片仍是褐色。量色：52 的水 #6f665a → #8f7f69，亮度 44 對 54、飽和度 8 對 15，框內兩邊都是開揚水面；另一處 #6e5a4e → #595140，偏黃 | 一般 | 池底磚按 10 的圓盤和 33 的噴嘴間距量成約 0.11 米，縫改幼改淡；低角度反射的天空壓暗偏褐，日照和陰影裏的水色拉近，52 和 38 兩處量色都到接近；地圖上的遠景水面同樣壓暗 | 1 | 建模者稱已處理 |
+| 池中螃蟹雕塑 | 標誌構件 | [2018-01-09](https://commons.wikimedia.org/wiki/File:Art_at_Salisbury_Gdn._2.jpg) | 身是平的長方板，蟹腳由圓潤的段節相接，每段有一列圓孔釘；兩隻大鉗橫放在直臂上，鉗口有齒；青銅有直向的黑、綠、灰白舊痕 | 平板身、八條分節的腳、螺孔、橫放的兩隻鉗都有了，認得出是它。餘下：腳的橫段太平直，膝頭像圓球；上淺下深像分兩截上色，舊痕太柔 | 輕微 | 腿的橫段加深下垂，膝部縮小約一成半，銅鏽改為直向不規則的黑綠斑，上下兩截的色差減少 | 1 | 建模者稱已處理 |
+| 西端上層與底層的接口 | 街上看 | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Cultural_Centre_May_2022_Px3_02.jpg) | 上層牆身懸挑在底層之上，底面封實，下面是有燈的通道；39 也見到連續的天花 | 由 54 的距離看已接上，方箱也不再露出。但走到簷下抬頭（266° 離牆 3 米，和我在 (-46.3,1.6,3) 向上看的一張），外牆腳與簷底板之間仍有一道楔形空隙，越向南越闊，看得穿到樹、上層牆的內面和天空；266° 離牆 8 米也見到一條亮線 | 一般 | 簷底板原來只到 x −44.9，外牆在 −45.2；已伸到外牆腳。沿西、北、南三面每 5 米抬頭看過共 25 處，沒有空隙。gaps 只由行人路平望，所以沒有報出 | 1 | 建模者稱已處理 |
+| 西端底層牆面 | 街上看 | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Cultural_Centre_May_2022_Px3_02.jpg) | 粉紅瓷磚牆前有一排深色直身海報架，左邊有海報和通往入口的有蓋通道，旁邊有一座灰色小亭 | 整幅純黑長方，沒有分格、反光或內容，由 3 米外看只是黑色一片 | 嚴重 | 換成粉紅瓷磚牆、有天花燈的通道、六個獨立深色海報架、門和壁燈；上面大畫面是原創圖。54 左邊的灰色小亭未能確定屬本館，沒有做 | 1→2 | 複核者確認已修正 |
+| 大堂的光線、陳設和展廳入口 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_44.jpg) | 暖黃光，曲牆瓷磚有燈的亮點；深藍圓拱左邊是大而發白光的「宇宙展覽廳 Hall of The Cosmos」，門洞在右；周圍有發光展板、圍欄、導盲磚和高窗日光 | 字已在門洞左邊並且是白字，瓷磚有光澤，有導盲磚和圍欄。但整體仍是灰白均勻的光，天花燈不亮；地毯是深淺分明的棋盤格；橋下只見一塊展板和一個黑箱，照片是一整排發光大展板；字沒有發光的感覺 | 一般 | 大堂改暖黃燈光，天花燈有光暈，地面有淡光斑；地毯改為幾乎看不出的色差；橋下兩組發光展板連成一排（原創圖）；高窗改為亮白日光，字加光暈。45 的機位只是大致，模型的橋較低，仍擋住部分展板 | 1 | 建模者稱已處理 |
+| 上層天象廳入口 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_47.jpg) | 圓拱有厚的淺色內框，裏面有「何鴻燊天象廳 STANLEY HO SPACE THEATRE」、櫃台、燈和屏幕；天橋欄板是星雲圖案 | 淺色厚拱框、館名、門、弧形櫃台都有了，字和位置對得上 47。餘下：櫃台後是平塗橙色，沒有左邊的發光屏幕；拱上方瓷磚有一塊灰色異色區，接近天花 | 輕微 | 橙色牆改為暗色層架連小燈和雜物，直身屏幕移入門內看得見的位置；拱上灰色一塊是暖光只算到 9 米高，已補到天窗 | 1 | 建模者稱已處理 |
+| 詢問處 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_46.jpg) | 灰藍大板牆、金屬底的長牌、灰色弧形櫃台，枱面有屏幕、單張和告示，前面有圍欄柱；門前有地墊和導盲磚，牆上有明喉 | 灰藍板牆、金屬底牌、枱面物品、圍欄柱、地墊和導盲磚都有。餘下：櫃台仍近乎白色，照片是灰色；地面的棋盤格太搶眼 | 輕微 | 櫃台改中灰並加直縫，藍牆調回灰藍 | 1 | 建模者稱已處理 |
+| 大堂樓梯 | 室內 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_48.jpg) | 寬樓梯，每級有光亮金屬邊，玻璃欄板，粗的拋光扶手；旁邊是整面高窗 | 梯級、金屬級邊、梯台、第二段和高窗都按 48 做了，布局對得上。餘下：玻璃欄板幾乎看不見，窗框是灰藍細管，照片是深色玻璃配光亮粗框 | 輕微 | 欄板加淡綠玻璃邊，窗框改為較粗的拋光鋼方框，高窗玻璃調深，扶手有明暗反射 | 1 | 建模者稱已處理 |
+| 粉紅瓷磚的縫和收口 | 石材磚瓦 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | 直身長磚，直縫是均勻的粗黑線，橫縫較幼；旋轉梯上下邊緣各有一列小收口磚 | 直縫已均勻而黑，橫縫較幼，55 和 38 都對得上。旋轉梯上下邊緣仍看不到照片裏那列小收口磚 | 輕微 | 旋轉梯四條欄板的上下邊加一列 72 毫米小方磚；上一版這列磚藏在牆內，所以看不見 | 1 | 建模者稱已處理 |
+| 穹頂的舊痕 | 石材磚瓦 | [2021-07-28](https://www.hkcd.com/userfiles/1627712265.jpg) | 整體是均勻的暖灰白，上半的菱形肋比磚面深，遠看清楚；直向水痕不明顯。38（2023-01）的近處磚面也大致乾淨 | 57 的直痕和頂部亮斑已去，上半的肋看得見。白天的量色接近（#8d9194 → #868a8d、#afb0b2 → #a9a8a5、#919395 → #8a9093）。57、58 一類背光照片差得多（亮度 50 對 65、42 對 67），受光不同，不作準；但那幾處模型都偏青藍，照片偏橙，低處深淺起伏 1.3 對 3.5。另外 55 翼樓底下的穹頂有幾團黑色污斑，照片沒有 | 輕微 | 陰影面略向暖灰移，低處加大片色差，沒有再加直痕；翼樓下的黑斑來自自動變暗的粗格，那一段改用均勻的陰影 | 1 | 建模者稱已處理 |
+| 正門台階和平台 | 入口與地面層 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) | 淺粉紅級面，級邊是窄的灰色防滑條；平台有細磚縫和導盲磚 | 每級有一道粗黑邊，級面和平台是平滑的磚紅色，近看沒有磚縫 | 一般 | 級咀改窄灰防滑條，級面和平台調淺，加大磚縫、色差、污漬和導盲磚；按 19 解出的機位核對 | 1→2 | 複核者確認已修正 |
+| 入口玻璃牆和門 | 玻璃 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) | 深色玻璃映着天花燈，窗框是光亮金屬；46 見到門的下半有磨砂圖案 | 玻璃已調深並有逐塊反光，門扇有框和磨砂花點膜。19 裏玻璃仍偏灰而透，看得見米色室內；照片近乎黑色，只見燈點 | 輕微 | 玻璃調深、室內亮度減少，保留天花燈倒影 | 1 | 建模者稱已處理 |
+| 戶外欄杆 | 金屬 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | 有反光的不鏽鋼管，立柱多為雙管並有接頭，柱腳落在平台和台階上 | 多了套環和雙立柱，平台上的柱腳都落在面上（近看確認）。但材質仍像灰藍油漆管，只有一條淡高光；照片是明暗對比強的不鏽鋼。38 最前兩支柱的底座落在最低一級外側的地面，照片裏在級面和側墩上；近看的兩張拍不到這兩個底座，只憑 38 判斷 | 一般 | 改中性暖灰，反射分成暖色地面、深色中段和亮天空，有高光；38 前面兩支柱腳落在側墩和第一級上；大堂樓梯和名牌牆前的欄杆用同一做法 | 1 | 建模者稱已處理 |
+| 門牌和館名的字 | 街上看 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) | 「梳士巴利道十號 10 Salisbury Road」是粗身立體字，舊而偏灰，佔去牆端大半闊度，下面有藍色輪椅指示牌；館名英文也是粗體 | 字較小、較幼、純黑而沒有厚度感；英文字形是幾何圓體，沒有輪椅牌 | 一般 | 改較粗黑體、深灰色、有厚度；門牌按 19 量出寬 1.43 米和高度；補輪椅指示牌 | 1→2 | 複核者確認已修正 |
+| 通道牆上的海報 | 街上看 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_night_January_2023_Px3.jpg) | 一幅大的三段式節目海報，旁邊一幅較窄的時間表，光亮金屬框，牆上有小檢修門 | 一排大小相同、間距相同的深色星球圖，灰藍框，沒有時間表 | 一般 | 西牆改為一大（分三段）一窄（節目表和座位圖樣式），不鏽鋼框，原創內容；北面通道另按 49 解出的機位補三個海報框、告示和售票窗，內容各不同 | 1→2 | 複核者確認已修正 |
+| 南面底層 | 街上看 | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,363.jpg) | 懸挑下是有柱的深色凹位，隱約有白色欄柵或設備，看得出前後深度 | 白色百葉欄有兩幅門並已着地，柱和深度都有，52 的角度對得上。正面看，玻璃一段清楚看見明亮大堂，旁邊西段突然變成不透明黑玻璃，窗格相同而明暗斷開。西段沒有近照，未能核對 | 輕微 | 東段加一層由外望入的深色玻璃，和西段連成一致的深色，沒有加陳設 | 1 | 建模者稱已處理 |
+| 名牌牆一帶的植物 | 綠植 | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_July_2021_SS2_01.jpg) | 牆前是幾團修剪成圓形的灌木和大片龜背葉，棕櫚是多莖密叢，葉長而下垂，有枯黃 | 圓球灌木和龜背葉對了。棕櫚仍是幾支粗而光滑的灰白幹，葉短硬，全是鮮綠；55、49 的照片是由地面起的多莖密叢，葉長下垂，有枯黃 | 一般 | 棕櫚改為自己做的多枝幼莖密叢：24 枝有節的幼莖，葉長而下垂、部分枯黃，低層有幼株；灌木球略為不規則 | 1 | 建模者稱已處理 |
+| 草地和射燈 | 綠植 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_33.jpg) | 草地疏落，露出泥色和落葉，灌木高低不一；地上是灰白色小射燈 | 平塗的綠色地面，只有一列平齊綠籬；射燈是放大了的黑色方塊 | 一般 | 草地加枯黃和泥斑；射燈縮小，灰白色，裝在支架上；綠籬高低有變化 | 1→2 | 複核者確認已修正 |
+| 屋頂天窗和設備 | 體量與比例 | [2020-10-07](https://image.hkhl.hk/f/1024p0/0x0/100/none/f6e1835480119909b55c90356b0fc454/2023-12/_2020100722365661254.jpg) | 斜面上是參差的淺級形條紋，左邊有一個長方槽口；屋面有清楚的大方格，末端有圓筒形通風口（照片日期不明，較舊） | 條紋像一條條凸起的板，斜面有大片髒斑，沒有槽口；屋面方格很淡，設備是方箱，沒有圓筒 | 輕微 | 斜面磚條改淺改薄，補東腳長方孔，去掉髒斑和誤生的黑線，方格加深。複核者引用的是一張沒有日期的舊照片；製作者改用 2020-10-07 的照片再核對：長短條紋和屋面大方格都在，末端設備包着白布，看不出圓筒，所以沒有補圓筒通風口 | 1 | 建模者稱已處理 |
+| 旋轉梯的燈和梯底 | 標誌構件 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | 梯頂欄牆上有一盞黃色圓球燈連射燈；梯底是平滑彎曲的粉紅底面 | 燈的位置對了，但燈座是一疊大黑箱。梯底只露出一小塊尖角，照片是由上層一直彎到下層的寬闊平滑底面 | 輕微 | 燈座改為細柱連兩盞小射燈；梯底批盪面原來法線反轉，所以大半看不見，已補成一整幅平滑曲面 | 1 | 建模者稱已處理 |
+| 池邊噴水 | 走近看 | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,277.jpg) | 細而散開的水線，落水處有碎白水花和漣漪 | 50 的角度已很接近。近看小池，水線斷成短節，水花是硬邊白色星形，噴嘴是有稜角的大白球 | 輕微 | 水線改為大致連續，水花柔邊半透明，噴嘴縮小並做圓 | 1 | 建模者稱已處理 |
+| 草地旁大榕樹的樹幹 | 綠植 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_33.jpg) | 樹幹由許多幼細氣根黏合而成，粗細不一，向上自然散入樹冠 | 樹幹像一束直木條，頂部伸出幾支截斷的短枝，沒有接到樹冠，看得見平切的枝端 | 一般 | 樹幹改為約 120 條粗細不一、扭轉的氣根，向上漸細伸入樹冠；另有垂地和懸空的幼根。位置和 32、53 仍有約 4 米出入，未能核實 | 2 | 建模者稱已處理 |
+| 翼樓中間的百葉帶 | 石材磚瓦 | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) | 細密而均勻的直向百葉，深淺一致 | 直線粗幼不一，零星有抖動的黑線，走近南面看尤其明顯 | 輕微 | 停用隨機填縫，改成和磚牆同一格距的等距直條 | 2 | 建模者稱已處理 |
+| 館名牆上的標誌 | 街上看 | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_July_2021_SS2_01.jpg) | 館名下方有一個紅色圓形標誌連小字，2021 和 2025 年（55）都見到 | 館名下方是空牆 | 輕微 | 加一個紅色圓牌，直徑約 0.38 米，由 32 和 55 估計；圖案和小字看不清，留空 | 2 | 建模者稱已處理 |
+| 北面綠籬底部 | 綠植 | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,274.jpg) | 綠籬貼着地面，下面沒有外露物件 | 單體圖上綠籬底下露出一個黑色半圓，位置在棕櫚叢下方 | 輕微 | 黑色半圓是灌木內層的球伸到地下，已改為半球；下垂的棕櫚葉也收到地面以上 | 2 | 建模者稱已處理 |
 
 ### 招牌和文字
 
@@ -159,33 +158,33 @@
 | 10 Salisbury Road | 照片讀得到 | [2020-10-28](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_October_2020_SS2_35.jpg) |
 | 詢問處 Information Counter | 照片讀得到 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_46.jpg) |
 | 宇宙展覽廳 | 照片讀得到 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_44.jpg) |
-| Hall of | 待填 | 待填 |
-| The Cosmos | 待填 | 待填 |
-| 何鴻燊天象廳 | 待填 | 待填 |
-| STANLEY HO SPACE THEATRE | 待填 | 待填 |
+| Hall of | 照片讀得到 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_44.jpg) |
+| The Cosmos | 照片讀得到 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_44.jpg) |
+| 何鴻燊天象廳 | 照片讀得到 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_47.jpg) |
+| STANLEY HO SPACE THEATRE | 照片讀得到 | [2020-01-15](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_HKSM_%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8_Hong_Kong_Space_Museum_January_2020_SS2_47.jpg) |
 
 ### 量色
 
 | 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
 |---|---|---|---|---|---|
-| dome | [2022-06-17](https://dw-media.dotdotnews.com/dams/product/image/202206/17/62abe57be4b0262b809aedd9.jpg) | #74767b | #999ea1 | 太亮：亮度 65，照片 50（先確認兩邊同是受光面或同是陰影） | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
-| domelow | [2022-06-17](https://dw-media.dotdotnews.com/dams/product/image/202206/17/62abe57be4b0262b809aedd9.jpg) | #7b706b | #858b8e | 色相偏青藍，照片偏橙；太乾淨：大片深淺起伏 1.3，照片 3.5，缺污漬、水痕或修補的色差 | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
+| dome | [2022-06-17](https://dw-media.dotdotnews.com/dams/product/image/202206/17/62abe57be4b0262b809aedd9.jpg) | #74767b | #979d9e | 太亮：亮度 64，照片 50（先確認兩邊同是受光面或同是陰影） | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
+| domelow | [2022-06-17](https://dw-media.dotdotnews.com/dams/product/image/202206/17/62abe57be4b0262b809aedd9.jpg) | #7b706b | #858a8b | 色相偏青藍，照片偏橙；太乾淨：大片深淺起伏 1.2，照片 3.5，缺污漬、水痕或修補的色差 | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
 | pillar | [2022-06-17](https://dw-media.dotdotnews.com/dams/product/image/202206/17/62abe57be4b0262b809aedd9.jpg) | #8d878a | #8f7c74 | 太鮮豔：飽和度 9，照片 3；色相偏橙紅，照片偏粉紅 | — |
-| dome | [2021-07-28](https://www.hkcd.com/userfiles/1627712265.jpg) | #7d7673 | #9a9fa2 | 色相偏青藍，照片偏橙；太亮：亮度 65，照片 50（先確認兩邊同是受光面或同是陰影） | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
-| high | [2021-07-28](https://www.hkcd.com/userfiles/1627712265.jpg) | #a09d9a | #a7acaf | 接近 | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
-| dome | [2023-11-23](https://commons.wikimedia.org/wiki/File:Hong_Kong_Space_Museum_23-11-2023%281%29.jpg) | #626364 | #9fa4a7 | 大：太亮：亮度 67，照片 42（先確認兩邊同是受光面或同是陰影） | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
-| wall | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) | #ac958c | #948077 | 接近 | — |
-| name | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) | #8f7762 | #87746c | 太灰：飽和度 9，照片 16；太乾淨：大片深淺起伏 3.4，照片 7.3，缺污漬、水痕或修補的色差 | — |
-| dome | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) | #8d9194 | #868a8d | 接近 | — |
-| roof | [日期不明](https://media.timeout.com/images/103814230/image.jpg) | #fce2c9 | #dbcbbe | 太灰：飽和度 9，照片 17 | — |
+| dome | [2021-07-28](https://www.hkcd.com/userfiles/1627712265.jpg) | #7d7673 | #999fa0 | 色相偏青藍，照片偏橙；太亮：亮度 65，照片 50（先確認兩邊同是受光面或同是陰影） | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
+| high | [2021-07-28](https://www.hkcd.com/userfiles/1627712265.jpg) | #a09d9a | #a6acae | 接近 | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
+| dome | [2023-11-23](https://commons.wikimedia.org/wiki/File:Hong_Kong_Space_Museum_23-11-2023%281%29.jpg) | #626364 | #9fa4a6 | 大：太亮：亮度 67，照片 42（先確認兩邊同是受光面或同是陰影） | 照片是陰天或傍晚背光，圓頂整體較暗；對照的是上下和左右的相對深淺，不是絕對亮度 |
+| wall | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) | #ac958c | #948076 | 接近 | — |
+| name | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) | #8f7762 | #86736b | 太灰：飽和度 9，照片 16；太乾淨：大片深淺起伏 3.4，照片 7.3，缺污漬、水痕或修補的色差 | — |
+| dome | [2025-12-08](https://cdn-ak.f.st-hatena.com/images/fotolife/h/hirai-sapporo/20251211/20251211213104.jpg) | #8d9194 | #858989 | 接近 | — |
+| roof | [日期不明](https://media.timeout.com/images/103814230/image.jpg) | #fce2c9 | #dbccbf | 太灰：飽和度 9，照片 17 | — |
 | lawn | [日期不明](https://media.timeout.com/images/103814230/image.jpg) | #374f15 | #32441f | 太灰：飽和度 24，照片 36 | — |
-| dome | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,363.jpg) | #afb0b2 | #a9a8a5 | 接近 | — |
-| water | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,363.jpg) | #6f665a | #8f7f69 | 太鮮豔：飽和度 15，照片 8；太亮：亮度 54，照片 44（先確認兩邊同是受光面或同是陰影） | — |
-| dome | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #919395 | #8a9093 | 接近 | — |
-| stair | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #7b6c66 | #978680 | 太亮：亮度 57，照片 46（先確認兩邊同是受光面或同是陰影） | — |
-| bridge | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #8b786e | #84726a | 接近 | — |
+| dome | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,363.jpg) | #afb0b2 | #a8a7a3 | 接近 | — |
+| water | [2017-11-25](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,363.jpg) | #6f665a | #837562 | 接近 | — |
+| dome | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #919395 | #8b8f90 | 接近 | — |
+| stair | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #7b6c66 | #978781 | 太亮：亮度 57，照片 46（先確認兩邊同是受光面或同是陰影） | — |
+| bridge | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #8b786e | #897268 | 接近 | — |
 | rim | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #9a867e | #a18273 | 大：太鮮豔：飽和度 16，照片 10；太乾淨：大片深淺起伏 3.9，照片 13.2，缺污漬、水痕或修補的色差 | 照片裏磚面濕了一半，深淺不一；色相和明暗接近 |
-| water | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #6e5a4e | #595140 | 色相偏黃，照片偏橙 | — |
+| water | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg) | #6e5a4e | #605647 | 接近 | — |
 
 ## 空間抽查
 

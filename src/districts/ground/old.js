@@ -64,10 +64,10 @@ return {rnd,pick,grow,draw,rubble};
 // air between them. Never a shrub drawn large: its leaves would stretch and its dark core stand in the crown as a plane.
 const TUFT=[3.2,1.3];
 window.HK_STREET_OLD.TUFT=TUFT;
-window.HK_STREET_OLD.tuft=(grow,seed)=>{
+window.HK_STREET_OLD.tuft=(grow,seed,tint=[1,1,1])=>{
   const {Vector3}=window.THREE;let s=seed*7919+13;const rnd=()=>{s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0;const v=Math.imul(s^s>>>13,3266489917);return ((v^v>>>16)>>>0)/4294967296;},free=()=>{const a=rnd()*Math.PI*2;return [Math.cos(a),Math.sin(a)];};
   for(let i=0;i<9;i++){const a=i*2.4+seed,q=i?.45+.5*rnd():.1,c=[Math.cos(a)*q*TUFT[0]/2,TUFT[1]*(i?.3+.4*rnd():.72),Math.sin(a)*q*TUFT[0]/2];
     for(let k=0;k<5;k++){const [x,z]=free(),l=.15+.45*rnd(),up=(rnd()-.4)*.45,p=new Vector3(c[0]+x*l,Math.max(.12,c[1]+up),c[2]+z*l),k0=.42+.5*p.y/TUFT[1];
-      grow.clip(p,new Vector3(x*.5,.75+up,z*.5).normalize(),.8,[.5,.53,.37].map(v=>v*k0*(.8+.4*rnd())),rnd);}}
+      grow.clip(p,new Vector3(x*.5,.75+up,z*.5).normalize(),.8,[.5,.53,.37].map((v,j)=>v*tint[j]*k0*(.8+.4*rnd())),rnd);}}
 };
 })();

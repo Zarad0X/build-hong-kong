@@ -105,3 +105,29 @@ test("railings stand on the floor, close at their ends and stay light",async()=>
   // On stairs each post stands on a tread of its own, not on the slope between them.
   const p=P.railing.plan(RUNS[9]);for(const q of p.stands.filter(q=>q.leg.n&&!q.corner)){const k=q.floor/(1.5/9);assert(Math.abs(k-Math.round(k))<1e-6&&q.floor<=q.at[1]+1e-6&&q.at[1]-q.floor<1.5/9,`a post at ${q.at} on ${q.floor}`);}
 });
+
+// ---- lettering
+const LINE={text:"STAR HOUSE",font:"Georgia,serif",height:.5,colour:"#efece2",depth:.08};
+const LINES=[LINE,{...LINE,off:.05,light:"halo"},{...LINE,finish:"steel",off:.03,side:"#4d4741"},{...LINE,text:"大藥房",vertical:true,height:1.8,light:"face",board:{width:.8,height:2.2,depth:.2,colour:"#b3242c",both:true}},{...LINE,depth:0,board:{width:8,height:.8,colour:"#1f5fae",lit:true}}];
+test("lettering refuses what no sign says",async()=>{
+  const {plan}=(await context(["lettering"])).HK_PROPS.lettering,bad=[[{text:""},/letter for letter/],[{font:null},/typeface nearest/],[{height:null},/that of the ink/],[{height:30},/height is 0.015 to 20/],[{colour:null},/face of the letters/],[{depth:-1},/depth is/],[{depth:0,off:.1},/stand off from the wall/],[{depth:.01,light:"halo"},/light behind the letters/],[{light:"neon"},/light is/],[{board:{width:1,height:1,colour:"#ffffff"}},/board.width is/],[{board:{width:9,height:.2,colour:"#ffffff"}},/board.height is/],[{size:2},/no option "size"/],[{vertical:1},/true or false/]];
+  for(const [o,why] of bad)assert.throws(()=>plan({...LINE,...o}),why,JSON.stringify(o));
+});
+
+test("letters are cut the right way round, sound and light",async()=>{
+  const ctx=await context(["lettering"]),P=ctx.HK_PROPS,T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),area=l=>l.reduce((s,p,i)=>{const q=l[(i+1)%l.length];return s+p[0]*q[1]-q[0]*p[1];},0)/2;
+  // A ring of 20 by 20 with a hole of 8 by 8 and a dot apart from it: three loops, the hole running the other way, sizes to half a pixel.
+  const w=40,h=30,a=new Uint8Array(w*h),fill=(x0,x1,y0,y1,v)=>{for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)a[y*w+x]=v;};fill(4,24,4,24,255);fill(10,18,10,18,0);fill(30,34,5,9,255);
+  const loops=P.lettering.trace(a,w,h).map(area).sort((p,q)=>p-q);assert.equal(loops.length,3);for(const [got,want] of loops.map((v,i)=>[Math.abs(v),[400,16,64][i]]))assert(Math.abs(got-want)<1,`${got} for ${want}`);assert(Math.sign(loops[0])===Math.sign(loops[1])&&Math.sign(loops[2])!==Math.sign(loops[0]),"a hole runs the other way");
+  for(const o of LINES){
+    const set=P.lettering({hk}),name=JSON.stringify(o),p=set(o),m=set.finish(),solid=m.filter(x=>x.name!=="lettering_shade"),n=count(m);sound(m,name);assert(m.length<=4&&n<=900*[...o.text].length+20,`${name}: ${n} triangles in ${m.length} draws`);
+    const f=fighting(T,solid);assert.equal(f.length,0,`${name}: ${JSON.stringify(f.slice(0,3))}`);
+    // Every piece reaches the surface it is fixed to, by its back or by a pin; the ink has the size that was asked for.
+    const back=o.board?.depth??(o.board?.1:0),air=floating(T,solid,{reach:.009,grounded:g=>g.lo[2]<=back+.01||g.hi[2]>=-.02&&o.board?.both});assert.equal(air.length,0,`${name}: hanging in the air: ${JSON.stringify(air.slice(0,2))}`);
+    const box=new T.Box3();for(const t of triangles(T,solid))if(t.p.every(v=>Math.abs(v[2]-p.face)<1e-4))for(const v of t.p)box.expandByPoint(new T.Vector3(...v));assert(Math.abs(box.max.y-box.min.y-o.height)<o.height*.06,`${name}: ink ${box.max.y-box.min.y} high`);
+    const map=P.lettering({hk},"map");map(o);const flat=map.finish();assert(flat.length===1&&count(flat)<=4,"the map draws a picture");
+  }
+  // A gap towards the end of the line stays on the right of whoever reads it, on a wall that looks to +X as on one that looks to +Z.
+  const set=P.lettering({hk}),gap=turn=>{set({...LINE,text:"AAA A",turn});const [m]=set.finish(),v=triangles(T,[m]).flatMap(t=>t.p.map(q=>turn?-q[2]:q[0])),W=Math.max(...v),bins=[.1,.3,.5,.7,.9].map(k=>v.some(x=>Math.abs(x-(-W+2*W*k))<W*.17));return bins.join();};
+  assert.equal(gap(0),"true,true,true,false,true");assert.equal(gap(Math.PI/2),"true,true,true,false,true");
+});

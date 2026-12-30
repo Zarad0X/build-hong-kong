@@ -33,6 +33,7 @@
 | `escalator.js`、`escalator-parts.js` | `HK_PROPS.escalator({hk,rise,angle,step,flights,gap,directions,balustrade,light,…})`：扶手電梯，原點在下層梳齒正中，+X 向上；長度由升高和角度得出，不合理的數值會報錯。要同時列出 `street`；尺寸出處和估計部分寫在檔案開頭 | 遠景層只有 `HK_PROPS.escalator.plan({rise,…})`：長度、上層樓板由哪裏開始、淨空和樓板開口；模型在近景層 |
 | `shopfront.js`、`shopfront-rooms.js` | `HK_PROPS.shopfront({hk,seed}, detail)`：店面連玻璃後面的房間、貨物和燈；見下文 | 遠景層是每間店幾塊面；房間在近景層 |
 | `railing.js`、`railing-parts.js` | `HK_PROPS.railing({hk,seed}, detail)`：欄杆、欄板和扶手，平路、轉角、弧、斜路和樓梯；見下文 | 遠景層是扶手和柱；細節在近景層 |
+| `lettering.js`、`lettering-cut.js` | `HK_PROPS.lettering({hk,seed}, detail)`：牆上、簷口和招牌板上的字，有厚度、離牆和燈；見下文 | 遠景層是一張貼圖；立體字在近景層 |
 | `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
@@ -43,7 +44,7 @@
 | `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪，另有港澳線高速船 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
-新地標的扶手電梯、店面和欄杆一律用這裏的部件，不要自己畫；只有那間店才有的東西（櫃枱、花籃、海報）另外做，放進店裏。
+新地標的扶手電梯、店面、欄杆和招牌字一律用這裏的部件，不要自己畫；只有那間店才有的東西（櫃枱、花籃、海報）另外做，放進店裏。
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
 
@@ -253,6 +254,21 @@ rail.finish(group);
 - `ends`：`post`、`down`（圓管彎下來落地）、`wall`（接牆，不落柱），兩端不同寫成一對；`closed` 是首尾相接。
 
 石瓶欄杆和花款鐵欄（圓環、尖矛）每處不同，仍由地標自己做；路邊的行人護欄用 `roadside`。
+
+### `lettering({hk, seed}, detail)`
+
+照字體的輪廓切出來的立體字，近看邊緣不起格。同一組的字不論多少行，近景最多 4 次繪製，遠景 1 次。`props` 要同時列出 `"street"`。
+
+```js
+const letters = HK_PROPS.lettering({ hk }, detail);
+letters({ text: "STAR HOUSE", font: "Arial,sans-serif", weight: 700, at: [0, 4.6, .02], height: .36, width: 2.4, depth: .06, off: .03, colour: "#efece2", side: "#4d4741" });
+letters.finish(group);
+```
+
+- 必填 `text`、`font`、`height`、`colour`。`at` 是字的正中、貼着的那個面上；`height`、`width` 是筆畫本身的高和闊，照片上量到多少就寫多少。`width` 和字體本身的闊度相差太遠會報錯，即是字體或字距不對。
+- `depth` 是字的厚度（0 是漆上去的平面字），`off` 是離牆多少，自動加釘。`light`：`"face"` 字面發光、`"halo"` 光打在牆上、`"both"`。`finish: "steel"` 是反映街道的金屬。另有 `spacing`、`italic`、`vertical`（直排）、`turn`。
+- `board: { width, height, depth, colour, lit, both }` 是字後面的招牌板或燈箱；`both` 兩面都有字，兩面都讀得通。
+- 商標圖形不是字，照照片另外做。
 
 ### `cladding({hk, across, roofs, seed})`
 

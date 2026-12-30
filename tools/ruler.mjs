@@ -120,6 +120,12 @@ export function walls(official,ours,{datum,least=60,reach=3}){
   }).sort((a,b)=>b.area-a.area);
 }
 
+// Where the official walls end below, on each of the four sides: the ground there, counted from the same y 0.
+export function feet(list){
+  const side=[0,1,2,3].map(k=>list.filter(w=>Math.round(w.facing/90)%4===k&&w.y0<8).map(w=>w.y0)).filter(a=>a.length).map(a=>Math.min(...a));
+  return {low:Math.min(...side),high:Math.max(...side)};
+}
+
 async function ours(id){
   const {atlasContext}=await import("./sandbox.mjs"),ctx=await atlasContext();await ctx.HK_LOADER.load(id,"close");
   const T=ctx.THREE,model=ctx.buildHongKongLandmark(id),out=[],v=new T.Vector3(),m=new T.Matrix4(),one=new T.Matrix4();model.updateMatrixWorld(true);
@@ -140,7 +146,7 @@ async function piecesNear(middle,heading,reach,note){
   const names=new Set([[0,0],[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,y])=>sheet([middle[0]+x*reach,middle[1]+y*reach]))),out=[];
   for(const name of names){
     const folder=path.join(dir,name),keep=async(as,make)=>{const f=path.join(folder,path.basename(as));try{return await readFile(f);}catch{const b=await make();await mkdir(folder,{recursive:true});await writeFile(f,b);return b;}};
-    const url=link.replace(/3d-zip\/[A-Z0-9]+\/[0-9A-Z-]+\.zip/,`3d-zip/GLTF/${name}.zip`),ask=async(headers,method="GET")=>{const r=await fetch(url,{method,headers:{"user-agent":"build-hong-kong-tools",...headers},signal:AbortSignal.timeout(60000)});if(!r.ok)throw new Error(`Sheet ${name}: the server answered ${r.status}.`);return r;};
+    const url=link.replace(/3d-zip\/[A-Z0-9]+\/[0-9A-Z-]+\.zip/,`3d-zip/GLTF/${name}.zip`),ask=async(headers,method="GET")=>{const go=()=>fetch(url,{method,headers:{"user-agent":"build-hong-kong-tools",...headers},signal:AbortSignal.timeout(60000)}),r=await go().catch(()=>new Promise(d=>setTimeout(d,3000)).then(go)).catch(e=>{throw new Error(`Sheet ${name}: no connection to the server (${e.cause?.code??e.message}).`);});if(!r.ok)throw new Error(`Sheet ${name}: the server answered ${r.status}.`);return r;};
     let zip;const open=async()=>zip??=await openZip(+(await ask({},"HEAD")).headers.get("content-length"),async(a,b)=>{const r=await ask({range:`bytes=${a}-${b}`});if(r.status!==206)throw new Error(`Sheet ${name}: the server sent the whole file instead of a part, so it was refused.`);const d=Buffer.from(await r.arrayBuffer());note.bytes+=d.length;return d;});
     const list=JSON.parse(await keep("list.json",async()=>Buffer.from(JSON.stringify((await open()).names.filter(n=>/\.(gltf|bin)$/.test(n))))));
     const near=list.filter(g=>{const at=/^BUILDING/.test(g)&&g.endsWith(".gltf")&&path.basename(g).match(/^[A-Z]+(\d{5})(\d{5})/);return at&&Math.hypot(800000+ +at[1]-middle[0],800000+ +at[2]-middle[1])<=reach;});
@@ -165,8 +171,10 @@ async function main(args){
   console.log(`${id}: ${pieces.length} official pieces (${pieces.map(p=>p.name).join(", ")}), ${(note.bytes/1e6).toFixed(1)} MB read.`);
   console.log(`y 0 taken as ${datum.toFixed(1)} mPD${at<0?", where most of the roof agrees; give --datum if a record says otherwise":""}.\n\nRoofs and terraces   area m²   at x, z        official   model   difference`);
   for(const l of levels(O,M,{datum}).slice(0,14))console.log(`                     ${l.area.toFixed(0).padStart(7)}   ${`${l.x.toFixed(0)}, ${l.z.toFixed(0)}`.padEnd(12)} ${m(l.official).padStart(8)} ${m(l.ours).padStart(8)}   ${Number.isNaN(l.ours)?"":plus(l.ours-l.official)}${Math.abs(l.ours-l.official)>.5?"  <":""}`);
+  const W=walls(theirs,mine,{datum}),foot=feet(W);
+  console.log(`\nThe official walls go down to ${foot.low.toFixed(1)}${foot.high-foot.low>.3?` on one side and ${foot.high.toFixed(1)} on another`:""}; the model's pavement is at 0.${Math.min(Math.abs(foot.low),Math.abs(foot.high))>1&&foot.low*foot.high>0?"  < No side meets the pavement: the y 0 taken, or the model's height as a whole, is wrong. Compare heights again with --datum.":""}`);
   console.log(`\nWalls   area m²   facing   at x, z        heights        model lies`);
-  for(const w of walls(theirs,mine,{datum}).slice(0,16))console.log(`        ${w.area.toFixed(0).padStart(7)}   ${((w.facing+place.heading+360)%360).toFixed(0).padStart(4)}°   ${`${w.x.toFixed(0)}, ${w.z.toFixed(0)}`.padEnd(12)} ${`${w.y0.toFixed(1)} to ${w.y1.toFixed(1)}`.padEnd(14)} ${Number.isNaN(w.off)?"no wall within 3 m  <":`${Math.abs(w.off).toFixed(1)} m ${w.off>=0?"further out":"further in"}${Math.abs(w.off)>.5?"  <":""}`}`);
+  for(const w of W.slice(0,16))console.log(`        ${w.area.toFixed(0).padStart(7)}   ${((w.facing+place.heading+360)%360).toFixed(0).padStart(4)}°   ${`${w.x.toFixed(0)}, ${w.z.toFixed(0)}`.padEnd(12)} ${`${w.y0.toFixed(1)} to ${w.y1.toFixed(1)}`.padEnd(14)} ${Number.isNaN(w.off)?"no wall within 3 m  <":`${Math.abs(w.off).toFixed(1)} m ${w.off>=0?"further out":"further in"}${Math.abs(w.off)>.5?"  <":""}`}`);
   console.log("\n< more than half a metre. The official model has its own errors and no small relief: look at a photograph before changing anything.\nSource: Lands Department, HKSAR Government, Open3Dhk (3d.map.gov.hk).");
   return 0;
 }

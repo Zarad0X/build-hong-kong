@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {deflateRawSync} from "node:zlib";
-import {agree,gltfTriangles,grid,heights,levels,openZip,sheet,turned,walls} from "./ruler.mjs";
+import {agree,feet,gltfTriangles,grid,heights,levels,openZip,sheet,turned,walls} from "./ruler.mjs";
 
 test("the grid agrees with the Lands Department's own conversion to a centimetre",()=>{
   for(const [p,e,n] of [[[114.172423,22.300156],835809.317,817913.021],[[114.1585,22.2816],834374.393,815858.343],[[114.0222,22.4445],820346.219,833905.207],[[114.2118,22.2193],839868.932,808959.932]]){
@@ -37,6 +37,9 @@ test("a terrace too low and a wall too far in are found, and what is right is no
   assert.ok(Math.abs(terrace.z-17.5)<1,"z grows to the south");
   const found=walls(official,ours,{datum}),east=found.find(w=>Math.round(w.facing)===90&&w.y1>40),north=found.find(w=>Math.round(w.facing)===0),west=found.find(w=>Math.round(w.facing)===270);
   assert.ok(Math.abs(north.off)<.01&&Math.abs(west.off)<.01);assert.ok(Math.abs(east.off+1.5)<.01,`${east.off}`);
+});
+test("the ground is told from the feet of the walls, not from walls that start on a roof",()=>{
+  assert.deepEqual(feet([{facing:2,y0:-3.4},{facing:91,y0:-3.6},{facing:359,y0:-3.5},{facing:180,y0:34}]),{low:-3.6,high:-3.5});
 });
 test("a model with a heading is measured in its own metres",()=>{
   const [x,z]=turned(0,-10,90);assert.ok(Math.abs(x-10)<1e-9&&Math.abs(z)<1e-9);

@@ -5,7 +5,7 @@ window.SpaceMuseumClose=api=>{
   const group=(parent,name)=>{const g=new T.Group();g.name="space_museum_"+name;parent.add(g);return g;},lights=[],glow=(color,day=.15,night=1)=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([m,day,night]);return m;};
   const near=window.HK_PROPS,Q=new T.Object3D(),many=(g,geometry,material,poses,name)=>{const m=new T.InstancedMesh(geometry,material,poses.length);poses.forEach(([p,turn=0,tilt=0,k=1],i)=>{Q.position.set(...p);Q.rotation.set(tilt,turn,0,"YXZ");Q.scale.setScalar(k);Q.updateMatrix();m.setMatrixAt(i,Q.matrix);});m.computeBoundingBox();m.computeBoundingSphere();m.name="space_museum_"+name;g.add(m);return m;};
   const along=(path,step,start=step/2)=>{const out=[];let left=start;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);while(left<=l){out.push([lerp(a[0],b[0],left/l),lerp(a[1],b[1],left/l),(b[0]-a[0])/l,(b[1]-a[1])/l]);left+=step;}left-=l;}return out;};
-  Object.assign(M,{ball:std("#d8d5cb",.45),jet:std("#e9efef",.2,0,{transparent:true,opacity:.75}),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#4d4c4e",.95),white:std("#d9d6cd",.85),cream:std("#c9bfac",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#90968b",.6,.12),bronzeDark:std("#666c62",.68,.12),rust:std("#7a5340",.9),
+  Object.assign(M,{ball:std("#d8d5cb",.45),jet:std("#e9efef",.2,0,{transparent:true,opacity:.75}),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#4d4c4e",.95),white:std("#d9d6cd",.85),cabinet:std("#9b9c94",.6),cream:std("#c9bfac",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#90968b",.6,.12),bronzeDark:std("#666c62",.68,.12),rust:std("#7a5340",.9),
     pane:std("#20282a",.08,.1,{transparent:true,opacity:.42}),film:std("#c8cccb",.3,0,{transparent:true,opacity:.42})});
 
   // An own abstract picture of a night sky: what really hangs on the building changes.
@@ -16,7 +16,7 @@ window.SpaceMuseumClose=api=>{
     const parts=[],ball=new T.IcosahedronGeometry(.042,0).toNonIndexed();parts.push(ball);
     const curve=new T.QuadraticBezierCurve3(new T.Vector3(0,.01,.03),new T.Vector3(0,.05,.33),new T.Vector3(0,-.36,.56)),tube=new T.TubeGeometry(curve,7,.009,4,false),splash=new T.CircleGeometry(.13,9);splash.rotateX(-Math.PI/2);splash.translate(0,-.362,.6);
     const poses=[];
-    for(const run of TROUGH.runs)for(const [x,z,tx,tz] of along(foot(TROUGH.top,run).reverse(),1.12))poses.push([[x-tz*-1*.0+(-tz)*.02,.415,z+tx*.02],Math.atan2(-tz,tx)]);
+    for(const run of TROUGH.runs)for(const [x,z,tx,tz] of along(foot(TROUGH.top,run),1.12))poses.push([[x-tz*.02,.415,z+tx*.02],Math.atan2(-tz,tx)]);
     for(const [path,y] of [[[[41,-5.6],[42.6,-4.95],[44.05,-5.45],[45,-5.32]],.33],[[[45,-2.33],[40.6,-2]],.33]])for(const [x,z,tx,tz] of along(path,.62)){const north=z<-4,nx=north?tz:tz,nz=north?-tx:-tx;poses.push([[x+nx*.02,y+.08,z+nz*.02],Math.atan2(nx,nz)]);}
     many(G.pool,ball,M.ball,poses,"nozzles");many(G.pool,tube,M.jet,poses,"jets").userData.ground=true;many(G.pool,splash,M.jet,poses,"splashes").userData.ground=true;
     // Floodlights stand in the trough against the outer wall and look up at the dome.
@@ -28,7 +28,7 @@ window.SpaceMuseumClose=api=>{
     for(let i=1;i<POOL.length;i++){const e=[POOL[i-1],POOL[i]],f=offset(e,.07);for(const [x,z,tx,tz] of along(f,11,4.6))for(const s of [-.5,.5]){const p=[x+tx*s*1.02,z+tz*s*1.02],turn=Math.atan2(-tz,tx);frames.push([[p[0]+tz*.012,.1,p[1]-tx*.012],turn]);for(let k=0;k<5;k++)slats.push([[p[0]-tz*.01,.015+k*.045,p[1]+tx*.01],turn,.6]);}}
     many(G.pool,new T.BoxGeometry(.92,.25,.02),M.slot,frames,"rim_openings");many(G.pool,louvre,M.lampHead,slats,"rim_louvres");
     // Two grey control boxes by the south-east side of the dome, October 2022.
-    for(const q of [17.7,18]){const p=dome(q,.6,1.05);box(G.pool,M.louvre,p[0]-.42,p[0]+.42,.55,1.3,p[2]-.16,p[2]+.16);}
+    for(const q of [17.7,18]){const p=dome(q,.6,1.05);box(G.pool,M.cabinet,p[0]-.42,p[0]+.42,.1,1.3,p[2]-.16,p[2]+.16);}
   }
 
   // ---- railings: square posts, round bars
@@ -113,7 +113,7 @@ window.SpaceMuseumClose=api=>{
     // ceiling lights, dark show cases at the far end, tactile path from the doors
     const lamps=[];for(let x=-14.4;x<-6;x+=1.9)for(let z=-3.6;z<14;z+=2.1){const p=domeEdge.reduce((m,e)=>Math.abs(e[1]-z)<Math.abs(m[1]-z)?e:m);if(x<p[0]-.8)lamps.push([[x,H.box-.062,z],0,Math.PI/2]);}for(let z=-1.6;z<14;z+=2.1)lamps.push([[-16.8,4.14,z],0,Math.PI/2],[[-19.4,4.14,z],0,Math.PI/2]);
     many(g,new T.CircleGeometry(.1,12),M.down,lamps,"hall_lights");
-    {const map=sky(31,512,384,["#123048","#08101c","rgba(60,150,190,.25)","#7aa8c8"]);M.show=std("#ffffff",.4,0,{map,emissive:"#ffffff",emissiveMap:map,emissiveIntensity:.5});}box(g,M.black,-14.8,-5.6,Y,3.3,back-.55,back-.02);for(let i=0;i<4;i++)flatPanel(g,M.show,-14+i*2.2,2,back-.56,1.9,1.5);
+    {const map=sky(31,512,384,["#123048","#08101c","rgba(60,150,190,.25)","#7aa8c8"]);M.show=std("#ffffff",.4,0,{map,emissive:"#ffffff",emissiveMap:map,emissiveIntensity:.5});}box(g,M.black,-14.8,-5.6,Y,3.3,back-.55,back-.02);for(let i=0;i<4;i++)flatPanel(g,M.show,-14+i*2.2,2,back-.6,1.9,1.5);
     const path=[];for(let z=Z0+.4;z<5;z+=.15)for(const o of [-.2,-.07,.07,.2])path.push([[-13.3+o,Y+.008,z]]);many(g,new T.BoxGeometry(.03,.008,.11),M.stud,path,"hall_tactile");
     // Light that the photographs show inside, so that the hall is not a black hole behind its glass.
     for(const m of [M.white,M.cream,M.carpet]){m.emissive=new T.Color(m.color);m.emissiveIntensity=.2;lights.push([m,.2,.3]);}
@@ -121,7 +121,7 @@ window.SpaceMuseumClose=api=>{
   function flatPanel(g,m,x,y,z,w,h){face(g,m,[[x+w/2,y-h/2,z],[x-w/2,y-h/2,z],[x-w/2,y+h/2,z],[x+w/2,y+h/2,z]],[[0,0],[1,0],[1,1],[0,1]]);}
 
   // ---- pictures on the building. What hangs there changes: every one is an own abstract drawing, without words
-  const picture=(g,map,w,h,p,angle,frame=.06)=>{const m=std("#ffffff",.45,0,{map}),q=new T.Mesh(new T.PlaneGeometry(w,h),m),b=new T.Mesh(new T.BoxGeometry(w+frame*2,h+frame*2,.05),M.steel);for(const [o,d] of [[b,.03],[q,.06]]){o.position.set(p[0]+Math.sin(angle)*d,p[1],p[2]+Math.cos(angle)*d);o.rotation.y=angle;g.add(o);}};
+  const picture=(g,map,w,h,p,angle,frame=.06)=>{const m=std("#ffffff",.45,0,{map}),q=new T.Mesh(new T.PlaneGeometry(w,h),m),b=new T.Mesh(new T.BoxGeometry(w+frame*2,h+frame*2,.05),M.steel);for(const [o,d] of [[b,.03],[q,.085]]){o.position.set(p[0]+Math.sin(angle)*d,p[1],p[2]+Math.cos(angle)*d);o.rotation.y=angle;g.add(o);}};
   {
     const g=group(G.wing,"pictures"),N=Math.atan2(-.034,-1),zAt=x=>lerp(-5.12,-4.8,(-21.6-x)/23.6),low=x=>lerp(-3.1,-2.4,(-15.4-x)/28.2);
     picture(g,sky(3,256,640,["#101a3c","#050814","rgba(60,90,190,.22)","#c9a27a"]),2.35,6.1,[-25,7.35,zAt(-25)],N);picture(g,sky(8,256,640,["#0c2a3a","#04080f","rgba(40,150,160,.2)","#9fb7d6"]),2.35,6.1,[-28.2,7.35,zAt(-28.2)],N);

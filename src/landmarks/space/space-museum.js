@@ -152,8 +152,8 @@ window.buildHongKongSpaceMuseum=detail=>{
     if(far)lay(M.paving,o1,i1,floorAt,false);
     for(const [a,b] of [[o0,o1],[i1,i0]])wall(stair,M.wall,[a[0][0],a[0][1]],[b[0][0],b[0][1]],.46,topAt(0));
     // The bridge from the pavement and the landing under the stair.
-    prism(stair,M.brown,[[45.8,-5.25],[44.05,-5.45],[42.6,-4.95],[41,-5.6],[39.2,-7.1],[36.6,-6.6],[37.6,.2],[39.7,-.3],[40.6,-2],[45.8,-2.3]],-.14,RIM.y+.004,M.paving,false);
-    prism(stair,M.brown,[[45.4,-5.3],[46.35,-5.3],[46.35,-4.95],[45.4,-4.95]],-.05,RIM.y+.004,M.paving,false);
+    prism(stair,M.brown,[[45.8,-5.25],[44.05,-5.45],[42.6,-4.95],[41,-5.6],[39.2,-7.1],[36.6,-6.6],[37.6,.2],[39.7,-.3],[40.6,-2],[45.8,-2.3]],-.14,RIM.y+.02,M.paving,false);
+    prism(stair,M.brown,[[45.4,-5.3],[46.35,-5.3],[46.35,-4.95],[45.4,-4.95]],-.05,RIM.y+.02,M.paving,false);
     for(const [x,h] of [[46.55,.17],[46.12,.335]])box(stair,M.brick,45.4,x,-.05,h,-4.95,-2.45,M.paving);
     S.lines={o0,o1,i1,i0};
   }
@@ -184,7 +184,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   }
   const ARC=[[-21.6,-5.12],[-19,-5.5],[-17.4,-6.1],[-15.1,-7.9],[-13.25,-10.7],[-12,-12.9],[-10.75,-15.6],[-9.2,-19],[-7.05,-23.9]],KY=far?18:44;
   // From the north, left to right: the free end by the pillar, the hollow curve, then straight on to the west.
-  const north=[...smooth(ARC.slice().reverse(),KY),[-45.2,-4.8]],nIn=screen(north,{from:.5,to:41.5});
+  const north=[...smooth(ARC.slice().reverse(),KY),[-45.2,-4.8]],nIn=screen(north,{from:.5,to:41.5,ends:[true,false]});
   const south=[[-44.8,21.7],[1.2,21.7],...smooth([[2.4,21.75],[4.4,22.25],[7.2,24]],far?5:12)];
   const sLen=south.reduce((s,p,i)=>i?s+Math.hypot(p[0]-south[i-1][0],p[1]-south[i-1][1]):0,0);screen(south,{from:1.2,to:sLen-.35,ends:[true,false],h:HS});
   {   // the pier that ends the south wall stands above it
@@ -237,14 +237,14 @@ window.buildHongKongSpaceMuseum=detail=>{
   {
     const a=[-25,.2],b=[-41.4,10.2];wall(roof,M.wall,a,b,H.roof,10.7);wall(roof,M.wall,offset([a,b],.35)[1],offset([a,b],.35)[0],H.roof,10.7);flat(roof,M.edge,[a,b,offset([a,b],.35)[1],offset([a,b],.35)[0]],10.7);
     for(const [x,z,w,d,h] of [[-39,9.3,2.2,1.5,1.6],[-36.8,7.7,1.9,1.4,1.5],[-42.5,18.7,2,1.5,1.7]])box(roof,M.soffit,x-w/2,x+w/2,H.roof,H.roof+h,z-d/2,z+d/2);
-    if(!far){for(let x=-40;x<-1;x+=4.2)flat(roof,M.line,[[x,-4],[x+.12,-4],[x+.12,x<-21.8||x>-6?14.5:4.2],[x,x<-21.8||x>-6?14.5:4.2]].filter(p=>p[0]<-3.6),H.roof+.012);for(let z=0;z<4.5;z+=4.2)flat(roof,M.line,[[-24,z],[-3.6,z],[-3.6,z+.12],[-24,z+.12]],H.roof+.014);}
+    if(!far){for(let x=-40;x<-1;x+=4.2)flat(roof,M.line,[[x,-4],[x+.12,-4],[x+.12,x<-21.8||x>-6?14.5:4.2],[x,x<-21.8||x>-6?14.5:4.2]].filter(p=>p[0]<-3.6),H.roof+.03);for(let z=0;z<4.5;z+=4.2)flat(roof,M.line,[[-24,z],[-3.6,z],[-3.6,z+.12],[-24,z+.12]],H.roof+.032);}
   }
 
   // ---- the forecourt: steps, platform, three-cornered plinth, name wall
   const Y=.75,STEPS=Array.from({length:6},(_,i)=>[[-2.9-.12*i,-28.7+.58*i],[-10.15+.25*i,-28.85+.6*i],[-16.1+1.03*i,-24.7+.62*i]]);
   const LAWN=[[-15.9,-24.5],[-19.4,-20.6],[-24.5,-16.9],[-29.5,-13.2],[-43.4,-5.8],[-43.4,-4.6],[-23,-4.3],[-18.3,-4.3],[-16.3,-5.6],[-14.1,-7.6],[-11.2,-14.6],[-9.9,-16.9],[-7.3,-18.5],[-11,-21.5]],NAME={a:[-9.9,-16.95],b:[-17,-15.95],deep:1.9,top:3.25};
   {
-    STEPS.forEach((s,i)=>{const h=.125*(i+1),n=STEPS[i+1];for(let k=1;k<3;k++){const a=s[k-1],b=s[k],o=offset(s,-.03).slice(k-1,k+1),q=offset(s,.05).slice(k-1,k+1);wall(entrance,M.step,a,b,h-.125,h-.04);wall(entrance,M.nose,o[0],o[1],h-.04,h+.006);flat(entrance,M.nose,[o[0],o[1],q[1],q[0]],h+.006);}
+    STEPS.forEach((s,i)=>{const h=.125*(i+1),n=STEPS[i+1];for(let k=1;k<3;k++){const a=s[k-1],b=s[k],o=offset(s,-.03).slice(k-1,k+1),q=offset(s,.05).slice(k-1,k+1);wall(entrance,M.step,a,b,h-.125,h-.04);wall(entrance,M.nose,o[0],o[1],h-.04,h+.018);flat(entrance,M.nose,[o[0],o[1],q[1],q[0]],h+.018);}
       if(n)flat(entrance,M.step,[...s,...[...n].reverse()],h);else flat(entrance,M.step,[...s,...LAWN.slice(8,13).reverse(),[-15.4,-5.3],[-15.4,-4.9],...[...BANK].reverse()],h);
       if(n)wall(entrance,M.step,n[2],s[2],-.02,h);});
     wall(entrance,M.brown,[-2.6,-4.9],[-5.2,-4.9],-.14,Y);
@@ -252,6 +252,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     for(let i=1,u=0;i<BANK.length;i++)u=wall(entrance,M.brown,BANK[i],BANK[i-1],-.14,Y,u);
     const [a,b]=[NAME.a,NAME.b],q=offset([a,b],NAME.deep);prism(entrance,M.wall,[a,b,q[1],q[0]],-.05,NAME.top,M.edge,false);
   }
+  {const e=[[-16.3,-5.6],[-14.1,-7.6],[-11.2,-14.6],[-9.9,-16.9]];for(let i=1;i<e.length;i++){wall(ground,M.brick,e[i],e[i-1],.3,Y);wall(ground,M.brick,e[i-1],e[i],.3,Y);}}
   // Glass of the entrance hall, tall, dark, at the back of the porch; on the ground floor a tiled wall with posters goes on westwards.
   const HALL={z:-4.9,x:[-15.4,-5],door:[-13.6,-10.9],y1:H.box};
   if(far)wall(entrance,M.glass,[HALL.x[1],HALL.z],[HALL.x[0],HALL.z],Y,H.box);
@@ -303,16 +304,16 @@ window.buildHongKongSpaceMuseum=detail=>{
     mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.name=g.name+"_rods";g.add(mesh);
   }
   root.userData.detailViews={
-    salisbury:{target:[4,7,-6],theta:2.75,phi:1.5,distance:62,fieldOfView:62},
-    shell:{target:[19,8,-2],theta:2.15,phi:1.54,distance:56,fieldOfView:56},
+    salisbury:{target:[10,7,-6],theta:2.7,phi:1.52,distance:44,fieldOfView:60,mobile:{distance:62}},
+    shell:{target:[21,8.5,1],theta:2.1,phi:1.55,distance:44,fieldOfView:56,mobile:{distance:62}},
     entrance:{target:[-9,4.6,-14],theta:-2.75,phi:1.6,distance:22,fieldOfView:66,mobile:{distance:28}},
-    stair:{target:[41.6,2.9,-3.6],theta:2.42,phi:1.6,distance:9.6,fieldOfView:66},
-    ceramic:{target:[31.5,2.6,-13.6],theta:2.42,phi:1.62,distance:7,fieldOfView:52},
-    lobby:{target:[-11.5,2.7,-1],theta:-3.05,phi:1.58,distance:10,fieldOfView:66},
-    pool:{target:[4,4,22],theta:.35,phi:1.52,distance:34,fieldOfView:58},
+    stair:{target:[41.4,2.7,-3.6],theta:2.42,phi:1.56,distance:9.6,fieldOfView:60},
+    ceramic:{target:[31.5,2.6,-13.6],theta:2.42,phi:1.6,distance:7,fieldOfView:52},
+    lobby:{target:[-12.4,2.9,-1],theta:3.05,phi:1.6,distance:8.4,fieldOfView:66},
+    pool:{target:[10,5,20],theta:.5,phi:1.52,distance:34,fieldOfView:58,mobile:{distance:46}},
     crab:{target:[25.3,1.5,34.7],theta:.55,phi:1.5,distance:5.6,fieldOfView:52},
-    roof:{target:[-8,9,2],theta:-2.9,phi:.86,distance:78,fieldOfView:48},
-    night:{target:[14,5.5,-10],theta:2.5,phi:1.55,distance:48,fieldOfView:62,exposure:1.05,lightScale:[.2,.16,.22]},
+    roof:{target:[-2,7,2],theta:-2.9,phi:.92,distance:68,fieldOfView:46,mobile:{distance:92}},
+    night:{target:[9,5.5,-15],theta:2.66,phi:1.63,distance:31,fieldOfView:64,exposure:1.05,lightScale:[.2,.16,.22],mobile:{distance:44}},
   };
   if(!detail)root.userData.setPreviewView=id=>{const on=id==="night";hk.strength.value=on?.17:1;root.userData.night?.(on);};
   if(!far)window.SpaceMuseumAge?.(api);

@@ -59,41 +59,43 @@ window.buildTheMira=detail=>{
   const lived=(m,kind,look,glass)=>{if(rooms)rooms(m,kind,look);return clad.glass(m,glass);};
   const sky={sky:"#cdd6dc",up:"#8fa5b4",town:"#7d8a90"};
   const cloth=[[.80,.78,.73],[.74,.72,.68],[.86,.84,.80],[.70,.67,.62]];
-  const FIN_C="#fadab6";
+  const FIN_C="#ffdab2";
+  // The side of a fin: uv.x is the depth from the wall. Daylight reaches the outer edge, the gap behind stays dark, so the waves show.
+  const comb=(c,key,deep)=>over(std(c,.75),"comb-"+key,`outgoingLight*=mix(${deep.toFixed(2)},1.24,smoothstep(.12,.54,vUv.x));`);
   const M={
     // one grey tile: lighter on Nathan Road, which faces the open park, than on Kimberley Road, a street 15 m wide (same day, 2022-08-31)
-    tile:clad.tile(std("#7e7a77",.6,.05),{color:"#7e7a77",grout:"#c2bfba",size:[640,1395],joint:far?18:13,bond:0,vary:.05,gloss:.05,uv:true}),
-    shade:clad.tile(std("#4a443f",.6,.05),{color:"#4a443f",grout:"#b0aca5",size:[560,1395],joint:far?17:13,bond:0,vary:.06,gloss:.04,uv:true}),
-    strip:clad.tile(std("#e4e0d8",.6),{color:"#e4e0d8",grout:"#8f8c86",size:[752,1395],joint:far?16:10,bond:0,vary:.03,gloss:.08,uv:true}),
+    tile:clad.tile(std("#837e7a",.6,.05),{color:"#837e7a",grout:"#a39f9a",size:[660,1395],joint:far?18:13,bond:0,vary:.05,gloss:.08,uv:true}),
+    shade:clad.tile(std("#5f5148",.55,.05),{color:"#5f5148",grout:"#867b70",size:[560,1395],joint:far?17:12,bond:0,vary:.05,gloss:.05,uv:true}),
+    strip:clad.tile(std("#eeeae2",.5),{color:"#eeeae2",grout:"#77746f",size:[752,1395],joint:far?22:14,bond:0,vary:.035,gloss:.10,uv:true}),
     plain:clad.tile(std("#bdbab3",.8),{color:"#bdbab3",grout:"#8f8c86",size:[1500,2790],joint:12,bond:0,vary:.04,gloss:.03,uv:true}),
     win:lived(std("#2b3338",.1,.1),"hotel",{cell:[2.3,1.6],lit:.10,mirror:.05,hang:[.55,.25,.05,.15],cloth},{...sky,roofs:12,mirror:.46,pane:[1.2,1.5],joint:0,tilt:.14,bow:.10,uv:true}),
-    blind:lived(std("#8d8a82",.1,.05),"hotel",{cell:[2.3,2],lit:.12,mirror:.05,hang:[.05,.55,.05,.35],cloth},{...sky,mirror:.20,pane:[2.3,2],joint:0,tilt:.1,bow:.1,uv:true}),
-    span:clad.glass(std("#8fa1ad",.12,.15),{...sky,roofs:12,mirror:.62,pane:[2.3,1.4],joint:0,tilt:.12,bow:.12,uv:true}),
-    spanN:clad.glass(std("#5e7f92",.12,.15),{sky:"#8fb0c2",up:"#5f8299",town:"#3c5160",mirror:.52,pane:[2.3,1.4],joint:0,tilt:.12,bow:.12,uv:true}),
+    blind:lived(std("#a7a39a",.2,.05),"hotel",{cell:[7,2.2],lit:.12,mirror:.05,hang:[.02,.68,.0,.30],cloth},{...sky,mirror:.14,pane:[7.1,2.2],joint:0,tilt:.1,bow:.1,uv:true}),
+    span:clad.glass(std("#8fa1ad",.30,.1),{...sky,roofs:12,mirror:.62,pane:[2.3,1.4],joint:0,tilt:.12,bow:.12,uv:true}),
+    spanN:clad.glass(std("#3a4a57",.34,.1),{sky:"#7f97a6",up:"#4b6273",town:"#25303a",roofs:26,mirror:.56,pane:[2.3,1.4],joint:0,tilt:.12,bow:.12,uv:true}),
     tall:lived(std("#5d6c76",.1,.12),"office",{cell:[2.4,4],lit:.05,fill:.1,depth:5,mirror:.05,hang:[1,0,0,0]},{...sky,roofs:12,mirror:.66,pane:[2.3,2.3],joint:0,tilt:.10,bow:.12,uv:true}),
-    frame:std("#1d2124",.5,.3),line:std("#c9cdce",.5,.4),slot:std("#17191b",.8),
+    frame:std("#1d2124",.5,.3),rib:clad.metal(std("#8b8c8b",.3,.7),{sky:"#c9c8c4",town:"#4c4b49",finish:"polished",panel:[4,4],joint:0,matte:.3,vary:.02,uv:true}),line:std("#c9cdce",.5,.4),slot:std("#17191b",.8),
     black:clad.metal(std("#1d1c20",.55,.1),{sky:"#3a3a40",town:"#1a191c",panel:[4,4],joint:0,matte:.75,vary:.02,uv:true}),
-    ribs:clad.metal(std("#2a2a2e",.6,.1),{sky:"#48484d",town:"#1f1f22",ribs:{pitch:150,width:90,depth:60,run:"up",behind:.25},matte:.75,vary:.03,uv:true}),
+    ribs:clad.metal(std("#66636a",.6,.1),{sky:"#98959c",town:"#454348",ribs:{pitch:150,width:84,depth:60,run:"up",behind:.30},matte:.8,vary:.05,uv:true}),pilaster:clad.metal(std("#3b3c45",.5,.15),{sky:"#6f7280",town:"#2a2b33",panel:[.32,1.15],joint:12,line:"#15161d",matte:.75,vary:.07,uv:true}),
     steel:clad.metal(std("#b7b4ae",.35,.6),{sky:"#d9d6cf",town:"#6b655c",finish:"brushed",panel:[4,4],joint:0,matte:.35,vary:.02,uv:true}),
-    drum:over(clad.metal(std("#b3a894",.35,.5),{sky:"#d5cfc2",town:"#7a6d5c",finish:"brushed-up",panel:[1.5,1.5],joint:14,line:"#4b443b",matte:.35,vary:.05,uv:true}),"streak","float a=vUv.x/1.45;outgoingLight*=.72+.75*exp(-pow((a-1.05)/.28,2.))+.45*exp(-pow((a-2.35)/.16,2.))+.03*sin(vUv.y*9.+sin(vUv.x*5.));"),
-    amber:over(std("#b5a57f",.35,0,{emissive:"#b98f4e",emissiveIntensity:.12}),"blocks",`
-      vec2 q=vUv/.205,f=abs(fract(q)-.5),id=floor(q);float px=max(fwidth(q.x),fwidth(q.y)),near_=1.-smoothstep(.25,.8,px);
-      float h=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453),g=fract(sin(dot(floor(q/vec2(9.,3.)),vec2(39.34,11.13)))*24634.63);
-      vec3 pale=vec3(.98,1.06,.96),warm=vec3(1.24,1.0,.70);outgoingLight*=mix(warm,pale,smoothstep(.10,.80,h*.6+g*.5))*(.86+.28*h);
-      float rim=smoothstep(.30,.40,max(f.x,f.y));outgoingLight*=1.+near_*(.18*rim-.10*(1.-rim));
-      outgoingLight*=1.-.78*mix(.24,smoothstep(.405-px*.5,.445+px*.5,max(f.x,f.y)),near_);`),
-    fin:std(FIN_C,.75),back:std("#8a7357",.95),finLow:std("#b89a74",.8),backLow:std("#6d5943",.95),band:std("#ecdfca",.7),soffit:std("#cfcbc0",.85),cap:std("#f2e3cb",.7),
-    slats:clad.metal(std("#77706a",.9),{sky:"#8c857e",town:"#655e58",ribs:{pitch:70,width:42,depth:30,run:"up",behind:.3},matte:1,vary:.10,uv:true}),
+    drum:over(clad.metal(std("#b3aca1",.35,.5),{sky:"#d8d4cb",town:"#756c60",finish:"brushed-up",panel:[1.5,1.5],joint:14,line:"#3b352e",matte:.35,vary:.12,uv:true}),"streak","float a=vUv.x/1.45,w=.10*sin(vUv.y*2.3+floor(vUv.x/1.5)*2.)+.05*sin(vUv.y*7.+vUv.x*3.);a+=w;outgoingLight*=.66+.80*exp(-pow((a-1.05)/.24,2.))+.50*exp(-pow((a-2.35)/.13,2.))+.22*exp(-pow((a-.45)/.08,2.));outgoingLight*=.95+.10*fract(sin(floor(vUv.x*160.)*12.98)*43758.5)*(1.-smoothstep(.002,.02,fwidth(vUv.x)));"),
+    amber:over(std("#bfa97f",.3,0,{emissive:"#d79a48",emissiveIntensity:.17}),"blocks",`
+      vec2 q=vUv/.205,f=abs(fract(q)-.5),id=floor(q);float px=max(fwidth(q.x),fwidth(q.y)),near_=1.-smoothstep(.25,.8,px),m=max(f.x,f.y);
+      float h=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453),g=.5+.5*sin(vUv.x*.9+vUv.y*.7+sin(vUv.x*2.1));
+      vec3 pale=vec3(1.0,1.02,.95),warm=vec3(1.24,1.0,.70);outgoingLight*=mix(warm,pale,smoothstep(.15,.85,h*.55+g*.5))*(.84+.30*h);
+      outgoingLight*=1.+near_*(.30*(1.-smoothstep(.0,.30,length(f)))-.30*smoothstep(.28,.40,m));                 // light through the middle of a block, dark towards its edge
+      outgoingLight=mix(outgoingLight,vec3(.52,.49,.41)*(.55+.6*dot(outgoingLight,vec3(.33))),mix(.20,smoothstep(.43-px*.5,.46+px*.5,m),near_));`),
+    fin:comb(FIN_C,"fin",.36),finMid:comb("#dfb98c","mid",.36),jamb:std("#d8b48a",.75),edge:std("#fff0d6",.6),edgeLow:std("#b8a27c",.7),back:std("#8a7357",.95),finLow:comb("#c39c74","low",.38),backLow:std("#6d5943",.95),band:std("#ecdfca",.7),soffit:std("#cfcbc0",.85),under:std("#cfc9bd",.8,0,{emissive:"#cfc9bd",emissiveIntensity:.16}),tube:clad.metal(std("#b7b6b0",.4,.4),{sky:"#d9d8d2",town:"#77756f",ribs:{pitch:88,width:30,depth:40,run:"up",behind:.35},matte:.7,vary:.02,uv:true}),head:over(std("#d9bd95",.75,0,{emissive:"#ffb45c",emissiveIntensity:.20}),"wash","float g=0.;g+=exp(-pow((vUv.x-30.2)/.34,2.))+exp(-pow((vUv.x-28.1)/.55,2.))+exp(-pow((vUv.x-26.5)/.3,2.))+exp(-pow((vUv.x-25.1)/.35,2.))+exp(-pow((vUv.x-24.1)/.35,2.));outgoingLight+=emissive*(1.6*g*(.4+.6*smoothstep(4.6,5.9,vUv.y))-1.);"),cap:std("#f2e3cb",.7),
+    slats:clad.metal(std("#625d59",.9),{sky:"#79736e",town:"#4d4844",ribs:{pitch:70,width:42,depth:30,run:"up",behind:.3},matte:1,vary:.10,uv:true}),
     post:std("#c5c2ba",.7),
     gframe:clad.metal(std("#8b8685",.5,.2),{sky:"#a8a4a2",town:"#6b6766",panel:[2.6,2.35],joint:10,line:"#c9c6c2",matte:.7,vary:.02,uv:true}),
     gfin:clad.metal(std("#d6cfca",.6,.1),{sky:"#e4deda",town:"#bdb6b1",ribs:{pitch:230,width:140,depth:90,run:"up",behind:.22},matte:.7,vary:.02,uv:true}),
     grille:clad.metal(std("#8d8a88",.6,.2),{sky:"#a5a2a0",town:"#666362",ribs:{pitch:190,width:130,depth:60,run:"across",behind:.3},matte:.8,vary:.03,uv:true}),
-    board:std("#a9a19b",.7),stone:clad.tile(std("#5b5654",.6),{color:"#5b5654",grout:"#3d3a39",size:[900,600],joint:5,bond:0,vary:.05,gloss:.08,uv:true}),
+    board:clad.tile(std("#a2978e",.6),{color:"#a2978e",grout:"#6f665f",size:[1650,1100],joint:12,bond:0,vary:.04,gloss:.06,uv:true}),panel:clad.metal(std("#e3e5e3",.45,.1),{sky:"#f0f2f1",town:"#c9cbc8",panel:[1.45,1.74],joint:16,line:"#4d5052",matte:.8,vary:.03,uv:true}),vent:clad.metal(std("#4a4a4a",.7,.1),{sky:"#6d6d6d",town:"#333333",ribs:{pitch:70,width:36,depth:30,run:"across",behind:.3},matte:.9,vary:.02,uv:true}),stone:clad.tile(std("#5b5654",.6),{color:"#5b5654",grout:"#3d3a39",size:[900,600],joint:5,bond:0,vary:.05,gloss:.08,uv:true}),
     white:std("#f1e9de",.6),red:std("#a01f2c",.6),orange:std("#f07a1c",.5,0,{emissive:"#f07a1c",emissiveIntensity:.25}),yellow:std("#f6dc1e",.5,0,{emissive:"#f6dc1e",emissiveIntensity:.25}),
-    letter:std("#f4f3f0",.45,.05,{emissive:"#ffffff",emissiveIntensity:.05}),lit:std("#ffffff",.4,0,{emissive:"#fff6e6",emissiveIntensity:.75}),grey:std("#b5b0a6",.45,.2),gold:std("#cfa763",.35,.5,{emissive:"#c08a3c",emissiveIntensity:.12}),
-    sign:std("#efe8e0",.7,.05),
+    letter:std("#f4f3f0",.45,.05,{emissive:"#ffffff",emissiveIntensity:.05}),lit:std("#ffffff",.4,0,{emissive:"#fff6e6",emissiveIntensity:.75}),bright:std("#dddcd8",.35,.2,{emissive:"#ffffff",emissiveIntensity:.18}),grey:std("#b5b0a6",.45,.2),gold:std("#cfa763",.35,.5,{emissive:"#c08a3c",emissiveIntensity:.12}),
+    sign:clad.tile(std("#d6cec6",.7),{color:"#d6cec6",grout:"#b5ada5",size:[2560,2475],joint:14,bond:0,vary:.05,gloss:.02,uv:true}),side:std("#5d5954",.7),
     deck:std("#807c75",.95),plant:std("#c3c4c1",.8,.1),mech:std("#8d9091",.7,.2),tower:clad.metal(std("#a9a9a4",.8,.1),{sky:"#bcbcb8",town:"#7d7c78",ribs:{pitch:190,width:120,depth:50,run:"across",behind:.35},matte:.9,vary:.05,uv:true}),green:std("#4c6335",.95),wood:std("#8c7a63",.9),
-    cyl:clad.glass(std("#5b6668",.1,.15),{sky:"#c3cacb",up:"#8b9698",town:"#3e4243",mirror:.34,pane:[.76,60],joint:far?34:44,line:"#cfd0cb",tilt:.1,bow:.1,uv:true}),
+    cyl:clad.glass(std("#5b6668",.1,.15),{sky:"#aab2b3",up:"#5c676a",town:"#474d4f",roofs:6,mirror:.32,pane:[.76,60],joint:far?34:44,line:"#a9aaa7",tilt:.1,bow:.1,uv:true}),
     glass:clad.glass(std("#3a4144",.06,.1,{transparent:true,opacity:.30,depthWrite:false}),{sky:"#9aa7ac",up:"#6d7a80",town:"#3f4648",mirror:.24,pane:[2.2,3.4],joint:0,tilt:.1,bow:.1,uv:true}),
     warm:std("#8b7551",.8,0,{emissive:"#c99a55",emissiveIntensity:.35}),dark:std("#1b1a1a",.7),sill:std("#77736d",.8)
   };
@@ -103,24 +105,24 @@ window.buildTheMira=detail=>{
   // One glazed bay: a black backing whose edges are the frames, with the glass standing just in front of it.
   // cols: windows of 2.23 m, the glass between two of them split by an upright.
   const bay=(w,a,b,d,foot=10.45,span=M.span)=>{
-    w.pane(tower,M.frame,a,b,foot,HEADS[0]+.12,d-.30);
-    const two=b-a>4,cols=two?[[a,a+2.26],[a+2.26,b-2.26],[b-2.26,b]]:[[a,b]],e=.07,dd=d-.05;
-    cols.forEach(([p,q],i)=>{
-      const mid=two&&i===1,cut=mid?[[p,(p+q)/2],[(p+q)/2,q]]:[[p,q]];
-      HEADS.forEach((y,r)=>{const sill=y-WIN,next=r<9?HEADS[r+1]:16.6;
-        if(!mid){const f=i===2?[.42,1.68]:[.55,1.81];                                   // narrow light, wide light, narrow light
-          for(const [s0,s1] of far?[[0,q-p]]:[[0,f[0]],[f[0],f[1]],[f[1],q-p]])w.pane(tower,M.win,p+s0+e+(s0?0:.09),p+s1-e-(p+s1>q-.01?.09:0),sill+e,y-e-.10,dd-.19);}
-        for(const [s0,s1] of cut){if(mid)w.pane(tower,span,s0+.02,s1-.02,sill+e*.5,y-e*.5,dd);w.pane(tower,span,s0+.02,s1-.02,next+.03,sill-.03,dd);}});
-      if(foot<12)for(const [y0,y1] of [[15.95,16.58],[13.52,15.88],[12.62,13.46],[10.5,12.56]])w.pane(tower,y0===15.95?(i||a>14?M.span:M.slot):M.tall,p+.035,q-.035,y0,y1,dd);
-      else w.pane(tower,M.tall,p+.035,q-.035,foot+.05,16.5,dd);
+    w.pane(tower,M.frame,a,b,foot,HEADS[0]+.12,d-.24);
+    const two=b-a>4,cols=two?[[a,a+2.26],[a+2.26,b-2.26],[b-2.26,b]]:[[a,b]],e=.055,dd=d-.05;
+    cols.forEach(([p,q],i)=>{const mid=two&&i===1;
+      HEADS.forEach((y,r)=>{const sill=y-WIN,next=r<9?HEADS[r+1]:16.12;
+        if(!mid){const f=[.45,1.72];                                                                    // narrow light, wide light, narrow opening light
+          for(const [s0,s1] of far?[[0,q-p]]:[[0,f[0]],[f[0],f[1]],[f[1],q-p]])w.pane(tower,M.win,p+s0+e,p+s1-e,sill+e,y-e,dd-.10);}
+        else w.pane(tower,span,p+.025,q-.025,sill+.025,y-.025,dd);
+        w.pane(tower,span,p+.025,q-.025,next+.03,sill-.03,dd);});
+      if(foot<12)for(const [y0,y1] of [[13.56,16.06],[12.62,13.5],[10.5,12.56]]){const slit=y1>16&&a<14&&i===0;w.pane(tower,M.tall,p+.03,q-.03,y0,slit?15.72:y1,dd);if(slit)w.pane(tower,M.vent,p+.03,q-.03,15.76,y1,dd);} // the two northern bays have a thin louvre under the lowest window (2022-08-31)
+      else w.pane(tower,M.tall,p+.03,q-.03,foot+.05,16.06,dd);
     });
   };
   // The tiled field over the bays with its band of wide windows, one centred on each white strip.
   const crown=(w,a,b,sets,d,tile=M.tile)=>{const y0=HEADS[0]+.12,[s0,s1]=[45,46.93];w.pane(tower,tile,a,b,s1,TOP,d);w.pane(tower,tile,a,b,y0,s0,d);let at=a;
-    for(const [p,q] of sets){w.pane(tower,tile,at,p,s0,s1,d);w.pane(tower,M.frame,p,q,s0,s1,d-.16);const n=Math.max(1,Math.round((q-p)/2.3));for(let i=0;i<n;i++)w.pane(tower,M.blind,p+(q-p)*i/n+.05,p+(q-p)*(i+1)/n-.05,s0+.05,s1-.05,d-.12);at=q;}
+    for(const [p,q] of sets){w.pane(tower,tile,at,p,s0,s1,d);w.pane(tower,M.frame,p,q,s0,s1,d-.20);w.pane(tower,M.blind,p+.05,q-.05,s0+.05,s1-.05,d-.15);const n=Math.max(1,Math.round((q-p)/2.3));for(let i=1;i<n;i++)w.pane(tower,M.frame,p+(q-p)*i/n-.022,p+(q-p)*i/n+.022,s0+.05,s1-.05,d-.11);at=q;}
     w.pane(tower,tile,at,b,s0,s1,d);};
   crown(W,0,W.L,[[2.58,9.3],...Array.from({length:5},(_,i)=>[10.2+i*7.68,17.03+i*7.68]),[48.6,51]],0);
-  W.pane(tower,M.tile,0,2.6,10,HEADS[0]+.12);W.pane(tower,M.tile,50.98,W.L,10,HEADS[0]+.12);
+  W.pane(tower,M.tile,0,2.6,10,HEADS[0]+.12);W.pane(tower,M.tile,50.98,W.L,10,HEADS[0]+.12);W.pane(tower,M.vent,1.0,1.6,12.7,12.95,.03);
   BAYS.forEach(([a,b],i)=>{bay(W,a,b,0);if(i<6)W.pane(tower,M.strip,b,BAYS[i+1][0],10,HEADS[0]+.12,.0,(t,y)=>[t-b,y]);});
   // north wing, over the podium terrace: two-window bays, single ones, white strips between them. East of u 26 from the
   // photographs; the last bays before the west block stand behind it and are repeated from the others.
@@ -129,7 +131,7 @@ window.buildTheMira=detail=>{
   K.pane(tower,M.shade,57.4,60.6,DECK,HEADS[0]+.12,BACK);K.pane(tower,M.shade,14.81,16.6,DECK,HEADS[0]+.12,BACK);
   NB.forEach(([a,b],i)=>{bay(K,a,b,BACK,DECK,M.spanN);if(i<6)K.pane(tower,M.strip,NB[i+1][1],a,DECK,HEADS[0]+.12,BACK,(t,y)=>[t-(K.L-a),y]);});
   // north face of the west slab: tiles without windows, down to the band over the pavement
-  K.pane(tower,M.shade,0,14.81,7,TOP);K.pane(tower,M.shade,6.4,9.8,0,7);wall(K.at(14.81,0),K.at(14.81,0,BACK));
+  K.pane(tower,M.shade,0,14.81,7,TOP);wall(K.at(14.81,0),K.at(14.81,0,BACK));
   {const r=wall([K.at(14.81,0,BACK)[0],K.at(14.81,0,BACK)[2]],[K.at(14.81,0)[0],K.at(14.81,0)[2]]);r.pane(tower,M.shade,0,r.L,DECK,TOP);}
   // the other sides: south ends, east side and the court open to the south. Seen from the air only: plain walls with one
   // window to a room are inferred.
@@ -139,9 +141,9 @@ window.buildTheMira=detail=>{
   // the glazed stair drum on the north face with a steel ring at each half storey, and the steel drum under it
   const half=(m,g,u,r,y0,y1,d,n=far?7:18,lid)=>{for(let i=0;i<n;i++){const p=k=>{const a=Math.PI*k/n;return [u+r*Math.cos(a),r*Math.sin(a)+d,a*r];},[u0,d0,s0]=p(i+1),[u1,d1,s1]=p(i),q=[K.at(u1,y0,d1),K.at(u0,y0,d0),K.at(u0,y1,d0),K.at(u1,y1,d1)];face(g,m,q,[[s1,y0],[s0,y0],[s0,y1],[s1,y1]]);
       if(lid)for(const y of [y0,y1]){const t=[K.at(u,y,d),K.at(u1,y,d1),K.at(u0,y,d0)];face(g,lid,y===y1?t:t.reverse());}}};
-  half(M.cyl,tower,8.3,1.22,7.5,45.4,-.25);half(M.drum,podium,8.3,1.45,3.4,7.5,-.15,far?7:18,M.steel);half(M.shade,tower,8.3,1.3,45.4,45.6,-.25,far?7:18,M.shade);
-  const RINGS=[9.25,10.95,12.5];for(let y=13.95;y<45;y+=STOREY/2)RINGS.push(y);
-  for(const y of RINGS)half(M.steel,tower,8.3,1.32,y-.05,y+.06,-.25,far?5:18,M.steel);
+  half(M.cyl,tower,8.3,1.22,7.5,44.4,-.25);half(M.drum,podium,8.3,1.45,3.4,7.5,-.15,far?7:18,M.steel);half(M.rib,tower,8.3,1.25,44.4,44.48,-.25,far?7:18,M.slot);{const m=far?6:14;for(let i=0;i<m;i++){const p=k=>[8.3+1.3*Math.cos(Math.PI*k/m),44.9+1.05*Math.sin(Math.PI*k/m)];face(tower,M.slot,[K.at(8.3,44.3,.03),K.at(...p(i+1),.03),K.at(...p(i),.03)]);}K.pane(tower,M.slot,7,9.6,44.3,44.9,.03);}
+  const RINGS=[9.25,10.95,12.5];for(let y=13.95;y<44.2;y+=STOREY/2)RINGS.push(y);
+  for(const y of RINGS)half(M.rib,tower,8.3,1.29,y-.03,y+.035,-.25,far?5:18,M.rib);
 
   // ---- podium: cornice round the corner, three steel ribs under a black moulding
   const both=(m,y0,y1,d0,d1,uEnd=6.5)=>{const a=K.at(uEnd,0,d1),c=(d)=>{const x=C[0]+W.n[0]*d+K.n[0]*d,z=C[1]+W.n[1]*d+K.n[1]*d;return [x,z];},b=c(d1),e=W.at(W.L,0,d1),run=(p,q)=>{const w=wall(p,q);w.bar(podium,m,0,w.L,y0,y1,d0-d1,0,true,true);};run([a[0],a[2]],b);run(b,[e[0],e[2]]);};
@@ -154,8 +156,8 @@ window.buildTheMira=detail=>{
   for(const t of [1.18,3.83,9.1,11.93,13.8])front.bar(podium,M.black,V(t)-.17,V(t)+.17,2.85,9.25,0,.16,true,false);
   front.bar(podium,M.black,-.1,V(14.05),2.95,3.18,-.1,.42);corner.bar(podium,M.black,.55,corner.L+.4,2.95,3.18,-.1,.42);
   // Descente and G2000 between black ribbed pilasters
-  for(const [a,b] of [[14.05,14.95],[24.75,25.8],[39.75,40.75]]){front.pane(podium,M.ribs,V(a),V(b),1.35,9.25,-.05);front.pane(podium,M.stone,V(a),V(b),0,1.35,-.02);}
-  front.bar(podium,M.ribs,V(14.95),V(24.75),2.85,9.25,-.3,.12);
+  for(const [a,b] of [[14.05,14.95],[24.75,25.8],[39.75,40.75]]){front.bar(podium,M.pilaster,V(a),V(b),1.35,9.25,-.3,.06);front.pane(podium,M.stone,V(a),V(b),0,1.35,-.02);}
+  front.bar(podium,M.ribs,V(14.95),V(24.75),2.85,9.25,-.3,.0);
   {const [a,b]=[V(25.8),V(39.75)],i0=a+1,i1=b-1.05,y=[2.85,3.75,9.0,9.25];                                  // a grey frame splayed in towards the fins
     for(const q of [[[a,y[0],.18],[b,y[0],.18],[i1,y[1],-.12],[i0,y[1],-.12]],[[a,y[0],.18],[i0,y[1],-.12],[i0,y[2],-.12],[a,y[3],.18]],[[i1,y[1],-.12],[b,y[0],.18],[b,y[3],.18],[i1,y[2],-.12]],[[i0,y[2],-.12],[i1,y[2],-.12],[b,y[3],.18],[a,y[3],.18]]])face(podium,M.gframe,q.map(p=>front.at(...p)));
     face(podium,M.gframe,[front.at(a,y[0],-.4),front.at(b,y[0],-.4),front.at(b,y[0],.18),front.at(a,y[0],.18)]);
@@ -168,41 +170,44 @@ window.buildTheMira=detail=>{
     front.bar(podium,M.lit,V(41.3),V(53.3),2.86,2.95,.3,.38);}
 
   // ---- Kimberley Road: cream fins that sway in and out, a deep white band between the two fields
-  // how far a fin stands out at u and height y: ridges climb and fall along the front (2020-03, 2022-08)
-  const sway=(u,y,low)=>{const s=low?(u>30?.14+.75*Math.max(0,Math.min(1,(35.5-u)/3))+.4*Math.max(0,Math.min(1,(u-52)/5)):u<16?.75:1):1,ph=y*3.02+2.1*Math.sin(u*1.142+.9)+.8*Math.sin(u*.41+2);return .40+s*(.25*Math.sin(ph)+.05*Math.sin(ph*.5+u*.7));};
+  // How far a fin stands out at u and height y: one soft wave in 1.7 m of height, whose crests climb and fall every 4.97 m
+  // along the front. Read off two photographs laid square on (2020-03, 2022-08); the end fin's outline gives the 0.2 m of depth.
+  const step=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  const sway=(u,y,low)=>{if(!low){const a=(22.03-u)*1.264;return .45+.10*Math.cos(3.7*(y-12.02-.845*Math.cos(a-.22*(1-Math.cos(a)))));}
+    const right=u<27,deep=right?.085-.05*step(16,17,u)*(1-step(18.4,19.6,u)):.10-.075*step(33.5,38,u),mid=right?4.7+.32*Math.cos((u-21)*1.1)*step(16.6,18,u)+.55*Math.cos((14.2-u)*2.4)*(1-step(15.5,17,u)):4.5+.14*Math.sin(u*1.3);return .42+deep*Math.cos(3.5*(y-mid));};
   const UE=59.6,FIN=[[14.98,UE,7.2,14.4,false],[9.95,23.3,3.62,5.95,true],[31.5,UE,3.62,5.95,true]];
   K.pane(podium,M.back,14.81,K.L,7.2,14.67,-.02);K.pane(podium,M.backLow,9.8,23.5,3.5,5.95,-.02);K.pane(podium,M.backLow,31.4,K.L,3.5,5.95,-.02);
   K.pane(podium,M.shade,UE,K.L,0,14.67,.02);
-  const finFar=c=>over(std(c,.75),"fins",`float px=fwidth(vUv.x)/.23,f=abs(fract(vUv.x/.23)-.5);outgoingLight*=mix(.80,1.12-.95*smoothstep(.10,.34,f),1.-smoothstep(.35,1.1,px));`);
-  if(far)for(const [a,b,y0,y1,low] of FIN){M.finFar??=finFar(FIN_C);M.finFarLow??=finFar("#b89a74");                                              // from afar one swaying sheet, its fins drawn as lines
-    const nu=Math.round((b-a)/.55),ny=low?5:15;for(let i=0;i<nu;i++)for(let j=0;j<ny;j++){const q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([p,r])=>[a+(b-a)*p/nu,y0+(y1-y0)*r/ny]).reverse();face(podium,low?M.finFarLow:M.finFar,q.map(([u,y])=>K.at(u,y,sway(u,y,low))),q);}}
-  K.bar(podium,M.cap,14.81,UE+.1,14.4,14.67,-.2,.66);K.bar(podium,M.cap,14.81,14.97,7.2,14.4,-.1,.42);
+  const finFar=(c,wave)=>over(std(c,.75),wave?"fins-wave":"fins",`${wave?"float a=(22.03-vUv.x)*1.264;outgoingLight*=.98+.24*cos(3.7*(vUv.y-12.02-.845*cos(a-.22*(1.-cos(a)))));":""}float px=fwidth(vUv.x)/.23,f=abs(fract(vUv.x/.23)-.5);outgoingLight*=mix(.80,1.12-.95*smoothstep(.10,.34,f),1.-smoothstep(.35,1.1,px));`);
+  if(far)for(const [a,b,y0,y1,low] of FIN){M.finFar??=finFar(FIN_C,true);M.finFarLow??=finFar("#b89a74");                                              // from afar one swaying sheet, its fins drawn as lines
+    const nu=Math.round((b-a)/.5),ny=low?7:22;for(let i=0;i<nu;i++)for(let j=0;j<ny;j++){const q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([p,r])=>[a+(b-a)*p/nu,y0+(y1-y0)*r/ny]).reverse();face(podium,low?M.finFarLow:M.finFar,q.map(([u,y])=>K.at(u,y,sway(u,y,low))),q);}}
+  K.bar(podium,M.cap,14.81,UE+.1,14.4,14.67,-.2,.66);K.bar(podium,M.cap,14.81,14.93,7.2,14.4,-.1,.24);
   K.bar(podium,M.band,9.63,UE+.1,5.95,7.2,-.1,1.86);K.bar(podium,M.band,9.63,9.9,3.5,5.95,-.1,.75);
   // the terrace on the podium: timber screens between white posts
   K.bar(podium,M.slats,14.9,UE,14.67,16.05,-.05,.05);for(let u=15;u<UE;u+=1.63)K.bar(podium,M.post,u-.06,u+.06,14.67,16.2,-.05,.16);
   // thin white canopies over the pavement on both sides of the entrance
-  K.bar(podium,M.white,6.5,23.4,3.36,3.6,-1.2,.95);K.bar(podium,M.white,31.4,UE,3.36,3.6,-1.2,.95);
+  K.bar(podium,M.white,5.95,23.4,3.36,3.6,-1.2,.95);K.pane(podium,M.shade,5.9,10,3.6,7.1,-.02);K.bar(podium,M.white,31.4,UE,3.36,3.6,-1.2,.95);
   // the entrance: a tall dark recess; plates cut in waves hang over it, one behind the other
   {const [a,b]=[23.6,31.5],inner=wall([K.at(b,0,-2.9)[0],K.at(b,0,-2.9)[2]],[K.at(a,0,-2.9)[0],K.at(a,0,-2.9)[2]]);mods.inner=inner;
     for(const [u,s] of [[a,1],[b,-1]]){const p=K.at(u,0,-2.9),q=K.at(u,0,.2),w=s>0?wall([p[0],p[2]],[q[0],q[2]]):wall([q[0],q[2]],[p[0],p[2]]);w.pane(hall,far?M.back:M.gframe,s>0?0:1.15,s>0?w.L-1.15:w.L,0,3.4);w.pane(hall,M.back,0,w.L,3.4,6);}
     // Contour of a plate, from the foot of the left jamb over the wavy head to the foot of the right one; out: the same point on its outer edge.
-    const plates=far?3:10;for(let k=0;k<plates;k++){const f=k/(plates-1),d=.62-f*2.3,R=.85,jl=.02,jr=.16+.75*f,foot=3.4,top=5.80-.20*f,n=far?5:12,rim=[];
-      const bend=(y,q)=>q*(.10+.06*f)*Math.sin((y-foot)*2.9+f*1.7);
-      for(let i=0;i<=n;i++){const y=foot+(top-R-foot)*i/n;rim.push([b-jl,y,b+.02,y]);}
-      for(let i=1;i<=n;i++){const q=i/n*Math.PI/2;rim.push([b-jl-R+R*Math.cos(q),top-R+R*Math.sin(q),b+.02,Math.min(5.96,top-R+R*Math.sin(q)+.4*i/n)]);}
-      const L0=b-jl-R,L1=a+jr+R,m=far?10:44;for(let i=1;i<m;i++){const s=i/m,u=L0+(L1-L0)*s,ease=Math.min(1,Math.min(s,1-s)*7);rim.push([u,top-ease*((.13+.05*f)*Math.sin(s*15.2+f*1.0-.6)+(.12+.62*f)*Math.exp(-Math.pow((s-.56)/.16,2))),u,5.96]);}
-      for(let i=n;i>=0;i--){const q=i/n*Math.PI/2;rim.push([a+jr+R-R*Math.cos(q),top-R+R*Math.sin(q),a-.02,Math.min(5.96,top-R+R*Math.sin(q)+.4*i/n)]);}
-      for(let i=n-1;i>=0;i--){const y=foot+(top-R-foot)*i/n;rim.push([a+jr+bend(y,1),y,a-.02,y]);}
-      for(let i=0;i<rim.length-1;i++){const [u0,y0,U0,Y0]=rim[i],[u1,y1,U1,Y1]=rim[i+1];face(hall,M.fin,[K.at(u0,y0,d),K.at(u1,y1,d),K.at(U1,Y1,d),K.at(U0,Y0,d)]);face(hall,M.fin,[K.at(u0,y0,d-.05),K.at(u1,y1,d-.05),K.at(u1,y1,d),K.at(u0,y0,d)]);}
+    // The hem has small folds and one deep one that grows towards the glass; the right jamb waves like the fins beside it.
+    const plates=far?4:15,hem=(u,f)=>.15+.055*Math.sin(u*3.35+.7+f)+(.12+.50*f)*Math.exp(-Math.pow((u-28.15)/.80,2))+(.05+.16*f)*Math.exp(-Math.pow((u-30.45)/.45,2))+(.05+.14*f)*Math.exp(-Math.pow((u-26.0)/.50,2))+.10*f;
+    for(let k=0;k<plates;k++){const f=k/(plates-1),d=.55-f*2.35,h=far?.05:.034,jr=.20+.34*f,foot=3.42,R=.62,n=far?7:22,m=far?12:60,rim=[],bend=y=>.085*Math.cos(3.6*(y-4.35)+f*.9);
+      for(let i=0;i<=m;i++){const u=b-.02-(b-.02-(a+jr+R))*i/m;rim.push([u,5.94-hem(u,f),u,5.94]);}
+      const y0=rim[m][1],n2=far?3:9;for(let i=1;i<=n2;i++){const q=i/n2*Math.PI/2;rim.push([a+jr+R-(R-bend(y0-R))*Math.sin(q),y0-R+R*Math.cos(q),a+(jr+R)*(1-i/n2),5.94]);}
+      for(let i=1;i<=n;i++){const y=y0-R-(y0-R-foot)*i/n;rim.push([a+jr+bend(y),y,a,y]);}
+      for(let i=0;i<rim.length-1;i++){const [u0,y0,U0,Y0]=rim[i],[u1,y1,U1,Y1]=rim[i+1],g=i<m+n2?M.head:M.jamb,uv=[[u0,y0],[u1,y1],[U1,Y1],[U0,Y0]];face(hall,g,[K.at(u0,y0,d),K.at(u1,y1,d),K.at(U1,Y1,d),K.at(U0,Y0,d)],uv);if(!far)face(hall,g,[K.at(U0,Y0,d-h),K.at(U1,Y1,d-h),K.at(u1,y1,d-h),K.at(u0,y0,d-h)],[uv[3],uv[2],uv[1],uv[0]]);face(hall,M.edge,[K.at(u0,y0,d-h),K.at(u1,y1,d-h),K.at(u1,y1,d),K.at(u0,y0,d)]);}
     }
+    if(!far)for(const [p,q] of [[a+.05,a+.86],[b-.42,b-.05]]){K.pane(hall,M.tube,p,q,4.2,5.95,-2.2);K.bar(hall,M.white,p,q,3.5,4.2,-2.6,-2.15);} // upright tubes over a white block beside the glass
     if(far)K.pane(hall,M.dark,a,b,0,5.95,-3.1);else for(const [p,q] of [[a-.15,24.0],[31.1,b+.15]])K.pane(hall,M.steel,p,q,0,5.95,-2.93);
     K.pane(hall,M.glass,24.05,31.1,3.6,5.95,-2.9);K.pane(hall,M.glass,24.05,31.1,.05,3.42,-2.9);
-    K.bar(hall,M.steel,30.9,31.15,0,5.95,-3,-2.75);K.bar(hall,M.steel,23.95,24.15,0,5.95,-3,-2.75);K.bar(hall,M.steel,24,31.1,3.4,3.55,-3,-2.3);
+    K.bar(hall,M.steel,31.0,31.12,0,5.95,-3,-2.8);K.bar(hall,M.steel,23.98,24.10,0,5.95,-3,-2.8);K.bar(hall,M.steel,24,31.1,3.42,3.52,-3,-2.35);
     if(far)face(hall,M.stone,[K.at(b,.02,-.95),K.at(a,.02,-.95),K.at(a,.02,-2.9),K.at(b,.02,-2.9)]);}
   // a dark lining behind the fronts, so that no joint between them shows the street beyond
-  if(!far){W.pane(shops,M.dark,.3,W.L-.3,2.6,10.4,-.42);W.pane(shops,M.dark,.3,W.L-3.5,0,3,-9);front.bar(podium,M.plain,W.L+D-.12,W.L+D-.01,2.4,10,-1,-.02);K.pane(shops,M.dark,.3,23.62,3.3,9.4,-.45);K.pane(shops,M.dark,31.5,K.L-.3,3.3,14,-.45);K.pane(shops,M.dark,8,23.62,0,3.4,-7);K.pane(shops,M.dark,32,K.L-4,0,3.4,-8);K.pane(shops,M.shade,5.9,6.6,0,7.2,-.6);}
+  if(!far){W.pane(shops,M.dark,.3,W.L-.3,2.6,10.4,-.42);W.pane(shops,M.dark,.3,W.L-3.5,0,3,-9);front.bar(podium,M.plain,W.L+D-.12,W.L+D-.01,2.4,10,-1,-.02);K.pane(shops,M.dark,.3,23.62,3.3,9.4,-.45);K.pane(shops,M.dark,31.5,K.L-.3,3.3,14,-.45);K.pane(shops,M.dark,6,23.62,0,3.4,-7);K.pane(shops,M.dark,32,K.L-4,0,3.4,-8);}
   // the closed parts of the ground floor
-  if(far){K.pane(shops,M.black,31.5,UE,0,3.36,-.95);K.pane(shops,M.stone,6.5,23.6,0,3.36,-.95);}
+  if(far){K.pane(shops,M.black,31.5,UE,0,3.36,-.95);K.pane(shops,M.stone,5.95,23.6,0,3.36,-.95);}
   // sides towards The ONE and Champagne Court: both stand against their neighbours, no photograph
   {const P=[[51.3,-361.6],[51.9,-358.4],[52.3,-356.5],[53.6,-350.2],[51.6,-349.7],[59,-313.5],[59.5,-311.3],[46.2,-307.8],[45.8,-307.7],[34.6,-304.8],[13.7,-299.3],[6.1,-297.3],[3.9,-296.7],[-4.6,-294.5]].map(([x,z])=>[x-23,z+328]);
     P.slice(1).forEach((q,i)=>{const w=wall(q,P[i]);w.pane(podium,M.plain,0,w.L,0,DECK+.6);});
@@ -212,35 +217,49 @@ window.buildTheMira=detail=>{
 
   // Alone in the viewer the building stands on a strip of pavement that fades out; on the map the streets are the district's.
   if(!detail&&window.HK_PROPS.roadside){const g=group("ground");g.name="studio_only_road_extension";const r=window.HK_PROPS.roadside({hk,group:g,seed:"the-mira"});
-    r.fade([[28.3,-33.6],[29.3,-28.5],[30.6,-22.2],[28.6,-21.7],[36,14.5],[36.5,16.7],[11.6,23.2],[-9.3,28.7],[-27.6,33.5],C].map(([x,z])=>[2+(x-2)*.982,-6+(z+6)*.982]),{surface:"bricks",from:[.21,.205,.20],to:[.29,.28,.27],size:[.2,.1],width:7,out:4,closed:true,side:-1,y:0});r.finish("pavement");}
+    r.fade([[28.3,-33.6],[29.3,-28.5],[30.6,-22.65],[28.5,-22.15],[36,14.5],[36.5,16.7],[11.6,23.2],[-9.3,28.7],[-27.6,33.5],C].map(([x,z])=>[2+(x-2)*.982,-6+(z+6)*.982]),{surface:"bricks",from:[.21,.205,.20],to:[.29,.28,.27],size:[.2,.1],width:4.6,out:2.6,closed:true,side:-1,y:0});r.finish("pavement");}
 
   // ---- signs. The hotel's own thin round letters, stroke by stroke (2020-07, 2022-08). Unit: the height of a small letter.
   const arc=(x,y,r,a,b,n=12)=>Array.from({length:n+1},(_,i)=>{const t=(a+(b-a)*i/n)*Math.PI/180;return [x+r*Math.cos(t),y+r*Math.sin(t)];});
   const GLYPH={t:[.72,[[.2,0],[.2,1.5]],[[0,.93],[.72,.93]]],h:[.68,[[0,0],[0,1.5]],[...arc(.31,.62,.31,180,0),[.62,0]]],e:[1.06,[[1.1,.42],[.02,.42]],[...arc(.5,.5,.5,8,318,22)]],m:[1.18,[[0,0],[0,.66],...arc(.29,.69,.29,180,0),[.58,0]],[...arc(.87,.69,.29,180,0),[1.16,0]]],i:[.05,[[0,0],[0,.98]]],r:[.34,[[0,0],[0,.6],...arc(.36,.62,.36,180,92,8)]],a:[1.02,arc(.5,.5,.5,0,360,24),[[1,0],[1,1]]],
-    p:[1.02,arc(.5,.5,.5,0,360,24),[[0,1],[0,-.45]]],l:[.05,[[0,0],[0,1.5]]],c:[.86,arc(.5,.5,.5,45,315,18)],"2":[.8,[...arc(.38,1.1,.36,165,-35,12),[0,.02],[.8,.02]]],G:[1.36,[...arc(.7,.7,.68,45,360,22),[.75,.7]]],O:[1.4,arc(.7,.7,.7,0,360,28)],"0":[1.4,arc(.7,.7,.7,0,360,28)]," ":[.35]};
-  const word=(g,m,w,text,t0,t1,y,d,deep=.08,thick=.15,gap=.27)=>{let at=0;const set=[];for(const ch of text){const [wide,...s]=GLYPH[ch];for(const line of s)set.push(line.map(([x,v])=>[x+at,v]));at+=wide+gap;}
+    p:[1.02,arc(.5,.5,.5,0,360,24),[[0,1],[0,-.45]]],l:[.05,[[0,0],[0,1.5]]],c:[.86,arc(.5,.5,.5,45,315,18)],"2":[.62,[...arc(.29,.80,.28,165,-35,12),[0,.02],[.62,.02]]],G:[1.36,[...arc(.7,.7,.68,45,360,22),[.75,.7]]],O:[1.4,arc(.7,.7,.7,0,360,28)],"0":[1.4,arc(.7,.7,.7,0,360,28)]," ":[.35]};
+  const word=(g,m,w,text,t0,t1,y,d,deep=.08,thick=.15,gap=.27,side=m)=>{let at=0;const set=[];for(const ch of text){const [wide,...s]=GLYPH[ch];for(const line of s)set.push(line.map(([x,v])=>[x+at,v]));at+=wide+gap;}
     const k=(t1-t0)/(at-gap),r=thick*k/2,step=far?3:1;
     for(let line of set){if(step>1&&line.length>6)line=line.filter((_,i)=>i%step===0||i===line.length-1);const n=line.length,off=line.map((p,i)=>{const a=line[Math.max(0,i-1)],b=line[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [-(b[1]-a[1])/l*r,(b[0]-a[0])/l*r];}),at_=(i,s,q)=>w.at(t0+line[i][0]*k+off[i][0]*s,y+line[i][1]*k+off[i][1]*s,q);
-      for(let i=0;i<n-1;i++){face(g,m,[at_(i,-1,d+deep),at_(i+1,-1,d+deep),at_(i+1,1,d+deep),at_(i,1,d+deep)]);if(!far)for(const s of [1,-1]){const q=[at_(i,s,d+deep),at_(i+1,s,d+deep),at_(i+1,s,d),at_(i,s,d)];face(g,m,s<0?q.reverse():q);}}}
+      for(let i=0;i<n-1;i++){face(g,m,[at_(i,-1,d+deep),at_(i+1,-1,d+deep),at_(i+1,1,d+deep),at_(i,1,d+deep)]);if(!far)for(const s of [1,-1]){const q=[at_(i,s,d+deep),at_(i+1,s,d+deep),at_(i+1,s,d),at_(i,s,d)];face(g,side,s<0?q.reverse():q);}}}
     return k;};
   const KR=wall([28.3,-33.6],C),ku=u=>KR.L-u;                                              // Kimberley Road left to right, for lettering
-  const poster=(g,w,t0,t1,y0,y1,d,W_,H_,paint,more={})=>{const pic=hk.canvas(W_,H_,paint),m=new T.Mesh(new T.PlaneGeometry(t1-t0,y1-y0),std("#fff",.6,0,{map:pic,...more}));if(more.emissive)m.material.emissiveMap=pic;m.position.set(...w.at((t0+t1)/2,(y0+y1)/2,d));m.rotation.y=w.turn;m.name="the-mira_sign";m.userData.sign=true;m.renderOrder=3;g.add(m);return m;};
+  const poster=(g,w,t0,t1,y0,y1,d,W_,H_,paint,more={})=>{const pic=paint.isTexture?paint:hk.canvas(W_,H_,paint),m=new T.Mesh(new T.PlaneGeometry(t1-t0,y1-y0),std("#fff",.6,0,{map:pic,...more}));if(more.emissive)m.material.emissiveMap=pic;m.position.set(...w.at((t0+t1)/2,(y0+y1)/2,d));m.rotation.y=w.turn;m.name="the-mira_sign";m.userData.sign=true;m.renderOrder=3;g.add(m);return m;};
   const clearText={transparent:true,depthWrite:false,alphaTest:.05},sans='"Helvetica Neue",Arial,Helvetica,sans-serif',serif='"Bodoni 72","Didot","Times New Roman",serif';
-  const line=(g,w,text,t0,t1,y0,y1,d,color,font=sans,weight=700,glow=0)=>poster(g,w,t0,t1,y0,y1,d,Math.min(1024,Math.round(128*(t1-t0)/(y1-y0))),128,(c,x,h)=>{c.font=`${weight} 120px ${font}`;const m=c.measureText(text);c.fillStyle=color;c.setTransform((x-8)/m.width,0,0,(h-8)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent),4,h-4-m.actualBoundingBoxDescent*(h-8)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent));c.fillText(text,0,0);},{...clearText,...(glow?{emissive:"#ffffff",emissiveIntensity:glow}:{})});
-  Object.assign(mods,{group,GLYPH,front,corner,V,D,KR,ku,word,poster,line,clearText,sans,serif,half,sway,FIN,UE,arc});
+  // One picture for the same words in the same ink, however often they hang.
+  const inks=new Map(),line=(g,w,text,t0,t1,y0,y1,d,color,font=sans,weight=700,glow=0)=>{const x=Math.min(768,16*Math.round(6*(t1-t0)/(y1-y0))),key=[text,color,font,weight,x].join();
+    if(!inks.has(key))inks.set(key,hk.canvas(x,96,(c,x,h)=>{c.font=`${weight} 90px ${font}`;const m=c.measureText(text),k=(h-6)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);c.fillStyle=color;c.setTransform((x-6)/m.width,0,0,k,3,h-3-m.actualBoundingBoxDescent*k);c.fillText(text,0,0);}));
+    return poster(g,w,t0,t1,y0,y1,d,0,0,inks.get(key),{...clearText,...(glow?{emissive:"#ffffff",emissiveIntensity:glow}:{})});};
+  Object.assign(mods,{group,GLYPH,front,corner,V,D,KR,ku,word,poster,line,clearText,sans,serif,arrows,half,sway,FIN,UE,arc});
+  // Descente's three arrows and Coach's carriage, drawn by hand after the photographs of 2022-08-31
+  function arrows(t,y,k,d){const side=[[41,10],[18,10],[0,24],[0,54],[29,54],[21,46],[41,30]],m=M.pale??=std("#efe3bd",.5,0,{emissive:"#efe3bd",emissiveIntensity:.22}),q=(P,flip)=>P.map(([x,v])=>[t+(flip?112-x:x)*k,y-v*k]);
+    const fan=(P,ccw)=>{const v=P.map(p=>new T.Vector2(...p));for(const f of T.ShapeUtils.triangulateShape(v,[])){let a=f.map(i=>P[i]);if((a[1][0]-a[0][0])*(a[2][1]-a[0][1])-(a[1][1]-a[0][1])*(a[2][0]-a[0][0])<0)a.reverse();face(signs,m,a.map(p=>front.at(...p,d)));}};
+    fan(q([[20,0],[92,0],[96,7],[16,7]]));fan(q(side));fan(q(side,true));fan(q([[43,27],[69,27],[69,60],[88,60],[56,93],[24,60],[43,60]]));}
+  const coach=(w,t0,y,high,d)=>poster(signs,w,t0-high*.95,t0+high*.95,y,y+high,d,244,128,(c,W_,H_)=>{c.strokeStyle=c.fillStyle="#d9ad6c";c.lineCap="round";const l=(w,...p)=>{c.lineWidth=w;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();},o=(x,y,a,b,r=0)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,7);c.fill();};
+      for(const [x,r] of [[178,24],[222,18]]){c.lineWidth=5;c.beginPath();c.arc(x,122-r,r,0,7);c.stroke();for(let i=0;i<4;i++)l(3,[x-r*Math.cos(i*.785),122-r-r*Math.sin(i*.785)],[x+r*Math.cos(i*.785),122-r+r*Math.sin(i*.785)]);}
+      c.beginPath();c.moveTo(166,72);c.lineTo(228,72);c.lineTo(234,46);c.lineTo(204,54);c.lineTo(176,52);c.fill();o(172,34,9,13,.3);o(174,15,6,7);l(5,[172,32],[150,44]);l(2,[150,44],[60,50]);
+      for(const x of [92,56]){o(x+20,64,27,13,-.08);o(x-6,46,9,20,-.55);o(x-17,30,12,6,.35);l(6,[x+2,72],[x-8,92],[x-2,116]);l(6,[x+10,74],[x+6,96],[x-6,114]);l(6,[x+38,70],[x+46,92],[x+38,118]);l(6,[x+32,74],[x+34,96],[x+48,114]);l(5,[x+46,58],[x+56,76]);}
+      l(4,[60,122],[160,122]);},{...clearText,emissive:"#ffffff",emissiveIntensity:.35});
+  coach(front,V(6.57),6.82,.62,.03);coach(corner,corner.L-D-2.92,6.72,.62,.03);
   // roof board on struts over the Nathan Road parapet (light grey by 2023-04)
   const RB=[17.5,48.2,50.95,55.9];W.bar(signs,M.sign,...RB,-1.5,-1.2);
-  word(signs,M.letter,W,"the mira",24.95,40.6,52.45,-1.2,.22,.17);line(signs,W,"HONG KONG",29.6,36,51.3,52.05,-1.16,"#f4f3f0");
+  word(signs,M.letter,W,"the mira",24.95,40.6,52.45,-1.2,.30,.19,.27,M.side);line(signs,W,"HONG KONG",29.65,36.05,51.24,51.99,-1.17,"#6a655f",sans,800);line(signs,W,"HONG KONG",29.6,36,51.3,52.05,-1.13,"#fbfaf7",sans,800);
   for(let t=RB[0]+1;t<RB[1];t+=far?7:3.6){beam(signs,M.mech,W.at(t,TOP-.6,-1.6),W.at(t,RB[3],-1.6),.16);beam(signs,M.mech,W.at(t,TOP-.6,-5),W.at(t,RB[3]-.8,-1.6),.13);}
-  word(signs,M.letter,KR,"the mira",ku(12.6),ku(2.2),46.9,0,.18,.17);line(signs,KR,"HONG KONG",ku(9.6),ku(5.2),46.0,46.5,.10,"#f4f3f0");
+  word(signs,M.letter,KR,"the mira",ku(12.7),ku(2.75),47.86,0,.18,.19,.27,M.side);line(signs,KR,"HONG KONG",ku(9.86),ku(5.68),46.55,47.05,.14,"#f4f3f0",sans,800);
   word(signs,M.grey,KR,"the mira",ku(29.0),ku(25.05),6.45,1.86,.06,.13);line(signs,KR,"HONG KONG",ku(27.9),ku(26.2),6.14,6.28,1.89,"#a39e94");
-  word(signs,M.lit,KR,"the mira",ku(29.35),ku(25.0),3.58,-2.5,.10,.12);
+  word(signs,M.bright,KR,"the mira",ku(29.35),ku(25.0),3.58,-2.5,.10,.095);
   word(signs,M.lit,KR,"miraplace2",ku(38.9),ku(36.5),2.86,-.88,.05,.12);
-  word(signs,M.slot,front,"mira",V(41.6),V(43.8),3.62,.32,.10,.11);word(signs,M.red,front,"place",V(44.1),V(46.75),3.62,.32,.10,.11);word(signs,M.slot,front,"2",V(47.05),V(47.6),3.62,.32,.10,.16);
+  for(const [ch,t,wide,c] of [["m",41.6,1.18,"#2d2527"],["i",42.54,.05,"#33262a"],["r",42.75,.34,"#3d272c"],["a",43.14,1.02,"#5a2731"],["p",43.98,1.02,"#8f2037"],["l",44.82,.05,"#a01d38"],["a",45.03,1.02,"#9c1f38"],["c",45.87,.86,"#7b2234"],["e",46.6,1.06,"#50232d"],["2",47.47,.62,"#2b2325"]])word(signs,std(c,.25,.6),front,ch,V(t),V(t)+wide*.647,3.62,.32,.10,.12); // bronze turning to red and back
+
   word(signs,M.letter,front,"G2000",V(30.1),V(35.35),5.95,.10,.14,.17,.02);
-  line(signs,front,"DESCENTE",V(18.9),V(20.95),6.72,7.06,.14,"#f0e2b4",sans,800,.35);
-  line(signs,front,"COACH",V(5.15),V(8.0),6.2,6.75,.03,"#e6c391",serif);line(signs,front,"NEW YORK",V(5.85),V(7.3),5.82,6.0,.03,"#e8e4dc");
-  line(signs,corner,"COACH",corner.L-D-4.35,corner.L-D-1.5,6.05,6.65,.03,"#e6c391",serif);line(signs,corner,"NEW YORK",corner.L-D-3.6,corner.L-D-2.3,5.65,5.85,.03,"#e8e4dc");
+  line(signs,front,"DESCENTE",V(18.9),V(20.95),6.72,7.06,.06,"#f0e2b4",sans,800,.35);arrows(V(18.88),6.6,.0186,.03);
+  line(signs,front,"COACH",V(5.15),V(8.0),6.2,6.75,.03,"#dcb06c",serif,700,.35);line(signs,front,"NEW YORK",V(5.85),V(7.3),5.82,6.0,.03,"#e8e4dc");
+  line(signs,corner,"COACH",corner.L-D-4.35,corner.L-D-1.5,6.05,6.65,.03,"#dcb06c",serif,700,.35);line(signs,corner,"NEW YORK",corner.L-D-3.6,corner.L-D-2.3,5.65,5.85,.03,"#e8e4dc");
 
   // ---- roof: positions from the satellite picture, heights guessed except the lift house (2010-07)
   {const p=K.at(9.7,0,-1.2),q=K.at(4.8,0,-1.2),n=wall([p[0],p[2]],[q[0],q[2]]);n.bar(roof,M.plant,0,n.L,TOP-.5,53.5,-6,0);n.bar(roof,M.mech,.5,1.6,51.8,53,-.1,.06);}
@@ -248,10 +267,21 @@ window.buildTheMira=detail=>{
   for(let i=0;i<4;i++){const c=[-18.6+i*.38,-1+i*7.1];block(roof,M.tower,c[0]-2.3,c[0]+2.3,TOP+.5,TOP+2.5,c[1]-2.5,c[1]+2.5);block(roof,M.plant,c[0]-2.3,c[0]+2.3,TOP+2.5,TOP+3.1,c[1]-2.5,c[1]+2.5);if(!far)for(const x of [-2.1,2.1])for(const z of [-2.3,2.3])block(roof,M.mech,c[0]+x-.1,c[0]+x+.1,TOP-.55,TOP+.5,c[1]+z-.1,c[1]+z+.1);half2(c);}
   function half2([x,z]){const n=far?8:20;for(let i=0;i<n;i++){const p=(k,y,r=1.75)=>[x+r*Math.cos(k/n*6.2832),y,z+r*Math.sin(k/n*6.2832)];face(roof,M.mech,[p(i+1,TOP+3.1),p(i,TOP+3.1),p(i,TOP+3.75),p(i+1,TOP+3.75)].reverse());face(roof,M.slot,[[x,TOP+3.5,z],p(i+1,TOP+3.5),p(i,TOP+3.5)]);}}
   for(const [a,b,d] of [[17,52,-7.5],[17,52,-13],[20,20.6,0],[36,36.6,0],[50,50.6,0]])if(d)K.bar(roof,M.plant,a,b,TOP+1.4,TOP+1.8,d-.4,d);else K.bar(roof,M.plant,a,b,TOP+1.4,TOP+1.8,-13,-7.5);
-  // ---- the bridge to Mira Place 1: only its end at this building
-  K.bar(bridge,M.white,36.3,40.9,9.75,11.7,.1,2.4);K.bar(bridge,M.white,36.3,40.9,13.2,15.2,.1,2.4);for(const u of [36.4,40.8])K.bar(bridge,M.tall,u-.05,u+.05,11.7,13.2,.1,2.35);K.pane(bridge,M.dark,36.45,40.75,11.7,13.2,1.2);
+  // ---- the bridge across Kimberley Road to Mira Place 1 (2022-04-09, 2020-03): square to the front, white panels, a band of glass
+  // with the name on its west side, lamps on arms above it. Where it meets this wall was read off two solved photographs.
+  {const [A,B,E]=[36.8,41.7,16.75],[Y0,Y1,Y2,Y3]=[9.7,11.4,13.3,15.1],p=(u,d)=>{const q=K.at(u,0,d);return [q[0],q[2]];},west=wall(p(A,E),p(A,.2)),east=wall(p(B,.2),p(B,E)),L=west.L,g=bridge;
+    for(const [w,flip] of [[west,false],[east,true]]){const at=t=>flip?L-t:t,span=(m,a,b,y0,y1,d)=>w.pane(g,m,Math.min(at(a),at(b)),Math.max(at(a),at(b)),y0,y1,d),bar=(m,a,b,...r)=>w.bar(g,m,Math.min(at(a),at(b)),Math.max(at(a),at(b)),...r);
+      span(M.panel,0,L,Y0,Y1,0);span(M.panel,0,L,Y2,Y3,0);span(M.panel,0,1.6,Y1,Y2,0);span(M.panel,L-.9,L,Y1,Y2,0);span(far?M.tall:M.glass,1.6,L-.9,Y1,Y2,-.10);
+      for(const t of [4.15,8.75,13.5])bar(M.post,t-.14,t+.14,Y1,Y2,-.2,-.03);
+      if(!far){bar(M.panel,0,L,Y1-.06,Y1,-.25,.02);bar(M.panel,0,L,Y2,Y2+.05,-.25,.02);w.pane(g,M.soffit,0,L,Y0,Y1,-.16);w.pane(g,M.soffit,0,L,Y2,Y3,-.16);}}
+    const quad=(m,y,u0,u1,d0,d1,up)=>{const q=[[u0,d1],[u1,d1],[u1,d0],[u0,d0]],f=q.map(([u,d])=>K.at(u,y,d));face(g,m,up?f.reverse():f,up?q.reverse():q);};
+    quad(M.under,Y0,A,B,.2,E,false);quad(M.deck,Y3-.06,A,B,.2,E,true);K.pane(g,M.panel,A,B,Y0,Y3,E);
+    word(signs,M.letter,west,"mira",5.75,8.42,12.0,.0,.10,.12);word(signs,M.letter,west,"place",8.85,12.95,12.0,.0,.10,.10);
+    if(!far){quad(M.dark,Y1-.11,A+.15,B-.15,.2,E,true);quad(M.warm,Y2+.02,A+.15,B-.15,.2,E,false);for(let i=0;i<3;i++)quad(M.lit,Y2-.0-.01*i,A+1.1+i*1.25,A+1.15+i*1.25,.6,E-.6,false);
+      for(const u of [1.2,2.45,3.7])quad(M.slot,Y0-.012,A+u-.014,A+u+.014,.2,E,false);for(let d=1.65;d<E;d+=1.45)quad(M.slot,Y0-.012,A,B,d-.014,d+.014,false);
+      for(const w of [west,east])beam(g,M.mech,w.at(.1,Y3+.42,-.1),w.at(L-.1,Y3+.42,-.1),.05,5);for(let t=.4;t<L;t+=2.6)for(const w of [west,east])beam(g,M.mech,w.at(t,Y3-.05,-.1),w.at(t,Y3+.42,-.1),.04,4);
+      for(const t of [3.6,6.9,10.2,13.6]){beam(g,M.slot,west.at(t,Y3,-.12),west.at(t,Y3+.95,.75),.05,5);west.bar(g,M.slot,t-.2,t+.2,Y3+.88,Y3+1.02,.62,.92);}}}
 
-  if(!far){for(const d of [.55,1.1,1.65,2.2])K.bar(bridge,M.slot,36.3,40.9,9.735,9.75,d-.012,d+.012);for(let u=37.2;u<40.8;u+=.9)K.bar(bridge,M.slot,u-.012,u+.012,9.735,9.75,.1,2.4);} // white panels under the bridge
   if(far){                                                                              // street level from afar; the near model builds the shops
     front.pane(shops,M.warm,V(-.3),V(14.05),.1,2.95,-.5);front.pane(shops,M.warm,V(14.95),V(39.75),.1,2.85,-.5);front.pane(shops,M.stone,V(40.75),W.L+D,0,2.6,-.3);
     front.pane(shops,M.orange,V(43.7),V(47.25),0,2.55,-.2);front.pane(shops,M.yellow,V(48.2),V(51.4),0,2.55,-.2);front.pane(shops,M.dark,V(44.1),V(46.9),0,2.3,-.17);front.pane(shops,M.dark,V(48.5),V(51.1),0,2.3,-.17);

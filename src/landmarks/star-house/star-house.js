@@ -151,7 +151,7 @@ window.buildStarHouse=detail=>{
   grid(east,run(0,5,4.65,.36),{framed:12,share:.93});
   // the light wells: the orthophoto shows the same ledges on the walls that face west; the rest is inferred
   const wells=[wall([-11.6,-20.5],[-11.6,3.7]),wall([19.05,-20.5],[19.05,3.7]),wall([-18.1,3.7],[-18.1,-20.5]),wall([12.45,3.7],[12.45,-20.5])];
-  for(const w of wells)grid(w,run(0,5,4.4,.45,.3),{share:.4,plain:far});
+  for(const w of wells){grid(w,run(0,5,4.4,.45,.3),{share:.4,plain:far});for(const [a,b] of [[-.05,.32],[24.08,w.L+.05]])w.pane(tower,M.wall,a,b,POD,56.5,-.02);}
 
   // ---- the plain ends: smooth plaster with a joint at every storey, a pair of windows to each
   const EW=wall([-45.65,5.1],[-45.65,18.12]),EE=wall([43.05,18.1],[43.05,4.75]),SW=wall([-45.65,18.12],[X0,18.12]),SE=wall([39.39,18.12],[43.05,18.12]);
@@ -174,7 +174,7 @@ window.buildStarHouse=detail=>{
   
   block(tower,M.wall,42.6,43.42,20.8,56.5,-21.2,-20.2);block(tower,M.wall,-43.6,-42.7,19.3,56.5,-23,-22.4);
   // north faces: the one photographed (2013, the west wing) is plain plaster; the others are taken to be alike, unverified
-  const N=[[37.4,-22.9,19.1],[43.4,-21.2,37.4],[6.72,-22.9,-11.5],[12.55,-21.5,6.72],[-23.96,-22.95,-43.5],[-18.1,-21.5,-23.96]];
+  const N=[[37.4,-22.9,19.05],[43.4,-21.2,37.4],[6.72,-22.9,-11.6],[12.55,-21.5,6.72],[-23.96,-22.95,-43.5],[-18.1,-21.5,-23.96]];
   for(const [x0,z,x1] of N){const w=wall([x0,z],[x1,z]);w.pane(tower,M.wall,0,w.L,POD,56.5);}
   for(const [x,z0,z1] of [[37.4,-21.2,-22.9],[6.72,-21.5,-22.9],[-23.96,-21.5,-22.95]]){const w=wall([x,z0],[x,z1]);w.pane(tower,M.wall,0,w.L,POD,56.5);}
   for(const [x0,x1] of [[-18.1,-11.6],[12.45,19.05]]){const w=wall([x1,3.7],[x0,3.7]);w.punch(tower,M.wall,0,w.L,POD,56.5,far?[]:Array.from({length:13},(_,i)=>[2.2,4.4,row(i+1)-1.3,row(i+1)-.1,i%2?M.w1:M.w0]),.12);}

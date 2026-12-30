@@ -155,11 +155,11 @@ window.buildStreetFronts=function(id,eye,shown){
     F.shop=(u0,u1,{top=2.9,type="glass",frame="3a3835",colour:c="9a9a96",room="cfc4ac",goods=.6,deep=type==="shutter"?.12:.22,inside=2.6,panes=3,sill=.12,lit=.9,floor="6f6a62",half=0,sells=trade}={})=>{
       const hole={u0,u1,v0:.02,v1:top,deep},z=-deep;
       if(type==="shutter"){plane(u0,u1,.02,top,z,{kind:"shutter",colour:c,dirt:.8});F.box(u0,u1,.02,.12,z,z+.05,{kind:"metal",colour:"5a5852"});F.box(u0,u0+.07,.02,top,z,z+.07,{kind:"metal",colour:"6d6a63"});F.box(u1-.07,u1,.02,top,z,z+.07,{kind:"metal",colour:"6d6a63"});return hole;}
-      // The room behind: floor, ceiling with tubes, side walls and a back wall with shelves.
+      // The room behind the opening, whose own edges the wall makes: floor, ceiling with tubes, side walls, a back wall with shelves.
       const back=z-inside,o={dirt:.1},dim=p=>lit;
-      face(big,[P(u0,.02,back),P(u1,.02,back),P(u1,.02,0),P(u0,.02,0)],N(0,1,0),{...o,colour:floor,kind:"room",light:lit*.8});
-      face(big,[P(u0,top,back),P(u1,top,back),P(u1,top,0),P(u0,top,0)],N(0,-1,0),{...o,colour:room,kind:"room",light:lit});
-      for(const [x,n] of [[u0,1],[u1,-1]])face(big,[P(x,.02,back),P(x,.02,0),P(x,top,0),P(x,top,back)],N(n,0,0),{...o,colour:room,kind:goods?sells:"room",light:lit*.9,dirt:goods,uv:[[0,0],[inside,0],[inside,top],[0,top]]});
+      face(big,[P(u0,.02,back),P(u1,.02,back),P(u1,.02,z),P(u0,.02,z)],N(0,1,0),{...o,colour:floor,kind:"room",light:lit*.8});
+      face(big,[P(u0,top,back),P(u1,top,back),P(u1,top,z),P(u0,top,z)],N(0,-1,0),{...o,colour:room,kind:"room",light:lit});
+      for(const [x,n] of [[u0,1],[u1,-1]])face(big,[P(x,.02,back),P(x,.02,z),P(x,top,z),P(x,top,back)],N(n,0,0),{...o,colour:room,kind:goods?sells:"room",light:lit*.9,dirt:goods,uv:[[0,0],[inside,0],[inside,top],[0,top]]});
       plane(u0,u1,.02,top,back,{...o,colour:room,kind:goods?sells:"room",light:lit,dirt:goods});
       const tubes=Math.max(1,Math.round((u1-u0)/2));for(let i=0;i<tubes;i++){const x=u0+(u1-u0)*(i+.5)/tubes;F.box(x-.05,x+.05,top-.09,top-.04,back+.5,z-.35,{kind:"lamp",colour:"fff4dc",skip:"",small:true});}
       if(!goods&&inside>1.5){ // a place to eat: a counter at the back, menus over it, tables with stools
@@ -375,7 +375,7 @@ window.buildStreetFronts=function(id,eye,shown){
             vec2 q=vec2(p.x/.65,p.y/.30);float x=fract(q.x),row=floor(q.y),y=fract(q.y),lot=floor(p.x/.216),each=.072,t=h1(vec2(lot*2.3,row+seed*5.)),bx=fract(p.x/each)-.5;
             vec3 can=t<.18?vec3(.12,.42,.20):t<.34?vec3(.66,.10,.09):t<.48?vec3(.10,.28,.58):t<.62?vec3(.80,.52,.10):t<.78?vec3(.78,.82,.84):t<.9?vec3(.30,.17,.08):vec3(.70,.66,.20);
             float high=.55+.28*h1(vec2(lot,row*3.)),neck=mix(.40,.17,smoothstep(high*.62,high*.80,y));is=step(abs(bx),neck)*step(y,high)*step(h1(vec2(floor(p.x/each),row)),dirt+.25);
-            thing=can*(.55+.75*sqrt(max(0.,1.-4.*bx*bx)));thing=mix(thing,vec3(.92)-.5*can,near*step(abs(y-high*.36),.10));
+            thing=can*(.55+.75*sqrt(max(0.,1.-4.*bx*bx)));thing=mix(thing,vec3(.92)-.5*can,near*step(abs(y-high*.36),.10));thing=mix(thing,vec3(dot(thing,vec3(.33))),.15)*.85;
             vec3 box_=vec3(.80,.86,.86)*(.62+.3*p.y/2.);box_=mix(box_,vec3(1.05),step(.93,y));thing=mix(box_,thing,is);
             float frame=max(step(.955,x),step(x,.045));thing=mix(thing,vec3(.33,.35,.36),frame);thing+=.16*step(abs(fract(x-p.y*.22)-.35),.05)*(1.-frame);
             thing=mix(thing,vec3(.18,.19,.20),step(p.y,.14));vec3 head=mix(vec3(1.1,1.08,1.),vec3(.12,.46,.28),step(abs(p.y-2.14),.035));thing=mix(thing,head,step(2.02,p.y)*step(p.y,2.28));float isc=step(p.y,2.28);
@@ -385,7 +385,7 @@ window.buildStreetFronts=function(id,eye,shown){
           else{ // a pharmacy: small boxes packed from the floor to the ceiling, lots of one make, and price cards in loud colours along the shelves
             float bay=floor(p.x/1.05+seed*5.),h=.165+.05*h1(vec2(bay,seed)),row=floor(p.y/h),y=fract(p.y/h),lot=floor(p.x/(.17+.22*h1(vec2(row,bay+seed*3.)))),each=.052+.07*h1(vec2(lot,row)),x=fract(p.x/each),t=h1(vec2(lot*3.1,row+seed*9.)),u=h1(vec2(lot*1.7,row+seed*4.));
             vec3 pack=t<.34?vec3(.80,.79,.76):t<.46?vec3(.72,.14,.12):t<.58?vec3(.80,.60,.14):t<.70?vec3(.16,.42,.26):t<.82?vec3(.16,.32,.58):t<.92?vec3(.78,.42,.50):vec3(.34,.20,.10);vec3 mark_=u<.4?vec3(.70,.12,.10):u<.65?vec3(.14,.34,.56):u<.85?vec3(.14,.44,.26):vec3(.85,.82,.74);
-            float tall=.62+.30*u;is=step(y,tall)*step(.07,x)*step(h1(vec2(floor(p.x/each),row)),dirt+.3);thing=pack*(.80+.24*smoothstep(.07,.3,x));thing=mix(thing,mix(mark_,vec3(.88),step(.5,1.-t)*step(.34,t)),step(abs(y-tall*(.35+.3*t)),tall*.15)*smoothstep(.05,.012,px));thing*=.72+.36*smoothstep(0.,.5,y);
+            float tall=.62+.30*u;is=step(y,tall)*step(.07,x)*step(h1(vec2(floor(p.x/each),row)),dirt+.3);thing=pack*(.80+.24*smoothstep(.07,.3,x));thing=mix(thing,mix(mark_,vec3(.88),step(.5,1.-t)*step(.34,t)),step(abs(y-tall*(.35+.3*t)),tall*.15)*smoothstep(.05,.012,px));thing=mix(thing,vec3(dot(thing,vec3(.33))),.26)*(.58+.32*smoothstep(0.,.5,y));
             wall*=.62;wall=mix(wall,vec3(.92,.90,.84),step(.95,y));
             vec2 q=vec2(p.x/.31+.37*row,p.y/h);float who=h1(vec2(floor(q.x),row+seed*6.));vec2 d=abs(vec2(fract(q.x)-.5,fract(q.y+.18)-.18)*vec2(.31,h));float card=step(.55,who)*step(d.x,.055)*step(d.y,.035);vec3 loud=who<.68?vec3(1.05,.50,.08):who<.80?vec3(1.05,.92,.12):who<.90?vec3(1.05,.30,.48):vec3(.45,.95,.25);
             loud=mix(loud,vec3(.12,.05,.05),near*step(d.x,.036)*step(d.y,.014));thing=mix(thing,loud,card);is=max(is,card);mean=mix(wall,vec3(.50,.40,.32),.75);}

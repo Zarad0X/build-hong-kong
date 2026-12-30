@@ -102,5 +102,5 @@ test("kept street views and the ledger are usable",async()=>{
   for(const f of (await readdir(new URL("../studio/districts/",import.meta.url))).filter(f=>f.endsWith(".views.json")))assert.deepEqual(viewProblems(JSON.parse(await at("studio/districts/"+f))),[],f);
   const list=JSON.parse(await at("studio/ledger.json"));
   assert.deepEqual(ledgerProblems(list),[]);
-  assert.match(ledgerProblems([{...list[0],lessons:[]}]).join(),/needs a lesson/);
+  assert.match(ledgerProblems([{...list[0],lessons:[]}]).join(),/shared part or a check/);
 });

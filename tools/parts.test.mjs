@@ -77,3 +77,31 @@ test("shopfronts of every trade are sound, still and light",async()=>{
   const place=()=>{const s=P.shopfront({hk,seed:"a"}),p=s({...SHOP,at:[10,2,5],turn:Math.PI/2,fascia});return [p,s.finish()];},[p,a]=place(),[,b]=place(),box=new T.Box3();for(const m of a)box.expandByObject(m);
   assert(Math.abs(box.max.x-10.2)<.02&&Math.abs(box.min.y-2)<.02&&Math.abs(box.max.z-7.5)<.01,"the front looks to +X after a quarter turn");assert.deepEqual([...p.place(p.fascia.middle)].map(v=>+v.toFixed(3)),[10.2,5,5]);assert.deepEqual([...a[2].geometry.attributes.position.array],[...b[2].geometry.attributes.position.array]);
 });
+
+// ---- railing
+const RAIL={path:[[0,0,0],[6,0,0]],height:1.1,infill:"bars",posts:1.5};
+const RUNS=[RAIL,{...RAIL,infill:"none",rails:[.2,.6],postShape:"round",ends:"down",finish:"steel",colour:"#a9aca9"},{...RAIL,infill:"glass",topShape:"flat",top:.1,finish:"steel",handrail:.9},{...RAIL,infill:"mesh",post:.06},{...RAIL,infill:"solid",panel:"#c8c4ba",postShape:"flat",post:.06},
+  {...RAIL,infill:"glass",posts:0,topShape:"none",handrail:.9,handrailSide:-1},{...RAIL,infill:"glass",posts:0,top:.06,path:[[0,0,0],[4,0,0],[4,0,3]]},{...RAIL,path:[[0,0,0],[4,0,0],[4,0,3],[0,0,3]],closed:true},{...RAIL,path:[[0,0,0],[2,0,0],...[1,2,3,4,5].map(i=>[2+2*Math.sin(i*Math.PI/10),0,2-2*Math.cos(i*Math.PI/10)]),[4,0,5]]},
+  {...RAIL,path:[[0,0,0],[2,0,0],[4.7,1.5,0],[7,1.5,0]],risers:[0,9,0]},{...RAIL,infill:"none",postShape:"round",finish:"steel",ends:"down",posts:2,path:[[0,1.5,0],[2.7,0,0]],risers:9,handrail:.8},{...RAIL,infill:"glass",path:[[0,0,0],[6,.5,0]]},{...RAIL,infill:"mesh",ends:["wall","post"],path:[[0,1,0],[3,0,2],[3,0,6]]}];
+test("a railing refuses what cannot stand",async()=>{
+  const {plan}=(await context(["railing"])).HK_PROPS.railing,bad=[[{path:[[0,0,0]]},/two points or more/],[{path:[[0,0],[1,0]]},/point \[x, y, z\]/],[{height:null},/give the height/],[{height:5},/height is 0.3 to 3/],[{infill:null},/say what fills it/],[{infill:"wood"},/infill is/],[{posts:null},/distance between them/],[{posts:0},/only glass or solid/],
+    [{path:[[0,0,0],[1,2,0]]},/climbs at 63 degrees/],[{path:[[0,0,0],[3,1.5,0]],risers:4},/a riser is 0.08 to 0.23/],[{path:[[0,0,0],[3,0,0],[.1,0,0]]},/turns back on itself/],[{path:[[0,0,0],[0,2,0]]},/no length on the floor plan/],[{rails:[1.2]},/rails\[0\] is/],[{rails:[]},/bars need a rail/],[{ends:"loop"},/ends is/],[{ends:"down",topShape:"flat"},/only a round top rail/],[{topShape:"none"},/does without a top rail/],[{colour:"grey"},/colour is a colour/],[{spacing:2},/no option "spacing"/]];
+  for(const [o,why] of bad)assert.throws(()=>plan({...RAIL,...o}),why,JSON.stringify(o));
+  const P=(await context(["railing"],"map")).HK_PROPS,set=P.railing({});set(RAIL);assert.throws(()=>set.finish(),/close tier/);assert.throws(()=>P.railing({height:1}),/belongs to a run/);
+});
+
+test("railings stand on the floor, close at their ends and stay light",async()=>{
+  const ctx=await context(["railing"]),P=ctx.HK_PROPS,T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined);
+  for(const o of RUNS){
+    const set=P.railing({hk}),name=JSON.stringify(o),p=set(o),m=set.finish(),n=count(m);sound(m,name);assert(m.length<=4&&n<=320*p.total+700,`${name}: ${n} triangles in ${m.length} draws`);
+    const f=fighting(T,m);assert.equal(f.length,0,`${name}: ${f.length} pairs of faces in one plane, such as ${JSON.stringify(f.slice(0,3))}`);
+    const air=floating(T,m);assert.equal(air.length,0,`${name}: hanging in the air: ${JSON.stringify(air.slice(0,3))}`);
+    // Every post reaches the floor or the tread under it, and nothing goes below; the top is where the photograph puts it.
+    const all=triangles(T,m).flatMap(t=>t.p);for(const q of p.stands){const near=all.filter(v=>Math.hypot(v[0]-q.at[0],v[2]-q.at[2])<p.post);assert(Math.abs(Math.min(...near.map(v=>v[1]))-q.floor)<.002,`${name}: a post at ${q.at} ends off its floor of ${q.floor}`);}
+    const top=Math.max(...all.map(v=>v[1])),floor=Math.max(...p.path.map(q=>q[1]));assert(Math.abs(top-floor-p.height)<(p.ends.includes("down")?.08:.03),`${name}: top at ${top}`);
+    const gaps=p.stands.slice(1).map((q,i)=>q.t-p.stands[i].t);if(o.posts)assert(Math.max(...gaps)<o.posts*1.5,`${name}: ${Math.max(...gaps)} between posts`);
+    const map=P.railing({hk},"map");map(o);const flat=map.finish();assert(flat.length===1&&count(flat)<=60*p.legs.length+8*p.stands.length,`${name}: ${count(flat)} triangles on the map`);
+  }
+  // On stairs each post stands on a tread of its own, not on the slope between them.
+  const p=P.railing.plan(RUNS[9]);for(const q of p.stands.filter(q=>q.leg.n&&!q.corner)){const k=q.floor/(1.5/9);assert(Math.abs(k-Math.round(k))<1e-6&&q.floor<=q.at[1]+1e-6&&q.at[1]-q.floor<1.5/9,`a post at ${q.at} on ${q.floor}`);}
+});

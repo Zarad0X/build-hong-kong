@@ -32,6 +32,7 @@
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、混凝土車路、磚鋪行人路；只有近景 | 同上 |
 | `escalator.js`、`escalator-parts.js` | `HK_PROPS.escalator({hk,rise,angle,step,flights,gap,directions,balustrade,light,…})`：扶手電梯，原點在下層梳齒正中，+X 向上；長度由升高和角度得出，不合理的數值會報錯。要同時列出 `street`；尺寸出處和估計部分寫在檔案開頭 | 遠景層只有 `HK_PROPS.escalator.plan({rise,…})`：長度、上層樓板由哪裏開始、淨空和樓板開口；模型在近景層 |
 | `shopfront.js`、`shopfront-rooms.js` | `HK_PROPS.shopfront({hk,seed}, detail)`：店面連玻璃後面的房間、貨物和燈；見下文 | 遠景層是每間店幾塊面；房間在近景層 |
+| `railing.js`、`railing-parts.js` | `HK_PROPS.railing({hk,seed}, detail)`：欄杆、欄板和扶手，平路、轉角、弧、斜路和樓梯；見下文 | 遠景層是扶手和柱；細節在近景層 |
 | `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
@@ -42,7 +43,7 @@
 | `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪，另有港澳線高速船 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
-新地標的扶手電梯和店面一律用這裏的部件，不要自己畫；只有那間店才有的東西（櫃枱、花籃、海報）另外做，放進店裏。
+新地標的扶手電梯、店面和欄杆一律用這裏的部件，不要自己畫；只有那間店才有的東西（櫃枱、花籃、海報）另外做，放進店裏。
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
 
@@ -235,6 +236,23 @@ shop.finish(group);
 - 門面：`floor`（室內高出多少，會自動做梯級；`steps:"none"` 由地標自己做）、`setback`、`sill`、`transom`、`grid`（每格玻璃再分幾塊）、`frame`、`frameWidth`（0 是無框）、`lit`（豎框有燈帶）、`base`（腳座和梯級的顏色）、`reveal`、`fascia`。
 - 店內：`tones`（貨物的顏色）、`fittings`（貨架和衣架的顏色）、`stock`（多滿）、`window`（玻璃後面：`figures`、`cases`、`blocks`、`table`、`nothing`）、`header`、`cards`（貨架頂帶和價牌的顏色）、`lamps`、`light`、`flooring`、`wall`、`back`、`depth`、`ceiling`；`stands:false` 留空中間的地面給自己做的東西。飾櫃用 `depth:.62`。
 - 看不出的才用預設：進深、天花高度、框寬、貨有多滿。數值不可能（例如梯級放不進 `setback`）會報錯。
+
+### `railing({hk, seed}, detail)`
+
+用法和店面一樣：逐段收集，`finish` 時合成，遠景 1 次繪製，近景最多 4 次。要同時列出 `street`。
+
+```js
+const rail = HK_PROPS.railing({ hk }, detail);
+rail({ path: [[0, 0, 0], [1.2, 0, 0], [3.9, 1.5, 0], [6, 1.5, 0]], risers: [0, 9, 0], height: 1.1, infill: "bars", posts: 1.5 });
+rail.finish(group);
+```
+
+- `path` 是地面上的線。`risers` 是每一段有多少級（平路填 0）：樓梯那段由第一級前一個踏面起，到最高一級的邊；柱自動站在踏面正中。不填就是斜路。
+- 必填：`height`（地面到扶手頂；樓梯量到級邊連線）、`infill`（`bars`、`glass`、`mesh`、`solid`、`none`）、`posts`（柱距；`0` 是插在地槽裏的玻璃）。
+- 樣子：`post`、`postShape`、`top`、`topShape`（`round`、`square`、`flat`、`none`）、`rails`（中間橫杆的高度）、`rail`、`bars`（直條間距）、`bar`、`gap`、`cells`（網眼）、`pane`、`panel`（實板顏色）、`handrail`（另一條較低扶手的高度）、`handrailSide`、`colour`、`topColour`、`finish`（`paint`、`steel`）。
+- `ends`：`post`、`down`（圓管彎下來落地）、`wall`（接牆，不落柱），兩端不同寫成一對；`closed` 是首尾相接。
+
+石瓶欄杆和花款鐵欄（圓環、尖矛）每處不同，仍由地標自己做；路邊的行人護欄用 `roadside`。
 
 ### `cladding({hk, across, roofs, seed})`
 

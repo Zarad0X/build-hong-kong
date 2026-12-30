@@ -2,7 +2,7 @@
 // ceiling, lamps and goods. All shops of one set are four draws: painted parts, metal, rooms, glass. Needs core.js, shopfront.js
 // and street.js. Goods and their arrangement are our own; first made from photographs of Tsim Sha Tsui shops, 2020 to 2024.
 window.HK_PROPS.shopfront.near = (() => {
-  const { pile, rgb, rng, clamp, scale3 } = window.HK_PROPS.lib, PI = Math.PI, kits = new WeakMap();
+  const { pile, rgb, rng, clamp, scale3, inked, sheet } = window.HK_PROPS.lib, PI = Math.PI, kits = new WeakMap();
   // What a face shows, worked out in the shader from its uv and its size in metres. Finer than a pixel it fades to its mean.
   const K = { plain: 0, packet: 1, bottle: 2, cloth: 3, folded: 4, planks: 5, tiles: 6, board: 7, spot: 8, glow: 9, book: 10, screen: 11, wash: 12, slats: 13, floor: 15 };
   const TONES = {
@@ -48,22 +48,16 @@ window.HK_PROPS.shopfront.near = (() => {
     if(k==1.){float y=fract(m.y/.085);outgoingLight*=mix(.62+.60*smoothstep(0.,.45,y)*(1.-smoothstep(.72,1.,y)),1.,smoothstep(.02,.06,px));outgoingLight*=.93+.12*hsValue(vec2(m.x*.8,floor(m.y/.085)));}
     outgoingLight*=.95+.07*hsValue(hkPos.xz*1.7+hkPos.y*1.1)+.05*(1.-far)*(hsHash(floor((hkPos.xz+hkPos.y*vec2(1.3,.7))*420.))-.5);
     if(k<.5)outgoingLight*=1.-.16*(1.-smoothstep(.0,.35,m.y))*vInk.y;}`;
-  const GLASS = `{
-    vec3 n=normalize(hsAxis(inverseTransformDirection(normal,viewMatrix))+(vec3(hsHash(vInk.xy),hsHash(vInk.yx+3.),hsHash(vInk.xy+7.))-.5)*.012),ray=hsRay();float a=.07+.85*pow(1.-min(1.,abs(dot(n,ray))),4.5);
-    float edge=min(min(vUv.x,1.-vUv.x)*vInk.z,min(vUv.y,1.-vUv.y)*vInk.w);a+=.12*(1.-smoothstep(.0,.012,edge));
-    outgoingLight=hsStreet(hkPos,reflect(ray,n))*hkStrength;diffuseColor.a=min(.92,a);}`;
 
   function kit(hk) {
     if (kits.has(hk)) return kits.get(hk);
     const T = window.THREE; if (!window.HK_PROPS.street) throw new Error('HK_PROPS.shopfront takes its metal and its reflections from HK_PROPS.street: list "street" beside "shopfront" under "props".');
     const s = window.HK_PROPS.street({ hk });
-    // The four numbers of a face travel beside its uv, so these draws must stay as they are.
-    const inked = m => { m.defines = { ...m.defines, USE_UV: "" }; const own = m.onBeforeCompile; m.onBeforeCompile = (x, r) => { own.call(m, x, r); x.vertexShader = "attribute vec4 ink;varying vec4 vInk;\n" + x.vertexShader.replace("#include <project_vertex>", "vInk=ink;\n#include <project_vertex>"); x.fragmentShader = "varying vec4 vInk;\n" + x.fragmentShader; }; m.userData.mergeable = false; return m; };
     const shade = (m, key, body) => { hk.shader(m, key, body, s.uniforms(), s.STREET); return inked(m); };
     const metal = new T.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, metalness: .6, roughness: .45 });
     s.steel(metal, { tint: [1, 1, 1], blur: .16, wave: .02, grain: .2, key: "shopfront-", body: "mir=mir*vColor+.02*mir;" }); metal.userData.mergeable = false;
     const made = { paint: shade(new T.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: .62 }), "hk-shopfront-paint-v1", PAINT), metal,
-      inside: shade(new T.MeshBasicMaterial({ color: 0xffffff, vertexColors: true }), "hk-shopfront-inside-v1", INSIDE), glass: shade(new T.MeshStandardMaterial({ color: 0x8fa39d, transparent: true, opacity: .1, roughness: .1, depthWrite: false }), "hk-shopfront-glass-v1", GLASS) };
+      inside: shade(new T.MeshBasicMaterial({ color: 0xffffff, vertexColors: true }), "hk-shopfront-inside-v1", INSIDE), glass: sheet(hk) };
     kits.set(hk, made); return made;
   }
 

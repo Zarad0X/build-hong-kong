@@ -226,7 +226,23 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
       },
     };
   }
-  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles,accepting,pile};
+  // The four numbers of a face of pile() travel to the shader as vInk; a draw that carries them is left alone by map batching.
+  function inked(m){
+    m.defines={...m.defines,USE_UV:""};const own=m.onBeforeCompile;
+    m.onBeforeCompile=(x,r)=>{own.call(m,x,r);x.vertexShader="attribute vec4 ink;varying vec4 vInk;\n"+x.vertexShader.replace("#include <project_vertex>","vInk=ink;\n#include <project_vertex>");x.fragmentShader="varying vec4 vInk;\n"+x.fragmentShader;};
+    m.userData.mergeable=false;return m;
+  }
+  // Clear sheets of glass for faces of pile(), ink = two numbers of its own, width, height: the street in them, each a hair out of true.
+  const sheets=new WeakMap();
+  function sheet(hk){
+    if(!sheets.has(hk)){const s=window.HK_PROPS.street({hk}),m=new T.MeshStandardMaterial({color:0x8fa39d,transparent:true,opacity:.1,roughness:.1,depthWrite:false});
+      hk.shader(m,"hk-sheet-glass-v1",`{
+    vec3 n=normalize(hsAxis(inverseTransformDirection(normal,viewMatrix))+(vec3(hsHash(vInk.xy),hsHash(vInk.yx+3.),hsHash(vInk.xy+7.))-.5)*.012),ray=hsRay();float a=.07+.85*pow(1.-min(1.,abs(dot(n,ray))),4.5);
+    float edge=min(min(vUv.x,1.-vUv.x)*vInk.z,min(vUv.y,1.-vUv.y)*vInk.w);a+=.12*(1.-smoothstep(.0,.012,edge));
+    outgoingLight=hsStreet(hkPos,reflect(ray,n))*hkStrength;diffuseColor.a=min(.92,a);}`,s.uniforms(),s.STREET);sheets.set(hk,inked(m));}
+    return sheets.get(hk);
+  }
+  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles,accepting,pile,inked,sheet};
 })();
 window.HK_PROPS.triangles=window.HK_PROPS.lib.triangles;
 window.HK_PROPS.rng=window.HK_PROPS.lib.rng;

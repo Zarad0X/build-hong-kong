@@ -111,6 +111,9 @@ const renderer=`
   function shoot(scene,renderer,canvas,camera){renderer.render(scene,camera);const d=canvas.toDataURL("image/png");renderer.dispose();renderer.forceContextLoss();return d;}
 `;
 
+// Railings on their own floors: what stands in them, how they climb and how they end.
+const RUNS=(R=>[{...R,path:[[0,0,0],[3,0,0],[3,0,-2]]},{...R,path:[[4,0,0],[7,0,0]],infill:"glass",topShape:"flat",top:.1,finish:"steel",colour:"#b9bab8",handrail:.9},{...R,path:[[8,0,0],[11,0,0]],infill:"mesh",post:.06,colour:"#4b5a55"},{...R,path:[[12,0,0],[15,0,0]],infill:"glass",posts:0,top:.05,finish:"steel",colour:"#b9bab8"},
+  {...R,path:[[0,0,4],[1.2,0,4],[3.9,1.5,4],[5.5,1.5,4]],risers:[0,9,0]},{...R,path:[[7,0,4],[9.7,1.5,4]],risers:9,infill:"none",postShape:"round",finish:"steel",colour:"#c6c7c5",ends:"down",posts:2.4,handrail:.78},{...R,path:[[11,0,4],[13,0,4],...[1,2,3,4,5,6].map(i=>[13+2*Math.sin(i*Math.PI/12),0,6-2*Math.cos(i*Math.PI/12)])],infill:"none",rails:[.2,.55],postShape:"round",top:.06,post:.05,colour:"#8d9192"}])({height:1.1,infill:"bars",posts:1.5});
 // Four trades that have little in common, and what is odd about each front.
 const SHOPS=[{width:6,head:2.8,bays:["glass",["door",1.7],"glass"],sells:"clothes",figures:4,fascia:{height:.8,under:"spots"},lamps:"spots",light:"warm",flooring:"wood",floorColour:"#a88a66"},
   {width:5,head:2.6,floor:.3,setback:.7,bays:["glass",["open",1.6],"glass"],sells:"medicine",header:"#d9622c",cards:"#ef8b2c",lamps:"tubes",light:"cool",frame:"#1f5fae",fascia:{height:.7,out:.25,colour:"#1f5fae"},sill:.2},
@@ -203,6 +206,14 @@ const pages={
     for(const [y,x0,x1,a,b] of [[0,-8,far,p.start,p.breaks[0]+1],[p.rise,from-1,far,from-1,p.end]]){slab(x0,a,-w-5,w+5,y,stone);slab(b,x1,-w-5,w+5,y,stone);slab(a,b,-w-5,-w-.02,y,stone);slab(a,b,w+.02,w+5,y,stone);}
     const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-.4,0,w+1.3);man.castShadow=true;scene.add(man);
     fitShadow(key,new T.Box3().setFromObject(e));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Each run on a floor or a flight of its own.
+  railing:(runs,eye,look,fov=50,detail)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),rail=P.railing({hk,seed:"gallery"},${JSON.stringify(detail)}),list=${JSON.stringify(runs)},stone=new T.MeshStandardMaterial({color:0xa89f92,roughness:.8});
+    const block=(x0,x1,y0,y1,z0,z1,m=stone)=>{const b=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);b.castShadow=b.receiveShadow=true;scene.add(b);};
+    for(const o of list){const p=rail(o);for(const g of p.legs){const z=g.a[2],[x0,x1]=[g.a[0],g.b[0]];for(let i=1;i<g.n;i++)block(x0+(x1-x0)*i/g.n,x1,g.a[1],g.b[1]*i/g.n,z-1.4,z+.2);if(!g.n&&g.a[1]>.1||g.n)block(g.n?x1:x0,g.n?x1+.3:x1,0,g.b[1],z-1.4,z+.2);}}
+    const all=rail.finish(scene);window.lastProp=all.reduce((t,m)=>t+m.geometry.index.count/3,0);block(-20,36,-.3,0,-14,16,P.street({hk}).paving(0x9b9790,[.6,.6],0));fitShadow(key,new T.Box3(new T.Vector3(-1,0,-3),new T.Vector3(16,3,7)));
     const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // Shops side by side in a plain wall, 0.8 m of it between them, with a figure of 1.7 m on the pavement.
   shopfront:(shops,eye,look,fov=50,detail)=>`(()=>{${renderer}
@@ -450,6 +461,7 @@ async function gallery(){
       ["escalator-side",pages.escalator({rise:5,directions:"up"},"4.5,3.2,13","5.6,2.6,0",50)],["escalator-below",pages.escalator({rise:5,directions:"up"},"9.6,1.4,5.4","6.4,2.6,0",70)],
       ["escalator-foot",pages.escalator({rise:5,flights:2,directions:["up","down"],light:"skirt",border:false,steps:"#3a3b3d",panel:"#77706a"},"-3.6,1.65,2.2","2.5,1.5,0",56)],["escalator-top",pages.escalator({rise:5,flights:2,directions:["down","up"]},"13.6,6.65,.9","9.4,4.6,.9",60)],
       ["escalator-steps",pages.escalator({rise:12,light:"handrail"},"1.9,1.75,.1","5.4,2.6,0",62)],["escalator-panel",pages.escalator({rise:5,flights:2,balustrade:"panel"},"-4.2,2.3,3.4","2.5,1.4,0",50)],["escalator-panel-top",pages.escalator({rise:5,flights:2,balustrade:"panel"},"15,6.7,3","11.2,5.4,.4",50)],
+      ["railing-row",pages.railing(RUNS,"7.5,3.4,12","7.5,.6,2",62)],["railing-near",pages.railing(RUNS,"4.4,1.7,2.4","5.2,.6,0",64)],["railing-stairs",pages.railing(RUNS,"5.6,1.8,7.6","5.6,1.2,4",72)],["railing-far",pages.railing(RUNS,"7.5,3.4,12","7.5,.6,2",62,"map")],
       ["shopfront-row",pages.shopfront(SHOPS,"12,1.7,10.5","11.6,1.9,0",82)],["shopfront-near",pages.shopfront(SHOPS,"2.2,1.6,3.4","3.4,1.5,-1.4",66)],["shopfront-steps",pages.shopfront(SHOPS,"8.6,1.6,3.2","9.6,1.5,-1.4",66)],["shopfront-bags",pages.shopfront(SHOPS,"14.4,1.6,2.8","15.6,1.5,-1.4",66)],["shopfront-cases",pages.shopfront(SHOPS,"20.6,1.6,2.6","21.2,1.4,-1.4",66)],
       ["shopfront-more",pages.shopfront(MORE,"15.6,1.7,13","15.4,1.8,0",80)],["shopfront-books",pages.shopfront(MORE,"5,1.6,3.4","4.6,1.5,-1.4",84)],["shopfront-food",pages.shopfront(MORE,"15.4,1.6,3.4","15,1.5,-1.4",84)],["shopfront-drinks",pages.shopfront(MORE,"26,1.6,3.4","25.4,1.5,-1.4",84)],["shopfront-far",pages.shopfront(SHOPS,"12,1.7,10.5","11.6,1.9,0",82,"map")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];

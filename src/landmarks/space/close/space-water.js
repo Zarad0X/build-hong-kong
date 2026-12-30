@@ -13,11 +13,12 @@ window.SpaceMuseumWater=({T,hk,M,D,CRAB,WATER,LEGS})=>{
     // the bed, .2 m down and bent by the ripples: square tiles, their joints, and the round slab under the bronze
     vec2 b=q+see.xz/max(down,.28)*.12-g*.26;float w=px*.8/sqrt(max(down,.05))+.002,c=distance(b,vec2(${f(CRAB[0])},${f(CRAB[1])}));vec2 id=floor(b/.11),j=abs(fract(b/.11)-.5)*.11;
     float joint=max(smoothstep(.0508-w,.0528+w*.3,j.x),smoothstep(.0508-w,.0528+w*.3,j.y))*(1.-smoothstep(.012,.05,w)),slab=1.-smoothstep(1.42-w,1.42+w,c);
-    float mud=wNoise(b*.45)*.6+wNoise(b*1.7+3.)*.4,near=smoothstep(.12,.45,down),steep=smoothstep(.24,.55,down)*(1.-smoothstep(6.,16.,distance(hkWorld,eye)));   // only right at the edge does the bed show grey; from any height the water is brown
+    float mud=wNoise(b*.45)*.6+wNoise(b*1.7+3.)*.4,near=smoothstep(.12,.45,down),steep=smoothstep(.24,.55,down)*(1.-smoothstep(3.,8.5,distance(hkWorld,eye)));   // only right at the edge does the bed show grey; from any height the water is brown
    
-    vec3 bed=mix(vec3(.56,.54,.41),vec3(.56,.74,1.10),steep)*(.86+.28*mud)*(1.+(wHash(id)-.5)*.16*(1.-smoothstep(.016,.055,w)));
+    vec3 bed=mix(vec3(.62,.50,.33),vec3(.58,.66,.80),steep)*(.86+.28*mud)*(1.+(wHash(id)-.5)*.16*(1.-smoothstep(.016,.055,w)));
     bed*=mix(vec3(1.),vec3(.62,.58,.52),joint*mix(.45,1.,near)*(1.-slab));bed*=mix(vec3(1.),vec3(.70,.72,.76)*(.88+.24*wNoise(b*40.)),slab);bed*=1.-.4*smoothstep(.05+w,.0,abs(c-1.46));
-    vec3 col=outgoingLight*bed*(1.+.9*wWave(b*1.3+7.,k)*8.*k.y);
+    // Murky water evens out sun and shade: the colour is its own, the shadow of the dome on it faint.
+    float L=dot(outgoingLight,vec3(.3,.59,.11));vec3 col=mix(outgoingLight,L*vec3(1.05,.98,.90),.85)*mix(1.60,.61,smoothstep(.07,.26,L))*bed*(1.+.9*wWave(b*1.3+7.,k)*8.*k.y);
     // what the mirrored ray meets
     vec3 r=reflect(see,n);r.y=abs(r.y)+.01;r=normalize(r);
     float side=atan(r.z,r.x),town=.10+.22*wNoise(vec2(side*5.,1.))*smoothstep(.5,-.4,r.z),blur=.05+.12*loose;
@@ -34,5 +35,5 @@ window.SpaceMuseumWater=({T,hk,M,D,CRAB,WATER,LEGS})=>{
   M.jet=new T.MeshStandardMaterial({color:"#eef1ef",roughness:.25,transparent:true,opacity:.8,depthWrite:false});M.foam=new T.MeshStandardMaterial({color:"#f2f3f0",roughness:.6,transparent:true,depthWrite:false,side:T.DoubleSide});
   for(const m of [M.jet,M.foam])m.defines={...m.defines,USE_UV:""};
   hk.shader(M.jet,"space-jet-v1",`diffuseColor.a*=mix(.62,1.,vUv.x)*smoothstep(.02+.24*vUv.x*vUv.x,.42,wNoise(vec2(vUv.x*26.+hkPos.x*9.,vUv.y*3.+hkPos.z*7.)));`,{},NOISE);
-  hk.shader(M.foam,"space-foam-v1",`{vec2 p=(vUv-.5)*2.;float r=length(p),a=wNoise(hkPos.xz*34.)*.6+wNoise(hkPos.xz*80.)*.4;float white=smoothstep(.34,.92,a+.62-1.25*r),ring=(.5+.5*sin(r*34.+a*3.))*smoothstep(1.,.35,r)*.22;diffuseColor.a=max(white*.85,ring);}`,{},NOISE);
+  hk.shader(M.foam,"space-foam-v1",`{vec2 p=(vUv-.5)*2.;float r=length(p),a=wNoise(hkPos.xz*34.)*.6+wNoise(hkPos.xz*80.)*.4;float white=smoothstep(.34,.92,a+.62-1.25*r),ring=(.5+.5*sin(r*34.+a*3.))*smoothstep(1.,.35,r)*.22;diffuseColor.a=max(white*.62,ring);}`,{},NOISE);
 };

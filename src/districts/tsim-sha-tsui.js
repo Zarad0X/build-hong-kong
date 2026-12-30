@@ -18,6 +18,19 @@ window.tstSite={
     ["quay","九龍公眾碼頭"],["walk","海濱長廊"],["gallery","有蓋通道"],["museum","太空館"],["art","藝術館海旁"],["entry","藝術館入口"],["salisbury","梳士巴利道"],["hotel","半島車庭"],["heritage","1881 古蹟群"],["plan","俯瞰街區"],["night","維港夜色"]]
 };
 
+// Planted beds of the promenade: {ring, trees: [[x, z, height]]}, in the metres of the site. On the map their trees and shrubs are grown with
+// those of the streets (ground/tst-garden.js, which has Salisbury Garden too); the single-model viewer grows them itself.
+window.tstBeds=(()=>{
+  const oval=(x,z,w,d,n=16)=>Array.from({length:n},(_,i)=>[x+w*Math.cos(i*2*Math.PI/n),z+d*Math.sin(i*2*Math.PI/n)]),bed=(ring,...trees)=>({ring,trees});
+  return [bed([[-67,30],[-64,41],[-58,51],[-54,55],[-47,48]]),bed([[-48,60],[-40,65],[-29,69],[-22,70],[-42,53]]),
+    bed([[-98,-41],[-91,-22],[-84,-6],[-80,-16],[-79,-41]],[-89,-27,8],[-84,-36,9]),bed([[-82,-5],[-73,-12],[-59,-8],[-65,0],[-76,6]],[-72,-5,7],[-77,-1,6]),
+    bed([[104,-76],[130,-85],[143,-83],[128,-72],[117,-61]],[126,-72,10],[119,-70,8.5],[113,-76,8]),
+    ...[[93,28,8],[93,42,7],[102,53,7.4],[81,43,8.2],[77,31,6.6]].map(([x,z,h])=>bed(oval(x,z,2.78,2.41),[x,z,h])),
+    ...[[100,14,6],[110,44,5],[89,49,5.6],[81,13,4.6],[229,-29,5.4],[251,4,5.8],[255,15,4.8],[252,38,5.2],[230,51,6]].map(([x,z,h])=>bed(oval(x,z,2.18,2.13),[x,z,h])),
+    ...[145,150,155,161,194,201,207].map((x,i)=>bed(oval(x,55-(x-145)*.084,2.25,1.31),[x,55-(x-145)*.084,5.4+i%3*.8])),
+    bed(oval(523,-8,4.21,4.21),[523,-8,6.68]),bed([[475,2.3],[475,-.35],[508,-2.6],[508,.21]])];
+})();
+
 window.buildTstGround=function(atlas){
   const T=window.THREE,root=new T.Group(),v=(x,y,z)=>new T.Vector3(x,y,z);
   root.name="tst_common_ground";
@@ -26,7 +39,7 @@ window.buildTstGround=function(atlas){
   const cube=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,10);
   const stone=(color,roughness=.85,extra={})=>new T.MeshStandardMaterial({color,roughness,side:T.DoubleSide,...extra});
   const granite=stone("#a49d8c"),kerb=stone("#d7d3c4"),band=stone("#756d62"),paving=stone("#c9beaa");
-  const road=stone("#4f5558"),paint=stone("#ece3ce"),ochre=stone("#d9ae44");
+  const road=stone(atlas?"#504b44":"#4f5558"),paint=stone("#ece3ce"),ochre=stone("#d9ae44");
   const zinc=stone("#a4afb3",.46,{metalness:.38}),iron=stone("#3f5157",.48),timber=stone("#936443"),black=stone("#243136");
   const sand=stone("#e3d0bb"),rose=stone("#cb9f8d"),white=stone("#ece8d9"),glass=stone("#456975",.31);
   const panes=stone("#91b6bd",.29,{transparent:true,opacity:.43,depthWrite:false});
@@ -54,15 +67,15 @@ window.buildTstGround=function(atlas){
       box(m,(x+a)/2,y,(z+b)/2,Math.hypot(a-x,b-z)+.016,h,w,-Math.atan2(b-z,a-x));
     }
   }
-  function slab(m,points,bottom,top,side=m){
-    const a=points.map(([x,z])=>new T.Vector2(x,z)),n=a.length;
-    const ix=T.ShapeUtils.triangulateShape(a,[]).flat(),coords=[];
-    for(const y of [top,bottom])for(const [x,z] of points)coords.push(x,y,z);
+  function slab(m,points,bottom,top,side=m,bare=()=>false,hole=[]){
+    const a=points.map(([x,z])=>new T.Vector2(x,z)),n=a.length,all=[...points,...hole],low=all.length;
+    const ix=T.ShapeUtils.triangulateShape(a,hole.length?[hole.map(([x,z])=>new T.Vector2(x,z))]:[]).flat(),coords=[];
+    for(const y of [top,bottom])for(const [x,z] of all)coords.push(x,y,z);
     for(let i=0;i<ix.length;i+=3)[ix[i],ix[i+2]]=[ix[i+2],ix[i]];
     const count=ix.length;
     for(let i=0;i<n;i++){
-      const b=(i+1)%n;
-      ix.push(i,b,b+n,b+n,i+n,i);
+      const b=(i+1)%n;if(bare(i))continue;
+      ix.push(i,b,b+low,b+low,i+low,i);
     }
     const g=new T.BufferGeometry();
     g.setAttribute("position",new T.Float32BufferAttribute(coords,3));g.setIndex(ix);
@@ -71,10 +84,18 @@ window.buildTstGround=function(atlas){
     const obj=new T.Mesh(geo,[m,side]);root.add(obj);return obj;
   }
   const deckEdge=[[-79.6,29.7],[-77.9,35.3],[-73.8,43.6],[-69.4,51.1],[-64.1,57.2],[-57.8,63.7],[-49.7,69.5],[-41,73.6],[-35.2,75.6],[-29.4,76.8],[-20.5,78],[25.1,74.9],[60.5,72]];
-  const land=[[-196,-47],[-192,-119],[-100,-141],[-96,-233],[16,-248],[57,-199],[107,-211],[224,-221],[230,-137],[346,-142],[446,-164],[562,-211],[646,-242],[645,-212],[622,-148],[617,-147],[618,-136],[608,-106],[599,-87],[590,-75],[529,-2],[459.63,3.52],
+  // To the north it ends at the back of the southern pavement of Salisbury Road, which the area `tst` draws (ground/tst-salisbury.js).
+  const land=[[-196,-47],[-192,-119],[-100,-141],[-80.2,-140.9],[-75.8,-120.5],[-70.9,-97.9],[-70.6,-90.5],[-74.4,-86.1],[-80.4,-85.1],[-77,-56.9],[-67.8,-57.1],[-58.2,-63.1],[-48.7,-66.7],[-31.7,-71.1],[-6.8,-74.6],[17.2,-76.8],[46.8,-79.5],[62.3,-80.7],[76.8,-82.1],[87.8,-83],[124.3,-84.5],[147.8,-85.1],[161.5,-85.9],[186.8,-87.3],[204.8,-87.6],[236.8,-87.7],[255.3,-88.1],[256.8,-83.5],[263.8,-74.7],[269.8,-73.5],[303.8,-73.5],[313.3,-78.5],[317.4,-85.5],[318.3,-91.9],[354.8,-92.1],[369.8,-96.9],[384.8,-99.1],[398.8,-100.5],[409.8,-102.5],[420.8,-105.1],[430.8,-108.5],[442.8,-112.5],[452.8,-116.7],[459.8,-121.7],[472.8,-127],[482.8,-131.5],[496.8,-137.5],[505.8,-141.8],[515.8,-145.5],[531.8,-152.9],[541.8,-157.1],[556.3,-164.5],[567.8,-170.9],[577.8,-176.9],[587.8,-183.9],[605.8,-197.3],[617.8,-206.5],[645,-212],[622,-148],[617,-147],[618,-136],[608,-106],[599,-87],[590,-75],[529,-2],[459.63,3.52],
     [455.6,50.86],[329.98,60.59],[324.81,-4.73],[309.7,-3.78],[310.1,2.16],[272.89,45.46],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
     ...deckEdge.slice().reverse(),[-82,30.4],[-89.6,27.9],[-100.1,25.2],[-108,21.8],[-118,32],[-130,35.7],[-145,13],[-169,-15],[-185,-31]];
-  slab(paving,land,-2.76,-.049,wall);
+  // The Space Museum paves its own forecourt (the outline `site` of its model): the slab leaves it open.
+  const museum=[[123.24,-59.07],[155.85,-84.32],[169.12,-86.01],[201.54,-86.86],[212.98,-73.34],[216.44,-33.77],[201.09,-20.87],[172.14,-18.73],[166.23,-23.66],[165.26,-35.92],[147.08,-34.48],[125.38,-32.76]].map(([x,z])=>[170+(x-170)*.992,-52+(z+52)*.988]);
+  slab(paving,land,-2.76,-.049,wall,i=>i>2&&i<57,museum);
+  // The single-model viewer has no area `tst` beside it: there the land goes on to the north, with a plain carriageway between the measured kerbs.
+  if(!atlas){
+    slab(paving,[[-100,-141],[-96,-233],[16,-248],[57,-199],[107,-211],[224,-221],[230,-137],[346,-142],[446,-164],[562,-211],[646,-242],...land.slice(3,58).reverse()],-2.76,-.06,wall);
+    slab(road,[...[[-58.2,-89.7],[-36.2,-96.5],[-10.2,-101],[32.3,-107.9],[64.8,-110.9],[118.3,-115.9],[159.3,-119.8],[204.2,-123.1],[255.8,-127.5],[293.8,-130.4],[334.8,-133.9],[373.8,-139.3],[403.8,-146.3],[435.6,-157.7],[471.1,-168.5],[495.3,-183.5],[529.3,-201.5],[557,-214.7],[583.8,-229.9],[612.8,-247.9]],...[[-71.7,-58.5],[-57.7,-66.9],[-41.2,-73.1],[-20.7,-76.9],[7.3,-80],[33.8,-82.1],[65.8,-84.9],[87.8,-87],[124.3,-88.5],[161.3,-89.5],[204.3,-91.4],[234.8,-91.8],[257.3,-94.6],[283.8,-96.2],[315.8,-97],[345.8,-97.2],[369.3,-101.8],[398.3,-105.3],[419.3,-109.5],[440.8,-116.5],[457.8,-125.5],[480.8,-135.5],[503.8,-145.9],[527.3,-154.7],[554.3,-168.3],[575.3,-180.5],[603.3,-201.1]].reverse()],-.2,-.03);
+  }
   // The elevated promenade forms the canopy of the lower public landing.
   const outer=[[-88.3,32.8],[-74.2,83],[-70.6,87.5],[-67.2,89.7],[-60.8,91.6],[61.3,81.5]];
   const pier=[...deckEdge,...outer.slice().reverse()];
@@ -158,54 +179,26 @@ window.buildTstGround=function(atlas){
   const avenue=[[-174,-52],[-147,-20],[-120,10],[-96,10],[-84,15],[-72,25],[-43,51],[-24,66],[-8,69],[25,69.9],[60,67.1],[73,64],[80,60]];
   path(granite,avenue,-.014,4.75,.078);
   for(const s of [-1,1])path(band,avenue.map(([x,z])=>[x,z+s*1.88]),.031,.108,.019);
-  const north=[[-190,-56],[-163,-64],[-82,-75],[-57,-82],[217,-103],[231,-96],[244,-77]];
+  const north=[[-190,-56],[-163,-64],[-82,-75]];
   path(road,north,-.005,13.1,.115);
   for(const dz of [5.72,5.94,-5.72,-5.94])path(ochre,north.map(([x,z])=>[x,z+dz]),.061,.097,.025);
-  for(let x=-166;x<208;x+=6.48){
-    const z=x<-163?-56-.296*(x+190):x<-82?-64-.136*(x+163):-82-.077*(x+57);
+  for(let x=-166;x<-84;x+=6.48){
+    const z=x<-163?-56-.296*(x+190):-64-.136*(x+163);
     box(paint,x,.061,z,3.22,.025,.132,.077);
-    if(x>179&&x<=185.48)for(let i=0;i<7;i++)box(ochre,192+i*.93,.071,-101,.48,.033,11.52,.077);
   }
   const ring=(x,z,w,d)=>Array.from({length:24},(_,i)=>[x+w*Math.cos(i*pi/12),z+d*Math.sin(i*pi/12)]);
-  const spray=hk.spray(311,28),ball=new T.IcosahedronGeometry(1,0);
-  const greens=["#405e39","#648339","#4b7335","#778942","#385d41"].map(c=>stone(c,.96));
-  const tips=greens.map(m=>stone(m.color.clone().multiplyScalar(1.37),.94,{vertexColors:true}));
-  function tree(x,z,h){
-    if(!atlas)hk.contact(root,x,.06,z,h*1.1,h,.65);
-    const a=v(x,0,z),b=v(x+.18,h*.65,z-.16);
-    line(timber,a,b,h*.027);
-    for(let i=0;i<11;i++){
-      const angle=2.4*i,r=h*(.102+rand()*.204),q=v(x+Math.cos(angle)*r,h*(.65+rand()*.34),z+Math.sin(angle)*r);
-      line(timber,b.clone().multiplyScalar(1).setY(h*.44),q,.067);
-      const m=(i+Math.floor(x*x))%5;
-      put(ball,greens[m],q,v(h*.234,h*.192,h*.212),angle);
-      put(spray,tips[m],q.clone().add(v(0,h*.088,0)),v(h*.282,h*.248,h*.274),angle);
-    }
-  }
-  function garden(outline,trees){
+  // Beds: kerb and earth. In the viewer the shared kit grows what stands in them.
+  const grown=!atlas&&window.HK_PROPS?.grove?window.HK_PROPS.grove({group:root,seed:"tst"},"close"):null;
+  function tree(x,z,h,kind="camphor"){hk.contact(root,x,.06,z,h*1.1,h,.65);grown?.tree(x,0,z,h,{kind,spread:h*.8,seed:Math.round(x+z)&7});}
+  for(const {ring:outline,trees} of window.tstBeds){
     slab(kerb,outline,-.084,.26);
-    const mid=outline.reduce((a,[x,z])=>a.add(v(x,0,z)),v(0,0,0)).divideScalar(outline.length);
-    slab(grass,outline.map(([x,z])=>[.934*x+.066*mid.x,.934*z+.066*mid.z]),.262,.284);
-    for(const [x,z,h] of trees)tree(x,z,h);
-    for(let j=0;j<outline.length;j++){
-      const [x,z]=outline[j],[a,b]=outline[(j+1)%outline.length],n=Math.floor(Math.hypot(x-a,z-b)/.62);
-      for(let i=0;i<n;i++){
-        const p=v(x+(a-x)*i/n,.49,z+(b-z)*i/n).lerp(mid,.132);
-        const s=.32+rand()*.32;
-        put(ball,greens[i%5],p,v(.61,s,.56),i);
-        if(!atlas||i%2===0)put(spray,tips[i%5],p.clone().setY(.65),v(.69,s+.22,.69),i);
-      }
-    }
+    const mid=outline.reduce((a,[x,z])=>a.add(v(x,0,z)),v(0,0,0)).divideScalar(outline.length),inner=outline.map(([x,z])=>[.934*x+.066*mid.x,.934*z+.066*mid.z]);
+    slab(grass,inner,.262,.284);
+    if(!atlas)for(const q of trees)tree(...q);
+    grown?.shrubs([...inner,inner[0]].map(([x,z])=>[x+(mid.x-x)*.08,.27,z+(mid.z-z)*.08]),{height:.8,kind:"green",seed:3});
   }
-  garden([[-67,30],[-64,41],[-58,51],[-54,55],[-47,48]],[]);
-  garden([[-48,60],[-40,65],[-29,69],[-22,70],[-42,53]],[]);
-  garden([[-99,-49],[-91,-22],[-84,-6],[-80,-16],[-78,-58]],[[-89,-27,8],[-84,-39,9],[-84,-50,7]]);
-  garden([[-82,-5],[-73,-12],[-59,-8],[-65,0],[-76,6]],[[-72,-5,7],[-77,-1,6]]);
-  garden([[104,-76],[130,-85],[143,-83],[128,-72],[117,-61]],[ [117,-73,8],[123,-74,6],[130,-79,7]]);
-  for(const [x,z] of [[-59,-65],[-50,-65],[-42,-67],[-32,-68],[-20,-68],[-13,-70],[46,-80],[55,-80],[69,-83],[84,-84],[97,-85],[213,-83],[219,-74],[224,-63],[224,-51],[224,-37],[93,28],[93,42],[102,53],[81,43],[77,31]])garden(ring(x,z,2.78,2.41),[[x,z,6+rand()*3]]);
-  for(const [x,z] of [[100,14],[110,44],[89,49],[81,13],[114,-56],[229,-29],[233,-22],[251,4],[255,15],[252,38],[230,51]]){
-    garden(ring(x,z,2.18,2.13),[[x,z,4.2+rand()*2.2]]);
-  }
+  // The road opens towards the junction with Canton Road.
+  slab(road,[[-80.4,-85.1],[-83.2,-84.3],[-83.2,-66.9],[-98.2,-64.5],[-87.2,-52.5],[-77.6,-49.5],[-77,-56.9]],-.075,.042);
   const seat=(x,y,z,a=0)=>{
     for(const s of [-1,1])box(iron,x+s*Math.cos(a)*1.09,y+.245,z-s*Math.sin(a)*1.09,.13,.49,.62,a);
     for(let i=-2;i<=2;i++)box(timber,x+i*.135*Math.sin(a),y+.515,z+i*.135*Math.cos(a),2.74,.072,.116,a);
@@ -278,21 +271,6 @@ window.buildTstGround=function(atlas){
   for(const [u,w] of [[21.04,-42],[21.64,-43],[20.82,-47],[21.63,-48],[21.08,-51],[21.14,-52],[20.99,-52.72],[29.64,-45],[30,-46.2],[30.53,-48.6],[30.3,-49.68],[30,-50.4]]){
     walker(-168.84+.799*u-.601*w,.255,-13.14+.601*u+.799*w,-.66,1);
   }
-  for(let i=0;i<32;i++){
-    const x=-61+i*8.63,z=-82-.077*(x+57);
-    for(const k of [-1,1])box(paint,x,.069,z+k*3.19,2.83,.035,.13,.077);
-    if(i%3===1){
-      const a=v(x,.04,z+6.98),b=v(x,8.71,z+6.98);
-      line(zinc,a,b,.094);line(iron,a,a.clone().setY(.82),.167);
-      line(zinc,b,b.clone().add(v(0,.62,-2.13)),.057);
-      box(iron,x,9.38,z+4.43,.49,.136,1.04);
-      box(lamp,x,9.29,z+4.43,.413,.075,.91);
-    }
-  }
-  for(const x of [-66,-59,-52,-45,59,66,73,80,87,94,101,108,115,122]){
-    const z=-75-.077*(x+57);
-    rail([[x,z],[x+7,z-.539]],.06);
-  }
   for(const [x,z] of [[-56,18],[-20,40],[184,34],[52,-45],[-81,-25],[106,-2],[137,-39],[192,-39],[-21,-43]]){
     hk.contact(root,x,-.022,z,62,56,.31);
   }
@@ -348,107 +326,31 @@ window.buildTstGround=function(atlas){
   arcade(121,-13.2,205.6,-19.93,19,4.29);
   arcade(139,-14.46,140,10,5,4.11);
   arcade(107,2,107.8,28,6,4.1);
-  // Salisbury Road, Canton Road, Kowloon Park Drive and Nathan Road.
+  // Salisbury Road and the streets north of it are in the area `tst` (ground/tst-salisbury.js), measured kerb by kerb.
   // Salisbury Garden and the link from the museum apron to Victoria Dockside.
   // Continue the stone apron to the boardwalk at the KUBE court.
   const eastCourt=[[456,-17],[516,-31],[565,-79],[597,-79],[551,-15],[532,2],[456,6]];
   slab(paving,eastCourt,-2.65,.017,wall);
   rail([[460,6],[530,2]],.017,true);
   path(granite,[[459,4],[526,-1],[549,-20],[593,-73]],.033,1.57,.034);
-  garden(ring(523,-8,4.21,4.21),[[523,-8,6.68]]);
-  garden([[475,2.3],[475,-.35],[508,-2.6],[508,.21]],[]);
-  const lawn=ring(262,-12,14.32,25.28);
-  garden(lawn,[[252,-23,7.1],[253,-2,6.5],[263,-32,8.1]]);
-  for(const r of [11.6,12.4,13.9,16.42]){
-    const loop=ring(259,25,r,r*.82);
-    path(r===13.9?granite:band,loop.concat([loop[0]]),.017,r===13.9?1.15:.154,.043);
-  }
-  garden([[279,23],[280,-35],[288,-44],[293,-41],[290,-19],[291,8]],[[282,14,7],[284,1,8.3],[284,-9,7.7],[285,-18,9],[285,-28,6]]);
-  garden([[236,-44],[240,-70],[257,-81],[271,-77],[265,-50]],[[242,-57,8],[244,-67,10],[252,-73,8.7],[261,-63,6.7],[260,-54,7]]);
-  for(let i=0;i<7;i++){
-    const x=306+i*3.1,z=-80+i*4.7;
-    garden(ring(x,z,2.8,2.51),[[x,z,8.2+rand()*2.9]]);
-  }
-  for(let i=0;i<10;i++)box(ochre,282+i*1.04,.067,-114-i*.08,.55,.029,19.8,.077);
-  for(let i=0;i<11;i++){
-    const x=338+i*14,z=-137-(x-338)*.31;
-    tree(x,z,6.6+rand()*3.8);
+  // Salisbury Garden is in the area `tst` as well (ground/tst-garden.js). The viewer has its outlines: lawn, pavilion, the two service blocks, trees.
+  if(!atlas){
+    const at=ps=>ps.map(([x,z])=>[x+203.807,z-384.512]);
+    slab(kerb,at([[69.4,344],[66.3,354],[67.3,367.1],[71.5,378],[77,385],[81,386.2],[85,385],[91.4,376],[94.3,361],[91.6,347],[89.6,342.8],[81.6,345],[72.8,344.4]]),0,.3);
+    slab(grass,at([[70,345],[67,354],[68,367],[72,377.4],[77.4,384.3],[81,385.4],[84.6,384.3],[90.7,375.7],[93.5,361],[91,347.6],[89.2,343.7],[81.6,345.8],[73,345.2]]),.3,.42);
+    slab(panes,ring(282.1,-60.4,11.6,8.3),.1,8.4);slab(zinc,ring(282.1,-60.4,13.9,10.4),8.5,9.1);
+    for(const [ps,h] of [[[[40.3,309.6],[51.8,308.9],[52.2,314.8],[54.4,314.6],[55.1,327.4],[43,328]],4.9],[[[106.6,313.1],[108.4,308.9],[111.6,308.7],[114.2,331.7],[106.4,332.2]],7.9]]){slab(timber,at(ps),0,h*.5);slab(white,at(ps),h*.5,h);}
+    for(const [x,z,h] of [[34.4,301.5,8],[35.6,307.6,8.4],[35,314.4,7.6],[36.8,321,8],[34.6,327.4,7.4],[17,322,7.6],[17.8,341,8],[47,346,6.4],[52,351,6.2],[98,316,7],[101.6,320,7.4],[102.6,328.6,7]])tree(x+203.807,z-384.512,h,"terminalia");
+    for(const [x,z] of [[108,352],[114,358],[108,366],[122,346],[130,340],[139,336],[140,346],[168,334],[168,346]])tree(x+203.807,z-384.512,9.5);
   }
   rail([[272.89,45.46],[310.1,2.16],[309.7,-3.78],[324.81,-4.73],[329.98,60.59]],0,true);
-  path(kerb,[[257,47],[278,26],[298,1],[294,-43],[292,-77],[278,-97]],-.012,4.03,.091);
   for(let i=0;i<9;i++){
     const x=249+i*2.38;
     for(let j=0;j<4;j++)box(timber,x,.49,40.41+.159*j,2.24,.089,.121);
     for(const s of [-1,1])box(iron,x+s*.84,.21,40.64,.111,.47,.58);
   }
-  // Divided carriageway, tree pits and pedestrian refuges beside the drive.
-  path(kerb,[[232,-109],[301,-115],[348,-119],[382,-124],[432,-135],[486,-154],[532,-178],[609,-213]],.118,.82,.18);
-  path(band,[[298,-86],[312,-92],[350,-96],[374,-101]],.04,.18,.063);
-  garden([[314,-18],[321,-19],[326,-54],[309,-72],[300,-63]],[[317,-26,6],[315,-35,8],[312,-43,7],[315,-55,9],[308,-61,8]]);
-  for(let i=0;i<8;i++){
-    const x=233+i*12.2;
-    tree(x,-125-i*1.09,5.96+rand()*2.7);
-    if(i%2===0)beacon(x,0,-96-i*1.07,.078);
-  }
-  for(let i=0;i<7;i++)tree(366+i*7.26,-84-i*3.52,5.36+rand()*2.16);
-  const spine=x=>-82-.077*(x+57);
-  const streets=[
-    [[-70,-93.84],[223,spine(223)-13]],
-    [[-69,-90],[-77,-143],[-88,-211],[-91,-232]],
-    [[43.87,-99],[38.17,-127],[30.67,-195],[24,-245]],
-    [[216.53,-111],[211.39,-196.56],[209,-225]],
-    [[-172,-120],[-80,-140]],
-    [[222,-109],[301,-115],[348,-119],[382,-124],[432,-135],[486,-154],[532,-178],[615,-216]]
-  ];
-  for(const [i,ps] of streets.entries()){
-    const width=[12.1,11.5,14.6,16.67,6.8,20.66][i];
-    path(road,ps,-.015,width,.121);
-    for(let j=1;j<ps.length;j++){
-      const [x,z]=ps[j-1],[u,d]=ps[j],a=Math.atan2(z-d,u-x),len=Math.hypot(u-x,d-z);
-      const at=(t,h,q)=>v(x+t*Math.cos(a)+q*Math.sin(a),h,z-t*Math.sin(a)+q*Math.cos(a));
-      for(const side of [-1,1]){
-        for(const off of [.21,.43])line(ochre,at(0,.062,side*(width/2-off)),at(len,.062,side*(width/2-off)),.067,.082);
-        for(let t=4;t<len-4;t+=6.4)line(paint,at(t,.062,side*width*.163),at(t+2.84,.062,side*width*.163),.056,.098);
-        if(i>0&&i<4){
-          const pos=t=>at(t,.058,side*(width/2+.34));
-          line(kerb,pos(1),pos(len-1),.27,.19);
-          for(let t=14;t<len-5;t+=13){
-            const q=at(t,0,side*(width/2+1.87));
-            if(i===1&&side>0||i===3&&side>0||i===2&&side<0)garden(ring(q.x,q.z,1.19,1.53),[[q.x,q.z,5.7+rand()*3.3]]);
-            else beacon(q.x,0,q.z,a);
-          }
-        }
-      }
-    }
-  }
-  for(const [lo,hi] of [[-55,29],[57,200]]){
-    path(kerb,[[lo,spine(lo)-6.64],[hi,spine(hi)-6.64]],.14,.74,.28);
-    for(let t=lo+3;t<hi;t+=2.8)box(iron,t,.69,spine(t)-6.64,.07,1.08,.08);
-    for(const h of [.61,1.21])path(zinc,[[lo,spine(lo)-6.64],[hi,spine(hi)-6.64]],h,.055,.067);
-  }
-  const stop=stone("#b53227"),go=stone("#36aa70");
-  for(const x of [-56,29,55,191]){
-    const z=spine(x)-6.55;
-    for(let k=-3;k<=3;k++)box(ochre,x+k*1.09,.093,z-.077*k,.56,.036,24.18,.077);
-    for(const side of [1,-1]){
-      const u=x+side*5,d=z+side*13.37;
-      box(paint,u,.09,z+side*6.45,.31,.033,11.7,.077);
-      line(zinc,v(u,0,d),v(u,3.89,d),.076);
-      box(black,u,3.23,d,.46,1.21,.34);
-      for(let j=-1;j<=1;j++)line(j===side?j>0?stop:go:iron,v(u,3.23+j*.34,d-.201),v(u,3.23+j*.34,d+.201),.129);
-      box(ochre,u,1.13,d,.185,.28,.24);
-      for(let k=0;k<5;k++)walker(x+rand()*4-2,0,d+side*(.43+1.67*rand()),side>0?pi:0,k%2);
-    }
-  }
-  for(const x of [-50,-35,-14,14,63,76,94,119,138,180,199]){
-    const z=spine(x)-14.68;
-    beacon(x,0,z,.075);seat(x+1.62,0,z-.21,.074);
-    if(x<118||x>180)garden(ring(x-2.53,z,1.46,1.19),[[x-2.53,z,5.3+rand()*1.6]]);
-    for(let i=0;i<4;i++)walker(x+rand()*7,0,z-rand()*2.41,pi/2,0);
-  }
   for(let x of [145,150,155,161,194,201,207]){
     const z=55-(x-145)*.084;
-    garden(ring(x,z,2.25,1.31),[[x,z,5.26+rand()*2.21]]);
     if(x%2)seat(x,0,z+1.69,.076);
   }
   for(let i=0;i<45;i++){
@@ -458,58 +360,7 @@ window.buildTstGround=function(atlas){
   for(let x of [123,125,128,142,165,171,177,191,193,195,206,211,220,227,242]){
     walker(x,0,-8.5+rand()*5,pi*.74,1);
   }
-  for(const [x,z,w,d,n] of [[-179,-91,4,26,4],[51,-157,4,32,5],[111,-158,3.5,31,6]]){
-    garden(ring(x,z,w,d),Array.from({length:n},(_,j)=>[x+Math.sin(j),z+d*((j+.5)*2/n-1),6+rand()*2.61]));
-  }
-  for(let x of [42,211]){
-    const z=spine(x)-6.64;
-    for(let i=-4;i<=4;i++){
-      const u=x+i*1.15;
-      box(ochre,u,.1,z,10,.03,.095,.87);
-      box(ochre,u,.1,z,10,.03,.095,-.72);
-    }
-  }
-  // Neighbouring buildings use measured footprints and simplified elevations.
-  const blue=stone("#49616c",.36),sill=stone("#b8ada4"),ivory=stone("#dcd8c8");
-  hk.glass("street",blue,.39,56,2.12);
-  function frontage(x,z,yaw,w,d,h,steps,kind){
-    const c=Math.cos(yaw),s=Math.sin(yaw);
-    const unit=(m,u,y,t,W,H,D)=>box(m,x+c*u+s*t,y,z-s*u+c*t,W,H,D,yaw);
-    unit(kind?ivory:sill,0,h/2,0,w,h,d);
-    for(let i=0;i<4;i++){
-      const width=i%2?d:w,r=(i%2?w:d)/2,a=yaw+i*pi/2;
-      const on=(m,u,y,offset,W,H,D)=>box(m,x+Math.cos(a)*u+Math.sin(a)*(r+offset),y,z-Math.sin(a)*u+Math.cos(a)*(r+offset),W,H,D,a);
-      for(let j=0;j<steps;j++){
-        const dh=h/steps,mid=(j+.54)*dh;
-        on(j<3?glass:blue,0,mid,.046,width-.41,dh*(j<3?.78:.59),.114);
-        on(j<3?band:kerb,0,mid-dh*.323,.14,width+.37,.18,.36);
-        if(j>2&&kind)on(ivory,0,mid+dh*.31,.19,width+.54,.21,.52);
-      }
-      const n=Math.floor(width/(kind?2.76:2.14));
-      for(let j=0;j<=n;j++){
-        const t=(j/n-.5)*(width-.39);
-        on(kind?kerb:zinc,t,h/2,.14,j%4?.091:.29,h,.22);
-        if(j<n)on(black,t+width/n*.52,4.63,.12,.046,8.9,.17);
-      }
-      on(kerb,0,h+.43,0,width+.3,.97,.42);
-      on(iron,0,4.13,.29,width+.3,.29,.99);
-    }
-    for(let j=0;j<Math.floor(w/5);j++){
-      const t=(j+.5)*5-w/2;
-      unit(zinc,t,h+.77,0,3.72,1.52,4.37);
-      unit(black,t,h+1.57,0,3.45,.11,4.12);
-      for(let k=-4;k<=4;k++)unit(sill,t,h+1.69,k*.42,3.61,.087,.107);
-    }
-  }
-  frontage(83.1,-125.68,.077,39.45,16,53.56,16,1);
-  frontage(79.1,-178.87,.077,39.45,16,53.56,16,1);
-  frontage(93.31,-153.81,.077,15.64,37.76,53.56,16,1);
-  frontage(73.38,-152.41,.077,24.22,37.45,13.39,4,1);
-  frontage(-124,-103.17,.222,88.71,43.97,53.81,18,0);
-  for(const [x,z,a,label,width,y] of [[83.79,-117.16,.077,"THE SALISBURY    YMCA",20,8.96],[-119,-81.1,.222,"星  光  行     STAR  HOUSE",28,8.82]]){
-    box(iron,x,y,z,width+2,2.09,.43,a);
-    hk.lettering(root,label,width,1.63,x+.27*Math.sin(a),y,z+.27*Math.cos(a),a,"#f8e2b5","Georgia");
-  }
+  grown?.plant("tst");
   for(const [x,z,h] of [[80,-41,13.61],[82,3,10.41]]){
     for(let i=0;i<4;i++){
       box(iron,x+i*2.67-4,h+.61,z,2.42,1.21,4.36,.083);
@@ -532,6 +383,16 @@ window.buildTstGround=function(atlas){
     const traffic=window.buildStarFerryPier("streets");
     traffic.rotation.y=-36.95*pi/180;traffic.position.set(-168.84,-2.48,-13.14);
     root.add(traffic);
+    // Its buses and taxis are plain boxes, for the pier's own viewer. On the map those of the terminus and of Salisbury Road are the shared ones
+    // (ground/tst-traffic.js, in the metres of the area `tst`); they arrive after the ground, which stands without them.
+    // Its asphalt takes the warm grey of the streets it runs into.
+    const boxes=[];traffic.traverse(o=>{if(/^star_ferry_(bus_terminus_vehicle|taxi)$/.test(o.name))boxes.push(o);for(const m of [o.material].flat())if(m?.color?.getHexString()==="848a89")m.color.set("#7f7a72");});for(const o of boxes)o.removeFromParent();
+    const cars=new T.Group();cars.name="street_traffic";cars.position.set(203.807,-.38,-384.512);root.add(cars);
+    Promise.all([window.HK_LOADER.loadProps(["bus","taxi"],"map"),window.HK_LOADER.files(window.HK_STREETS.flatMap(s=>s.planting??[]).filter(f=>/tst-traffic/.test(f)))]).then(()=>{
+      const all=window.buildStreetTraffic("tst");all.traverse(o=>{if(o.isMesh&&!o.renderOrder&&!o.material.transparent)o.renderOrder=-6;});cars.add(all);cars.updateMatrixWorld(true);
+    }).catch(error=>console.warn("車輛未能載入",error));
+    // The Sheraton lays an unseen sheet over the ground round it (renderOrder -5): whatever is low is drawn before it.
+    root.traverse(o=>{if(o.isMesh&&!o.renderOrder&&![o.material].flat().some(m=>m.transparent))o.renderOrder=-6;});
     const view=traffic.userData.facade.view;
     root.userData.streetEye=view.eye;
     root.userData.alignStreet=()=>view.toLocal.copy(traffic.matrixWorld).invert();

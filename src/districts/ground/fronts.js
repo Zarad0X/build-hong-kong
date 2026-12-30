@@ -7,7 +7,7 @@
 // two meshes, one of solid parts whose surface is worked out in a shader and one of painted signs; the small
 // parts have a mesh of their own that is left out from far away.
 window.buildStreetFronts=function(id,eye,shown){
-  const T=window.THREE,{origin,along,make,trade="goods"}=window.HK_STREET_FRONTS[id],root=new T.Group(),[tx,tz]=along;
+  const T=window.THREE,{origin,along,make,trade="goods",early=false}=window.HK_STREET_FRONTS[id],root=new T.Group(),[tx,tz]=along;
   const colour=new T.Color(),linear=c=>{if(Array.isArray(c))return c;colour.set("#"+c);return [colour.r,colour.g,colour.b];};
   const pick=a=>a[Math.floor(rand()*a.length)];
   const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
@@ -248,9 +248,16 @@ window.buildStreetFronts=function(id,eye,shown){
     const notice=(a,v0,v1,half)=>{const r=paint(half*2*R,v1-v0,(x,w,h)=>{x.fillStyle="#a9b92f";x.fillRect(0,0,w,h);x.fillStyle="#f4f3ec";x.beginPath();x.ellipse(w*.52,h*.40,w*.40,h*.30,0,0,7);x.fill();x.fillStyle="#4a4650";for(let i=0;i<5;i++)x.fillRect(w*(.25+.04*(i%2)),h*(.22+.085*i),w*(.52-.07*(i%3)),h*.035);x.fillStyle="#e06a2a";x.fillRect(w*.12,h*.76,w*.18,h*.17);x.fillRect(w*.55,h*.8,w*.3,h*.12);},190),n=4;
       for(let k=0;k<n;k++){const p=a-half+2*half*k/n,q=p+2*half/n;stick([on(p,v0,R+.004),on(q,v0,R+.004),on(q,v1,R+.004),on(p,v1,R+.004)],f.N(Math.sin((p+q)/2),0,Math.cos((p+q)/2)),[r[0]+(r[2]-r[0])*k/n,r[1],r[0]+(r[2]-r[0])*(k+1)/n,r[3]],0);}};
     notice(0,.27,.45,.42);if(side!==null)notice(side,.30,.56,.5);blot(s,d,.5);};
-  // A signal head on a post that is there already: black, hooded, the red lamp lit; `man` for the one people on foot look at.
-  S.signal=(s,d,turn,{v=2.35,man=false}={})=>{const F=at(s,d,turn),black={colour:"17191a",kind:"paint",skip:"",dirt:.2};
-    F.box(.34,.66,v,v+(man?.62:.95),.06,.24,black);(man?["ff3a24","1c2622"]:["ff3a24","2b2418","18241f"]).forEach((k,i)=>{const y=v+(man?.46:.79)-i*.3;F.pipe([[.5,y,.24],[.5,y,.255]],.095,{colour:k,sides:14,cap:true,kind:i?"paint":"lamp"});F.box(.39,.61,y+.09,y+.115,.24,.42,black);});};
+  // A signal head on a post that is there already: black, square, every lamp under its own hood and one of them lit. For drivers red, amber and
+  // green; with `man` the standing red and the walking green figure (2022-10-26, 2023-01-11, 2025-08-01). `lit`: which one burns.
+  S.signal=(s,d,turn,{v=2.35,man=false,lit=man?"green":"red"}={})=>{const F=at(s,d,turn),black={colour:"17191a",kind:"paint",skip:"",dirt:.2},names=man?["red","green"]:["red","amber","green"],half=man?.17:.15,step=man?.33:.31;
+    F.box(.5-half,.5+half,v,v+step*names.length+.02,.06,.22,black);
+    names.forEach((name,i)=>{const y=v+step*(names.length-i-.5)+.01,on=name===lit,glow={red:"ff3420",amber:"ffb02a",green:"2ff0a0"}[name],o={colour:glow,kind:"lamp",sides:4},r=man?.125:.105;
+      for(const [a,b] of [[.5-half,.5-half+.015],[.5+half-.015,.5+half]])F.box(a,b,y-.02,y+.14,.22,.38,black);F.box(.5-half,.5+half,y+.13,y+.145,.22,.42,black);
+      if(!man){F.pipe([[.5,y,.215],[.5,y,.23]],r,{colour:on?glow:{red:"2e1512",amber:"2e2413",green:"11261f"}[name],sides:16,cap:true,kind:on?"lamp":"paint"});return;}
+      F.pipe([[.5,y,.215],[.5,y,.226]],r,{colour:"0d0f10",sides:16,cap:true,kind:"paint"});const c=on?o:{colour:"2c3030",kind:"paint",sides:4},w=.232;
+      F.pipe([[.5,y+.075,w],[.5,y+.075,w+.004]],.019,{...c,sides:8,cap:true});F.pipe([[.5,y+.05,w],[.5,y-.01,w]],.021,c);
+      for(const k of [1,-1]){F.pipe(name==="red"?[[.5+k*.026,y+.045,w],[.5+k*.034,y-.015,w]]:[[.5+k*.015,y+.045,w],[.5+k*.05,y+.005,w]],.0085,c);F.pipe(name==="red"?[[.5+k*.012,y-.005,w],[.5+k*.013,y-.095,w]]:[[.5+k*.006,y-.005,w],[.5+k*.042,y-.095,w]],.0115,c);}});};
   S.bollard=(s,d,h=.95,c="a9adac")=>{upright(s,d,h,.065,c,{cap:true});blot(s,d,.22);};
   S.cone=(s,d)=>{const [x,z]=street(s,d);for(const [a,b,r0,r1,c] of [[.04,.28,.15,.11,"d2401f"],[.28,.46,.11,.075,"e9e6de"],[.46,.74,.075,.03,"d2401f"]])pipe([[x,a,z],[x,b,z]],[r0,r1],{colour:c,sides:12,kind:"paint"});at(s,d).box(.31,.69,0,.045,-.19,.19,{colour:"2b2a28",small:true,skip:"u"});blot(s,d,.3);};
   S.rail=(points,h=1.05)=>{const p=points.map(q=>street(...q));for(const y of [h,.55,.18])pipe(p.map(([x,z])=>[x,y,z]),y===h?.028:.018,{colour:"a7aaa8"});for(const [x,z] of p)pipe([[x,0,z],[x,h,z]],.028,{colour:"a7aaa8"});};
@@ -262,6 +269,8 @@ window.buildStreetFronts=function(id,eye,shown){
   const ground=(p,c,o={})=>face(VEIL.has(o.kind)?veil:big,p.map(([s,d])=>{const [x,z]=street(s,d);return [x,o.y??.014,z];}),[0,1,0],{kind:"mark",colour:c,dirt:1,...o,uv:p});
   S.line=(s0,d0,s1,d1,c="d9d7cf",wide=.1)=>{const l=Math.hypot(s1-s0,d1-d0),n=[-(d1-d0)/l*wide/2,(s1-s0)/l*wide/2];ground([[s0+n[0],d0+n[1]],[s1+n[0],d1+n[1]],[s1-n[0],d1-n[1]],[s0-n[0],d0-n[1]]],c,{y:.032});};
   S.area=ground;
+  // A face at any slope, its corners [s, d, height]: ramps and raised pavements.
+  S.tilt=(q,o={},want=[0,1,0])=>face(o.kind==="glass"&&o.dirt<0?veil:o.small?small:big,q.map(([s,d,y])=>{const [x,z]=street(s,d);return [x,y,z];}),want,{dirt:.5,uv:q.map(([s,d])=>[d,s]),...o});
   S.cover=(s,d,w=.6,l=.6)=>ground([[s-l/2,d-w/2],[s+l/2,d-w/2],[s+l/2,d+w/2],[s-l/2,d+w/2]],"4a4744",{kind:"grille",y:.018});
   S.mark=(s,d,turn,w,l,draw,c)=>{const f=at(s,d,turn),r=paint(w,l,draw,60),p=(u,k)=>{const q=f.P(.5+u,0,k);return [q[0],.021,q[2]];};stick([p(-w/2,l/2),p(w/2,l/2),p(w/2,-l/2),p(-w/2,-l/2)],[0,1,0],r,0);};
   // The kerbs as measured (tools/ground.mjs): `odd` and `even` are k metres in from either kerb, `mid` the middle of the road.
@@ -315,7 +324,7 @@ window.buildStreetFronts=function(id,eye,shown){
           float crack=abs(n1(g*vec2(.9,.6)+n1(g*2.3)*.5)-.5);c*=1.-.35*near*(1.-smoothstep(.002,.008,crack))*smoothstep(.45,.7,n1(g*.3+7.));
           float gone=smoothstep(.80,.815,n3(g*vec2(.9,1.1)+40.)+.10*dirt*low);c=mix(c,vec3(.36,.34,.31)*(.7+.5*fine),gone*dirt);}
         else if(k<1.5){rough=.5;c*=.88+.16*broad;c*=1.-dirt*(.35*smoothstep(.2,.55,run)+.18*fine*low);c=mix(c,vec3(.23,.12,.065),dirt*.5*smoothstep(.70,.80,n3(g*2.3+11.)));}
-        else if(k<2.5){vec2 q=p/vec2(.098,.048);q.x+=.5*mod(floor(q.y),2.);float j=max(line(q.x,.03,fwidth(q.x)),line(q.y,.05,fwidth(q.y)));c*=mix(1.,.82+.36*h1(floor(q)),near+.25)*(.82+.28*broad);c=mix(c,vec3(.25,.24,.22),j*.6);c*=1.-dirt*.45*smoothstep(.12,.5,run);rough=.42;hkGloss=.05+.3*fres;}
+        else if(k<2.5){vec2 q=p/vec2(.098,.048);q.x+=.5*mod(floor(q.y),2.);float j=max(line(q.x,.03,fwidth(q.x)),line(q.y,.05,fwidth(q.y))),cell=max(px2.x/.098,px2.y/.048);c*=mix(1.,.82+.36*h1(floor(q)),(near+.25)*smoothstep(1.1,.35,cell))*(.82+.28*broad);c=mix(c,vec3(.25,.24,.22),mix(.15,j,smoothstep(.9,.3,cell))*.6);c*=1.-dirt*.45*smoothstep(.12,.5,run);rough=.42;hkGloss=.05+.3*fres;}
         else if(k<3.5){rough=.95;c*=.80+.24*n3(g*vec2(1.2,.7))+.10*fine;c*=1.-dirt*.38*smoothstep(.45,.8,n3(g*vec2(.9,1.6)+5.));c*=1.+.05*sin(p.x*9.+3.*n1(p*1.5));}
         else if(k<4.5){float y=p.y/.078,f=fract(y),a=fwidth(y);c*=mix(1.,.62+.62*smoothstep(0.,.35,f)*(1.-smoothstep(.72,1.,f)),smoothstep(.8,.2,a));c*=.82+.22*broad;c*=1.-dirt*(.42*smoothstep(.2,.55,run)+.30*low*fine);c=mix(c,vec3(.24,.14,.09),.45*dirt*smoothstep(.66,.8,n3(g*vec2(1.6,2.2))));rough=.55;}
         else if(k<5.5){ // glass: a dim room, and what stands across the street
@@ -362,7 +371,7 @@ window.buildStreetFronts=function(id,eye,shown){
             is=step(.07,x)*step(.10,fract(p.y/.16))*step(h1(vec2(floor(p.x/.105),row)),dirt)*step(.95,p.y);thing=pack*(.75+.3*h1(vec2(floor(p.x/.105),row)));thing=mix(thing,mix(vec3(.9),vec3(.14),step(.5,dot(pack,vec3(.33)))),near*step(abs(fract(p.y/.16)-.5),.12)*step(abs(x-.5),.30)*.7);
             float s_=step(.62,p.y)*step(p.y,.90)*step(.12,fract(p.x/.24));thing=mix(thing,.3+.9*vec3(h1(vec2(floor(p.x/.24),3.)),h1(vec2(floor(p.x/.24),5.)),h1(vec2(floor(p.x/.24),7.))),s_);is=max(is,s_);mean=mix(wall,vec3(.42),dirt*.5);}
           c=mix(mix(wall,thing,is),mean,far*.9);hkGlow=c*.42*lit;rough=.8;}
-        else if(k<16.5||k>19.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(k>19.5&&n3(g*5.)+.25*n1(g*23.)>.80)discard;rough=.7;}   // only marks on the road wear through
+        else if(k<16.5||k>19.5){c*=.84+.2*broad;c*=1.-dirt*.35*smoothstep(.45,.8,n3(g*3.3));if(k>19.5){float worn=n3(g*5.)+.25*n1(g*23.);if(worn>.92)discard;c=mix(c,vec3(.17,.163,.152),.62*smoothstep(.6,.92,worn));}rough=.7;}   // only marks on the road wear through
         else if(k<17.5){float a=vInfo.z>.8?1.-smoothstep(.15,1.,length(p)):p.y*p.y;hkAlpha=a*.55;return vec3(.012);}
         else if(k>18.5){vec2 q=p/vec2(.56,1.93);float j=max(line(q.x,.022,fwidth(q.x)),line(q.y,.007,fwidth(q.y)));c*=.93+.08*broad+.04*fine;c*=.965+.06*h1(floor(q+.5));c=mix(c,c*vec3(.62,.58,.52),j*.75);c*=1.-dirt*(.34*smoothstep(.2,.55,run)+.15*low*fine);rough=.5;hkGloss=.03;}   // tall tiles, .56 by 1.93 m
         else{c*=.85+.3*n3(p*1.6)+near*.35*(h1(floor(p*130.))-.5);hkAlpha=.62;rough=.95;}
@@ -426,6 +435,8 @@ window.buildStreetFronts=function(id,eye,shown){
   for(const sheet of sheets)sheet.width=sheet.height=0;
   // Small parts are under two pixels wide beyond this distance.
   const centre=new T.Vector3();
+  // Next to a landmark that lays an unseen sheet over the ground (the Sheraton, renderOrder -5), what is low has to be drawn before it.
+  if(early)for(const o of root.children)if(o.renderOrder===0)o.renderOrder=-6;
   root.userData.tell=()=>{for(const o of fine){const {center,radius}=o.geometry.boundingSphere;o.visible=eye.distanceTo(centre.copy(center).applyMatrix4(o.matrixWorld))<(radius+420)*root.matrixWorld.getMaxScaleOnAxis();}};
   root.userData.pictures=pictures;
   return root;

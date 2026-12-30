@@ -44,3 +44,14 @@ test("the ground is told from the feet of the walls, not from walls that start o
 test("a model with a heading is measured in its own metres",()=>{
   const [x,z]=turned(0,-10,90);assert.ok(Math.abs(x-10)<1e-9&&Math.abs(z)<1e-9);
 });
+
+test("the open walls of a building, and whose piece a piece is",async()=>{
+  const {openWalls,outlines,owner}=await import("./ruler-street.mjs");
+  const box=(id,x0,z0,x1,z1,h=20)=>[id,0,h,6,2,"","","",[[x0,z0,x1,z0,x1,z1,x0,z1].map(v=>v*10)]],all=outlines([box(1,0,0,10,8),box(2,10,0,20,8),[1,20,40,6,2,"","","",[[20,20,80,20,80,60,20,60]]]]);
+  assert.deepEqual(all.map(b=>[b.id,b.h]),[[1,40],[2,20]]);
+  // Two party walls: the lower neighbour does not hide the taller building's side, the taller one hides the lower's.
+  assert.deepEqual(openWalls(all[0],all).map(w=>w.slice(4).map(v=>Math.round(v)+0).join()).sort(),["-1,0","0,-1","0,1","1,0"]);
+  assert.deepEqual(openWalls(all[1],all).map(w=>w.slice(4).map(v=>Math.round(v)+0).join()).sort(),["0,-1","0,1","1,0"]);
+  const [ax,az,bx,bz]=openWalls(all[1],all).find(w=>w[5]>.9);assert.deepEqual([ax,az,bx,bz],[10,8,20,8]); // seen from the south, west is on the left
+  assert.equal(owner([12,5,-2, 18,5,-2, 12,5,-7],all).id,2);assert.equal(owner([32,5,-2, 38,5,-2, 32,5,-7],all),null);
+});

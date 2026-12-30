@@ -45,7 +45,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     roof:std("#c9aa95",.9),line:std("#a77f72",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
     steel:std("#aca9a2",.42,.35),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
     glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#687040",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
-    water:std("#432d1a",0.7,0,{transparent:true,opacity:far?1:.55}),
+    water:std("#432d1a",0.7,0,{transparent:true,opacity:far?1:.72}),
   };
   // The entrance hall is lit warm (photographs of 2020): walls and dome get light of their own inside it.
   const HALL_LIGHT=far?"":`if(hkPos.x>-20.&&hkPos.x<6.&&hkPos.z>-4.85&&hkPos.z<14.&&hkPos.y>.7&&hkPos.y<8.25)outgoingLight=outgoingLight*vec3(1.12,1.02,.9)+diffuseColor.rgb*vec3(1.,.86,.66)*(.24+.10*smoothstep(2.,7.,hkPos.y));`;
@@ -133,7 +133,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
     hk.shader(M.water,"space-pool-v1",`{vec3 eye=wAtlas?wEye:cameraPosition;vec2 q=hkPos.xz;float d=distance(hkWorld,eye),calm=1.-smoothstep(15.,70.,d);
       vec3 n=normalize(vec3((sin(q.x*5.1+sin(q.y*3.3)*1.4)+.6*sin(q.x*11.+q.y*9.))*.030*calm,1.,(sin(q.y*6.3+sin(q.x*2.9)*1.3)+.6*sin(q.y*13.-q.x*7.))*.034*calm)),see=normalize((hkLocal*vec4(hkWorld-eye,0.)).xyz),r=reflect(see,n);
-      float f=.02+.75*pow(1.-max(0.,-dot(see,n)),5.);vec3 back=mix(vec3(.27,.24,.20),vec3(.55,.56,.55),smoothstep(.0,.5,r.y))*wDay;
+      float f=.05+.75*pow(1.-max(0.,-dot(see,n)),5.);vec3 back=mix(vec3(.27,.24,.20),vec3(.55,.56,.55),smoothstep(.0,.5,r.y))*wDay;
       float ru=(wNoise(q*vec2(5.,7.)+wNoise(q*2.)*2.)*.6+wNoise(q*vec2(13.,17.))*.4-.5)*2.;outgoingLight*=1.+.15*ru*calm;f=clamp(f*(1.+.45*ru*calm),0.,1.);
       outgoingLight=mix(outgoingLight,back,f);diffuseColor.a=mix(diffuseColor.a,1.,f);}`,{wDay:hk.strength,wEye:{value:hk.view.eye},wAtlas:hk.view.onMap},"uniform mat4 hkLocal;uniform float wDay;uniform vec3 wEye;uniform bool wAtlas;float wHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}float wNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wHash(i),wHash(i+vec2(1.,0.)),f.x),mix(wHash(i+vec2(0.,1.)),wHash(i+1.),f.x),f.y);}");
     const water=new T.Mesh(g,M.water);water.position.y=WATER;water.name="space_museum_pool_water";water.userData.ground=true;pool.add(water);

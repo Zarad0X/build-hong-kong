@@ -142,6 +142,10 @@
     [
       "roof",
       "天台"
+    ],
+    [
+      "night",
+      "夜景"
     ]
   ],
   "scenery": [],
@@ -149,7 +153,8 @@
     "cladding",
     "rooms",
     "weather",
-    "street"
+    "street",
+    "roadside"
   ],
   "shadows": true,
   "closeUp": [

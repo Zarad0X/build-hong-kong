@@ -2,18 +2,18 @@
 // Goods and pictures in the windows are our own; the words are those photographed in July and August 2022.
 window.TheMiraClose=k=>{
   const {T,hk,root,M,std,over,clad,rooms,face,beam,wall,K,KR,ku,front,corner,V,D,podium,shops,hall,signs,tower,FIN,UE,sway,word,line,poster,clearText,sans,sky}=k,rnd=hk.rng(118);
-  // Each fin is a plate 40 mm thick, cut in waves along its outer edge.
-  for(const [a,b,y0,y1,low] of FIN){const n=Math.round((b-a)/.23),ny=low?9:28,h=.021;
+  // Each fin is a plate 70 mm thick, cut in waves along its outer edge.
+  for(const [a,b,y0,y1,low] of FIN){const n=Math.round((b-a)/.23),ny=low?9:28,h=.036,m=low?M.finLow:M.fin;
     for(let i=0;i<=n;i++){const u=a+(b-a)*i/n;for(let j=0;j<ny;j++){const p=y0+(y1-y0)*j/ny,q=y0+(y1-y0)*(j+1)/ny,d0=sway(u,p,low),d1=sway(u,q,low);
-      face(podium,M.fin,[K.at(u+h,p,d0),K.at(u-h,p,d0),K.at(u-h,q,d1),K.at(u+h,q,d1)]);
-      face(podium,M.fin,[K.at(u-h,p,d0),K.at(u-h,p,0),K.at(u-h,q,0),K.at(u-h,q,d1)]);face(podium,M.fin,[K.at(u+h,p,0),K.at(u+h,p,d0),K.at(u+h,q,d1),K.at(u+h,q,0)]);}}}
+      face(podium,m,[K.at(u+h,p,d0),K.at(u-h,p,d0),K.at(u-h,q,d1),K.at(u+h,q,d1)]);
+      face(podium,m,[K.at(u-h,p,d0),K.at(u-h,p,0),K.at(u-h,q,0),K.at(u-h,q,d1)]);face(podium,m,[K.at(u+h,p,0),K.at(u+h,p,d0),K.at(u+h,q,d1),K.at(u+h,q,0)]);}}}
 
   // ---- materials of the rooms
   const lit=(color,glow=.4,rough=.8,more={})=>std(color,rough,0,{emissive:color,emissiveIntensity:glow,...more});
   const P={cream:lit("#cdbfa6",.22),white:lit("#dcd8cf",.30),dark:lit("#2a2522",.10),clay:lit("#8d6449",.28),orange:lit("#c65a26",.30),oak:lit("#9b7348",.22),grey:lit("#8d8984",.16),bulb:new T.MeshBasicMaterial({color:"#ffeccd"}),strip:lit("#ffe2a8",.9),
     red:lit("#a32031",.12),rose:std("#8a1a28",.6),steel:std("#c9c9c6",.3,.7),black:std("#161616",.5),body:lit("#d9d3c8",.18),yellow:lit("#e8c81c",.30),
     floor:clad.tile(lit("#8c7f70",.10,.35),{color:"#8c7f70",grout:"#6b6054",size:[900,900],joint:3,vary:.06,gloss:.12,uv:true}),wood:clad.tile(lit("#a07a52",.14,.5),{color:"#a07a52",second:"#8a6644",share:.4,grout:"#5f4630",size:[1400,140],joint:2,bond:.4,vary:.12,gloss:.05,uv:true}),
-    mirror:std("#141314",.12,.2)};
+    mirror:std("#141314",.12,.2),bronze:lit("#5a4635",.38),bronze2:lit("#93734a",.45)};
   const CLOTH=["#1f2328","#e6e1d8","#8a2f34","#2f4a63","#b89a6a","#6b6e70","#d8b7a6","#4e5a42","#c9ccd0","#3c2e28"].map(c=>lit(c,.10));
   // ---- parts. w: a wall, t along it from the left, d out from it.
   const room=(w,a,b,y1,d0,deep,{wall:W_=P.cream,floor=P.wood,ceil=P.white,y0=.04}={})=>{const q=d0-deep,A=w.at;
@@ -33,7 +33,7 @@ window.TheMiraClose=k=>{
   const F=front,H=2.85;
 
   // ---- Coach on the corner: a counter with hanging lamps behind the big window, bags on shelves, a dark doorway
-  const pier=(w,m,a,b,y0=0,y1=H,d=-.02)=>{w.bar(shops,m,a,b,y0,y1,-.6,d);};
+  const pier=(w,m,a,b,y0=0,y1=H,d=-.02)=>{w.bar(shops,m,a,b,y0,y1,-1.05,d);};
   pier(F,M.black,V(-D),V(.45));pier(F,M.black,V(6.1),V(6.7));pier(F,M.black,V(8.7),V(9.3));pier(F,M.black,V(13.35),V(14.05));
   room(F,V(.45),V(6.1),H,-.12,2.1,{wall:P.clay,ceil:P.dark});glazed(F,V(.45),V(6.1),.18,H-.05,-.1,[V(3.3)]);
   F.bar(shops,P.oak,V(1),V(5.6),.04,1.02,-1.9,-1.35);F.bar(shops,P.white,V(.95),V(5.65),1.02,1.07,-1.95,-1.3);
@@ -67,7 +67,7 @@ window.TheMiraClose=k=>{
   figure(F,V(26.35),-1.0,.34,CLOTH[1],CLOTH[1],true);figure(F,V(26.95),-1.5,.34,CLOTH[5],CLOTH[9]);figure(F,V(35.85),-1.0,.34,CLOTH[4],CLOTH[0],true);figure(F,V(36.4),-1.5,.34,CLOTH[0],CLOTH[0]);figure(F,V(37.9),-1.1,.34,CLOTH[3],CLOTH[3]);
   F.bar(shops,P.black,V(28.1),V(28.65),.34,1.95,-1.0,-.94);F.pane(shops,lit("#3f7fb8",.6),V(28.15),V(28.6),.5,1.85,-.93);
   room(F,V(29.4),V(32.15),H-.1,-.1,1.5,{wall:P.orange,floor:P.orange,ceil:P.dark});glazed(F,V(29.4),V(32.15),.25,H-.12,-.08);figure(F,V(30.2),-.8,.28,CLOTH[5],CLOTH[1],true);figure(F,V(31.4),-.7,.28,CLOTH[3],CLOTH[3]);
-  for(let i=0;i<9;i++){const t=V(29.7)+rnd()*2.2,y=.6+rnd()*1.7,r=.12+rnd()*.14;lump(shops,i%3?CLOTH[7]:P.cream,F,t,-1.5,[[y-r,.01,.02],[y,r*.8,.05],[y+r,.01,.02]],7);}
+  for(let i=0;i<9;i++){const t=V(29.7)+rnd()*2.2,y=.6+rnd()*1.7,r=.12+rnd()*.14;lump(shops,i%3?CLOTH[7]:P.cream,F,t,-1.5,[[y-r,.01,.02],[y-r*.5,r*.45,.03,r*.1],[y,r*.55,.04],[y+r*.6,r*.3,.03,-r*.12],[y+r,.01,.02,-r*.3]],6);}
   poster(shops,F,V(33.35),V(34.75),.75,2.45,.0,300,364,(c,w,h)=>{c.fillStyle="#223a4a";c.fillRect(0,0,w,h);c.strokeStyle="#dfe7ea";c.lineWidth=9;for(let i=-6;i<12;i++){c.beginPath();c.moveTo(i*34,0);c.lineTo(i*34+h,h);c.moveTo(i*34+h,0);c.lineTo(i*34,h);c.stroke();}for(const [x,s,m,q] of [[.34,"#58b3c4","#c79a78",1],[.68,"#1d2a3b","#d2a784",0]]){c.fillStyle=m;c.beginPath();c.ellipse(w*x,h*(.2+.06*(1-q)),w*.08,h*.085,0,0,7);c.fill();c.fillStyle=q?"#5a3a26":"#1b1613";c.beginPath();c.ellipse(w*x,h*(.165+.06*(1-q)),w*.095,h*.07,0,Math.PI,0);c.fill();c.fillStyle=s;c.beginPath();c.moveTo(w*(x-.06),h*.3);c.lineTo(w*(x+.06),h*.3);c.lineTo(w*(x+.2),h*.42);c.lineTo(w*(x+.17),h);c.lineTo(w*(x-.17),h);c.lineTo(w*(x-.2),h*.42);c.fill();}});
 
   // ---- the way into Mira Place 2 from Nathan Road: a grille over a steel door, an orange and a yellow portal
@@ -87,8 +87,8 @@ window.TheMiraClose=k=>{
   // under the steel drum: a hoarding with a large picture, pictures of our own
   k0(P.black,6.5,13.95,0,3.36,-1.3,G);k0(P.steel,6.6,13.9,.25,.3,G,G+.05);
   poster(shops,KR,ku(13.85),ku(6.6),.32,3.05,G+.03,1024,386,(c,w,h)=>{const r=hk.rng(7);const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,"#5a2a2b");g.addColorStop(.35,"#7a7f8e");g.addColorStop(.62,"#8d92a0");g.addColorStop(1,"#6b3a1c");c.fillStyle=g;c.fillRect(0,0,w,h);
-    for(let i=0;i<70;i++){const x=r()<.5?r()*w*.3:w*(.68+r()*.32),y=h*(.25+r()*.75),q=10+r()*26;c.fillStyle=["#c4562c","#e3a53c","#8d3a2a","#5f7a35","#d8c39a","#3c1f1a"][Math.floor(r()*6)];c.globalAlpha=.8;c.beginPath();c.ellipse(x,y,q,q*.6,r()*3,0,7);c.fill();}c.globalAlpha=1;
-    c.fillStyle="#d9d4cc";c.beginPath();c.moveTo(w*.34,0);c.quadraticCurveTo(w*.5,h*.34,w*.68,0);c.fill();c.fillStyle="#3b4f86";c.beginPath();c.moveTo(w*.48,h*.38);c.lineTo(w*.52,h*.38);c.lineTo(w*.56,h*.72);c.lineTo(w*.45,h*.72);c.fill();c.fillStyle="#c99b7c";c.beginPath();c.arc(w*.5,h*.33,h*.035,0,7);c.fill();c.fillStyle="#17171b";c.fillRect(w*.34,h*.76,w*.32,h*.2);c.fillStyle="#e8e4da";for(let i=0;i<3;i++)c.fillRect(w*.38,h*(.80+i*.05),w*(.24-.03*i),4);},{emissive:"#ffffff",emissiveIntensity:.15});
+    for(let i=0;i<150;i++){const x=r()<.5?r()*w*.3:w*(.68+r()*.32),y=h*(.25+r()*.75),q=10+r()*26;c.fillStyle=["#c4562c","#e3a53c","#8d3a2a","#5f7a35","#d8c39a","#3c1f1a"][Math.floor(r()*6)];c.globalAlpha=.22+.3*r();c.beginPath();c.ellipse(x,y,q,q*.6,r()*3,0,7);c.fill();}c.globalAlpha=1;
+    for(const [x,y,q,m] of [[.42,.38,.10,"#c98a4a"],[.56,.55,.12,"#8f3f2a"],[.45,.78,.08,"#7f8f45"]]){c.fillStyle="#e9e5dc";c.beginPath();c.ellipse(w*x,h*y,w*q*.62,h*q*1.15,0,0,7);c.fill();c.fillStyle=m;for(let i=0;i<14;i++){const a=r()*6.28,l=r()*.7;c.globalAlpha=.75;c.beginPath();c.ellipse(w*(x+q*.42*l*Math.cos(a)),h*(y+q*.8*l*Math.sin(a)),w*q*.13,h*q*.2,a,0,7);c.fill();}c.globalAlpha=1;}},{emissive:"#ffffff",emissiveIntensity:.15});
   // black tenant panel, a louvre over a dark door, a round sign seen from the side
   k0(M.black,13.95,15.2,0,3.36,-1.3,G+.04);for(let i=0;i<9;i++)KR.pane(shops,P.white,ku(14.75),ku(14.75)+.18+.12*((i*5)%3),2.85-i*.27,2.89-i*.27,G+.05);
   k0(P.dark,15.2,17.1,0,2.3,-2.2,-1.6);KR.pane(shops,M.grille,ku(17.1),ku(15.2),2.3,3.36,G);k0(M.black,15.2,15.35,0,2.3,-2,G);
@@ -98,14 +98,14 @@ window.TheMiraClose=k=>{
   KR.bar(shops,P.red,ku(22.7),ku(21),.05,1.0,-3.2,-2.6);for(const u of [21.3,21.9,22.5])lump(shops,P.oak,KR,ku(u),-2.8,[[1.75,.2,.2],[1.9,.16,.16],[2.0,.02,.02],[2.44,.006,.006]]);
   {const at0=ku(22.75);line(signs,KR,"mille mele",at0,at0+1.35,2.75,3.0,G+.05,"#fdf6f2",k.serif,700,.7);line(signs,KR,"Tokyo",at0+1.5,at0+1.85,2.78,2.9,G+.05,"#fdf6f2",sans,600,.6);}
   for(const s of [1,-1]){const c=[ku(17.25),2.95,G+.42],n=20;for(let i=0;i<n;i++){const p=(j,r)=>[K.at(17.25+s*.05,c[1]+r*Math.sin(j/n*6.2832),c[2]+r*Math.cos(j/n*6.2832))][0];for(const [r0,r1,m] of [[0,.24,P.white],[.24,.3,CLOTH[7]]]){const q=[p(i,r0),p(i,r1),p(i+1,r1),p(i+1,r0)];face(shops,m,s>0?q:q.reverse());}}}
-  k0(P.grey,23.3,23.62,0,3.36,-2.9,G);
+  k0(M.steel,23.3,23.62,0,3.36,-2.9,G);
   // east of the entrance: the lift lobby's glass, a lit directory, the black fascia of miraplace 2 and the shop under it
   room(KR,ku(33),ku(31.55),3.36,G-.1,5,{wall:P.dark,ceil:P.dark,floor:P.floor});glazed(KR,ku(33),ku(31.55),.05,3.3,G-.05,[ku(32.3)],P.steel);for(const t of [32.2,32.4])handle(KR,ku(t),.8,1.7,G-.05);
   k0(M.black,33,34.5,0,3.36,-1.4,G);k0(P.white,33.15,34.3,1.0,3.05,G,G+.08);poster(shops,KR,ku(34.28),ku(33.17),1.02,3.03,G+.09,280,500,(c,w,h)=>{c.fillStyle="#f1f4f2";c.fillRect(0,0,w,h);const r=hk.rng(5);for(let y=44;y<h-20;y+=46)for(let x=40;x<w-40;x+=64){c.fillStyle=["#a9b2b0","#c98f9d","#8fa7a3","#b9b39c"][Math.floor(r()*4)];c.fillRect(x,y,14+r()*34,8);}c.fillStyle="#b45a86";c.fillRect(20,16,90,10);},{emissive:"#ffffff",emissiveIntensity:.55});
   k0(M.black,34.5,47,2.55,3.36,-1.5,G);k0(M.black,34.5,35.4,0,2.55,-1.5,G);line(signs,KR,"DON DON",ku(35.3),ku(34.7),1.78,1.92,G+.02,"#ffd21c",sans,900,.6);line(signs,KR,"DONKI",ku(35.3),ku(34.7),1.52,1.74,G+.02,"#ffd21c",sans,900,.6);
   room(KR,ku(41.6),ku(35.4),2.55,G-.1,4.2,{wall:P.oak,ceil:P.oak,floor:P.floor});glazed(KR,ku(41.6),ku(35.4),.45,2.52,G-.05,[ku(39.3),ku(37.4)]);k0(P.grey,35.4,41.6,0,.45,-1.2,G);
-  KR.bar(shops,M.yellow,ku(40.9),ku(37.2),.5,1.9,-4.9,-4.7);line(signs,KR,"DON DON DONKI",ku(40.6),ku(37.6),1.25,1.7,-4.66,"#ffffff",sans,900,.5);for(let i=0;i<22;i++)KR.bar(shops,i%2?P.white:CLOTH[3],ku(41.5)+i*.28,ku(41.5)+(i+1)*.28,2.0,2.35,-3.2,-3.1);
-  KR.bar(shops,M.yellow,ku(41.5),ku(35.5),.78,.84,G-.02,G-.01);for(let i=0;i<4;i++)poster(shops,KR,ku(38.9)+i*.62,ku(38.9)+i*.62+.5,1.35,2.15,G-.12,120,190,(c,w,h)=>{const r=hk.rng(40+i);c.fillStyle=["#f4d94a","#e8efe9","#ef8f3a","#f2c9d4"][i];c.fillRect(0,0,w,h);for(let j=0;j<9;j++){c.fillStyle=["#c8372d","#2f6f8f","#fff","#3a3a3a"][Math.floor(r()*4)];c.fillRect(10+r()*50,12+j*19,20+r()*40,8);}});
+  KR.bar(shops,M.yellow,ku(40.9),ku(37.2),.5,1.9,-4.9,-4.7);line(signs,KR,"DON DON DONKI",ku(41.2),ku(38.5),.95,1.35,-4.66,"#ffffff",sans,900,.5);for(let i=0;i<22;i++)KR.bar(shops,i%2?P.white:CLOTH[3],ku(41.5)+i*.28,ku(41.5)+(i+1)*.28,2.0,2.35,-3.2,-3.1);
+  KR.bar(shops,M.yellow,ku(41.5),ku(35.5),.78,.84,G-.02,G-.01);for(let i=0;i<4;i++)poster(shops,KR,ku(38.1)+i*.62,ku(38.1)+i*.62+.5,1.45,2.25,G-.12,120,190,(c,w,h)=>{const r=hk.rng(40+i);c.fillStyle=["#f4d94a","#e8efe9","#ef8f3a","#f2c9d4"][i];c.fillRect(0,0,w,h);for(let j=0;j<9;j++){c.fillStyle=["#c8372d","#2f6f8f","#fff","#3a3a3a"][Math.floor(r()*4)];c.fillRect(10+r()*50,12+j*19,20+r()*40,8);}});
   // the open side of the shop, then a dark way in and shutters: only partly seen in the photographs
   room(KR,ku(47),ku(41.9),2.55,G-.1,5.5,{wall:P.dark,ceil:P.oak,floor:P.floor});k0(M.black,41.6,41.9,0,2.55,-1.5,G);KR.bar(shops,M.yellow,ku(46.4),ku(43),.9,2.1,-6.5,-6.3);KR.bar(shops,P.black,ku(45.8),ku(44.4),.04,1.05,-3.4,-3.3);
   k0(M.black,47,51.5,0,3.36,-1.4,G);KR.pane(shops,M.grille,ku(56.9),ku(51.5),0,2.7,G-.1);k0(M.black,51.5,56.9,2.7,3.36,-1.4,G);k0(P.grey,56.9,UE+1,0,3.5,-1.4,-.2);
@@ -123,10 +123,10 @@ window.TheMiraClose=k=>{
   inn(mosaic,23.9,25.7,3.75,5.35,-4.38);inn(mosaic,25.7,26.4,3.75,4.3,-4.38);inn(mosaic,24,26.4,2.7,3.4,-4.38);
   poster(hall,KR,ku(25.55),ku(24.1),1.35,2.6,-4.37,256,220,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#2b3040");g.addColorStop(1,"#131419");c.fillStyle=g;c.fillRect(0,0,w,h);},{emissive:"#ffffff",emissiveIntensity:.5});word(signs,M.lit,KR,"the mira",ku(25.35),ku(24.5),1.95,-4.36,.01,.1);
   // the hall
-  face(hall,P.mirror,[A(37,4.1,FAR),A(17,4.1,FAR),A(17,4.1,-6.4),A(37,4.1,-6.4)]);inn(P.oak,17,37,0,4.1,FAR);
-  for(let u=17.3;u<37;u+=.42)K.bar(hall,u%1.26<.42?P.steel:P.dark,u,u+.2,.9,3.4,FAR,FAR+.12);
-  for(const [u,s] of [[17,1],[37,-1]]){const q=[A(u,0,-6.4),A(u,0,FAR),A(u,4.1,FAR),A(u,4.1,-6.4)];face(hall,P.oak,s>0?q.reverse():q);}
-  for(const [a,b] of [[17,23.65],[31.45,37]]){const q=[A(a,0,-6.41),A(b,0,-6.41),A(b,4.1,-6.41),A(a,4.1,-6.41)];face(hall,P.dark,q);}
+  face(hall,P.mirror,[A(37,4.1,FAR),A(17,4.1,FAR),A(17,4.1,-6.4),A(37,4.1,-6.4)]);inn(P.bronze,17,37,0,4.1,FAR);
+  for(let u=17.3;u<37;u+=.42)K.bar(hall,u%1.26<.42?P.steel:P.bronze2,u,u+.2,.9,3.4,FAR,FAR+.12);
+  for(const [u,s] of [[17,1],[37,-1]]){const q=[A(u,0,-6.4),A(u,0,FAR),A(u,4.1,FAR),A(u,4.1,-6.4)];face(hall,P.bronze,s>0?q.reverse():q);}
+  for(const [a,b] of [[17,23.65],[31.45,37]]){const q=[A(a,0,-6.41),A(b,0,-6.41),A(b,4.1,-6.41),A(a,4.1,-6.41)];face(hall,P.bronze,q);}
   K.bar(hall,lit("#fff1d8",.75),27.4,34.6,.05,1.05,-15.2,-14.6);K.bar(hall,P.steel,27.3,34.7,1.05,1.12,-15.3,-14.4);K.bar(hall,lit("#fff1d8",.55),29.4,30.5,.05,3.1,-11.6,-10.6);K.bar(hall,P.black,29.3,30.6,3.1,4.1,-11.7,-10.5);
   const lamp=lit("#f4e6c4",.9);for(const [u,d] of [[28.4,-8.6],[32,-12],[25.6,-12.6]]){lump(hall,P.black,KR,ku(u),d,[[3.3,.75,.75],[4.08,.75,.75]],14);lump(hall,lamp,KR,ku(u),d,[[3.12,.55,.55],[3.32,.68,.68]],14);}
   for(const [u,d,m] of [[27.2,-9.5,CLOTH[9]],[25.4,-9.2,CLOTH[7]],[26.4,-11,CLOTH[2]]])K.bar(hall,m,u-.55,u+.55,.05,.48,d-.35,d+.35);
@@ -142,9 +142,9 @@ window.TheMiraClose=k=>{
   // ---- stains, then rooms; at night the lamps, the signs and a warm wash on the fins
   root.userData.beforeFinish=()=>{
     const aged=window.HK_PROPS.weather({hk});
-    aged(M.band,"paint",{runs:.55,foot:0,broad:.16,patch:.10});aged(M.white,"paint",{runs:.35,foot:0,broad:.10});aged(M.strip,"paint",{runs:.22,foot:0,broad:.08});aged(M.tile,"paint",{runs:.12,foot:0,broad:.10});aged(M.deck,"tile");aged(M.plain,"plaster",{runs:.4,foot:.1,broad:.1});
+    aged(M.band,"paint",{runs:.55,foot:0,broad:.16,patch:.10});aged(M.white,"paint",{runs:.35,foot:0,broad:.10});aged(M.strip,"paint",{runs:.22,foot:0,broad:.08});aged(M.tile,"paint",{runs:.12,foot:0,broad:.10});aged(M.deck,"plaster",{runs:0,foot:0,broad:.04,patch:0});aged(M.plain,"plaster",{runs:.4,foot:.1,broad:.1});
     aged.finish(root);rooms.finish(root);
-    const glowing=[[M.fin,"#e8c690",.20],[M.amber,"#d59a3c",.7],[M.lit,"#fff6e6",1.4],[M.letter,"#ffffff",.9],[M.grey,"#ffe9c8",.5],[P.strip,"#ffe2a8",1.4]].map(([m,c,i])=>[m,new T.Color(c),i,m.emissive.clone(),m.emissiveIntensity]);
+    const glowing=[[M.fin,"#e8c690",.20],[M.finLow,"#e8b878",.30],[M.amber,"#d59a3c",.7],[M.lit,"#fff6e6",1.4],[M.letter,"#ffffff",.9],[M.grey,"#ffe9c8",.5],[P.strip,"#ffe2a8",1.4],...["cream","white","clay","orange","oak","body","red","bronze","bronze2","floor","wood"].map(n=>[P[n],P[n].emissive.clone(),P[n].emissiveIntensity*3]),...CLOTH.map(m=>[m,m.emissive.clone(),.35])].map(([m,c,i])=>[m,new T.Color(c),i,m.emissive.clone(),m.emissiveIntensity]);
     root.userData.setPreviewView=view=>{const dark=view==="night";hk.strength.value=dark?.12:1;rooms.night.value=dark?1:0;for(const [m,c,i,c0,i0] of glowing){m.emissive.copy(dark?c:c0);m.emissiveIntensity=dark?i:i0;}};
   };
 };

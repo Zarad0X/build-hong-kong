@@ -73,18 +73,17 @@ window.buildPeninsula=detail=>{
   const WALL="#cfcdc3",TRIM="#d9d6cc",glassy=(c,look,more={})=>clad.glass(lived(std(c,.12,.1),look),{sky:"#5a6167",up:"#4a5056",town:"#2b2f33",mirror:far?.4:.14,pane:[1.2,2.1],at:[0,0],joint:0,line:"#2a2c2e",tilt:.12,bow:.1,...more});
   const M={
     wall:stone(WALL,[1150,510]),low:stone("#cbc9c0",[14000,520],{joint:40,grout:"#6f6d66",bond:0,vary:.02}),trim:std(TRIM,.8),
-    white:stone("#d9d8d2",[1950,660],{joint:26,grout:"#7a7973"}),cap:std("#cfccc4",.75),
-    glass:glassy("#24282b",{lit:.08,hang:[.3,.1,.02,.05],mirror:.1,cloth:["#8f8a7e","#a39d90","#7e7a70","#948d80"],glass:"#1b1e20"}),tglass:clad.glass(lived(std("#23282c",.12,.1),{lit:.05,hang:[.14,.06,.05,.03],cell:[1.9,3.3],mirror:.1,cloth:["#77746c","#8b877d","#6d6a63","#7c786e"],glass:"#16191c"}),{sky:"#595c69",up:"#454652",town:"#26262e",mirror:far?.45:.2,pane:[1.2,3.3],at:[0,46.1],joint:far?70:0,line:"#a9adab",tilt:.08,bow:.08}),
+    white:stone("#cfcec6",[16000,600],{joint:80,grout:"#74736c",bond:0,relief:40}),cap:std("#cfccc4",.75),
+    glass:glassy("#24282b",{lit:.1,hang:[.3,.1,.02,.05],mirror:.1,cloth:["#8f8a7e","#a39d90","#7e7a70","#948d80"],glass:"#6b6a62",power:.6,lamp:"#ffae5a"}),tglass:clad.glass(lived(std("#23282c",.12,.1),{lit:.1,power:.6,lamp:"#ffae5a",hang:[.14,.06,.05,.03],cell:[1.9,3.3],mirror:.1,cloth:["#77746c","#8b877d","#6d6a63","#7c786e"],glass:"#66655d"}),{sky:"#4a4c57",up:"#393a44",town:"#1e1e25",mirror:far?.45:.2,pane:[1.2,3.3],at:[0,46.1],joint:far?70:0,line:"#a9adab",tilt:.08,bow:.08}),
     dark:std("#3b3f43",.6,.15),bronze:std("#62584c",.55,.15),black:std("#26211e",.5,.15),steel:std("#b9bcba",.45,.35),
-    green:std("#4d8f7c",.85),navy:std("#2a5a86",.85),teal:std("#155748",.8,0,{side:T.DoubleSide}),teal2:std("#1a6353",.8,0,{side:T.DoubleSide}),brown:std("#4a2a1d",.55),dish:std("#d7d9d6",.6,0,{side:T.DoubleSide}),cove:std("#d3c8b4",.75,0,far?{}:{emissive:new T.Color("#8f7f66"),emissiveIntensity:.16}),slate:std("#767d79",.9),plant:std("#5c5f61",.85),timber:std("#8f7f6d",.85),
+    green:std("#1f8a6b",.85),navy:std("#2a5a86",.85),teal:std("#28544f",.8,0,{side:T.DoubleSide}),teal2:std("#38685f",.8,0,{side:T.DoubleSide}),brown:std("#4a2a1d",.55),dish:std("#d7d9d6",.6,0,{side:T.DoubleSide}),cove:std("#d3c8b4",.75,0,far?{}:{emissive:new T.Color("#8f7f66"),emissiveIntensity:.16}),slate:std("#767d79",.9),plant:std("#5c5f61",.85),timber:std("#8f7f6d",.85),
     dim:far?null:clad.glass(std("#191b1c",.12,.1),{sky:"#4b5155",up:"#33383b",town:"#1c1f21",mirror:.2,pane:[1,1.5],at:[0,0],joint:0,line:"#222",tilt:.2,bow:.2}),
     dark2:clad.glass(std("#1c2f31",.12,.1),{sky:"#7b9698",up:"#4d6a6d",town:"#233b3d",mirror:.36,pane:[1.35,6],at:[0,0],joint:far?0:40,line:"#7d8683",tilt:.1,bow:.12}),
     hedge:std("#33421f",.95),pave:far?std("#5a5957",.95):clad.tile(std("#565553",.9),{color:"#565553",grout:"#33322f",size:[105,105],joint:9,vary:.16})
   };
-  // Greek key: one period is .92 m on the first band
-  const key=(c,w,h)=>{c.fillStyle="#c9c7bf";c.fillRect(0,0,w,h);const u=w/16;c.lineWidth=u*1.5;c.strokeStyle="#6f6d66";c.lineCap="butt";
-    c.beginPath();for(const o of [0,8]){const X=x=>(o+x)*u,Y=y=>h*(.14+.72*y);c.moveTo(X(0),Y(1));c.lineTo(X(6.6),Y(1));c.lineTo(X(6.6),Y(.04));c.lineTo(X(1.6),Y(.04));c.lineTo(X(1.6),Y(.68));c.lineTo(X(4.2),Y(.68));c.lineTo(X(4.2),Y(.36));}c.stroke();
-    c.fillStyle="#e4e2da";c.fillRect(0,0,w,h*.07);c.fillRect(0,h*.93,w,h*.07);};
+  // Greek key and small square flowers in turn, in shallow relief: two of each in one picture
+  const key=(c,w,h)=>{c.fillStyle="#cbc9c0";c.fillRect(0,0,w,h);const u=w/32,Y=y=>h*(.16+.68*y);c.lineWidth=u*1.5;c.strokeStyle="#a5a298";
+    for(const o of [0,16]){const X=x=>(o+x)*u;c.beginPath();for(const [x,y] of [[0,1],[4,1],[4,.42],[2,.42]])c.lineTo(X(x),Y(y));c.moveTo(X(1),Y(0));for(const [x,y] of [[8.6,0],[8.6,1],[6.3,1],[6.3,.4]])c.lineTo(X(x),Y(y));c.stroke();c.strokeRect(X(10.7),Y(0),4*u,h*.68);c.fillStyle="#dddbd3";c.fillRect(X(11.9),Y(.27),1.7*u,h*.3);}};
   M.key=pic(256,128,key);
   // the awning: one light and one dark stripe in half a metre, faded a little towards the edge
   const stripes=(c,w,h)=>{c.fillStyle="#abc9d9";c.fillRect(0,0,w,h);c.fillStyle="#2d6190";c.fillRect(0,0,w*.28,h);for(let i=0;i<60;i++){c.fillStyle=`rgba(${i%2?"20,40,60":"255,255,255"},.05)`;c.fillRect((i*37)%w,0,1+(i%3),h);}};
@@ -216,7 +215,7 @@ window.buildPeninsula=detail=>{
       const V=K.filter(p=>p[1]<14.6&&p[0]<4.6),Q=K.filter(p=>p[0]>13.8&&p[1]<17.5&&p[1]>13.7);for(const a of [V,Q])strip(court,M.trim,a.map(p=>[p[0],8.55,p[1]]),a.map(p=>[p[0],9.9,p[1]]));}
   });
   // the porch
-  block(court,M.dark,-7.55,7.35,5.28,6.2,VZ,20.5);if(far)both(-.1,()=>block(court,M.dark,6.35,7.05,.9,5.3,14.2,15,"ut"));
+  block(court,near?M.canopy:M.dark,-7.55,7.35,5.28,6.2,VZ,20.5,near?"u":"");if(far)both(-.1,()=>block(court,M.dark,6.35,7.05,.9,5.3,14.2,15,"ut"));
 
   // ---- the tower
   const TX=22.45,TZ=-10.42,TN=-30.84,SX=29.38,ZA=-14.18,ZB=-27.02,NX=24.3,TROW=Array.from({length:17},(_,k)=>99.55-3.3*k).filter((y,k)=>k!==9),COL=[8.45,13.85,19.1];
@@ -290,7 +289,7 @@ window.buildPeninsula=detail=>{
   const letters=window.HK_PROPS.lettering({hk,seed:"peninsula"},detail);
   {const y=23.72,z=C+.02,L={T:1.02,H:1,E:.98,P:1,N:1.08,I:.2,S:.98,U:1.05,L:.98,A:1.2};
     for(const [t,x] of [["T",-13.85],["H",-11.65],["E",-9.25],["P",-3.2],["E",-.9],["N",1.5],["I",3.45],["N",5.3],["S",7.65],["U",9.95],["L",12.3],["A",14.85]])letters({text:t,font:"Arial,sans-serif",weight:700,at:[x,y,z],height:1.08,width:L[t],depth:.14,off:.12,colour:"#23262a"});}
-  letters({text:"THE PENINSULA",font:'"Times New Roman",serif',weight:400,spacing:.3,at:[-.1,5.76,20.52],height:.4,width:6.75,depth:.05,off:.03,colour:"#c79b5b"});
+  letters({text:"THE PENINSULA",font:'"Times New Roman",serif',weight:400,spacing:.3,at:[-.1,5.76,20.52],height:.4,width:6.75,depth:.05,off:.03,colour:"#c79b5b",...near?.sign});
 
   near?.finish({F,EDGE,letters,tw,TROW,COL});
   letters.finish(shops);

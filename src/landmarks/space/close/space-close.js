@@ -134,11 +134,13 @@ window.SpaceMuseumClose=api=>{
   {
     const lo=[[-16.3,H.roof,4.8],[-6.3,H.roof,9.4]],hi=[[-21.5,15.5,16.5],[-6.5,15.5,16]],P=(s,t,o)=>{const a=[0,1,2].map(k=>lerp(lo[0][k],hi[0][k],t)),b=[0,1,2].map(k=>lerp(lo[1][k],hi[1][k],t)),p=[0,1,2].map(k=>lerp(a[k],b[k],s));return [p[0]+.02*o,p[1]+o*.88,p[2]-o*.47];};
     const T0=[.02,.02,.05,.03,.1,.02,.08,.16,.1,.02,.06],T1=[.44,.34,.46,.3,.42,.27,.36,.47,.38,.3,.46];
-    for(let i=0;i<11;i++){const s0=.06+i*.083,s1=s0+.045,t0=T0[i],t1=T1[i],o=.11,u=[[s0*12,t0*13],[s1*12,t0*13],[s1*12,t1*13],[s0*12,t1*13]];face(G.roof,M.wall,[P(s1,t0,o),P(s0,t0,o),P(s0,t1,o),P(s1,t1,o)],[u[1],u[0],u[3],u[2]]);
+    for(let i=0;i<11;i++){const s0=.06+i*.083,s1=s0+.045,t0=T0[i],t1=T1[i],o=.06,u=[[s0*12,t0*13],[s1*12,t0*13],[s1*12,t1*13],[s0*12,t1*13]];face(G.roof,M.wall,[P(s1,t0,o),P(s0,t0,o),P(s0,t1,o),P(s1,t1,o)],[u[1],u[0],u[3],u[2]]);
       for(const [a,b] of [[[s0,t0],[s0,t1]],[[s0,t1],[s1,t1]],[[s1,t1],[s1,t0]],[[s1,t0],[s0,t0]]])face(G.roof,M.edge,[P(...a,0),P(...b,0),P(...b,o),P(...a,o)],[[0,0],[1,0],[1,.11],[0,.11]]);}
   }
+  {const lo=[[-16.3,H.roof,4.8],[-6.3,H.roof,9.4]],hi=[[-21.5,15.5,16.5],[-6.5,15.5,16]],P=(s,t,o)=>{const a=[0,1,2].map(k=>lerp(lo[0][k],hi[0][k],t)),b=[0,1,2].map(k=>lerp(lo[1][k],hi[1][k],t)),p=[0,1,2].map(k=>lerp(a[k],b[k],s));return [p[0]+.02*o,p[1]+o*.88,p[2]-o*.47];};   // the slot at its eastern foot
+    face(G.roof,M.slot,[P(.985,.05,.015),P(.93,.05,.015),P(.93,.30,.015),P(.985,.30,.015)],[[0,0],[1,0],[1,1],[0,1]]);for(const [a,b] of [[[.985,.05],[.985,.30]],[[.93,.30],[.93,.05]],[[.985,.30],[.93,.30]]])face(G.roof,M.edge,[P(...a,0),P(...b,0),P(...b,.09),P(...a,.09)].reverse(),[[0,0],[1,0],[1,.1],[0,.1]]);}
   // Lines between the roof's bays.
-  {for(let x=-40;x<-1;x+=4.2)flat(G.roof,M.line,[[x,-4],[x+.12,-4],[x+.12,x<-21.8||x>-6?14.5:4.2],[x,x<-21.8||x>-6?14.5:4.2]].filter(p=>p[0]<-3.6),H.roof+.03);for(let z=0;z<4.5;z+=4.2)flat(G.roof,M.line,[[-24,z],[-3.6,z],[-3.6,z+.12],[-24,z+.12]],H.roof+.032);}
+  {for(let x=-40;x<-1;x+=4.2)flat(G.roof,M.line,[[x,-4],[x+.17,-4],[x+.17,x<-21.8||x>-6?14.5:4.2],[x,x<-21.8||x>-6?14.5:4.2]].filter(p=>p[0]<-3.6),H.roof+.03);for(let z=0;z<4.5;z+=4.2)flat(G.roof,M.line,[[-24,z],[-3.6,z],[-3.6,z+.17],[-24,z+.17]],H.roof+.032);}
   // A low kerb holds the lawn along the steps and the platform.
   {const e=[[-15.9,-24.5],[-11,-21.5],[-7.3,-18.5],[-9.9,-16.9]],q=offset(e,.14),y=[.16,.8,.8,.8];for(let i=1;i<e.length;i++){const a=[y[i-1],y[i]];wall(G.ground,M.brick,e[i],e[i-1],-.05,[a[1],a[0]]);wall(G.ground,M.brick,q[i-1],q[i],-.05,a);face(G.ground,M.brick,[[e[i][0],y[i],e[i][1]],[q[i][0],y[i],q[i][1]],[q[i-1][0],y[i-1],q[i-1][1]],[e[i-1][0],y[i-1],e[i-1][1]]],[[0,0],[.14,0],[.14,3],[0,3]]);}}
   // Floodlights in the grass; the banyan's hanging roots.

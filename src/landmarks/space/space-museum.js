@@ -42,23 +42,23 @@ window.buildHongKongSpaceMuseum=detail=>{
   const M={
     wall:std("#bfa399",.62),edge:std("#a78a7e",.7),band:std("#8f7466",.74),cap:std("#a78a7e",.7),slot:std("#231d1a",.95),soffit:std("#a99186",.86),
     brick:std("#775e54",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#5b4a37",.8),step:std("#8d5f57",.8),tread:std("#b2847a",.8),strip:std("#7c8480",.75),plinth:std("#8f7467",.78),nose:std("#45403e",.7),
-    roof:std("#c9aa95",.9),line:std("#a77f72",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
+    roof:std("#c9aa95",.9),line:std("#95695d",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
     steel:std("#aca9a2",.42,.35),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
-    glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#687040",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
+    glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#727138",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
     water:std("#735937",.75),
   };
   // The entrance hall is lit warm (photographs of 2020): walls and dome get light of their own inside it.
   const HALL_LIGHT=!far&&window.SpaceMuseumHall?.light||"";
   if(HALL_LIGHT)for(const m of [M.wall,M.brick])hk.shader(m,"space-hall-v2",HALL_LIGHT);
   const tile=(m,size,color,grout,joint,more={})=>clad.tile(m,{color,grout,size,joint,relief,vary:.05,uv:true,...more});
-  tile(M.wall,[72,208],"#bfa399","#1f1714",10,{vary:.05,relief:0});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
+  tile(M.wall,[72,208],"#c6aba0","#1f1714",10,{vary:.05,relief:0});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
   tile(M.brick,[140,140],"#775e54","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.plinth,[238,238],"#8f7467","#3d302b",13,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
   tile(M.tread,[1200,600],"#b2847a","#94695f",6,{vary:.05,gloss:0});tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#a78a7e","#2d2320",9);tile(M.floor,[200,200],"#5b4a37","#1f1a15",20,{vary:.16});tile(M.roof,[300,300],"#c9aa95","#94847a",10,{vary:.05});
   clad.glass(M.glass,{sky:"#5f6d73",up:"#3f4a50",town:"#191c1d",mirror:.42,pane:[1.45,2.4],at:[0,.75],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
   clad.glass(M.sky,{sky:"#8fa1aa",up:"#74868f",town:"#2b3338",mirror:.6,pane:[2,2.6],at:[0,0],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
 
   // The dome's skin, computed from the grid of nodes: strips between them, discs on them, square tiles in every diamond.
-  M.shell=std("#b0aca5",.5);M.shell.defines={...M.shell.defines,USE_UV:""};
+  M.shell=std("#b0aca5",.78);M.shell.defines={...M.shell.defines,USE_UV:""};
   hk.shader(M.shell,"space-dome-v2"+(far?"far":""),`{
     vec2 g=vUv,px=max(fwidth(g),vec2(1e-5));float lat=${D.P0.toFixed(4)}+${D.STEP.toFixed(5)}*g.y,c=2./(exp(lat)+exp(-lat)),W=4.07*c,V=${(D.R*D.STEP).toFixed(4)}*c;
     float p=max(px.x*W,px.y*V)*.55+1e-4,s1=g.x+.5*g.y-.5,s2=g.x-.5*g.y-.5,n1=floor(s1+.5),n2=floor(s2+.5),G=length(vec2(1./W,.5/V)),L=length(vec2(.5*W,V));
@@ -74,9 +74,9 @@ window.buildHongKongSpaceMuseum=detail=>{
     float run=g.x*4.07,low=1.-smoothstep(1.,11.,g.y);
     float streak=.3*sWave(vec2(run*3.1,g.y*.22))+.35*sWave(vec2(run*8.3,g.y*.35+3.))+.35*sWave(vec2(run*21.,g.y*.6+7.));
     float dirt=smoothstep(.42,.85,streak)*(.35+.65*low)*(.45+.55*smoothstep(.3,.7,sWave(vec2(run*.13,g.y*.31+2.)))),patch_=smoothstep(.5,.85,sWave(vec2(run*.10,g.y*.55))*.65+sWave(vec2(run*.31,g.y*1.3+4.))*.35);${far?"":"if(hkPos.x<6.&&hkPos.z>-4.85&&hkPos.z<18.&&hkPos.y<8.25){dirt=0.;patch_=0.;}"}
-    vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.72)*mix(vec3(1.),vec3(.80,.81,.81),patch_*.6);
+    vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.45)*mix(vec3(1.),vec3(.80,.81,.81),patch_*.6)*(1.-.30*strip*smoothstep(.02,.09,p)-.10*max(edge,round_)*smoothstep(.02,.06,p));
     vec3 dn=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),eye=sAtlas?sEye:cameraPosition,see=normalize((hkLocal*vec4(hkWorld-eye,0.)).xyz);
-    vec3 r=reflect(see,normalize(dn+.05*near_*vec3(one-.5,sHash(id+7.)-.5,sHash(id+3.)-.5)));float facing=abs(dot(dn,see)),gloss=(.035+.42*pow(1.-facing,4.))*(1.-joint)*(1.-.5*dirt);
+    vec3 r=reflect(see,normalize(dn+.05*near_*vec3(one-.5,sHash(id+7.)-.5,sHash(id+3.)-.5)));float facing=abs(dot(dn,see)),gloss=(.035+.42*pow(1.-facing,4.)*(1.-.6*max(dn.y,0.)))*(1.-joint)*(1.-.5*dirt);
     vec3 above=mix(vec3(.38,.39,.40),vec3(.80,.82,.84),smoothstep(-.1,.6,r.y))*sDay;
     outgoingLight=mix(outgoingLight,vec3(dot(outgoingLight,vec3(.3,.59,.11))),.6);outgoingLight=mix(mix(outgoingLight*tone,above,gloss),outgoingLight*vec3(.24,.23,.22),joint*.95);
     // The floodlights in the trough, one every 1.1 m.

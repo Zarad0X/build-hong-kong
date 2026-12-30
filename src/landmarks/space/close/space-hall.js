@@ -23,16 +23,17 @@
       flat(g,M.carpet,[[W,-2.75],[X0,-2.75],[X0,Z0],...foot,[foot.at(-1)[0],17.8],[-6.4,17.8],[-6.4,S],[W,S]],Y);
       // the ceiling is open under the roof light
       flat(g,M.white,[[X0,-2.75],[X0,Z0],...lidE.filter(p=>p[1]<10.4),[-6.6,10.4],[X0,10.4]],H.box-.05,true);flat(g,M.white,[[-6.6,10.4],...lidE.filter(p=>p[1]>=10.4),[lidE.at(-1)[0],15.5],[-6.6,15.5]],H.box-.05,true);
-      wall(g,M.cream,[X0,10.4],[-6.6,10.4],H.box-.05,H.roof+1.6);wall(g,M.cream,[-6.6,10.4],[-6.6,S],H.box-.05,H.roof+3);wall(g,M.cream,[X0,S],[X0,10.4],H.box-.05,H.roof+1.6);
+      wall(g,M.cream,[X0,10.4],[-6.6,10.4],H.box-.05,H.roof-.04);wall(g,M.cream,[-6.6,10.4],[-6.6,S],H.box-.05,H.roof-.04);wall(g,M.cream,[X0,S],[X0,10.4],H.box-.05,H.roof-.04);
       wall(g,M.wall,[W,S],[W,-2.75],Y,UP-.27);wall(g,M.wall,[W,-2.75],[X0,-2.75],Y,H.box,2);wall(g,M.wall,[X0,-2.75],[X0,Z0],Y,H.box);
       // its outside over the covered walk, and the end of the walk's ceiling space
-      wall(g,M.wall,[X0,-2.78],[W-.1,-2.78],H.foot,H.roof);wall(g,M.wall,[X0-.1,-4.9],[-15.55,-7.3],H.foot,H.roof);
+      wall(g,M.wall,[X0,-2.78],[W-.1,-2.78],H.foot,8.5);wall(g,M.wall,[X0-.1,-4.9],[-15.55,-7.3],H.foot,8.5);
       // the upper floor in the west: tiled balcony, a dark gallery behind it with lit panels
       flat(g,M.white,[[W,-2.75],[X0,-2.75],[X0,S],[W,S]],4.15,true);flat(g,M.carpet,[[W,-2.75],[X0,-2.75],[X0,S],[W,S]],UP);
       for(const [a,b] of [[-2.75,8.3],[10.35,S]]){wall(g,M.wall,[X0,b],[X0,a],4.15,5.45);wall(g,M.wall,[X0-.3,a],[X0-.3,b],UP,5.45);flat(g,M.edge,[[X0,b],[X0-.3,b],[X0-.3,a],[X0,a]],5.45);}
       wall(g,M.blackIn,[-19.6,S],[-19.6,-2.75],UP,H.box);flat(g,M.soffitIn,[[W,-2.75],[X0,-2.75],[X0,S],[W,S]],H.box-.05,true);
-      const show=(seed,w,h,tone,k=.55)=>{const map=sky(seed,w,h,tone);return std("#ffffff",.35,0,{map,emissive:"#ffffff",emissiveMap:map,emissiveIntensity:k});},slab=(m,x,y,z,w,h,angle)=>{const q=new T.Mesh(new T.PlaneGeometry(w,h),m);q.position.set(x,y,z);q.rotation.y=angle;g.add(q);return q;};
-      for(let i=0;i<4;i++)slab(show(61+i,256,256,[["#1d4d66","#14283c"],["#8a6a1e","#3a2a10"],["#1f5a70","#101c2c"],["#3a4a5a","#0c1118"]][i].concat(["rgba(180,200,200,.2)","#d8c890"]),.45),-19.55,5.7,-1.2+i*2,1.7,1.5,Math.PI/2);
+      const show=(seed,w,h,tone,k=.55)=>{const map=tex(w,h,(c,W_,H_)=>{const r=hk.rng("space-show"+seed),q=c.createLinearGradient(0,0,0,H_);q.addColorStop(0,tone[0]);q.addColorStop(1,tone[1]);c.fillStyle=q;c.fillRect(0,0,W_,H_);for(let i=0;i<14;i++){const x=r()*W_,y=r()*H_,s=(.1+.3*r())*W_,g_=c.createRadialGradient(x,y,0,x,y,s);g_.addColorStop(0,tone[2]);g_.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g_;c.fillRect(0,0,W_,H_);}
+        for(let j=0;j<4;j++){c.globalAlpha=.28+.14*j;c.fillStyle=j%2?tone[3]:tone[1];c.beginPath();c.moveTo(0,H_);const y0=H_*(.52+.12*j),a=H_*(.05+.09*r()),f=1.5+4*r(),o=r()*6;for(let x=0;x<=W_;x+=W_/40)c.lineTo(x,y0+a*Math.sin(x/W_*f*3+o)+a*.5*Math.sin(x/W_*f*9+o*2));c.lineTo(W_,H_);c.fill();}c.globalAlpha=.8;c.fillStyle="#e8e6da";for(let j=0;j<3;j++)c.fillRect(W_*.08,H_*(.07+.045*j),W_*(.5-.13*j),Math.max(2,H_*.014));c.globalAlpha=1;});return std("#ffffff",.35,0,{map,emissive:"#ffffff",emissiveMap:map,emissiveIntensity:k});},slab=(m,x,y,z,w,h,angle)=>{const q=new T.Mesh(new T.PlaneGeometry(w,h),m);q.position.set(x,y,z);q.rotation.y=angle;g.add(q);return q;};
+      for(let i=0;i<4;i++)slab(show(61+i,256,256,[["#1d4d66","#14283c"],["#8a6a1e","#3a2a10"],["#1f5a70","#101c2c"],["#3a4a5a","#0c1118"]][i].concat(["rgba(180,200,200,.2)","#5a6a70"]),.45),-19.55,5.7,-1.2+i*2,1.7,1.5,Math.PI/2);
       // beam with a black slot over the doors, the tiled pillar beside them
       box(g,M.cream,X0,-10.6,4.05,5.15,-3.4,-2.75);box(g,M.blackIn,X0+.01,-10.61,4.62,4.86,-2.76,-2.735);box(g,M.wall,-10.9,-10.1,Y,H.box-.06,-3.5,-2.7);
       // conduits, a clock's grey boxes
@@ -83,7 +84,7 @@
         for(const [text,y,ww,h] of [["何鴻燊天象廳",6.96,1.75,.29],["STANLEY HO SPACE THEATRE",6.70,2.3,.17]]){const k=g.children.length;word(g,text,ww,h,[s[0],y,s[1]],angle,"bold",1,"#ffffff",.01);for(const o of g.children.slice(k)){o.material.emissive=new T.Color("#ffffff");o.material.emissiveMap=o.material.map;o.material.emissiveIntensity=.8;}}
         // two leaves of the dark door, a clock, a notice, the screen on the left, the curved steel counter and lit shelves on the right
         for(const k of [0,1])bx(M.blackIn,-1.15+k*1.12,-.08+k*1.12,UP,6.5,3.9,3.95);bx(M.rust,-.1,0,UP,6.4,3.88,3.9);{const p=L(.45,3.86);const q=new T.Mesh(new T.CircleGeometry(.28,24),M.steelIn);q.position.set(L(-.35,3.88)[0],5.45,L(-.35,3.88)[1]);q.rotation.y=angle;g.add(q);const e=new T.Mesh(new T.CircleGeometry(.15,24),M.white);e.position.set(L(1.35,2.38)[0],6.38,L(1.35,2.38)[1]);e.rotation.y=angle;g.add(e);const m=L(1.35,3.8);slab(M.notice,m[0],5.5,m[1],.5,1.1,angle);}
-        bx(M.blackIn,-2.75,-1.75,UP,6.75,.9,1.25);{const p=L(-2.25,.88);slab(show(71,256,448,["#10182c","#05070c","rgba(80,140,220,.4)","#9fd0ff"],.9),p[0],5.75,p[1],.8,1.5,angle);}
+        bx(M.blackIn,-2.75,-1.75,UP,6.75,.9,1.25);{const p=L(-2.25,.86);slab(show(71,256,448,["#10182c","#05070c","rgba(80,140,220,.4)","#9fd0ff"],.9),p[0],5.75,p[1],.8,1.5,angle);}
         const arc=Array.from({length:13},(_,i)=>{const f=lerp(Math.PI*.98,Math.PI*1.75,i/12);return L(2.35+1.15*Math.cos(f),2.5+1.05*Math.sin(f));});for(let i=1;i<arc.length;i++)wall(g,M.grey,arc[i-1],arc[i],UP+.08,UP+1.02);prism(g,M.counterTop,[...arc,L(3.3,2.6)],UP+1.02,UP+1.07);
         for(let i=0;i<3;i++)bx(M.cream,1.75+i*.5,2.1+i*.5,5.35+.28*(i%2),5.75+.28*(i%2),2.9,3.1);bx(M.shelf,1.5,3.5,UP,6.5,3.2,3.3);
         const lamps=[];for(let i=0;i<4;i++)lamps.push([[...L(-1.6+i*1.1,1.2)].flatMap((v,k)=>k?[7.98,v]:[v]),0,Math.PI/2]);many(g,new T.CircleGeometry(.09,12),M.down,lamps,"theatre_lights");
@@ -121,15 +122,15 @@
       // ---- under the bridge: dark show boards before the window with a steel barrier, a dark exhibition wall in the west
       {
         const z=16.6,sea=k=>["#1a5a7a","#0c2a40","rgba(90,190,200,.25)",k?"#d08a50":"#c8b070"];
-        box(g,M.blackIn,-10.1,-9.3,Y,3.0,z-.2,z+.05);slab(show(81,192,384,sea(0),.7),-9.7,2.1,z-.215,.62,1.3,Math.PI);
-        box(g,M.blackIn,-9.1,-5.0,Y,2.75,z-.02,z+.05);for(let i=0;i<4;i++)slab(show(83+i,256,320,sea(i%2),.6),-8.55+i*1.0,1.95,z-.03,.96,1.45,Math.PI);
-        box(g,M.blackIn,-4.8,-.4,Y,3.0,z-.12,z+.06);for(let i=0;i<4;i++)for(let j=0;j<2;j++)slab(show(91+i*2+j,256,192,[["#8a3a1c","#2a0c08"],["#1c5a6a","#0a2028"],["#7a2a2a","#2a1010"],["#1f5a2e","#0a200f"]][(i+j)%4].concat(["rgba(240,200,140,.25)",["#ffb060","#a0d8d0","#e09070","#a8d890"][(i+2*j)%4]]),.75),-4.2+i*1.05,1.62+j*.82,z-.13,1.0,.76,Math.PI);
+        box(g,M.blackIn,-10.1,-9.3,Y,3.0,z-.2,z+.05);slab(show(81,192,384,sea(0),.7),-9.7,2.1,z-.235,.62,1.3,Math.PI);
+        box(g,M.blackIn,-9.1,-5.0,Y,2.75,z-.02,z+.05);for(let i=0;i<4;i++)slab(show(83+i,256,320,sea(i%2),.6),-8.55+i*1.0,1.95,z-.055,.96,1.45,Math.PI);
+        box(g,M.blackIn,-4.8,-.4,Y,3.0,z-.12,z+.06);for(let i=0;i<4;i++)for(let j=0;j<2;j++)slab(show(91+i*2+j,256,192,[["#8a3a1c","#2a0c08"],["#1c5a6a","#0a2028"],["#7a2a2a","#2a1010"],["#1f5a2e","#0a200f"]][(i+j)%4].concat(["rgba(240,200,140,.25)",["#ffb060","#a0d8d0","#e09070","#a8d890"][(i+2*j)%4]]),.75),-4.2+i*1.05,1.62+j*.82,z-.155,1.0,.76,Math.PI);
         for(const y of [Y+.32,Y+.62])rod(g,M.steelIn,[-9.1,y,z-.55],[-.6,y,z-.55],.014,6);for(let x=-9.1;x<=-.5;x+=1.42)rod(g,M.steelIn,[x,Y,z-.55],[x,Y+.64,z-.55],.016,6);
         // the board of the history of the heavens: dark, small round pictures
         const board=hk.canvas(1024,512,(k,w,h)=>{k.fillStyle="#15171b";k.fillRect(0,0,w,h);const r=hk.rng("space-board");for(let i=0;i<34;i++){const x=40+r()*(w-80),y=60+r()*(h-110);k.fillStyle=["#8c7a58","#4a6a86","#7a4a3a","#9a9a94"][i%4];if(i%3)k.fillRect(x,y,26+30*r(),20+18*r());else{k.beginPath();k.arc(x,y,10+14*r(),0,7);k.fill();}k.fillStyle="#6d7074";for(let j=0;j<3;j++)k.fillRect(x,y+46+j*7,40+20*r(),2);}k.strokeStyle="#7d7f84";k.lineWidth=2;k.beginPath();k.moveTo(60,h*.8);k.bezierCurveTo(w*.3,h*.2,w*.6,h*.9,w-60,h*.25);k.stroke();}),bm=std("#ffffff",.5,0,{map:board,emissive:"#ffffff",emissiveMap:board,emissiveIntensity:.35});
-        box(g,M.blackIn,-16.0,-15.8,Y,3.4,11.2,16);slab(bm,-15.78,2.05,13.6,4.7,2.5,Math.PI/2);
+        box(g,M.blackIn,-16.0,-15.8,Y,3.4,11.2,16);slab(bm,-15.755,2.05,13.6,4.7,2.5,Math.PI/2);
         // the black desk to the right of the arch, a blue partition behind it
-        const p=frame(8.3),e=dome(8.32,1.2).slice(0,3),L=(s,o)=>[e[0]+p.t[0]*s+p.n[0]*o,e[2]+p.t[1]*s+p.n[1]*o];prism(g,M.blackIn,[L(-.5,1.1),L(1.4,1.1),L(1.4,1.75),L(-.5,1.75)],Y,Y+.86);prism(g,M.blackIn,[L(1.9,.1),L(2.0,.1),L(2.0,2.4),L(1.9,2.4)],Y,2.9);{const c=L(1.88,1.3);slab(show(99,384,320,["#1c3f86","#0a1838","rgba(90,160,230,.3)","#d8e4f0"],.5),c[0],1.95,c[1],2.1,1.7,Math.atan2(-p.t[0],-p.t[1]));}
+        const p=frame(8.3),e=dome(8.32,1.2).slice(0,3),L=(s,o)=>[e[0]+p.t[0]*s+p.n[0]*o,e[2]+p.t[1]*s+p.n[1]*o];prism(g,M.blackIn,[L(-.5,1.1),L(1.4,1.1),L(1.4,1.75),L(-.5,1.75)],Y,Y+.86);prism(g,M.blackIn,[L(1.9,.1),L(2.0,.1),L(2.0,2.4),L(1.9,2.4)],Y,2.9);{const c=L(1.86,1.3);slab(show(99,384,320,["#1c3f86","#0a1838","rgba(90,160,230,.3)","#d8e4f0"],.5),c[0],1.95,c[1],2.1,1.7,Math.atan2(-p.t[0],-p.t[1]));}
         // queue barriers before the arch
         const rp=[[6.95,2.4],[7.35,2.2],[7.35,3.2]].map(([q,o])=>dome(q,1.2,o));for(const [x,,z] of rp){rod(g,M.steelIn,[x,Y,z],[x,Y+.02,z],.17,16);rod(g,M.steelIn,[x,Y,z],[x,Y+.95,z],.026,8);}rod(g,M.rope,[rp[0][0],Y+.9,rp[0][2]],[rp[1][0],Y+.9,rp[1][2]],.022,5);slab(M.notice,rp[1][0]-.05,Y+1.15,rp[1][2],.3,.42,-Math.PI/2);
       }

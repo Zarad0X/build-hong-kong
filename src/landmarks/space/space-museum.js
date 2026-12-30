@@ -42,7 +42,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   const M={
     wall:std("#bfa399",.62),edge:std("#a78a7e",.7),band:std("#8f7466",.74),cap:std("#a78a7e",.7),slot:std("#231d1a",.95),soffit:std("#a99186",.86),
     brick:std("#775e54",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#5b4a37",.8),step:std("#8d5f57",.8),tread:std("#b2847a",.8),strip:std("#7c8480",.75),plinth:std("#8f7467",.78),nose:std("#45403e",.7),
-    roof:std("#c9aa95",.9),line:std("#95695d",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
+    roof:std("#c9aa95",.9),line:std("#a67d6f",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
     steel:std("#aca9a2",.42,.35),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
     glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#727138",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
     water:std("#735937",.75),
@@ -51,9 +51,9 @@ window.buildHongKongSpaceMuseum=detail=>{
   const HALL_LIGHT=!far&&window.SpaceMuseumHall?.light||"";
   if(HALL_LIGHT)for(const m of [M.wall,M.brick])hk.shader(m,"space-hall-v2",HALL_LIGHT);
   const tile=(m,size,color,grout,joint,more={})=>clad.tile(m,{color,grout,size,joint,relief,vary:.05,uv:true,...more});
-  tile(M.wall,[72,208],"#c6aba0","#1f1714",10,{vary:.05,relief:0});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
+  tile(M.wall,[72,208],"#c6aba0","#1f1714",10,{vary:.05,relief:0});M.slope=std("#d0b09d",.62);tile(M.slope,[72,208],"#d0b09d","#2d2320",9,{gloss:.03});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
   tile(M.brick,[140,140],"#775e54","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.plinth,[238,238],"#8f7467","#3d302b",13,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
-  tile(M.tread,[1200,600],"#b2847a","#94695f",6,{vary:.05,gloss:0});tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#a78a7e","#2d2320",9);tile(M.floor,[200,200],"#5b4a37","#1f1a15",20,{vary:.16});tile(M.roof,[300,300],"#c9aa95","#94847a",10,{vary:.05});
+  tile(M.tread,[1200,600],"#b2847a","#94695f",6,{vary:.05,gloss:0});tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#a78a7e","#2d2320",9);tile(M.floor,[200,200],"#5b4a37","#1f1a15",20,{vary:.16});tile(M.roof,[300,300],"#cfa588","#93806f",10,{vary:.05});
   clad.glass(M.glass,{sky:"#5f6d73",up:"#3f4a50",town:"#191c1d",mirror:.42,pane:[1.45,2.4],at:[0,.75],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
   clad.glass(M.sky,{sky:"#8fa1aa",up:"#74868f",town:"#2b3338",mirror:.6,pane:[2,2.6],at:[0,0],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
 
@@ -201,7 +201,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   const deck=[...nIn.slice(0).reverse().filter(p=>p[1]>-19.1||p[0]<-12),[-8.35,-19.1],...east,...Array.from({length:far?6:12},(_,i)=>{const n=far?6:12,a=dome(lerp(5.1,10.5,i/(n-1)),H.roof,-.25);return [a[0],a[2]];}),[2.2,15.9],[-5.6,15.9],[-6.4,21.3],[-44.4,21.3]].map(p=>[p[0],p[1]]);
   flat(roof,M.roof,deck,H.roof);
   flat(entrance,M.soffit,[[-8.35,-19.1],...east,[-15.6,-4.3],...nIn.filter(p=>p[1]>-19&&p[1]<-9).reverse()],H.box,true);
-  {const p=[[-44.8,-4.4],[-15.6,-4.4],[-15.6,-2.9],[-43,-2.2],[-43,14.7],[-21,14.7],[-21,18.4],[-6,18.4],[-6,21.3],[-44.4,21.3]];flat(wing,M.soffit,p,p.map(([,z])=>lerp(H.foot,HS.foot,(z+4.8)/26.5)+.02),true);}
+  {const p=[[-44.9,-4.7],[-15.6,-5.2],[-15.6,-2.9],[-43,-2.2],[-43,14.7],[-21,14.7],[-21,18.4],[-6,18.4],[-6,21.3],[-44.4,21.3]];flat(wing,M.soffit,p,p.map(([,z])=>lerp(H.foot,HS.foot,(z+4.8)/26.5)+.02),true);}
   // The bridge over the entrance: its north face, and the parapet that hollows out along the dome.
   wall(entrance,M.wall,[-.5,-19.1],[-8.75,-19.1],H.box,H.top);
   for(let i=1,u=0;i<east.length;i++){const a=east[i-1],b=east[i],inn=offset(east,.38);u=wall(entrance,M.wall,b,a,H.box,H.top,-u-3);wall(entrance,M.wall,inn[i-1],inn[i],H.roof,H.top);flat(entrance,M.edge,[a,b,inn[i],inn[i-1]],H.top);}
@@ -220,7 +220,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     wall(wing,M.edge,[-5.6,15.75],[4.6,16.15],3.2,10);flat(wing,M.edge,[[-5.6,15.75],[4.6,16.15],[4.5,15.8],[-5.6,15.4]],10);wall(wing,M.edge,[4.5,15.8],[-5.6,15.4],H.roof,10);
     if(far){wall(wing,M.glass,[-6.4,17.9],[5,17.9],.9,3.4);wall(wing,M.glass,[-44.4,18.4],[-6.4,18.4],-.05,HS.foot+.06);}
     wall(wing,M.edge,[-5.6,21.3],[-5.6,15.8],HS.foot,H.roof+.02);
-    flat(ground,M.brown,[[-6.4,15.9],[5,15.9],[5,18.4],[2.8,19],[-4.4,20.9],[-6.4,20.9]],.9);wall(ground,M.brown,[-4.45,20.8],[3,18.9],-.14,.9);wall(ground,M.brown,[3,18.9],[5,18.3],-.14,.9);
+    flat(ground,M.brown,[[-6.4,17.85],[5,17.85],[5,18.4],[2.8,19],[-4.4,20.9],[-6.4,20.9]],.9);wall(ground,M.brown,[-4.45,20.8],[3,18.9],-.14,.9);wall(ground,M.brown,[3,18.9],[5,18.3],-.14,.9);
   }
   // Mast and column in one line, dark red.
   rod(wing,M.post,[-4.1,1,20.1],[-4.1,HS.foot+.1,20.1],.2,far?6:16);rod(wing,M.post,[-4.1,3.2,20.4],[-4.1,14.6,20.4],.075);
@@ -228,7 +228,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   // ---- ★ the wedge of roof light: tiled slope to the north, raking glass to the south
   {
     const lo=[[-16.3,H.roof,4.8],[-6.3,H.roof,9.4]],hi=[[-21.5,15.5,16.5],[-6.5,15.5,16]],gl=[[-21.8,10.9,20.4],[-10.2,10.9,20.1]],len=Math.hypot(5.2,5.8,11.7);
-    face(roof,M.wall,[lo[1],lo[0],hi[0],hi[1]],[[0,0],[-11,0],[-15,len],[0,len]]);
+    face(roof,M.slope,[lo[1],lo[0],hi[0],hi[1]],[[0,0],[-11,0],[-15,len],[0,len]]);
     const dn=(p,d=.34)=>[p[0],p[1]-d,p[2]];face(roof,M.soffit,[dn(lo[0]),dn(lo[1]),dn(hi[1]),dn(hi[0])],[[0,0],[1,0],[1,1],[0,1]]);
     for(const [a,b] of [[hi[0],hi[1]],[hi[1],lo[1]],[lo[0],hi[0]]])face(roof,M.edge,[dn(a),dn(b),b,a],[[0,0],[12,0],[12,.34],[0,.34]]);
     const a=dn(hi[0],.5),b=dn(hi[1],.5);face(roof,M.sky,[gl[0],gl[1],b,a],[[0,0],[12,0],[15,6],[0,6]]);

@@ -130,17 +130,19 @@ window.SpaceMuseumClose=api=>{
     const a=[-10.2,10.9,20.1],b=[-6.5,15,16];for(const t of [.3,.55,.8]){const p=[lerp(a[0],-6.4,t),0,lerp(a[2],16.2,t)];rod(G.roof,M.steel,[p[0],H.roof+.8,p[2]],[p[0],lerp(a[1],b[1],t)-.05,p[2]],.045,4);}
     for(const t of [.25,.45,.65,.85]){const p=[-21.5+(5.2*(1-t)),lerp(H.roof,15,t),lerp(4.8,16.5,t)];rod(G.roof,M.steel,[p[0]-.05,H.roof,p[2]],[p[0]-.05,p[1],p[2]],.05,4);}
   }
+  // The slope is a thin sheet over the open hall; left out of the baked darkness (opacity under 1), which would leak through it.
+  M.slope.opacity=.999;
   // The lower half of the tiled slope: raised strips of uneven length, lying up and down the slope.
   {
     const lo=[[-16.3,H.roof,4.8],[-6.3,H.roof,9.4]],hi=[[-21.5,15.5,16.5],[-6.5,15.5,16]],P=(s,t,o)=>{const a=[0,1,2].map(k=>lerp(lo[0][k],hi[0][k],t)),b=[0,1,2].map(k=>lerp(lo[1][k],hi[1][k],t)),p=[0,1,2].map(k=>lerp(a[k],b[k],s));return [p[0]+.02*o,p[1]+o*.88,p[2]-o*.47];};
     const T0=[.02,.02,.05,.03,.1,.02,.08,.16,.1,.02,.06],T1=[.44,.34,.46,.3,.42,.27,.36,.47,.38,.3,.46];
-    for(let i=0;i<11;i++){const s0=.06+i*.083,s1=s0+.045,t0=T0[i],t1=T1[i],o=.06,u=[[s0*12,t0*13],[s1*12,t0*13],[s1*12,t1*13],[s0*12,t1*13]];face(G.roof,M.wall,[P(s1,t0,o),P(s0,t0,o),P(s0,t1,o),P(s1,t1,o)],[u[1],u[0],u[3],u[2]]);
+    for(let i=0;i<11;i++){const s0=.06+i*.083,s1=s0+.045,t0=T0[i],t1=T1[i],o=.06,u=[[s0*12,t0*13],[s1*12,t0*13],[s1*12,t1*13],[s0*12,t1*13]];face(G.roof,M.slope,[P(s1,t0,o),P(s0,t0,o),P(s0,t1,o),P(s1,t1,o)],[u[1],u[0],u[3],u[2]]);
       for(const [a,b] of [[[s0,t0],[s0,t1]],[[s0,t1],[s1,t1]],[[s1,t1],[s1,t0]],[[s1,t0],[s0,t0]]])face(G.roof,M.edge,[P(...a,0),P(...b,0),P(...b,o),P(...a,o)],[[0,0],[1,0],[1,.11],[0,.11]]);}
   }
   {const lo=[[-16.3,H.roof,4.8],[-6.3,H.roof,9.4]],hi=[[-21.5,15.5,16.5],[-6.5,15.5,16]],P=(s,t,o)=>{const a=[0,1,2].map(k=>lerp(lo[0][k],hi[0][k],t)),b=[0,1,2].map(k=>lerp(lo[1][k],hi[1][k],t)),p=[0,1,2].map(k=>lerp(a[k],b[k],s));return [p[0]+.02*o,p[1]+o*.88,p[2]-o*.47];};   // the slot at its eastern foot
     face(G.roof,M.slot,[P(.985,.05,.015),P(.93,.05,.015),P(.93,.30,.015),P(.985,.30,.015)],[[0,0],[1,0],[1,1],[0,1]]);for(const [a,b] of [[[.985,.05],[.985,.30]],[[.93,.30],[.93,.05]],[[.985,.30],[.93,.30]]])face(G.roof,M.edge,[P(...a,0),P(...b,0),P(...b,.09),P(...a,.09)].reverse(),[[0,0],[1,0],[1,.1],[0,.1]]);}
   // Lines between the roof's bays.
-  {for(let x=-40;x<-1;x+=4.2)flat(G.roof,M.line,[[x,-4],[x+.17,-4],[x+.17,x<-21.8||x>-6?14.5:4.2],[x,x<-21.8||x>-6?14.5:4.2]].filter(p=>p[0]<-3.6),H.roof+.03);for(let z=0;z<4.5;z+=4.2)flat(G.roof,M.line,[[-24,z],[-3.6,z],[-3.6,z+.17],[-24,z+.17]],H.roof+.032);}
+  {for(let x=-40;x<-1;x+=4.2)flat(G.roof,M.line,[[x,-4],[x+.13,-4],[x+.13,x<-21.8||x>-6?14.5:4.2],[x,x<-21.8||x>-6?14.5:4.2]].filter(p=>p[0]<-3.6),H.roof+.03);for(let z=0;z<4.5;z+=4.2)flat(G.roof,M.line,[[-24,z],[-3.6,z],[-3.6,z+.13],[-24,z+.13]],H.roof+.032);}
   // A low kerb holds the lawn along the steps and the platform.
   {const e=[[-15.9,-24.5],[-11,-21.5],[-7.3,-18.5],[-9.9,-16.9]],q=offset(e,.14),y=[.16,.8,.8,.8];for(let i=1;i<e.length;i++){const a=[y[i-1],y[i]];wall(G.ground,M.brick,e[i],e[i-1],-.05,[a[1],a[0]]);wall(G.ground,M.brick,q[i-1],q[i],-.05,a);face(G.ground,M.brick,[[e[i][0],y[i],e[i][1]],[q[i][0],y[i],q[i][1]],[q[i-1][0],y[i-1],q[i-1][1]],[e[i-1][0],y[i-1],e[i-1][1]]],[[0,0],[.14,0],[.14,3],[0,3]]);}}
   // Floodlights in the grass; the banyan's hanging roots.
@@ -175,7 +177,7 @@ window.SpaceMuseumClose=api=>{
 window.SpaceMuseumAge=({hk,M,groups,root,detail})=>{
   const aged=window.HK_PROPS.weather?.({hk});if(!aged)return;
   aged(M.wall,"tile",{runs:.22,foot:0,broad:.08,patch:.02,grain:.08,top:.3});aged(M.edge,"tile",{runs:.2,foot:0,broad:.06,patch:0,grain:.08,top:.4});aged(M.band,"tile",{runs:.12,foot:0,broad:.05,patch:0,grain:.05});
-  aged(M.brick,"tile",{runs:.2,foot:.1,broad:.08,patch:.03,grain:.12,top:.3});aged(M.brown,"tile",{runs:.25,foot:.3,broad:.08,patch:.03,grain:.12,top:.3});aged(M.roof,"tile",{top:.2});aged(M.plaster,"paint",{runs:.3,foot:0,broad:.1,patch:.03,grain:.1});
+  aged(M.brick,"tile",{runs:.2,foot:.1,broad:.08,patch:.03,grain:.12,top:.3});aged(M.brown,"tile",{runs:.25,foot:.3,broad:.08,patch:.03,grain:.12,top:.3});aged(M.plaster,"paint",{runs:.3,foot:0,broad:.1,patch:.03,grain:.1});
   for(const m of [M.paving,M.step,M.soffit])aged(m,"shade");
   aged.finish(root);
 };

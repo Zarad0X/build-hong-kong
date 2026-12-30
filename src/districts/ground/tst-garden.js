@@ -11,7 +11,7 @@ const oval=(x,z,a,b,n=20)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*Math.P
 const LAWN=[[69.4,344],[67.6,348.4],[66.3,354],[66.3,361.4],[67.3,367.1],[68.8,372.3],[71.5,378],[74.2,382.1],[77,385],[81,386.2],[85,385],[88.4,381.6],[91.4,376],[93.4,369],[94.3,361],[93.7,353],[91.6,347],[89.6,342.8],[86.2,343.4],[81.6,345],[76.8,345.2],[72.8,344.4]];
 const BED=[[66.4,332.4],[69.4,333.6],[73.5,335.2],[78.3,335.8],[83.5,335],[87.6,333.4],[90.6,331.4],[93.6,346],[89.8,340.8],[86,342.2],[81.6,343.6],[76.8,343.8],[72.9,343],[69.6,341.8],[65.2,348.4]];
 const EAST=[[99.3,332.6],[98.9,328.7],[98.2,325.4],[97,322.1],[95.5,319],[95,316.8],[95.7,314.7],[96.8,313.5],[98.4,312.9],[101.6,312.6],[103.3,313.2],[104,315.2],[104.9,332.4]];
-const STRIPS=[oval(18.6,323,2.6,7.4),oval(19.4,341.4,2.7,8.2)];   // the band of bricks passes west of them (2023-01-11)
+const STRIPS=[oval(18.6,323,2.6,7.4),oval(19.4,341.4,2.7,8.2)];   // the band of bricks passes west of them; the tree at the north end of the second stands in tst-museum.js (2023-01-11)
 // The trees of the Regent's forecourt (aerial picture). Between x 134 and 157 the landmark lays its own drive with palms, so none stand there.
 const WOODS=[[[136.6,322],[135.4,326],[134.9,341.4],[117.7,341.5],[103.8,347.4],[101,347.4],[102.6,384],[117.5,384],[118,357],[136.2,352],[146.1,348.5],[146.6,337.7],[143.9,325.3]],[[163.5,328],[172.5,328],[174,355],[163.5,355]]];
 // Two blocks grown over with leaves at the way in to K11 MUSEA (2023-12-07), and the leaves that stand out from their sides.
@@ -28,9 +28,9 @@ const low=(pts,y,w,h,step=1.45,bronze=.12)=>row(pts,step,(x,z,n)=>[+(x+(rnd(n,4)
 const shore=(window.tstBeds??[]).flatMap(({ring,trees})=>[...trees.map(([x,z,h])=>[+(x-203.807).toFixed(2),G+.25,+(z+384.512).toFixed(2),+(h*.36).toFixed(2),0,3]),
   ...row([...ring,ring[0]],2.4,(x,z,n)=>{const c=ring.reduce((a,p)=>[a[0]+p[0]/ring.length,a[1]+p[1]/ring.length],[0,0]);return [+(x+(c[0]-x)*.13-203.807).toFixed(2),G+.22,+(z+(c[1]-z)*.13+384.512).toFixed(2),2.4+.7*rnd(n,1),.8+.4*rnd(n,2),rnd(n,3)<.1?1:0];})]);
 (window.HK_TST_SIDES??={}).garden={cuts:[],
-shrubs:[...shore,...trees,...ivy,...low([[67.6,335.6],[73,338],[78.3,338.6],[84,338],[89.6,335.4]],G+.4,1.7,.9),...low([[68,340],[73,341],[78.3,341.6],[84,341],[90,338.6]],G+.4,1.7,.8),
+shrubs:[...shore,...trees.filter((_,i)=>i!==7),...ivy,...low([[67.6,335.6],[73,338],[78.3,338.6],[84,338],[89.6,335.4]],G+.4,1.7,.9),...low([[68,340],[73,341],[78.3,341.6],[84,341],[90,338.6]],G+.4,1.7,.8),
   ...low([[97.4,315],[97.4,320],[99.8,326],[101,331.4]],G+.55,1.7,1),...low([[100.4,314.2],[102.6,317],[103.2,324],[103.8,331]],G+.55,1.6,.9),
-  ...low([[18.6,317.6],[18.6,328.6]],.4,1.9,.6),...low([[19.4,335.2],[19.4,347.6]],.4,2,.6)],
+  ...low([[18.6,317.6],[18.6,328.6]],.4,1.9,.6),...low([[19.4,337.4],[19.4,347.6]],.4,2,.6)],
 make(kit){
   const {street,rand}=kit,{sd,between,along,wall,facing,right,flat,skirt,round}=window.HK_TST_PLAN(kit),PI=Math.PI,pick=a=>a[Math.floor(rand()*a.length)];
   const STONE="99958d",WHITE="d5d1c6",rim=(ring,w,y0,y1,o)=>along([...ring,ring[0]],(p,q)=>{const F=wall(p,q);F.box(-w*.3,F.L+w*.3,y0,y1,-w/2,w/2,{colour:WHITE,kind:"stone",dirt:.45,skip:"",...o});});

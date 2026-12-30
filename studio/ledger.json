@@ -1114,5 +1114,75 @@
     "now": "街區第一輪就把路口照片和旁邊地標的地盤一起比"
    }
   ]
+ },
+ {
+  "piece": "星光行",
+  "id": "star-house",
+  "kind": "landmark",
+  "date": "2026-12-30",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 3,
+    "moderate": 12,
+    "minor": 2
+   },
+   {
+    "severe": 0,
+    "moderate": 3,
+    "minor": 8
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "往地庫的扶手電梯平放在地面，沒有開口",
+    "now": "梯口的機位（02.jpg）留在 match.json，每輪都拍；開口裏用只寫深度的盒子擋住地圖"
+   },
+   {
+    "fault": "店舖門口用一張平面貨架圖封住",
+    "now": "進得去的門口做幾米深的淺室內；行人機位離牆 3 米會拍到"
+   },
+   {
+    "fault": "拉絲不鏽鋼牆做成平塗的灰和棕",
+    "now": "動手前量照片的色和反光，match 的量色一併比"
+   },
+   {
+    "fault": "招牌邊和樓腳有 13 條細縫，檢查卻報 0 條，因為沒有鋪地就找不到站位",
+    "now": "gaps 改為站在地圖的街面上看；沒有站位時說明沒有量"
+   }
+  ]
+ },
+ {
+  "piece": "港青酒店（基督教青年會）",
+  "id": "ymca-salisbury",
+  "kind": "landmark",
+  "date": "2026-12-30",
+  "minutes": null,
+  "tokens": null,
+  "likeness": 3,
+  "reviews": [
+   {
+    "severe": 2,
+    "moderate": 8,
+    "minor": 4
+   },
+   {
+    "severe": 0,
+    "moderate": 1,
+    "minor": 7
+   }
+  ],
+  "lessons": [
+   {
+    "fault": "車道後面做成黑房，照片其實拍到天窗長廊",
+    "now": "特徵表的入口一行寫明門後照片見到甚麼；室內照片也要標作相關"
+   },
+   {
+    "fault": "裙樓轉角和角柱之間直接見到天空",
+    "now": "gaps 會報；真的空隙留着，窗側用深色收口"
+   }
+  ]
  }
 ]

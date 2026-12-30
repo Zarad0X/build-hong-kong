@@ -41,25 +41,25 @@ window.buildHongKongSpaceMuseum=detail=>{
   const clad=window.HK_PROPS.cladding({hk,across:46,roofs:24,seed:"space-museum"}),relief=far?0:3;
   const M={
     wall:std("#bfa399",.62),edge:std("#a78a7e",.7),band:std("#8f7466",.74),cap:std("#a78a7e",.7),slot:std("#231d1a",.95),soffit:std("#a99186",.86),
-    brick:std("#775e54",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#5b4a37",.8),step:std("#824f46",.8),plinth:std("#8f7467",.78),nose:std("#45403e",.7),
+    brick:std("#775e54",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#5b4a37",.8),step:std("#8d5f57",.8),tread:std("#b2847a",.8),strip:std("#7c8480",.75),plinth:std("#8f7467",.78),nose:std("#45403e",.7),
     roof:std("#c9aa95",.9),line:std("#a77f72",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
     steel:std("#aca9a2",.42,.35),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
     glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#687040",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
-    water:std("#6f5a32",.75),
+    water:std("#735937",.75),
   };
   // The entrance hall is lit warm (photographs of 2020): walls and dome get light of their own inside it.
-  const HALL_LIGHT=far?"":`if(hkPos.x>-20.&&hkPos.x<6.&&hkPos.z>-4.85&&hkPos.z<14.&&hkPos.y>.7&&hkPos.y<8.25)outgoingLight=outgoingLight*vec3(1.12,1.02,.9)+diffuseColor.rgb*vec3(1.,.86,.66)*(.24+.10*smoothstep(2.,7.,hkPos.y));`;
-  if(!far)for(const m of [M.wall,M.brick])hk.shader(m,"space-hall-v1",HALL_LIGHT);
+  const HALL_LIGHT=!far&&window.SpaceMuseumHall?.light||"";
+  if(HALL_LIGHT)for(const m of [M.wall,M.brick])hk.shader(m,"space-hall-v2",HALL_LIGHT);
   const tile=(m,size,color,grout,joint,more={})=>clad.tile(m,{color,grout,size,joint,relief,vary:.05,uv:true,...more});
-  tile(M.wall,[72,208],"#bfa399","#2d2320",9,{vary:.045});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
-  tile(M.brick,[140,140],"#775e54","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.plinth,[140,140],"#8f7467","#4f3f38",9,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
-  tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#a78a7e","#2d2320",9);tile(M.floor,[200,200],"#5b4a37","#1f1a15",20,{vary:.16});tile(M.roof,[300,300],"#c9aa95","#94847a",10,{vary:.05});
+  tile(M.wall,[72,208],"#bfa399","#1f1714",10,{vary:.05,relief:0});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
+  tile(M.brick,[140,140],"#775e54","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.plinth,[238,238],"#8f7467","#3d302b",13,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
+  tile(M.tread,[1200,600],"#b2847a","#94695f",6,{vary:.05,gloss:0});tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#a78a7e","#2d2320",9);tile(M.floor,[200,200],"#5b4a37","#1f1a15",20,{vary:.16});tile(M.roof,[300,300],"#c9aa95","#94847a",10,{vary:.05});
   clad.glass(M.glass,{sky:"#5f6d73",up:"#3f4a50",town:"#191c1d",mirror:.42,pane:[1.45,2.4],at:[0,.75],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
   clad.glass(M.sky,{sky:"#8fa1aa",up:"#74868f",town:"#2b3338",mirror:.6,pane:[2,2.6],at:[0,0],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
 
   // The dome's skin, computed from the grid of nodes: strips between them, discs on them, square tiles in every diamond.
   M.shell=std("#b0aca5",.5);M.shell.defines={...M.shell.defines,USE_UV:""};
-  hk.shader(M.shell,"space-dome-v1"+(far?"far":""),`{
+  hk.shader(M.shell,"space-dome-v2"+(far?"far":""),`{
     vec2 g=vUv,px=max(fwidth(g),vec2(1e-5));float lat=${D.P0.toFixed(4)}+${D.STEP.toFixed(5)}*g.y,c=2./(exp(lat)+exp(-lat)),W=4.07*c,V=${(D.R*D.STEP).toFixed(4)}*c;
     float p=max(px.x*W,px.y*V)*.55+1e-4,s1=g.x+.5*g.y-.5,s2=g.x-.5*g.y-.5,n1=floor(s1+.5),n2=floor(s2+.5),G=length(vec2(1./W,.5/V)),L=length(vec2(.5*W,V));
     float d1=abs(s1-n1)/G,d2=abs(s2-n2)/G;vec2 far_=vec2((s1-n1+s2-n2)*.5*W,(s1-n1-s2+n2)*V);float disc=length(far_);
@@ -73,7 +73,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     // Rain has run down the shell for forty years: long streaks, thicker towards the foot, and darker patches lying across it.
     float run=g.x*4.07,low=1.-smoothstep(1.,11.,g.y);
     float streak=.3*sWave(vec2(run*3.1,g.y*.22))+.35*sWave(vec2(run*8.3,g.y*.35+3.))+.35*sWave(vec2(run*21.,g.y*.6+7.));
-    float dirt=smoothstep(.42,.85,streak)*(.35+.65*low)*(.45+.55*smoothstep(.3,.7,sWave(vec2(run*.13,g.y*.31+2.)))),patch_=smoothstep(.5,.85,sWave(vec2(run*.10,g.y*.55))*.65+sWave(vec2(run*.31,g.y*1.3+4.))*.35);${far?"":"if(hkPos.x<6.&&hkPos.z>-4.85&&hkPos.z<14.&&hkPos.y<8.25){dirt=0.;patch_=0.;}"}
+    float dirt=smoothstep(.42,.85,streak)*(.35+.65*low)*(.45+.55*smoothstep(.3,.7,sWave(vec2(run*.13,g.y*.31+2.)))),patch_=smoothstep(.5,.85,sWave(vec2(run*.10,g.y*.55))*.65+sWave(vec2(run*.31,g.y*1.3+4.))*.35);${far?"":"if(hkPos.x<6.&&hkPos.z>-4.85&&hkPos.z<18.&&hkPos.y<8.25){dirt=0.;patch_=0.;}"}
     vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.72)*mix(vec3(1.),vec3(.80,.81,.81),patch_*.6);
     vec3 dn=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),eye=sAtlas?sEye:cameraPosition,see=normalize((hkLocal*vec4(hkWorld-eye,0.)).xyz);
     vec3 r=reflect(see,normalize(dn+.05*near_*vec3(one-.5,sHash(id+7.)-.5,sHash(id+3.)-.5)));float facing=abs(dot(dn,see)),gloss=(.035+.42*pow(1.-facing,4.))*(1.-joint)*(1.-.5*dirt);
@@ -81,7 +81,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     outgoingLight=mix(outgoingLight,vec3(dot(outgoingLight,vec3(.3,.59,.11))),.6);outgoingLight=mix(mix(outgoingLight*tone,above,gloss),outgoingLight*vec3(.24,.23,.22),joint*.95);
     // The floodlights in the trough, one every 1.1 m.
     float lamp=.72+.28*cos(run*5.7),up=hkPos.y-.3;outgoingLight+=vec3(1.,.62,.24)*(1.-smoothstep(.25,.75,sDay))*(1.25*exp(-max(up,0.)*.85)*mix(lamp,1.,smoothstep(.5,2.5,up))+.10*exp(-max(up,0.)*.22))*mix(1.,.35,joint);
-    ${HALL_LIGHT.replace(/vec3\(1\.12,1\.02,\.9\)\+diffuseColor\.rgb/,"vec3(1.12,1.02,.86)+(1.-.7*joint)*diffuseColor.rgb")}
+    ${HALL_LIGHT.replace("+diffuseColor.rgb","+(1.-.7*joint)*diffuseColor.rgb")+(HALL_LIGHT&&window.SpaceMuseumHall.shell)}
   }`,{sDay:hk.strength,sEye:{value:hk.view.eye},sAtlas:hk.view.onMap},`uniform mat4 hkLocal;uniform float sDay;uniform vec3 sEye;uniform bool sAtlas;
     float sHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
     float sWave(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(sHash(i),sHash(i+vec2(1.,0.)),f.x),mix(sHash(i+vec2(0.,1.)),sHash(i+1.),f.x),f.y);}
@@ -142,16 +142,16 @@ window.buildHongKongSpaceMuseum=detail=>{
 
   // ---- ★ the spiral stair: two upright ribbons of tile on one path, plastered below
   const S={x:41.4,z:-5.3,out:2.4,in:1.08,a0:135,sweep:295,run:4.55,floor:[.5,4.55]};
-  const rise=t=>t,floorAt=t=>lerp(...S.floor,rise(t)),topAt=t=>floorAt(t)+.97+.18*t,underAt=t=>Math.max(.46,topAt(t)-1.45);
+  const rise=t=>t,floorAt=t=>lerp(...S.floor,rise(t)),topAt=t=>floorAt(t)+.97+.18*t,underAt=t=>Math.max(.46,topAt(t)-1.45),underIn=t=>Math.max(.46,topAt(t)-1.72);
   {
     const n=far?40:92,line=r=>{const p=[];for(let i=0;i<=n;i++){const f=(S.a0+S.sweep*i/n)*Math.PI/180;p.push([S.x+r*Math.cos(f),S.z+r*Math.sin(f),i/n]);}const f=(S.a0+S.sweep)*Math.PI/180,e=p.at(-1);p.push([e[0]-Math.sin(f)*S.run,e[1]+Math.cos(f)*S.run,1]);return p;};
     const W=.13,o0=line(S.out),o1=line(S.out-W),i1=line(S.in+W),i0=line(S.in),q=(p,y)=>[p[0],y,p[1]];
     const ribbon=(m,a,flip,y0,y1)=>{for(let i=1,s=0;i<a.length;i++){const p=a[i-1],r=a[i],l=Math.hypot(r[0]-p[0],r[1]-p[1]),v=[q(p,y0(p[2])),q(r,y0(r[2])),q(r,y1(r[2])),q(p,y1(p[2]))],t=[[s,v[0][1]],[s+l,v[1][1]],[s+l,v[2][1]],[s,v[3][1]]];face(stair,m,flip?[v[1],v[0],v[3],v[2]]:v,flip?[t[1],t[0],t[3],t[2]]:t);s+=l;}};
-    const lay=(m,a,b,h,down,k=1)=>{for(let i=1,s=0;i<a.length;i++){const l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1])*k,v=[q(a[i-1],h(a[i-1][2])),q(a[i],h(a[i][2])),q(b[i],h(b[i][2])),q(b[i-1],h(b[i-1][2]))],w=Math.hypot(b[i][0]-a[i][0],b[i][1]-a[i][1]),t=[[s,0],[s+l,0],[s+l,w],[s,w]];face(stair,m,down?[v[1],v[0],v[3],v[2]]:v,down?[t[1],t[0],t[3],t[2]]:t);s+=l;}};
+    const lay=(m,a,b,h,down,k=1,hb=h)=>{for(let i=1,s=0;i<a.length;i++){const l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1])*k,v=[q(a[i-1],h(a[i-1][2])),q(a[i],h(a[i][2])),q(b[i],hb(b[i][2])),q(b[i-1],hb(b[i-1][2]))],w=Math.hypot(b[i][0]-a[i][0],b[i][1]-a[i][1]),t=[[s,0],[s+l,0],[s+l,w],[s,w]];face(stair,m,down?[v[1],v[0],v[3],v[2]]:v,down?[t[1],t[0],t[3],t[2]]:t);s+=l;}};
     // Walking up, the outer ribbon is on the left: its outside faces left.
-    ribbon(M.wall,o0,true,underAt,topAt);ribbon(M.wall,o1,false,floorAt,topAt);ribbon(M.wall,i1,true,floorAt,topAt);ribbon(M.wall,i0,false,underAt,topAt);
-    if(!far){const grow_=(l,d)=>offset(l,d).map((p,i)=>[p[0],p[1],l[i][2]]);for(const [l,flip] of [[o0,true],[o1,false],[i1,true],[i0,false]]){const e=grow_(l,flip?-.006:.006),lo=l===o0||l===i0?underAt:null;ribbon(M.cap,e,flip,t=>topAt(t)-.072,topAt);if(lo)ribbon(M.cap,e,flip,lo,t=>lo(t)+.072);}}
-    lay(M.edge,o0,o1,topAt,false);lay(M.edge,i1,i0,topAt,false);lay(M.plaster,o0,i0,underAt,true);
+    ribbon(M.wall,o0,true,underAt,topAt);ribbon(M.wall,o1,false,floorAt,topAt);ribbon(M.wall,i1,true,floorAt,topAt);ribbon(M.wall,i0,false,underIn,topAt);
+    if(!far){const grow_=(l,d)=>offset(l,d).map((p,i)=>[p[0],p[1],l[i][2]]);for(const [l,flip] of [[o0,true],[o1,false],[i1,true],[i0,false]]){const e=grow_(l,flip?-.006:.006),lo=l===o0?underAt:l===i0?underIn:null;ribbon(M.cap,e,flip,t=>topAt(t)-.072,topAt);if(lo)ribbon(M.cap,e,flip,lo,t=>lo(t)+.072);}}
+    lay(M.edge,o0,o1,topAt,false);lay(M.edge,i1,i0,topAt,false);lay(M.plaster,o0,i0,underAt,true,1,underIn);
     if(far)lay(M.paving,o1,i1,floorAt,false);
     for(const [a,b] of [[o0,o1],[i1,i0]])wall(stair,M.wall,[a[0][0],a[0][1]],[b[0][0],b[0][1]],.46,topAt(0));
     // The bridge from the pavement and the landing under the stair.
@@ -195,13 +195,13 @@ window.buildHongKongSpaceMuseum=detail=>{
     prism(wing,M.wall,[P(-.05,-.06),P(.42,-.06),P(.42,.95),P(-.05,.95)],HS.foot-.05,10.75,M.edge);
   }
   // West end: one blank wall over an open ground floor.
-  wall(wing,M.wall,[-45.2,-4.8],[-44.8,21.7],H.foot,[H.top,HS.top]);wall(wing,M.wall,[-44.4,21.3],[-44.8,-4.4],9.1,[HS.top,H.top]);flat(wing,M.edge,[[-45.2,-4.8],[-44.8,-4.4],[-44.4,21.3],[-44.8,21.7]],[H.top,H.top,HS.top,HS.top]);
+  wall(wing,M.wall,[-45.2,-4.8],[-44.8,21.7],[H.foot,HS.foot],[H.top,HS.top]);wall(wing,M.wall,[-44.4,21.3],[-44.8,-4.4],9.1,[HS.top,H.top]);flat(wing,M.edge,[[-45.2,-4.8],[-44.8,-4.4],[-44.4,21.3],[-44.8,21.7]],[H.top,H.top,HS.top,HS.top]);
   // Roof, soffit, and the floors one sees from below.
   const E_=[[-.5,-19.1],[-1.8,-17.3],[-3.2,-14.8],[-4.1,-12.3],[-4.7,-8.7],[-5,-6.1],[-5,-4.3]],east=far?E_:smooth(E_,18);
   const deck=[...nIn.slice(0).reverse().filter(p=>p[1]>-19.1||p[0]<-12),[-8.35,-19.1],...east,...Array.from({length:far?6:12},(_,i)=>{const n=far?6:12,a=dome(lerp(5.1,10.5,i/(n-1)),H.roof,-.25);return [a[0],a[2]];}),[2.2,15.9],[-5.6,15.9],[-6.4,21.3],[-44.4,21.3]].map(p=>[p[0],p[1]]);
   flat(roof,M.roof,deck,H.roof);
   flat(entrance,M.soffit,[[-8.35,-19.1],...east,[-15.6,-4.3],...nIn.filter(p=>p[1]>-19&&p[1]<-9).reverse()],H.box,true);
-  flat(wing,M.soffit,[[-44.8,-4.4],[-15.6,-4.4],[-15.6,-2.9],[-43,-2.2],[-43,14.7],[-6,14.7],[-6,21.3],[-44.4,21.3]],HS.foot+.02,true);
+  {const p=[[-44.8,-4.4],[-15.6,-4.4],[-15.6,-2.9],[-43,-2.2],[-43,14.7],[-21,14.7],[-21,18.4],[-6,18.4],[-6,21.3],[-44.4,21.3]];flat(wing,M.soffit,p,p.map(([,z])=>lerp(H.foot,HS.foot,(z+4.8)/26.5)+.02),true);}
   // The bridge over the entrance: its north face, and the parapet that hollows out along the dome.
   wall(entrance,M.wall,[-.5,-19.1],[-8.75,-19.1],H.box,H.top);
   for(let i=1,u=0;i<east.length;i++){const a=east[i-1],b=east[i],inn=offset(east,.38);u=wall(entrance,M.wall,b,a,H.box,H.top,-u-3);wall(entrance,M.wall,inn[i-1],inn[i],H.roof,H.top);flat(entrance,M.edge,[a,b,inn[i],inn[i-1]],H.top);}
@@ -218,7 +218,8 @@ window.buildHongKongSpaceMuseum=detail=>{
     flat(wing,M.edge,[a,b,i(1),i(0)],9.15);wall(wing,M.edge,i(1),i(0),5,9.15);flat(wing,M.soffit,[a,b,i(1),i(0)],3.7,true);flat(wing,M.brick,[a,p(o),i(o),i(0)],5);
     // The roof stops at a low wall; between it and the hanging wall the well is open to the sky.
     wall(wing,M.edge,[-5.6,15.75],[4.6,16.15],3.2,10);flat(wing,M.edge,[[-5.6,15.75],[4.6,16.15],[4.5,15.8],[-5.6,15.4]],10);wall(wing,M.edge,[4.5,15.8],[-5.6,15.4],H.roof,10);
-    wall(wing,M.glass,[-6.4,17.9],[5,17.9],.9,3.4);wall(wing,M.glass,[-44.4,18.4],[-6.4,18.4],.3,HS.foot+.02);wall(wing,M.edge,[-5.6,21.3],[-5.6,15.8],HS.foot,H.roof+.02);
+    if(far){wall(wing,M.glass,[-6.4,17.9],[5,17.9],.9,3.4);wall(wing,M.glass,[-44.4,18.4],[-6.4,18.4],-.05,HS.foot+.06);}
+    wall(wing,M.edge,[-5.6,21.3],[-5.6,15.8],HS.foot,H.roof+.02);
     flat(ground,M.brown,[[-6.4,15.9],[5,15.9],[5,18.4],[2.8,19],[-4.4,20.9],[-6.4,20.9]],.9);wall(ground,M.brown,[-4.45,20.8],[3,18.9],-.14,.9);wall(ground,M.brown,[3,18.9],[5,18.3],-.14,.9);
   }
   // Mast and column in one line, dark red.
@@ -246,8 +247,8 @@ window.buildHongKongSpaceMuseum=detail=>{
   const Y=.75,STEPS=Array.from({length:6},(_,i)=>[[-2.9-.12*i,-28.7+.58*i],[-10.15+.25*i,-28.85+.6*i],[-16.1+1.03*i,-24.7+.62*i]]);
   const LAWN=[[-15.9,-24.5],[-19.4,-20.6],[-24.5,-16.9],[-29.5,-13.2],[-43.4,-5.8],[-43.4,-4.6],[-23,-4.3],[-18.3,-4.3],[-16.3,-5.6],[-14.1,-7.6],[-11.2,-14.6],[-9.9,-16.9],[-7.3,-18.5],[-11,-21.5]],NAME={a:[-9.9,-16.95],b:[-17,-15.95],deep:1.9,top:3.25};
   {
-    STEPS.forEach((s,i)=>{const h=.125*(i+1),n=STEPS[i+1];for(let k=1;k<3;k++){const a=s[k-1],b=s[k],o=offset(s,-.03).slice(k-1,k+1),q=offset(s,.05).slice(k-1,k+1);wall(entrance,M.step,a,b,h-.125,h-.04);wall(entrance,M.nose,o[0],o[1],h-.04,h+.018);flat(entrance,M.nose,[o[0],o[1],q[1],q[0]],h+.018);}
-      if(n)flat(entrance,M.step,[...s,...[...n].reverse()],h);else flat(entrance,M.step,[...s,...LAWN.slice(8,13).reverse(),[-15.4,-5.3],[-15.4,-4.9],...[...BANK].reverse()],h);
+    STEPS.forEach((s,i)=>{const h=.125*(i+1),n=STEPS[i+1];for(let k=1;k<3;k++){const a=s[k-1],b=s[k],o=offset(s,-.03).slice(k-1,k+1),q=offset(s,.05).slice(k-1,k+1);wall(entrance,M.step,a,b,h-.125,h-.04);wall(entrance,M.strip,o[0],o[1],h-.04,h+.018);flat(entrance,M.strip,[o[0],o[1],q[1],q[0]],h+.018);}
+      if(n)flat(entrance,M.tread,[...s,...[...n].reverse()],h);else flat(entrance,M.tread,[...s,...LAWN.slice(8,13).reverse(),[-15.4,-5.3],[-15.4,-4.9],...[...BANK].reverse()],h);
       if(n)wall(entrance,M.step,n[2],s[2],-.02,h);});
     wall(entrance,M.brown,[-2.6,-4.9],[-5.2,-4.9],-.14,Y);
     prism(entrance,M.plinth,[[3.2,-28.5],[-2.7,-28.7],[-2.9,-22.7]],-.14,1.2,M.plinth,false);
@@ -267,22 +268,23 @@ window.buildHongKongSpaceMuseum=detail=>{
   const hedge=(pts,y,o)=>grow.shrubs(pts.map(p=>[p[0],y,p[1]]),o);
   hedge([[-16.2,-24],[-19.6,-20.1],[-24.6,-16.4],[-29.6,-12.7],[-43,-5.6]],.05,{height:.9,width:.75,kind:"dark",seed:3});
   hedge([[-8.4,-18.75],[-11.3,-21],[-15.6,-24]],.3,{height:.75,width:.7,kind:"dark",seed:4});
-  hedge([[-11,-18.2],[-13,-18],[-15.2,-17.6]],.55,{height:1.15,width:1.3,kind:"green",seed:5});
+  if(far)hedge([[-11,-18.2],[-13,-18],[-15.2,-17.6]],.55,{height:1.15,width:1.3,kind:"green",seed:5});
   hedge([[-14.6,-8],[-16.6,-6],[-18.5,-4.8],[-23,-4.8],[-43,-5]],.45,{height:.6,width:.6,kind:"green",seed:6});
-  [[-17.9,-17.5,7.4],[-18.4,-17,6.9],[-18.8,-17.8,6.2],[-18.2,-18.3,5.6],[-17.5,-18.1,5],[-19.2,-17.1,4.5],[-17.3,-16.9,3.9]].forEach(([x,z,h],i)=>grow.palm(x,.4,z,h,{kind:"foxtail",reach:2,lean:.18,tint:[1.5,1.95,1.25],seed:i+1}));
-  grow.cover([[-17.4,-16.4],[-20.4,-15.6],[-20.4,-19],[-17,-19]],{y:.4,height:.8,kind:"green",seed:7});
+  // the clump of yellow palms: many thin stems, long hanging fronds, some of them brown
+  [[-17.9,-17.5,6.6],[-18.4,-17,6.1],[-18.8,-17.8,5.7],[-18.2,-18.3,5.2],[-17.5,-18.1,4.6],[-19.2,-17.1,4.4],[-17.3,-16.9,3.7],[-18.9,-18.5,3.4],[-17.9,-16.6,3]].forEach(([x,z,h],i)=>grow.palm(x,.4,z,h,{kind:"royal",reach:2.5,lean:.10+.05*(i%4),tint:i%4===2?[1.15,.80,.5]:[.72,.70,.55],seed:i+1}));
+  grow.cover([[-17.4,-16.4],[-20.4,-15.6],[-20.4,-19],[-17,-19]],{y:.4,height:.6,kind:"dark",seed:7});
   grow.tree(-29.5,.1,-10.6,14,{kind:"camphor",spread:18,tint:[.68,.74,.72],seed:8});
   grow.plant("garden");
 
   // ---- signs: words read on photographs of 2021 to 2025
-  const word=(g,text,w,h,p,angle,font,layers=far?1:4,color="#17171a")=>{
-    const map=hk.canvas(1024,Math.max(32,Math.round(1024*h/w)),(c,W,HH)=>{c.fillStyle=color;c.textAlign="center";c.textBaseline="middle";c.font=`${font} ${HH*.92}px "Heiti TC","PingFang HK","Noto Sans TC",Arial,sans-serif`;const k=W*.985/c.measureText(text).width;c.translate(W/2,HH/2);c.scale(k,1);c.fillText(text,0,HH*.03);});
+  const word=(g,text,w,h,p,angle,font,layers=far?1:4,color="#17171a",bold=.035)=>{
+    const map=hk.canvas(1024,Math.max(32,Math.round(1024*h/w)),(c,W,HH)=>{c.fillStyle=color;c.textAlign="center";c.textBaseline="middle";c.font=`${font} ${HH*.92}px ${/[^ -~]/.test(text)?'"Heiti TC","PingFang HK","Noto Sans TC",':""}Arial,sans-serif`;c.strokeStyle=color;c.lineWidth=HH*bold;const k=W*.985/c.measureText(text).width;c.translate(W/2,HH/2);c.scale(k,1);c.fillText(text,0,HH*.03);if(bold)c.strokeText(text,0,HH*.03);});
     const m=std("#ffffff",.5,0,{map,alphaTest:.45});for(let i=0;i<layers;i++){const s=new T.Mesh(new T.PlaneGeometry(w,h),m);s.position.set(p[0]+Math.sin(angle)*(.012+i*.009),p[1],p[2]+Math.cos(angle)*(.012+i*.009));s.rotation.y=angle;g.add(s);}
   };
   {
     const a=NAME.a,b=NAME.b,l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],n=[-t[1]*-1,-t[0]],P=(s,y,o=0)=>[a[0]+t[0]*s-Math.abs(t[1])*o,y,a[1]+t[1]*s-Math.abs(t[0])*o],angle=Math.atan2(-Math.abs(t[1]),-Math.abs(t[0]));
     word(signs,"香港太空館",2.95,.5,P(2.72,2.74),angle,"bold");word(signs,"HONG KONG SPACE MUSEUM",3.4,.235,P(2.72,2.29),angle,"bold");
-    const c=Math.atan2(.034,-1);word(signs,"梳士巴利道十號",1.42,.19,[-1.75,.85,-28.70],c,"bold");word(signs,"10 Salisbury Road",1.42,.17,[-1.75,.58,-28.70],c,"bold");
+    const c=Math.atan2(.034,-1);word(signs,"梳士巴利道十號",1.43,.185,[-1.57,.93,-28.70],c,"bold",far?1:4,"#26221f");word(signs,"10 Salisbury Road",1.43,.17,[-1.57,.68,-28.70],c,"bold",far?1:4,"#26221f");
     M.lampbox=std("#75736d",.6);for(let i=0;i<5;i++){const q=P(.7+i*1.25,3.25,-.25);box(signs,M.lampbox,q[0]-.11,q[0]+.11,3.25,3.5,q[2]-.09,q[2]+.09);}
   }
 

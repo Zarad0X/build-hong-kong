@@ -33,6 +33,7 @@ import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {access,mkdir,readFile,readdir,writeFile} from "node:fs/promises";
 import path from "node:path";
+import {fileURLToPath} from "node:url";
 import {openPage,serve} from "./browser.mjs";
 import {applyAnswer,briefText,layOut,pageScript,section} from "./match-brief.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
@@ -95,11 +96,11 @@ const fromFrame=(x,z,heading)=>{
 // In-page code. The lamps and shadows are the site's own (src/studio-light.js); a depth pass for
 // scoring and outlines; the camera as [x, z, eye, fov, pan, tilt] in the model's own metres.
 const inPage=[edgeMap,modelEdges,distanceMap,edgeScore,search,swatch].map(f=>f.toString()).join("\n");
-const setup=(id,photo)=>`
+const setup=(id,photo,height=900)=>`
   const T=window.THREE;
   ${inPage}
   const picture=new Image();picture.src=${JSON.stringify(photo)};await picture.decode();
-  const H=900,W=Math.round(picture.naturalWidth/picture.naturalHeight*H),aspect=W/H;
+  const H=${height},W=Math.round(picture.naturalWidth/picture.naturalHeight*H),aspect=W/H;
   // The model, the scene and the renderers are built once and serve every photograph.
   const kept=window.hkMatch??={},model=kept.model??=(()=>{
     // Everything written on the textures is noted, so that a reviewer can check each sign.
@@ -263,13 +264,31 @@ const solveScript=(id,photo,job)=>`(async()=>{
   return {params:best.params,score:detail.score,precision:detail.precision,recall:detail.recall,fill:detail.fill,evals:best.evals,data:out.toDataURL("image/jpeg",.88)};
 })()`;
 
+// Corners marked on a photograph, [x, y, z, across, down]: metres of the model, then fractions of the picture. How far
+// from the mark, in % of the picture's width, the corner itself falls (the camera's own error), and the vertex of the
+// model nearest to it, if there is one within a metre.
+export function corners(T,model,camera,marks){
+  const at=marks.map(m=>new T.Vector3(...m)),near=at.map(()=>[1,null]),v=new T.Vector3(),m=new T.Matrix4(),box=new T.Box3().setFromPoints(at).expandByScalar(1),own=new T.Box3();
+  if(at.length)model.traverseVisible(o=>{
+    const p=o.isMesh&&o.geometry.attributes.position;if(!p)return;
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+    for(let k=0;k<(o.isInstancedMesh?o.count:1);k++){
+      m.copy(o.matrixWorld);if(o.isInstancedMesh){const one=new T.Matrix4();o.getMatrixAt(k,one);m.multiply(one);}
+      if(!own.copy(o.geometry.boundingBox).applyMatrix4(m).intersectsBox(box))continue;
+      for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);if(box.containsPoint(v))at.forEach((a,j)=>{const d=a.distanceTo(v);if(d<near[j][0])near[j]=[d,v.clone()];});}
+    }
+  });
+  const off=(p,[,,,x,y])=>{const q=p.clone().project(camera);return 100*Math.hypot((q.x+1)/2-x,((1-q.y)/2-y)/camera.aspect);};
+  return marks.map((mark,j)=>({camera:off(at[j],mark),model:near[j][1]&&off(near[j][1],mark)}));
+}
+
 // The usual comparison: the photograph beside the model from roughly the same side. The camera is
 // a named view of the viewer, or stands where the photograph says it was taken and looks at the
 // model. A phone's position can be a street or two wrong: when the spot is inside something, or so
 // far off that the model is a speck, the nearest view serves; when nothing says where it was, the
 // lowest view that takes in the whole. No outline is drawn: these two are not lined up.
-const roughScript=(id,photo,job)=>`(async()=>{
-  ${setup(id,photo)}
+export const roughScript=(id,photo,job)=>`(async()=>{
+  ${setup(id,photo,job.height)}
   const job=${JSON.stringify(job)},names=Object.keys(views).filter(n=>typeof views[n]?.theta==="number");
   let view=job.view,note=view?"視角 "+view:"";
   if(!view&&job.exact){
@@ -313,6 +332,8 @@ const roughScript=(id,photo,job)=>`(async()=>{
       measured[name][side+"Box"]=[x,y,w,h];
     }
   }
+  // For a blind comparison (tools/blind.mjs): the model alone, with nothing written on it.
+  if(job.plain)return {measured,corners:(${corners})(T,model,camera,job.marks??[]),data:r.domElement.toDataURL("image/jpeg",.95)};
   pen.lineWidth=5;
   for(const [name,m] of Object.entries(measured))for(const side of ["photo","model"]){
     const [x,y,w,h]=m[side+"Box"];pen.strokeStyle="#ff2fd0";pen.strokeRect(x,y,w,h);
@@ -538,7 +559,7 @@ async function main(args){
     const left=next.findings.map((f,i)=>({...f,n:i+1})).filter(f=>f.status==="open");
     console.log(`Round ${next.round} by ${next.reviews.at(-1).reviewer} is in shots/${id}/match.json. Still open: ${left.length}.`);
     for(const s of ["severe","moderate","minor"])for(const f of left.filter(f=>f.severity===s))console.log(`  #${f.n} ${s} ${f.aspect} · ${f.part} (${f.photo})\n     now: ${f.model}\n     fix: ${f.fix}`);
-    console.log("For studio/ledger.json: "+JSON.stringify({likeness:next.reviews.at(-1).likeness??null,review:Object.fromEntries(["severe","moderate","minor"].map(s=>[s,next.findings.filter(f=>f.severity===s&&f.raised===next.round).length]))}));
+    console.log("For studio/ledger.json: "+JSON.stringify({review:Object.fromEntries(["severe","moderate","minor"].map(s=>[s,next.findings.filter(f=>f.severity===s&&f.raised===next.round).length]))}));
     const bad=Object.entries(next.reviews.at(-1).verdicts).filter(([,v])=>v.verdict==="fail"||v.verdict==="unknown");
     if(bad.length)console.log("  Not pass: "+bad.map(([a,v])=>`${a} ${v.verdict}`).join(", "));
     return;
@@ -774,5 +795,5 @@ ${s.compare?`<br><code>${esc(s.compare)}</code>`:""}</figcaption></figure>`;}).j
   await writeFile(path.join(dir,"match.html"),html);
 }
 
-try{await main(process.argv.slice(2));}
+if(process.argv[1]===fileURLToPath(import.meta.url))try{await main(process.argv.slice(2));}
 catch(error){console.error(error.message);process.exitCode=1;}

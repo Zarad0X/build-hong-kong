@@ -50,7 +50,8 @@ const usage=`Usage: npm run match -- <id> [options]
   --look cams.json [--only a,b]  pictures from cameras of your own, at any time and without a round:
                    {"gate":{"photo":"03.jpg","at":[x,y,z],"to":[x,y,z],"fov":65,"roll":0}} in the
                    model's own metres, fov across the picture. "photo" (in refs/, or a path) may be left out. The same at,
-                   to, fov and roll in photos.<file>.hint put that photograph's camera there.
+                   to, fov and roll in photos.<file>.hint put that photograph's camera there. "night": true lights the
+                   model as its view "night" does.
                    "swatches":{"wall":{"photo":[left,top,width,height],"model":[…]}}, fractions of
                    each picture, measures the same material on both and says what to change
 Lining a camera up exactly, only when fine proportions or the place of a part are in doubt:
@@ -143,20 +144,22 @@ const setup=(id,photo,height=900)=>`
     if(b.max.y-street<.6||(b.max.y-b.min.y<.25&&Math.max(b.max.x-b.min.x,b.max.z-b.min.z)>6))lowly.push(o);
   });
   const scoring=on=>{scene.overrideMaterial=on?flat:null;for(const o of lowly)o.visible=!on;};
-  // The site's own lamps and shadows, aimed at what this camera sees. Always by day.
+  // The site's own lamps and shadows, aimed at what this camera sees: by night only for a photograph taken at night.
   const entry=window.HK_LANDMARKS.find(p=>p.id===${JSON.stringify(id)});
   function light(view){
-    const shot=view&&view!=="night"?views[view]:undefined,ahead=new T.Vector3();camera.getWorldDirection(ahead);
+    const shot=view?views[view]:undefined,ahead=new T.Vector3();camera.getWorldDirection(ahead);
     const d=Math.min(reach*3,Math.max(8,centre.clone().sub(camera.position).dot(ahead))),target=shot?new T.Vector3(...shot.target):camera.position.clone().addScaledVector(ahead,d);
     const span=Math.max(30,2*d*Math.tan(camera.fov*Math.PI/360)*Math.max(1,camera.aspect));
-    kept.rig.aim(entry,shot?view:undefined,{shot,target,span,frameWidth:span});
+    kept.rig.aim(entry,shot||view==="night"?view:undefined,{shot,target,span,frameWidth:span});
   }
   // As the viewer shows it: a generator may bring in water or a street only with a chosen view.
-  // By day, whatever the view; afterwards all is as before, so that the measurements stay the same.
+  // Afterwards all is as before, so that the measurements stay the same.
   function draw(r,view){
     const shown=[];model.traverse(o=>shown.push([o,o.visible]));
-    model.userData.setPreviewView?.(!view||view==="night"?"orbit":view);
+    const night=view==="night",sky=scene.background;if(night)scene.background=new T.Color(0x0e1520);
+    model.userData.setPreviewView?.(view||"orbit");
     light(view);r.render(scene,camera);
+    if(night){scene.background=sky;model.userData.setPreviewView?.("orbit");}
     for(const [o,visible] of shown)o.visible=visible;
   }
   const camera=new T.PerspectiveCamera(50,aspect,.3,6000);
@@ -293,7 +296,7 @@ export const roughScript=(id,photo,job)=>`(async()=>{
   let view=job.view,note=view?"視角 "+view:"";
   if(!view&&job.exact){
     const c=job.exact;camera.near=Math.min(4,Math.max(.1,Math.hypot(...c.at.map((v,i)=>v-c.to[i]))/200));camera.aspect=aspect;camera.position.set(...c.at);camera.lookAt(...c.to);camera.rotateZ((c.roll??0)*Math.PI/180);
-    camera.fov=2*Math.atan(Math.tan((c.fov??65)*Math.PI/360)/aspect)*180/Math.PI;camera.updateProjectionMatrix();note="指定機位";
+    camera.fov=2*Math.atan(Math.tan((c.fov??65)*Math.PI/360)/aspect)*180/Math.PI;camera.updateProjectionMatrix();note="指定機位"+(c.night?"（夜）":"");
   }else if(!view&&job.point){
     const [x,z]=job.point,eye=job.eye??1.6,y=groundAt(x,z)+eye,flat=Math.hypot(centre.x-x,centre.z-z);
     const ray=new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(centre.x-x,0,centre.z-z).normalize());
@@ -315,7 +318,7 @@ export const roughScript=(id,photo,job)=>`(async()=>{
   }
   if(view){if(!views[view])throw new Error("No detail view "+view+". There are: "+names.join(", "));place({view});}
   const eye=camera.position.y-groundAt(camera.position.x,camera.position.z);
-  const r=lookRenderer(W,H);scene.background=new T.Color(0x9fb6c4);draw(r,view);
+  const r=lookRenderer(W,H);scene.background=new T.Color(0x9fb6c4);draw(r,job.exact?.night&&!job.view?"night":view);
   const out=canvas(W*2,H+56),pen=out.getContext("2d");pen.fillStyle="#0d1a21";pen.fillRect(0,0,out.width,out.height);
   pen.drawImage(picture,0,56,W,H);pen.drawImage(r.domElement,W,56);
   pen.font="600 26px system-ui, sans-serif";pen.textBaseline="middle";pen.fillStyle="#f4f3eb";
@@ -704,7 +707,7 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
     const metres=([lng,lat])=>[(lng-place.coordinates[0])*111320*Math.cos(place.coordinates[1]*Math.PI/180),-(lat-place.coordinates[1])*110574];
     for(const photo of chosen){
       const entry=match.photos[photo.file]??={},hint=entry.hint??{},name=photo.file.slice(0,-4),started=Date.now(),data=await photoData(photo.file);
-      const job={eye:hint.eye,fov:hint.fov,pan:hint.pan,tilt:hint.tilt,view:hint.view,exact:hint.at&&{at:hint.at,to:hint.to,fov:hint.fov,roll:hint.roll},trusted:Boolean(hint.at),caption:`${name} · ${photo.taken||"日期不明"}${stale(photo.taken,match.state)?" · 舊照":""}`};
+      const job={eye:hint.eye,fov:hint.fov,pan:hint.pan,tilt:hint.tilt,view:hint.view,exact:hint.at&&{at:hint.at,to:hint.to,fov:hint.fov,roll:hint.roll,night:hint.night},trusted:Boolean(hint.at),caption:`${name} · ${photo.taken||"日期不明"}${stale(photo.taken,match.state)?" · 舊照":""}`};
       if(hint.from||hint.bearing!==undefined){
         const b=hint.bearing*Math.PI/180;
         job.point=toFrame(...(hint.from?metres(hint.from):[Math.sin(b)*hint.distance,-Math.cos(b)*hint.distance]),place.heading);

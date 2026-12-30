@@ -223,7 +223,7 @@ r.finish("street");
 
 ### `shopfront({hk, seed}, detail)`
 
-照片上看到甚麼就填甚麼。一次收集多間店，`finish` 時合成：遠景 1 次繪製，近景 4 次。要同時列出 `street`。
+照片上看到甚麼就填甚麼。一次收集多間店，`finish` 時合成：遠景 1 次繪製，近景 4 次，有自己畫的牌面時 5 次。要同時列出 `street`。
 
 ```js
 const shop = HK_PROPS.shopfront({ hk, seed: "x" }, detail);
@@ -236,6 +236,9 @@ shop.finish(group);
 - 必填：`width`、`head`（行人路到楣底）、`bays`（由街上看，左至右：`glass`、`door`、`open`、`wall`、`shutter`，可寫 `[種類, 米]`）、`sells`（`clothes`、`bags`、`shoes`、`cosmetics`、`medicine`、`drinks`、`books`、`phones`、`jewels`、`food`；`nothing` 是空房間）。
 - 門面：`floor`（室內高出多少，會自動做梯級；`steps:"none"` 由地標自己做）、`setback`、`sill`、`transom`、`grid`（每格玻璃再分幾塊）、`frame`、`frameWidth`（0 是無框）、`lit`（豎框有燈帶）、`base`（腳座和梯級的顏色）、`reveal`、`fascia`。
 - 店內：`tones`（貨物的顏色）、`fittings`（貨架和衣架的顏色）、`stock`（多滿）、`window`（玻璃後面：`figures`、`cases`、`blocks`、`table`、`nothing`）、`header`、`cards`（貨架頂帶和價牌的顏色）、`lamps`、`light`、`flooring`、`wall`、`back`、`depth`、`ceiling`；`stands:false` 留空中間的地面給自己做的東西。飾櫃用 `depth:.62`。
+- `own`：只有這間店才有的東西，每件寫種類、位置和大小，例如 `own: [{ what: "panel", on: "glass", at: [.4, 1.6], size: [.3, .4], colour: "#ef8b2c" }]`。`what` 是 `panel`（告示、燈箱、燈帶、橫幅；`lit` 發光，`paint(ctx, w, h)` 自己畫）、`box`（櫃枱、台）、`shelves`、`rail`；`on` 是 `glass`、`back`、`left`、`right`、`floor`。`at` 是［離正中向右，離地］，側牆是［玻璃後多深，離地］，`floor` 是［離正中向右，玻璃後多深］，高度用 `foot`。
+- 預設的貨物、頂帶和價牌都是淡色；搶眼的顏色要在 `tones`、`header`、`cards`、`own` 給。
+- 適合有玻璃、貨架整齊的店。貨堆到天花、掛滿小包、一缸缸藥材的開放式藥房，零件只排得出架和盒，這些貨仍由地標自己做。
 - 看不出的才用預設：進深、天花高度、框寬、貨有多滿。數值不可能（例如梯級放不進 `setback`）會報錯。
 
 ### `railing({hk, seed}, detail)`
@@ -244,16 +247,16 @@ shop.finish(group);
 
 ```js
 const rail = HK_PROPS.railing({ hk }, detail);
-rail({ path: [[0, 0, 0], [1.2, 0, 0], [3.9, 1.5, 0], [6, 1.5, 0]], risers: [0, 9, 0], height: 1.1, infill: "bars", posts: 1.5 });
+rail({ path: [[0, 0, 0], [1.2, 0, 0], [3.9, 1.5, 0], [6, 1.5, 0]], risers: [0, 9, 0], height: 1.1, infill: "bars", posts: 1.5, fixings: "plates" });
 rail.finish(group);
 ```
 
 - `path` 是地面上的線。`risers` 是每一段有多少級（平路填 0）：樓梯那段由第一級前一個踏面起，到最高一級的邊；柱自動站在踏面正中。不填就是斜路。
-- 必填：`height`（地面到扶手頂；樓梯量到級邊連線）、`infill`（`bars`、`glass`、`mesh`、`solid`、`none`）、`posts`（柱距；`0` 是插在地槽裏的玻璃）。
-- 樣子：`post`、`postShape`、`top`、`topShape`（`round`、`square`、`flat`、`none`）、`rails`（中間橫杆的高度）、`rail`、`bars`（直條間距）、`bar`、`gap`、`cells`（網眼）、`pane`、`panel`（實板顏色）、`handrail`（另一條較低扶手的高度）、`handrailSide`、`colour`、`topColour`、`finish`（`paint`、`steel`）。
+- 必填：`height`（地面到扶手頂；樓梯量到級邊連線）、`infill`（`bars`、`glass`、`mesh`、`solid`、`none`）、`posts`（柱距；`0` 是沒有柱的玻璃或實板）、`fixings`（照片上看到的固定件：`"none"`、`"plates"` 柱腳板、`"clamps"` 夾着玻璃的夾，可寫成一列；沒有柱時是 `"channel"` 地槽或 `"none"`）。有柱的玻璃、網和實板還要 `gap`（板底離地，貼地填 0）；板的上邊一定伸進扶手。
+- 樣子：`post`、`postShape`、`top`、`topShape`（`round`、`square`、`flat`、`none`）、`rails`（中間橫杆的高度）、`rail`、`bars`（直條間距）、`bar`、`cells`（網眼）、`pane`、`panel`（實板顏色）、`handrail`（另一條較低扶手的高度）、`handrailSide`、`colour`、`topColour`、`finish` 和 `topFinish`（`paint`、`steel`，或地標自己的材質，每種材質多 1 次繪製）。橫杆和直條顏色不同，就在同一條線上叫兩次。
 - `ends`：`post`、`down`（圓管彎下來落地）、`wall`（接牆，不落柱），兩端不同寫成一對；`closed` 是首尾相接。
 
-石瓶欄杆和花款鐵欄（圓環、尖矛）每處不同，仍由地標自己做；路邊的行人護欄用 `roadside`。
+適合直線組成的欄杆。石瓶欄杆和花款鐵欄（圓環、尖矛）每處不同，仍由地標自己做；路邊的行人護欄用 `roadside`。
 
 ### `lettering({hk, seed}, detail)`
 
@@ -266,9 +269,9 @@ letters.finish(group);
 ```
 
 - 必填 `text`、`font`、`height`、`colour`。`at` 是字的正中、貼着的那個面上；`height`、`width` 是筆畫本身的高和闊，照片上量到多少就寫多少。`width` 和字體本身的闊度相差太遠會報錯，即是字體或字距不對。
-- `depth` 是字的厚度（0 是漆上去的平面字），`off` 是離牆多少，自動加釘。`light`：`"face"` 字面發光、`"halo"` 光打在牆上、`"both"`。`finish: "steel"` 是反映街道的金屬。另有 `spacing`、`italic`、`vertical`（直排）、`turn`。
+- `depth` 是字的厚度（0 是漆上去的平面字），`off` 是離牆多少，自動加釘。`light`：`"face"` 字面發光、`"halo"` 光打在牆上、`"both"`。`finish` 是字面，`sideFinish` 是字邊：`"paint"`、`"steel"`（反映街道的金屬）或地標自己的材質，貼圖橫跨整行字。`shade`（0–1）是牆上的影有多深；發光的字不會自己有影，字邊跟着亮，除非給了 `side`。`round` 把筆畫磨圓加粗。另有 `spacing`、`italic`、`vertical`（直排）、`turn`。
 - `board: { width, height, depth, colour, lit, both }` 是字後面的招牌板或燈箱；`both` 兩面都有字，兩面都讀得通。
-- 商標圖形不是字，照照片另外做。
+- 適合字體認得出的字。商標圖形、手寫字和特製字形不是字體，照照片另外做。
 
 ### `cladding({hk, across, roofs, seed})`
 

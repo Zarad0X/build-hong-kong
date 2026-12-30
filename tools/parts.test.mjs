@@ -120,10 +120,12 @@ test("railings stand on the floor, close at their ends and stay light",async()=>
 
 // ---- lettering
 const LINE={text:"STAR HOUSE",font:"Georgia,serif",height:.5,colour:"#efece2",depth:.08};
-const LINES=[LINE,{...LINE,off:.05,light:"halo"},{...LINE,finish:"steel",off:.03,side:"#4d4741"},{...LINE,text:"大藥房",vertical:true,height:1.8,light:"face",board:{width:.8,height:2.2,depth:.2,colour:"#b3242c",both:true}},{...LINE,depth:0,board:{width:8,height:.8,colour:"#1f5fae",lit:true}}];
+const LINES=[LINE,{...LINE,off:.05,light:"halo",round:.04},{...LINE,finish:"steel",off:.03,side:"#4d4741"},{...LINE,text:"大藥房",vertical:true,height:1.8,light:"face",board:{width:.8,height:2.2,depth:.2,colour:"#b3242c",both:true}},{...LINE,depth:0,board:{width:8,height:.8,colour:"#1f5fae",lit:true}}];
 test("lettering refuses what no sign says",async()=>{
-  const {plan}=(await context(["lettering"])).HK_PROPS.lettering,bad=[[{text:""},/letter for letter/],[{font:null},/typeface nearest/],[{height:null},/that of the ink/],[{height:30},/height is 0.015 to 20/],[{colour:null},/face of the letters/],[{depth:-1},/depth is/],[{depth:0,off:.1},/stand off from the wall/],[{depth:.01,light:"halo"},/light behind the letters/],[{light:"neon"},/light is/],[{board:{width:1,height:1,colour:"#ffffff"}},/board.width is/],[{board:{width:9,height:.2,colour:"#ffffff"}},/board.height is/],[{size:2},/no option "size"/],[{vertical:1},/true or false/]];
+  const {plan}=(await context(["lettering"])).HK_PROPS.lettering,bad=[[{text:""},/letter for letter/],[{font:null},/typeface nearest/],[{height:null},/that of the ink/],[{height:30},/height is 0.015 to 20/],[{colour:null},/face of the letters/],[{depth:-1},/depth is/],[{depth:0,off:.1},/stand off from the wall/],[{depth:.01,light:"halo"},/light behind the letters/],[{light:"neon"},/light is/],[{board:{width:1,height:1,colour:"#ffffff"}},/board.width is/],[{board:{width:9,height:.2,colour:"#ffffff"}},/board.height is/],[{size:2},/no option "size"/],[{round:.5},/round is 0 to 0.15/],[{shade:2},/shade is/],[{vertical:1},/true or false/]];
   for(const [o,why] of bad)assert.throws(()=>plan({...LINE,...o}),why,JSON.stringify(o));
+  // Rounder strokes are part of the ink: the height asked for stays, the letters grow in the box.
+  const thin=plan(LINE),thick=plan({...LINE,round:.1});assert(thick.lay.swell>0&&thin.lay.swell===0&&thick.height===thin.height&&thick.lay.box[0]<thin.lay.box[0]);
 });
 
 test("letters are cut the right way round, sound and light",async()=>{

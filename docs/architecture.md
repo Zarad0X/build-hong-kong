@@ -241,7 +241,7 @@ MapLibre GL JS 4.7.1 和 Three.js 0.160.1 隨專案提供，授權文件見 `src
 | `npm run plan -- <id> [--done]` | 檢查特徵表：尺寸、出處、有日期的照片、這裏獨有的特徵；`--done` 連結果一起查 |
 | `npm run match -- <id>` | 地標和實景照片並排，見[獨立複核](../studio/QUALITY.md#獨立複核) |
 | `npm run street -- <views.json>` | 街區和實景照片並排；`--open` 在本機走進去看，`--look` 換角度 |
-| `npm run ledger` | 每件工作用了多少時間和 token、錯在哪裏 |
+| `npm run ledger` | 每件工作的時間、token、分數和錯誤數目 |
 | `npm run studio -- notes [id]` | 檢查工作筆記 |
 | `npm test` | 檢查登記資料、每個地標按層能否建出模型、遠景層有沒有多餘腳本、倉庫裏有沒有截圖或過大的檔案，以及工具本身 |
 | `npm run build` | 打包成 `site/` |

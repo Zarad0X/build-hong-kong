@@ -91,7 +91,7 @@ window.TheMiraClose=k=>{
     for(const [x,y,q,m] of [[.42,.38,.10,"#c98a4a"],[.56,.55,.12,"#8f3f2a"],[.45,.78,.08,"#7f8f45"]]){c.fillStyle="#e9e5dc";c.beginPath();c.ellipse(w*x,h*y,w*q*.62,h*q*1.15,0,0,7);c.fill();c.fillStyle=m;for(let i=0;i<14;i++){const a=r()*6.28,l=r()*.7;c.globalAlpha=.75;c.beginPath();c.ellipse(w*(x+q*.42*l*Math.cos(a)),h*(y+q*.8*l*Math.sin(a)),w*q*.13,h*q*.2,a,0,7);c.fill();}c.globalAlpha=1;}},{emissive:"#ffffff",emissiveIntensity:.15});
   // black tenant panel, a louvre over a dark door, a round sign seen from the side
   k0(M.black,13.95,15.2,0,3.36,-1.3,G+.04);for(let i=0;i<9;i++)KR.pane(shops,P.white,ku(14.75),ku(14.75)+.18+.12*((i*5)%3),2.85-i*.27,2.89-i*.27,G+.05);
-  k0(P.dark,15.2,17.1,0,2.3,-2.2,-1.6);KR.pane(shops,M.grille,ku(17.1),ku(15.2),2.3,3.36,G);k0(M.black,15.2,15.35,0,2.3,-2,G);
+  k0(P.dark,15.2,17.1,0,2.3,-2.2,-1.6);k0(P.red,17.13,17.2,0,3.3,-2.3,-1.25);KR.pane(shops,M.grille,ku(17.1),ku(15.2),2.3,3.36,G);k0(M.black,15.2,15.35,0,2.3,-2,G);
   // the red shop
   k0(P.red,17.1,20.3,0,3.36,-1.3,G);for(let i=0;i<24;i++){const t=ku(20.1)+(i%8)*.37+(Math.floor(i/8)%2)*.18,y=1.1+Math.floor(i/8)*.62;lump(shops,P.rose,KR,t,G,[[y-.09,.02,.004],[y,.09,.012],[y+.08,.05,.006]],7);}
   k0(P.red,20.3,20.75,0,3.36,-1.3,G);k0(P.red,22.95,23.3,0,3.36,-1.3,G);k0(P.red,20.75,22.95,2.45,3.36,-1.3,G+.02);room(KR,ku(22.95),ku(20.75),2.45,G-.15,4.5,{wall:P.white,floor:P.floor});glazed(KR,ku(22.95),ku(20.75),.06,2.43,G-.12,[ku(21.8)]);handle(KR,ku(21.7),.8,1.6,G-.12);

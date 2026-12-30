@@ -200,7 +200,7 @@ window.buildTheMira=detail=>{
     K.bar(hall,M.steel,30.9,31.15,0,5.95,-3,-2.75);K.bar(hall,M.steel,23.95,24.15,0,5.95,-3,-2.75);K.bar(hall,M.steel,24,31.1,3.4,3.55,-3,-2.3);
     if(far)face(hall,M.stone,[K.at(b,.02,-.95),K.at(a,.02,-.95),K.at(a,.02,-2.9),K.at(b,.02,-2.9)]);}
   // a dark lining behind the fronts, so that no joint between them shows the street beyond
-  if(!far){W.pane(shops,M.dark,.3,W.L,2.6,10.4,-.42);W.pane(shops,M.dark,.3,W.L,0,3,-9);K.pane(shops,M.dark,.3,23.62,3.3,9.4,-.45);K.pane(shops,M.dark,31.5,K.L,3.3,14,-.45);K.pane(shops,M.dark,8,23.62,0,3.4,-7);K.pane(shops,M.dark,32,K.L,0,3.4,-8);K.pane(shops,M.shade,5.9,6.6,0,7.2,-.6);}
+  if(!far){W.pane(shops,M.dark,.3,W.L-.3,2.6,10.4,-.42);W.pane(shops,M.dark,.3,W.L-3.5,0,3,-9);front.bar(podium,M.plain,W.L+D-.12,W.L+D-.01,2.4,10,-1,-.02);K.pane(shops,M.dark,.3,23.62,3.3,9.4,-.45);K.pane(shops,M.dark,31.5,K.L-.3,3.3,14,-.45);K.pane(shops,M.dark,8,23.62,0,3.4,-7);K.pane(shops,M.dark,32,K.L-4,0,3.4,-8);K.pane(shops,M.shade,5.9,6.6,0,7.2,-.6);}
   // the closed parts of the ground floor
   if(far){K.pane(shops,M.black,31.5,UE,0,3.36,-.95);K.pane(shops,M.stone,6.5,23.6,0,3.36,-.95);}
   // sides towards The ONE and Champagne Court: both stand against their neighbours, no photograph

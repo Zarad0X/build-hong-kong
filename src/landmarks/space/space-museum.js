@@ -74,12 +74,12 @@ window.buildHongKongSpaceMuseum=detail=>{
     float run=g.x*4.07,low=1.-smoothstep(1.,11.,g.y);
     float streak=.3*sWave(vec2(run*3.1,g.y*.22))+.35*sWave(vec2(run*8.3,g.y*.35+3.))+.35*sWave(vec2(run*21.,g.y*.6+7.));
     float dirt=smoothstep(.42,.85,streak)*(.35+.65*low)*(.45+.55*smoothstep(.3,.7,sWave(vec2(run*.13,g.y*.31+2.)))),patch_=smoothstep(.5,.85,sWave(vec2(run*.10,g.y*.55))*.65+sWave(vec2(run*.31,g.y*1.3+4.))*.35);${far?"":"if(hkPos.x<6.&&hkPos.z>-4.85&&hkPos.z<18.&&hkPos.y<8.25){dirt=0.;patch_=0.;}float under=(1.-smoothstep(-1.,4.,hkPos.x))*(1.-smoothstep(-5.2,-4.8,hkPos.z))*(1.-smoothstep(6.5,8.5,hkPos.y));dirt*=1.-.6*under;patch_*=1.-.8*under;outgoingLight=mix(outgoingLight,diffuseColor.rgb*(.08+.25*sDay),.85*under);"}
-    vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.45)*mix(vec3(1.),vec3(.80,.81,.81),patch_*.6)*(1.-.30*strip*smoothstep(.02,.09,p)-.10*max(edge,round_)*smoothstep(.02,.06,p));
+    vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.45)*mix(vec3(1.),vec3(.80,.81,.81),patch_*(.5+.45*low))*(1.-.30*strip*smoothstep(.02,.09,p)-.10*max(edge,round_)*smoothstep(.02,.06,p));
     vec3 dn=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),eye=sAtlas?sEye:cameraPosition,see=normalize((hkLocal*vec4(hkWorld-eye,0.)).xyz);
     vec3 r=reflect(see,normalize(dn+.05*near_*vec3(one-.5,sHash(id+7.)-.5,sHash(id+3.)-.5)));float facing=abs(dot(dn,see)),gloss=(.035+.42*pow(1.-facing,4.)*(1.-.6*max(dn.y,0.)))*(1.-joint)*(1.-.5*dirt);
     vec3 above=mix(vec3(.38,.39,.40),vec3(.80,.82,.84),smoothstep(-.1,.6,r.y))*sDay;
     float g_=dot(outgoingLight,vec3(.3,.59,.11));outgoingLight=mix(outgoingLight,vec3(g_),.6)*mix(vec3(1.02,1.,.965),vec3(1.),smoothstep(.12,.45,g_));outgoingLight=mix(mix(outgoingLight*tone,above,gloss),outgoingLight*vec3(.24,.23,.22),joint*.95);
-    // The floodlights in the trough, one every 1.1 m.
+    // The floodlights in the trough.
     float lamp=.72+.28*cos(run*5.7),up=hkPos.y-.3;outgoingLight+=vec3(1.,.62,.24)*(1.-smoothstep(.25,.75,sDay))*(1.25*exp(-max(up,0.)*.85)*mix(lamp,1.,smoothstep(.5,2.5,up))+.10*exp(-max(up,0.)*.22))*mix(1.,.35,joint);
     vec3 in_=(hkLocal*vec4(eye,1.)).xyz;bool sIn=in_.x>-21.4&&in_.x<6.&&in_.z>-4.9&&in_.z<18.3&&in_.y<8.3;
     ${HALL_LIGHT.replace("+diffuseColor.rgb","+(1.-.7*joint)*diffuseColor.rgb").replace("hkPos.y<9.15","hkPos.y<(sIn?12.:9.15)")+(HALL_LIGHT&&window.SpaceMuseumHall.shell)}
@@ -285,7 +285,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     const a=NAME.a,b=NAME.b,l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],n=[-t[1]*-1,-t[0]],P=(s,y,o=0)=>[a[0]+t[0]*s-Math.abs(t[1])*o,y,a[1]+t[1]*s-Math.abs(t[0])*o],angle=Math.atan2(-Math.abs(t[1]),-Math.abs(t[0]));
     word(signs,"香港太空館",2.95,.5,P(2.72,2.74),angle,"bold");word(signs,"HONG KONG SPACE MUSEUM",3.4,.235,P(2.72,2.29),angle,"bold");
     const c=Math.atan2(.034,-1);word(signs,"梳士巴利道十號",1.43,.185,[-1.57,.93,-28.70],c,"bold",far?1:4,"#26221f");word(signs,"10 Salisbury Road",1.43,.17,[-1.57,.68,-28.70],c,"bold",far?1:4,"#26221f");
-    M.lampbox=std("#75736d",.6);for(let i=0;i<5;i++){const q=P(.7+i*1.25,3.25,-.25);box(signs,M.lampbox,q[0]-.11,q[0]+.11,3.25,3.5,q[2]-.09,q[2]+.09);}
+    M.lampbox=std("#cfc3a4",.9);for(let i=0;i<5;i++){const q=P(.7+i*1.25,3.25,-.25);box(signs,M.lampbox,q[0]-.11,q[0]+.11,3.25,3.5,q[2]-.09,q[2]+.09);}
   }
 
   const CRAB=[24.75,34.45];

@@ -56,11 +56,11 @@ make(kit){
     // The name of the house on the parapet, written from right to left.
     T.sign(57.1,67.1,31.75,33.55,{w:.1,deep:.3,ground:"d9b3a0",edge:"c4917c",lines:[["廈大檳香",.5,.42,.5,"#a8433a",{kai:true,gap:.2}],["CHAMPAGNE COURT",.5,.84,.14,"#a8433a",LATIN]]});
     // East side, along Carnarvon Road (2020-12-29, 2022-04-09).
-    const el=E.L;floors(E,0,el,{piers:[[0,.6],[13,13.6],[27.4,28],[el-.7,el]],ac:.85});E.plane(0,el,7.5,10.3,0,plaster(PINK,{dirt:1}));
+    const el=E.L;floors(E,0,el,{piers:[[0,.6],[13,13.6],[27.4,28],[el-.7,el]],ac:.85});E.plane(0,el,7.5,9.9,0,plaster(PINK,{dirt:1}));
     for(let u=1.5;u<el-2;u+=3.1){if(rand()<.7)E.window(u,u+1.7,8.2,9.7,{w:.05,deep:.03,panes:3,frame:"cfcabd"});if(rand()<.6)E.ac(u+2.4,8.3,{type:"split"});}
 
     // Podium, north: cream upstand with three great boards and a blank black one, then the awnings of the inn at the corner.
-    P.plane(50.8,77,4.25,7.5,0,plaster(STAIN,{dirt:1.2}));P.plane(77,93.5,4.6,7.5,0,plaster(PINK,{dirt:1}));P.box(50.8,77,7.3,7.62,-.3,.18,plaster(CREAM,{skip:"b",dirt:1}));P.box(50.8,71,4.15,4.42,0,.55,plaster(CREAM,{skip:"b",dirt:1}));
+    P.plane(50.8,77,4.25,7.5,.03,plaster(STAIN,{dirt:1.2}));P.plane(77,93.5,4.6,7.5,0,plaster(PINK,{dirt:1}));P.box(50.8,77,7.3,7.62,-.3,.18,plaster(CREAM,{skip:"b",dirt:1}));P.box(50.8,71,4.15,4.42,0,.55,plaster(CREAM,{skip:"b",dirt:1}));
     board(P,50.6,56.2,4.95,7.55,ad("#6c6964","#cfccc5","ring"),{w:.05,deep:.2});board(P,57,64.8,5.05,7.9,ad("#7d7780","#b3adb0","ring"),{w:.05,deep:.25});board(P,65.6,70.3,5.05,7.65,ad("#6d5a45","#b9a58a","bars"),{w:.05,deep:.2});
     P.sign(71,76.3,4.9,7.3,{w:.05,deep:.2,ground:"1c1d1f",edge:"2b2c2e",lines:[]});board(P,76.6,82.2,4.2,7.0,ad("#0f8a4c","#7fcf6a","wave"),{w:.05,deep:.25,edge:"d0d0ca"});
     for(const u of [53.4,60,63,68,79.5]){P.pipe([[u,7.6,.1],[u,7.85,.9]],.025,metal("4a4a48"));P.box(u-.16,u+.16,7.72,7.9,.85,1.1,metal("3b3c3d",{skip:""}));}
@@ -73,7 +73,7 @@ make(kit){
     // Entrance of block B: two steps, a board under the ceiling, stalls on both sides.
     ground.push(P.hole(58.8,63.4,0,4.15,.25));
     {const I=on(63.4,-10.6,58.8,-10.6);I.plane(58.8,63.4,0,4.15,0,{colour:"6b6256",kind:"room",light:.8,dirt:.5});I.box(58.9,60.7,0,2.7,0,.05,{colour:"6d6f6f",kind:"shutter",skip:"b"});P.slope(58.8,63.4,4.12,0,4.12,-3.4,{colour:"4a4640",kind:"plaster"});
-      for(const [a,b] of [[-3.4,58.8],[-3.4,63.4]])P.box(b-.02,b+.02,0,4.15,a,0,plaster("8d8478",{skip:"b"}));flat([K(58.8,-7.2),K(63.4,-7.2),K(63.4,-10.6),K(58.8,-10.6)],.17,{colour:"9a968c",kind:"tile",dirt:.4});P.box(58.8,63.4,0,.17,-.3,.02,{colour:"8f8b82",kind:"stone",skip:"b"});
+      for(const [a,b] of [[-3.4,58.8],[-3.4,63.34]])P.box(b-.02,b+.02,0,4.15,a,0,plaster("8d8478",{skip:"b"}));flat([K(58.8,-7.2),K(63.4,-7.2),K(63.4,-10.6),K(58.8,-10.6)],.17,{colour:"9a968c",kind:"tile",dirt:.4});P.box(58.8,63.4,0,.17,-.3,.02,{colour:"8f8b82",kind:"stone",skip:"b"});
       for(const u of [59.6,61,62.4])P.box(u-.5,u+.5,3.98,4.05,-1.9,-1.75,{colour:"f1efe2",kind:"lamp",skip:"u"});
       // What the stall by the door sells, in crates and on racks (2022-03-30, 2022-08-31).
       for(const [a,b,v0,v1,c] of [[59,60.4,.17,.75,"9f2f2c"],[60.5,61.2,.17,.6,"8c2a2a"],[59,60.2,.75,1.35,"c8b48c"],[62.6,63.2,.17,1.5,"5b5e60"]])P.box(a,b,v0,v1,-1.3,-.55,{colour:c,kind:v0>.5?"goods":"paint",skip:"b",dirt:.5});
@@ -128,7 +128,7 @@ make(kit){
     {const v0=3.3,v1=13.1,mesh={colour:"d8d0c2",kind:"panel",dirt:.1};W.box(-3.2,10.9,v0,v1,-.3,.55,{...mesh,skip:"bl"});const [x,z]=K(-3.2,10.42);pipe([[x,v0,z],[x,v1,z]],1.45,{...mesh,sides:28,cap:true});
       // Small leaning scales in rows, so that the skin shimmers from across the road.
       for(let k=0;k<26;k++)for(let i=0;i<38;i++){const u=-3.1+i*.37+(k%2)*.18,v=v0+.2+k*.37;W.F.slab([[W.t(u),v+.05],[W.t(u+.2),v],[W.t(u+.2),v+.2],[W.t(u),v+.25]],.55,.575,{colour:k%2?"c4baa8":"e8e2d6",kind:"metal",small:true,dirt:.1});}
-      W.box(-3.4,10.9,v0-.3,v0,-.3,.6,metal("b5a98c",{skip:"b"}));W.sign(-2.7,-.6,5.1,5.8,{w:.61,deep:.05,ground:"d9d4c4",lines:[["FURLA",.5,.52,.6,"#6d6248",{latin:true,weight:700}]]});
+      W.box(-3.4,10.9,v0-.3,v0,-.3,.6,metal("b5a98c",{skip:"b"}));W.sign(-3,-.4,5,5.95,{w:.61,deep:.05,ground:"d9d4c4",lines:[["FURLA",.5,.52,.72,"#6d6248",{latin:true,weight:700}]]});
       W.wall(-4.5,10.9,0,v0-.3,[W.shop(-3.8,-.4,{top:2.7,type:"glass",frame:"4a4a4a",panes:2,room:"e8dcc4",sells:"beauty",goods:.8}),W.shop(-.2,3.4,{top:2.7,type:"glass",frame:"4a4a4a",panes:2,room:"e8dcc4",sells:"beauty",goods:.8}),W.shop(3.6,6.4,{top:2.7,type:"glass",frame:"4a4a4a",panes:2,room:"e8dcc4",sells:"beauty",goods:.6})],{colour:"b9ab90",kind:"stone",dirt:.15});
       board(W,6.8,9.8,.5,2.7,ad("#8a5a3a","#2a7f86","bars"),{w:.03,deep:.05,edge:"d0cabb",glow:.3});
       // Above it the dark band with the name of the place in pink light, and the glass corner of the wing.
@@ -137,18 +137,18 @@ make(kit){
     const column=(a,b,v1)=>{M.box(a,b,0,v1,-.5,.35,{colour:BEIGE,kind:"metal",skip:"b",dirt:.15});for(let u=a+.1,i=0;u<b;u+=.24,i++)if(i%5<3)M.box(u,u+.1,.2,v1,.35,.47,metal(RIB,{skip:"b",dirt:.1}));for(const v of [3.6,7.2,10.8])if(v<v1)M.plane(a,b,v,v+.03,.355,{colour:"6f665d"});};
     column(10.95,14.3,13.1);column(27.5,29.4,top);
     // The way in: steps, white frames, the glass front with three floors behind it, two ribbed bands whose edges swing.
-    {const a=14.3,b=27.5;for(let i=0;i<5;i++){M.box(a,b,i*.17,(i+1)*.17,-.6,1.35-i*.32,{colour:"8d8983",kind:"stone",skip:"b",dirt:.3});}
-      const r=M.shop(a+.2,b-.2,{top:3.7,type:"glass",frame:"3a3835",panes:8,room:"cdb48f",sells:"wear",goods:.35,inside:5,lit:1.05,floor:"b7b0a4",sill:.85});M.wall(a,b,0,3.75,[r],{colour:"55504a",kind:"metal",w:-.25});
-      for(const [p,q] of [[14.9,19.4],[23,27.4]]){const o=panel("eceae4",{skip:"b"});M.box(p,p+.28,.85,3.15,-.2,.55,o);M.box(q-.28,q,.85,3.15,-.2,.55,o);M.box(p,q,2.87,3.15,-.2,.55,o);}
+    {const a=14.3,b=27.5;for(let i=0;i<4;i++){M.box(a,b,i*.15,(i+1)*.15,-.6,1.35-i*.34,{colour:"8d8983",kind:"stone",skip:"b",dirt:.3});}
+      const r=M.shop(a+.2,b-.2,{top:3.7,type:"glass",frame:"3a3835",panes:9,room:"4d3f33",sells:"room",goods:.2,inside:5,lit:.75,floor:"8f877b",sill:.6});M.wall(a,b,0,3.75,[r],{colour:"55504a",kind:"metal",w:-.25});
+      for(const [p,q] of [[15.5,19.7],[23.1,27.1]]){const o=panel("eceae4",{skip:"b"});M.box(p,p+.17,.6,2.85,-.2,.45,o);M.box(q-.17,q,.6,2.85,-.2,.45,o);M.box(p+.17,q-.17,2.68,2.85,-.2,.45,o);}
       for(const [v0,v1] of [[5.35,8.3],[9.5,13.2]]){pane(M,a,b,v0,v1,"565048",-.45,.3);for(let u=a;u<=b;u+=1.78)M.box(u-.03,u+.03,v0,v1,-.45,-.36,metal("8c8f8d",{skip:"b",small:true}));M.plane(a,b,(v0+v1)/2-.03,(v0+v1)/2+.03,-.44,metal("5d6466"));}
       // Lower band: ribs on the west, a white field with the name on the east; the upper one the other way about.
       const low=u=>4.25+1.05*(1-ease(u,19.4,22.6)),up=u=>8.35+1.15*(1-ease(u,16.6,20.2));
-      M.box(a,b,3.7,5.35,-.45,.32,panel(WHITE,{skip:"b"}));for(let u=a;u<22.6;u+=.3){const y=Math.min(5.3,low(u+.15));if(y>4.05){M.plane(u,u+.3,4,y,.325,metal("8e8378"));M.box(u+.07,u+.22,4,y,.33,.47,metal("d8d1c5",{skip:"b",dirt:.1}));}}
+      M.box(a,b,3.76,5.35,-.45,.32,panel(WHITE,{skip:"b"}));for(let u=a;u<22.6;u+=.3){const y=Math.min(5.3,low(u+.15));if(y>4.05){M.plane(u,u+.3,4,y,.325,metal("8e8378"));M.box(u+.07,u+.22,4,y,.33,.47,metal("d8d1c5",{skip:"b",dirt:.1}));}}
       M.box(a,b,8.3,9.5,-.45,.32,panel(WHITE,{skip:"b"}));for(let u=16.6;u<b-.1;u+=.3){const y=up(u+.15);if(9.45-y>.08){M.plane(u,Math.min(b,u+.3),y,9.45,.325,metal("8e8378"));M.box(u+.07,u+.22,y,9.45,.33,.46,metal("d8d1c5",{skip:"b",dirt:.1}));}}
       M.sign(23.1,26.7,3.95,5.15,{w:.33,deep:.06,ground:null,lines:[["miraplace1",.5,.32,.42,"#3a3835",{latin:true,weight:400}],["美麗華廣場一期",.5,.74,.3,"#3a3835"]]});
       // The slatted beam over it, its underside curved like a wave.
       const under=u=>12.75+.55*Math.cos((u-11.2)/17.4*PI*1.6);for(let u=11.1;u<28.7;u+=.3){M.box(u,u+.19,under(u),top+.5,-.2,1.05,metal("b8ac9f",{skip:"b",dirt:.1}));M.box(u+.19,u+.3,under(u)+.05,top+.45,-.2,.93,metal("6f655b",{skip:"blr"}));}
-      M.box(17.6,22.8,0,.7,1.45,1.8,{colour:"4a4744",kind:"stone",skip:""});M.sign(17.8,22.6,.7,1.75,{w:1.7,deep:.12,ground:null,px:110,lines:[["miraplace",.5,.45,.95,"#f1efe9",{latin:true,weight:500}]]});}
+      M.box(19.8,23.8,0,.56,1.4,1.75,{colour:"4a4744",kind:"stone",skip:""});M.box(20.2,23.8,.56,.66,1.5,1.66,metal("8d8f90",{skip:"b"}));M.sign(20.4,23.6,.62,1.36,{w:1.64,deep:.1,ground:null,px:140,lines:[["miraplace",.5,.45,.95,"#f3dfe2",{latin:true,weight:500}]]});}
     // East of the bridge: a brown wall behind stepped cream fins, a ribbed canopy over the shops.
     M.plane(29.4,57.6,5.9,top,-.35,metal("3d342e"));M.plane(62,94.1,5.9,top,-.35,metal("8f8378"));
     for(let u=29.6,i=0;u<42;u+=.36,i++){const y=6+((i*.34)%7.6);M.box(u,u+.13,y,top,-.35,.0,metal("6a5a4d",{skip:"b"}));M.box(u+.01,u+.12,6,y,-.35,.1,metal("cdc1b1",{skip:"b"}));}pane(M,37.4,41.8,10.4,13.6,"5b6a62",.03,.2);for(const [a,b,v0,v1] of [[37.2,42,13.6,13.8],[37.2,42,10.2,10.4],[37.2,37.4,10.2,13.8],[39.5,39.6,10.4,13.6]])M.box(a,b,v0,v1,-.1,.14,metal("6a5a4d",{skip:"b"}));
@@ -175,18 +175,18 @@ make(kit){
     M.box(77,87,8.1,9.2,-.35,.05,{colour:"7d756c",kind:"slats",skip:"b"});pane(M,76,86.8,6.3,7.9,"a98f8c",-.2);M.sign(78.9,82.1,6.8,7.6,{w:-.15,deep:.05,ground:null,glow:.4,lines:[["6IXTY8IGHT",.5,.5,.8,"#f1efe9",{latin:true,weight:500}]]});pane(M,83,93.6,10.2,13.6,"5d7886",-.1);for(let u=83;u<93.7;u+=2.1)M.box(u-.04,u+.04,10.2,13.6,-.1,.02,metal("b9b6ae",{skip:"b"}));
 
     // ---- The bridge to Mira Place 2: white panels, a band of glass with the name on it, lamps on the edge (2022-04-09). ----
-    {const a=29.3,b=34.2,v0=9.7,v1=15.1,wA=on(a,9,a,-6.8,false),wB=on(b,-6.8,b,9,false);for(const [G,k] of [[wA,0],[wB,1]]){const L=G.L,o=panel("e3e4e2",{skip:"b"});G.F.box(0,L,v0,11.4,-.2,0,o);G.F.box(0,L,13.3,v1,-.2,0,o);G.F.box(0,.9,11.3,13.3,-.2,0,o);G.F.box(L-1.4,L,11.3,13.3,-.2,0,o);G.F.plane(.9,L-1.4,11.3,13.3,-.1,{kind:"glass",colour:"55666a",dirt:.2,uv:[[0,0],[L,0],[L,2],[0,2]]});for(let u=.9;u<L;u+=2.2)G.F.plane(u-.012,u+.012,v0,v1,.003,{colour:"9da09f"});for(const u of [3,5.6,8.2,10.8])G.F.box(u-.05,u+.05,11.3,13.3,-.12,-.02,metal("d6d7d4",{skip:"b"}));
+    {const a=29.3,b=34.2,v0=9.7,v1=15.1,wA=on(a,9,a,-6.8,false),wB=on(b,-6.8,b,9,false);for(const [G,k] of [[wA,0],[wB,1]]){const L=G.L,o=panel("e3e4e2",{skip:"b"});G.F.box(0,L,v0,11.4,-.2,0,{...o,skip:"bu"});G.F.box(0,L,13.3,v1,-.2,0,o);G.F.box(0,.9,11.3,13.3,-.2,0,o);G.F.box(L-1.4,L,11.3,13.3,-.2,0,o);G.F.plane(.9,L-1.4,11.3,13.3,-.1,{kind:"glass",colour:"55666a",dirt:.2,uv:[[0,0],[L,0],[L,2],[0,2]]});for(let u=.9;u<L;u+=2.2)G.F.plane(u-.012,u+.012,v0,v1,.003,{colour:"9da09f"});for(const u of [3,5.6,8.2,10.8])G.F.box(u-.05,u+.05,11.3,13.3,-.12,-.02,metal("d6d7d4",{skip:"b"}));
         if(!k)G.F.sign(4,11.4,11.45,13.15,{w:.03,deep:.1,ground:null,glow:.25,px:70,lines:[["miraplace",.5,.45,.92,"#f3f3f0",{latin:true,weight:400}]]});G.F.pipe([[.2,v1+.5,-.1],[L-.2,v1+.5,-.1]],.03,metal("b9bbb9"));for(const u of [2.5,5.5,8.5,11.5]){G.F.pipe([[u,v1,-.1],[u,v1+.9,.5]],.025,metal("55585a"));G.F.box(u-.18,u+.18,v1+.8,v1+1,.4,.75,metal("3b3d3f",{skip:""}));}}
       const deck=[K(a,9),K(b,9),K(b,-6.8),K(a,-6.8)];flat(deck,v0,panel("d5d3cc",{dirt:.25}),-1);flat(deck,v1-.05,{colour:"b9b8b2",kind:"plaster"});for(let v=-5;v<9;v+=2.2)flat([K(a,v),K(b,v),K(b,v+.05),K(a,v+.05)],v0-.012,{colour:"8a8983"},-1);}
   }
 
   // ==== The steps to Knutsford Terrace, the drinks kiosk and the ramp beside them (2022-04-09, 2020-12-29). ====
   {
-    for(let i=0;i<22;i++){const v=9.4+i*.42;const F=on(94.3,v,99.6,v);F.box(94.3,99.6,0,(i+1)*.17,-.44,0,{colour:"8f8a82",kind:"stone",skip:"blr",dirt:.4});}
+    for(let i=0;i<22;i++){const v=9.4+i*.42;const F=on(94.3,v,99.6,v);F.box(94.3,99.6,0,(i+1)*.17,-.44,0,{colour:"8f8a82",kind:"stone",skip:"bl",dirt:.4});}
     flat([K(94.3,18.7),K(106.4,18.7),K(106.4,27),K(94.3,27)],3.74,{colour:"8f8a82",kind:"stone"});on(94.3,27,106.4,27).plane(94.3,106.4,0,9,0,plaster("8b7f72"));
     const B=on(94.2,8.2,106.4,7.6);B.box(94.2,106.4,4.6,5.6,-.4,.1,metal("8a7a66",{skip:""}));B.sign(94.7,102.4,4.72,5.5,{w:.1,deep:.06,ground:null,glow:.35,lines:[["miraplace",.27,.5,.92,"#f3efe6",{latin:true,weight:400,fit:.5}],["美麗華廣場",.76,.52,.66,"#f3efe6",{fit:.42}]]});for(const u of [94.3,99.8,106.2])B.box(u-.14,u+.14,0,4.6,-.35,0,metal("6d6153",{skip:"b"}));
     for(const u of [94.5,97,99.5])on(u,9.4,u,18.7,true).F.pipe([[0,1.0,0],[on(u,9.4,u,18.7,true).L,4.7,0]],.03,metal("b9bab6"));
-    const T=on(100,8.4,104.2,8.2);T.box(100,104.2,0,3.4,-2.6,0,metal("1c1b1a",{skip:"b"}));const s=T.shop(100.4,102.8,{top:2.25,type:"open",frame:"1c1b1a",room:"c98f3e",sells:"goods",goods:.5,inside:1.6,lit:1.1});T.wall(100,104.2,0,3.4,[s],metal("1c1b1a",{w:.02}));T.box(99.8,104.4,2.45,3.35,.02,.35,metal("191817",{skip:"b"}));T.sign(100,104.2,2.5,3.3,{w:.35,deep:.05,ground:"191817",glow:.4,lines:[["TIGER SUGAR",.3,.5,.36,"#d8a13f",{latin:true,weight:800,fit:.5}],["老虎堂",.78,.5,.52,"#d8a13f",{fit:.36}]]});flat([K(99.8,8.3),K(104.4,8.1),K(104.4,10.9),K(99.8,11)],3.4,metal("3a3937"));
+    const T=on(100,8.4,104.2,8.2);T.box(100,104.2,0,3.4,-2.6,0,metal("1c1b1a",{skip:"b"}));const s=T.shop(100.4,102.8,{top:2.25,type:"open",frame:"1c1b1a",room:"c98f3e",sells:"goods",goods:.5,inside:1.6,lit:1.1});T.wall(100,104.2,0,3.4,[s],metal("1c1b1a",{w:.02}));T.box(99.8,104.4,2.45,3.35,.02,.35,metal("191817",{skip:"b"}));T.sign(100,104.2,2.5,3.3,{w:.35,deep:.05,ground:"191817",glow:.4,lines:[["TIGER SUGAR",.3,.5,.36,"#d8a13f",{latin:true,weight:800,fit:.5}],["老虎堂",.78,.5,.52,"#d8a13f",{fit:.36}]]});flat([K(99.8,8.3),K(104.4,8.1),K(104.4,10.9),K(99.8,11)],3.45,metal("3a3937"));
     flat([K(104.6,7.5),K(106.4,7.4),K(106.4,18.7),K(104.6,18.7)],.05,{colour:"4d5254",kind:"plaster"});
   }
 
@@ -205,6 +205,13 @@ make(kit){
     list.forEach(([t,c,name],i)=>{const a=118.4+i*w,b=a+w-.45;if(t==="gate"){hs.push(F.gate(a+1,b-1,{top:2.7,bars:0,behind:"57504a"}));F.sign(a,b,2.95,3.9,{w:.05,deep:.12,ground:"cfc9ba",lines:[["永利大廈",.5,.3,.4,"#6b2a22",{kai:true}],["WING LEE BUILDING",.5,.62,.2,"#3a3835",LATIN],["27-33 KIMBERLEY ROAD",.5,.85,.17,"#3a3835",LATIN]]});return;}
       hs.push(F.shop(a,b,{top:2.75,type:t,colour:c,frame:pick(["3a3835","8c8f8d","5a4030"]),room:pick(["e6d3a8","dcd6c8"]),sells:i===1?"jewels":"goods",goods:.7}));F.sign(a-.1,b+.1,2.9,3.95,{w:.05,deep:.2,ground:c,glow:.25,lines:name?[[name,.5,.52,/[A-Z]/.test(name)?.36:.56,"#f3eee2",/[A-Z]/.test(name)?LATIN:{kai:true}]]:[]});});
     F.wall(117.98,157.1,0,5.6,hs,plaster("b7ab9a",{dirt:.8}));F.box(117.98,157.1,4.2,4.5,0,.9,plaster("c9bfae",{skip:"b",dirt:.9}));F.F.foot();
+  }
+
+  // The roofs of Champagne Court: red waterproof paint in patches and the sheds, read off two satellite dates; their height is an estimate.
+  {
+    const quad=(u0,u1,v0,v1)=>[K(u0,v0),K(u1,v0),K(u1,v1),K(u0,v1)],plan=window.HK_TST_PLAN(kit);
+    for(const q of [[51.6,60,-20,-11.4],[53.6,70.4,-40.4,-34],[84.6,89.6,-23,-15]])flat(quad(...q),32.03,{colour:"b98468",kind:"paint",dirt:.25});
+    for(const [u0,u1,v0,v1,h,c] of [[61.6,69.6,-22,-16,2.5,"85857b"],[66.6,70.3,-31,-24,2.3,"a7a99f"],[56.6,60.4,-24,-20.2,2.6,"c2beb2"],[72.4,79.6,-20.6,-15,2.4,"9a9c96"]]){const q=quad(u0,u1,v0,v1);plan.skirt(q,32,32+h,plaster("bfae9c",{dirt:1}));flat(q,32+h,{colour:c,kind:"metal",dirt:1});}
   }
 
   // ==== 金巴利道 26 號 Kimberley 26, the podium: green glass between black stone, boards that fold round two corners (2022-04-09, 2022-08-31). ====

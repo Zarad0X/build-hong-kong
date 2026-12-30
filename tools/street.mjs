@@ -126,9 +126,10 @@ export function landmarkViews(place,areas,match,index){
   return {district:area.id,views};
 }
 
-async function page(spec,photos){
-  const html=await readFile(new URL("./street.html",import.meta.url),"utf8"),tags=["vendor/three.min.js",...await coreScripts()].map(s=>`<script src="/${s}"></script>`).join("");
-  const routes={...atlasRoutes,"/street":async()=>({type:"text/html; charset=utf-8",body:html.replace("<!--scripts-->",tags).replace("/*spec*/null",()=>JSON.stringify(spec).replaceAll("<","\\u003c"))})};
+// `tree`: the routes and the core scripts of another version of the atlas (tools/blind.mjs).
+export async function page(spec,photos,tree={atlasRoutes,coreScripts}){
+  const html=await readFile(new URL("./street.html",import.meta.url),"utf8"),tags=["vendor/three.min.js",...await tree.coreScripts()].map(s=>`<script src="/${s}"></script>`).join("");
+  const routes={...tree.atlasRoutes,"/street":async()=>({type:"text/html; charset=utf-8",body:html.replace("<!--scripts-->",tags).replace("/*spec*/null",()=>JSON.stringify(spec).replaceAll("<","\\u003c"))})};
   for(const [name,v] of Object.entries(spec.views))if(v.file)routes["/photo/"+name]=async()=>({type:/png$/i.test(v.file)?"image/png":"image/jpeg",body:await readFile(path.join(photos,v.file))});
   return routes;
 }

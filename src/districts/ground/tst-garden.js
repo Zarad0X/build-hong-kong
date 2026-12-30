@@ -11,13 +11,13 @@ const oval=(x,z,a,b,n=20)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*Math.P
 const LAWN=[[69.4,344],[67.6,348.4],[66.3,354],[66.3,361.4],[67.3,367.1],[68.8,372.3],[71.5,378],[74.2,382.1],[77,385],[81,386.2],[85,385],[88.4,381.6],[91.4,376],[93.4,369],[94.3,361],[93.7,353],[91.6,347],[89.6,342.8],[86.2,343.4],[81.6,345],[76.8,345.2],[72.8,344.4]];
 const BED=[[66.4,332.4],[69.4,333.6],[73.5,335.2],[78.3,335.8],[83.5,335],[87.6,333.4],[90.6,331.4],[93.6,346],[89.8,340.8],[86,342.2],[81.6,343.6],[76.8,343.8],[72.9,343],[69.6,341.8],[65.2,348.4]];
 const EAST=[[99.3,332.6],[98.9,328.7],[98.2,325.4],[97,322.1],[95.5,319],[95,316.8],[95.7,314.7],[96.8,313.5],[98.4,312.9],[101.6,312.6],[103.3,313.2],[104,315.2],[104.9,332.4]];
-const STRIPS=[oval(16.8,323,2.6,7.4),oval(17.7,341.4,2.7,8.2)];
+const STRIPS=[oval(18.6,323,2.6,7.4),oval(19.4,341.4,2.7,8.2)];   // the band of bricks passes west of them; the tree at the north end of the second stands in tst-museum.js (2023-01-11)
 // The trees of the Regent's forecourt (aerial picture). Between x 134 and 157 the landmark lays its own drive with palms, so none stand there.
 const WOODS=[[[136.6,322],[135.4,326],[134.9,341.4],[117.7,341.5],[103.8,347.4],[101,347.4],[102.6,384],[117.5,384],[118,357],[136.2,352],[146.1,348.5],[146.6,337.7],[143.9,325.3]],[[163.5,328],[172.5,328],[174,355],[163.5,355]]];
 // Two blocks grown over with leaves at the way in to K11 MUSEA (2023-12-07), and the leaves that stand out from their sides.
 const CUBES=[[[[109.7,303.4],[113.9,303.2],[114.1,308.4],[109.9,308.6]],6.2],[[[114.1,296.4],[118.4,296.2],[118.8,303],[114.4,303.2]],3.9]];
 const ivy=CUBES.flatMap(([ring,top],c)=>ring.flatMap((p,i)=>{const q=ring[(i+1)%ring.length],m=[(ring[0][0]+ring[2][0])/2,(ring[0][1]+ring[2][1])/2],n=Math.round(far(p,q)/1.5),out=[];for(let y=-.5;y<top-1.6;y+=1.25)for(let k=0;k<=n;k++){const t=(k+.5*(Math.round((y+.5)/1.25)%2))/n,j=c*400+i*90+k+y*17;if(t>1)continue;const x=p[0]+(q[0]-p[0])*t,z=p[1]+(q[1]-p[1])*t;out.push([+(x+(m[0]-x)*.42).toFixed(2),+(G+y).toFixed(2),+(z+(m[1]-z)*.42).toFixed(2),+(2.6+.4*rnd(j,1)).toFixed(2),+(1.7+.5*rnd(j,2)).toFixed(2),5]);}return out;}));
-const trees=[[34.4,301.5],[35.6,307.6],[35,314.4],[36.8,321],[34.6,327.4],[16.6,319.4],[17,326.4],[17.4,337.6],[18.2,345]].map(([x,z],i)=>[x,G,z,2.4+.6*rnd(i,1),-(70+16*rnd(i,2)),3])
+const trees=[[34.4,301.5],[35.6,307.6],[35,314.4],[36.8,321],[34.6,327.4],[18.4,319.4],[18.8,326.4],[19.1,337.6],[19.9,345]].map(([x,z],i)=>[x,G,z,2.4+.6*rnd(i,1),-(70+16*rnd(i,2)),3])
   .concat([[46.6,345],[52.6,345.6],[49.8,350.6],[54,351.4],[46,352.6],[50.4,356]].map(([x,z],i)=>[x,G,z,2.9,-(58+10*rnd(i,3)),3]),
     [[49.4,369],[52,374.6],[50.4,381],[53.2,387.6],[62,398]].map(([x,z],i)=>[x,G,z,2.9+.5*rnd(i,4),0,3]),
     [[98,316],[101.6,318.6],[100.4,323.6],[102.6,328.6]].map(([x,z],i)=>[x,G+.6,z,3+.5*rnd(i,5),-(66+12*rnd(i,6)),3]),
@@ -28,17 +28,16 @@ const low=(pts,y,w,h,step=1.45,bronze=.12)=>row(pts,step,(x,z,n)=>[+(x+(rnd(n,4)
 const shore=(window.tstBeds??[]).flatMap(({ring,trees})=>[...trees.map(([x,z,h])=>[+(x-203.807).toFixed(2),G+.25,+(z+384.512).toFixed(2),+(h*.36).toFixed(2),0,3]),
   ...row([...ring,ring[0]],2.4,(x,z,n)=>{const c=ring.reduce((a,p)=>[a[0]+p[0]/ring.length,a[1]+p[1]/ring.length],[0,0]);return [+(x+(c[0]-x)*.13-203.807).toFixed(2),G+.22,+(z+(c[1]-z)*.13+384.512).toFixed(2),2.4+.7*rnd(n,1),.8+.4*rnd(n,2),rnd(n,3)<.1?1:0];})]);
 (window.HK_TST_SIDES??={}).garden={cuts:[],
-shrubs:[...shore,...trees,...ivy,...low([[67.6,335.6],[73,338],[78.3,338.6],[84,338],[89.6,335.4]],G+.4,1.7,.9),...low([[68,340],[73,341],[78.3,341.6],[84,341],[90,338.6]],G+.4,1.7,.8),
+shrubs:[...shore,...trees.filter((_,i)=>i!==7),...ivy,...low([[67.6,335.6],[73,338],[78.3,338.6],[84,338],[89.6,335.4]],G+.4,1.7,.9),...low([[68,340],[73,341],[78.3,341.6],[84,341],[90,338.6]],G+.4,1.7,.8),
   ...low([[97.4,315],[97.4,320],[99.8,326],[101,331.4]],G+.55,1.7,1),...low([[100.4,314.2],[102.6,317],[103.2,324],[103.8,331]],G+.55,1.6,.9),
-  ...low([[16.8,317.6],[16.8,328.6]],G+.15,1.9,.6),...low([[17.7,335.2],[17.7,347.6]],G+.15,2,.6)],
+  ...low([[18.6,317.6],[18.6,328.6]],.4,1.9,.6),...low([[19.4,337.4],[19.4,347.6]],.4,2,.6)],
 make(kit){
   const {street,rand}=kit,{sd,between,along,wall,facing,right,flat,skirt,round}=window.HK_TST_PLAN(kit),PI=Math.PI,pick=a=>a[Math.floor(rand()*a.length)];
   const STONE="99958d",WHITE="d5d1c6",rim=(ring,w,y0,y1,o)=>along([...ring,ring[0]],(p,q)=>{const F=wall(p,q);F.box(-w*.3,F.L+w*.3,y0,y1,-w/2,w/2,{colour:WHITE,kind:"stone",dirt:.45,skip:"",...o});});
 
   // ==== Paving. ====
   flat([[34.5,296.5],[51.5,296.1],[53,301],[60,309.8],[66,311],[100,311],[109.5,306],[113.6,299],[114.5,292.6],[118,292.6],[124.3,379.5],[106,381],[106,390],[69,431],[44,433],[42,409],[56,398],[56,372],[34.5,372]],G+.012,{colour:STONE,kind:"stone",dirt:.06,mark:.4});
-  flat([[9.6,311.2],[1,296.75],[34.5,296.45],[34.5,372],[22,379],[-2,365.4],[13,351.4]],G+.012,{colour:"858078",kind:"tile",dirt:.06,mark:.5});
-  for(const x of [23,34.5])flat([[x-.35,297.2],[x+.35,297.2],[x+.35,371],[x-.35,371]],G+.02,{colour:"a9a498",kind:"stone",dirt:.05});
+  for(const x of [34.5])flat([[x-.35,297.2],[x+.35,297.2],[x+.35,371],[x-.35,371]],G+.02,{colour:"a9a498",kind:"stone",dirt:.05});
   // The drop-off at the level of the road: small grey setts for vehicles, slabs inside the loop (2021-07-22, satellite 2022-06).
   const soft=(pts,n=2)=>{for(;n--;)pts=pts.flatMap((p,i)=>i?[...(i>1?[between(pts[i-1],p,.25)]:[pts[0]]),i<pts.length-1?between(pts[i-1],p,.75):p]:[]);return pts;};
   const OUT=soft([[49.5,290.7],[52.6,296],[56,303],[60,308],[66,309.5],[85,308],[100,305],[108,301],[111,293],[112.6,288.2]]),IN=soft([[62,290.1],[63,296],[66,297.5],[78,297.7],[88,297.4],[95,296.5],[101,294.5],[104,291.5],[104.4,288.4]]);
@@ -66,7 +65,7 @@ make(kit){
     rim(LAWN,.42,G,G+.38);}
   flat(BED,G+.36,{colour:"4f5a34",kind:"pebble",dirt:0});rim(BED,.36,G,G+.46);
   flat(EAST,G+.55,{colour:"4b5131",kind:"pebble",dirt:0});rim(EAST,.34,G,G+.62);
-  for(const ring of STRIPS){flat(ring,G+.14,{colour:"52603a",kind:"pebble",dirt:0});rim(ring,.26,G,G+.2,{colour:"8e8a82"});}
+  for(const ring of STRIPS){flat(ring,.42,{colour:"52603a",kind:"pebble",dirt:0});rim(ring,.26,0,.5,{colour:"b3aea3"});}
   for(const [x,z] of trees.slice(0,5).concat(trees.slice(9,15)).map(q=>[q[0],q[2]])){flat(round(x,z,.95,.95,14),G+.03,{colour:"8a867e",kind:"stone",dirt:.5});flat(round(x,z,.62,.62,12),G+.045,{colour:"d6d3ca",kind:"pebble",dirt:.2});}
 
   // ==== The pavilion: a drum of tall panes that leans outwards under a wide flat roof (records: top 9.3 m above the garden). ====
@@ -126,10 +125,6 @@ make(kit){
   rim([[118.9,303.4],[120.9,303.2],[123,343.4],[121,343.6]],.3,G,G+1,{colour:"c6c2b8"});flat([[118.9,303.4],[120.9,303.2],[123,343.4],[121,343.6]],G+.3,{colour:"4f5a34",kind:"pebble",dirt:0});
   // The same slabs round the Rosewood. 推斷：the far edge lies under the hotel.
   flat([[302,242.6],[312,238.6],[328,231.2],[338,227],[352.5,219.6],[364,213.2],[374,207.2],[384,200.2],[402,186.8],[414,177.6],[440.4,173.4],[418,235.8],[413.2,237.2],[414,248.3],[404.6,276],[400.4,276],[400,246],[384,246],[345,262],[302,270]],G+.009,{colour:"928f88",kind:"stone",dirt:.05,mark:.4});
-  // Between the Cultural Centre and the Space Museum: brown-grey setts behind the pavement (satellite 2022-06). 推斷：確實的邊。
-  flat([[-141,303.5],[-127,302.1],[-116,301.2],[-79.5,299.7],[-56,299.1],[-47.5,299],[-48.2,300.1],[-80.4,325],[-90,331],[-101,330],[-118,317],[-129,329],[-141,322]],G+.009,{colour:"a19a8e",kind:"tile",dirt:.05,mark:.4});
-  // Brown bricks from the pavement to the forecourt of the Space Museum (2021-07-22).
-  flat([[-47.3,298.5],[-42.3,298.3],[-17,296.9],[1,296.6],[3,299],[.6,300.6],[-2.3,297.6],[-34.7,298.45],[-47.9,300.1]],G+.009,{colour:"947064",kind:"tile",dirt:.05,mark:.37});
   // Grey slabs from the road to the wall of K11 MUSEA (2022-05-04; extent from the satellite picture of 2022-06).
   flat([[114.5,292.5],[151,292.3],[166,287.5],[181,285.3],[195,283.9],[206,281.9],[217,279.3],[227,275.9],[239,271.9],[249,267.7],[256,262.7],[269,257.4],[279,252.9],[293,246.9],[302,242.6],[302,270],[296,281],[262,284],[215,293],[200,299],[184,312],[178,335],[178,372],[139,372],[139,353],[124,353]],G+.009,{colour:"97948c",kind:"stone",dirt:.05,mark:.4});
   flat([[127.4,292.4],[158.4,291.4],[157.6,304],[164,311],[166.6,327],[168,328],[163,328],[161,320],[151,316.4],[140,318.6],[139,328],[138.8,345],[131.6,346],[128.6,324]],G+.014,{colour:"6b6964",kind:"pebble",dirt:0});

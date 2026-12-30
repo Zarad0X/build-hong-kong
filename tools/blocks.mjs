@@ -103,8 +103,31 @@ export function offRoad([x,z],lines){
 }
 export const allowed=.12;   // a landmark's canopy or a shared wall may reach this far into an outline
 
-const FINISH=["window","frame","hue","skin","dirt","ac","piers","belts","plinth","shops","boards","round","cut","bays","fins","ledges","rim"],
+const FINISH=["window","frame","hue","skin","dirt","ac","piers","belts","plinth","shops","boards","round","cut","bays","fins","ledges","rim","plant","sides"],SIDE=["facing","blank","kind","wall","glass"],PAINT=["window","frame","hue","skin","dirt","ac","piers","belts","plinth","shops","boards"],GLASS=["lo","hi","wide","bay","split","cols","from","storey","rows","trim"],
   FACT=["kind","wall","glass","roof","by","name","checked","parts","signs","words"],PART=["h","base","floors","ring","kind","wall","glass","roof","words"];
+// What is wrong with the sides of one part: said for a way no wall looks, or windows that would fall beside the wall or over one another.
+export function sideDoubts(part,ring,sides=[]){
+  const out=[],n=ring.length,area=ring.reduce((t,[x,z],i)=>{const [p,q]=ring[(i+1)%n];return t+x*q-p*z;},0),r=area<0?[...ring].reverse():ring;
+  for(const s of sides){
+    const here=`side facing ${s.facing}`,size=Math.hypot(...(s.facing??[]));
+    if(!(size>0)||s.facing.length!==2){out.push("a side needs facing [x, z]");continue;}
+    for(const k of Object.keys(s))if(!SIDE.includes(k)&&!PAINT.includes(k))out.push(`${here}: "${k}" is not a word of a side`);
+    if(Object.keys(s).length<2||(s.blank&&s.window))out.push(`${here}: either blank or what it wears`);
+    const walls=r.map((a,i)=>{const b=r[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return {a,b,l,u:[(b[0]-a[0])/l,(b[1]-a[1])/l]};}).filter(({l,u})=>l>.05&&(u[1]*s.facing[0]-u[0]*s.facing[1])/size>.8);
+    if(!walls.length){out.push(`${here}: no wall looks that way`);continue;}
+    const g=s.window;if(!g)continue;for(const k of Object.keys(g))if(!GLASS.includes(k))out.push(`${here}: "${k}" is not a word of a window`);
+    if(!g.cols)continue;
+    const {u}=walls.reduce((p,q)=>q.l>p.l?q:p),at=r.map(p=>p[0]*u[0]+p[1]*u[1]),wide=Math.max(...at)-Math.min(...at),storey=g.storey??(part.h-part.base)/part.floors,from=g.from??(part.base||4.4),rows=g.rows??Math.max(1,Math.floor((part.h-from)/storey+.1)),all=[];
+    if(from<part.base-.05||from+rows*storey>part.h+1.6)out.push(`${here}: storeys from ${from} to ${(from+rows*storey).toFixed(1)} m, the part from ${part.base} to ${part.h}`);
+    if(g.cols.length>12)out.push(`${here}: more than 12 runs of windows`);
+    for(const [a,b,low=(g.lo??.3)*storey,high=(g.hi??.84)*storey,every=0,times=1,first=0,last=rows-1] of g.cols){
+      if(!(b>a&&high>low&&high-low<=storey+.01&&last>=first&&last<rows)||times>1&&every<b-a){out.push(`${here}: window ${a} to ${b}: left before right, low before high within a storey, runs that do not overlap`);continue;}
+      for(let k=0;k<times;k++)all.push([a+every*k,b+every*k,low,high,first,last]);}
+    all.forEach(([a,b,c,d,e,f],i)=>{if(a<-.3||b>wide+.3)out.push(`${here}: window ${a.toFixed(1)} to ${b.toFixed(1)} on a side ${wide.toFixed(1)} m wide`);
+      if(all.slice(0,i).some(([p,q,s,t,v,w])=>p<b-.01&&q>a+.01&&s<d-.01&&t>c+.01&&v<=f&&w>=e))out.push(`${here}: window ${a.toFixed(1)} to ${b.toFixed(1)} lies over another`);});
+  }
+  return [...new Set(out)];
+}
 const pick=o=>({...Object.fromEntries(Object.entries(o).filter(([k])=>FINISH.includes(k))),...o.words});
 // What a part looks like beyond its colours: its own finishes over those of the building, of which it keeps what lies between its foot and its top.
 export function finishes(f,part){
@@ -144,7 +167,7 @@ async function main(){
   }
   rows.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   const ctx=await atlasContext();await ctx.HK_LOADER.files(["districts/ground/surface.js",`districts/ground/${id}.js`]);
-  const {decks,streets}=ctx.buildStreetGround(id,{box:place.box}).userData,checked=Object.fromEntries(Object.entries(facts).filter(([,f])=>f.checked).map(([k,f])=>[k.slice(1),f.checked])),wrong=[...unread(facts),...doubts(rows,decks,checked)];
+  const {decks,streets}=ctx.buildStreetGround(id,{box:place.box}).userData,checked=Object.fromEntries(Object.entries(facts).filter(([,f])=>f.checked).map(([k,f])=>[k.slice(1),f.checked])),wrong=[...unread(facts),...doubts(rows,decks,checked),...rows.flatMap(([key,base,h,floors,,,,,rings,w])=>sideDoubts({base,h,floors},rings[0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]),w?.sides).map(t=>`${key} from ${base} m: ${t}`))];
   for(const key of new Set(rows.map(r=>r[0]))){const [k,f]=Object.entries(facts).find(([k])=>k.slice(1)===String(key));if(!f.checked&&(!f.by||f.by==="guess"))wrong.push(`${k} ${f.name??""}: its colours have no source (by)`);}
   if(wrong.length){console.log("Not written. These facts disagree:\n  "+wrong.join("\n  "));process.exit(1);}
   await writeFile(path.join(source,`districts/ground/${id}-blocks.js`),`// Ordinary buildings of ${id}: outlines from OpenStreetMap (© OpenStreetMap contributors, ODbL), heights and colours as\n// explained in docs/blocks.md. [osm id, foot, top, floors, kind, wall, glass, roof, outlines in decimetres]\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_BLOCK_DATA??={})[${JSON.stringify(id)}]=[\n${rows.map(r=>JSON.stringify(r)).join(",\n")}\n];\n`);

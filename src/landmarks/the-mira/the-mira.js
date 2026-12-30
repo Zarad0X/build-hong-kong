@@ -69,7 +69,7 @@ window.buildTheMira=detail=>{
     win:lived(std("#2b3338",.1,.1),"hotel",{cell:[2.3,1.6],lit:.10,mirror:.05,hang:[.55,.25,.05,.15],cloth},{...sky,roofs:12,mirror:.46,pane:[1.2,1.5],joint:0,tilt:.14,bow:.10,uv:true}),
     blind:lived(std("#8d8a82",.1,.05),"hotel",{cell:[2.3,2],lit:.12,mirror:.05,hang:[.05,.55,.05,.35],cloth},{...sky,mirror:.20,pane:[2.3,2],joint:0,tilt:.1,bow:.1,uv:true}),
     span:clad.glass(std("#8fa1ad",.12,.15),{...sky,roofs:12,mirror:.62,pane:[2.3,1.4],joint:0,tilt:.12,bow:.12,uv:true}),
-    spanN:clad.glass(std("#5e7f92",.12,.15),{sky:"#8fb0c2",up:"#5f8299",town:"#3c5160",mirror:.60,pane:[2.3,1.4],joint:0,tilt:.12,bow:.12,uv:true}),
+    spanN:clad.glass(std("#5e7f92",.12,.15),{sky:"#8fb0c2",up:"#5f8299",town:"#3c5160",mirror:.52,pane:[2.3,1.4],joint:0,tilt:.12,bow:.12,uv:true}),
     tall:lived(std("#5d6c76",.1,.12),"office",{cell:[2.4,4],lit:.05,fill:.1,depth:5,mirror:.05,hang:[1,0,0,0]},{...sky,roofs:12,mirror:.66,pane:[2.3,2.3],joint:0,tilt:.10,bow:.12,uv:true}),
     frame:std("#1d2124",.5,.3),line:std("#c9cdce",.5,.4),slot:std("#17191b",.8),
     black:clad.metal(std("#1d1c20",.55,.1),{sky:"#3a3a40",town:"#1a191c",panel:[4,4],joint:0,matte:.75,vary:.02,uv:true}),
@@ -91,7 +91,7 @@ window.buildTheMira=detail=>{
     board:std("#a9a19b",.7),stone:clad.tile(std("#5b5654",.6),{color:"#5b5654",grout:"#3d3a39",size:[900,600],joint:5,bond:0,vary:.05,gloss:.08,uv:true}),
     white:std("#f1e9de",.6),red:std("#a01f2c",.6),orange:std("#f07a1c",.5,0,{emissive:"#f07a1c",emissiveIntensity:.25}),yellow:std("#f6dc1e",.5,0,{emissive:"#f6dc1e",emissiveIntensity:.25}),
     letter:std("#f4f3f0",.45,.05,{emissive:"#ffffff",emissiveIntensity:.05}),lit:std("#ffffff",.4,0,{emissive:"#fff6e6",emissiveIntensity:.75}),grey:std("#b5b0a6",.45,.2),gold:std("#cfa763",.35,.5,{emissive:"#c08a3c",emissiveIntensity:.12}),
-    sign:over(std("#efe8e0",.7,.05),"sheets",`outgoingLight*=.99+.07*sin(floor(vUv.x/2.4)*7.)+.05*sin(floor(vUv.y/1.2)*3.+vUv.x*.2);`),
+    sign:std("#efe8e0",.7,.05),
     deck:std("#807c75",.95),plant:std("#c3c4c1",.8,.1),mech:std("#8d9091",.7,.2),tower:clad.metal(std("#a9a9a4",.8,.1),{sky:"#bcbcb8",town:"#7d7c78",ribs:{pitch:190,width:120,depth:50,run:"across",behind:.35},matte:.9,vary:.05,uv:true}),green:std("#4c6335",.95),wood:std("#8c7a63",.9),
     cyl:clad.glass(std("#5b6668",.1,.15),{sky:"#c3cacb",up:"#8b9698",town:"#3e4243",mirror:.34,pane:[.76,60],joint:far?34:44,line:"#cfd0cb",tilt:.1,bow:.1,uv:true}),
     glass:clad.glass(std("#3a4144",.06,.1,{transparent:true,opacity:.30,depthWrite:false}),{sky:"#9aa7ac",up:"#6d7a80",town:"#3f4648",mirror:.24,pane:[2.2,3.4],joint:0,tilt:.1,bow:.1,uv:true}),
@@ -134,7 +134,7 @@ window.buildTheMira=detail=>{
   // the other sides: south ends, east side and the court open to the south. Seen from the air only: plain walls with one
   // window to a room are inferred.
   const loop=[[10.5,-298.4],[6.1,-297.3],[3.9,-296.7],[-4.6,-294.5]].map(([x,z])=>[x-23,z+328]),yard=[[52.3,-356.5],[53.6,-350.2],[51.6,-349.7],[53.6,-339.9],[48.2,-338.8],[53.6,-312.1],[37.5,-308.8],[32.1,-335.4],[8.4,-330.5],[9.5,-312.9],[10.5,-298.4]].map(([x,z])=>[x-23,z+328]);
-  const blank=(p,q,windows)=>{const w=wall(q,p);w.pane(tower,windows?M.plain:M.tile,0,w.L,DECK,TOP);if(!windows)return;const n=Math.floor(w.L/3.85);for(let i=0;i<n;i++){const t=(w.L-n*3.85)/2+i*3.85+.8;for(const y of [46.5,...HEADS])w.pane(tower,M.win,t,t+2.2,y-WIN,y,.03);}};
+  const blank=(p,q,windows)=>{const w=wall(q,p);w.pane(tower,windows?M.plain:M.tile,0,w.L,DECK+.6,TOP);if(!windows)return;const n=Math.floor(w.L/3.85);for(let i=0;i<n;i++){const t=(w.L-n*3.85)/2+i*3.85+.8;for(const y of [46.5,...HEADS])w.pane(tower,M.win,t,t+2.2,y-WIN,y,.03);}};
   loop.slice(1).forEach((q,i)=>blank(loop[i],q,false));yard.slice(1).forEach((q,i)=>blank(yard[i],q,Math.hypot(q[0]-yard[i][0],q[1]-yard[i][1])>8));
   // the glazed stair drum on the north face with a steel ring at each half storey, and the steel drum under it
   const half=(m,g,u,r,y0,y1,d,n=far?7:18,lid)=>{for(let i=0;i<n;i++){const p=k=>{const a=Math.PI*k/n;return [u+r*Math.cos(a),r*Math.sin(a)+d,a*r];},[u0,d0,s0]=p(i+1),[u1,d1,s1]=p(i),q=[K.at(u1,y0,d1),K.at(u0,y0,d0),K.at(u0,y1,d0),K.at(u1,y1,d1)];face(g,m,q,[[s1,y0],[s0,y0],[s0,y1],[s1,y1]]);
@@ -165,7 +165,7 @@ window.buildTheMira=detail=>{
   front.bar(podium,M.black,V(40.75),W.L+D,6.25,6.5,-.3,1.7);
   {const s=[[40.95,2.6],[53.6,2.6],[53.6,3.35],[50.2,3.42],[49.1,3.65],[48.2,4.15],[47.3,4.75],[46.5,5.0],[45.6,5.08],[40.95,5.08]].map(([t,y])=>[V(t),y]),f=[[0,1,2,3],[0,3,4,5],[0,5,6,7],[0,7,8,9]];
     for(const q of f)face(podium,M.white,q.map(i=>front.at(...s[i],.32)));s.forEach((p,i)=>{const q=s[(i+1)%s.length];face(podium,M.white,[front.at(...p,-.35),front.at(...q,-.35),front.at(...q,.32),front.at(...p,.32)]);});
-    front.bar(podium,M.lit,V(41.3),V(53.3),2.86,2.95,.3,.34);}
+    front.bar(podium,M.lit,V(41.3),V(53.3),2.86,2.95,.3,.38);}
 
   // ---- Kimberley Road: cream fins that sway in and out, a deep white band between the two fields
   // how far a fin stands out at u and height y: ridges climb and fall along the front (2020-03, 2022-08)
@@ -198,7 +198,7 @@ window.buildTheMira=detail=>{
     if(far)K.pane(hall,M.dark,a,b,0,5.95,-3.1);else for(const [p,q] of [[a-.15,24.0],[31.1,b+.15]])K.pane(hall,M.steel,p,q,0,5.95,-2.93);
     K.pane(hall,M.glass,24.05,31.1,3.6,5.95,-2.9);K.pane(hall,M.glass,24.05,31.1,.05,3.42,-2.9);
     K.bar(hall,M.steel,30.9,31.15,0,5.95,-3,-2.75);K.bar(hall,M.steel,23.95,24.15,0,5.95,-3,-2.75);K.bar(hall,M.steel,24,31.1,3.4,3.55,-3,-2.3);
-    face(hall,M.stone,[K.at(b,.02,-.95),K.at(a,.02,-.95),K.at(a,.02,-2.9),K.at(b,.02,-2.9)]);}
+    if(far)face(hall,M.stone,[K.at(b,.02,-.95),K.at(a,.02,-.95),K.at(a,.02,-2.9),K.at(b,.02,-2.9)]);}
   // a dark lining behind the fronts, so that no joint between them shows the street beyond
   if(!far){W.pane(shops,M.dark,.3,W.L,2.6,10.4,-.42);W.pane(shops,M.dark,.3,W.L,0,3,-9);K.pane(shops,M.dark,.3,23.62,3.3,9.4,-.45);K.pane(shops,M.dark,31.5,K.L,3.3,14,-.45);K.pane(shops,M.dark,8,23.62,0,3.4,-7);K.pane(shops,M.dark,32,K.L,0,3.4,-8);K.pane(shops,M.shade,5.9,6.6,0,7.2,-.6);}
   // the closed parts of the ground floor
@@ -207,7 +207,7 @@ window.buildTheMira=detail=>{
   {const P=[[51.3,-361.6],[51.9,-358.4],[52.3,-356.5],[53.6,-350.2],[51.6,-349.7],[59,-313.5],[59.5,-311.3],[46.2,-307.8],[45.8,-307.7],[34.6,-304.8],[13.7,-299.3],[6.1,-297.3],[3.9,-296.7],[-4.6,-294.5]].map(([x,z])=>[x-23,z+328]);
     P.slice(1).forEach((q,i)=>{const w=wall(q,P[i]);w.pane(podium,M.plain,0,w.L,0,DECK+.6);});
     const flat=(g,m,pts,y)=>{const v=pts.map(p=>new T.Vector2(p[0],-p[1]));for(const t of T.ShapeUtils.triangulateShape(v,[])){let q=t.map(i=>[pts[i][0],y,pts[i][1]]);const c=(q[1][0]-q[0][0])*(q[2][2]-q[0][2])-(q[1][2]-q[0][2])*(q[2][0]-q[0][0]);if(c>0)q=[q[0],q[2],q[1]];face(g,m,q,q.map(p=>[p[0],p[2]]));}};
-    if(!far)flat(shops,M.sill,[...P,C],.022);
+    if(!far)flat(shops,M.sill,[...P,C],.012);
     flat(roof,M.deck,[...P,C],DECK);flat(roof,M.deck,[...loop,C,K.at(14.81,0),K.at(14.81,0,BACK)].map(p=>p.length===3?[p[0],p[2]]:p).concat(yard.slice(0,-1)),TOP-.55);}
 
   // Alone in the viewer the building stands on a strip of pavement that fades out; on the map the streets are the district's.
@@ -244,7 +244,7 @@ window.buildTheMira=detail=>{
 
   // ---- roof: positions from the satellite picture, heights guessed except the lift house (2010-07)
   {const p=K.at(9.7,0,-1.2),q=K.at(4.8,0,-1.2),n=wall([p[0],p[2]],[q[0],q[2]]);n.bar(roof,M.plant,0,n.L,TOP-.5,53.5,-6,0);n.bar(roof,M.mech,.5,1.6,51.8,53,-.1,.06);}
-  const parapet=(w,a,b,d=0)=>w.bar(roof,M.tile,a,b,TOP-.6,TOP,d-.25,d,false);parapet(W,0,W.L);parapet(K,0,14.81);parapet(K,14.81,60.6,BACK);
+  const parapet=(w,a,b,d=0)=>w.bar(roof,M.tile,a,b,TOP-.6,TOP-.01,d-.25,d-.04,false);parapet(W,0,W.L);parapet(K,0,14.81);parapet(K,14.81,60.6,BACK);
   for(let i=0;i<4;i++){const c=[-18.6+i*.38,-1+i*7.1];block(roof,M.tower,c[0]-2.3,c[0]+2.3,TOP+.5,TOP+2.5,c[1]-2.5,c[1]+2.5);block(roof,M.plant,c[0]-2.3,c[0]+2.3,TOP+2.5,TOP+3.1,c[1]-2.5,c[1]+2.5);if(!far)for(const x of [-2.1,2.1])for(const z of [-2.3,2.3])block(roof,M.mech,c[0]+x-.1,c[0]+x+.1,TOP-.55,TOP+.5,c[1]+z-.1,c[1]+z+.1);half2(c);}
   function half2([x,z]){const n=far?8:20;for(let i=0;i<n;i++){const p=(k,y,r=1.75)=>[x+r*Math.cos(k/n*6.2832),y,z+r*Math.sin(k/n*6.2832)];face(roof,M.mech,[p(i+1,TOP+3.1),p(i,TOP+3.1),p(i,TOP+3.75),p(i+1,TOP+3.75)].reverse());face(roof,M.slot,[[x,TOP+3.5,z],p(i+1,TOP+3.5),p(i,TOP+3.5)]);}}
   for(const [a,b,d] of [[17,52,-7.5],[17,52,-13],[20,20.6,0],[36,36.6,0],[50,50.6,0]])if(d)K.bar(roof,M.plant,a,b,TOP+1.4,TOP+1.8,d-.4,d);else K.bar(roof,M.plant,a,b,TOP+1.4,TOP+1.8,-13,-7.5);

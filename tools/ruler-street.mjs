@@ -17,10 +17,11 @@ import {atlasContext} from "./sandbox.mjs";
 export function outlines(rows){
   const out=new Map();
   for(const [id,y0,h,,,,,,rings] of rows){const b=out.get(id)??{id,h:0,ring:null,low:Infinity};b.h=Math.max(b.h,h);
-    if(y0<b.low){b.low=y0;b.ring=rings[0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]);}out.set(id,b);}
+    const ring=rings[0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]);if(y0<b.low||y0===b.low&&size(ring)>size(b.ring)){b.low=y0;b.ring=ring;}out.set(id,b);}
   return [...out.values()];
 }
-// Walls of 4 m or more with nothing within 2 m in front, corners of less than 12 degrees taken as one wall:
+const size=ring=>Math.abs(ring.reduce((t,[x,z],i)=>{const [p,q]=ring[(i+1)%ring.length];return t+x*q-p*z;},0));
+// Walls of 4 m or more with nothing within 2 m in front, or 8 m and more of it clear above what stands there, corners of less than 12 degrees taken as one wall:
 // [ax, az, bx, bz, nx, nz], a to b from left to right as seen from outside.
 export function openWalls(building,all,least=4){
   const r=building.ring,n=r.length,area=r.reduce((t,[x,z],i)=>{const [p,q]=r[(i+1)%n];return t+x*q-p*z;},0),ring=area>0?[...r].reverse():r,walls=[];
@@ -28,7 +29,7 @@ export function openWalls(building,all,least=4){
   for(let i=0;i<n;i++){const a=ring[(start+i)%n],b=ring[(start+i+1)%n],last=walls.at(-1);if(last&&bend(last[0],last[1],b)<12)last[1]=b;else walls.push([a,b]);}
   return walls.flatMap(([a,b])=>{
     const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<least)return [];const n=[-(b[1]-a[1])/l,(b[0]-a[0])/l];
-    const free=[.15,.3,.5,.7,.85].filter(t=>{const x=a[0]+(b[0]-a[0])*t+n[0]*2,z=a[1]+(b[1]-a[1])*t+n[1]*2;return !all.some(o=>o!==building&&o.h>=building.h*.6&&inside(o.ring,x,z))&&!inside(building.ring,x,z);}).length;
+    const free=[.15,.3,.5,.7,.85].filter(t=>{const x=a[0]+(b[0]-a[0])*t+n[0]*2,z=a[1]+(b[1]-a[1])*t+n[1]*2;return !all.some(o=>o!==building&&o.h>=building.h*.6&&o.h>building.h-8&&inside(o.ring,x,z))&&!inside(building.ring,x,z);}).length;
     return free>=3?[[...a,...b,...n]]:[];
   });
 }
@@ -54,7 +55,7 @@ const start=job=>`(async()=>{
     c.width=wide;c.height=oy+tall;x.fillStyle="#10202a";x.fillRect(0,0,c.width,c.height);
     for(const {w:[ax,az,bx,bz,nx,nz],l,k,W,H,ox:left,oy} of plan){
       const at=new T.Vector3((ax+bx)/2,(top-1)/2,(az+bz)/2),n=new T.Vector3(nx,0,nz);
-      [[A,40,60,"官方"],[B,3.5,12,"模型"]].forEach(([scene,off,far,label],i)=>{
+      [[A,40,60,"官方"],[B,3.5,16,"模型"]].forEach(([scene,off,far,label],i)=>{
         const cam=new T.OrthographicCamera(-l/2,l/2,(top+1)/2,-(top+1)/2,.01,far);cam.position.copy(at).addScaledVector(n,off);cam.lookAt(at);
         r.setSize(W,H,false);r.toneMapping=i?T.ACESFilmicToneMapping:T.NoToneMapping;r.toneMappingExposure=1.12;r.render(scene,cam);const ox=left+i*(W+M)+M;x.drawImage(r.domElement,ox,oy);
         x.font="12px sans-serif";x.fillStyle="#ffd27a";x.strokeStyle="rgba(255,210,122,.8)";

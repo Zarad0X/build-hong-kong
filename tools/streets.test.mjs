@@ -8,7 +8,7 @@ import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
-import {allowed,beside,covered,doubts,finishes,inside,unread,landmarkCover,offRoad} from "./blocks.mjs";
+import {allowed,beside,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts} from "./blocks.mjs";
 import {clashes,loose} from "./walkways.mjs";
 import {landmarkViews} from "./street.mjs";
 
@@ -191,4 +191,19 @@ test("what a photograph says about a wall reaches the house",()=>{
   assert.deepEqual(finishes(f,f.parts[1]),{ac:0,ledges:[[30,1,.2]],bays:{every:3,wide:2,deep:1,from:10,to:25},window:{lo:.2}});
   assert.equal(finishes({kind:1},{h:9,base:0,floors:2}),null);
   assert.deepEqual([unread({w1:f}).length,unread({w1:{...f,windows:{}}}).length,unread({w1:{parts:[{h:9,words:{ribs:1}}]}}).length],[0,1,1]);
+});
+test("a wall said for the way it looks wears that, and the others stay as they were",async()=>{
+  const c=await atlasContext();await c.HK_LOADER.files(["districts/ground/blocks.js"]);
+  const ring=[0,0,200,0,200,100,0,100],build=words=>{c.HK_BLOCK_DATA={x:[[1,0,30,9,2,"aaaaaa","222222","888888",[ring],...(words?[words]:[])]]};return c.buildStreetBlocks("x").children[0].geometry;};
+  const plain=build(),same=build({ac:.5}),sides=build({ac:.5,sides:[{facing:[0,-1],blank:true},{facing:[0,1],wall:"aa0000",window:{cols:[[1,2.5],[15,18,1,2.4]],from:4.4,storey:3.2}}]});
+  assert.equal(sides.index.count,plain.index.count,"no triangles are added");
+  const look=(g,name,way)=>{const n=g.attributes.normal,w=g.attributes.wall;return Array.from({length:n.count},(_,i)=>i).filter(i=>n.getZ(i)===way&&w.getZ(i)===20).map(i=>[...Array(g.attributes[name].itemSize).keys()].map(k=>g.attributes[name].array[i*g.attributes[name].itemSize+k]));};
+  assert(look(sides,"look",-1).every(v=>v[0]===4)&&look(sides,"look",1).every(v=>v[0]===2));
+  assert.notDeepEqual(look(sides,"tint",1),look(same,"tint",1));assert.deepEqual(look(sides,"tint",-1),look(same,"tint",-1));
+  for(const name of ["position","look","tint","pane","wall"])assert.deepEqual([...same.attributes[name].array],[...plain.attributes[name].array],name);
+  const part={base:0,h:30,floors:9},outline=[[0,0],[20,0],[20,10],[0,10]],n=s=>sideDoubts(part,outline,[s]).length;
+  assert.equal(n({facing:[0,1],window:{cols:[[1,2.5],[15,18,1,2.4]],from:4.4,storey:3.2}}),0);assert.equal(n({facing:[0,-1],blank:true}),0);
+  assert.equal(n({facing:[1,1],blank:true}),1,"no wall looks that way");assert.equal(n({facing:[0,1],window:{cols:[[18,21]]}}),1,"beside the wall");
+  assert.equal(n({facing:[0,1],window:{cols:[[1,3],[2,4]]}}),1,"over one another");assert.equal(n({facing:[0,1],windows:{}}),1,"an unknown word");
+  assert.equal(n({facing:[0,1],window:{cols:[[1,3]],from:4.4,storey:3.2,rows:12}}),1,"storeys above the roof");
 });

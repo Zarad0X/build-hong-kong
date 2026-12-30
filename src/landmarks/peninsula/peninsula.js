@@ -72,13 +72,13 @@ window.buildPeninsula=detail=>{
   const pic=(w,h,paint,more={})=>{const map=hk.canvas(w,h,paint);map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8;return std("#ffffff",.85,0,{map,...more});};
   const WALL="#cfcdc3",TRIM="#d9d6cc",glassy=(c,look,more={})=>clad.glass(lived(std(c,.12,.1),look),{sky:"#5a6167",up:"#4a5056",town:"#2b2f33",mirror:far?.4:.14,pane:[1.2,2.1],at:[0,0],joint:0,line:"#2a2c2e",tilt:.12,bow:.1,...more});
   const M={
-    wall:stone(WALL,[1150,510]),low:stone("#cfcec6",[2600,520],{joint:34,grout:"#77766f",bond:.5}),trim:std(TRIM,.8),
-    white:stone("#d9d8d2",[1950,660],{joint:16,grout:"#8b8b88"}),cap:std("#cfccc4",.75),
-    glass:glassy("#24282b",{lit:.08,hang:[.3,.1,.02,.05],mirror:.1,cloth:["#8f8a7e","#a39d90","#7e7a70","#948d80"],glass:"#1b1e20"}),tglass:clad.glass(lived(std("#23282c",.12,.1),{lit:.05,hang:[.14,.06,.05,.03],cell:[1.9,3.3],mirror:.1,cloth:["#77746c","#8b877d","#6d6a63","#7c786e"],glass:"#16191c"}),{sky:"#5b636c",up:"#474e57",town:"#272b31",mirror:far?.45:.2,pane:[1.2,3.3],at:[0,46.1],joint:far?70:0,line:"#a9adab",tilt:.08,bow:.08}),
-    dark:std("#3b3f43",.6,.15),bronze:std("#4a4239",.55,.2),black:std("#26211e",.5,.15),steel:std("#b9bcba",.45,.35),
+    wall:stone(WALL,[1150,510]),low:stone("#cbc9c0",[14000,520],{joint:40,grout:"#6f6d66",bond:0,vary:.02}),trim:std(TRIM,.8),
+    white:stone("#d9d8d2",[1950,660],{joint:26,grout:"#7a7973"}),cap:std("#cfccc4",.75),
+    glass:glassy("#24282b",{lit:.08,hang:[.3,.1,.02,.05],mirror:.1,cloth:["#8f8a7e","#a39d90","#7e7a70","#948d80"],glass:"#1b1e20"}),tglass:clad.glass(lived(std("#23282c",.12,.1),{lit:.05,hang:[.14,.06,.05,.03],cell:[1.9,3.3],mirror:.1,cloth:["#77746c","#8b877d","#6d6a63","#7c786e"],glass:"#16191c"}),{sky:"#595c69",up:"#454652",town:"#26262e",mirror:far?.45:.2,pane:[1.2,3.3],at:[0,46.1],joint:far?70:0,line:"#a9adab",tilt:.08,bow:.08}),
+    dark:std("#3b3f43",.6,.15),bronze:std("#62584c",.55,.15),black:std("#26211e",.5,.15),steel:std("#b9bcba",.45,.35),
     green:std("#4d8f7c",.85),navy:std("#2a5a86",.85),teal:std("#0c5645",.8,0,{side:T.DoubleSide}),teal2:std("#0f6350",.8,0,{side:T.DoubleSide}),brown:std("#4a2a1d",.55),dish:std("#d7d9d6",.6,0,{side:T.DoubleSide}),cove:std("#d3c8b4",.75,0,far?{}:{emissive:new T.Color("#8f7f66"),emissiveIntensity:.16}),slate:std("#767d79",.9),plant:std("#5c5f61",.85),timber:std("#8f7f6d",.85),
-    dark2:clad.glass(std("#1d3a3d",.12,.1),{sky:"#7fa9ab",up:"#57858b",town:"#2c5355",mirror:.5,pane:[1.35,6],at:[0,0],joint:far?0:40,line:"#7d8683",tilt:.1,bow:.12}),
-    hedge:std("#4c5f34",.95),pave:std("#5d5c5a",.95)
+    dark2:clad.glass(std("#1c2f31",.12,.1),{sky:"#7b9698",up:"#4d6a6d",town:"#233b3d",mirror:.36,pane:[1.35,6],at:[0,0],joint:far?0:40,line:"#7d8683",tilt:.1,bow:.12}),
+    hedge:std("#33421f",.95),pave:far?std("#5a5957",.95):clad.tile(std("#565553",.9),{color:"#565553",grout:"#33322f",size:[105,105],joint:9,vary:.16})
   };
   // Greek key: one period is .92 m on the first band
   const key=(c,w,h)=>{c.fillStyle="#c9c7bf";c.fillRect(0,0,w,h);const u=w/16;c.lineWidth=u*1.5;c.strokeStyle="#6f6d66";c.lineCap="butt";
@@ -128,7 +128,7 @@ window.buildPeninsula=detail=>{
   const R=1.5,SPRING=4.98,SILL=2.1;
   const upper=["south","courtE","courtW","east","west"];
   // far: a flat wall with its windows lying on it; near: real openings, filled by the close script
-  const near=!far&&window.PeninsulaClose?window.PeninsulaClose({T,hk,M,std,pic,stone,clad,rooms,face,both,block,flat,wall,lunette,strip,along,arc,bulge,groups,root,W,LIST,TOPS,ROW,DD,FIRST,ARCH,DOOR,R,SPRING,SILL,openings,key,stripes,MID,X0,X1,S,N,IE,IW,C,VX,VZ,VS}):null;
+  const near=!far&&window.PeninsulaClose?window.PeninsulaClose({T,hk,M,std,pic,stone,clad,rooms,face,both,block,flat,wall,lunette,strip,along,arc,bulge,groups,root,W,LIST,TOPS,ROW,DD,FIRST,ARCH,DOOR,R,SPRING,SILL,openings,key,stripes,verandahWalls:[wall([-VX+.2,VZ],[VX,VZ]),wall([VX,VZ],[VX,VS]),wall([-VX+.2,VS],[-VX+.2,VZ])],MID,X0,X1,S,N,IE,IW,C,VX,VZ,VS}):null;
   if(far){
     const put=(w,g,holes)=>{for(const h of holes)w.pane(g,M.glass,h.a,h.b,h.y0,h.arch?h.y1-(h.b-h.a)/2:h.y1,.03);for(const h of holes)if(h.arch)lunette(w,g,M.glass,(h.a+h.b)/2,h.y1-(h.b-h.a)/2,(h.b-h.a)/2,.03,6);};
     for(const n of upper){const w=W[n],y=n==="south"||n[0]==="c"?14.85:8.55;w.pane(hotel,M.wall,0,w.L,y,37.7);put(w,hotel,openings(n));
@@ -154,7 +154,9 @@ window.buildPeninsula=detail=>{
   band(hotel,far?M.trim:M.wall,.06,35.9,.12,36.0);band(hotel,M.trim,.12,36,.12,36.25);band(hotel,M.trim,.12,36.25,0,36.28);
   band(hotel,M.trim,0,37.76,1.6,37.78);
   band(hotel,M.trim,1.6,37.76,1.68,38.02);band(hotel,M.trim,1.68,38.02,1.88,38.1);band(hotel,M.trim,1.88,38.1,1.88,38.42);
-  band(hotel,M.cap,1.88,38.42,0,38.5);
+  band(hotel,M.cap,1.88,38.42,0,38.5);band(hotel,M.cap,0,38.5,-.75,38.5);
+  // the ends of the two wings beside the tower
+  for(const [x,s] of [[23.75,-1],[-23.78,1]]){const p=[x,N],q=[x,-30.8],w=s<0?wall(q,p):wall(p,q);w.pane(hotel,M.wall,0,w.L,14.2,37.7);const e=[[x,37.76,N],[x,37.76,N-1.6],[x,38.02,N-1.68],[x,38.42,N-1.88],[x,38.5,N]];face(hotel,M.trim,s<0?e:[...e].reverse());}
   // first band with its key, on the three streets
   const low=(d)=>[[IE,S+d],[X1+d,S+d],[X1+d,N-d],[X0-d,N-d],[X0-d,S+d],[IW,S+d]],lb=(m,d0,y0,d1,y1,u)=>{const a=low(d0),b=low(d1),s=u&&along(a);strip(hotel,m,a.map(p=>[p[0],y0,p[1]]),b.map(p=>[p[0],y1,p[1]]),u&&s.map(v=>v/u),0,1);};
   lb(M.trim,0,7.45,.18,7.6);lb(M.trim,.18,7.6,.18,7.86);lb(M.trim,.18,7.86,.45,7.95);lb(M.key,.45,7.95,.45,8.5,.92);lb(M.trim,.45,8.5,0,8.56);
@@ -163,7 +165,7 @@ window.buildPeninsula=detail=>{
   both(MID,()=>{
     block(roof,M.cap,24.4,40.95,38.45,39.15,-32.2,32.3,"u");block(roof,M.plant,25.55,39.8,39.15,40.3,-30.9,19.9,"ut");
     const well=[[26.6,19.95],[38.75,19.95],[38.75,28],[26.6,28]],o=[[24.4,-32.1],[41.03,-32.1],[41.03,30.3],[24.4,30.3]],i=[[25.55,-30.9],[39.85,-30.9],[39.85,29.07],[25.55,29.07]];
-    flat(roof,M.dark,o,40.3,false,[well]);flat(roof,M.slate,o,41,true,[i]);flat(roof,M.slate,i,41.75,true,[well]);
+    flat(roof,M.dark,o,40.3,false,[well]);flat(roof,M.slate,o,41,true,[i]);flat(roof,M.slate,i,41.75,true,[well]);flat(roof,M.slate,well,37.9);
     for(const [r,m,y0,y1] of [[o,M.dark,40.3,41],[i,M.dark,41,41.75]])for(let k=0;k<4;k++){const a=r[(k+1)%4],b=r[k];wall(a,b).pane(roof,m,0,Math.hypot(a[0]-b[0],a[1]-b[1]),y0,y1);}
     block(roof,M.dark,25.8,39.7,41.75,42.8,18.95,19.95,"u");
     face(roof,M.timber,[[26.6,40.1,28],[38.75,40.1,28],[38.75,42.45,20.2],[26.6,42.45,20.2]]);for(const x of [26.6,38.75]){const q=[[x,40.1,28],[x,42.45,20.2],[x,40.1,20.2]];face(roof,M.dark,q);face(roof,M.dark,[...q].reverse());}
@@ -213,7 +215,7 @@ window.buildPeninsula=detail=>{
       const V=K.filter(p=>p[1]<14.6&&p[0]<4.6),Q=K.filter(p=>p[0]>13.8&&p[1]<17.5&&p[1]>13.7);for(const a of [V,Q])strip(court,M.trim,a.map(p=>[p[0],8.55,p[1]]),a.map(p=>[p[0],9.9,p[1]]));}
   });
   // the porch
-  block(court,M.dark,-7.55,7.35,5.28,6.2,VZ,20.5);both(-.1,()=>block(court,M.dark,6.35,7.05,.9,5.3,18.6,19.3,"ut"));
+  block(court,M.dark,-7.55,7.35,5.28,6.2,VZ,20.5);if(far)both(-.1,()=>block(court,M.dark,6.35,7.05,.9,5.3,14.2,15,"ut"));
 
   // ---- the tower
   const TX=22.45,TZ=-10.42,TN=-30.84,SX=29.38,ZA=-14.18,ZB=-27.02,NX=24.3,TROW=Array.from({length:17},(_,k)=>99.55-3.3*k).filter((y,k)=>k!==9),COL=[8.45,13.85,19.1];
@@ -258,10 +260,10 @@ window.buildPeninsula=detail=>{
     for(const s of [-1,1]){const a=s*5.4,b=s*6.6;block(tower,M.white,Math.min(a,b),Math.max(a,b),107.1,115.7,TN,-28.4,"tu");}flat(tower,M.cap,[[-20.35,TN],[20.2,TN],[20.2,-28.4],[-20.35,-28.4]],107.1);}
   // the winged roof: a thin edge, a coved underside, a notch front and back
   {const O=[[2.13,-29.75],[2.13,-33.06],[26.57,-33.06],[26.57,-6.5],[2.13,-6.5],[2.13,-10.7]],I=[[5.03,-28.4],[5.03,-30.84],[23.4,-30.84],[23.4,-10.42],[5.03,-10.42],[5.03,-11.58]];
-    const mid=O.map((p,i)=>[p[0]+(I[i][0]-p[0])*.3,p[1]+(I[i][1]-p[1])*.3]),mm=O.map((p,i)=>[p[0]+(I[i][0]-p[0])*.62,p[1]+(I[i][1]-p[1])*.62]),st=(m,A,ya,B,yb)=>strip(tower,m,A.map(p=>[p[0],ya,p[1]]).reverse(),B.map(p=>[p[0],yb,p[1]]).reverse());
+    const NC=far?3:9,ringAt=i=>{const a=PI/2*i/NC,k=1-Math.cos(a);return {y:113.75+1.95*Math.sin(a),p:O.map((p,j)=>[I[j][0]+(p[0]-I[j][0])*k,I[j][1]+(p[1]-I[j][1])*k])};},st=(m,A,ya,B,yb)=>strip(tower,m,A.map(p=>[p[0],ya,p[1]]).reverse(),B.map(p=>[p[0],yb,p[1]]).reverse());
     const shrink=(P,d)=>[[P[0][0]+d,P[0][1]-0],[P[1][0]+d,P[1][1]+d],[P[2][0]-d,P[2][1]+d],[P[3][0]-d,P[3][1]-d],[P[4][0]+d,P[4][1]-d],[P[5][0]+d,P[5][1]]];
     const O2=shrink(O,.4);
-    both(0,()=>{st(M.cap,O,115.7,O,116.2);st(M.cap,O,116.2,O2,116.22);st(M.cap,O2,116.22,O2,116.62);st(M.cove,mid,115.55,O,115.7);st(M.cove,mm,115,mid,115.55);st(M.cove,I,113.75,mm,115);flat(tower,M.cap,[[-0,-29.75],...O2,[0,-10.7]],116.5);
+    both(0,()=>{st(M.cap,O,115.7,O,116.2);st(M.cap,O,116.2,O2,116.22);st(M.cap,O2,116.22,O2,116.62);for(let i=0;i<NC;i++){const a=ringAt(i),b=ringAt(i+1);st(M.cove,a.p,a.y,b.p,b.y);}flat(tower,M.cap,[[-0,-29.75],...O2,[0,-10.7]],116.5);
       face(tower,M.cap,[[0,115.7,-10.7],[2.13,115.7,-10.7],[2.53,116.62,-10.7],[0,116.62,-10.7]]);face(tower,M.cap,[[2.13,115.7,-29.75],[0,115.7,-29.75],[0,116.62,-29.75],[2.53,116.62,-29.75]]);
       face(tower,M.cove,[[0,113.75,-11.58],[5.03,113.75,-11.58],[2.13,115.7,-10.7],[0,115.7,-10.7]]);face(tower,M.cove,[[5.03,113.75,-28.4],[0,113.75,-28.4],[0,115.7,-29.75],[2.13,115.7,-29.75]]);});
     // the two landing pads. Their paint is laid out in the hotel's own axes.
@@ -289,7 +291,7 @@ window.buildPeninsula=detail=>{
     for(const [t,x] of [["T",-13.85],["H",-11.65],["E",-9.25],["P",-3.2],["E",-.9],["N",1.5],["I",3.45],["N",5.3],["S",7.65],["U",9.95],["L",12.3],["A",14.85]])letters({text:t,font:"Arial,sans-serif",weight:700,at:[x,y,z],height:1.08,width:L[t],depth:.14,off:.12,colour:"#23262a"});}
   letters({text:"THE PENINSULA",font:'"Times New Roman",serif',weight:400,spacing:.3,at:[-.1,5.76,20.52],height:.4,width:6.75,depth:.05,off:.03,colour:"#c79b5b"});
 
-  near?.finish({F,EDGE,letters});
+  near?.finish({F,EDGE,letters,tw,TROW,COL});
   letters.finish(shops);
   for(const {g,m,p,uv,c} of sheets.values()){
     const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setAttribute("uv",new T.Float32BufferAttribute(uv,2));if(c)q.setAttribute("color",new T.Float32BufferAttribute(c,3));q.computeVertexNormals();
@@ -299,14 +301,14 @@ window.buildPeninsula=detail=>{
     hotel:{target:[0,55,0],theta:-.397,phi:1.45,span:151,frameWidth:133,mobile:{span:157,frameWidth:118}},
     court:{target:[0,20,16],theta:.024,phi:1.854,distance:63,fieldOfView:54,mobile:{distance:95,fieldOfView:57}},
     drive:{target:[0,5,12],theta:.62,phi:1.66,distance:27,fieldOfView:52,mobile:{distance:36,fieldOfView:58}},
-    lobby:{target:[0,4,2],theta:.5,phi:1.62,distance:10,fieldOfView:70},
+    lobby:{target:[-3.5,3.6,4],theta:.86,phi:1.63,distance:11,fieldOfView:74},
     lions:{target:[-6.2,2.4,17],theta:.6,phi:1.62,distance:6.5,fieldOfView:48},
     veranda:{target:[-14.5,10.4,15],theta:.55,phi:1.6,distance:15,fieldOfView:50},
     pavilion:{target:[32,24,32],theta:.5,phi:1.85,distance:44,fieldOfView:58},
     arcade:{target:[34,5.6,32],theta:.6,phi:1.7,distance:22,fieldOfView:56},
-    nathan:{target:[41,14,-2],theta:1.25,phi:1.72,distance:62,fieldOfView:60},
-    hankow:{target:[-41,14,0],theta:-1.25,phi:1.72,distance:62,fieldOfView:60},
-    middle:{target:[0,12,-32],theta:2.75,phi:1.68,distance:46,fieldOfView:62},
+    nathan:{target:[41,10,0],theta:1.2,phi:1.7,distance:44,fieldOfView:60},
+    hankow:{target:[-41,10,0],theta:-1.2,phi:1.7,distance:44,fieldOfView:60},
+    middle:{target:[1,8,-33],theta:2.72,phi:1.7,distance:30,fieldOfView:66},
     crown:{target:[0,108,-12],theta:.3,phi:1.7,distance:60,fieldOfView:52},
     terrace:{target:[0,39,0],theta:.35,phi:.95,distance:34,fieldOfView:52},
     roof:{target:[0,112,-19],theta:.24,phi:.619,span:39,frameWidth:62},
@@ -315,7 +317,7 @@ window.buildPeninsula=detail=>{
   };
   rooms?.finish(root);hk.finish();near?.age();
   const GLOW=near?.glow??[];
-  root.userData.setPreviewView=v=>{const dark=v==="night";hk.strength.value=dark?.12:1;if(rooms?.night)rooms.night.value=dark?1:0;for(const [m,day,night] of GLOW)m.emissiveIntensity=dark?night:day;};
+  root.userData.setPreviewView=v=>{const dark=v==="night";hk.strength.value=dark?.12:1;if(rooms?.night)rooms.night.value=dark?1:0;for(const [m,day,night] of GLOW)m.emissiveIntensity=dark?night:day;if(near)for(const o of near.wash)o.visible=dark;};
   root.userData.toLocal=hk.toLocal;
   return root;
 };

@@ -2,7 +2,7 @@
 // Shop fronts, lobby, court and roof furniture are in peninsula-court.js. Sizes are read off the photographs in studio/landmarks/peninsula.md.
 window.PeninsulaClose=k=>{
   const {T,hk,M,std,pic,rooms,face,both,block,flat,wall,lunette,strip,arc,bulge,groups,root,W,LIST,TOPS,ROW,DD,FIRST,ARCH,DOOR,R,SPRING,SILL,openings,MID,X0,X1,S,N,IE,IW,C,VX,VZ,VS}=k,PI=Math.PI;
-  const {hotel,tower,court}=groups,glow=[];
+  const {hotel,tower,court}=groups,glow=[[M.cove,.16,1]],wash=[];
   // ---- repeated pieces
   const sets=new Map(),dummy=new T.Object3D();
   const inst=(g,geo,m,p,ry=0,s=1)=>{const key=g.name+geo.uuid+m.uuid;if(!sets.has(key))sets.set(key,{g,geo,m,poses:[]});dummy.position.set(...p);dummy.rotation.set(0,ry,0);Array.isArray(s)?dummy.scale.set(...s):dummy.scale.setScalar(s);dummy.updateMatrix();sets.get(key).poses.push(dummy.matrix.clone());};
@@ -23,6 +23,7 @@ window.PeninsulaClose=k=>{
   const flute=pic(64,16,(c,w,h)=>{c.fillStyle="#dcdad2";c.fillRect(0,0,w,h);for(let i=0;i<5;i++){const x=w*(.1+i*.165);c.fillStyle="#97958c";c.fillRect(x,0,w*.05,h);c.fillStyle="#bcb9b0";c.fillRect(x+w*.05,0,w*.05,h);}});
   const louvre=pic(16,128,(c,w,h)=>{for(let i=0;i<8;i++){const y=i*h/8,g=c.createLinearGradient(0,y,0,y+h/8);g.addColorStop(0,"#e3e1d9");g.addColorStop(.5,"#b8b5ac");g.addColorStop(.52,"#2d2c2a");g.addColorStop(1,"#3a3936");c.fillStyle=g;c.fillRect(0,y,w,h/8);}});
   const blind=pic(128,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle="#3f463f";c.fillRect(0,0,w,h*.62);for(let i=0;i<4;i++){c.beginPath();c.arc(w*(i+.5)/4,h*.62,w/8,0,PI);c.fill();}c.fillStyle="#59615a";c.fillRect(0,0,w,h*.06);},{alphaTest:.5,side:T.DoubleSide});
+  rosette.emissive=new T.Color("#ffbe72");rosette.emissiveMap=rosette.map;rosette.emissiveIntensity=0;glow.push([rosette,0,.75]);
   const EXTRA={fret,rosette,flute,louvre,blind};
   // ---- openings
   const jambs=(w,g,m,o,d)=>{const {a,b,y0,y1,arch}=o,r=(b-a)/2,s=arch?y1-r:y1,q=(...p)=>face(g,m,p);q(w.at(a,y0,0),w.at(a,y0,-d),w.at(a,s,-d),w.at(a,s,0));q(w.at(b,y0,-d),w.at(b,y0,0),w.at(b,s,0),w.at(b,s,-d));q(w.at(a,y0,0),w.at(b,y0,0),w.at(b,y0,-d),w.at(a,y0,-d));
@@ -121,15 +122,21 @@ window.PeninsulaClose=k=>{
   const cornerBox=(f,e,s)=>{const u=s>0?[.55,1.3,2.1,4.3]:[.08,2.28,3.08,3.83];grid(f,tower,0,f.L,45.15,109.7,0,u);grid(e,tower,0,e.L,45.15,109.7,0,[.06,e.L/2,e.L-.06]);};
 
   const api={inst,merge,box,cyl,lathe,column,baluster,keystone,flute,louvre,fret,blind,jambs,glaze,casing,balustrade,round,fan,sets,glow,EXTRA};
-  return {glow,valance,stoneWall,northWall,spine,cornerBox,
+  return {glow,wash,valance,stoneWall,northWall,spine,cornerBox,
     finish(more){
       window.PeninsulaCourt({...k,...more,...api});
+      // after dark: lamps under the cornice, on the roof of the awning, in the loggias and round the porch, as pools of warm light on the stone
+      {const fade=up=>hk.canvas(4,128,(c,w,h)=>{const g=c.createLinearGradient(0,up?h:0,0,up?0:h);g.addColorStop(0,"#ffc67c");g.addColorStop(.35,"#a87a42");g.addColorStop(1,"#000000");c.fillStyle=g;c.fillRect(0,0,w,h);}),add=(name,map,power,quads)=>{const p=[],u=[];for(const [w,a,b,y0,y1,d] of quads){const q=[w.at(a,y0,d),w.at(b,y0,d),w.at(b,y1,d),w.at(a,y1,d)],v=[[0,0],[1,0],[1,1],[0,1]];for(const i of [0,1,2,0,2,3]){p.push(...q[i]);u.push(...v[i]);}}
+          const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(u,2));const o=new T.Mesh(g,new T.MeshBasicMaterial({map,color:new T.Color(power,power,power),blending:T.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));o.name="peninsula_"+name;o.visible=false;o.renderOrder=4;hotel.add(o);wash.push(o);};
+        const long=["south","courtE","courtW","east","west","pavE","pavW","northE","northW"].map(n=>W[n]);add("eaves",fade(false),.62,long.map(w=>[w,0,w.L,32.4,37.7,.46]));
+        add("awningroof",fade(true),.5,["south","courtE","courtW"].map(n=>[W[n],0,W[n].L,14.95,29,.3]));const lod=[];for(const n of ["pavE","pavW"]){const w=W[n],m=w.of(n==="pavE"?32.8:-32.6);for(const y of [9,14.6,19.05,23.4,27.75])lod.push([w,m-2,m+2,y,y+3.8,.02]);for(const c of FIRST[n])lod.push([w,w.of(c)-1.9,w.of(c)-1.3,9.4,14,.14],[w,w.of(c)+1.3,w.of(c)+1.9,9.4,14,.14]);}add("loggias",fade(true),.6,lod);
+        const dots=[];for(const w of [more.tw.s1,more.tw.s2])for(const y of more.TROW)for(const c of more.COL)for(const s of [-1,1]){const x=w.of(s*(c+1.72));if(x>0&&x<w.L)dots.push([w,x-.13,x+.13,y-.3,y+.05,.1]);}add("lamps",fade(true),1,dots);const B=k.verandahWalls;add("porch",fade(false),.55,B.map(w=>[w,0,w.L,1.1,7.3,.12]));}
       for(const {g,geo,m,poses} of sets.values()){const o=new T.InstancedMesh(geo,m,poses.length);poses.forEach((p,i)=>o.setMatrixAt(i,p));o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();o.castShadow=o.receiveShadow=true;o.name=g.name+"_set";g.add(o);}
     },
     // every other material still darkens under porches and eaves, so that shade has one colour on all of them
     age(){const aged=window.HK_PROPS.weather({hk}),done=new Set(),say=(ms,kind,o)=>{for(const m of ms)if(m&&!done.has(m)){done.add(m);aged(m,kind,o);}};
-      say([M.wall,M.trim],"stone",{runs:.16,foot:.06,broad:.07,grain:.35});say([M.low],"stone",{runs:.2,foot:.2,broad:.08,grain:.45});say([M.white],"stone",{runs:.1,broad:.05,grain:.25});say([M.cap],"stone",{runs:.25,top:.35,broad:.1});
-      root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.isMeshStandardMaterial&&!m.transparent&&m.emissiveIntensity*(m.emissive.r+m.emissive.g)<.02&&!/grove|garden/.test(o.name)&&!done.has(m)&&!m.userData.peninsulaPlain){try{say([m],"shade");}catch(e){done.add(m);}}});
+      say([M.wall,M.trim],"stone",{runs:.16,foot:.06,broad:.07,grain:.2});say([M.low],"stone",{runs:.2,foot:.2,broad:.08,grain:.2});say([M.white],"stone",{runs:.1,broad:.05,grain:.25});say([M.cap],"stone",{runs:.25,top:.35,broad:.1});
+      root.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.isMeshStandardMaterial&&!m.transparent&&m.emissiveIntensity*(m.emissive.r+m.emissive.g)<.02&&!/grove|garden/.test(o.name)&&!done.has(m)){say([m],m.metalness>.05||/dark|black|bronze/.test(o.name)?"paint":"stone",{runs:0,foot:0,broad:0,patch:0,grain:0,top:0});}});
       aged.finish(root);}
   };
 };

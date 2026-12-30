@@ -22,6 +22,7 @@
     ["穹頂及西翼輪廓","https://www.openstreetmap.org/way/184731572"],
     ["館舍用地","https://www.openstreetmap.org/way/184731574"]
   ],
+  "props": ["grove"],
   "azimuth": 2.51,
   "focusZoom": 17.43,
   "pinBearing": 4,

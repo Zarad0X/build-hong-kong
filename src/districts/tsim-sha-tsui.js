@@ -24,13 +24,28 @@ window.tstBeds=(()=>{
   const oval=(x,z,w,d,n=16)=>Array.from({length:n},(_,i)=>[x+w*Math.cos(i*2*Math.PI/n),z+d*Math.sin(i*2*Math.PI/n)]),bed=(ring,...trees)=>({ring,trees});
   return [bed([[-67,30],[-64,41],[-58,51],[-54,55],[-47,48]]),bed([[-48,60],[-40,65],[-29,69],[-22,70],[-42,53]]),
     bed([[-98,-41],[-91,-22],[-84,-6],[-80,-16],[-79,-41]],[-89,-27,8],[-84,-36,9]),bed([[-82,-5],[-73,-12],[-59,-8],[-65,0],[-76,6]],[-72,-5,7],[-77,-1,6]),
-    bed([[104,-76],[130,-85],[143,-83],[128,-72],[117,-61]],[126,-72,10],[119,-70,8.5],[113,-76,8]),
     ...[[93,28,8],[93,42,7],[102,53,7.4],[81,43,8.2],[77,31,6.6]].map(([x,z,h])=>bed(oval(x,z,2.78,2.41),[x,z,h])),
     ...[[100,14,6],[110,44,5],[89,49,5.6],[81,13,4.6],[229,-29,5.4],[251,4,5.8],[255,15,4.8],[252,38,5.2],[230,51,6]].map(([x,z,h])=>bed(oval(x,z,2.18,2.13),[x,z,h])),
     ...[145,150,155,161,194,201,207].map((x,i)=>bed(oval(x,55-(x-145)*.084,2.25,1.31),[x,55-(x-145)*.084,5.4+i%3*.8])),
     bed(oval(523,-8,4.21,4.21),[523,-8,6.68]),bed([[475,2.3],[475,-.35],[508,-2.6],[508,.21]])];
 })();
 
+// The ground round the Space Museum lies at 0, as its model does; towards the garden, the Museum of Art and the corner of the Cultural Centre it
+// rises to the .331 m of the slab in this file. Metres of the area `tst`: `rise` is the height at a place, `cut` lays an outline on that ground.
+window.tstLie=(()=>{
+  const ramps=[(x,z)=>(x-13)/11,(x,z)=>(z-377)/9,(x,z)=>((x-13.6)*.527+(z-376.5)*.85+9)/8.5,(x,z)=>(-141-x)/11];
+  const rise=(x,z)=>.331*Math.min(1,Math.max(0,...ramps.map(f=>f(x,z)))),creases=[...ramps.flatMap(f=>[f,(x,z)=>f(x,z)-1]),(x,z)=>ramps[0](x,z)-ramps[2](x,z),(x,z)=>ramps[1](x,z)-ramps[2](x,z)];
+  const cut=(ring,holes=[])=>{
+    const T=window.THREE,to=p=>new T.Vector2(...p),all=[...ring,...holes.flat()];let out=T.ShapeUtils.triangulateShape(ring.map(to),holes.map(h=>h.map(to))).map(t=>t.map(i=>all[i]));
+    for(const f of creases)out=out.flatMap(poly=>{const v=poly.map(p=>f(...p));if(v.every(a=>a>-1e-6)||v.every(a=>a<1e-6))return [poly];const A=[],B=[];
+      poly.forEach((p,i)=>{const j=(i+1)%poly.length,a=v[i],b=v[j];if(a>=0)A.push(p);if(a<=0)B.push(p);if(a*b<0){const t=a/(a-b),m=[p[0]+(poly[j][0]-p[0])*t,p[1]+(poly[j][1]-p[1])*t];A.push(m);B.push(m);}});return [A,B].filter(r=>r.length>2);});
+    return out.map(poly=>poly.map(([x,z])=>[x,rise(x,z),z]));};
+  // What is laid anew: from the back of the southern pavement to the wall of the Museum of Art, from the garden to the Cultural Centre.
+  const plot=[[-152,304.7],[-141.5,303.8],[-127,302.4],[-116,301.5],[-79.5,300],[-56,299.4],[-42.3,298.6],[-17,297.2],[1,296.9],[34.5,296.5],[34.5,362.9],[13.6,375.9],[-9.8,390.4],[-13.2,386],[-54.2,388.8],[-86.6,390],[-108,388],[-108,373],[-120,373],[-120,350],[-129,331],[-146,318]];
+  // The two ramps of the basement road: the corners of the way in and of the way out, and how deep they get. 推斷：深度。
+  const sunk=[{ring:[[-66.4,303.2],[-93,327.6],[-95.9,324.4],[-69.4,300]],deep:4},{ring:[[-131.6,311.9],[-120.1,326.6],[-117,324.2],[-128.5,309.5]],deep:3.2}];
+  return {rise,cut,plot,sunk};
+})();
 window.buildTstGround=function(atlas){
   const T=window.THREE,root=new T.Group(),v=(x,y,z)=>new T.Vector3(x,y,z);
   root.name="tst_common_ground";
@@ -55,6 +70,8 @@ window.buildTstGround=function(atlas){
     if(typeof rot==="number")temp.rotation.set(0,rot,0);else temp.quaternion.copy(rot);
     temp.updateMatrix();batches.get(key).poses.push(temp.matrix.clone());
   }
+  // How far the ground round the Space Museum lies below the slab, in the metres of the site.
+  const low=(x,z)=>{const [X,Z]=[x-203.807,z+384.512],r=window.tstLie.plot;let c=false;for(let i=0,j=r.length-1;atlas&&i<r.length;j=i++){const [a,b]=r[i],[p,q]=r[j];if((b>Z)!==(q>Z)&&X<(p-a)*(Z-b)/(q-b)+a)c=!c;}return c?.331-window.tstLie.rise(X,Z):0;};
   function box(m,x,y,z,w,h,d,a=0){put(cube,m,v(x,y,z),v(w,h,d),a)}
   function line(m,a,b,r,d){
     const dir=b.clone().sub(a),len=dir.length();
@@ -88,13 +105,103 @@ window.buildTstGround=function(atlas){
   const land=[[-196,-47],[-192,-119],[-100,-141],[-80.2,-140.9],[-75.8,-120.5],[-70.9,-97.9],[-70.6,-90.5],[-74.4,-86.1],[-80.4,-85.1],[-77,-56.9],[-67.8,-57.1],[-58.2,-63.1],[-48.7,-66.7],[-31.7,-71.1],[-6.8,-74.6],[17.2,-76.8],[46.8,-79.5],[62.3,-80.7],[76.8,-82.1],[87.8,-83],[124.3,-84.5],[147.8,-85.1],[161.5,-85.9],[186.8,-87.3],[204.8,-87.6],[236.8,-87.7],[255.3,-88.1],[256.8,-83.5],[263.8,-74.7],[269.8,-73.5],[303.8,-73.5],[313.3,-78.5],[317.4,-85.5],[318.3,-91.9],[354.8,-92.1],[369.8,-96.9],[384.8,-99.1],[398.8,-100.5],[409.8,-102.5],[420.8,-105.1],[430.8,-108.5],[442.8,-112.5],[452.8,-116.7],[459.8,-121.7],[472.8,-127],[482.8,-131.5],[496.8,-137.5],[505.8,-141.8],[515.8,-145.5],[531.8,-152.9],[541.8,-157.1],[556.3,-164.5],[567.8,-170.9],[577.8,-176.9],[587.8,-183.9],[605.8,-197.3],[617.8,-206.5],[645,-212],[622,-148],[617,-147],[618,-136],[608,-106],[599,-87],[590,-75],[529,-2],[459.63,3.52],
     [455.6,50.86],[329.98,60.59],[324.81,-4.73],[309.7,-3.78],[310.1,2.16],[272.89,45.46],[264.5,55.2],[190.5,61.2],[190.4,62.5],[163.8,64.5],[163.3,63.5],[81.6,70.2],[72,80.9],[61.4,81.54],
     ...deckEdge.slice().reverse(),[-82,30.4],[-89.6,27.9],[-100.1,25.2],[-108,21.8],[-118,32],[-130,35.7],[-145,13],[-169,-15],[-185,-31]];
-  // The Space Museum paves its own forecourt (the outline `site` of its model): the slab leaves it open.
+  // The Space Museum paves its own forecourt (the outline `site` of its model): the slab leaves it open. On the map the opening is wider and
+  // `museumEdge` below lays what is round it.
   const museum=[[123.24,-59.07],[155.85,-84.32],[169.12,-86.01],[201.54,-86.86],[212.98,-73.34],[216.44,-33.77],[201.09,-20.87],[172.14,-18.73],[166.23,-23.66],[165.26,-35.92],[147.08,-34.48],[125.38,-32.76]].map(([x,z])=>[170+(x-170)*.992,-52+(z+52)*.988]);
-  slab(paving,land,-2.76,-.049,wall,i=>i>2&&i<57,museum);
+  if(!atlas)slab(paving,land,-2.76,-.049,wall,i=>i>2&&i<57,museum);
+  else{
+    // The edge of the slab goes round what is laid anew instead of along the pavement.
+    const round=window.tstLie.plot.map(([x,z])=>[x+203.807,z-384.512]),[from,to]=[round[0],round.reduce((a,p)=>p[1]<-87.9&&p[0]>a[0]?p:a,round[0])],k=round.indexOf(to),north=land.map(([x],i)=>i>2&&i<58&&x>from[0]&&x<to[0]?i:-1).filter(i=>i>=0);
+    const shape=[...land.slice(0,north[0]),from,...round.slice(k).reverse(),...land.slice(north.at(-1)+1)],more=shape.length-land.length;
+    slab(paving,shape,-2.76,-.049,wall,i=>i>2&&i<57+more);museumEdge();
+  }
   // The single-model viewer has no area `tst` beside it: there the land goes on to the north, with a plain carriageway between the measured kerbs.
   if(!atlas){
     slab(paving,[[-100,-141],[-96,-233],[16,-248],[57,-199],[107,-211],[224,-221],[230,-137],[346,-142],[446,-164],[562,-211],[646,-242],...land.slice(3,58).reverse()],-2.76,-.06,wall);
     slab(road,[...[[-58.2,-89.7],[-36.2,-96.5],[-10.2,-101],[32.3,-107.9],[64.8,-110.9],[118.3,-115.9],[159.3,-119.8],[204.2,-123.1],[255.8,-127.5],[293.8,-130.4],[334.8,-133.9],[373.8,-139.3],[403.8,-146.3],[435.6,-157.7],[471.1,-168.5],[495.3,-183.5],[529.3,-201.5],[557,-214.7],[583.8,-229.9],[612.8,-247.9]],...[[-71.7,-58.5],[-57.7,-66.9],[-41.2,-73.1],[-20.7,-76.9],[7.3,-80],[33.8,-82.1],[65.8,-84.9],[87.8,-87],[124.3,-88.5],[161.3,-89.5],[204.3,-91.4],[234.8,-91.8],[257.3,-94.6],[283.8,-96.2],[315.8,-97],[345.8,-97.2],[369.3,-101.8],[398.3,-105.3],[419.3,-109.5],[440.8,-116.5],[457.8,-125.5],[480.8,-135.5],[503.8,-145.9],[527.3,-154.7],[554.3,-168.3],[575.3,-180.5],[603.3,-201.1]].reverse()],-.2,-.03);
+  }
+  // ==== Round the Space Museum, in the metres of the area `tst` with 0 at the foot of the museum: the setts, the drive and its basement road, the
+  // eastern wing of the Cultural Centre over it, the ramp behind the museum and the covered walk (studio/districts/tst.md「太空館四周」). What is
+  // small stands in ground/tst-museum.js. ====
+  function museumEdge(){
+    const {rise,cut,plot,sunk}=window.tstLie,E=new T.Group(),sheets=new Map();E.name="museum_edge";E.position.set(203.807,-.38,-384.512);root.add(E);
+    const under={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1},over={polygonOffset:true,polygonOffsetFactor:-1.5,polygonOffsetUnits:-4};
+    // Square setts of about .15 m in rows that wander, grey, dark and pale; under the covered walk brown (2022-10-26, 2023-01-11).
+    const setts=stone("#74726d",.9,under);hk.shader(setts,"tst-setts",`{
+      vec2 q=hkPos.xz,g=q*.55,p=mat2(.94,.34,-.34,.94)*q/.15+vec2(sin(g.x*2.1+1.7*sin(g.y*1.3)),sin(g.y*2.3+1.9*sin(g.x*1.1+2.)))*1.35;float w=max(fwidth(p.x),fwidth(p.y)),tone=.93;
+      if(w<1.6){vec2 id=floor(p),f=p-id-.5;float t=.8*(hkNoise(id+3.)-.5);f=mat2(cos(t),sin(t),-sin(t),cos(t))*f;float d=.475-max(abs(f.x),abs(f.y)),h=hkNoise(id+5.),joint=1.-smoothstep(.0,.05+w,d);
+        tone=mix(mix(h<.3?.56:h<.64?.88:1.32,.88,joint*.75)*(.94+.12*hkNoise(floor(q*90.))),.93,smoothstep(.7,1.6,w));}
+      float brown=step(-91.,-(q.x-103.))*step(-24.5,q.y)*step(q.y,-12.1-.085*(q.x-124.8));outgoingLight*=tone*mix(vec3(1.),vec3(1.0,.88,.76),brown);}`);
+    const drive=stone("#77756f",.92,over),tile=stone("#bd9f91",.7),square=stone("#6c564d",.8,over),coping=stone("#c4ab9e",.75),brick=stone("#a5766a",.85,over),pale=stone("#aca69a",.8),cast=stone("#a19b8d",.85),earth=stone("#3c4526",.95),rib=stone("#75594c",.85),steel=stone("#9fb0aa",.5),soffit=stone("#b98a62",.9,{emissive:0x8a5c34,emissiveIntensity:.35}),dark=stone("#2b2a29",.6),frame=stone("#3a3634",.5),bulb=stone("#fff0cc",.4,{emissive:0xffc987,emissiveIntensity:.5});
+    hk.masonry(drive,4.6,4.6,2);hk.masonry(tile,.075,.24,2);hk.masonry(coping,.075,.24,2);hk.masonry(square,.2,.2,2);hk.masonry(brick,.22,.11,1);hk.masonry(pale,1.2,.45,2);hk.masonry(cast,1.5,.9,2);
+    const face=(m,...pts)=>{let a=sheets.get(m);if(!a)sheets.set(m,a=[]);for(let i=1;i+1<pts.length;i++)a.push(...pts[0],...pts[i],...pts[i+1]);};
+    const lay=(m,ring,y=.026,holes=[])=>{for(const poly of cut(ring,holes))face(m,...poly.map(([x,h,z])=>[x,h+y,z]));};
+    const wall_=(m,p,q,y0,y1)=>{const [a,b]=[y0].flat().length>1?y0:[y0,y0],[c,d]=[y1].flat().length>1?y1:[y1,y1];face(m,[p[0],a,p[1]],[q[0],b,q[1]],[q[0],d,q[1]],[p[0],c,p[1]]);};
+    const plate=(m,ring,y)=>{for(const t of T.ShapeUtils.triangulateShape(ring.map(p=>new T.Vector2(...p)),[]))face(m,...t.map(i=>[ring[i][0],typeof y==="number"?y:y[i],ring[i][1]]));};
+    const block_=(ring,y0,y1,side,top=side,under=null)=>{ring.forEach((p,i)=>{const j=(i+1)%ring.length;wall_(side,p,ring[j],y0,typeof y1==="number"?y1:[y1[i],y1[j]]);});plate(top,ring,y1);if(under)plate(under,ring,y0);};
+    const mid=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],off=(p,q,k)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]);return [-(q[1]-p[1])/l*k,(q[0]-p[0])/l*k];};
+    // An upright wall of thickness t to the left of p to q.
+    const thick=(p,q,y0,y1,t,side=tile,top=coping)=>{const n=off(p,q,t),a=[p[0]+n[0],p[1]+n[1]],b=[q[0]+n[0],q[1]+n[1]],h=[y1].flat().length>1?y1:[y1,y1],l=[y0].flat().length>1?y0:[y0,y0];wall_(side,p,q,l,h);wall_(side,b,a,[l[1],l[0]],[h[1],h[0]]);wall_(side,a,p,l[0],h[0]);wall_(side,q,b,l[1],h[1]);face(top,[p[0],h[0],p[1]],[q[0],h[1],q[1]],[b[0],h[1],b[1]],[a[0],h[0],a[1]]);};
+    const bar=(m,p,q,w,h)=>line(m,v(p[0]+203.807,p[1]-.38,p[2]-384.512),v(q[0]+203.807,q[1]-.38,q[2]-384.512),w,h);
+    const post=(m,x,z,y0,y1,w)=>box(m,x+203.807,(y0+y1)/2-.38,z-384.512,w,y1-y0,w,.07),round=(m,x,z,y0,y1,r)=>put(barrel,m,v(x+203.807,(y0+y1)/2-.38,z-384.512),v(r,y1-y0,r)),barrel=new T.CylinderGeometry(1,1,1,20);
+    // ---- the ground: setts everywhere, the other paving on it
+    const POOL=[[-37.6,360.7],[-31.65,365.65],[-2.85,363.5],[12.45,350.65],[9.15,311.2],[-2.35,297.65],[-33.9,298.55],[-39.4,304.6],[-43,320],[-37.6,336]];
+    lay(setts,plot,.012,[POOL,...sunk.map(r=>r.ring)]);
+    // The drive, of concrete, from the mouth on Salisbury Road past the western wall of the museum and out again by the corner of the Cultural Centre.
+    lay(drive,[[-65.6,299.6],[-47.4,299],[-54,302.4],[-58.7,306.6],[-62.4,310.6],[-66.7,314.5],[-79.6,322.8],[-82.5,326],[-84.5,330.3],[-87.3,334],[-92,336.4],[-99.5,337.1],[-113.4,337.8],[-119.2,336.4],[-123.5,332.8],[-126.4,328],[-137.8,313.3],[-141,307.6],[-141.2,303.9],[-131.6,302.9],[-131.2,309.5],[-131.9,311.4],[-120.4,326.1],[-117.2,331],[-114.2,331.3],[-111.6,331.2],[-108,330.4],[-101,330],[-94,330],[-66,303.4]]);
+    // Red brick before the steps, pale and grey slabs along the hedge of the lawn, brown square tiles under the deck and along the ramp.
+    lay(brick,[[-47.4,298.8],[-54,302.4],[-52.2,304.2],[-46.4,299.7],[-39.9,299.3],[-39.9,298.4]]);
+    lay(pale,[[-54,302.4],[-58.7,306.6],[-62.4,310.6],[-66.7,314.5],[-79.6,322.8],[-80.2,325.9],[-78.4,324.2],[-65.1,315.8],[-56.9,307.6],[-52.4,303.9]]);
+    lay(square,[[-80.6,323.6],[-79.6,322.8],[-82.5,326],[-84.5,330.3],[-87.3,334],[-92,336.4],[-99.5,337.1],[-113.4,337.8],[-119.2,336.4],[-123.5,332.8],[-126,334],[-119,349],[-119,358],[-104,358],[-92,352],[-86,355],[-79,357.2],[-76.4,358],[-69.4,360.6],[-66,360.2],[-42.4,358.4],[-42.2,366.4],[-31.9,365.8],[-37.7,360.6],[-37.7,349],[-43.6,350.4],[-78,352.6]]);
+    // ---- the basement road
+    const fall=(t,deep)=>-deep*(t<.12?t*t/.24:(t-.06)/.94);
+    for(const [k_,{ring:[a,b,c,d],deep}] of sunk.entries()){const n=8,y=t=>fall(t,deep);for(let i=0;i<n;i++){const s=i/n,e=(i+1)/n,p=mid(a,b,s),q=mid(a,b,e),r=mid(d,c,e),o=mid(d,c,s);face(drive,[o[0],y(s),o[1]],[r[0],y(e),r[1]],[q[0],y(e),q[1]],[p[0],y(s),p[1]]);wall_(k_?pale:tile,p,q,[y(s),y(e)],0);wall_(pale,r,o,[y(e),y(s)],0);}
+      wall_(dark,b,c,-deep,-.9);wall_(tile,b,c,-.9,1);const k=off(b,c,-.3);wall_(tile,[c[0]+k[0],c[1]+k[1]],[b[0]+k[0],b[1]+k[1]],0,1);face(coping,[b[0],1,b[1]],[c[0],1,c[1]],[c[0]+k[0],1,c[1]+k[1]],[b[0]+k[0],1,b[1]+k[1]]);}
+    // The long wall between the way down and the drive: its end rises out of the ground, stepped brown tiles along its foot (2017-11-25, 2022-10-19).
+    {const a=[-66.4,303.2],b=[-93,327.6],u=t=>mid(a,b,t/36.1);thick(u(0),u(2.4),0,[.22,1.12],-.42);thick(u(2.4),b,0,1.12,-.42);for(let i=0;i<12;i++){const s=1.2+i*2.9;thick(u(s),u(s+2.9),fall((s+2.9)/36.1,4)-.02,fall(s/36.1,4)+.36,.03,square,square);}thick(b,[-94,328.6],0,1.12,-.42);thick([-94,328.6],[-100,328.9],0,.92,-.42);}
+    thick([-69.4,300],[-73.3,303.6],-.3,.4,.34,square,square);thick([-73.3,303.6],[-95.9,324.4],-1.4,.4,.34,square,square);
+    // Its way out, behind a wall with a broad sloping top and a corner cut off at the south (2022-05-04). 推斷：the northern side.
+    {const O=[[-132.1,312.3],[-118.2,330.1],[-116.8,330.9],[-114.2,330.8],[-114,328.4]];for(let i=1;i<O.length;i++)thick(O[i-1],O[i],0,.98,-.62);thick([-117,324.2],[-128.5,309.5],-.4,.45,.34,pale,pale);}
+    // ---- the eastern wing of the Cultural Centre; heights solved from the photographs of 2020-01-15 and 2022-10-26, within about a metre
+    const EAST=[-127,326],LONG=[EAST,[-79,385],[-97,386],[-108,372],[-127,373],[-128,354],[-128.6,347],[-137.4,335.9]],at=s=>mid(EAST,LONG[1],s/76.06);
+    block_([EAST,[-137.4,335.9],[-145,341.8],[-156.4,327.6],[-138,312]],0,[44,36.8,31,29.5,45.4],tile,coping);
+    plate(coping,LONG,15.6);plate(soffit,LONG,9.8);LONG.forEach((p,i)=>{if(i)wall_(tile,p,LONG[(i+1)%LONG.length],i===1?0:9.8,16);});
+    wall_(tile,EAST,LONG[1],9.8,12);wall_(tile,EAST,LONG[1],14.2,16);wall_(tile,EAST,at(2),12,14.2);wall_(tile,at(62),LONG[1],12,14.2);
+    {const n=off(EAST,LONG[1],.22),g=(s,k=1)=>{const p=at(s);return [p[0]+n[0]*k,p[1]+n[1]*k];};wall_(glass,g(2),g(62),12,14.2);for(let i=0;i<=40;i++)bar(frame,[g(2+i*1.5,.6)[0],12,g(2+i*1.5,.6)[1]],[g(2+i*1.5,.6)[0],14.2,g(2+i*1.5,.6)[1]],.05);for(const y of [12,14.2])bar(frame,[g(2,.4)[0],y,g(2,.4)[1]],[g(62,.4)[0],y,g(62,.4)[1]],.08,.08);}
+    block_([at(63.4),LONG[1],LONG[2],LONG[3],[-103,373]],0,9.8,tile);for(let i=0;i<9;i++)for(let k=0;k<3;k++){const p=at(24+i*4.5),n=off(EAST,LONG[1],2.2+k*3.6);round(bulb,p[0]+n[0],p[1]+n[1],9.62,9.8,.2);}
+    // The three-cornered part between it and the museum, with one band of windows to the south.
+    const NEAR=[-96,361],W1=[[-99,350],[-82,349],NEAR],w=mid(NEAR,W1[1],.556);plate(coping,W1,11);plate(soffit,W1,6.8);wall_(tile,W1[0],W1[1],3.3,11.2);wall_(tile,NEAR,W1[1],6.8,8.4);wall_(tile,NEAR,W1[1],9.6,11.2);wall_(tile,w,W1[1],8.4,9.6);wall_(glass,mid(NEAR,w,.01),w,8.4,9.6);wall_(tile,W1[0],NEAR,6.8,11.2);
+    {const far_=[-109,372.2];wall_(glass,NEAR,far_,6.9,9.6);wall_(soffit,NEAR,far_,3.3,6.9);wall_(tile,[-119,349],[-119,373],0,9.8);wall_(tile,[-133.4,332.1],[-125,349],0,9.8);wall_(tile,[-125,349],[-119,349],0,9.8);}
+    // The deck at the head of the ramp, with a tiled edge; round columns under it.
+    const DECK=[[-101.8,343.9],[-89.5,337.3],[-79.8,337.8],[-78.6,352.4],[-78,356.7],[-66,355.8],[-66.6,357.8],[-85.6,375.3],[-84.6,376],[-100,376],[-108,372],[-119,372],[-119,349],[-107,350.4]];
+    plate(square,DECK,3.3);plate(soffit,DECK,3.08);for(const i of [1,2,5,6])wall_(tile,DECK[i],DECK[i+1],3.08,i===2?3.6:3.75);thick(DECK[5],DECK[6],3.08,3.75,-.3);thick(DECK[6],DECK[7],3.08,3.75,-.3);
+    for(const [x,z] of [[-100.5,342],[-87.8,341.7],[-85.9,370.4],[-84.2,356.6],[-92.6,347.7],[-102.5,354.6],[-110.4,363.3]]){round(tile,x,z,.35,3.1,.65);round(dark,x,z,0,.35,.67);}
+    // Over the way in the name on a slanting board, its top cut by a steel edge that rises to the south-west (2022-05-04).
+    wall_(tile,[-89.5,337.2],[-102,343.9],3.05,[4.45,7.1]);wall_(soffit,[-102.1,344.15],[-89.6,337.45],3.05,[7.1,4.45]);{const a=[-87.9,336.5],b=[-102.6,344.4];for(const [k,m] of [[.9,zinc],[.05,zinc]]){const n=off(a,b,k);bar(m,[a[0]+n[0],4.6,a[1]+n[1]],[b[0]+n[0],8.15,b[1]+n[1]],.1,.34);}for(let i=0;i<=14;i++){const t=i/14,p=mid(a,b,t),n=off(a,b,.9);bar(zinc,[p[0],4.6+3.55*t,p[1]],[p[0]+n[0],4.6+3.55*t,p[1]+n[1]],.05,.12);}}
+    // Tiled beams that hang down over the drive like a fan (航空照片, 2022-05-04).
+    {const curve=(k,n=8)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return [-103.4-5.2*k+(4-9.6*k+5.2*k)*t*t*.95,5+1.7*t*.9+3.1*t*t,333.4+16.8*t];});for(let k=0;k<7;k++){const c=curve(k/6);for(let i=1;i<c.length;i++){const p=c[i-1],q=c[i],h=k%6?.5:1.5,s=k%6?.09:.2;for(const e of [-s,s])face(k%6?rib:tile,[p[0]+e,p[1],p[2]],[q[0]+e,q[1],q[2]],[q[0]+e,q[1]+h,q[2]],[p[0]+e,p[1]+h,p[2]]);face(k%6?rib:tile,[p[0]-s,p[1],p[2]],[p[0]+s,p[1],p[2]],[q[0]+s,q[1],q[2]],[q[0]-s,q[1],q[2]]);face(coping,[p[0]-s,p[1]+h,p[2]],[p[0]+s,p[1]+h,p[2]],[q[0]+s,q[1]+h,q[2]],[q[0]-s,q[1]+h,q[2]]);}}
+      bar(tile,[-110.6,6.5,344.9],[-102.2,6.5,344.9],.5,.8);post(tile,-110.2,344.9,0,7.4,.7);}
+    // ---- the ramp behind the museum, up to the east and back again to the deck. 推斷：the slope, from its length and the height of the deck
+    {const y=[0,1.65,1.65,3.3],up=[[-66,358.1],[-44.6,356.5]],lo=[[-66,360.1],[-44.6,358.5]],hi=[[-65,355.9],[-44.6,354.4]];
+      face(square,[lo[0][0],y[0]+.02,lo[0][1]],[lo[1][0],y[1],lo[1][1]],[up[1][0],y[1],up[1][1]],[up[0][0],y[0]+.02,up[0][1]]);
+      face(square,[hi[0][0],y[3],hi[0][1]],[hi[1][0],y[2],hi[1][1]],[up[1][0],y[2],up[1][1]],[up[0][0]+1,y[3],358]);face(rib,[hi[0][0],y[3]-.28,hi[0][1]],[hi[1][0],y[2]-.28,hi[1][1]],[up[1][0],y[2]-.28,up[1][1]],[up[0][0]+1,y[3]-.28,358]);
+      face(square,[hi[1][0],y[1],hi[1][1]],[-42.4,y[1],354.2],[-42.4,y[1],358.3],[lo[1][0],y[1],lo[1][1]]);
+      thick(lo[0],lo[1],0,[.95,y[1]+1],.36);thick(lo[1],[-42.4,358.3],0,y[1]+1,.36);thick([-42.4,358.7],[-42.4,354.2],0,y[1]+1,.36);thick([-42.4,354.2],hi[1],0,y[1]+1,.3);wall_(square,up[0],up[1],0,[.02,y[1]]);
+      thick(hi[1],hi[0],[y[2]-.28,y[3]-.28],[y[2]+1,y[3]+1],.26);thick(up[1],[-66,357.95],[y[2]-.28,3.02],[y[2]+1,4.3],.26);for(const [x,z,h] of [[-59,356.4,2.5],[-51.5,355.9,1.9]])post(tile,x,z,0,h,.6);}
+    // ---- the garden behind the ramp: pale stone round it, a still pool at its western end
+    {const G_=[[-85.6,361.9],[-81.2,366.7],[-42.3,364.2],[-42.3,359.2],[-66.2,360.8],[-69.4,360.6],[-76.6,357.8]],n=G_.length;G_.forEach((p,i)=>{if(i===3)return;thick(p,G_[(i+1)%n],0,i===4?.5:.9,.4,cast,cast);});thick([-74.6,366],[-69.2,360.9],0,.9,.4,cast,cast);plate(dark,[[-85.2,361.9],[-81,366.3],[-74.8,365.9],[-69.4,360.8],[-76.4,358]],.42);plate(earth,[[-74.2,366],[-42.4,364],[-42.4,359.3],[-69,361]],.62);}
+    // ---- the covered walk: square posts, long beams, slats like the teeth of a saw, sheets of glass on small studs
+    // Posts 6 m apart on two lines 2.9 m from one another (solved from 2020-01-15 and 2022-10-26); the last bay to the west has none on the north.
+    const canopy=(a,b,wide,n,posts=null)=>{const o=off(a,b,wide),e=.66/Math.abs(wide),P=(t,k,y)=>{const p=mid(a,b,t);return [p[0]+o[0]*k,y+rise(p[0],p[1]+o[1]*k),p[1]+o[1]*k];},L=Math.hypot(b[0]-a[0],b[1]-a[1]),at=i=>posts?(posts[i]-a[0])/(b[0]-a[0]):.02+.96*i/n;
+      for(const k of [e,1-e]){bar(steel,P(.004,k,3.12),P(.996,k,3.12),.12,.28);for(let i=0;i<=n;i++){const [x,y,z]=P(at(i),k,0);if(i||k===e||!posts)post(steel,x,z,y,3.02+y,.22);bar(steel,P(at(i),k,3.24),P(at(i),k,3.42),.03);}}
+      for(let i=0;i<=n;i++)bar(steel,P(at(i),.02,3.1),P(at(i),.98,3.1),.1,.16);const m=Math.round(L/.24);for(let i=0;i<m;i++){const t=(i+.5)/m,u=P(t,e+.02,2.92),w=P(t,.98-e,2.92),q=([x,y,z])=>[x,y+.19,z];face(pale,u,w,q(w),q(u));face(pale,w,u,q(u),q(w));}
+      for(let i=0;i<n+1;i++){const t=(i+.03)/(n+1),c=(i+.97)/(n+1);face(panes,P(t,0,3.44),P(c,0,3.44),P(c,1,3.44),P(t,1,3.44));for(const d of [.25,.75])bar(lamp,P((i+d)/(n+1),.2,3.3),P((i+d)/(n+1),.8,3.3),.05,.06);}};
+    canopy([-83,372.7],[-46.6,369.7],-4.2,5,[-79.2,-72.7,-67.6,-61.6,-55.6,-49.4]);canopy([-46.6,369.7],[-6,367.5],-3.4,7);canopy([-46.5,373.6],[-19.6,371.5],-3.1,4);
+    // The floor of the area `tst` lies at 0 and would cover them: a lid sets the mark at which it leaves dots out (ground/surface.js,
+    // ground/sunk.js). Looking straight down the map cuts off all that is below 0; then the lid itself, in the grey of the road, is what is seen.
+    {const at=[];for(const {ring:[a,b,c,d]} of sunk)for(const p of [a,b,c,a,c,d])at.push(p[0],.02,p[1]);const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(at,3));g.computeVertexNormals();
+      const lid=new T.Mesh(g,stone("#4f4d49",.95,{depthWrite:false,stencilWrite:true,stencilRef:128,stencilWriteMask:128,stencilFunc:T.AlwaysStencilFunc,stencilZPass:T.ReplaceStencilOp}));lid.name="museum_edge_lid";lid.renderOrder=-10.5;E.add(lid);}
+    for(const [m,a] of sheets){const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(a,3));g.computeVertexNormals();const o=new T.Mesh(g,m);o.name="museum_edge";E.add(o);}
   }
   // The elevated promenade forms the canopy of the lower public landing.
   const outer=[[-88.3,32.8],[-74.2,83],[-70.6,87.5],[-67.2,89.7],[-60.8,91.6],[61.3,81.5]];
@@ -227,12 +334,13 @@ window.buildTstGround=function(atlas){
     box(iron,x-2.12,.48,z-7.77,.59,1.05,.59);
     box(zinc,x-2.12,1.023,z-7.77,.62,.078,.62);
   }
-  for(const [x,z] of [[-102,14],[-87,16],[-78,20],[83,23],[77,53],[108,-13],[115,-49],[154,-21],[184,-22],[221,-29]])beacon(x,0,z,0);
+  for(const [x,z] of [[-102,14],[-87,16],[-78,20],[83,23],[77,53],[221,-29]])beacon(x,-low(x,z),z,0);
   // Keep pedestrian groups clear of the stair openings and tactile route.
   const clothes=[iron,timber,ochre,white,glass,rose,stone("#344259"),stone("#9b5146")];
   const skin=stone("#c99672"),hair=stone("#302824"),float=stone("#ce4b24");
   const head=new T.IcosahedronGeometry(1,1),hoop=new T.TorusGeometry(.304,.073,8,24);
   function walker(x,y,z,a,pose){
+    y-=low(x,z);
     const h=.9+rand()*.15,shirt=clothes[Math.floor(rand()*clothes.length)];
     const at=(u,t,d)=>v(x+h*(u*Math.cos(a)+d*Math.sin(a)),y+t*h,z+h*(d*Math.cos(a)-u*Math.sin(a)));
     const stride=pose===0?.24:0;
@@ -271,7 +379,7 @@ window.buildTstGround=function(atlas){
   for(const [u,w] of [[21.04,-42],[21.64,-43],[20.82,-47],[21.63,-48],[21.08,-51],[21.14,-52],[20.99,-52.72],[29.64,-45],[30,-46.2],[30.53,-48.6],[30.3,-49.68],[30,-50.4]]){
     walker(-168.84+.799*u-.601*w,.255,-13.14+.601*u+.799*w,-.66,1);
   }
-  for(const [x,z] of [[-56,18],[-20,40],[184,34],[52,-45],[-81,-25],[106,-2],[137,-39],[192,-39],[-21,-43]]){
+  for(const [x,z] of [[-56,18],[-20,40],[184,34],[52,-45],[-81,-25],[-21,-43],...atlas?[]:[[106,-2],[137,-39],[192,-39]]]){
     hk.contact(root,x,-.022,z,62,56,.31);
   }
   for(let j=0;j<8;j++){
@@ -293,6 +401,7 @@ window.buildTstGround=function(atlas){
       }
     }
   }
+  if(!atlas){
   block([[47,-57],[66,-73],[97,-33],[79,-20],[76,-37],[66,-49],[59,-43]],rose,13.6);
   block([[66,-9],[78,-10],[97,-21],[114,-17],[107,2],[97,10],[98,18],[69,21]],rose,10.4);
   slab(sand,[[77,-21],[96,-34],[122,-35],[112,-27],[139,-29],[140,-27],[118,-8],[105,1],[76,-4]],5.17,5.97,rose);
@@ -326,6 +435,7 @@ window.buildTstGround=function(atlas){
   arcade(121,-13.2,205.6,-19.93,19,4.29);
   arcade(139,-14.46,140,10,5,4.11);
   arcade(107,2,107.8,28,6,4.1);
+  }
   // Salisbury Road and the streets north of it are in the area `tst` (ground/tst-salisbury.js), measured kerb by kerb.
   // Salisbury Garden and the link from the museum apron to Victoria Dockside.
   // Continue the stone apron to the boardwalk at the KUBE court.
@@ -361,7 +471,7 @@ window.buildTstGround=function(atlas){
     walker(x,0,-8.5+rand()*5,pi*.74,1);
   }
   grown?.plant("tst");
-  for(const [x,z,h] of [[80,-41,13.61],[82,3,10.41]]){
+  if(!atlas)for(const [x,z,h] of [[80,-41,13.61],[82,3,10.41]]){
     for(let i=0;i<4;i++){
       box(iron,x+i*2.67-4,h+.61,z,2.42,1.21,4.36,.083);
       box(kerb,x+i*2.67-4,h+1.29,z,2.48,.15,4.46,.083);

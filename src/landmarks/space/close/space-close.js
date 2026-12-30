@@ -154,6 +154,9 @@ window.SpaceMuseumClose=api=>{
     M.root=std("#5b4b3f",.95);const r=hk.rng("space-roots");for(let i=0;i<34;i++){const a=r()*6.283,d=.25+r()*.75,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x+Math.cos(a)*.2,.1,z+Math.sin(a)*.2],[x-Math.cos(a)*.1,3.2+r()*2.4,z-Math.sin(a)*.1],.03+r()*.06,5);}for(let i=0;i<26;i++){const a=r()*6.283,d=1.2+r()*2.6,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x,2.4+r()*1.6,z],[x+.05,8.4,z],.012,3);}
   }
 
+  // Forty years of weather on the bronze: pale green on the upper sides, brown black under them, in patches.
+  for(const m of [M.bronze,M.bronzeDark])hk.shader(m,"space-bronze-v1",`{vec3 p=hkPos*3.;float a=.5+.5*sin(p.x*3.1+sin(p.y*4.3)*1.7)*sin(p.z*2.7+sin(p.y*2.9+p.x)*1.9),b=.5+.5*sin(p.y*9.+p.x*5.)*sin(p.z*7.+p.x*3.);
+    outgoingLight*=mix(vec3(.46,.42,.36),vec3(1.12,1.14,1.08),smoothstep(.2,.8,a*.7+b*.3));}`,{},"");
   // ---- ★ "Fook Bor General", Cheung Yee, bronze, 1984: eight jointed legs, a flat body, two raised claws
   {
     const g=group(G.art,"crab"),[X,Z]=CRAB,limb=(a,b,r0,r1,m=M.bronze,flat_=.8)=>{const A=new T.Vector3(...a),d=new T.Vector3(...b).sub(A),l=d.length(),c=new T.CylinderGeometry(r1,r0,l,9,3);const p=c.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)/l+.5,k=1+.16*Math.sin(t*Math.PI*2);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k*flat_);}c.computeVertexNormals();const o=new T.Mesh(c,m);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());g.add(o);return o;},knob=(p,r,m=M.bronze)=>{const o=new T.Mesh(new T.SphereGeometry(r,7,4),m);o.position.set(...p);g.add(o);};

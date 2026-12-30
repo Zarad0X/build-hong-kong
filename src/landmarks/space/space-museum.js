@@ -40,16 +40,16 @@ window.buildHongKongSpaceMuseum=detail=>{
   const std=(color,roughness=.8,metalness=0,more={})=>new T.MeshStandardMaterial({color,roughness,metalness,...more});
   const clad=window.HK_PROPS.cladding({hk,across:46,roofs:24,seed:"space-museum"}),relief=far?0:3;
   const M={
-    wall:std("#b8988b",.62),edge:std("#a78a7e",.7),band:std("#8f7466",.74),cap:std("#a78a7e",.7),slot:std("#231d1a",.95),soffit:std("#a99186",.86),
-    brick:std("#785b4f",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#3d3024",.8),step:std("#7d443c",.8),nose:std("#33363a",.7),
+    wall:std("#bfa399",.62),edge:std("#a78a7e",.7),band:std("#8f7466",.74),cap:std("#a78a7e",.7),slot:std("#231d1a",.95),soffit:std("#a99186",.86),
+    brick:std("#775e54",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#3d3024",.8),step:std("#7d443c",.8),nose:std("#45403e",.7),
     roof:std("#c9aa95",.9),line:std("#a77f72",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
-    steel:std("#b4b5b3",.38,.4),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
+    steel:std("#aca9a2",.42,.35),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
     glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#5f7139",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
     water:std("#432d1a",0.7,0,{transparent:true,opacity:far?1:.8}),
   };
   const tile=(m,size,color,grout,joint,more={})=>clad.tile(m,{color,grout,size,joint,relief,vary:.05,uv:true,...more});
-  tile(M.wall,[72,208],"#b8988b","#2d2320",9,{vary:.045});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
-  tile(M.brick,[140,140],"#785b4f","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
+  tile(M.wall,[72,208],"#bfa399","#2d2320",9,{vary:.045});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,800],"#a38a7a","#1e1816",26);
+  tile(M.brick,[140,140],"#775e54","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
   tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#a78a7e","#2d2320",9);tile(M.floor,[200,200],"#3d3024","#2c2821",12,{vary:.10});tile(M.roof,[300,300],"#c9aa95","#94847a",10,{vary:.05});
   clad.glass(M.glass,{sky:"#5f6d73",up:"#3f4a50",town:"#191c1d",mirror:.42,pane:[1.45,2.4],at:[0,.75],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
   clad.glass(M.sky,{sky:"#8fa1aa",up:"#74868f",town:"#2b3338",mirror:.6,pane:[2,2.6],at:[0,0],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
@@ -69,9 +69,9 @@ window.buildHongKongSpaceMuseum=detail=>{
     float near_=1.-smoothstep(.02,.07,p);vec2 id=floor(m/S);float one=sHash(id+cell*13.7);
     // Rain has run down the shell for forty years: long streaks, thicker towards the foot, and darker patches lying across it.
     float run=g.x*4.07,low=1.-smoothstep(1.,11.,g.y);
-    float streak=.5*sWave(vec2(run*3.1,g.y*.22))+.3*sWave(vec2(run*8.3,g.y*.35+3.))+.2*sWave(vec2(run*21.,g.y*.6+7.));
-    float dirt=smoothstep(.45,.85,streak)*(.35+.65*low)*(.45+.55*smoothstep(.3,.7,sWave(vec2(run*.13,g.y*.31+2.)))),patch_=smoothstep(.5,.85,sWave(vec2(run*.10,g.y*.55))*.65+sWave(vec2(run*.31,g.y*1.3+4.))*.35);
-    vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.9)*mix(vec3(1.),vec3(.80,.81,.81),patch_*.75);
+    float streak=.3*sWave(vec2(run*3.1,g.y*.22))+.35*sWave(vec2(run*8.3,g.y*.35+3.))+.35*sWave(vec2(run*21.,g.y*.6+7.));
+    float dirt=smoothstep(.42,.85,streak)*(.35+.65*low)*(.45+.55*smoothstep(.3,.7,sWave(vec2(run*.13,g.y*.31+2.)))),patch_=smoothstep(.5,.85,sWave(vec2(run*.10,g.y*.55))*.65+sWave(vec2(run*.31,g.y*1.3+4.))*.35);
+    vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.72)*mix(vec3(1.),vec3(.80,.81,.81),patch_*.6);
     vec3 dn=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),eye=sAtlas?sEye:cameraPosition,see=normalize((hkLocal*vec4(hkWorld-eye,0.)).xyz);
     vec3 r=reflect(see,normalize(dn+.05*near_*vec3(one-.5,sHash(id+7.)-.5,sHash(id+3.)-.5)));float facing=abs(dot(dn,see)),gloss=(.035+.42*pow(1.-facing,4.))*(1.-joint)*(1.-.5*dirt);
     vec3 above=mix(vec3(.38,.39,.40),vec3(.80,.82,.84),smoothstep(-.1,.6,r.y))*sDay;
@@ -130,7 +130,8 @@ window.buildHongKongSpaceMuseum=detail=>{
     hk.shader(M.water,"space-pool-v1",`{vec3 eye=wAtlas?wEye:cameraPosition;vec2 q=hkPos.xz;float d=distance(hkWorld,eye),calm=1.-smoothstep(15.,70.,d);
       vec3 n=normalize(vec3((sin(q.x*5.1+sin(q.y*3.3)*1.4)+.6*sin(q.x*11.+q.y*9.))*.030*calm,1.,(sin(q.y*6.3+sin(q.x*2.9)*1.3)+.6*sin(q.y*13.-q.x*7.))*.034*calm)),see=normalize((hkLocal*vec4(hkWorld-eye,0.)).xyz),r=reflect(see,n);
       float f=.02+.75*pow(1.-max(0.,-dot(see,n)),5.);vec3 back=mix(vec3(.27,.24,.20),vec3(.55,.56,.55),smoothstep(.0,.5,r.y))*wDay;
-      outgoingLight=mix(outgoingLight,back,f);diffuseColor.a=mix(diffuseColor.a,1.,f);}`,{wDay:hk.strength,wEye:{value:hk.view.eye},wAtlas:hk.view.onMap},"uniform mat4 hkLocal;uniform float wDay;uniform vec3 wEye;uniform bool wAtlas;");
+      float ru=(wNoise(q*vec2(5.,7.)+wNoise(q*2.)*2.)*.6+wNoise(q*vec2(13.,17.))*.4-.5)*2.;outgoingLight*=1.+.15*ru*calm;f=clamp(f*(1.+.45*ru*calm),0.,1.);
+      outgoingLight=mix(outgoingLight,back,f);diffuseColor.a=mix(diffuseColor.a,1.,f);}`,{wDay:hk.strength,wEye:{value:hk.view.eye},wAtlas:hk.view.onMap},"uniform mat4 hkLocal;uniform float wDay;uniform vec3 wEye;uniform bool wAtlas;float wHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}float wNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wHash(i),wHash(i+vec2(1.,0.)),f.x),mix(wHash(i+vec2(0.,1.)),wHash(i+1.),f.x),f.y);}");
     const water=new T.Mesh(g,M.water);water.position.y=WATER;water.name="space_museum_pool_water";water.userData.ground=true;pool.add(water);
     // Behind the pool in the south-west: a dark brick bank, and two round drums standing in the water.
     wall(pool,M.brown,[-5,33.4],[-5,21],-.05,.95);wall(pool,M.brown,[-4.45,20.8],[-4.45,33.2],-.14,.95);wall(pool,M.brown,[-4.45,33.2],[-5,33.4],-.14,.95);flat(pool,M.brick,[[-5,20.8],[-4.45,20.8],[-4.45,33.2],[-5,33.4]],.95);

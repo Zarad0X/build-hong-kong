@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {deflateRawSync} from "node:zlib";
+import {agree,gltfTriangles,grid,heights,levels,openZip,sheet,turned,walls} from "./ruler.mjs";
+
+test("the grid agrees with the Lands Department's own conversion to a centimetre",()=>{
+  for(const [p,e,n] of [[[114.172423,22.300156],835809.317,817913.021],[[114.1585,22.2816],834374.393,815858.343],[[114.0222,22.4445],820346.219,833905.207],[[114.2118,22.2193],839868.932,808959.932]]){
+    const g=grid(p);assert.ok(Math.abs(g[0]-e)<.01&&Math.abs(g[1]-n)<.01,`${p}: ${g}`);}
+  assert.equal(sheet([835809,817923]),"11-SW-4B");
+  assert.equal(sheet([835755,817253]),"11-SW-4D");
+  assert.equal(sheet([835809,818100]),"11-NW-24D");
+});
+
+test("one file is read out of a zip without the rest",async()=>{
+  const body=Buffer.from("wall ".repeat(400)),raw=deflateRawSync(body),name=Buffer.from("BUILDING/a.gltf"),pad=Buffer.alloc(200000,7);
+  const local=Buffer.alloc(30);local.writeUInt32LE(0x04034b50,0);local.writeUInt16LE(name.length,26);
+  const at=pad.length,head=Buffer.alloc(46);head.writeUInt32LE(0x02014b50,0);head.writeUInt16LE(8,10);head.writeUInt32LE(raw.length,20);head.writeUInt32LE(body.length,24);head.writeUInt16LE(name.length,28);head.writeUInt32LE(at,42);
+  const from=at+30+name.length+raw.length,end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50,0);end.writeUInt32LE(46+name.length,12);end.writeUInt32LE(from,16);
+  const file=Buffer.concat([pad,local,name,raw,head,name,end]);let read=0;
+  const zip=await openZip(file.length,async(a,b)=>{const d=file.subarray(a,b+1);read+=d.length;return d;});
+  assert.deepEqual(zip.names,["BUILDING/a.gltf"]);assert.equal(String(await zip.read(zip.names[0])),String(body));assert.ok(read<70000,`${read} bytes read`);
+});
+
+// A box as the department writes it: z up in the mesh, turned by the node; x, height, north when it comes out.
+function box(x0,x1,n0,n1,h0,h1){
+  const c=[[x0,n0,h0],[x1,n0,h0],[x1,n1,h0],[x0,n1,h0],[x0,n0,h1],[x1,n0,h1],[x1,n1,h1],[x0,n1,h1]],ix=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]].flatMap(([a,b,d,e])=>[a,b,d,a,d,e]);
+  const bin=Buffer.alloc(96+ix.length*2);c.flat().forEach((v,i)=>bin.writeFloatLE(v,i*4));ix.forEach((v,i)=>bin.writeUInt16LE(v,96+i*2));
+  return gltfTriangles({scenes:[{nodes:[0]}],nodes:[{matrix:[1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1],children:[1]},{mesh:0}],meshes:[{primitives:[{attributes:{POSITION:0},indices:1}]}],
+    accessors:[{bufferView:0,componentType:5126,count:8},{bufferView:1,componentType:5123,count:ix.length}],bufferViews:[{byteOffset:0},{byteOffset:96}]},bin);
+}
+test("a terrace too low and a wall too far in are found, and what is right is not",()=>{
+  const frame={half:40,cell:.5},official=[...box(-20,20,-10,10,10,60),...box(-20,20,-25,-10,10,25)],ours=[...box(-20,18.5,-10,10,0,50),...box(-20,20,-25,-10,0,14)];
+  const O=heights(official,frame),M=heights(ours,frame),datum=agree(O,M);
+  assert.ok(Math.abs(datum-10)<.01);
+  const [tower,terrace]=levels(O,M,{datum});
+  assert.ok(Math.abs(tower.ours-tower.official)<.01);assert.ok(Math.abs(terrace.ours-terrace.official+1)<.01);
+  assert.ok(Math.abs(terrace.z-17.5)<1,"z grows to the south");
+  const found=walls(official,ours,{datum}),east=found.find(w=>Math.round(w.facing)===90&&w.y1>40),north=found.find(w=>Math.round(w.facing)===0),west=found.find(w=>Math.round(w.facing)===270);
+  assert.ok(Math.abs(north.off)<.01&&Math.abs(west.off)<.01);assert.ok(Math.abs(east.off+1.5)<.01,`${east.off}`);
+});
+test("a model with a heading is measured in its own metres",()=>{
+  const [x,z]=turned(0,-10,90);assert.ok(Math.abs(x-10)<1e-9&&Math.abs(z)<1e-9);
+});

@@ -8,7 +8,7 @@
 
 - 業主、建築師、結構和幕牆顧問的項目頁、作品集、技術文章和期刊（例如 Arup Journal）。常有平面、剖面、樓層數和關鍵尺寸。
 - 政府公開的圖則和報告：環評報告（常附 1:500 測繪圖）、規劃署和城規會文件、立法會文件、屋宇署和地政總署的公開資料。
-- 地政總署的三維數據與地形圖、[空間數據共享平台](https://portal.csdi.gov.hk/)。使用前核對資料年代、精度和使用條款。
+- **地政總署三維模型**（[Open3Dhk](https://3d.map.gov.hk/mapviewer/app/download-api)，免費，須註明來源）：`npm run ruler -- <id>` 只取這座樓的幾件，列出天台高度和外牆位置差多少。只在本機當尺用，不放進倉庫和網站；同類還有[空間數據共享平台](https://portal.csdi.gov.hk/)。
 - [OpenStreetMap](https://www.openstreetmap.org/)：輪廓、層數、入口、周邊設施。`npm run outline` 和 `npm run context` 取的就是這裡。
 - 古物古蹟辦事處和保育項目的檔案、修復報告、測繪圖，適用於歷史建築。
 - 學位論文、學術論文和建築專書，常有別處找不到的圖紙和量測。

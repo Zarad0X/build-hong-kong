@@ -28,7 +28,7 @@
 
 1. **找資料。** 地標先用 `npm run new` 建好資料夾和筆記，再用 `references`、`context`、`aerial`；街區看[開工前先拿到的資料](docs/blocks.md#開工前先拿到的資料)。要有各個方向的照片、街景、航拍、圖則、官方高度和層數、地圖記錄，這些命令只是起點；更多來源見 [SOURCES.md](studio/SOURCES.md)。資料只留在本機，倉庫只記連結。
 2. **寫特徵表，然後才動手。** 寫在筆記裏（街區抄[範本](studio/templates/district.md)）。每一行寫明必須做到甚麼（尺寸、數目、顏色、字）、出處、是量度、照片還是推斷、怎樣做。只有這裏才有的加 ★。`npm run plan -- <id>` 通過才繼續。動手前用 `npm run studio -- find <材質或構件>` 查現成的。
-3. **先做草模，和照片比。** 只做體量、樓層、開口和主色，從三張以上照片的角度比：地標用 `npm run match -- <id> --rough cams.json`，街區用 `npm run street -- <views.json>`。比例錯在這一步改最便宜，草模也先給用戶看。地標四周的地面同時開工；跨兩邊的東西（天橋、簷篷）先定一方做全條。
+3. **先做草模，和照片比。** 只做體量、樓層、開口和主色，從三張以上照片的角度比：地標用 `npm run match -- <id> --rough cams.json`，再用 `npm run ruler -- <id>` 和官方三維模型對高度和外牆；街區用 `npm run street -- <views.json>`。比例錯在這一步改最便宜，草模也先給用戶看。地標四周的地面同時開工；跨兩邊的東西（天橋、簷篷）先定一方做全條。
 4. **做細節。** 先調材質：水、磚、金屬、玻璃、植物各用一個角度對準照片，才鋪開。其後由大到小，改動攢成一批才拍圖。做法見[製作手冊](studio/PLAYBOOK.md)。
 5. **自己先查。** `npm run inspect` 沒有 FAIL；逐行填特徵表的「結果」；由起點走到終點，看背面、天台和夜間。
 6. **獨立複核一次。** 開一個**全新的子代理**，只給它程式寫好的任務單，不給自己的說法。見[獨立複核](studio/QUALITY.md#獨立複核)。在這之前 `npm test` 會因為欠「差異清單」不過，屬正常。
@@ -47,7 +47,7 @@
 | 找資料 | `references`、`outline`、`context`、`aerial`（砌牆之前先看：地圖輪廓常常畫在騎樓裏面那道牆） |
 | 起步 | `new`、`plan` |
 | 和照片比 | `match`（地標）、`street`（街區；`--open` 可以在本機走進去看）、`blind`（新舊兩版盲比）、`compare`（單張照片疊合） |
-| 量一座 | `inspect`（`--quick` 約 5 秒）、`detail`、`site`、`flicker`、`gaps`、`budget`、`perf`（整區的速度和份量，可和 `main` 對照）、`terrain`、`hybrid`（Blender 件） |
+| 量一座 | `inspect`（`--quick` 約 5 秒）、`ruler`（和官方三維模型比）、`detail`、`site`、`flicker`、`gaps`、`budget`、`perf`（整區的速度和份量，可和 `main` 對照）、`terrain`、`hybrid`（Blender 件） |
 | 街區資料 | `ground`、`blocks`、`walkways`、`props` |
 | 交付 | `thumb`、`links`、`ready`、`scope`、`ledger` |
 | 維護 | `pulls`、`fonts`、`studio -- find／notes／review／check`、`build`、`pages:sync` |

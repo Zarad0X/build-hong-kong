@@ -40,8 +40,8 @@ window.buildPeninsula=detail=>{
     const L=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/L,(q[1]-p[1])/L],n=[-u[1],u[0]],at=(t,y,d=0)=>[p[0]+u[0]*t+n[0]*d,y,p[1]+u[1]*t+n[1]*d];
     return {L,u,n,at,p,q,turn:Math.atan2(n[0],n[1]),of:c=>(c-(Math.abs(u[0])>.5?p[0]:p[1]))/(Math.abs(u[0])>.5?u[0]:u[1]),
       pane(g,m,a,b,y0,y1,d=0,uv){face(g,m,[at(a,y0,d),at(b,y0,d),at(b,y1,d),at(a,y1,d)],uv);},
-      bar(g,m,a,b,y0,y1,d0,d1,skip=""){          // a bar on the wall from d0 out to d1; skip: e ends, t top, u underside
-        this.pane(g,m,a,b,y0,y1,d1);
+      bar(g,m,a,b,y0,y1,d0,d1,skip=""){          // a bar on the wall from d0 out to d1; skip: e ends, t top, u underside, f front
+        if(!skip.includes("f"))this.pane(g,m,a,b,y0,y1,d1);
         if(!skip.includes("e")){face(g,m,[at(a,y0,d0),at(a,y0,d1),at(a,y1,d1),at(a,y1,d0)]);face(g,m,[at(b,y0,d1),at(b,y0,d0),at(b,y1,d0),at(b,y1,d1)]);}
         if(!skip.includes("t"))face(g,m,[at(a,y1,d1),at(b,y1,d1),at(b,y1,d0),at(a,y1,d0)]);
         if(!skip.includes("u"))face(g,m,[at(a,y0,d0),at(b,y0,d0),at(b,y0,d1),at(a,y0,d1)]);
@@ -76,7 +76,8 @@ window.buildPeninsula=detail=>{
     white:stone("#d9d8d2",[1950,660],{joint:26,grout:"#7a7973"}),cap:std("#cfccc4",.75),
     glass:glassy("#24282b",{lit:.08,hang:[.3,.1,.02,.05],mirror:.1,cloth:["#8f8a7e","#a39d90","#7e7a70","#948d80"],glass:"#1b1e20"}),tglass:clad.glass(lived(std("#23282c",.12,.1),{lit:.05,hang:[.14,.06,.05,.03],cell:[1.9,3.3],mirror:.1,cloth:["#77746c","#8b877d","#6d6a63","#7c786e"],glass:"#16191c"}),{sky:"#595c69",up:"#454652",town:"#26262e",mirror:far?.45:.2,pane:[1.2,3.3],at:[0,46.1],joint:far?70:0,line:"#a9adab",tilt:.08,bow:.08}),
     dark:std("#3b3f43",.6,.15),bronze:std("#62584c",.55,.15),black:std("#26211e",.5,.15),steel:std("#b9bcba",.45,.35),
-    green:std("#4d8f7c",.85),navy:std("#2a5a86",.85),teal:std("#0c5645",.8,0,{side:T.DoubleSide}),teal2:std("#0f6350",.8,0,{side:T.DoubleSide}),brown:std("#4a2a1d",.55),dish:std("#d7d9d6",.6,0,{side:T.DoubleSide}),cove:std("#d3c8b4",.75,0,far?{}:{emissive:new T.Color("#8f7f66"),emissiveIntensity:.16}),slate:std("#767d79",.9),plant:std("#5c5f61",.85),timber:std("#8f7f6d",.85),
+    green:std("#4d8f7c",.85),navy:std("#2a5a86",.85),teal:std("#155748",.8,0,{side:T.DoubleSide}),teal2:std("#1a6353",.8,0,{side:T.DoubleSide}),brown:std("#4a2a1d",.55),dish:std("#d7d9d6",.6,0,{side:T.DoubleSide}),cove:std("#d3c8b4",.75,0,far?{}:{emissive:new T.Color("#8f7f66"),emissiveIntensity:.16}),slate:std("#767d79",.9),plant:std("#5c5f61",.85),timber:std("#8f7f6d",.85),
+    dim:far?null:clad.glass(std("#191b1c",.12,.1),{sky:"#4b5155",up:"#33383b",town:"#1c1f21",mirror:.2,pane:[1,1.5],at:[0,0],joint:0,line:"#222",tilt:.2,bow:.2}),
     dark2:clad.glass(std("#1c2f31",.12,.1),{sky:"#7b9698",up:"#4d6a6d",town:"#233b3d",mirror:.36,pane:[1.35,6],at:[0,0],joint:far?0:40,line:"#7d8683",tilt:.1,bow:.12}),
     hedge:std("#33421f",.95),pave:far?std("#5a5957",.95):clad.tile(std("#565553",.9),{color:"#565553",grout:"#33322f",size:[105,105],joint:9,vary:.16})
   };
@@ -156,7 +157,7 @@ window.buildPeninsula=detail=>{
   band(hotel,M.trim,1.6,37.76,1.68,38.02);band(hotel,M.trim,1.68,38.02,1.88,38.1);band(hotel,M.trim,1.88,38.1,1.88,38.42);
   band(hotel,M.cap,1.88,38.42,0,38.5);band(hotel,M.cap,0,38.5,-.75,38.5);
   // the ends of the two wings beside the tower
-  for(const [x,s] of [[23.75,-1],[-23.78,1]]){const p=[x,N],q=[x,-30.8],w=s<0?wall(q,p):wall(p,q);w.pane(hotel,M.wall,0,w.L,14.2,37.7);const e=[[x,37.76,N],[x,37.76,N-1.6],[x,38.02,N-1.68],[x,38.42,N-1.88],[x,38.5,N]];face(hotel,M.trim,s<0?e:[...e].reverse());}
+  for(const [x,s] of [[23.75,-1],[-23.78,1]]){const p=[x,N],q=[x,-30.8],w=s<0?wall(p,q):wall(q,p);w.pane(hotel,M.wall,0,w.L,14.2,37.7);const e=[[x,37.76,N],[x,37.76,N-1.6],[x,38.02,N-1.68],[x,38.42,N-1.88],[x,38.5,N]];face(hotel,M.trim,s>0?e:[...e].reverse());}
   // first band with its key, on the three streets
   const low=(d)=>[[IE,S+d],[X1+d,S+d],[X1+d,N-d],[X0-d,N-d],[X0-d,S+d],[IW,S+d]],lb=(m,d0,y0,d1,y1,u)=>{const a=low(d0),b=low(d1),s=u&&along(a);strip(hotel,m,a.map(p=>[p[0],y0,p[1]]),b.map(p=>[p[0],y1,p[1]]),u&&s.map(v=>v/u),0,1);};
   lb(M.trim,0,7.45,.18,7.6);lb(M.trim,.18,7.6,.18,7.86);lb(M.trim,.18,7.86,.45,7.95);lb(M.key,.45,7.95,.45,8.5,.92);lb(M.trim,.45,8.5,0,8.56);
@@ -165,11 +166,11 @@ window.buildPeninsula=detail=>{
   both(MID,()=>{
     block(roof,M.cap,24.4,40.95,38.45,39.15,-32.2,32.3,"u");block(roof,M.plant,25.55,39.8,39.15,40.3,-30.9,19.9,"ut");
     const well=[[26.6,19.95],[38.75,19.95],[38.75,28],[26.6,28]],o=[[24.4,-32.1],[41.03,-32.1],[41.03,30.3],[24.4,30.3]],i=[[25.55,-30.9],[39.85,-30.9],[39.85,29.07],[25.55,29.07]];
-    flat(roof,M.dark,o,40.3,false,[well]);flat(roof,M.slate,o,41,true,[i]);flat(roof,M.slate,i,41.75,true,[well]);flat(roof,M.slate,well,37.9);
+    flat(roof,M.dark,o,40.3,false,[well]);flat(roof,M.slate,o,41,true,[i]);flat(roof,M.slate,i,41.75,true,[well]);flat(roof,M.slate,well,37.9);for(let k=0;k<4;k++){const a=well[k],b=well[(k+1)%4],w=wall(b,a);w.pane(roof,M.plant,0,w.L,37.9,k===0?41.75:k===2?40.1:40.6);}
     for(const [r,m,y0,y1] of [[o,M.dark,40.3,41],[i,M.dark,41,41.75]])for(let k=0;k<4;k++){const a=r[(k+1)%4],b=r[k];wall(a,b).pane(roof,m,0,Math.hypot(a[0]-b[0],a[1]-b[1]),y0,y1);}
     block(roof,M.dark,25.8,39.7,41.75,42.8,18.95,19.95,"u");
     face(roof,M.timber,[[26.6,40.1,28],[38.75,40.1,28],[38.75,42.45,20.2],[26.6,42.45,20.2]]);for(const x of [26.6,38.75]){const q=[[x,40.1,28],[x,42.45,20.2],[x,40.1,20.2]];face(roof,M.dark,q);face(roof,M.dark,[...q].reverse());}
-    block(roof,M.slate,24.1,30.9,41.7,42.8,-6.8,.28,"u");
+    block(roof,M.slate,24.1,30.9,41.7,42.8,-6.8,.28,"u");block(roof,M.plant,29.1,36.9,41.75,42.28,-24,-14,"u");
     block(roof,M.slate,15.72,25.6,37.8,41,-10.4,C-.06,"u");block(roof,M.trim,15.7,IE,38.5,39.1,C-.1,C+.02,"u");
     if(far){block(roof,M.trim,15.7,IE,40.55,41,C-.3,C+.12);wall([15.7,C],[IE,C]).pane(roof,M.dark,0,IE-15.7,39.1,40.55,-.02);}
     flat(roof,M.cap,[[-0.2+MID,C],[15.8,C],[15.8,6.3],[-0.2+MID,6.3]],38.5);

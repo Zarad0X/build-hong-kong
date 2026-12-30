@@ -34,13 +34,13 @@ window.PeninsulaClose=k=>{
     for(const t of v){const x=a+(b-a)*t;w.bar(g,frame,x-f/2,x+f/2,y0+f,y1-f,-d,e+.02,"tu");}for(const t of h){const y=y0+(y1-y0)*t;w.bar(g,frame,a+f,b-f,y-f/2,y+f/2,-d,e+.02,"e");}};
   // the moulded stone surround of the windows of 1928: fretted strips, a small cornice, a sill on two feet
   const casing=(w,g,a,b,y0,y1,big=0)=>{const m=M.trim,e=.36+big*.14,i=.14;for(const [p,q] of [[a-i,a],[b,b+i]])w.bar(g,m,p,q,y0,y1,0,.05,"tu");
-    for(const [p,q] of [[a-e,a-i],[b+i,b+e]]){w.bar(g,m,p,q,y0,y1+.12,0,.09,"tu");w.pane(g,fret,p+.02,q-.02,y0+.05,y1-.06,.093,[[0,0],[1,0],[1,(y1-y0)/.62],[0,(y1-y0)/.62]]);}
+    for(const [p,q] of [[a-e,a-i],[b+i,b+e]]){w.bar(g,m,p,q,y0,y1,0,.09,"tuf");w.pane(g,fret,p,q,y0,y1,.09,[[0,0],[1,0],[1,(y1-y0)/.62],[0,(y1-y0)/.62]]);}
     w.bar(g,m,a-e,b+e,y1,y1+.3,0,.07,"tu");w.bar(g,m,a-e-.07,b+e+.07,y1+.24+big*.1,y1+.34+big*.1,0,.17,"");w.bar(g,m,a-e-.16,b+e+.16,y1+.34+big*.1,y1+.46+big*.1,0,.27);
     w.bar(g,m,a-e-.14,b+e+.14,y0-.17,y0,0,.22);for(const [p,q] of [[a-e,a-e+.24],[b+e-.24,b+e]])w.bar(g,m,p,q,y0-.4,y0-.17,0,.13,"t");};
   // balusters from a to b on a wall (or along points), with rail and base
   const balustrade=(w,g,a,b,y0,h,d,step=.225)=>{w.bar(g,M.trim,a,b,y0,y0+h*.12,d-.12,d+.12);w.bar(g,M.trim,a,b,y0+h*.86,y0+h,d-.14,d+.14);const n=Math.max(1,Math.round((b-a)/step));for(let i=0;i<n;i++)inst(g,h<.6?stub:baluster,M.trim,w.at(a+(b-a)*(i+.5)/n,y0+h*.12,d),w.turn,[1,h*.74,1]);};
-  const round=(g,P,y0,h)=>{for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],w=wall(a,b);w.bar(g,M.trim,0,w.L,y0,y0+h*.12,-.12,.12,"e");w.bar(g,M.trim,0,w.L,y0+h*.86,y0+h,-.14,.14,"e");}
-    let L=0;const s=[0];for(let i=1;i<P.length;i++)s.push(L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const n=Math.round(L/.23);for(let i=0;i<n;i++){const t=(i+.5)*L/n;let j=0;while(s[j+1]<t)j++;const f=(t-s[j])/(s[j+1]-s[j]),x=P[j][0]+(P[j+1][0]-P[j][0])*f,z=P[j][1]+(P[j+1][1]-P[j][1])*f;for(const X of [x,2*MID-x])inst(g,baluster,M.trim,[X,y0+h*.12,z],0,[1,h*.74,1]);}};
+  const round=(g,P,y0,h,posts)=>{for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],w=wall(a,b);w.bar(g,M.trim,0,w.L,y0,y0+h*.12,-.12,.12,"e");w.bar(g,M.trim,0,w.L,y0+h*.86,y0+h,-.14,.14,"e");}
+    if(!posts)return;let L=0;const s=[0];for(let i=1;i<P.length;i++)s.push(L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const n=Math.round(L/.23);for(let i=0;i<n;i++){const t=(i+.5)*L/n;let j=0;while(s[j+1]<t)j++;const f=(t-s[j])/(s[j+1]-s[j]),x=P[j][0]+(P[j+1][0]-P[j][0])*f,z=P[j][1]+(P[j+1][1]-P[j][1])*f;for(const X of [x,2*MID-x])inst(g,baluster,M.trim,[X,y0+h*.12,z],0,[1,h*.74,1]);}};
 
   // ---- the walls of 1928
   const firstHoles=n=>(FIRST[n]??[]).map(c=>({c,a:W[n].of(c)-1.25,b:W[n].of(c)+1.25,y0:9.7,y1:12.75}));
@@ -65,10 +65,10 @@ window.PeninsulaClose=k=>{
     const w=W[n],m=w.of(n==="pavE"?32.8:-32.6),H=[],big=firstHoles(n),ends=[-6.55,-4.35,4.35,6.55];
     for(const y of ROW)for(const e of ends)H.push({a:m+e-.57,b:m+e+.57,y0:y,y1:y+2});const top=ends.map(e=>({a:m+e-.54,b:m+e+.54,y0:32.75,y1:34.55}));
     const bay={a:m-2.05,b:m+2.05,y0:8.95,y1:31.4},ar={a:m-1.4,b:m+1.4,y0:32.75,y1:34.4,arch:true};ar.y1=32.95+1.4;
-    w.holed(hotel,M.wall,0,w.L,8.55,37.7,[...H,...big,...top,bay,ar]);for(const o of H){glaze(w,hotel,o,{f:.055,h:[.62]});casing(w,hotel,o.a,o.b,o.y0,o.y1);}for(const o of big)bigWindow(n,o);for(const o of top)glaze(w,hotel,o,{f:.055});
+    w.holed(hotel,M.wall,0,w.L,8.55,37.7,[...H,...big,...top,bay,ar]);for(const o of H){glaze(w,hotel,o,{f:.055});casing(w,hotel,o.a,o.b,o.y0,o.y1);}for(const o of big)bigWindow(n,o);for(const o of top)glaze(w,hotel,o,{f:.055});
     // loggias
     const D=.95;jambs(w,hotel,M.trim,bay,D);const LV=[13.85,18.3,22.65,27];
-    for(const y of LV){w.bar(hotel,M.trim,m-2.05,m+2.05,y,y+.55,-D,.03,"e");w.bar(hotel,M.trim,m-2.15,m+2.15,y+.55,y+.72,-D,.16);w.pane(hotel,M.key,m-2,m+2,y+.16,y+.46,.034,[[0,0],[4.5,0],[4.5,1],[0,1]]);
+    for(const y of LV){w.bar(hotel,M.trim,m-2.05,m+2.05,y,y+.55,-D,.03,"e");w.bar(hotel,M.trim,m-2.15,m+2.15,y+.55,y+.72,-D,.16);w.pane(hotel,M.key,m-2,m+2,y+.16,y+.46,.055,[[0,0],[4.5,0],[4.5,1],[0,1]]);
       balustrade(w,hotel,m-1.42,m+1.42,y+.72,.72,-.16);}
     const back={a:m-1.45,b:m+1.45},fl=[8.95,...LV.map(y=>y+.72)],ce=[...LV,31.4];
     for(let i=0;i<5;i++){const o={...back,y0:i?fl[i]+.08:fl[i]+.1,y1:i?ce[i]-.25:12.6},v=wall(w.at(0,0,-D).filter((_,j)=>j!==1),w.at(w.L,0,-D).filter((_,j)=>j!==1));v.holed(hotel,M.trim,m-2.05,m+2.05,fl[i]-.02,ce[i],[o]);glaze(v,hotel,o,{d:.12,f:.07,v:i?[.33,.67]:[.27,.5,.73],h:i?[]:[.3,.75]});
@@ -113,7 +113,7 @@ window.PeninsulaClose=k=>{
       else if(o.loggia){jambs(w,tower,M.trim,o,1.5);w.pane(tower,M.glass,o.a,o.b,o.y0,o.y1,-1.5);for(const t of [.2,.5,.8])w.bar(tower,M.bronze,o.a+(o.b-o.a)*t-.05,o.a+(o.b-o.a)*t+.05,o.y0,o.y1,-1.5,-1.42,"tu");balustrade(w,tower,o.a,o.b,o.y0,.95,-.2);for(const t of [.33,.67])inst(tower,column,M.trim,w.at(o.a+(o.b-o.a)*t,o.y0,-.22),w.turn,[1.3,o.y1-o.y0,1.3]);w.bar(tower,M.trim,o.a-.2,o.b+.2,o.y1,o.y1+.4,0,.22);}
       else normal(w,tower,o);
     }
-    for(const s of [1,-1])for(const x of [5,-5.35])if(s>0)for(let i=0;i<6;i++)w.pane(tower,M.dark,w.of(x)-.18,w.of(x)+.18,15.6+4.18*i,17.9+4.18*i,.02);
+    for(const s of [1,-1])for(const x of [5,-5.35])if(s>0)for(let i=0;i<6;i++)w.pane(tower,M.dark,w.of(x)-.18,w.of(x)+.18,15.6+4.18*i,17.9+4.18*i,.05);
     w.bar(tower,M.trim,0,w.L,38.1,38.6,0,.35,"e");w.bar(tower,M.trim,0,w.L,45.1,45.5,0,.3,"e");
   }
   // two level lines on every floor, uprights in pairs
@@ -130,7 +130,7 @@ window.PeninsulaClose=k=>{
           const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(u,2));const o=new T.Mesh(g,new T.MeshBasicMaterial({map,color:new T.Color(power,power,power),blending:T.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));o.name="peninsula_"+name;o.visible=false;o.renderOrder=4;hotel.add(o);wash.push(o);};
         const long=["south","courtE","courtW","east","west","pavE","pavW","northE","northW"].map(n=>W[n]);add("eaves",fade(false),.62,long.map(w=>[w,0,w.L,32.4,37.7,.46]));
         add("awningroof",fade(true),.5,["south","courtE","courtW"].map(n=>[W[n],0,W[n].L,14.95,29,.3]));const lod=[];for(const n of ["pavE","pavW"]){const w=W[n],m=w.of(n==="pavE"?32.8:-32.6);for(const y of [9,14.6,19.05,23.4,27.75])lod.push([w,m-2,m+2,y,y+3.8,.02]);for(const c of FIRST[n])lod.push([w,w.of(c)-1.9,w.of(c)-1.3,9.4,14,.14],[w,w.of(c)+1.3,w.of(c)+1.9,9.4,14,.14]);}add("loggias",fade(true),.6,lod);
-        const dots=[];for(const w of [more.tw.s1,more.tw.s2])for(const y of more.TROW)for(const c of more.COL)for(const s of [-1,1]){const x=w.of(s*(c+1.72));if(x>0&&x<w.L)dots.push([w,x-.13,x+.13,y-.3,y+.05,.1]);}add("lamps",fade(true),1,dots);const B=k.verandahWalls;add("porch",fade(false),.55,B.map(w=>[w,0,w.L,1.1,7.3,.12]));}
+        const dots=[];for(const w of [more.tw.s1,more.tw.s2])for(const y of more.TROW)for(const c of more.COL)for(const s of [-1,1]){const x=w.of(s*(c+1.72));if(x>0&&x<w.L)dots.push([w,x-.13,x+.13,y-.3,y+.05,.1]);}add("lamps",fade(true),1,dots);const B=k.verandahWalls;add("cafe",fade(false),.5,B.map(w=>[w,.1,w.L-.1,9.9,12,-.1]));add("porch",fade(false),.55,B.map(w=>[w,0,w.L,1.1,7.3,.12]));}
       for(const {g,geo,m,poses} of sets.values()){const o=new T.InstancedMesh(geo,m,poses.length);poses.forEach((p,i)=>o.setMatrixAt(i,p));o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();o.castShadow=o.receiveShadow=true;o.name=g.name+"_set";g.add(o);}
     },
     // every other material still darkens under porches and eaves, so that shade has one colour on all of them

@@ -6,13 +6,9 @@ import path from "node:path";
 import {openPage,serve} from "./browser.mjs";
 import {atlasRoutes,root} from "./registry.mjs";
 
-const inPage=job=>`(async()=>{
-  const T=window.THREE,job=${JSON.stringify(job)};if(window.HK_OCCLUSION)window.HK_OCCLUSION.repaint=null;
-  const model=window.buildHongKongLandmark(job.id);model.userData.setPreviewView?.("orbit");model.updateMatrixWorld(true);
-  model.traverse(o=>{if(o.name==="studio_only_road_extension")o.visible=false;});
-  const theirs=new T.Group(),inner=new T.Group();theirs.rotation.y=job.heading*Math.PI/180;inner.position.set(-job.at[0],-job.datum,job.at[1]);theirs.add(inner);
-  const get=f=>fetch("/ruler/"+f).then(r=>r.arrayBuffer()),kind={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},wide={SCALAR:1,VEC2:2,VEC3:3};
-  for(const name of job.pieces){
+// Runs in a page with THREE: puts one official piece, with its photographs, into a group.
+export const pieceLoader=`const get=f=>fetch("/ruler/"+f).then(r=>r.arrayBuffer()),kind={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array},wide={SCALAR:1,VEC2:2,VEC3:3};
+  const loadPiece=async(name,inner)=>{
     const g=JSON.parse(new TextDecoder().decode(await get(name+".gltf"))),bin=await get(name+".bin"),maps=await Promise.all((g.images??[]).map(async i=>{const t=new T.Texture(await createImageBitmap(new Blob([await get(i.uri)])));t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;return t;}));
     const take=i=>{const a=g.accessors[i],v=g.bufferViews[a.bufferView],K=kind[a.componentType],w=wide[a.type],at=(v.byteOffset??0)+(a.byteOffset??0),step=v.byteStride??w*K.BYTES_PER_ELEMENT,out=new K(a.count*w);for(let k=0;k<a.count;k++)out.set(new K(bin.slice(at+k*step,at+k*step+w*K.BYTES_PER_ELEMENT)),k*w);return new T.BufferAttribute(out,w);};
     const add=(k,to)=>{const n=g.nodes[k],o=new T.Group();if(n.matrix)o.applyMatrix4(new T.Matrix4().fromArray(n.matrix));to.add(o);
@@ -20,7 +16,15 @@ const inPage=job=>`(async()=>{
         const m=g.materials?.[p.material]?.pbrMetallicRoughness,t=m?.baseColorTexture;o.add(new T.Mesh(q,new T.MeshBasicMaterial({map:t?maps[g.textures[t.index].source]:null,color:t?"#fff":"#999",side:T.DoubleSide,toneMapped:false})));}
       for(const c of n.children??[])add(c,o);};
     for(const k of g.scenes[g.scene??0].nodes)add(k,inner);
-  }
+  };`;
+
+const inPage=job=>`(async()=>{
+  const T=window.THREE,job=${JSON.stringify(job)};if(window.HK_OCCLUSION)window.HK_OCCLUSION.repaint=null;
+  const model=window.buildHongKongLandmark(job.id);model.userData.setPreviewView?.("orbit");model.updateMatrixWorld(true);
+  model.traverse(o=>{if(o.name==="studio_only_road_extension")o.visible=false;});
+  const theirs=new T.Group(),inner=new T.Group();theirs.rotation.y=job.heading*Math.PI/180;inner.position.set(-job.at[0],-job.datum,job.at[1]);theirs.add(inner);
+  ${pieceLoader}
+  for(const name of job.pieces)await loadPiece(name,inner);
   theirs.updateMatrixWorld(true);
   const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.outputColorSpace=T.SRGBColorSpace;const A=new T.Scene(),B=new T.Scene();A.background=B.background=new T.Color("#b7c9d6");A.add(theirs);B.add(model);window.HK_STUDIO_LIGHT.rig(r,B);
   const box=new T.Box3().setFromObject(theirs),lo=box.min,hi=box.max,Y0=-1.5,Y1=hi.y+3,half=Math.max(Math.abs(lo.x),hi.x,Math.abs(lo.z),hi.z)+3,out=[];

@@ -4,6 +4,7 @@
 //                                      without --after: the files as they are now. The cameras are those of
 //                                      npm run match -- --look (docs there), else the "hint" cameras in match.json
 //   npm run blind -- <id> --answer f.json
+//   npm run blind -- <views.json> …    the same for a street, from the photographs of its views file (npm run street)
 //
 // Writes shots/<id>/blind/ (task.md and one sheet per question), which is all the judge is given, and beside it
 // shots/<id>/blind-key.json. Each photograph is asked about twice, with A and B exchanged, and two questions show one
@@ -12,13 +13,13 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {randomInt} from "node:crypto";
-import {mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
-import {tmpdir} from "node:os";
+import {mkdir,readFile,rm,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {openPage,serve} from "./browser.mjs";
+import {openPage,serve,workFolder} from "./browser.mjs";
 import {roughScript} from "./match.mjs";
 import {root} from "./registry.mjs";
+import {page as streetPage} from "./street.mjs";
 import {misplaced} from "./swatch.mjs";
 
 const other={before:"after",after:"before"};
@@ -104,17 +105,18 @@ const sheetScript=(q,n)=>`(()=>{
 const bytes=data=>Buffer.from(data.split(",")[1],"base64"),json=async file=>JSON.parse(await readFile(file,"utf8"));
 
 // The atlas as it was at a commit, in a folder of its own, with that commit's own list of landmarks.
-async function atlas(ref,work,name){
+async function atlas(ref,work,name,street){
   let tree=root;
   if(ref){
     tree=path.join(work,name);await mkdir(tree);const file=tree+".tar";
     for(const [command,args] of [["git",["archive","-o",file,ref,"src","tools","package.json"]],["tar",["-xf",file,"-C",tree]]]){const run=spawnSync(command,args,{cwd:root,encoding:"utf8"});assert(run.status===0,`${ref}: ${run.stderr}`);}
   }
-  const {source,atlasRoutes}=await import(pathToFileURL(path.join(tree,"tools/registry.mjs")));return serve(source,0,atlasRoutes);
+  const load=file=>import(pathToFileURL(path.join(tree,"tools",file))),{source,atlasRoutes}=await load("registry.mjs");
+  return serve(source,0,street?await streetPage(...street,{atlasRoutes,coreScripts:(await load("sandbox.mjs")).coreScripts}):atlasRoutes);
 }
 
 async function main([id,...args]){
-  const value=name=>args.includes(name)?args[args.indexOf(name)+1]:null,dir=path.join(root,"shots",id??""),keyFile=path.join(dir,"blind-key.json"),out=path.join(dir,"blind");
+  const value=name=>args.includes(name)?args[args.indexOf(name)+1]:null,street=/\.views\.json$/.test(id??"")?await json(path.resolve(id)):null,place=street?"street/"+path.basename(id).replace(".views.json",""):id??"",dir=path.join(root,"shots",place),keyFile=path.join(dir,"blind-key.json"),out=path.join(dir,"blind");
   if(id&&value("--answer")){
     const key=await json(keyFile),got=count(key.questions,(await json(path.resolve(value("--answer")))).answers),e=key.errors,n=(v,d=1)=>v===null?"—":v.toFixed(d);
     for(const [photo,r] of Object.entries(got.photos))console.log(`  ${photo}: ${{wins:"the new version",losses:"the old version",ties:"tie",split:"not the same answer both times"}[r]}`);
@@ -125,16 +127,22 @@ async function main([id,...args]){
     if(!got.reliable)console.log("UNRELIABLE: this judge saw a difference between two identical pictures. Ask another one.");
     console.log(`Verdict: ${got.verdict}`);return;
   }
-  assert(id&&value("--before"),"Usage: npm run blind -- <id> --before <git ref> [--after <git ref>] [--cams cams.json] [--only a,b] | <id> --answer f.json");
-  const only=value("--only")?.split(","),cams=value("--cams")?await json(path.resolve(value("--cams"))):
+  assert(id&&value("--before"),"Usage: npm run blind -- <id | views.json> --before <git ref> [--after <git ref>] [--cams cams.json] [--only a,b] | <id | views.json> --answer f.json");
+  const only=value("--only")?.split(","),cams=street?Object.fromEntries(Object.entries(street.views).filter(([,v])=>v.file).map(([n,v])=>[n,{photo:v.file}])):value("--cams")?await json(path.resolve(value("--cams"))):
     Object.fromEntries(Object.entries((await json(path.join(dir,"match.json"))).photos).filter(([,p])=>p.relevant!==false&&p.hint?.at&&p.hint.to).map(([f,p])=>[f.replace(/\.\w+$/,""),{...p.hint,photo:f}]));
   const names=Object.keys(cams).filter(n=>cams[n].photo&&(!only||only.includes(n)));assert(names.length,"No camera with a photograph. There are: "+Object.keys(cams).join(", "));
-  const work=await mkdtemp(path.join(tmpdir(),"bhk-blind-")),shots=Object.fromEntries(names.map(n=>[n,{}])),photos={},page=await openPage({width:1400,height:900});
+  const work=await workFolder("blind"),shots=Object.fromEntries(names.map(n=>[n,{}])),photos={},page=await openPage({width:1400,height:900});
   try{
-    for(const n of names)photos[n]="data:image/jpeg;base64,"+(await readFile(path.resolve(dir,"refs",cams[n].photo))).toString("base64");
+    for(const n of names)photos[n]="data:image/jpeg;base64,"+(await readFile(path.resolve(dir,street?"photos":"refs",cams[n].photo))).toString("base64");
     for(const name of ["before","after"]){
-      const server=await atlas(value("--"+name),work,name);
+      const server=await atlas(value("--"+name),work,name,street&&[street,path.join(dir,"photos")]);
       try{
+        if(street){
+          await page.goto(server.url+"street");for(const text of await page.evaluate("window.done"))console.log("warn  "+text);
+          for(const n of names){const [w,h]=await page.evaluate(`(async()=>{const i=new Image();i.src=${JSON.stringify(photos[n])};await i.decode();const k=1800/Math.max(i.width,i.height);return [i.width*k,i.height*k].map(Math.round);})()`);
+            shots[n][name]={measured:{},corners:[],data:await page.evaluate(`window.shot(${JSON.stringify(n)},${w},${h})`)};}
+          continue;
+        }
         await page.goto(server.url+"?map=overview");assert(await page.waitFor("window.HK_LOADER&&window.THREE",20000),`The atlas did not load its scripts (${name}).`);
         await page.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"close")`);
         for(const n of names){const {swatches,marks,at,to,fov,roll,night}=cams[n];shots[n][name]=await page.evaluate(roughScript(id,photos[n],{exact:{at,to,fov,roll,night},swatches,marks,plain:true,height:1800,caption:""}));}
@@ -146,9 +154,9 @@ async function main([id,...args]){
     assert(differ.length,"The two versions look the same from these cameras.");
     const list=questions(differ);await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
     for(const [i,q] of list.entries())await writeFile(path.join(out,`q${String(i+1).padStart(2,"0")}.jpg`),bytes(await page.evaluate(sheetScript(q,i+1))));
-    const {name}=await json(path.join(root,"src/landmarks",id,"landmark.json"));await writeFile(path.join(out,"task.md"),taskSheet(name,list.length));
+    const name=street?place.slice(7)+" 街景":(await json(path.join(root,"src/landmarks",id,"landmark.json"))).name;await writeFile(path.join(out,"task.md"),taskSheet(name,list.length));
     await writeFile(keyFile,JSON.stringify({before:value("--before"),after:value("--after")??"working tree",questions:list,errors:errors(shots)},null,1)+"\n");
-    console.log(`Give a fresh judge shots/${id}/blind/task.md and a path for the answer, nothing else. Then: npm run blind -- ${id} --answer <file.json>`);
+    console.log(`Give a fresh judge shots/${place}/blind/task.md and a path for the answer, nothing else. Then: npm run blind -- ${id} --answer <file.json>`);
   }finally{await page.close();await rm(work,{recursive:true,force:true});}
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))try{await main(process.argv.slice(2));}catch(error){console.error(error.message);process.exitCode=1;}

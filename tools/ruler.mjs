@@ -2,6 +2,7 @@
 // heights of roofs and terraces, and how far each long wall lies in front or behind.
 //
 //   npm run ruler -- <id> [--datum <mPD of the model's y 0>] [--faces]
+//   npm run ruler -- --street <area> <x0,z0,x1,z1>     ordinary buildings of a street area, see tools/ruler-street.mjs
 //
 // --faces also draws every side and the roof square on, the official one with its photographs, to shots/<id>/faces/.
 //
@@ -141,7 +142,7 @@ async function ours(id){
 // In the model's own metres: +X of a model with heading h lies h degrees clockwise of east.
 export const turned=(e,n,heading)=>{const h=heading*Math.PI/180;return [e*Math.cos(h)-n*Math.sin(h),e*Math.sin(h)+n*Math.cos(h)];};
 
-async function piecesNear(middle,heading,reach,note){
+export async function piecesNear(middle,heading,reach,note){
   const dir=path.join(root,"shots","ruler"),file=path.join(dir,"link.txt");let link;
   try{link=(await readFile(file,"utf8")).trim();}catch{throw new Error(`No link yet. Read the terms on https://3d.map.gov.hk/mapviewer/app/download-api, fill in the sheet ${sheet(middle)} with format GLTF, and keep the link the page shows in shots/ruler/link.txt.`);}
   if(!/^https:\/\/[a-z0-9]+\.map\.gov\.hk\/api\/3d-zip\/[A-Z0-9]+\/[0-9A-Z-]+\.zip\?/.test(link))throw new Error("shots/ruler/link.txt does not hold a link of the official download page.");
@@ -162,6 +163,7 @@ async function piecesNear(middle,heading,reach,note){
 }
 
 async function main(args){
+  if(args[0]==="--street")return (await import("./ruler-street.mjs")).main(args.slice(1));
   const f=args.indexOf("--faces"),drawn=f>=0&&args.splice(f,1).length>0,at=args.indexOf("--datum"),given=at<0?NaN:+args.splice(at,2)[1],[id]=args;
   if(!id||(at>=0&&Number.isNaN(given))){console.log("npm run ruler -- <id> [--datum <mPD of the model's y 0>] [--faces]\nCompares a landmark with the Lands Department's 3D model. See tools/ruler.mjs for the link it needs.");return id?1:0;}
   const place=JSON.parse(await readFile(path.join(root,"src","landmarks",id,"landmark.json"),"utf8")),middle_=grid(place.coordinates),note={bytes:0};

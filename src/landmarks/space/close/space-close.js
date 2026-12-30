@@ -5,7 +5,7 @@ window.SpaceMuseumClose=api=>{
   const group=(parent,name)=>{const g=new T.Group();g.name="space_museum_"+name;parent.add(g);return g;},lights=[],glow=(color,day=.15,night=1)=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([m,day,night]);return m;};
   const near=window.HK_PROPS,Q=new T.Object3D(),many=(g,geometry,material,poses,name)=>{const m=new T.InstancedMesh(geometry,material,poses.length);poses.forEach(([p,turn=0,tilt=0,k=1],i)=>{Q.position.set(...p);Q.rotation.set(tilt,turn,0,"YXZ");Q.scale.setScalar(k);Q.updateMatrix();m.setMatrixAt(i,Q.matrix);});m.computeBoundingBox();m.computeBoundingSphere();m.name="space_museum_"+name;g.add(m);return m;};
   const along=(path,step,start=step/2)=>{const out=[];let left=start;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);while(left<=l){out.push([lerp(a[0],b[0],left/l),lerp(a[1],b[1],left/l),(b[0]-a[0])/l,(b[1]-a[1])/l]);left+=step;}left-=l;}return out;};
-  Object.assign(M,{ball:std("#d8d5cb",.45),jet:std("#e9efef",.2,0,{transparent:true,opacity:.62}),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#4d4c4e",.95),white:std("#d9d6cd",.85),cream:std("#c9bfac",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#87978a",.6,.12),bronzeDark:std("#566459",.68,.12),rust:std("#7a5340",.9),
+  Object.assign(M,{ball:std("#d8d5cb",.45),jet:std("#e9efef",.2,0,{transparent:true,opacity:.75}),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#4d4c4e",.95),white:std("#d9d6cd",.85),cream:std("#c9bfac",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#90968b",.6,.12),bronzeDark:std("#666c62",.68,.12),rust:std("#7a5340",.9),
     pane:std("#20282a",.08,.1,{transparent:true,opacity:.42}),film:std("#c8cccb",.3,0,{transparent:true,opacity:.42})});
 
   // An own abstract picture of a night sky: what really hangs on the building changes.
@@ -13,7 +13,7 @@ window.SpaceMuseumClose=api=>{
 
   // ---- jets: a white nozzle and one thin arc of water, about every 1.1 m on the trough, closer on the bridge
   {
-    const parts=[],ball=new T.IcosahedronGeometry(.042,1).toNonIndexed();parts.push(ball);
+    const parts=[],ball=new T.IcosahedronGeometry(.042,0).toNonIndexed();parts.push(ball);
     const curve=new T.QuadraticBezierCurve3(new T.Vector3(0,.01,.03),new T.Vector3(0,.05,.33),new T.Vector3(0,-.36,.56)),tube=new T.TubeGeometry(curve,7,.009,4,false),splash=new T.CircleGeometry(.13,9);splash.rotateX(-Math.PI/2);splash.translate(0,-.362,.6);
     const poses=[];
     for(const run of TROUGH.runs)for(const [x,z,tx,tz] of along(foot(TROUGH.top,run).reverse(),1.12))poses.push([[x-tz*-1*.0+(-tz)*.02,.415,z+tx*.02],Math.atan2(-tz,tx)]);
@@ -85,9 +85,9 @@ window.SpaceMuseumClose=api=>{
   {
     const g=inside,back=14.6,W=-21,duskline=[];const domeEdge=Array.from({length:13},(_,i)=>{const p=dome(lerp(4.75,9.75,i/12),1.6);return [p[0]-.02,p[2]];});
     const floor=[[W,-2.75],[X0,-2.75],[X0,Z0],...domeEdge,[domeEdge.at(-1)[0],back],[W,back]];
-    flat(g,M.carpet,floor,Y);flat(g,M.white,floor.map(p=>[p[0],p[1]]),H.box-.05,true);
+    flat(g,M.carpet,floor,Y);const lid=Array.from({length:13},(_,i)=>{const p=dome(lerp(4.6,10.2,i/12),H.box,-.25);return [p[0],p[2]];});flat(g,M.white,[...floor.slice(0,4),...lid,[lid.at(-1)[0],back],[W,back]],H.box-.05,true);
     // walls: tile, seen from inside
-    wall(g,M.wall,[W,back],[W,-2.75],Y,H.box);wall(g,M.wall,[W,-2.75],[X0,-2.75],Y,H.box,2);wall(g,M.wall,[X0,-2.75],[X0,Z0],Y,H.box);wall(g,M.wall,[domeEdge.at(-1)[0]+2.4,back],[W,back],Y,H.box);
+    wall(g,M.wall,[W,back],[W,-2.75],Y,H.box);wall(g,M.wall,[W,-2.75],[X0,-2.75],Y,H.box,2);wall(g,M.wall,[X0,-2.75],[X0,Z0],Y,H.box);wall(g,M.wall,[domeEdge.at(-1)[0]+4,back],[W,back],Y,H.box);
     // upper floor on the west with its tiled balcony, a dark opening behind it; beam with a black slot over the doors
     flat(g,M.white,[[W,-2.75],[X0,-2.75],[X0,back],[W,back]],4.15,true);wall(g,M.wall,[X0,back],[X0,-2.75],4.15,5.45);flat(g,M.edge,[[X0,back],[X0-.3,back],[X0-.3,-2.75],[X0,-2.75]],5.45);wall(g,M.dark,[X0-1.2,back],[X0-1.2,-2.75],4.2,H.box-.06);
     box(g,M.cream,X0,-10.6,4.05,5.15,-3.4,-2.75);box(g,M.dark,X0+.01,-10.61,4.62,4.86,-2.76,-2.735);box(g,M.wall,-10.9,-10.1,Y,H.box-.06,-3.5,-2.7);
@@ -104,7 +104,7 @@ window.SpaceMuseumClose=api=>{
     {const c=dome(7.95,2.7,.12),n=dome(7.95,2.7,1.12),a=Math.atan2(n[0]-c[0],n[2]-c[2]);word(g,"宇宙展覽廳",1.7,.34,[lerp(c[0],n[0],.06),3.0,lerp(c[2],n[2],.06)],a,"bold",1,"#f3f4f6");word(g,"Hall of The Cosmos",1.7,.2,[lerp(c[0],n[0],.03),2.66,lerp(c[2],n[2],.03)],a,"bold",1,"#f3f4f6");}
     {
       const d=dome(8.85,4.4),a=[d[0]+.5,d[2]-.95],b=[-10.6,8.4],c=[X0,8.4],w=1.9,n1=[a,b,c],n2=[[d[0]+.5,d[2]+.95],[-10.4,8.4+w],[X0,8.4+w]];
-      flat(g,M.carpet,[...n1,...[...n2].reverse()],4.42);flat(g,M.cream,[...n1,...[...n2].reverse()],3.75,true);
+      flat(g,M.carpet,[...n1,...[...n2].reverse()],4.42);flat(g,M.white,[...n1,...[...n2].reverse()],3.75,true);
       const art=hk.canvas(1024,128,(k,W_,H_)=>{const r=hk.rng?.("space-nebula")??Math.random,bg=k.createLinearGradient(0,0,W_,0);bg.addColorStop(0,"#1c1f3f");bg.addColorStop(.5,"#4a4f86");bg.addColorStop(1,"#6a4a5a");k.fillStyle=bg;k.fillRect(0,0,W_,H_);for(let i=0;i<60;i++){const x=(i*173.3)%W_,y=(i*57.7)%H_,s=20+(i*31)%70,q=k.createRadialGradient(x,y,0,x,y,s);q.addColorStop(0,["rgba(190,170,220,.35)","rgba(120,150,220,.35)","rgba(230,170,140,.25)"][i%3]);q.addColorStop(1,"rgba(0,0,0,0)");k.fillStyle=q;k.fillRect(x-s,y-s,s*2,s*2);}k.fillStyle="#fff";for(let i=0;i<220;i++)k.fillRect((i*97.7)%W_,(i*41.3)%H_,1.6,1.6);});
       M.nebula=std("#ffffff",.3,0,{map:art,side:T.DoubleSide});for(const path of [n1,n2])for(let i=1;i<3;i++){const [p,q]=[path[i-1],path[i]];wall(g,M.cream,p,q,3.75,4.5);wall(g,M.cream,q,p,3.75,4.5);const o=offset([p,q],path===n1?-.012:.012);path===n1?wall(g,M.dark,o[0],o[1],3.98,4.2):wall(g,M.dark,o[1],o[0],3.98,4.2);const l=Math.hypot(q[0]-p[0],q[1]-p[1]);face(g,M.nebula,[[p[0],4.6,p[1]],[q[0],4.6,q[1]],[q[0],5.4,q[1]],[p[0],5.4,p[1]]],[[0,0],[l/7,0],[l/7,1],[0,1]]);rod(g,M.chrome,[p[0],5.47,p[1]],[q[0],5.47,q[1]],.03);}
     }
@@ -148,14 +148,15 @@ window.SpaceMuseumClose=api=>{
     for(let i=0;i<11;i++){const s0=.06+i*.083,s1=s0+.045,t0=T0[i],t1=T1[i],o=.11,u=[[s0*12,t0*13],[s1*12,t0*13],[s1*12,t1*13],[s0*12,t1*13]];face(G.roof,M.wall,[P(s1,t0,o),P(s0,t0,o),P(s0,t1,o),P(s1,t1,o)],[u[1],u[0],u[3],u[2]]);
       for(const [a,b] of [[[s0,t0],[s0,t1]],[[s0,t1],[s1,t1]],[[s1,t1],[s1,t0]],[[s1,t0],[s0,t0]]])face(G.roof,M.edge,[P(...a,0),P(...b,0),P(...b,o),P(...a,o)],[[0,0],[1,0],[1,.11],[0,.11]]);}
   }
-  // Thin rails on the tops of the north wall, floodlights in the grass, monstera by the name.
+  // Floodlights in the grass; the banyan's hanging roots.
   {
     const spots=[[-21,.55,-13],[-24,.5,-14.6],[-19.8,.55,-10.6]];for(const [x,y,z] of spots)box(G.garden,M.lampHead,x-.2,x+.2,y-.05,y+.2,z-.13,z+.13);
+    M.root=std("#5b4b3f",.95);const r=hk.rng("space-roots");for(let i=0;i<34;i++){const a=r()*6.283,d=.25+r()*.75,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x+Math.cos(a)*.2,.1,z+Math.sin(a)*.2],[x-Math.cos(a)*.1,3.2+r()*2.4,z-Math.sin(a)*.1],.03+r()*.06,5);}for(let i=0;i<26;i++){const a=r()*6.283,d=1.2+r()*2.6,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x,2.4+r()*1.6,z],[x+.05,8.4,z],.012,3);}
   }
 
   // ---- ★ "Fook Bor General", Cheung Yee, bronze, 1984: eight jointed legs, a flat body, two raised claws
   {
-    const g=group(G.art,"crab"),[X,Z]=CRAB,limb=(a,b,r0,r1,m=M.bronze,flat_=.8)=>{const A=new T.Vector3(...a),d=new T.Vector3(...b).sub(A),l=d.length(),c=new T.CylinderGeometry(r1,r0,l,9,3);const p=c.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)/l+.5,k=1+.16*Math.sin(t*Math.PI*2);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k*flat_);}c.computeVertexNormals();const o=new T.Mesh(c,m);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());g.add(o);return o;},knob=(p,r,m=M.bronze)=>{const o=new T.Mesh(new T.SphereGeometry(r,10,8),m);o.position.set(...p);g.add(o);};
+    const g=group(G.art,"crab"),[X,Z]=CRAB,limb=(a,b,r0,r1,m=M.bronze,flat_=.8)=>{const A=new T.Vector3(...a),d=new T.Vector3(...b).sub(A),l=d.length(),c=new T.CylinderGeometry(r1,r0,l,9,3);const p=c.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)/l+.5,k=1+.16*Math.sin(t*Math.PI*2);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k*flat_);}c.computeVertexNormals();const o=new T.Mesh(c,m);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());g.add(o);return o;},knob=(p,r,m=M.bronze)=>{const o=new T.Mesh(new T.SphereGeometry(r,7,4),m);o.position.set(...p);g.add(o);};
     const plate=new T.Shape([[-.62,-.3],[-.3,-.42],[.3,-.42],[.62,-.3],[.5,.12],[.18,.42],[-.18,.42],[-.5,.12]].map(p=>new T.Vector2(...p))),pg=new T.ExtrudeGeometry(plate,{depth:.05,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2});pg.rotateX(-Math.PI/2);const body=new T.Mesh(pg,M.bronze);body.position.set(X,1.79,Z);body.rotation.y=.5;g.add(body);
     for(const s of [-1,1]){const k=new T.Mesh(new T.ConeGeometry(.3,.62,4,1),M.bronze);k.scale.set(1,1,.22);k.position.set(X+s*.32,1.94,Z+.05);k.rotation.set(0,.5,s*1.2);g.add(k);}
     for(let i=0;i<8;i++){
@@ -165,14 +166,18 @@ window.SpaceMuseumClose=api=>{
     }
     for(const s of [-1,1]){const c=Math.cos(.5),q=Math.sin(.5),P=(x,y,z)=>[X+x*c+z*q,y,Z-x*q+z*c],b=s*.24;limb(P(b*.8,1.82,0),P(b*1.15,2.12,.05),.08,.11);limb(P(b*1.15,2.1,.05),P(b*1.3,2.45,.02),.115,.075);knob(P(b*1.3,2.47,.02),.085);const e=P(b*1.3+s*.05,2.5,.02),t=s<0?P(b*1.3+.02,2.74,.1):P(b*1.3+.42,2.72,.12);limb(e,[lerp(e[0],t[0],.6),lerp(e[1],t[1],.6),lerp(e[2],t[2],.6)],.075,.1);limb([lerp(e[0],t[0],.55),lerp(e[1],t[1],.55),lerp(e[2],t[2],.55)],t,.07,.018);limb([lerp(e[0],t[0],.55),lerp(e[1],t[1],.55)-.05,lerp(e[2],t[2],.55)],[t[0]+.02,t[1]-.11,t[2]+.02],.05,.014);}
     const disc=new T.Mesh(new T.CylinderGeometry(1.42,1.42,.05,40),std("#6b5a42",.9));disc.position.set(X,-.1,Z);g.add(disc);
+    // One mesh for each metal.
+    const lots=new Map();g.updateMatrixWorld(true);const back=g.matrixWorld.clone().invert();for(const o of [...g.children]){const q=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrixWorld).applyMatrix4(back);if(!lots.has(o.material))lots.set(o.material,{p:[],n:[]});const l=lots.get(o.material);l.p.push(...q.attributes.position.array);l.n.push(...q.attributes.normal.array);g.remove(o);o.geometry.dispose();q.dispose();}
+    for(const [m,l] of lots){const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(l.p,3));q.setAttribute("normal",new T.Float32BufferAttribute(l.n,3));const o=new T.Mesh(q,m);o.name="space_museum_crab_"+(m===M.bronze?"upper":m===M.bronzeDark?"legs":"disc");g.add(o);}
   }
 
+  M.soffit.emissive=new T.Color("#d09a62");M.soffit.emissiveIntensity=.05;lights.push([M.soffit,.05,.34]);
   root.userData.night=on=>{for(const [m,day,night] of lights)m.emissiveIntensity=on?night:day;};
 };
 window.SpaceMuseumAge=({hk,M,groups,root,detail})=>{
   const aged=window.HK_PROPS.weather?.({hk});if(!aged)return;
   aged(M.wall,"tile",{runs:.22,foot:0,broad:.08,patch:.02,grain:.08,top:.3});aged(M.edge,"tile",{runs:.2,foot:0,broad:.06,patch:0,grain:.08,top:.4});aged(M.band,"tile",{runs:.12,foot:0,broad:.05,patch:0,grain:.05});
-  aged(M.brick,"tile",{runs:.2,foot:.1,broad:.08,patch:.03,grain:.12,top:.3});aged(M.brown,"tile",{runs:.25,foot:.3,broad:.08,patch:.03,grain:.12,top:.3});aged(M.roof,"tile",{top:.45});aged(M.plaster,"paint",{runs:.3,foot:0,broad:.1,patch:.03,grain:.1});
+  aged(M.brick,"tile",{runs:.2,foot:.1,broad:.08,patch:.03,grain:.12,top:.3});aged(M.brown,"tile",{runs:.25,foot:.3,broad:.08,patch:.03,grain:.12,top:.3});aged(M.roof,"tile",{top:.2});aged(M.plaster,"paint",{runs:.3,foot:0,broad:.1,patch:.03,grain:.1});
   for(const m of [M.paving,M.step,M.soffit])aged(m,"shade");
   aged.finish(root);
 };

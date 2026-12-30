@@ -137,7 +137,7 @@ async function main([id,...args]){
       try{
         await page.goto(server.url+"?map=overview");assert(await page.waitFor("window.HK_LOADER&&window.THREE",20000),`The atlas did not load its scripts (${name}).`);
         await page.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"close")`);
-        for(const n of names){const {swatches,marks,at,to,fov,roll}=cams[n];shots[n][name]=await page.evaluate(roughScript(id,photos[n],{exact:{at,to,fov,roll},swatches,marks,plain:true,height:1800,caption:""}));}
+        for(const n of names){const {swatches,marks,at,to,fov,roll,night}=cams[n];shots[n][name]=await page.evaluate(roughScript(id,photos[n],{exact:{at,to,fov,roll,night},swatches,marks,plain:true,height:1800,caption:""}));}
       }finally{await server.close();}
     }
     for(const text of new Set(page.errors))console.log("Page error: "+String(text).slice(0,300));

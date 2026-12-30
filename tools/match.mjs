@@ -388,6 +388,8 @@ const streetScript=(id,heading)=>`(async()=>{
     for(const [kind,far] of Object.entries(${JSON.stringify(streetDistances)}))for(const [side,step,bare] of stands){
       const d=far*step,x=centre.x+ox*(wall+d)+sx*side,z=centre.z+oz*(wall+d)+sz*side,y=groundAt(x,z)+${standing};
       if(!bare&&!levels(x,z).some(h=>Math.abs(h-groundAt(x,z))<.3))continue;
+      // Not in a shop or on a podium: open sky above, and no drop of a storey ten metres further out.
+      if(levels(x,z).some(h=>h>y+.6)||y-${standing}-groundAt(x+ox*10,z+oz*10)>5)continue;
       let clear=Infinity;
       for(let i=0;i<8;i++)clear=Math.min(clear,first(x,y,z,Math.sin(i*Math.PI/4),0,Math.cos(i*Math.PI/4),3));
       if(clear<.7||first(x,y,z,-ox,.05,-oz,200)<d*.45)continue;

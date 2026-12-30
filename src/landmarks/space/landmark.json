@@ -8,11 +8,11 @@
   "order": 150,
   "coordinates": [114.171859,22.294258],
   "heading": -4.15,
-  "height": 25,
-  "breadth": 93,
+  "height": 22.6,
+  "breadth": 94,
   "thumbnailVersion": 2,
   "color": "#d5c9b1",
-  "shape": "蛋形穹頂坐在東翼的弧形平台上；西翼的內凹馬賽克外牆遮着入口、紅磚台階及無障礙斜道。",
+  "shape": "2023 年的樣子：半隻橫放的蛋形圓頂貼滿淺灰方磚，斜格交叉處有圓點；腳下一圈燈槽和水池，東北面有粉褐磚螺旋梯，入口上空懸着一幅凹弧磚牆。",
   "credit": "李銘根 · 香港政府工務局 · 梳士巴利道 10 號",
   "sources": [
     ["館舍與東西兩翼","https://hk.space.museum/tc/web/spm/about-us.html"],
@@ -22,22 +22,25 @@
     ["穹頂及西翼輪廓","https://www.openstreetmap.org/way/184731572"],
     ["館舍用地","https://www.openstreetmap.org/way/184731574"]
   ],
-  "props": ["grove"],
+  "props": ["grove","cladding","weather"],
   "azimuth": 2.51,
   "focusZoom": 17.43,
   "pinBearing": 4,
   "views": [
-    ["salisbury","梳士巴利道立面"],
-    ["entrance","紅磚台階與入口"],
-    ["shell","蛋形穹頂"],
-    ["roof","西翼屋面"],
-    ["ceramic","穹頂接縫"],
-    ["lobby","天象廳入口"],
-    ["ramp","無障礙斜道"],
-    ["night","夜間掠光"]
+    ["salisbury","梳士巴利道"],
+    ["shell","蛋形圓頂"],
+    ["stair","螺旋梯"],
+    ["ceramic","斜格和方磚"],
+    ["entrance","台階與入口"],
+    ["lobby","入口大堂"],
+    ["pool","南面水池"],
+    ["crab","《伏波將軍》"],
+    ["roof","由北面高處看"],
+    ["night","夜間射燈"]
   ],
   "closeUp": [91,47,111],
-  "scenery": ["space_museum_site_plaza","space_museum_studio_streets","space_museum_shell_lighting"],
+  "scenery": ["space_museum_ground"],
   "mapShot": [2,-6,-152,55,18.32],
-  "viewerLight": {"study":true}
+  "viewerLight": {"study":true},
+  "occlusion": true
 }

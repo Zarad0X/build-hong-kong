@@ -2,7 +2,8 @@
 //
 //   npm run gaps -- <id> ...
 //
-// Somebody 1.6 m tall walks round the building in the open and looks at it from every few metres. In each picture
+// Somebody 1.6 m tall walks round the building in the open and looks at it from every few metres, and up at it from
+// close by, where an overhanging storey meets the wall. In each picture
 // (depth only, back faces culled as on the site) a crack is a strip under half a metre where nothing at all is drawn,
 // between two pieces of solid wall or ground equally far away, at least a metre long. Railings, posts and leaves are
 // too narrow to be such pieces. `npm run inspect` runs it too; the numbers are in the model's own metres.
@@ -11,7 +12,7 @@ import {fileURLToPath} from "node:url";
 import {openPage,serve} from "./browser.mjs";
 import {atlasRoutes,loadRegistry,root} from "./registry.mjs";
 
-export const gapRule={wide:.5,long:1,solid:.5,apart:1.5,every:6,most:70};
+export const gapRule={high:9,wide:.5,long:1,solid:.5,apart:1.5,every:6,most:70};
 
 // Strips in one picture. depth: metres per pixel, Infinity where nothing is drawn; metre(z): size of a pixel at z.
 // Works on columns as well when the picture is turned.
@@ -55,33 +56,32 @@ export const gapScript=id=>`(async()=>{
   const shoot=(camera,W,H)=>{r.setSize(W,H,false);r.render(scene,camera);const p=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,p);
     const out=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=((H-1-y)*W+x)*4;out[y*W+x]=p[i+2]?(p[i]*256+p[i+1])/65535*400:Infinity;}return out;};
   // The height of whatever lies uppermost, on a grid of about a metre: where one can stand, and where it rises.
-  // A model without a pavement of its own stands on the map's street: y 0, all round it.
+  // Where the model has no pavement of its own one stands on the map's street: y 0, all round it.
   const stands=[];
-  for(const bare of [false,true]){
-  if(stands.length)break;
-  const pad=bare?11:2,w=box.max.x-box.min.x+2*pad,d=box.max.z-box.min.z+2*pad,N=Math.min(480,Math.ceil(w)),M=Math.min(480,Math.ceil(d)),x0=box.min.x-pad,z0=box.min.z-pad;
+  const pad=11,w=box.max.x-box.min.x+2*pad,d=box.max.z-box.min.z+2*pad,N=Math.min(480,Math.ceil(w)),M=Math.min(480,Math.ceil(d)),x0=box.min.x-pad,z0=box.min.z-pad;
   const top=new T.OrthographicCamera(-w/2,w/2,d/2,-d/2,0,399);top.position.set(x0+w/2,Math.min(box.max.y+1,box.min.y+398),z0+d/2);top.up.set(0,0,-1);top.lookAt(x0+w/2,box.min.y,z0+d/2);
-  const plan=shoot(top,N,M),height=(i,j)=>i<0||j<0||i>=N||j>=M?NaN:plan[j*N+i]===Infinity?(bare?0:NaN):top.position.y-plan[j*N+i];
+  const plan=shoot(top,N,M),height=(i,j)=>i<0||j<0||i>=N||j>=M?NaN:plan[j*N+i]===Infinity?0:top.position.y-plan[j*N+i];
   for(let j=0;j<M;j++)for(let i=0;i<N;i++){
     // The street is at y 0 or above; lower down is the sea.
     const y=height(i,j);if(!(y>-1&&y<Math.max(0,box.min.y)+6)||[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>Math.abs(height(i+a,j+b)-y)>.6))continue;
     let near=Infinity,at=null;
     for(let b=-10;b<=10;b++)for(let a=-10;a<=10;a++){const q=Math.hypot(a*w/N,b*d/M);if(q<near&&height(i+a,j+b)>y+4){near=q;at=[a*w/N,b*d/M];}}
-    if(near<4||near>9)continue;
+    // Close to the wall one looks up, where an overhanging storey meets it.
+    const up=near<4;if(near<1.5||near>9)continue;
     const x=x0+(i+.5)*w/N,z=z0+(j+.5)*d/M;
-    if(stands.every(s=>Math.hypot(s.x-x,s.z-z)>=rule.every))stands.push({x,z,y,turn:Math.atan2(at[0],at[1])});
-  }
+    if(stands.every(s=>s.up!==up||Math.hypot(s.x-x,s.z-z)>=rule.every))stands.push({x,z,y,up,turn:Math.atan2(at[0],at[1])});
   }
   const W=960,H=640,eye=new T.PerspectiveCamera(64,W/H,.2,390),tan=Math.tan(32*Math.PI/180),metre=z=>2*z*tan/H,found=[],step=Math.max(1,stands.length/rule.most);
   for(let k=0;k<stands.length;k+=step){
     const s=stands[Math.floor(k)];
     for(const aside of [-55,0,55]){
       const a=s.turn+aside*Math.PI/180;
-      eye.position.set(s.x,s.y+1.6,s.z);eye.up.set(0,1,0);eye.lookAt(s.x+Math.sin(a)*10,s.y+3.6,s.z+Math.cos(a)*10);eye.updateMatrixWorld();
+      eye.position.set(s.x,s.y+1.6,s.z);eye.up.set(0,1,0);eye.lookAt(s.x+Math.sin(a)*10,s.y+(s.up?9.6:3.6),s.z+Math.cos(a)*10);eye.updateMatrixWorld();
       const pic=shoot(eye,W,H),turned=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)turned[x*H+y]=pic[y*W+x];
       for(const [level,list] of [[false,strips(pic,W,H,metre,rule)],[true,strips(turned,H,W,metre,rule).map(g=>({...g,x:g.y,y:g.x}))]])for(const g of list){
         if(g.z>45)continue;
         const p=new T.Vector3((g.x/W*2-1)*tan*W/H*g.z,(1-g.y/H*2)*tan*g.z,-g.z).applyMatrix4(eye.matrixWorld),one=v=>Math.round(v*10)/10;
+        if(p.y>s.y+rule.high)continue;   // up there it is a balcony or a railing, and too far to notice
         const same=found.find(f=>f.level===level&&Math.hypot(f.at[0]-p.x,f.at[2]-p.z)<1.5);
         if(same){same.seen++;if(g.long>same.long)Object.assign(same,{long:one(g.long)});same.wide=Math.max(same.wide,g.wide);continue;}
         found.push({level,at:[one(p.x),one(p.y),one(p.z)],wide:g.wide,long:one(g.long),seen:1,look:{at:[one(s.x),one(s.y+1.6),one(s.z)],to:[one(p.x),one(p.y),one(p.z)],fov:40}});

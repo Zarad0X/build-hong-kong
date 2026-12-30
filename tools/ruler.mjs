@@ -1,7 +1,9 @@
 // Lays the Lands Department's own 3D model beside a finished one and says where they differ, in metres:
 // heights of roofs and terraces, and how far each long wall lies in front or behind.
 //
-//   npm run ruler -- <id> [--datum <mPD of the model's y 0>]
+//   npm run ruler -- <id> [--datum <mPD of the model's y 0>] [--faces]
+//
+// --faces also draws every side and the roof square on, the official one with its photographs, to shots/<id>/faces/.
 //
 // Open data, free to use under the terms on https://3d.map.gov.hk/mapviewer/app/download-api. Read and accept them there,
 // fill in any sheet with format GLTF, and keep the link the page then shows in shots/ruler/link.txt. One link serves every
@@ -153,28 +155,34 @@ async function piecesNear(middle,heading,reach,note){
     const missing=near.length&&(await Promise.all(near.map(g=>readFile(path.join(folder,path.basename(g).replace(/gltf$/,"bin"))).then(()=>false,()=>true)))).some(Boolean);if(missing)await open();
     const read=n=>keep(n,()=>zip.read(n)),one=async g=>{const [json,bin]=await Promise.all([read(g),read(g.replace(/gltf$/,"bin"))]),tris=gltfTriangles(JSON.parse(json),bin);
       for(let i=0;i<tris.length;i+=3)[tris[i],tris[i+2]]=turned(tris[i]-middle[0],tris[i+2]-middle[1],heading);
-      return {name:path.basename(g,".gltf"),sheet:name,tris};};
+      return {name:path.basename(g,".gltf"),sheet:name,tris,images:(JSON.parse(json).images??[]).map(i=>i.uri),async file(f){return keep(f,async()=>(await open()).read(path.posix.join(path.posix.dirname(g),f)));}};};
     for(let i=0;i<near.length;i+=4)out.push(...await Promise.all(near.slice(i,i+4).map(one)));
   }
   return out;
 }
 
 async function main(args){
-  const at=args.indexOf("--datum"),given=at<0?NaN:+args.splice(at,2)[1],[id]=args;
-  if(!id||(at>=0&&Number.isNaN(given))){console.log("npm run ruler -- <id> [--datum <mPD of the model's y 0>]\nCompares a landmark with the Lands Department's 3D model. See tools/ruler.mjs for the link it needs.");return id?1:0;}
+  const f=args.indexOf("--faces"),drawn=f>=0&&args.splice(f,1).length>0,at=args.indexOf("--datum"),given=at<0?NaN:+args.splice(at,2)[1],[id]=args;
+  if(!id||(at>=0&&Number.isNaN(given))){console.log("npm run ruler -- <id> [--datum <mPD of the model's y 0>] [--faces]\nCompares a landmark with the Lands Department's 3D model. See tools/ruler.mjs for the link it needs.");return id?1:0;}
   const place=JSON.parse(await readFile(path.join(root,"src","landmarks",id,"landmark.json"),"utf8")),middle_=grid(place.coordinates),note={bytes:0};
   const mine=await ours(id);let half=20;for(let i=0;i<mine.length;i+=3)if(mine[i+1]>3)half=Math.max(half,Math.abs(mine[i]),Math.abs(mine[i+2]));half=Math.min(260,Math.ceil(half)+6);
-  const frame={half,cell:half>120?1:.5},M=heights(mine,frame),pieces=[];
-  for(const p of await piecesNear(middle_,place.heading,half+30,note)){const h=heights(p.tris,frame);let all=0,on=0;h.h.forEach((v,i)=>{if(!Number.isNaN(v)){all++;if(M.h[i]>2.5)on++;}});if(all*frame.cell**2>10&&on/all>.5)pieces.push(p);}
+  const frame={half,cell:half>120?1:.5},M=heights(mine,frame),pieces=[],begun=M.h.some(v=>v>2.5);
+  // Before anything is built, the pieces that stand on the point itself.
+  if(!begun)for(let q=0;q<M.n*M.n;q++)if(Math.hypot(q%M.n-M.n/2,Math.floor(q/M.n)-M.n/2)*frame.cell<4)M.h[q]=3;
+  for(const p of await piecesNear(middle_,place.heading,half+30,note)){const h=heights(p.tris,frame);let all=0,on=0;h.h.forEach((v,i)=>{if(!Number.isNaN(v)){all++;if(M.h[i]>2.5)on++;}});if(all*frame.cell**2>10&&(begun?on/all>.5:on>0))pieces.push(p);}
   if(!pieces.length){console.log("The official model has no building under this landmark.");return 1;}
-  const theirs=pieces.flatMap(p=>p.tris),O=heights(theirs,frame),datum=at<0?agree(O,M):given,m=(v,k=1)=>Number.isNaN(v)?"nothing":v.toFixed(k),plus=v=>(v>=0?"+":"")+v.toFixed(1);
+  const theirs=pieces.flatMap(p=>p.tris),O=heights(theirs,frame),datum=at>=0?given:begun?agree(O,M):Math.min(...theirs.filter((_,i)=>i%3===1)),m=(v,k=1)=>Number.isNaN(v)?"nothing":v.toFixed(k),plus=v=>(v>=0?"+":"")+v.toFixed(1);
   console.log(`${id}: ${pieces.length} official pieces (${pieces.map(p=>p.name).join(", ")}), ${(note.bytes/1e6).toFixed(1)} MB read.`);
-  console.log(`y 0 taken as ${datum.toFixed(1)} mPD${at<0?", where most of the roof agrees; give --datum if a record says otherwise":""}.\n\nRoofs and terraces   area m²   at x, z        official   model   difference`);
+  console.log(`y 0 taken as ${datum.toFixed(1)} mPD${at<0?`, ${begun?"where most of the roof agrees":"the foot of the official walls"}; give --datum if a record says otherwise`:""}.\n\nRoofs and terraces   area m²   at x, z        official   model   difference`);
   for(const l of levels(O,M,{datum}).slice(0,14))console.log(`                     ${l.area.toFixed(0).padStart(7)}   ${`${l.x.toFixed(0)}, ${l.z.toFixed(0)}`.padEnd(12)} ${m(l.official).padStart(8)} ${m(l.ours).padStart(8)}   ${Number.isNaN(l.ours)?"":plus(l.ours-l.official)}${Math.abs(l.ours-l.official)>.5?"  <":""}`);
   const W=walls(theirs,mine,{datum}),foot=feet(W);
   console.log(`\nThe official walls go down to ${foot.low.toFixed(1)}${foot.high-foot.low>.3?` on one side and ${foot.high.toFixed(1)} on another`:""}; the model's pavement is at 0.${Math.min(Math.abs(foot.low),Math.abs(foot.high))>1&&foot.low*foot.high>0?"  < No side meets the pavement: the y 0 taken, or the model's height as a whole, is wrong. Compare heights again with --datum.":""}`);
   console.log(`\nWalls   area m²   facing   at x, z        heights        model lies`);
   for(const w of W.slice(0,16))console.log(`        ${w.area.toFixed(0).padStart(7)}   ${((w.facing+place.heading+360)%360).toFixed(0).padStart(4)}°   ${`${w.x.toFixed(0)}, ${w.z.toFixed(0)}`.padEnd(12)} ${`${w.y0.toFixed(1)} to ${w.y1.toFixed(1)}`.padEnd(14)} ${Number.isNaN(w.off)?"no wall within 3 m  <":`${Math.abs(w.off).toFixed(1)} m ${w.off>=0?"further out":"further in"}${Math.abs(w.off)>.5?"  <":""}`}`);
+  if(drawn){
+    const {drawFaces}=await import("./ruler-faces.mjs"),of=new Map(pieces.flatMap(p=>[p.name+".gltf",p.name+".bin",...p.images].map(f=>[f,p])));for(const [f,p] of of)await p.file(f);
+    console.log(`\nSquare on, at one scale: ${(await drawFaces({id,heading:place.heading,at:middle_,datum,pieces:pieces.map(p=>p.name),files:[...of.keys()],file:f=>of.get(f).file(f)})).join(", ")}. The photographs in them carry no date, and low down and in courts they are smeared.`);
+  }
   console.log("\n< more than half a metre. The official model has its own errors and no small relief: look at a photograph before changing anything.\nSource: Lands Department, HKSAR Government, Open3Dhk (3d.map.gov.hk).");
   return 0;
 }

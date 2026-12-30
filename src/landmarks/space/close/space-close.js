@@ -5,20 +5,24 @@ window.SpaceMuseumClose=api=>{
   const group=(parent,name)=>{const g=new T.Group();g.name="space_museum_"+name;parent.add(g);return g;},lights=[],glow=(color,day=.15,night=1)=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([m,day,night]);return m;};
   const near=window.HK_PROPS,Q=new T.Object3D(),many=(g,geometry,material,poses,name)=>{const m=new T.InstancedMesh(geometry,material,poses.length);poses.forEach(([p,turn=0,tilt=0,k=1],i)=>{Q.position.set(...p);Q.rotation.set(tilt,turn,0,"YXZ");Q.scale.setScalar(k);Q.updateMatrix();m.setMatrixAt(i,Q.matrix);});m.computeBoundingBox();m.computeBoundingSphere();m.name="space_museum_"+name;g.add(m);return m;};
   const along=(path,step,start=step/2)=>{const out=[];let left=start;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);while(left<=l){out.push([lerp(a[0],b[0],left/l),lerp(a[1],b[1],left/l),(b[0]-a[0])/l,(b[1]-a[1])/l]);left+=step;}left-=l;}return out;};
-  Object.assign(M,{ball:std("#d8d5cb",.45),jet:std("#e9efef",.2,0,{transparent:true,opacity:.75}),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#504d4b",.95),white:std("#d9d6cd",.85),cabinet:std("#9b9c94",.6),cream:std("#cdb592",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#90968b",.6,.12),bronzeDark:std("#666c62",.68,.12),rust:std("#7a5340",.9),
+  Object.assign(M,{ball:std("#d8d5cb",.45),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#504d4b",.95),white:std("#d9d6cd",.85),cabinet:std("#9b9c94",.6),cream:std("#cdb592",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#a4a894",.6,.1),bronzeDark:std("#7f867b",.64,.1),rust:std("#7a5340",.9),
     pane:std("#20282a",.08,.1,{transparent:true,opacity:.42}),film:std("#c8cccb",.3,0,{transparent:true,opacity:.42})});
 
   // An own abstract picture of a night sky: what really hangs on the building changes.
   const sky=(seed,w,h,tone)=>hk.canvas(w,h,(k,W,H_)=>{let r=seed*9301+7;const rnd=()=>(r=(r*9301+49297)%233280)/233280,bg=k.createLinearGradient(0,0,W*.4,H_);bg.addColorStop(0,tone[0]);bg.addColorStop(1,tone[1]);k.fillStyle=bg;k.fillRect(0,0,W,H_);for(let i=0;i<26;i++){const x=rnd()*W,y=rnd()*H_,s=(.1+rnd()*.3)*W,g=k.createRadialGradient(x,y,0,x,y,s);g.addColorStop(0,tone[2]);g.addColorStop(1,"rgba(0,0,0,0)");k.fillStyle=g;k.fillRect(0,0,W,H_);}k.fillStyle="#fff";for(let i=0;i<W*H_/700;i++){k.globalAlpha=.3+rnd()*.7;const s=1+rnd()*1.6;k.fillRect(rnd()*W,rnd()*H_,s,s);}k.globalAlpha=1;const x=W*(.35+rnd()*.3),y=H_*(.35+rnd()*.3),R=Math.min(W,H_)*.24,g=k.createRadialGradient(x-R*.4,y-R*.4,R*.1,x,y,R);g.addColorStop(0,tone[3]);g.addColorStop(1,"#0a0d18");k.fillStyle=g;k.beginPath();k.arc(x,y,R,0,7);k.fill();});
 
+  // ---- the water; the bronze's eight feet, mirrored in it
+  const LEGS=window.SpaceMuseumCrab.feet.map(([x,z])=>[CRAB[0]+x,CRAB[1]+z]);
+  window.SpaceMuseumWater({...api,LEGS});
+
   // ---- jets: a white nozzle and one thin arc of water, about every 1.1 m on the trough, closer on the bridge
   {
     const parts=[],ball=new T.IcosahedronGeometry(.042,0).toNonIndexed();parts.push(ball);
-    const curve=new T.QuadraticBezierCurve3(new T.Vector3(0,.01,.03),new T.Vector3(0,.05,.33),new T.Vector3(0,-.36,.56)),tube=new T.TubeGeometry(curve,7,.009,4,false),splash=new T.CircleGeometry(.13,9);splash.rotateX(-Math.PI/2);splash.translate(0,-.362,.6);
+    const curve=new T.QuadraticBezierCurve3(new T.Vector3(0,.01,.03),new T.Vector3(0,.05,.33),new T.Vector3(0,-.36,.56)),tube=new T.TubeGeometry(curve,7,.011,5,false),splash=new T.PlaneGeometry(.62,.62);splash.rotateX(-Math.PI/2);splash.translate(0,-.358,.6);
     const poses=[];
     for(const run of TROUGH.runs)for(const [x,z,tx,tz] of along(foot(TROUGH.top,run),1.12))poses.push([[x-tz*.02,.415,z+tx*.02],Math.atan2(-tz,tx)]);
     for(const [path,y] of [[[[41,-5.6],[42.6,-4.95],[44.05,-5.45],[45,-5.32]],.33],[[[45,-2.33],[40.6,-2]],.33]])for(const [x,z,tx,tz] of along(path,.62)){const north=z<-4,nx=north?tz:tz,nz=north?-tx:-tx;poses.push([[x+nx*.02,y+.08,z+nz*.02],Math.atan2(nx,nz)]);}
-    many(G.pool,ball,M.ball,poses,"nozzles");many(G.pool,tube,M.jet,poses,"jets").userData.ground=true;many(G.pool,splash,M.jet,poses,"splashes").userData.ground=true;
+    many(G.pool,ball,M.ball,poses,"nozzles");many(G.pool,tube,M.jet,poses,"jets").userData.ground=true;many(G.pool,splash,M.foam,poses,"splashes").userData.ground=true;
     // Floodlights stand in the trough against the outer wall and look up at the dome.
     const at=TROUGH.runs.flatMap(run=>along(foot(TROUGH.grate-.16,run),1.1));
     many(G.pool,new T.BoxGeometry(.34,.2,.2),M.lampHead,at.map(([x,z,tx,tz])=>[[x,.3,z],Math.atan2(tz,-tx),-.5]),"floodlights");
@@ -160,25 +164,7 @@ window.SpaceMuseumClose=api=>{
     M.root=std("#5b4b3f",.95);const r=hk.rng("space-roots");for(let i=0;i<34;i++){const a=r()*6.283,d=.25+r()*.75,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x+Math.cos(a)*.2,.1,z+Math.sin(a)*.2],[x-Math.cos(a)*.1,3.2+r()*2.4,z-Math.sin(a)*.1],.03+r()*.06,5);}for(let i=0;i<26;i++){const a=r()*6.283,d=1.2+r()*2.6,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x,2.4+r()*1.6,z],[x+.05,8.4,z],.012,3);}
   }
 
-  // Forty years of weather on the bronze: pale green on the upper sides, brown black under them, in patches.
-  for(const m of [M.bronze,M.bronzeDark])hk.shader(m,"space-bronze-v1",`{vec3 p=hkPos*3.;float a=.5+.5*sin(p.x*3.1+sin(p.y*4.3)*1.7)*sin(p.z*2.7+sin(p.y*2.9+p.x)*1.9),b=.5+.5*sin(p.y*9.+p.x*5.)*sin(p.z*7.+p.x*3.);
-    outgoingLight*=mix(vec3(.46,.42,.36),vec3(1.12,1.14,1.08),smoothstep(.2,.8,a*.7+b*.3));}`,{},"");
-  // ---- ★ "Fook Bor General", Cheung Yee, bronze, 1984: eight jointed legs, a flat body, two raised claws
-  {
-    const g=group(G.art,"crab"),[X,Z]=CRAB,limb=(a,b,r0,r1,m=M.bronze,flat_=.8)=>{const A=new T.Vector3(...a),d=new T.Vector3(...b).sub(A),l=d.length(),c=new T.CylinderGeometry(r1,r0,l,9,3);const p=c.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)/l+.5,k=1+.16*Math.sin(t*Math.PI*2);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k*flat_);}c.computeVertexNormals();const o=new T.Mesh(c,m);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());g.add(o);return o;},knob=(p,r,m=M.bronze)=>{const o=new T.Mesh(new T.SphereGeometry(r,7,4),m);o.position.set(...p);g.add(o);};
-    const plate=new T.Shape([[-.62,-.3],[-.3,-.42],[.3,-.42],[.62,-.3],[.5,.12],[.18,.42],[-.18,.42],[-.5,.12]].map(p=>new T.Vector2(...p))),pg=new T.ExtrudeGeometry(plate,{depth:.05,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2});pg.rotateX(-Math.PI/2);const body=new T.Mesh(pg,M.bronze);body.position.set(X,1.79,Z);body.rotation.y=.5;g.add(body);
-    for(const s of [-1,1]){const k=new T.Mesh(new T.ConeGeometry(.3,.62,4,1),M.bronze);k.scale.set(1,1,.22);k.position.set(X+s*.32,1.94,Z+.05);k.rotation.set(0,.5,s*1.2);g.add(k);}
-    for(let i=0;i<8;i++){
-      const side=i<4?1:-1,j=i%4,a=side*(.42+j*.62)+Math.PI/2-.5+(side<0?0:0),c=Math.cos(a),s=Math.sin(a),R=1.14+(j%2)*.06,P=(r,y)=>[X+c*r,y,Z+s*r];
-      limb(P(.3,1.78),P(.66,1.74),.095,.075);knob(P(.67,1.74),.08);limb(P(.67,1.74),P(R-.05,1.93),.08,.1);knob(P(R,1.93),.115);limb(P(R,1.93),P(R+.05,1.42),.105,.085);limb(P(R+.05,1.44),P(R+.03,.72),.115,.08,M.bronzeDark);limb(P(R+.03,.74),P(R+.01,.2),.075,.06,M.bronzeDark);limb(P(R+.01,.22),P(R,-.13),.05,.05,M.bronzeDark);
-      for(const y of [1.78,1.5,1.2,.92])knob([X+c*(R+.1),y,Z+s*(R+.1)],.014,M.bronzeDark);
-    }
-    for(const s of [-1,1]){const c=Math.cos(.5),q=Math.sin(.5),P=(x,y,z)=>[X+x*c+z*q,y,Z-x*q+z*c],b=s*.24;limb(P(b*.8,1.82,0),P(b*1.15,2.12,.05),.08,.11);limb(P(b*1.15,2.1,.05),P(b*1.3,2.45,.02),.115,.075);knob(P(b*1.3,2.47,.02),.085);const e=P(b*1.3+s*.05,2.5,.02),t=s<0?P(b*1.3+.02,2.74,.1):P(b*1.3+.42,2.72,.12);limb(e,[lerp(e[0],t[0],.6),lerp(e[1],t[1],.6),lerp(e[2],t[2],.6)],.075,.1);limb([lerp(e[0],t[0],.55),lerp(e[1],t[1],.55),lerp(e[2],t[2],.55)],t,.07,.018);limb([lerp(e[0],t[0],.55),lerp(e[1],t[1],.55)-.05,lerp(e[2],t[2],.55)],[t[0]+.02,t[1]-.11,t[2]+.02],.05,.014);}
-    const disc=new T.Mesh(new T.CylinderGeometry(1.42,1.42,.05,40),std("#6b5a42",.9));disc.position.set(X,-.1,Z);g.add(disc);
-    // One mesh for each metal.
-    const lots=new Map();g.updateMatrixWorld(true);const back=g.matrixWorld.clone().invert();for(const o of [...g.children]){const q=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrixWorld).applyMatrix4(back);if(!lots.has(o.material))lots.set(o.material,{p:[],n:[]});const l=lots.get(o.material);l.p.push(...q.attributes.position.array);l.n.push(...q.attributes.normal.array);g.remove(o);o.geometry.dispose();q.dispose();}
-    for(const [m,l] of lots){const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(l.p,3));q.setAttribute("normal",new T.Float32BufferAttribute(l.n,3));const o=new T.Mesh(q,m);o.name="space_museum_crab_"+(m===M.bronze?"upper":m===M.bronzeDark?"legs":"disc");g.add(o);}
-  }
+  window.SpaceMuseumCrab.build({...api,group:group(G.art,"crab")});
 
   M.soffit.emissive=new T.Color("#d09a62");M.soffit.emissiveIntensity=.05;lights.push([M.soffit,.05,.34]);
   root.userData.night=on=>{for(const [m,day,night] of lights)m.emissiveIntensity=on?night:day;};

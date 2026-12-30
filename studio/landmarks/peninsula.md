@@ -63,6 +63,111 @@
 - 北面 z −33：官方剖面在 x ±23.8 至 ±41.3 是 z −32.57，模型相同；工具把中間退後的塔樓也算進同一片。
 - 塔樓 z −12、±14、−28：玻璃脊、玻璃盒和它們後面的石牆在同一片，讀到的是不同的一層；用 70 米高的剖面核對，每道牆相差不到 0.1 米。
 
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2026-12
+
+建模者 Claude Opus 5.6（建模）
+
+草模對照 2026-12-30，8 張照片：首次草模已按量度數據表砌好，和四張照片重合在幾厘米到三十厘米之內；簷篷頂邊的綠色封板改為深藍（照片所見），其餘留到近景：托臂、窗套、二樓玻璃。
+
+交付版本 a3a9557a4e7e8ad073ec：#1 #2 #10 #16 #17 #18 #19 #20 #21 #25 #27 #28 #29 #30 #31
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | 獨立複核子代理（Claude Opus 5.6）；開了 8 張單張原圖，另裁切放大 08、14 兩張看細節，合共 10 張，超出 8 張上限；沒有開瀏覽器換角度 | c442e00662365568ef19 | 街上 8、近牆 8、登記視角 3 |
+| 2 | 獨立複核子代理（Claude Opus 5.6），同第一輪；單張原圖用了 02、06、07、08、09、12、13、24 共 8 張（06、24 只裁切細看），其餘看對照頁；沒有開瀏覽器換角度 | 67ec2a7ad8157f7aae78 | 街上 8、近牆 8 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2022-07-06](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_n_Peninsula_Hotel_July_2022_Px3.jpg) 高低兩級、塔樓兩個翹起的冠頂、深色玻璃帶、藍白簷篷和灰白主色都與遠景一致，認得出。沒有深色地圖和航拍的對照；night 視角出的是日間圖，夜間未核（沿用第 1 輪） |
+| 街上看 | 不合格 | 招牌、拱篷、壁燈、路牌、立管大致接得上照片；但彌敦道第二個拱的「CHANEL」在手上的照片找不到依據。GOYARD：24.jpg 讀到「OYARD」，13.jpg 同一店在彌敦道的招牌也是這幾個字，第一個字母仍不清楚。彌敦道中段和漢口道南段的地面層仍沒有清楚照片，未核 |
+| 走近看 | 合格 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) 橫縫折入拱邊、拱頂石的渦卷和葉環、回紋間方花都與照片一致。08 的機位拍到的是彌敦道一面，照片是中間道一面，要改由中間道向南看 |
+| 體量與比例 | 合格 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_January_2023_Px3_01.jpg) 南端立面的窗排、中間一列陽台、頂層拱窗、出簷和後面塔樓的關係一致。塔樓的總層數沒有逐層數清（沿用第 1 輪） |
+| 金屬 | 合格 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_Peninsula_Hotel_September_2024_R12S_03.jpg) 雨棚正面中灰、有分板縫和頂邊細齒；底面偏藍屬小處 |
+| 玻璃 | 合格 | [2023-11-23](https://commons.wikimedia.org/wiki/File:The_Peninsula_Hong_Kong_23-11-2023(1).jpg) 二樓長廊有弧玻璃、波浪邊綠簾和窗後的燈；客房窗已有深淺和亮燈的分別 |
+| 石材磚瓦 | 合格 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_05.jpg) 辦公樓外牆改成通長橫縫，轉角的硬邊灰塊已不見。塔身起伏 1.3，照片 2.6，仍偏乾淨，屬小處 |
+| 標誌構件 | 合格 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_white_stone_lion_September_2025_R12S_01.jpg) 石獅、門神和拱頂石都認得出，餘下是細部 |
+| 入口與地面層 | 不合格 | 三處入口已看不到天空，中間道已改平進；但東、西兩面雨棚下的玻璃立在一截實牆上，走不進去 |
+| 室內 | 不合格 | 構件已像，但暖暗的氣氛、光亮地面和中央藻井仍未見到 |
+| 綠植 | 合格 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_main_lobby_restaurant_n_ceiling_September_2025_R12S_06.jpg) 大堂換成多莖羽狀葉植物，中間道有了街樹；花盆形狀仍要改 |
+| 周邊 | 不合格 | 模型四周沒有行人路鋪地、街樹和路牌，入口柱腳外就是底圖。03、09、23、24 的聖誕裝飾和 04 的燈籠是臨時的，建議保留常態、不做（沿用第 1 輪） |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 大堂天花、燈光與地面 | 室內 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_main_lobby_restaurant_n_ceiling_September_2025_R12S_06.jpg) | 昏暗暖光；米色天花板配深棕帶金的立體葉飾樑，中央有深色框和白浮雕的大藻井；地面光亮，映出窗和燈 | 葉飾樑和吊燈已像；整個大堂仍是灰米色、光線平均，樑邊沒有暖金暗槽燈光；指定機位裏地面看不到倒影，也看不到中央藻井 | 一般 | 降低環境光，沿大樑加暖色發光條和天花上的暖色漸層；地面降粗糙度，映出窗和燈；確認中央藻井已做，附一張由 19 的方向拍到它的圖；19 的機位被盆栽和柱擋住，向走廊一邊移 | 1 | 建模者稱已處理 |
+| 正門石獅 | 標誌構件 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_white_stone_lion_September_2025_R12S_01.jpg) | 灰白花崗石，鬃毛螺旋捲曲分明，張口露齒，胸前有鈴飾，腿和尾有刻紋；石座刻滿卷草，下有粗石基 | 張口、牙、螺旋鬃毛、石座卷草和粗石基都有了，石色接近；但額頭光滑，鬃毛只在腦後，胸前看不到鈴飾，腿上刻紋很少 | 輕微 | 鬃毛由耳前開始包住頭頂；胸前加鈴飾，後腿加波浪刻紋，用法線貼圖即可 | 1 | 建模者稱已處理 |
+| 辦公樓入口及東、西面入口的玻璃 | 入口與地面層 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_05.jpg) | 雨棚下的玻璃後是有燈光和陳設的室內 | 355°、85°、265° 的行人視角裏，玻璃頂上露出一條天空色，85° 和 265° 還看到屋頂的構件，等於看穿整座樓 | 嚴重 | 玻璃後的房間補天花和頂部封板，或把玻璃升到門楣；逐個入口由眼高 1.6 米向上看一次 | 1→2 | 複核者確認已修正 |
+| 正門的門神 | 標誌構件 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_door_gods_glass_wall_September_2025_R12S_01.jpg) | 兩個鏤空的木色門神，黑白臉和棕臉、鬍鬚、盔甲、雲紋和雙腳都清楚，裝在透光的玻璃上 | 兩張臉、冠、鬍鬚、盔甲和黑靴都認得出，也透光；但兩人幾乎左右對稱，紋樣大而疏，像卡通 | 輕微 | 加密雲紋和飄帶，兩人的姿勢和兵器做出分別，深淺木色再拉開；保留原因：已改一部分：兩個門神分開畫，各自擺動，雲頭、飄帶、箭囊不同，木色加深。圖案仍是簡化重畫，不及原作細密。 | 1 | 保留 |
+| 地面層拱頂石 | 標誌構件 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) | 渦卷托座，下面圍着一圈葉環，線條細 | 幾條粗指狀的凸條，像一隻手，沒有葉環 | 一般 | 改一件共用拱頂石：渦卷輪廓用幾何，葉環和細線用法線貼圖，全樓重用 | 1→2 | 複核者確認已修正 |
+| 地面層拱門的券石 | 石材磚瓦 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) | 橫縫到拱邊折成斜縫，與牆身連成一片；拱邊只有一圈凹入的弧面 | 每個拱外圍一圈獨立凸起的扇形石塊，外緣成鋸齒，壓在橫縫上 | 一般 | 刪去凸起的扇形塊，改成橫縫轉折入拱的分縫貼圖，拱內側加一道弧形斜面 | 1→2 | 複核者確認已修正 |
+| 各層的回紋飾帶 | 石材磚瓦 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) | 回紋和小方花相間，淺浮雕，與牆同色，遠看很淡 | 只有大個的回紋，凹位深灰，遠看成一條明顯的黑白花邊 | 一般 | 換成回紋加方花的貼圖，縮小單元，凹位調到接近牆色，只靠淺法線顯出 | 1→2 | 複核者確認已修正 |
+| 北面辦公樓外牆 | 石材磚瓦 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_05.jpg) | 清楚而密的通長橫縫，看不到明顯的直縫 | 大塊錯縫磚，橫縫和直縫一樣明顯 | 一般 | 這一面換成只有橫縫的貼圖，縫距按層高對照片數 | 1→2 | 複核者確認已修正 |
+| 塔身和轉角二樓的舊痕 | 石材磚瓦 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_01.jpg) | 塔身有細微色差：深淺起伏 2.6，細紋理 5.0；轉角二樓牆面顏色連續 | 塔身深淺起伏 0.6，細紋理 0.7；轉角二樓窗下有一截階梯形硬邊的深灰塊 | 一般 | 塔身加低對比的板塊色差和窗台下水痕，起伏提到約 2.6；查清灰塊是污漬貼圖還是陰影，去掉硬邊；保留原因：已改一部分：轉角的硬邊灰塊是老化效果把窗楣當成天花而生的陰影，已除去。塔樓加了水痕、色差和深橫縫，但仍比照片乾淨。 | 1 | 保留 |
+| 二樓弧形玻璃長廊 | 玻璃 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_front_facade_September_2025_R12S.jpg) | 轉角和中央是大塊弧形玻璃，映出藍天，後面有綠色波浪邊的簾 | 已有弧形玻璃、綠簾和窗後的燈；中央那塊弧玻璃比照片窄，其餘玻璃偏灰，反光弱 | 輕微 | 中央弧玻璃加闊，兩旁直框相應減少；反光稍加強 | 1 | 建模者稱已處理 |
+| 客房、辦公樓的窗 | 玻璃 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_05.jpg) | 辦公樓窗有白色細框、百葉簾和亮燈的房間，每格不同；中間大窗分成多格並夾着百葉 | 一律平塗的藍灰，框少，沒有簾和燈；中間大窗只有幾條直框 | 一般 | 近景用共用的 HK_PROPS.rooms，逐窗隨機簾高和亮燈；中間大窗按照片補橫直框和百葉；保留原因：已改一部分：塔樓窗加淺色細框和邊條，中間大窗加橫框和百葉帶，房間有簾、有亮有暗。白天的分別仍沒有 07.jpg 那麼大。 | 1 | 保留 |
+| 東面庭院的綠色拱篷 | 街上看 | [2026-12-25](https://commons.wikimedia.org/wiki/File:The_Penisula_Hong_Kong_25-12-2026(1).jpg) | 2026-12-25 三個拱篷都有白字，讀到「OYARD」，第一個字母看不全 | 要逐句找的字裏沒有這個店名，看過的模型圖也讀不到東面拱篷有字 | 一般 | 放大 24.jpg 原圖核實全名後補上三個；未核實就在筆記寫明 | 1→2 | 複核者確認已修正 |
+| 西翼南面的店舖招牌 | 街上看 | [2026-12-25](https://commons.wikimedia.org/wiki/File:The_Penisula_Hong_Kong_25-12-2026(1).jpg) | 2026-12-25 商場入口右邊兩間都是黑色招牌配「STEFANO RICCI」，亮燈的櫥窗裏有衣服人像 | 220° 行人視角看到的招牌板是深棕色，沒有字；櫥窗是米色貨架圖 | 一般 | 右邊兩間換成黑板金白字，櫥窗放人像和暖燈；入口左邊那間的字看不清，先留空並註明 | 1→2 | 複核者確認已修正 |
+| 拱篷的字、顏色和縫線 | 街上看 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_white_stone_lion_September_2025_R12S_01.jpg) | 啞光青綠帆布，弧形縫線，下緣白線下有清楚的白字 | 顏色過鮮：飽和度 27，照片 17，色相也偏綠；深淺橫帶太重；字細而灰，稍遠就讀不到 | 一般 | 顏色由 #055645 調向 #2b5f68；深淺帶改成細縫線；字放大加粗改白 | 1→2 | 複核者確認已修正 |
+| 櫥窗陳設 | 街上看 | [2026-12-25](https://commons.wikimedia.org/wiki/File:The_Penisula_Hong_Kong_25-12-2026(1).jpg) | 每間不同：衣服人像、廣告燈箱、捲簾 | 東、西兩面和庭院的櫥窗重複同一張米色貨架圖 | 一般 | 按店做三至四款有進深的淺箱陳設；沒有照片的東面用中性拉簾，不要貨架 | 1→2 | 複核者確認已修正 |
+| 庭院拱篷之間的壁燈 | 街上看 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_white_stone_lion_September_2025_R12S_01.jpg) | 每兩個拱篷之間有一盞黑框壁燈，正門旁也有 | 位置和數目對，夜間會亮；燈身是大塊米色玻璃配厚黑頂和黑底，比照片粗大 | 輕微 | 改成上寬下窄的細黑框，每面有直框，尺寸縮小 | 1 | 建模者稱已處理 |
+| 正門旁的銅牌 | 入口與地面層 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_metal_signs_September_2025_R12S.jpg) | 六塊光亮黃銅牌，上排三塊英文、下排三塊中文 | 3×2 六塊黃銅牌已對；牌文是短線和整齊的「口」字格，走近看像佔位圖 | 輕微 | 讀得清的幾塊照 22.jpg 刻字；讀不清的用更淺的模糊刻痕，不要方格；門右邊按 02.jpg 核對是否另有銅牌 | 1 | 建模者稱已處理 |
+| 中間道的商場入口 | 入口與地面層 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_Peninsula_Hotel_September_2024_R12S_03.jpg) | 灰色雨棚柱後就是玻璃門和亮燈的店，未見台階；門底不在畫面內 | 已改成平進的玻璃門；門後是冷白光和彩色貨架圖，照片是暖光的衣飾店 | 輕微 | 換成暖燈和掛衣架的淺箱陳設 | 1 | 建模者稱已處理 |
+| 正門和商場入口的雨棚 | 金屬 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_Peninsula_Hotel_September_2024_R12S_03.jpg) | 中灰漆面金屬，看得到分板和柱身接縫，有柔和反光 | 已有分板縫，正面是中灰；底面仍是明顯的藏青色，照片是近中性的深灰 | 輕微 | 底面減低藍色飽和度，與柱身同一材質 | 1 | 建模者稱已處理 |
+| 大堂的盆栽 | 綠植 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_main_lobby_restaurant_n_ceiling_September_2025_R12S_06.jpg) | 一叢叢多莖的羽狀葉棕竹類植物，種在高身棕色釉缸裏，由下打燈 | 多莖羽狀葉的一叢已對；盆是寬矮的暗紅圓盆，照片是高身的棕色釉缸 | 輕微 | 盆拉高收口，改棕黃釉色並加少許反光 | 1 | 建模者稱已處理 |
+| 大堂的吊燈、柱頭和座位 | 室內 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_main_lobby_restaurant_n_ceiling_September_2025_R12S_01.jpg) | 吊燈是彎臂配鬱金香形玻璃罩；柱頭是深棕葉飾夾淺色圓徽；桌椅很密，臨街有一排拱窗 | 彎臂吊燈、圓徽和密排桌椅已有；柱頭葉飾像一排下垂的尖齒，椅子是方塊 | 輕微 | 柱頭葉尖改成捲曲的圓葉，顏色調深；椅背和坐墊加圓角 | 1 | 建模者稱已處理 |
+| 中間道的行人路和街樹 | 周邊 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_Peninsula_Hotel_September_2024_R12S_03.jpg) | 灰色小方磚行人路，沿路有大樹和小樹；15.jpg 也見到路邊大樹 | 牆腳外沒有鋪地，也沒有樹 | 一般 | 用共用鋪地和街樹補中間道一段，樹位按 12、14、15 定；14 的樹牌寫明是火焰樹類，樹種先核對；保留原因：已改一部分：街區檔案確實沒有畫中間道，所以在近景補灰色小磚行人路和兩棵樹。14.jpg 的火焰樹在對面行人路，沒有種。樹是共用樹形，主枝沒有照片粗。 | 1 | 保留 |
+| 前庭的車 | 街上看 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_front_facade_September_2025_R12S.jpg) | 深綠的近代勞斯萊斯，車身圓厚、反光細緻，旁邊還有多款私家車 | 兩三部方角的舊式綠色房車，車廂全黑，窗柱粗，近看很簡陋 | 一般 | 換成近代車身輪廓的共用車，玻璃和輪圈分材質；不寫車牌；保留原因：已改一部分：方角舊車換成自製圓身房車，四種顏色，沒有廠標和車牌。不是照片裏的勞斯萊斯，四部同一車型，細節簡單。 | 1 | 保留 |
+| 停車場出入口 | 入口與地面層 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_05.jpg) | 看得到裏面的燈、黃黑警示邊和門楣上的限高字 | 一個全黑的方洞 | 輕微 | 加一段有燈的淺車道和黃黑邊；限高只寫讀得清的字；保留原因：已改一部分：加了有燈的淺車道和黃黑警示邊。限高字在 07.jpg 讀不全，留空。 | 1 | 保留 |
+| 招牌板的表面 | 走近看 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) | CHANEL 招牌是深棕黑的橫條板，淺金立體字 | 橫條板已做；130° 行人視角裏 LOUIS VUITTON 的招牌仍是磚紅色，照片是深棕 | 輕微 | 這塊底色調暗並減低紅色飽和度 | 1 | 建模者稱已處理 |
+| 牆上的路牌和立管 | 街上看 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_01.jpg) | 轉角牆上有路名牌，漢口道一面有由簷下落到地面層的直立水管 | 兩樣都看不到 | 輕微 | 加兩塊路名牌（中間道見 08.jpg）和幾條同牆色的立管，下端接到地面層線腳 | 1→2 | 複核者確認已修正 |
+| 前庭噴泉 | 街上看 | [2026-12-25](https://commons.wikimedia.org/wiki/File:The_Penisula_Hong_Kong_25-12-2026(1).jpg) | 一堆矮而密的白色水柱，成圓錐形 | 水柱已收成圓錐；仍然高而疏，看到一條條白線 | 輕微 | 降低高度、加闊底部、加密水柱 | 1 | 建模者稱已處理 |
+| 東、西兩面雨棚下的入口 | 入口與地面層 | [2021-05-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Peninsula_Hotel_May_2021_SS2.jpg) | 彌敦道的地面層被車擋住，看不到門檻；手上沒有照片顯示門下有實牆 | 85° 和 265° 行人視角：雨棚下的玻璃立在一截石牆上，沒有門扇和拉手，走不進去（第一輪已是這樣，當時漏報） | 一般 | 先找彌敦道和漢口道入口的近照；中間那格做成落地玻璃門，接行人路或台階；找不到照片就在筆記寫明未核實 | 2 | 建模者稱已處理 |
+| 彌敦道由北數第二個拱的招牌 | 街上看 | [2021-05-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Peninsula_Hotel_May_2021_SS2.jpg) | 2021-05-19：第二個拱是沒有可讀字的黑板，櫥窗是黑白海報；第三個拱才有「?OYARD」 | 第二個拱寫「CHANEL」，配捲簾 | 一般 | 有較新的有日期照片就在筆記補上出處；沒有就把字留空，CHANEL 只保留在中間道有照片的兩間 | 2 | 建模者稱已處理 |
+| 北面橫縫的中遠距離效果 | 石材磚瓦 | [2021-05-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Peninsula_Hotel_May_2021_SS2.jpg) | 橫縫細而連續，遠看均勻 | 13 的角度裏，橫縫斷成一截截深淺不一的短線，中間百葉也出現斜紋 | 輕微 | 橫縫貼圖開 mipmap 和各向異性過濾，遠景降低縫的對比 | 2 | 建模者稱已處理 |
+| 夜間塔樓的亮窗 | 玻璃 | [2026-12-25](https://commons.wikimedia.org/wiki/File:The_Penisula_Hong_Kong_25-12-2026(1).jpg) | 塔樓兩側和中間的玻璃帶大致全黑，亮的是客房窗，偏暖白 | 玻璃帶上散布多格橙色亮窗 | 輕微 | 玻璃帶夜間調暗，亮窗集中在客房窗，顏色改暖白 | 2 | 建模者稱已處理 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| THE PENINSULA | 照片讀得到 | [2023-11-23](https://commons.wikimedia.org/wiki/File:The_Peninsula_Hong_Kong_23-11-2023(2).jpg) |
+| Middle Road | 照片讀得到 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) |
+| 中間道 | 照片讀得到 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) |
+| Hankow Road | 照片讀得到 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_01.jpg) |
+| 漢口道 | 照片讀得到 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_01.jpg) |
+| THE | 照片讀得到 | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_04.jpg) |
+| PENINSULA | 照片讀得到 | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_04.jpg) |
+| ARCADE | 照片讀得到 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_The_Peninsula_Hotel_September_2024_R12S_03.jpg) |
+| LOUIS VUITTON | 照片讀得到 | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_January_2023_Px3_01.jpg) |
+| STEFANO RICCI | 照片讀得到 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_front_facade_September_2025_R12S.jpg) |
+| CHANEL | 照片讀得到 | [2024-09-25](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_shop_Chanel_Store_Peninsula_Hotel_September_2024_R12S_02.jpg) |
+| GOYARD | 照片讀得到 | [2021-05-19](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Peninsula_Hotel_May_2021_SS2.jpg) |
+| VERTU | 照片讀得到 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_04.jpg) |
+| THE PENINSULA OFFICE TOWER | 照片讀得到 | [2022-12-17](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%B8%AD%E9%96%93%E9%81%93_Middle_Road_%E6%BC%A2%E5%8F%A3%E9%81%93_Hankow_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_December_2022_Px3_05.jpg) |
+| JACOB&CO | 照片讀得到 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_front_facade_September_2025_R12S.jpg) |
+| GENEVE | 照片讀得到 | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_front_facade_September_2025_R12S.jpg) |
+| THEPENINSULATHE | 照片讀得到 | [2023-11-23](https://commons.wikimedia.org/wiki/File:The_Peninsula_Hong_Kong_23-11-2023(2).jpg) |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| pavilion stone | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_January_2023_Px3_01.jpg) | #b6b2a7 | #c7c6bf | 接近 | — |
+| lower stone | [2023-01-11](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_%E5%8D%8A%E5%B3%B6%E9%85%92%E5%BA%97_Peninsula_Hotel_January_2023_Px3_01.jpg) | #bbb6aa | #acaba3 | 接近 | — |
+| tower stone | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_04.jpg) | #c8c5c0 | #c5c4be | 太乾淨：大片深淺起伏 1.2，照片 2.6，缺污漬、水痕或修補的色差 | — |
+| glass spine | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_04.jpg) | #363441 | #3e4954 | 色相差 37°，同屬偏藍紫 | — |
+| court stone | [2021-07-22](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_The_Peninsula_Hong_Kong_July_2021_SS2_04.jpg) | #9ba3a6 | #9e9f98 | 色相偏黃綠，照片偏青藍 | — |
+| green hood | [2025-09-03](https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Peninsula_Hotel_Hong_Kong_front_facade_September_2025_R12S.jpg) | #2b5f68 | #114844 | 色相偏綠，照片偏青藍 | 照片逆光過曝、泛藍起霧，整張飽和度偏低 |
+
 ## 空間抽查
 
 - 五處入口（正門、梳士巴利道拱廊兩個、中間道兩個和辦公大樓、彌敦道、漢口道）都用射線查過：離門內地面 0.3 米和 1.0 米高，穿過門口只碰到玻璃。梳士巴利道五級台階到 1.05 米；彌敦道三級到 0.51 米，級數由 [2022-11](https://commons.wikimedia.org/wiki/File:HK_NWFBus_796P_tour_view_180_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_Peninsula_Hotel_shop_Chanel_evening_November_2022_Px3_02.jpg) 看到、每級高度是推斷；中間道和行人路齊平。

@@ -881,7 +881,13 @@
   {"way": 100220086, "by": "梳士巴利道：路口和下通道，照量度另畫", "pieces": []},
   {"way": 1120037580, "by": "梳士巴利道：路口和下通道，照量度另畫", "pieces": []},
   {"way": 1120037592, "by": "梳士巴利道：路口和下通道，照量度另畫", "pieces": []},
-  {"way": 100220090, "by": "梳士巴利道：路口和下通道，照量度另畫", "pieces": []}
+  {"way": 100220090, "by": "梳士巴利道：路口和下通道，照量度另畫", "pieces": []},
+  {"way": 102821029, "by": "太空館四周：文化中心車路和地庫斜路，照航空照片和 2022-05-04 照片另畫", "pieces": []},
+  {"way": 709674279, "by": "太空館四周：文化中心車路和地庫斜路，照航空照片和 2022-05-04 照片另畫", "pieces": []},
+  {"way": 709674300, "by": "太空館四周：文化中心車路和地庫斜路，照航空照片和 2022-05-04 照片另畫", "pieces": []},
+  {"way": 709674312, "by": "太空館四周：文化中心車路和地庫斜路，照航空照片和 2022-05-04 照片另畫", "pieces": []},
+  {"way": 778000293, "by": "太空館四周：文化中心車路和地庫斜路，照航空照片和 2022-05-04 照片另畫", "pieces": []},
+  {"way": 709674278, "by": "太空館四周：文化中心車路和地庫斜路，照航空照片和 2022-05-04 照片另畫", "pieces": []}
  ],
  "views": {
   "中間道口望向北": {
@@ -1336,6 +1342,14 @@
   "梳士巴利道：漆咸道南口望瑰麗": {"eye": [300.29, 1.7, 170.3], "to": [321.58, 9.49, 203.26], "file": "sr-p084.jpg", "date": "2022-05-04", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_K11_Atelier_facades_May_2022_Px3_01.jpg", "error": "按瑰麗酒店兩個牆角和花槽尖擬合，誤差 3 至 20 像素；轉角的路緣差約 0.5 米", "fov": 54.5},
   "梳士巴利道：尖東站對出望 K11": {"eye": [292.4, 1.75, 182.36], "to": [294.3, 12.62, 220.76], "file": "sr-p085.jpg", "date": "2022-05-04", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_K11_Atelier_facades_May_2022_Px3_02.jpg", "error": "按路緣、花槽和 K11 兩個牆角擬合，路緣差 0.1 至 0.5 米；照片傾側約 3 度，這裏沒有", "fov": 54.5},
   "梳士巴利道：喜來登東望隧道口": {"eye": [53.6, 1.8, 264.3], "to": [89.4, 10.1, 280.2], "file": "sr-11.jpg", "date": "2023-03-06", "page": "https://commons.wikimedia.org/wiki/File:K11_Musea_06-03-2023.jpg", "error": "按 K11 MUSEA 五點和防撞欄頂三點重新擬合，誤差 5 至 23 像素；拍攝者站在喜來登對出的過路處；照片傾側約 3 度，這裏沒有", "fov": 35.4},
-  "梳士巴利道：梳士巴利花園望 K11": {"eye": [48.81, 1.8, 302.93], "to": [85.03, 15.03, 313.56], "file": "sr-21.jpg", "date": "2023-12-07", "page": "https://commons.wikimedia.org/wiki/File:K11_MUSEA.jpg", "error": "按瑰麗兩點、玻璃館簷邊、蜂巢牆角和木欄五點擬合，誤差 10 至 46 像素；照片傾側約 8 度，這裏沒有", "fov": 52.6}
+  "梳士巴利道：梳士巴利花園望 K11": {"eye": [48.81, 1.8, 302.93], "to": [85.03, 15.03, 313.56], "file": "sr-21.jpg", "date": "2023-12-07", "page": "https://commons.wikimedia.org/wiki/File:K11_MUSEA.jpg", "error": "按瑰麗兩點、玻璃館簷邊、蜂巢牆角和木欄五點擬合，誤差 10 至 46 像素；照片傾側約 8 度，這裏沒有", "fov": 52.6},
+  "太空館四周：文化中心東翼門前": {"eye": [-124.65, 1.6, 334.33], "to": [-85.9, 7.97, 326.69], "fov": 53.3, "file": "me-p127.jpg", "date": "2022-05-04", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Cultural_Centre_May_2022_Px3_02.jpg", "error": "按太空館西翼牆角上下兩點和兩個花槽的尖擬合，誤差 5 至 13 像素；牆上海報和展板是當期展覽，不做"},
+  "太空館四周：有蓋走廊望文化中心": {"eye": [-71.59, 1.6, 376.6], "to": [-100.64, 9.59, 350.29], "fov": 54.1, "file": "me-p128.jpg", "date": "2022-10-26", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Cultural_Centre_October_2022_Px3.jpg", "error": "和 2020-01-15 一張一起按東翼和太空館西翼的角點擬合，誤差 1 至 6 像素；走廊西端差 60 像素"},
+  "太空館四周：棕櫚地望斜道和東翼": {"eye": [-45.19, 1.6, 377.77], "to": [-78.56, 7.33, 356.46], "fov": 53.8, "file": "me-p103.jpg", "date": "2020-01-15", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E8%8A%B1%E5%9C%92_Salisbury_Garden_Road_evening_January_2020_SS2_01.jpg", "error": "按東翼、太空館西翼、花園牆角和走廊三條柱擬合，誤差 2 至 10 像素；航空照片上的草地比它偏南約 1.5 米；青年會外牆當時有棚架，不做"},
+  "太空館四周：館後斜道": {"eye": [-67.84, 1.82, 358.63], "to": [-29.83, -7.47, 366.92], "fov": 65.4, "file": "me-p054.jpg", "date": "2022-10-26", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_ramp_October_2022_Px3.jpg", "error": "按斜道兩端和欄杆的六點擬合，誤差 7 至 40 像素；斜道坡度是推斷"},
+  "太空館四周：水池東面望圓頂": {"eye": [17.36, 1.75, 371.93], "to": [-8.51, -1.39, 341.59], "fov": 47.9, "file": "me-p053.jpg", "date": "2022-10-26", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_wall_cartoon_sino_October_2022_Px3.jpg", "error": "沿用太空館地標求解的機位（圓頂和水池邊）"},
+  "太空館四周：水池東面望藝術館": {"eye": [11.61, 2.19, 313.73], "to": [-1.58, 3.45, 351.48], "fov": 57.4, "file": "me-p055.jpg", "date": "2023-01-11", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Garden_Hong_Kong_Space_Museum_January_2023_Px3_01.jpg", "error": "沿用太空館地標求解的機位（螺旋梯、小橋和水池邊）；照片傾側約 3 度，這裏沒有"},
+  "太空館四周：斜道頂上平台": {"eye": [-63.5, 4.85, 356.9], "to": [-75, 4.3, 358.5], "fov": 66, "error": "沒有照片；製作者按人眼高度走過，查出口是否暢通"},
+  "太空館四周：架空層內": {"eye": [-82, 1.65, 366.9], "to": [-103, 1.9, 348], "fov": 66, "error": "沒有同一位置的照片；和 2022-10-26 由走廊望進去的一張對照"}
  }
 }

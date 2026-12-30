@@ -44,7 +44,7 @@ window.buildHongKongSpaceMuseum=detail=>{
     brick:std("#775e54",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#5b4a37",.8),step:std("#8d5f57",.8),tread:std("#b2847a",.8),strip:std("#7c8480",.75),plinth:std("#8f7467",.78),nose:std("#45403e",.7),
     roof:std("#c9aa95",.9),line:std("#a67d6f",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
     steel:std("#aca9a2",.42,.35),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
-    glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#727138",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
+    glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#77733c",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
     water:std("#735937",.75),
   };
   // The entrance hall is lit warm (photographs of 2020): walls and dome get light of their own inside it.
@@ -273,7 +273,7 @@ window.buildHongKongSpaceMuseum=detail=>{
   // the clump of yellow palms: many thin stems, long hanging fronds, some of them brown
   [[-17.9,-17.5,6.6],[-18.4,-17,6.1],[-18.8,-17.8,5.7],[-18.2,-18.3,5.2],[-17.5,-18.1,4.6],[-19.2,-17.1,4.4],[-17.3,-16.9,3.7],[-18.9,-18.5,3.4],[-17.9,-16.6,3]].forEach(([x,z,h],i)=>grow.palm(x,.4,z,h,{kind:"royal",reach:2.5,lean:.10+.05*(i%4),tint:i%4===2?[1.15,.80,.5]:[.72,.70,.55],seed:i+1}));
   grow.cover([[-17.4,-16.4],[-20.4,-15.6],[-20.4,-19],[-17,-19]],{y:.4,height:.6,kind:"dark",seed:7});
-  grow.tree(-29.5,.1,-10.6,14,{kind:"camphor",spread:18,tint:[.68,.74,.72],seed:8});
+  grow.tree(-34.6,.1,-9.2,14,{kind:"camphor",spread:18,tint:[.68,.74,.72],seed:8});
   grow.plant("garden");
 
   // ---- signs: words read on photographs of 2021 to 2025

@@ -15,6 +15,15 @@ window.SpaceMuseumClose=api=>{
   const LEGS=window.SpaceMuseumCrab.feet.map(([x,z])=>[CRAB[0]+x,CRAB[1]+z]);
   window.SpaceMuseumWater({...api,LEGS});
 
+  // Own drawings for what hangs on the walls, four kinds, so that no two neighbours look alike: hills, rings, bands, a comet.
+  const art=(seed,w,h,[top,low,glow,ink])=>hk.canvas(w,h,(c,W,H_)=>{const r=hk.rng("space-art"+seed),q=c.createLinearGradient(0,0,0,H_);q.addColorStop(0,top);q.addColorStop(1,low);c.fillStyle=q;c.fillRect(0,0,W,H_);
+    for(let i=0;i<9;i++){const x=r()*W,y=r()*H_,d=(.2+.35*r())*W,b=c.createRadialGradient(x,y,0,x,y,d);b.addColorStop(0,glow);b.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=b;c.fillRect(0,0,W,H_);}
+    c.strokeStyle=c.fillStyle=ink;const kind=seed%4;
+    if(kind===0)for(let j=0;j<4;j++){c.globalAlpha=.25+.16*j;c.beginPath();c.moveTo(0,H_);const o=r()*6;for(let x=0;x<=W;x+=W/40)c.lineTo(x,H_*(.55+.11*j)+H_*.05*Math.sin(x/W*(4+j)+o)+H_*.02*Math.sin(x/W*13+o));c.lineTo(W,H_);c.fill();}
+    if(kind===1)for(let j=0;j<7;j++){c.globalAlpha=.75-.08*j;c.lineWidth=W*(.012+.004*(j%3));c.beginPath();c.ellipse(W*.55,H_*.42,W*(.1+.07*j),W*(.05+.045*j),-.5,0,7);c.stroke();}
+    if(kind===2)for(let j=0;j<5;j++){c.globalAlpha=.2+.13*j;c.fillRect(W*.1,H_*(.14+.15*j),W*.8,H_*.1);}
+    if(kind===3){c.globalAlpha=.9;c.beginPath();c.arc(W*.3,H_*.35,W*.07,0,7);c.fill();for(let j=0;j<26;j++){c.globalAlpha=.3*r();c.lineWidth=W*.01;c.beginPath();c.moveTo(W*.3,H_*.35);c.lineTo(W*(.75+.4*r()),H_*(.05+.5*r()));c.stroke();}}
+    c.globalAlpha=.8;c.fillStyle="#dcdcd2";for(let j=0;j<3;j++)c.fillRect(W*.12,H_*(.84+.03*j),W*(.62-.17*j),Math.max(2,H_*.009));c.globalAlpha=1;});
   const picture=(g,map,w,h,p,angle,frame=.06)=>{const m=std("#ffffff",.45,0,{map}),q=new T.Mesh(new T.PlaneGeometry(w,h),m),b=new T.Mesh(new T.BoxGeometry(w+frame*2,h+frame*2,.05),M.steel);for(const [o,d] of [[b,.03],[q,.085]]){o.position.set(p[0]+Math.sin(angle)*d,p[1],p[2]+Math.cos(angle)*d);o.rotation.y=angle;g.add(o);}};
 
   // ---- jets: a white nozzle and one thin arc of water, about every 1.1 m on the trough, closer on the bridge
@@ -100,7 +109,21 @@ window.SpaceMuseumClose=api=>{
   // ---- pictures on the building. What hangs there changes: every one is an own abstract drawing, without words
   {
     const g=group(G.wing,"pictures"),N=Math.atan2(-.034,-1),zAt=x=>lerp(-5.12,-4.8,(-21.6-x)/23.6),low=x=>lerp(-3.1,-2.4,(-15.4-x)/28.2);
-    picture(g,sky(3,256,640,["#101a3c","#050814","rgba(60,90,190,.22)","#c9a27a"]),2.35,6.1,[-25,7.35,zAt(-25)],N);picture(g,sky(8,256,640,["#0c2a3a","#04080f","rgba(40,150,160,.2)","#9fb7d6"]),2.35,6.1,[-28.2,7.35,zAt(-28.2)],N);
+    picture(g,art(4,256,730,["#101a3c","#050814","rgba(60,90,190,.22)","#c9a27a"]),2.45,7.3,[-25.1,7.27,zAt(-25.1)],N);picture(g,art(2,256,730,["#0c2a3a","#04080f","rgba(40,150,160,.2)","#9fb7d6"]),2.45,7.3,[-27.95,7.27,zAt(-27.95)],N);
+    // Measured on photograph 49 (2017-11-25, camera solved): the window in the band west of the banners, and under the wall the
+    // glass bays with blue boards, the ticket windows, notices and three steel framed posters. The end of the walk is lit the same way in 39 (2023).
+    {
+      const pane=(m,x0,x1,y0,y1,zf,o)=>{const z=zf((x0+x1)/2)-o,q=new T.Mesh(new T.PlaneGeometry(x0-x1,y1-y0),m);q.position.set((x0+x1)/2,(y0+y1)/2,z);q.rotation.y=N;g.add(q);},bar=(x,y0,y1,zf,o,r=.03,m=M.chrome)=>rod(g,m,[x,y0,zf(x)-o],[x,y1,zf(x)-o],r,6);
+      pane(M.sky,-29.45,-36.2,6.27,7.02,zAt,-.075);for(const x of [-29.45,-31.1,-32.6,-34.1,-36.2])bar(x,6.26,7.03,zAt,-.05,.03,M.steel);for(const y of [6.27,7.02])rod(g,M.steel,[-29.6,y,zAt(-29.6)+.05],[-36.2,y,zAt(-36.2)+.05],.025,4);
+      const blue=hk.canvas(512,512,(k,W,H_)=>{const q=k.createLinearGradient(0,0,0,H_);q.addColorStop(0,"#2c5570");q.addColorStop(1,"#1d3b52");k.fillStyle=q;k.fillRect(0,0,W,H_);const r=hk.rng("space-boards");k.fillStyle="rgba(200,215,220,.55)";for(let i=0;i<3;i++)for(let j=0;j<5;j++)k.fillRect(W*(i/3+.05),H_*(.16+.035*j),W*(.12+.1*r()),4);k.globalAlpha=.4;for(let i=0;i<12;i++){k.fillStyle=i%2?"#6f8f8c":"#8c7a62";k.beginPath();k.ellipse(r()*W,H_*(.6+.3*r()),20+40*r(),10+16*r(),0,0,7);k.fill();}});
+      pane(std("#ffffff",.3,0,{map:blue}),-15.45,-18.16,.12,3.44,low,.03);pane(M.sky,-18.16,-23.92,.12,3.45,low,.03);
+      for(const x of [-15.9,-17.08,-18.18,-20.15,-22.05,-23.92])bar(x,.1,3.46,low,.07);
+      const notice=(x0,x1,y0,y1,seed)=>{const map=hk.canvas(128,Math.round(128*(y1-y0)/(x0-x1)),(k,W,H_)=>{const r=hk.rng("space-notice"+seed);k.fillStyle="#c4c9c8";k.fillRect(0,0,W,H_);k.fillStyle="#5d6a72";k.fillRect(0,0,W,H_*.09);for(let y=H_*.16;y<H_*.92;y+=9){if(r()<.18)continue;k.fillRect(W*.1,y,W*(.3+.5*r()),2.5);}});picture(g,map,x0-x1,y1-y0,[(x0+x1)/2,(y0+y1)/2,low((x0+x1)/2)-.035],N,.02);};
+      notice(-18.71,-19.98,1.46,2.5,1);notice(-24.08,-24.88,1.6,2.96,2);notice(-25.02,-25.6,1.55,3.02,3);notice(-25.66,-26.36,1.55,3.0,4);notice(-26.45,-26.68,2.2,2.5,5);notice(-26.8,-27.12,1.95,2.45,6);notice(-30.72,-31.08,1.75,2.5,7);
+      for(const [i,x] of [-28.1,-30.09,-32.06].entries())if(i!==1)poster(x,i);else poster(x-.02,i);
+      function poster(x,i){picture(g,art([3,5,6][i],192,256,[["#3a2a1c","#120d0a","rgba(200,150,90,.22)","#c9a878"],["#1c2f4a","#0a0f18","rgba(110,150,190,.2)","#a9bccb"],["#203b33","#0a1110","rgba(130,180,150,.2)","#b7c7a5"]][i]),1.06,1.5,[x,2.36,low(x)],N,.05);}
+      pane(M.sky,-33.21,-36.2,.12,3.35,low,.02);for(const x of [-33.21,-34.7,-36.2])bar(x,.1,3.36,low,.03,.03,M.steel);
+    }
     // the great picture on the west end (2022-05-04), over a walk with lights in its ceiling
     picture(G.wing,sky(21,1024,672,["#0a1420","#04060c","rgba(190,140,50,.14)","#d9b258"]),10.8,7.1,[-45.12,6.98,3.5],-Math.PI/2+.015,.06);
     // ground floor in the west: tile, two posters in steel frames, an access door, a white door, dark stands (2022-05-04, 2023-01-11)
@@ -110,7 +133,7 @@ window.SpaceMuseumClose=api=>{
       for(let y=0;y<6;y++)for(let x=0;x<7;x++){k.fillStyle=(x*5+y*3)%4===0?"#9a6a3c":(x+y)%3?"#2d7a72":"#c9ccce";k.fillRect(W*(.09+x*.119),H_*(.235+y*.047),W*.1,H_*.036);}k.lineWidth=7;for(let j=0;j<5;j++){k.strokeStyle=j<2?"#b4545c":"#6aa0a8";k.beginPath();k.arc(W*.36,H_*.80,24+j*12,.45*Math.PI,2.55*Math.PI-.5);k.stroke();}k.fillStyle="#8f9396";for(let j=0;j<16;j++)k.fillRect(W*.64,H_*(.70+j*.013),W*(.2+.06*(j%3)),2);});
     picture(g,three,1.02,1.68,[X(-1.45),1.72,-1.45],W_,.045);picture(g,table,.72,1.32,[X(-.05),1.74,-.05],W_,.045);
     const door=(z0,z1,y0,y1,m,o=.02)=>box(g,m,X(z0)-o,X(z0)+.1,y0,y1,z0,z1);door(-.16,.12,.42,.78,M.cabinet,.015);door(.62,1.5,.02,2.15,M.white,.03);
-    M.stand=std("#1c2630",.35,.15);for(let i=0;i<6;i++){const z=2.6+i*1.45,x=X(z)-.75;box(g,M.stand,x-.17,x+.17,0,1.92,z-.37,z+.37);picture(g,sky(41+i,192,384,[["#1d4a5a","#7a4a2a","#2a3f6a","#8aa0a8","#26304a","#20405a"][i],"#0a1018","rgba(150,170,150,.18)","#a8b0a0"]),.6,1.45,[x-.13,1.08,z],-Math.PI/2,.01);}
+    M.stand=std("#1c2630",.35,.15);for(let i=0;i<6;i++){const z=2.6+i*1.45,x=X(z)-.75;box(g,M.stand,x-.17,x+.17,0,1.92,z-.37,z+.37);picture(g,art([8,1,7,10,12,9][i],192,384,[["#1d4a5a","#7a4a2a","#2a3f6a","#8aa0a8","#26304a","#20405a"][i],"#0a1018","rgba(150,170,150,.18)","#a8b0a0"]),.6,1.45,[x-.13,1.08,z],-Math.PI/2,.01);}
     for(const z of [4.2,9.6])box(g,M.lampHead,X(z)-.16,X(z),2.75,2.95,z-.11,z+.11);
   }
 
@@ -148,7 +171,7 @@ window.SpaceMuseumClose=api=>{
   // Floodlights in the grass; the banyan's hanging roots.
   {
     const spots=[[-20.6,.36,-13.2,.5],[-23.6,.3,-14.4,.9],[-19.4,.4,-10.8,.2],[-13.8,.5,-20.2,2.6]];M.spot=std("#a9aaa6",.5,.15);for(const [x,y,z,t] of spots){rod(G.garden,M.spot,[x,y-.1,z],[x,y+.2,z],.02,6);const d=[Math.sin(t),Math.cos(t)];rod(G.garden,M.spot,[x-d[0]*.09,y+.22,z-d[1]*.09],[x+d[0]*.09,y+.30,z+d[1]*.09],.075,10);rod(G.garden,M.lamp,[x+d[0]*.09,y+.30,z+d[1]*.09],[x+d[0]*.094,y+.302,z+d[1]*.094],.06,10);}
-    M.root=std("#5b4b3f",.95);const r=hk.rng("space-roots");for(let i=0;i<34;i++){const a=r()*6.283,d=.25+r()*.75,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x+Math.cos(a)*.2,.1,z+Math.sin(a)*.2],[x-Math.cos(a)*.1,3.2+r()*2.4,z-Math.sin(a)*.1],.03+r()*.06,5);}for(let i=0;i<26;i++){const a=r()*6.283,d=1.2+r()*2.6,x=-29.5+Math.cos(a)*d,z=-10.6+Math.sin(a)*d;rod(G.garden,M.root,[x,2.4+r()*1.6,z],[x+.05,8.4,z],.012,3);}
+    M.root=std("#5b4b3f",.95);const r=hk.rng("space-roots");for(let i=0;i<30;i++){const a=r()*6.283,d=.25+r()*.6,x=-34.6+Math.cos(a)*d,z=-9.2+Math.sin(a)*d;rod(G.garden,M.root,[x+Math.cos(a)*.2,.1,z+Math.sin(a)*.2],[x-Math.cos(a)*.1,3.2+r()*2.4,z-Math.sin(a)*.1],.03+r()*.06,5);}for(let i=0;i<26;i++){const a=r()*6.283,d=1.2+r()*2.6,x=-34.6+Math.cos(a)*d,z=-9.2+Math.sin(a)*d;rod(G.garden,M.root,[x,2.4+r()*1.6,z],[x+.05,8.4,z],.012,3);}
   }
 
   // ---- planting by the name wall (2020-11, 2021-07, 2022-10): clipped round bushes of several sizes, a Monstera on the wall's west end
@@ -164,7 +187,7 @@ window.SpaceMuseumClose=api=>{
     const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(pos,3));q.setAttribute("uv",new T.Float32BufferAttribute(uv,2));q.setAttribute("color",new T.Float32BufferAttribute(col,3));q.computeVertexNormals();M.monstera.vertexColors=true;const m=new T.Mesh(q,M.monstera);m.name="space_museum_monstera";g.add(m);
     grow.plant("beds");
     // The lawn: thin in places, the soil showing (2020 and 2021; greener in October 2022).
-    hk.shader(M.lawn,"space-lawn-v1",`{vec2 p=hkPos.xz;float a=lNoise(p*.55)*.5+lNoise(p*1.9+5.)*.3+lNoise(p*6.)*.2,b=lNoise(p*vec2(31.,37.))*.6+lNoise(p*83.)*.4,near=1.-smoothstep(12.,40.,length(vViewPosition));outgoingLight*=(1.+.5*(b-.5)*near)*(.82+.36*lNoise(p*.9+9.));outgoingLight=mix(outgoingLight,dot(outgoingLight,vec3(.4,.5,.1))*vec3(1.22,.94,.66)*1.0,smoothstep(.54,.72,a+.12*(b-.5)));}`,{},"float lHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}float lNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(lHash(i),lHash(i+vec2(1.,0.)),f.x),mix(lHash(i+vec2(0.,1.)),lHash(i+1.),f.x),f.y);}");
+    hk.shader(M.lawn,"space-lawn-v1",`{vec2 p=hkPos.xz;float a=lNoise(p*.55)*.5+lNoise(p*1.9+5.)*.3+lNoise(p*6.)*.2,b=lNoise(p*vec2(31.,37.))*.6+lNoise(p*83.)*.4,near=1.-smoothstep(12.,40.,length(vViewPosition));outgoingLight*=(1.+.5*(b-.5)*near)*(.82+.36*lNoise(p*.9+9.));outgoingLight=mix(outgoingLight,dot(outgoingLight,vec3(.4,.5,.1))*vec3(1.22,.94,.66)*1.0,smoothstep(.40,.66,a+.14*(b-.5)));}`,{},"float lHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}float lNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(lHash(i),lHash(i+vec2(1.,0.)),f.x),mix(lHash(i+vec2(0.,1.)),lHash(i+1.),f.x),f.y);}");
   }
   // The blue wheelchair on a pale plate under the address (2020-10-28).
   {const m=hk.canvas(256,200,(k,W,H_)=>{k.fillStyle="#c9bda2";k.fillRect(0,0,W,H_);k.strokeStyle=k.fillStyle="#2f86c4";k.lineWidth=9;k.lineCap="round";k.beginPath();k.arc(118,28,10,0,7);k.fill();k.beginPath();k.moveTo(118,44);k.lineTo(121,86);k.lineTo(152,88);k.lineTo(166,122);k.lineTo(180,117);k.moveTo(119,62);k.lineTo(146,63);k.stroke();k.beginPath();k.arc(122,102,33,-2.5,.75,true);k.stroke();k.lineWidth=12;k.beginPath();k.moveTo(84,170);k.lineTo(160,170);k.stroke();k.beginPath();k.moveTo(156,152);k.lineTo(186,170);k.lineTo(156,188);k.fill();}),q=new T.Mesh(new T.BoxGeometry(.40,.31,.012),[0,0,0,0,1,0].map(i=>i?std("#ffffff",.5,0,{map:m}):M.notice));q.position.set(-2.06,.33,-28.69);q.rotation.y=Math.atan2(.034,-1);G.signs.add(q);}

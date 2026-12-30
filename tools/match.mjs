@@ -133,11 +133,13 @@ const setup=(id,photo)=>`
   const flat=new T.ShaderMaterial({side:T.DoubleSide,
     vertexShader:"varying float vDepth;\\n#include <common>\\nvoid main(){\\n#include <begin_vertex>\\n#include <project_vertex>\\nvDepth=-mvPosition.z;}",
     fragmentShader:"varying float vDepth;void main(){float v=floor(clamp(vDepth/400.,0.,1.)*65535.);gl_FragColor=vec4(floor(v/256.)/255.,mod(v,256.)/255.,0.,1.);}"});
+  // The street: 0 on the map, or the model's foot where that stands higher. A basement or a sea wall reaches below it.
+  const street=Math.max(box.min.y,Math.min(0,box.max.y));
   const lowly=[];
   model.traverse(o=>{
     if(!o.isMesh)return;
     const b=new T.Box3().setFromObject(o);
-    if(b.max.y-box.min.y<.6||(b.max.y-b.min.y<.25&&Math.max(b.max.x-b.min.x,b.max.z-b.min.z)>6))lowly.push(o);
+    if(b.max.y-street<.6||(b.max.y-b.min.y<.25&&Math.max(b.max.x-b.min.x,b.max.z-b.min.z)>6))lowly.push(o);
   });
   const scoring=on=>{scene.overrideMaterial=on?flat:null;for(const o of lowly)o.visible=!on;};
   // The site's own lamps and shadows, aimed at what this camera sees. Always by day.
@@ -165,14 +167,14 @@ const setup=(id,photo)=>`
     const k=Math.round(x*2)+","+Math.round(z*2);
     if(groundCache.has(k))return groundCache.get(k);
     const here=levels(x,z);
-    let base=box.min.y;
+    let base=street;
     if(!here.some(y=>y<=base+6)){
       // Nothing near the bottom: the site climbs, or this is a bridge over ground nobody modelled.
       // On a hillside most spots around have ground too, and its height is that of the lowest.
       const around=[here,...[0,1,2,3,4,5,6,7].map(i=>levels(x+8*Math.sin(i*Math.PI/4),z+8*Math.cos(i*Math.PI/4)))].filter(list=>list.length);
       if(here.length&&around.length>4)base=Math.max(base,Math.min(Math.min(...here),Math.min(...around.map(list=>Math.min(...list)))+6));
     }
-    const y=Math.max(base,...here.filter(y=>y<=base+6));
+    const near=here.filter(y=>y<=base+6),y=near.length?Math.max(...near):base;
     groundCache.set(k,y);return y;
   }
   // Heights of the upward-facing surfaces above and below one spot.
@@ -278,7 +280,7 @@ const roughScript=(id,photo,job)=>`(async()=>{
     const ray=new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(centre.x-x,0,centre.z-z).normalize());
     const ahead=ray.intersectObject(model,true).find(h=>h.object.visible)?.distance??Infinity;
     // Off the edge of a modelled hillside there is no ground to stand on, and the spot is under it.
-    const buried=!levels(x,z).length&&[.25,.5,.75].some(s=>groundAt(x+(centre.x-x)*s,z+(centre.z-z)*s)>box.min.y+6.5);
+    const buried=!levels(x,z).length&&[.25,.5,.75].some(s=>groundAt(x+(centre.x-x)*s,z+(centre.z-z)*s)>street+6.5);
     if(flat>5&&ahead>3&&!buried&&(job.trusted||Math.max(size.x,size.y,size.z)>flat*.6)){
       const pitch=Math.atan2(centre.y-y,flat)*180/Math.PI,fov=job.fov??65;
       // Few people tilt a camera far up: a tower near by is seen by its foot, as in the photograph.
@@ -378,7 +380,7 @@ const streetScript=(id,heading)=>`(async()=>{
     const east=ox*Math.cos(turn)-oz*Math.sin(turn),south=ox*Math.sin(turn)+oz*Math.cos(turn);
     const bearing=Math.round((Math.atan2(east,-south)*180/Math.PI+360)%360),found=[];
     for(const side of [-6,-3,0,3,6])for(const h of [2.2,4,7]){
-      const d=first(centre.x+ox*out+sx*side,box.min.y+h,centre.z+oz*out+sz*side,-ox,0,-oz,out*2);
+      const d=first(centre.x+ox*out+sx*side,street+h,centre.z+oz*out+sz*side,-ox,0,-oz,out*2);
       if(d<Infinity)found.push(out-d);
     }
     if(found.length<4)continue;

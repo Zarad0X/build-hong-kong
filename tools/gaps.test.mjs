@@ -19,3 +19,7 @@ test("a passage, a railing, a short chink and the sky beside a building are not 
   assert.equal(picture(x=>x>=100&&sky).length,0,"the edge of a building");
   assert.equal(picture(x=>x>=100&&x<104?sky:x>=104?14:0).length,0,"another building behind");
 });
+
+test("a model nobody could stand beside is reported as not looked at",()=>{
+  assert.match(gapWarnings("x",{found:[],stands:0})[0],/not looked for/);assert.equal(gapWarnings("x",{found:[],stands:9}).length,0);
+});

@@ -15,7 +15,7 @@ window.SpaceMuseumWater=({T,hk,M,D,CRAB,WATER,LEGS})=>{
     float joint=max(smoothstep(.0945-w,.0965+w*.3,j.x),smoothstep(.0945-w,.0965+w*.3,j.y))*(1.-smoothstep(.02,.09,w)),slab=1.-smoothstep(1.42-w,1.42+w,c);
     float mud=wNoise(b*.45)*.6+wNoise(b*1.7+3.)*.4,near=smoothstep(.12,.45,down),steep=smoothstep(.24,.55,down)*(1.-smoothstep(6.,16.,distance(hkWorld,eye)));   // only right at the edge does the bed show grey; from any height the water is brown
    
-    vec3 bed=mix(vec3(.76,.61,.55),vec3(.66,.85,1.30),steep)*(.86+.28*mud)*(1.+(wHash(id)-.5)*.16*(1.-smoothstep(.03,.1,w)));
+    vec3 bed=mix(vec3(.69,.63,.49),vec3(.66,.85,1.30),steep)*(.86+.28*mud)*(1.+(wHash(id)-.5)*.16*(1.-smoothstep(.03,.1,w)));
     bed*=1.-joint*.72*mix(.45,1.,near)*(1.-slab);bed*=mix(vec3(1.),vec3(.80,.84,.95)*(.88+.24*wNoise(b*40.)),slab);bed*=1.-.6*smoothstep(.05+w,.0,abs(c-1.46));
     vec3 col=outgoingLight*bed*(1.+.9*wWave(b*1.3+7.,k)*8.*k.y);
     // what the mirrored ray meets

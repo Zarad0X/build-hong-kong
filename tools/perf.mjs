@@ -17,11 +17,10 @@
 // Requests, KB, draws, triangles, shaders and MB hardly change from run to run or between computers; the times are those
 // of this computer. A slower time is worth a look when it is worse in every round. Run nothing else meanwhile.
 import {spawnSync} from "node:child_process";
-import {mkdtemp,readFile,rm,symlink} from "node:fs/promises";
-import {tmpdir} from "node:os";
+import {readFile,rm,symlink} from "node:fs/promises";
 import path from "node:path";
 import {gzipSync} from "node:zlib";
-import {openPage,serve} from "./browser.mjs";
+import {openPage,serve,workFolder} from "./browser.mjs";
 import {loadRegistry,root} from "./registry.mjs";
 
 const districts={
@@ -160,7 +159,7 @@ async function main(args){
     if(!place)throw new Error(`No district or landmark "${name}". Districts: ${Object.keys(districts).join(", ")}.`);
     return [name,`${place.coordinates},17,30,60`];
   });
-  const work=await mkdtemp(path.join(tmpdir(),"bhk-perf-")),versions=[["now",path.join(work,"now")]];
+  const work=await workFolder("perf"),versions=[["now",path.join(work,"now")]];
   try{
     run("node",["tools/build-site.mjs",versions[0][1]],root);
     if(against){

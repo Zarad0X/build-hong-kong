@@ -13,11 +13,10 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {randomInt} from "node:crypto";
-import {mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
-import {tmpdir} from "node:os";
+import {mkdir,readFile,rm,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {openPage,serve} from "./browser.mjs";
+import {openPage,serve,workFolder} from "./browser.mjs";
 import {roughScript} from "./match.mjs";
 import {root} from "./registry.mjs";
 import {page as streetPage} from "./street.mjs";
@@ -132,7 +131,7 @@ async function main([id,...args]){
   const only=value("--only")?.split(","),cams=street?Object.fromEntries(Object.entries(street.views).filter(([,v])=>v.file).map(([n,v])=>[n,{photo:v.file}])):value("--cams")?await json(path.resolve(value("--cams"))):
     Object.fromEntries(Object.entries((await json(path.join(dir,"match.json"))).photos).filter(([,p])=>p.relevant!==false&&p.hint?.at&&p.hint.to).map(([f,p])=>[f.replace(/\.\w+$/,""),{...p.hint,photo:f}]));
   const names=Object.keys(cams).filter(n=>cams[n].photo&&(!only||only.includes(n)));assert(names.length,"No camera with a photograph. There are: "+Object.keys(cams).join(", "));
-  const work=await mkdtemp(path.join(tmpdir(),"bhk-blind-")),shots=Object.fromEntries(names.map(n=>[n,{}])),photos={},page=await openPage({width:1400,height:900});
+  const work=await workFolder("blind"),shots=Object.fromEntries(names.map(n=>[n,{}])),photos={},page=await openPage({width:1400,height:900});
   try{
     for(const n of names)photos[n]="data:image/jpeg;base64,"+(await readFile(path.resolve(dir,street?"photos":"refs",cams[n].photo))).toString("base64");
     for(const name of ["before","after"]){

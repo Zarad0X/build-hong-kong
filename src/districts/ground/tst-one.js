@@ -1,4 +1,4 @@
-// 彌敦道北端：美敦大廈、The Mira、栢麗購物大道。逐幢照有日期的照片做，出處見 studio/districts/tst.md。
+// 彌敦道北端：美敦大廈、栢麗購物大道。逐幢照有日期的照片做，出處見 studio/districts/tst.md。
 // s 由 (13, 200) 起沿彌敦道向北，d 向西為正。招牌只寫照片拍到的字，廣告畫面是自畫的占位圖。
 (window.HK_TST_SIDES??={}).one=(()=>{
 const old=window.HK_STREET_OLD(41),spot=(s,d)=>[13-.0678*s-.9977*d,200-.9977*s+.0678*d];
@@ -18,7 +18,7 @@ const crowns=old.grow(BANYANS,{place:spot,foot:s=>s<562?.7:.12,low:1.7,level:.45
   const v=[x+25.54,y-1.39,z+266.6],f=[.7506,.5376,-.3845],r=[.4559,0,.89],to=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],far=to(v,f);return far<.5||far>9||(to(v,r)+w*.6)/far<-.17;});
 return {
 cuts:[
-  [452.4,-14.9,442,-14.8],[458.2,-44.9,452.4,-14.9],[550.2,-16.3,495.2,-16],[558.5,-76.3,550.2,-16.3],
+  [452.4,-14.9,442,-14.8],[458.2,-44.9,452.4,-14.9],
   [404.6,18.2,539.4,16.7],[404.5,34.2,404.6,18.2],[539.4,16.7,539.5,33.4]],
 // Hedges in the stone planters under the banyans (2022-07, 2022-08, 2026-07).
 shrubs:BEDS.flatMap(({a,b,back})=>{const mid=7.3+back>18?[8.1,9.6,11]:[7.95,8.8];const out=[];for(let s=a+.6,i=0;s<b-.4;i++){const r=k=>{const v=Math.sin(s*12.9898+k*78.233)*43758.5453;return v-Math.floor(v);};for(const d of mid)if(r(d)<(mid[2]?.86:.97))out.push([13+s*-.0678+(d+r(1)*.5)*-.9977,.8,200+s*-.9977+(d+r(1)*.5)*.0678,.85+.4*r(d+2),.5+.4*r(d+3),0]);s+=mid[2]?.8+.5*r(5):.7+.3*r(5);}return out;}).concat(crowns),
@@ -28,8 +28,6 @@ make({front,street,odd,even,mid,letter,rand,pipe}){
   // Upright lines `step` apart and level lines at `rows`, laid on a sheet of glass.
   const bars=(F,u0,u1,v0,v1,step,rows,c,{w=.03,wide=.07,off=0,...o}={})=>{const q={colour:c,kind:"metal",dirt:.1,...o};if(step)for(let u=u0+off;u<=u1+.01;u+=step)F.plane(Math.max(u0,u-wide/2),Math.min(u1,u+wide/2),v0,v1,w,q);for(const v of rows)F.plane(u0,u1,v-wide/2,v+wide/2,w+.004,q);};
   const pane=(F,u0,u1,v0,v1,c,w=0,dirt=0)=>F.plane(u0,u1,v0,v1,w,{kind:"glass",colour:c,dirt,uv:[[0,1.5],[1,1.5],[1,1.8],[0,1.8]]});
-  // A straight round-edged bar between two places of a wall, from w0 out to w1; its long edges are closed.
-  const strut=(F,u0,v0,u1,v1,wide,w0,w1,o)=>{const l=Math.hypot(u1-u0,v1-v0),x=-(v1-v0)/l*wide/2,y=(u1-u0)/l*wide/2,p=[u0-x,v0-y],q=[u1-x,v1-y],r=[u1+x,v1+y],s=[u0+x,v0+y];F.slab((v1-v0)*(u1-u0)>0?[s,p,q,r]:[p,s,r,q],w0,w1,o);};
 
   // ==== 美敦大廈 Milton Mansion, 96: ribbons of dark windows between pale walls, a screen of pierced blocks over the door (2020-03, 2022-08). ====
   // Measured in the photograph of 2022-08-31: canopy 5.4 to 6.1 m, storeys of 3.5 m, the floors above 5 m back from Nathan Road.
@@ -52,36 +50,6 @@ make({front,street,odd,even,mid,letter,rand,pipe}){
     for(const u of [2.6,7.4,10.6,18.2,20.4])N.plane(u-.012,u+.012,.1,5.3,.006,{colour:"8c8478",kind:"paint"});
     {const q={colour:"8d7664",kind:"stone",w:.12};N.wall(...portal,0,2.9,[d],q);N.box(...portal,0,2.9,0,.12,{...q,w:undefined,skip:"bf"});N.sign(12.3,15.8,2.2,2.85,{w:.12,deep:.02,ground:null,lines:[["美敦大廈",.5,.3,.46,"#4e3a2c",{kai:true}],["MILTON MANSION",.5,.76,.3,"#4e3a2c",{serif:true}]]});}
     const c=[W.shop(.6,4.9,{top:2.5,type:"shutter",colour:"8f9496"}),W.shop(5.5,9.8,{top:2.5,type:"shutter",colour:"85898b"}),hole(.6,4.9),hole(5.5,9.8)];W.wall(0,W.L,0,5.4,c,cream);for(const u of [.6,5.5])pane(W,u,u+4.3,3,5.05,"5e7376",-.14);W.box(.4,10,2.5,2.78,0,.32,{colour:"85898a",kind:"metal",dirt:.8});N.foot();W.foot();
-  }
-
-  // ==== The Mira, 118: dark tiled frame, six white strips between pairs of windows, a white row under the roof (2011-10, 2012-10). ====
-  {
-    const W=front(550.2,-16.3,495.2,-16),N=front(552.2,-30.9,550.2,-16.3),K=front(558.5,-76.3,550.2,-16.3),tile={colour:"505458",kind:"stone",dirt:.12},top=50.1,rows=9,base=14,v1=43.6,h=(v1-base)/rows,w=.1;
-    W.plane(0,W.L,base,top+.7,w-.02,{...tile});W.box(0,W.L,top+.4,top+.7,-.3,w,tile);
-    // A bay is 7.45 m: a white strip and two windows with blue-grey glass between and below them.
-    const at=[4.3,...range(6,i=>7.05+i*7.45)];
-    at.forEach((u,i)=>{const pair=i?5.1:2.6,a=i?u+2.25:u;if(i){W.box(u,u+2.2,base,v1,w,w+.35,{colour:"e4e6e6",kind:"panel",dirt:.12});}
-      W.plane(a,a+pair,base,v1,w+.02,{colour:"8797a6",kind:"glass",dirt:0,uv:[[0,1.5],[1,1.5],[1,1.8],[0,1.8]]});
-      for(let k=0;k<rows;k++)for(const x of i?[a+.25,a+2.95]:[a+.5]){W.plane(x,x+1.9,base+k*h+1.05,base+k*h+2.75,w+.05,{kind:"glass",colour:"2a333c"});W.box(x-.05,x+1.95,base+k*h+2.75,base+k*h+2.85,w,w+.14,{colour:"3d4246",kind:"metal",skip:"bl",small:true});if(rand()<.45)W.plane(x+.05,x+.7+rand(),base+k*h+1.1,base+k*h+2.7,w+.055,{kind:"curtain",colour:"b7b6ae",small:true});}
-      if(i){W.plane(u-.6,u+5.6,44.4,46.5,w+.02,{colour:"dfe1df",kind:"panel",dirt:.1});for(let x=u-.6;x<u+5.7;x+=1.55)W.plane(x-.05,x+.05,44.4,46.5,w+.03,{colour:"50565a",kind:"metal"});}});
-    W.plane(51.3,53.2,44.4,46.5,w+.02,{colour:"34424f",kind:"glass"});
-    // Its name on a dark board that leans on the roof, and again on the north side.
-    const name=[["the mira",.5,.36,.62,"#e9ecee",{latin:true,weight:400}],["HONG KONG",.5,.86,.17,"#dfe3e5",{latin:true,weight:600}]];
-    W.box(24,51.5,top+.2,top+6.4,-1.2,-1,{colour:"6c7073",kind:"metal",skip:""});W.sign(31,46,top+.9,top+5.9,{w:-1,deep:.12,ground:null,glow:.25,px:60,lines:name});for(let u=25;u<51;u+=4.3)strut(W,u,top,u+.01,top+5.8,.14,-3.6,-1.2,{colour:"5b5e61",kind:"metal"});
-    N.plane(0,N.L,base,top+.7,w,tile);N.sign(2,12.6,top-5,top-.7,{w,deep:.12,ground:null,glow:.25,px:60,lines:name});N.plane(5.2,8.4,36,42.5,w+.03,{colour:"7d8d98",kind:"glass"});bars(N,5.2,8.4,36,42.5,1.05,[38,40],"9aa2a6",{w:w+.05});N.plane(8.6,14.4,base,30,w+.03,{colour:"3e5060",kind:"glass"});bars(N,8.6,14.4,base,30,1.45,range(7,i=>base+2.2*i),"59646b",{w:w+.05});
-    // Podium on Nathan Road (2020-03, 2022-07): dark fins over a clothes shop with steps, and the entrance of the mall under a white board.
-    const dark={colour:"3f4347",kind:"metal",dirt:.2},spots=[[.7,6.2],[6.9,12.4],[13.2,19.6],[21,28.4],[38.4,43.6],[44.4,49.4],[50.1,54.6]];
-    W.plane(0,W.L,5.6,base,0,{colour:"54595e",kind:"slats",dirt:.2,uv:[[0,0],[W.L*.6,0],[W.L*.6,8],[0,8]]});W.box(0,W.L,5.2,5.6,0,.3,dark);W.box(0,W.L,13.5,14.1,-.2,.25,dark);
-    const cells=spots.map(([a,b],i)=>W.shop(a,b,{top:i===3?3.7:3.4,type:i===1||i===5?"shutter":"glass",frame:"26282a",room:i===3?"d3ae7c":"ded6c8",sells:i>4?"jewels":"wear",goods:.55,inside:3}));
-    const way=W.shop(30.2,36.6,{top:3.5,type:"glass",panes:4,frame:"c9c8c2",sells:"beauty",goods:.6,inside:4,room:"e3ddd0",floor:"8a8782"});W.wall(0,W.L,0,5.2,[...cells,way],{colour:"4d5155",kind:"stone",dirt:.2});
-    for(const [i,[a,b]] of spots.entries())if(i!==3)W.box(a-.1,b+.1,3.5,4.6,0,.14,{colour:pick(["1f2123","2b2d30","d9d9d4"]),kind:"metal",dirt:.2});
-    W.sign(20.9,28.5,3.75,4.75,{w:0,deep:.16,ground:"191a1c",glow:.35,lines:[["G2000",.5,.54,.62,"#f2f0ea",LATIN]]});W.sign(23.2,28.4,5.0,6.1,{w:.34,deep:.12,ground:null,glow:.4,lines:[["by G2000",.5,.5,.78,"#f4f1e8",LATIN]]});for(let i=0;i<3;i++)W.box(20.8,28.6,.02,.42-i*.14,0,.32+i*.32,{colour:"5d5f61",kind:"stone"});
-    W.box(29.6,37.4,3.9,6.6,0,1.1,{colour:"e6e7e5",kind:"metal",dirt:.1});W.sign(30.2,36.9,4.35,6.2,{w:1.1,deep:.06,ground:null,glow:.1,px:80,lines:[["miraplace 2",.5,.52,.72,"#26272b",{latin:true,weight:400}]]});W.plane(30.2,33,2.7,3.5,-.15,{colour:"9c978c",kind:"slats"});
-    // Kimberley Road (2011-01, 2020-07): a plain white band between two fields of wavy cream blades, a dark doorway under a rippled canopy.
-    const blade={colour:"dcd6c8",kind:"slats",dirt:.15};K.plane(0,K.L,0,14,-.05,{colour:"8f8a80",kind:"metal"});K.box(0,K.L,6.3,7.9,0,.7,{colour:"eceae4",kind:"panel",dirt:.12});K.box(0,K.L,13.6,14.1,-.1,.3,{colour:"a9a69d",kind:"metal"});
-    for(const [a,b,v0,v] of [[0,52,7.9,13.6],[0,30,3.9,6.3],[40,K.L,3.9,6.3]])for(let u=a+.2;u<b-.3;u+=.62){const m=6,y=i=>v0+(v-v0)*i/m,x=i=>.14+.13*Math.sin(i*1.5+u*.35);for(let i=0;i<m;i++)strut(K,u+.12*Math.sin(i*1.1),y(i),u+.12*Math.sin((i+1)*1.1),y(i+1),.2,0,.2+x(i),blade.colour?{colour:"dcd6c8",kind:"paint",dirt:.12}:blade);}
-    K.sign(31.5,38.5,6.55,7.7,{w:.7,deep:.06,ground:null,lines:[["the mira",.5,.5,.86,"#a8874e",{latin:true,weight:400}]]});const door=K.shop(30.5,39.5,{top:5.4,type:"glass",panes:5,frame:"1b1a19",room:"3a332c",goods:0,inside:1.4,lit:.6}),s=[2,8.5,15,21.5,42,48.5].map((u,i)=>K.shop(u,u+5.6,{top:3.3,type:"glass",frame:"1d1e1f",room:i%2?"e5d9b8":"d9d4ca",sells:i%2?"gadgets":"wear",goods:.5}));K.wall(0,K.L,0,3.9,[...s],{colour:"55514b",kind:"stone",w:.02});K.plane(30,40,3.9,6.3,.02,{colour:"1f1c1a",kind:"metal"});
-    K.wall(30,40,0,3.9,[{...door,v1:3.9}],{colour:"2a2622",kind:"metal",w:.03});K.sign(32,38,3.4,4.3,{w:.6,deep:.05,ground:null,glow:.5,lines:[["the mira",.5,.5,.86,"#eef1f2",{latin:true,weight:400}]]});W.foot();K.foot();
   }
 
   // ==== 栢麗購物大道 Park Lane Shopper's Boulevard: a white hood bent under like a barrel over two rows of glass (2020-12 to 2026-07). ====

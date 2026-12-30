@@ -1,626 +1,324 @@
-/* Hong Kong Space Museum. Coordinates are metres, +z toward Victoria Harbour.
- * The museum footprint and the exposed shell line are from OSM 37664428,
- * 184731572 and 184731574. The envelope and arrivals follow the museum's
- * photographs, archival exterior views and plan-aligned aerial imagery. */
-window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
-  const T=window.THREE;
-  const root=new T.Group();
-  const hk=window.makeHKFinishes(root,detail);
+// Hong Kong Space Museum · 10 Salisbury Road, Tsim Sha Tsui
+//
+// Metres; y = 0 is the pavement beside the pool, +X east, +Z south (the harbour). State: October 2022 to November 2023.
+// The dome's plan is the Lands Department's; its height, the grid of nodes and every height below were solved together from
+// eleven photographs. Sources and what is not verified: studio/landmarks/space.md.
+window.buildHongKongSpaceMuseum=detail=>{
+  const T=window.THREE,far=detail==="map",root=new T.Group(),hk=window.makeHKFinishes(root,detail);
   root.userData.toLocal=hk.toLocal;
-  const v=(x,y,z)=>new T.Vector3(x,y,z);
-  const TAU=Math.PI*2;
-  const lerp=T.MathUtils.lerp;
-  const up=v(0,1,0);
-  const group=(name,p=root)=>{
-    const g=new T.Group();g.name=name;p.add(g);return g;
+  const group=name=>{const g=new T.Group();g.name="space_museum_"+name;root.add(g);return g;};
+  const shell=group("dome"),pool=group("pool"),stair=group("spiral_stair"),wing=group("wing"),entrance=group("entrance"),roof=group("roof"),garden=group("garden"),ground=group("ground"),signs=group("signs"),art=group("sculpture");
+  const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+  // ---- the dome: an egg on its side. Along the long axis: distance from the pointed end, half width, height as a share of it.
+  const EGG=[[-0.27,0,.94],[-0.12,1.59,.94],[0.13,3.39,.94],[0.53,4.87,.94],[1.14,6.39,.94],[1.95,7.89,.94],[2.95,9.35,.94],[4.27,10.88,.942],[6.28,12.71,.951],[8.3,14.21,.96],[10.32,15.5,.969],[12.34,16.57,.978],[14.36,17.49,.985],[16.38,18.3,.992],[18.39,18.99,.999],[20.41,19.58,1.004],[22.43,20.05,1.004],[24.45,20.41,1.004],[26.47,20.67,1.004],[28.48,20.82,1.002],[30.5,20.86,.993],[32.52,20.78,.983],[34.54,20.41,.974],[36.56,19.88,.962],[38.58,19.13,.944],[40.59,18.17,.925],[42.61,16.87,.906],[44.63,15.21,.892],[46.65,12.99,.892],[46.95,12.63,.892],[48.16,11.02,.892],[49.17,9.29,.892],[49.98,7.38,.892],[50.58,5.49,.892],[50.99,3.65,.892],[51.24,1.17,.892],[51.34,0,.892]];
+  const D={O:[4.743,-20.885],along:[.46947,.88295],across:[-.88295,.46947],Y:1.637,R:20.9,P0:-.0558,STEP:.08373,N:36,BASE:.24};
+  const fine=[];                                     // [u, half width squared, height share, x, z of the axis]
+  for(let i=0,k=0;i<=420;i++){const e=.5-.5*Math.cos(Math.PI*i/420),u=lerp(EGG[0][0],EGG.at(-1)[0],e);while(k<EGG.length-2&&EGG[k+1][0]<u)k++;const a=EGG[k],b=EGG[k+1],t=(u-a[0])/(b[0]-a[0]);fine.push([u,lerp(a[1]**2,b[1]**2,t),lerp(a[2],b[2],t)]);}
+  const at=(u,v,y)=>[D.O[0]+u*D.along[0]+v*D.across[0],y,D.O[1]+u*D.along[1]+v*D.across[1]];
+  const level=v=>D.Y+D.R*Math.tanh(D.P0+D.STEP*v);   // height of the ring of nodes number v, counted from the lowest
+  const rings=new Map(),CROWN=D.Y+Math.max(...fine.map(([,r,f])=>Math.sqrt(r)*f))-.003;
+  function ring(y){                                  // one horizontal section: distance run from the pointed end, u, half width
+    y=Math.min(y,CROWN);const key=Math.round(y*1e4);if(rings.has(key))return rings.get(key);
+    const h=Math.max(0,y-D.Y),w=fine.map(([u,r,f])=>[u,r-(h/f)**2]),out=[];
+    w.forEach(([u,q],i)=>{const p=w[i-1];if(p&&(p[1]>0)!==(q>0))out.push([lerp(p[0],u,p[1]/(p[1]-q)),0]);if(q>0)out.push([u,Math.sqrt(q)]);});
+    if(out.at(-1)[1]>0)out.push([fine.at(-1)[0],0]);
+    let s=0;const r=out.map(([u,v],i)=>{if(i)s+=Math.hypot(u-out[i-1][0],v-out[i-1][1]);return [s,u,v];});r.long=s;rings.set(key,r);return r;
+  }
+  // Point of the dome at height y, q nodes round from the pointed end; q runs west, south, east. `out`: metres off the surface.
+  function dome(q,y,out=0){
+    const r=ring(y),t=((q/D.N)%1+1)%1,side=t<=.5?1:-1,s=(t<=.5?t:1-t)*2*r.long;let i=1;while(i<r.length-1&&r[i][0]<s)i++;
+    const a=r[i-1],b=r[i],k=clamp((s-a[0])/Math.max(1e-6,b[0]-a[0]),0,1),u=lerp(a[1],b[1],k),v=lerp(a[2],b[2],k);
+    const n=normal(u,side*v,y);return [...at(u+n[0]*out,side*v+n[1]*out,y+n[2]*out),n];
+  }
+  function normal(u,v,y){
+    const h=Math.max(0,y-D.Y);let i=1;while(i<fine.length-2&&fine[i][0]<u)i++;const a=fine[Math.max(0,i-3)],b=fine[Math.min(fine.length-1,i+3)],f=fine[i][2];
+    const g=[-(b[1]-a[1])/(b[0]-a[0])/2+(h*h)/2*((1/b[2])**2-(1/a[2])**2)/(b[0]-a[0]),v,h/f/f],l=Math.hypot(...g)||1;return g.map(x=>x/l);
+  }
+
+  // ---- materials. Colours read off dated photographs; see the note
+  const std=(color,roughness=.8,metalness=0,more={})=>new T.MeshStandardMaterial({color,roughness,metalness,...more});
+  const clad=window.HK_PROPS.cladding({hk,across:46,roofs:24,seed:"space-museum"}),relief=far?0:3;
+  const M={
+    wall:std("#bfa399",.62),edge:std("#a78a7e",.7),band:std("#8f7466",.74),cap:std("#a78a7e",.7),slot:std("#231d1a",.95),soffit:std("#a99186",.86),
+    brick:std("#775e54",.78),brown:std("#5f4038",.8),paving:std("#775246",.82),floor:std("#5b4a37",.8),step:std("#8d5f57",.8),tread:std("#b2847a",.8),strip:std("#7c8480",.75),plinth:std("#8f7467",.78),nose:std("#45403e",.7),
+    roof:std("#c9aa95",.9),line:std("#a67d6f",.9),plaster:std("#b58f82",.85),grate:std("#4b4742",.8),
+    steel:std("#aca9a2",.42,.35),dark:std("#15181a",.42,.1),black:std("#141414",.55),post:std("#6d3b30",.7),
+    glass:std("#1b2327",.16,.1),sky:std("#51636b",.18,.1),lawn:std("#77733c",.96),hedge:std("#40592b",.95),soil:std("#6b5644",.97),
+    water:std("#735937",.75),
   };
-  const shell=group("space_museum_egg_shell");
-  const west=group("space_museum_west_wing");
-  const doors=group("space_museum_public_entrance",west);
-  const skylights=group("space_museum_west_roof",west);
-  const drum=group("space_museum_dome_apron");
-  const plaza=group("space_museum_site_plaza");
-  const foliage=group("space_museum_plaza_trees",plaza);
-  const night=group("space_museum_shell_lighting");
-  const staging=group("space_museum_studio_streets");
-  const cube=new T.BoxGeometry(1,1,1);
-  const rodShape=new T.CylinderGeometry(1,1,1,8);
-  const flat=new T.PlaneGeometry(1,1);
-  const dummy=new T.Object3D();
-  const batches=new Map();
-  let state=3388321;
-  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
-  const mat=(color,roughness=.78,extra={})=>new T.MeshStandardMaterial({color,roughness,...extra});
-  function texture(w,h,paint,repeat=true){
-    const c=document.createElement("canvas");c.width=w;c.height=h;
-    paint(c.getContext("2d"),w,h);
-    const map=new T.CanvasTexture(c);
-    map.colorSpace=T.SRGBColorSpace;
-    map.anisotropy=8;
-    if(repeat) map.wrapS=map.wrapT=T.RepeatWrapping;
-    return map;
+  // The entrance hall is lit warm (photographs of 2020): walls and dome get light of their own inside it.
+  const HALL_LIGHT=!far&&window.SpaceMuseumHall?.light||"";
+  if(HALL_LIGHT)for(const m of [M.wall,M.brick])hk.shader(m,"space-hall-v3",HALL_LIGHT.replace("(.36+","(.66+"));
+  const tile=(m,size,color,grout,joint,more={})=>clad.tile(m,{color,grout,size,joint,relief,vary:.05,uv:true,...more});
+  tile(M.wall,[72,208],"#c6aba0","#1f1714",10,{vary:.05,relief:0});M.slope=std("#d0b09d",.62);tile(M.slope,[72,208],"#d0b09d","#2d2320",9,{gloss:.03});tile(M.edge,[72,208],"#a78a7e","#2d2320",9);tile(M.band,[72,208],"#a38a7a","#1e1816",20,{vary:.03,relief:0});
+  tile(M.brick,[140,140],"#775e54","#5b4138",9,{vary:.10});tile(M.brown,[140,140],"#5f4038","#33241f",9,{vary:.08});tile(M.plinth,[238,238],"#8f7467","#3d302b",13,{vary:.08});tile(M.paving,[140,140],"#775246","#5e4238",8,{vary:.10});
+  tile(M.tread,[1200,600],"#b2847a","#94695f",6,{vary:.05,gloss:0});tile(M.grate,[42,700],"#5a544c","#171513",16,{vary:.06});tile(M.cap,[72,72],"#bfa297","#2d2320",9,{relief:0,gloss:0});tile(M.floor,[200,200],"#5b4a37","#1f1a15",20,{vary:.16});tile(M.roof,[300,300],"#cfa588","#93806f",10,{vary:.05});
+  clad.glass(M.glass,{sky:"#5f6d73",up:"#3f4a50",town:"#191c1d",mirror:.42,pane:[1.45,2.4],at:[0,.75],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
+  clad.glass(M.sky,{sky:"#8fa1aa",up:"#74868f",town:"#2b3338",mirror:.6,pane:[2,2.6],at:[0,0],joint:0,line:"#1c1e1f",tilt:.12,bow:.2});
+
+  // The dome's skin, computed from the grid of nodes: strips between them, discs on them, square tiles in every diamond.
+  M.shell=std("#b0aca5",.78);M.shell.defines={...M.shell.defines,USE_UV:""};
+  hk.shader(M.shell,"space-dome-v2"+(far?"far":""),`{
+    vec2 g=vUv,px=max(fwidth(g),vec2(1e-5));float lat=${D.P0.toFixed(4)}+${D.STEP.toFixed(5)}*g.y,c=2./(exp(lat)+exp(-lat)),W=4.07*c,V=${(D.R*D.STEP).toFixed(4)}*c;
+    float p=max(px.x*W,px.y*V)*.55+1e-4,s1=g.x+.5*g.y-.5,s2=g.x-.5*g.y-.5,n1=floor(s1+.5),n2=floor(s2+.5),G=length(vec2(1./W,.5/V)),L=length(vec2(.5*W,V));
+    float d1=abs(s1-n1)/G,d2=abs(s2-n2)/G;vec2 far_=vec2((s1-n1+s2-n2)*.5*W,(s1-n1-s2+n2)*V);float disc=length(far_);
+    vec2 cell=vec2(floor(s1),floor(s2));float seed=sHash(cell),t=asin(tanh(lat))*${D.R.toFixed(2)};
+    vec2 m=vec2((g.x-(cell.x+cell.y+1.)*.5-.5)*W,t+seed*.03),S=vec2(.1);
+    float strip=1.-smoothstep(.052-p,.052+p,min(d1,d2)),edge=max(sLine(d1-.055,.009,p),sLine(d2-.055,.009,p));
+    float cross_=max((1.-smoothstep(.052-p,.052+p,d1))*sRule(s2*L,.335,.008,p),(1.-smoothstep(.052-p,.052+p,d2))*sRule(s1*L,.335,.008,p));
+    float joint=max(sRule(m.x,S.x,.011,p),sRule(m.y,S.y,.011,p));joint=mix(joint,cross_,strip);joint=max(joint,edge);
+    float round_=1.-smoothstep(.098-p,.098+p,disc);joint=mix(joint,0.,round_);joint=max(joint,sLine(disc-.102,.010,p));
+    float near_=1.-smoothstep(.02,.07,p);vec2 id=floor(m/S);float one=sHash(id+cell*13.7);
+    // Rain has run down the shell for forty years: long streaks, thicker towards the foot, and darker patches lying across it.
+    float run=g.x*4.07,low=1.-smoothstep(1.,11.,g.y);
+    float streak=.3*sWave(vec2(run*3.1,g.y*.22))+.35*sWave(vec2(run*8.3,g.y*.35+3.))+.35*sWave(vec2(run*21.,g.y*.6+7.));
+    float dirt=smoothstep(.42,.85,streak)*(.35+.65*low)*(.45+.55*smoothstep(.3,.7,sWave(vec2(run*.13,g.y*.31+2.)))),patch_=smoothstep(.5,.85,sWave(vec2(run*.10,g.y*.55))*.65+sWave(vec2(run*.31,g.y*1.3+4.))*.35);${far?"":"if(hkPos.x<6.&&hkPos.z>-4.85&&hkPos.z<18.&&hkPos.y<8.25){dirt=0.;patch_=0.;}float under=(1.-smoothstep(-1.,4.,hkPos.x))*(1.-smoothstep(-5.2,-4.8,hkPos.z))*(1.-smoothstep(6.5,8.5,hkPos.y));dirt*=1.-.6*under;patch_*=1.-.8*under;outgoingLight=mix(outgoingLight,diffuseColor.rgb*(.08+.25*sDay),.85*under);"}
+    vec3 tone=vec3(1.+(one-.5)*.09*near_)*mix(vec3(1.),vec3(.66,.63,.58),dirt*.45)*mix(vec3(1.),vec3(.80,.81,.81),patch_*(.5+.45*low))*(1.-.30*strip*smoothstep(.02,.09,p)-.10*max(edge,round_)*smoothstep(.02,.06,p));
+    vec3 dn=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz),eye=sAtlas?sEye:cameraPosition,see=normalize((hkLocal*vec4(hkWorld-eye,0.)).xyz);
+    vec3 r=reflect(see,normalize(dn+.05*near_*vec3(one-.5,sHash(id+7.)-.5,sHash(id+3.)-.5)));float facing=abs(dot(dn,see)),gloss=(.035+.42*pow(1.-facing,4.)*(1.-.6*max(dn.y,0.)))*(1.-joint)*(1.-.5*dirt);
+    vec3 above=mix(vec3(.38,.39,.40),vec3(.80,.82,.84),smoothstep(-.1,.6,r.y))*sDay;
+    float g_=dot(outgoingLight,vec3(.3,.59,.11));outgoingLight=mix(outgoingLight,vec3(g_),.6)*mix(vec3(1.02,1.,.965),vec3(1.),smoothstep(.12,.45,g_));outgoingLight=mix(mix(outgoingLight*tone,above,gloss),outgoingLight*vec3(.24,.23,.22),joint*.95);
+    // The floodlights in the trough.
+    float lamp=.72+.28*cos(run*5.7),up=hkPos.y-.3;outgoingLight+=vec3(1.,.62,.24)*(1.-smoothstep(.25,.75,sDay))*(1.25*exp(-max(up,0.)*.85)*mix(lamp,1.,smoothstep(.5,2.5,up))+.10*exp(-max(up,0.)*.22))*mix(1.,.35,joint);
+    vec3 in_=(hkLocal*vec4(eye,1.)).xyz;bool sIn=in_.x>-21.4&&in_.x<6.&&in_.z>-4.9&&in_.z<18.3&&in_.y<8.3;
+    ${HALL_LIGHT.replace("+diffuseColor.rgb","+(1.-.7*joint)*diffuseColor.rgb").replace("hkPos.y<9.15","hkPos.y<(sIn?12.:9.15)")+(HALL_LIGHT&&window.SpaceMuseumHall.shell)}
+  }`,{sDay:hk.strength,sEye:{value:hk.view.eye},sAtlas:hk.view.onMap},`uniform mat4 hkLocal;uniform float sDay;uniform vec3 sEye;uniform bool sAtlas;
+    float sHash(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+    float sWave(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(sHash(i),sHash(i+vec2(1.,0.)),f.x),mix(sHash(i+vec2(0.,1.)),sHash(i+1.),f.x),f.y);}
+    float sLine(float d,float j,float w){return (1.-smoothstep(.5*j,.5*j+w,abs(d)))*min(1.,j/w+.15);}
+    float sRule(float x,float P,float j,float w){float d=abs(fract(x/P+.5)-.5)*P;return mix(clamp(min(d+w,.5*j)-max(d-w,-.5*j),0.,2.*w)/(2.*w),j/P,smoothstep(.45,.9,2.*w/P));}`);
+
+  // ---- polygons are gathered by group and material and become one mesh each
+  const sheets=new Map();
+  function face(parent,material,pts,uv){
+    const key=parent.uuid+material.uuid;if(!sheets.has(key))sheets.set(key,{parent,material,p:[],uv:[]});const s=sheets.get(key);
+    for(let i=1;i<pts.length-1;i++)for(const k of [0,i,i+1]){s.p.push(...pts[k].slice(0,3));s.uv.push(...uv[k]);}
   }
-  function mosaic(base,mortar,tw,th,noise){
-    return texture(512,512,(ctx,w,h)=>{
-      ctx.fillStyle=mortar;ctx.fillRect(0,0,w,h);
-      for(let y=0;y<h;y+=th) for(let x=0;x<w;x+=tw){
-        const l=(rand()-.5)*noise;
-        ctx.fillStyle=`rgb(${base.map(c=>Math.round(c+l)).join(",")})`;
-        ctx.fillRect(x+.55,y+.57,tw-.72,th-.80);
-        ctx.fillStyle="rgba(238,225,203,.22)";ctx.fillRect(x+.7,y+.63,tw-1.0,.67);
-        ctx.fillStyle="rgba(63,42,33,.26)";ctx.fillRect(x+.72,y+th-.87,tw-.88,.51);
+  // An upright wall between two plan points, seen from outside from left to right; u in metres so that the tiles run on.
+  const wall=(g,m,a,b,y0,y1,u=0)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),p=y=>Array.isArray(y)?y:[y,y],[ya,yb]=p(y0),[za,zb]=p(y1);face(g,m,[[a[0],ya,a[1]],[b[0],yb,b[1]],[b[0],zb,b[1]],[a[0],za,a[1]]],[[u,ya],[u+l,yb],[u+l,zb],[u,za]]);return u+l;};
+  const flat=(g,m,poly,y,down=false)=>{const v=poly.map(p=>new T.Vector2(p[0],p[1])),h=Array.isArray(y)?y:poly.map(()=>y);for(const t of T.ShapeUtils.triangulateShape(v,[])){let q=t;const [a,b,c]=t.map(i=>poly[i]),turn=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if((turn>0)!==down)q=[t[0],t[2],t[1]];face(g,m,q.map(i=>[poly[i][0],h[i],poly[i][1]]),q.map(i=>poly[i]));}};
+  const box=(g,m,x0,x1,y0,y1,z0,z1,top=m)=>{wall(g,m,[x0,z1],[x1,z1],y0,y1,x0);wall(g,m,[x1,z1],[x1,z0],y0,y1,-z1);wall(g,m,[x1,z0],[x0,z0],y0,y1,-x1);wall(g,m,[x0,z0],[x0,z1],y0,y1,z0);flat(g,top,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y1);flat(g,m,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y0,true);};
+  const prism=(g,m,poly,y0,y1,top=m,under=true)=>{const area=poly.reduce((s,p,i)=>{const q=poly[(i+1)%poly.length];return s+p[0]*q[1]-q[0]*p[1];},0),r=area>0?[...poly].reverse():poly;let u=0;r.forEach((p,i)=>u=wall(g,m,p,r[(i+1)%r.length],y0,y1,u));flat(g,top,poly,y1);if(under)flat(g,m,poly,y0,true);};
+  const offset=(path,d)=>path.map((p,i)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [p[0]+(b[1]-a[1])/l*d,p[1]-(b[0]-a[0])/l*d];});   // to the right of the direction = inside, for a wall seen from left to right
+  const smooth=(pts,n)=>new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],0,p[1])),false,"centripetal").getSpacedPoints(n).map(p=>[p.x,p.z]);
+  const round=new Map(),rod=(g,m,a,b,r,sides=far?5:8)=>{const key=g.uuid+m.uuid+sides;if(!round.has(key))round.set(key,{g,m,sides,list:[]});round.get(key).list.push([a,b,r]);};
+
+  // ---- dome
+  {
+    const rows=[];for(let v=-.17;v<12;v+=far?1:.5)rows.push(v);rows.push(...(far?[12,14,17,21,26,34]:[12,13,14,15.5,17,19,21,24,28,34,42]));const n=far?72:144,p=[],nn=[],uv=[],idx=[];
+    for(const v of rows)for(let i=0;i<=n;i++){const y=v<0?D.BASE:Math.min(CROWN,level(v)),q=i/n*D.N,a=dome(q,y),k=a[3];p.push(a[0],a[1],a[2]);nn.push(k[0]*D.along[0]+k[1]*D.across[0],k[2],k[0]*D.along[1]+k[1]*D.across[1]);uv.push(q,v);}
+    const w=n+1;for(let j=0;j<rows.length-1;j++)for(let i=0;i<n;i++){const a=j*w+i;idx.push(a,a+1,a+w,a+1,a+w+1,a+w);}
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("normal",new T.Float32BufferAttribute(nn,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(idx);
+    const m=new T.Mesh(g,M.shell);m.name="space_museum_dome_skin";shell.add(m);
+  }
+  const strip=(g,m,a,b,ya,yb,u=0,k=1)=>{for(let i=1,s=u;i<a.length;i++){const l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]),w=Math.hypot(b[i][0]-a[i][0],b[i][1]-a[i][1])+Math.abs(yb-ya);face(g,m,[[a[i-1][0],ya,a[i-1][1]],[a[i][0],ya,a[i][1]],[b[i][0],yb,b[i][1]],[b[i-1][0],yb,b[i-1][1]]],[[s,0],[s+l,0],[s+l,w],[s,w]]);s+=l;}};
+
+  // ---- the trough of floodlights round its foot, and the pool
+  const TROUGH={runs:[[11.6,24.7],[26.5,40.6]],kerb:.28,grate:.85,top:1.4,y:.55},POOL=[[-5,33.4],[.6,38.8],[29.6,38.7],[45.9,27],[45.4,-12.7],[34.9,-27.1],[3.2,-28.5]],BANK=[[-2.9,-22.7],[-3.3,-21.2],[-4.1,-19.1],[-5.5,-15.7],[-6.6,-11.8],[-7.1,-8],[-5,-4.9]],WATER=.05,RIM={y:.5,w:.68};
+  const foot=(out,run=TROUGH.runs[0],n=far?30:76)=>Array.from({length:n+1},(_,i)=>{const q=lerp(...run,i/n),a=dome(q,1.7),k=dome(q,1.7)[3],l=Math.hypot(k[0],k[1]);const e=Math.min(1,Math.sqrt((run[0]<20?i:n-i)/n*12)),o=out>.3?.3+(out-.3)*e:out;return at0(a,k[0]/l*o,k[1]/l*o);});
+  function at0(a,du,dv){return [a[0]+du*D.along[0]+dv*D.across[0],a[2]+du*D.along[1]+dv*D.across[1]];}
+  for(const run of TROUGH.runs){
+    const [a,b,c,d]=[-.05,TROUGH.kerb,TROUGH.grate,TROUGH.top].map(o=>foot(o,run));          // the walk runs west, south, east, north: outside lies on its left
+    strip(pool,M.brick,b,a,.27,.27);strip(pool,M.brick,c,b,.10,.10);strip(pool,M.grate,offset(c,.05),offset(b,-.02),.13,.13);
+    strip(pool,M.brick,c.slice().reverse(),c.slice().reverse(),.1,TROUGH.y);strip(pool,M.brick,d,c,TROUGH.y,TROUGH.y);strip(pool,M.brick,d,d,-.14,TROUGH.y);
+    for(const e of [0,a.length-1]){const p=[c[e],d[e]];if(e)p.reverse();wall(pool,M.brick,p[0],p[1],-.14,TROUGH.y);}
+  }
+  {
+    // The rim: square tiles, a seat towards the pavement.
+    const foot2=offset(POOL,.09),inner=offset(POOL,RIM.w).map((p,i)=>i===0?[-5+RIM.w,33.2]:p);let u=0;
+    for(let i=1;i<POOL.length;i++){const A=POOL[i-1],B=POOL[i],a_=inner[i-1],b_=inner[i];const A2=foot2[i-1],B2=foot2[i];wall(pool,M.brown,A2,B2,-.05,.23,u);face(pool,M.slot,[[B[0],.23,B[1]],[A[0],.23,A[1]],[A2[0],.23,A2[1]],[B2[0],.23,B2[1]]],[[0,0],[1,0],[1,1],[0,1]]);u=wall(pool,M.brown,A,B,.23,RIM.y,u);wall(pool,M.brown,b_,a_,-.14,RIM.y,-u);const l=Math.hypot(B[0]-A[0],B[1]-A[1]),t=[(B[0]-A[0])/l,(B[1]-A[1])/l],q=p=>[(p[0]-A[0])*t[0]+(p[1]-A[1])*t[1],(p[0]-A[0])*t[1]-(p[1]-A[1])*t[0]];face(pool,M.brick,[[A[0],RIM.y,A[1]],[B[0],RIM.y,B[1]],[b_[0],RIM.y,b_[1]],[a_[0],RIM.y,a_[1]]],[A,B,b_,a_].map(q));}
+    const bed=[[-5,15.9],...POOL,...BANK.slice(0,3),[-6.6,-11.8],[-7.2,-8],[-7.4,-5.2],[5,-5]];
+    flat(pool,M.floor,bed,-.13);
+    const v=bed.map(p=>new T.Vector2(p[0],p[1])),pos=[],uv=[];for(const t of T.ShapeUtils.triangulateShape(v,[])){const [a,b,c]=t.map(i=>bed[i]),turn=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);for(const i of turn>0?[t[0],t[2],t[1]]:t){pos.push(bed[i][0],0,bed[i][1]);uv.push(...bed[i]);}}
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+    // From afar: brown water that takes the sky towards the edge of sight. From near by, close/space-water.js.
+    if(far)hk.shader(M.water,"space-pool-far",`{vec3 see=normalize((hkLocal*vec4(hkWorld-(wAtlas?wEye:cameraPosition),0.)).xyz);vec2 q=hkPos.xz;float a=sin(q.x*.31+sin(q.y*.23)*2.)*sin(q.y*.27+q.x*.11);
+      outgoingLight=mix(outgoingLight*(1.+.10*a),vec3(.42,.40,.36)*wDay,clamp(.05+.9*pow(1.-abs(see.y),4.)+.04*a,0.,1.));}`,{wDay:hk.strength,wEye:{value:hk.view.eye},wAtlas:hk.view.onMap},"uniform mat4 hkLocal;uniform float wDay;uniform vec3 wEye;uniform bool wAtlas;");
+    const water=new T.Mesh(g,M.water);water.position.y=WATER;water.name="space_museum_pool_water";water.userData.ground=true;pool.add(water);
+    // Behind the pool in the south-west: a dark brick bank, and two round drums standing in the water.
+    wall(pool,M.brown,[-5,33.4],[-5,21],-.05,.95);wall(pool,M.brown,[-4.45,20.8],[-4.45,33.2],-.14,.95);wall(pool,M.brown,[-4.45,33.2],[-5,33.4],-.14,.95);flat(pool,M.brick,[[-5,20.8],[-4.45,20.8],[-4.45,33.2],[-5,33.4]],.95);
+    for(const [x,z,r,h] of [[-3.4,20.5,1.4,1.05],[-1.8,28.8,.85,.55]]){const n=far?12:28,c=Array.from({length:n},(_,i)=>[x+r*Math.cos(i/n*Math.PI*2),z+r*Math.sin(i/n*Math.PI*2)]);prism(pool,M.brown,c,-.14,h,M.brick,false);}
+  }
+
+  // ---- ★ the spiral stair: two upright ribbons of tile on one path, plastered below
+  const S={x:41.4,z:-5.3,out:2.4,in:1.08,a0:135,sweep:295,run:4.55,floor:[.5,4.55]};
+  const rise=t=>t,floorAt=t=>lerp(...S.floor,rise(t)),topAt=t=>floorAt(t)+.97+.18*t,soft=v=>.46+.5*(v+Math.sqrt(v*v+.12)),underAt=t=>soft(topAt(t)-1.91),underIn=t=>soft(topAt(t)-2.45);
+  {
+    const n=far?40:92,line=r=>{const p=[];for(let i=0;i<=n;i++){const f=(S.a0+S.sweep*i/n)*Math.PI/180;p.push([S.x+r*Math.cos(f),S.z+r*Math.sin(f),i/n]);}const f=(S.a0+S.sweep)*Math.PI/180,e=p.at(-1);p.push([e[0]-Math.sin(f)*S.run,e[1]+Math.cos(f)*S.run,1]);return p;};
+    const W=.13,o0=line(S.out),o1=line(S.out-W),i1=line(S.in+W),i0=line(S.in),q=(p,y)=>[p[0],y,p[1]];
+    const ribbon=(m,a,flip,y0,y1,cap)=>{for(let i=1,s=0;i<a.length;i++){const p=a[i-1],r=a[i],l=Math.hypot(r[0]-p[0],r[1]-p[1]),v=[q(p,y0(p[2])),q(r,y0(r[2])),q(r,y1(r[2])),q(p,y1(p[2]))],t=cap?[[s,0],[s+l,0],[s+l,.072],[s,.072]]:[[s,v[0][1]],[s+l,v[1][1]],[s+l,v[2][1]],[s,v[3][1]]];face(stair,m,flip?[v[1],v[0],v[3],v[2]]:v,flip?[t[1],t[0],t[3],t[2]]:t);s+=l;}};
+    const lay=(m,a,b,h,down,k=1,hb=h)=>{for(let i=1,s=0;i<a.length;i++){const l=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1])*k,v=[q(a[i-1],h(a[i-1][2])),q(a[i],h(a[i][2])),q(b[i],hb(b[i][2])),q(b[i-1],hb(b[i-1][2]))],w=Math.hypot(b[i][0]-a[i][0],b[i][1]-a[i][1]),t=[[s,0],[s+l,0],[s+l,w],[s,w]];face(stair,m,down?v:[v[1],v[0],v[3],v[2]],down?t:[t[1],t[0],t[3],t[2]]);s+=l;}};
+    // Walking up, the outer ribbon is on the left: its outside faces left.
+    ribbon(M.wall,o0,true,underAt,topAt);ribbon(M.wall,o1,false,floorAt,topAt);ribbon(M.wall,i1,true,floorAt,topAt);ribbon(M.wall,i0,false,underIn,topAt);
+    lay(M.edge,o0,o1,topAt,false);lay(M.edge,i1,i0,topAt,false);if(far)lay(M.plaster,o0,i0,underAt,true,1,underIn);S.under=[underAt,underIn];S.ribbon=ribbon;
+    if(far)lay(M.paving,o1,i1,floorAt,false);
+    for(const [a,b] of [[o0,o1],[i1,i0]])wall(stair,M.wall,[a[0][0],a[0][1]],[b[0][0],b[0][1]],.46,topAt(0));
+    // The bridge from the pavement and the landing under the stair.
+    prism(stair,M.brown,[[45.8,-5.25],[44.05,-5.45],[42.6,-4.95],[41,-5.6],[39.2,-7.1],[36.6,-6.6],[37.6,.2],[39.7,-.3],[40.6,-2],[45.8,-2.3]],-.14,RIM.y+.02,M.paving,false);
+    prism(stair,M.brown,[[45.4,-5.3],[46.35,-5.3],[46.35,-4.95],[45.4,-4.95]],-.05,RIM.y+.02,M.paving,false);
+    for(const [x,h] of [[46.55,.17],[46.12,.335]])box(stair,M.brick,45.4,x,-.05,h,-4.95,-2.45,M.paving);
+    S.lines={o0,o1,i1,i0};
+  }
+  // Doors into the dome: black, the lower one on the landing with a vent above it, the upper one at the end of the stair.
+  const hole=(g,m,q0,q1,y0,y1,out=.03)=>{const n=far?2:4;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const p=(a,b)=>dome(lerp(q0,q1,a/n),lerp(y0,y1,b/n),out).slice(0,3);face(g,m,[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)],[[i,j],[i+1,j],[i+1,j+1],[i,j+1]]);}};
+  const DOOR={low:[25.36,25.72,.5,2.42],vent:[25.4,25.62,2.72,2.96],up:[25.42,25.69,4.55,7.1]};
+  hole(shell,M.dark,...DOOR.low);hole(shell,M.dark,...DOOR.vent);hole(shell,M.dark,...DOOR.up);
+
+  // ---- the hanging walls: tile on both sides, three bands on the outer face
+  const H={top:11.07,foot:3.56,slot:[8.33,8.41],band:[6.25,7.03],low:[4.84,4.92],roof:9.2,box:8.2,t:.42},HS={...H,top:10.3,foot:3.15,slot:[7.48,7.56],band:[5.6,6.28],low:[4.28,4.36]};
+  function screen(path,{from=1.25,to=1e9,ends=[true,true],h:V=H}={}){
+    const foot=V.foot,inn=offset(path,H.t),deep=offset(path,.09);let u=0;const len=[0];for(let i=1;i<path.length;i++)len.push(len[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1],b=path[i],l=len[i]-len[i-1],cut=[0,1];for(const e of [from,Math.min(to,len.at(-1))])if(e>len[i-1]+.01&&e<len[i]-.01)cut.push((e-len[i-1])/l);cut.sort((x,y)=>x-y);
+      for(let k=1;k<cut.length;k++){
+        const m=(p,r,t)=>[lerp(p[0],r[0],t),lerp(p[1],r[1],t)],A=m(a,b,cut[k-1]),B=m(a,b,cut[k]),C=m(deep[i-1],deep[i],cut[k-1]),E=m(deep[i-1],deep[i],cut[k]),U=len[i-1]+cut[k-1]*l,mid=len[i-1]+(cut[k-1]+cut[k])/2*l,on=mid>from&&mid<to;
+        if(!on){wall(wing,M.wall,A,B,foot,V.top,U);continue;}
+        let y=foot;for(const [s,mat] of [[V.low,M.slot],[V.band,M.band],[V.slot,M.slot]]){
+          wall(wing,M.wall,A,B,y,s[0],U);wall(wing,mat,C,E,s[0],s[1],U);for(const [h,down] of [[s[0],false],[s[1],true]]){const p=down?[B,A,C,E]:[A,B,E,C];face(wing,down?M.slot:mat,p.map(e=>[e[0],h,e[1]]),[[0,0],[.1,0],[.1,.1],[0,.1]]);}y=s[1];}
+        wall(wing,M.wall,A,B,y,V.top,U);
+        if(Math.abs(U-from)<.02)for(const [s,mat] of [[V.low,M.slot],[V.band,M.band],[V.slot,M.slot]])wall(wing,mat,A,C,s[0],s[1]);
       }
-      for(let i=0;i<10000;i++){
-        ctx.fillStyle=rand()>.47?"#f2e7d621":"#5a4c4828";
-        ctx.fillRect(rand()*w,rand()*h,.57+rand()*1.45,.52+rand()*1.82);
-      }
-    });
+      wall(wing,M.wall,inn[i],inn[i-1],foot,V.top,-len[i]);u=len[i-1];const cap=[[a[0],a[1]],[b[0],b[1]],inn[i],inn[i-1]],t=[[u,0],[u+l,0],[u+l,H.t],[u,H.t]];
+      face(wing,M.edge,cap.map(e=>[e[0],V.top,e[1]]),t);face(wing,M.edge,[1,0,3,2].map(e=>[cap[e][0],foot,cap[e][1]]),[1,0,3,2].map(e=>t[e]));
+    }
+    if(ends[0])wall(wing,M.edge,inn[0],path[0],foot,V.top);if(ends[1])wall(wing,M.edge,path.at(-1),inn.at(-1),foot,V.top);
+    return inn;
   }
-  function metreMaterial(color,map,roughness,sx,sy,bump=.008){
-    const m=mat(color,roughness,{map,bumpMap:map,bumpScale:bump});
-    m.customProgramCacheKey=()=>`space-museum-metres:${sx}:${sy}`;
-    m.onBeforeCompile=shader=>{
-      shader.vertexShader=shader.vertexShader.replace("#include <uv_vertex>",`
-        #include <uv_vertex>
-        vec3 dimensions=vec3(1.0);
-        #ifdef USE_INSTANCING
-          dimensions=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
-        #endif
-        vec3 q=position*dimensions;
-        vec2 planes=abs(normal.y)>.58?q.xz:(abs(normal.x)>.65?q.zy:q.xy);
-        vMapUv=planes/vec2(${sx.toFixed(4)},${sy.toFixed(4)});
-        vBumpMapUv=vMapUv;
-      `);
-    };
-    return m;
+  const ARC=[[-21.6,-5.12],[-19,-5.5],[-17.4,-6.1],[-15.1,-7.9],[-13.25,-10.7],[-12,-12.9],[-10.75,-15.6],[-9.2,-19],[-7.05,-23.9]],KY=far?18:44;
+  // From the north, left to right: the free end by the pillar, the hollow curve, then straight on to the west.
+  const north=[...smooth(ARC.slice().reverse(),KY),[-45.2,-4.8]],nIn=screen(north,{from:.5,to:41.5,ends:[true,false]});
+  const south=[[-44.8,21.7],[1.2,21.7],...smooth([[2.4,21.75],[4.4,22.25],[7.2,24]],far?5:12)];
+  const sLen=south.reduce((s,p,i)=>i?s+Math.hypot(p[0]-south[i-1][0],p[1]-south[i-1][1]):0,0);screen(south,{from:1.2,to:sLen-.35,ends:[true,false],h:HS});
+  {   // the pier that ends the south wall stands above it
+    const [a,b]=[south.at(-2),south.at(-1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],n=[t[1],-t[0]],P=(s,d)=>[b[0]+t[0]*s+n[0]*d,b[1]+t[1]*s+n[1]*d];
+    prism(wing,M.wall,[P(-.05,-.06),P(.42,-.06),P(.42,.95),P(-.05,.95)],HS.foot-.05,10.75,M.edge);
   }
-  const tiles=mosaic([204,177,162],"#a7897b",32,32,13);
-  const redBrick=mosaic([162,102,86],"#796256",32,21,27);
-  const apronFinish=mosaic([177,164,139],"#7c7769",64,64,17);
-  const concreteFinish=mosaic([185,177,166],"#7a776d",64,64,19);
-  const darkFinish=mosaic([81,85,78],"#474941",64,128,17);
-  const glassFinish=texture(256,256,(ctx,w,h)=>{
-    const sky=ctx.createLinearGradient(0,0,0,h);
-    sky.addColorStop(0,"#879fa0");sky.addColorStop(.29,"#637a7b");sky.addColorStop(.63,"#536567");
-    sky.addColorStop(.70,"#435758");sky.addColorStop(1,"#273d41");
-    ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-    for(let i=0;i<9;i++){
-      ctx.fillStyle=i%2?"#b0c7c324":"#13252726";
-      ctx.beginPath();ctx.moveTo(i*29,28);ctx.lineTo(i*29+23,91);
-      ctx.lineTo(i*29+10,185);ctx.lineTo(i*29-9,147);ctx.closePath();ctx.fill();
-    }
-  });
-  const domeFinish=texture(2048,1024,(ctx,w,h)=>{
-    ctx.fillStyle="#d8d9d0";ctx.fillRect(0,0,w,h);
-    for(let y=0;y<h;y+=5) for(let x=0;x<w;x+=5){
-      const tint=216+(rand()-.5)*13-7*Math.sin(Math.PI*y/h)**3*Math.sin(x*.012+y*.006);
-      ctx.fillStyle=`rgb(${tint},${tint+.5},${tint-6.0})`;
-      ctx.fillRect(x+.25,y+.22,4.74,4.77);
-    }
-    for(let i=0;i<20000;i++){
-      ctx.fillStyle=i%3?"#e4e9db21":"#657b7030";
-      ctx.fillRect(rand()*w,rand()*h,.86+rand()*3.3,.86+rand()*2.2);
-    }
-    const shaded=ctx.createLinearGradient(0,0,0,h);
-    shaded.addColorStop(0,"#285d5613");shaded.addColorStop(.17,"#78877c0b");shaded.addColorStop(.34,"#78877c00");
-    shaded.addColorStop(.81,"#69797400");shaded.addColorStop(1,"#455e6135");
-    ctx.fillStyle=shaded;ctx.fillRect(0,0,w,h);
-  });
-  // Blue-grey stone setts round the dome (photograph of 2022-10-26).
-  const settFinish=texture(512,512,(ctx,w,h)=>{
-    ctx.fillStyle="#5d6264";ctx.fillRect(0,0,w,h);
-    for(let j=0;j<16;j++)for(let i=-1;i<11;i++){
-      const l=(rand()-.5)*46,x=i*51.2+(j%2)*25.6,y=j*32,warm=rand()>.86?13:0;
-      ctx.fillStyle=`rgb(${Math.round(126+l+warm)},${Math.round(136+l)},${Math.round(142+l-warm)})`;
-      ctx.beginPath();ctx.roundRect(x+2,y+2,47.5,28.3,5);ctx.fill();
-      ctx.fillStyle="#ffffff1c";ctx.fillRect(x+5,y+3.5,41,2.4);
-    }
-  });
-  const m={
-    tile:metreMaterial(0xf3e8e0,tiles,.77,3.32,2.02,.012),
-    soffit:metreMaterial(0xc7aa98,tiles,.86,3.52,2.15,.010),
-    brick:metreMaterial(0xffe2da,redBrick,.91,3.56,2.29,.024),
-    apron:metreMaterial(0xf3ebd6,apronFinish,.89,3.49,3.51,.019),
-    court:metreMaterial(0x8f7d78,redBrick,.91,3.56,2.29,.024),
-    setts:metreMaterial(0xffffff,settFinish,.9,2,2,.02),
-    concrete:metreMaterial(0xe7e2d9,concreteFinish,.88,4.16,4.05,.018),
-    dark:metreMaterial(0xada9a0,darkFinish,.89,1.84,2.21,.013),
-    cream:mat(0xcbb39d,.81), coping:mat(0xd8beab,.68), grout:mat(0x8a8171),
-    rose:mat(0x9a6150), slate:mat(0x707b79,.75), rubber:mat(0x393e3c,.97),
-    steel:mat(0xa7b3ad,.47,{metalness:.43}), gunmetal:mat(0x404c49,.53,{metalness:.30}),
-    trim:mat(0x634b44,.58,{metalness:.20}),
-    glazing:[0x779494,0x839891,0x697f7f,0x72898d,0x9ca6a1].map(color=>mat(color,.39,{map:glassFinish,metalness:.21})),
-    inside:mat(0x333e3c,.90), warm:mat(0xffdc9d,.50,{emissive:0xfdb963,emissiveIntensity:.22}),
-    shell:mat(0xece9df,.84,{map:domeFinish,bumpMap:domeFinish,bumpScale:.064}),
-    wall:mat(0xb99474), grass:mat(0x576747,.95), earth:mat(0x665843,.95),
-    asphalt:mat(0x495152,.96), roadWhite:mat(0xc6c2ab,.82), yolk:mat(0xc3a249,.86)
+  // West end: one blank wall over an open ground floor.
+  wall(wing,M.wall,[-45.2,-4.8],[-44.8,21.7],[H.foot,HS.foot],[H.top,HS.top]);wall(wing,M.wall,[-44.4,21.3],[-44.8,-4.4],9.1,[HS.top,H.top]);flat(wing,M.edge,[[-45.2,-4.8],[-44.8,-4.4],[-44.4,21.3],[-44.8,21.7]],[H.top,H.top,HS.top,HS.top]);
+  // Roof, soffit, and the floors one sees from below.
+  const E_=[[-.5,-19.1],[-1.8,-17.3],[-3.2,-14.8],[-4.1,-12.3],[-4.7,-8.7],[-5,-6.1],[-5,-4.3]],east=far?E_:smooth(E_,18);
+  const deck=[...nIn.slice(0).reverse().filter(p=>p[1]>-19.1||p[0]<-12),[-8.35,-19.1],...east,...Array.from({length:far?6:12},(_,i)=>{const n=far?6:12,a=dome(lerp(5.1,10.5,i/(n-1)),H.roof,-.25);return [a[0],a[2]];}),[2.2,15.9],[-5.6,15.9],[-6.4,21.3],[-44.4,21.3]].map(p=>[p[0],p[1]]);
+  flat(roof,M.roof,deck,H.roof);
+  flat(entrance,M.soffit,[[-8.35,-19.1],...east,[-15.6,-4.3],...nIn.filter(p=>p[1]>-19&&p[1]<-9).reverse()],H.box,true);
+  {const p=[[-45.2,-4.8],[-15.6,-5.2],[-15.6,-2.9],[-43,-2.2],[-43,14.7],[-21,14.7],[-21,18.4],[-6,18.4],[-6,21.3],[-44.8,21.7]];flat(wing,M.soffit,p,p.map(([,z])=>lerp(H.foot,HS.foot,(z+4.8)/26.5)+.02),true);}
+  // The bridge over the entrance: its north face, and the parapet that hollows out along the dome.
+  wall(entrance,M.wall,[-.5,-19.1],[-8.75,-19.1],H.box,H.top);
+  for(let i=1,u=0;i<east.length;i++){const a=east[i-1],b=east[i],inn=offset(east,.38);u=wall(entrance,M.wall,b,a,H.box,H.top,-u-3);wall(entrance,M.wall,inn[i-1],inn[i],H.roof,H.top);flat(entrance,M.edge,[a,b,inn[i],inn[i-1]],H.top);}
+  wall(entrance,M.wall,[-8.4,-18.7],[-.9,-18.7],H.roof,H.top);flat(entrance,M.edge,[[-8.6,-19.1],[-.5,-19.1],[-.9,-18.7],[-8.4,-18.7]],H.top);
+  wall(entrance,M.wall,[-3.4,-4.3],[-5,-4.3],H.box,H.top);
+
+  // ---- ★ the pillar: one upright slab with its foot in the water
+  {const A=[-1.6,-20.95],n=[-.473,.881],w=[.92,.392],P=(s,d)=>[A[0]+n[0]*s-w[0]*d,A[1]+n[1]*s-w[1]*d];prism(entrance,M.wall,[P(0,0),P(0,.47),P(2.28,.47),P(2.28,0)],-.14,15.55,M.edge,false);}
+
+  // ---- ★ the link to the dome behind the pier, the well inside it, and the glass under the hanging wall
+  {
+    const a=[6.35,23.35],b=[8.7,21.7],p=t=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)],k=offset([a,b],1.1),i=t=>[lerp(k[0][0],k[1][0],t),lerp(k[0][1],k[1][1],t)],o=.3;
+    wall(wing,M.edge,a,b,8,9.15);wall(wing,M.edge,p(o),b,5,8,1);wall(wing,M.edge,a,b,3.7,5);wall(wing,M.wall,i(0),i(o),6.45,8);wall(wing,M.glass,i(0),i(o),5,6.45);wall(wing,M.edge,i(o),p(o),5,8);
+    flat(wing,M.edge,[a,b,i(1),i(0)],9.15);wall(wing,M.edge,i(1),i(0),5,9.15);flat(wing,M.soffit,[a,b,i(1),i(0)],3.7,true);flat(wing,M.brick,[a,p(o),i(o),i(0)],5);
+    // The roof stops at a low wall; between it and the hanging wall the well is open to the sky.
+    wall(wing,M.edge,[-5.6,15.75],[4.6,16.15],3.2,10);flat(wing,M.edge,[[-5.6,15.75],[4.6,16.15],[4.5,15.8],[-5.6,15.4]],10);wall(wing,M.edge,[4.5,15.8],[-5.6,15.4],H.roof,10);
+    if(far){wall(wing,M.glass,[-6.4,17.9],[5,17.9],.9,3.4);wall(wing,M.glass,[-44.4,18.4],[-6.4,18.4],-.05,HS.foot+.06);}
+    wall(wing,M.edge,[-5.6,21.3],[-5.6,15.8],HS.foot,H.roof+.02);
+    flat(ground,M.brown,[[-6.4,17.85],[5,17.85],[5,18.4],[2.8,19],[-4.4,20.9],[-6.4,20.9]],.9);wall(ground,M.brown,[-4.45,20.8],[3,18.9],-.14,.9);wall(ground,M.brown,[3,18.9],[5,18.3],-.14,.9);
+  }
+  // Mast and column in one line, dark red.
+  rod(wing,M.post,[-4.1,1,20.1],[-4.1,HS.foot+.1,20.1],.2,far?6:16);rod(wing,M.post,[-4.1,3.2,20.4],[-4.1,14.6,20.4],.075);
+
+  // ---- ★ the wedge of roof light: tiled slope to the north, raking glass to the south
+  {
+    const lo=[[-16.3,H.roof,4.8],[-6.3,H.roof,9.4]],hi=[[-21.5,15.5,16.5],[-6.5,15.5,16]],gl=[[-21.8,10.9,20.4],[-10.2,10.9,20.1]],len=Math.hypot(5.2,5.8,11.7);
+    face(roof,M.slope,[lo[1],lo[0],hi[0],hi[1]],[[0,0],[-11,0],[-15,len],[0,len]]);
+    const dn=(p,d=.34)=>[p[0],p[1]-d,p[2]];face(roof,M.soffit,[dn(lo[0]),dn(lo[1]),dn(hi[1]),dn(hi[0])],[[0,0],[1,0],[1,1],[0,1]]);
+    for(const [a,b] of [[hi[0],hi[1]],[hi[1],lo[1]],[lo[0],hi[0]]])face(roof,M.edge,[dn(a),dn(b),b,a],[[0,0],[12,0],[12,.34],[0,.34]]);
+    const a=dn(hi[0],.5),b=dn(hi[1],.5);face(roof,M.sky,[gl[0],gl[1],b,a],[[0,0],[12,0],[15,6],[0,6]]);
+    face(roof,M.sky,[gl[1],[-6.4,H.roof,16.2],b],[[0,0],[5,0],[5,6]]);face(roof,M.sky,[[-6.4,H.roof,16.2],dn(lo[1]),b],[[0,0],[6,0],[0,6]]);
+    face(roof,M.sky,[dn(lo[0]),[-21.6,H.roof,16.7],a],[[0,0],[12,0],[12,6]]);face(roof,M.sky,[[-21.6,H.roof,16.7],[gl[0][0],H.roof,gl[0][2]],gl[0],a],[[0,0],[4,0],[4,1],[0,6]]);
+    wall(roof,M.edge,[-21.8,20.45],[-10.2,20.15],H.roof,10.95);
+    for(let i=0;i<8;i++){const t=i/7,p=[lerp(gl[0][0],gl[1][0],t),gl[0][1]+.08,lerp(gl[0][2],gl[1][2],t)],r=[lerp(a[0],b[0],t),a[1]+.12,lerp(a[2],b[2],t)];rod(roof,M.steel,p,r,.09,4);}
+  }
+  // Low walls on the roof: the lower corner in the north-west, a small wall by the bridge, plant boxes (their form is a guess).
+  {
+    const a=[-25,.2],b=[-41.4,10.2];wall(roof,M.wall,a,b,H.roof,10.7);wall(roof,M.wall,offset([a,b],.35)[1],offset([a,b],.35)[0],H.roof,10.7);flat(roof,M.edge,[a,b,offset([a,b],.35)[1],offset([a,b],.35)[0]],10.7);
+    for(const [x,z,w,d,h] of [[-39,9.3,2.2,1.5,1.6],[-36.8,7.7,1.9,1.4,1.5],[-42.5,18.7,2,1.5,1.7]])box(roof,M.soffit,x-w/2,x+w/2,H.roof,H.roof+h,z-d/2,z+d/2);
+  }
+
+  // ---- the forecourt: steps, platform, three-cornered plinth, name wall
+  const Y=.75,STEPS=Array.from({length:6},(_,i)=>[[-2.9-.12*i,-28.7+.58*i],[-10.15+.25*i,-28.85+.6*i],[-16.1+1.03*i,-24.7+.62*i]]);
+  const LAWN=[[-15.9,-24.5],[-19.4,-20.6],[-24.5,-16.9],[-29.5,-13.2],[-43.4,-5.8],[-43.4,-4.6],[-23,-4.3],[-18.3,-4.3],[-16.3,-5.6],[-14.1,-7.6],[-11.2,-14.6],[-9.9,-16.9],[-7.3,-18.5],[-11,-21.5]],NAME={a:[-9.9,-16.95],b:[-17,-15.95],deep:1.9,top:3.25};
+  {
+    STEPS.forEach((s,i)=>{const h=.125*(i+1),n=STEPS[i+1];for(let k=1;k<3;k++){const a=s[k-1],b=s[k],o=offset(s,-.03).slice(k-1,k+1),q=offset(s,.05).slice(k-1,k+1);wall(entrance,M.step,a,b,h-.125,h-.04);wall(entrance,M.strip,o[0],o[1],h-.04,h+.018);flat(entrance,M.strip,[o[0],o[1],q[1],q[0]],h+.018);}
+      if(n)flat(entrance,M.tread,[...s,...[...n].reverse()],h);else flat(entrance,M.tread,[...s,...LAWN.slice(8,13).reverse(),[-15.4,-5.3],[-15.4,-4.9],...[...BANK].reverse()],h);
+      if(n)wall(entrance,M.step,n[2],s[2],-.02,h);});
+    wall(entrance,M.brown,[-2.6,-4.9],[-5.2,-4.9],-.14,Y);
+    prism(entrance,M.plinth,[[3.2,-28.5],[-2.7,-28.7],[-2.9,-22.7]],-.14,1.2,M.plinth,false);
+    for(let i=1,u=0;i<BANK.length;i++)u=wall(entrance,M.brown,BANK[i],BANK[i-1],-.14,Y,u);
+    const [a,b]=[NAME.a,NAME.b],q=offset([a,b],NAME.deep);prism(entrance,M.wall,[a,b,q[1],q[0]],-.05,NAME.top,M.edge,false);
+  }
+  {const e=[[-16.3,-5.6],[-14.1,-7.6],[-11.2,-14.6],[-9.9,-16.9]];for(let i=1;i<e.length;i++){wall(ground,M.brick,e[i],e[i-1],.3,Y);wall(ground,M.brick,e[i-1],e[i],.3,Y);}}
+  // Glass of the entrance hall, tall, dark, at the back of the porch; on the ground floor a tiled wall with posters goes on westwards.
+  const HALL={z:-4.9,x:[-15.4,-5],door:[-13.6,-10.9],y1:H.box};
+  if(far)wall(entrance,M.glass,[HALL.x[1],HALL.z],[HALL.x[0],HALL.z],Y,H.box);
+  wall(wing,M.wall,[-15.4,-3.1],[-43.6,-2.4],-.05,H.foot+.03);wall(wing,M.wall,[-15.4,HALL.z],[-15.4,-3.1],-.05,H.box);wall(wing,M.wall,[-43.6,-2.4],[-43.2,18.4],-.05,H.foot+.03);
+
+  // ---- lawn and planting on the museum's own plot
+  flat(ground,M.lawn,LAWN,[.12,.12,.12,.12,.12,.3,.5,.6,.65,.68,.68,.68,.68,.6]);
+  flat(ground,M.paving,[[-43.4,-4.6],[-23,-4.3],[-18.3,-4.3],[-16.3,-5.6],[-15.4,-5.3],[-15.4,-3.1],[-43.6,-2.4]],.1);
+  const grow=window.HK_PROPS.grove({group:garden,seed:"space-museum"},detail);
+  const hedge=(pts,y,o)=>grow.shrubs(pts.map(p=>[p[0],y,p[1]]),o);
+  hedge([[-16.2,-24],[-19.6,-20.1],[-24.6,-16.4],[-29.6,-12.7],[-43,-5.6]],.05,{height:.9,width:.75,kind:"dark",seed:3});
+  hedge([[-8.4,-18.75],[-11.3,-21],[-15.6,-24]],.3,{height:.75,width:.7,kind:"dark",seed:4});
+  if(far)hedge([[-11,-18.2],[-13,-18],[-15.2,-17.6]],.55,{height:1.15,width:1.3,kind:"green",seed:5});
+  hedge([[-14.6,-8],[-16.6,-6],[-18.5,-4.8],[-23,-4.8],[-43,-5]],.45,{height:.6,width:.6,kind:"green",seed:6});
+  // the clump of yellow palms: many thin stems, long hanging fronds, some of them brown
+  [[-17.9,-17.5,6.6],[-18.4,-17,6.1],[-18.8,-17.8,5.7],[-18.2,-18.3,5.2],[-17.5,-18.1,4.6],[-19.2,-17.1,4.4],[-17.3,-16.9,3.7],[-18.9,-18.5,3.4],[-17.9,-16.6,3]].forEach(([x,z,h],i)=>far&&grow.palm(x,.4,z,h,{kind:"royal",reach:2.5,lean:.10+.05*(i%4),tint:i%4===2?[1.15,.80,.5]:[.72,.70,.55],seed:i+1}));
+  grow.cover([[-17.4,-16.4],[-20.4,-15.6],[-20.4,-19],[-17,-19]],{y:.4,height:.6,kind:"dark",seed:7});
+  grow.tree(-34.6,.1,-9.2,14,{kind:"camphor",spread:18,tint:[.68,.74,.72],seed:8});
+  grow.plant("garden");
+
+  // ---- signs: words read on photographs of 2021 to 2025
+  const word=(g,text,w,h,p,angle,font,layers=far?1:4,color="#17171a",bold=.035)=>{
+    const map=hk.canvas(1024,Math.max(32,Math.round(1024*h/w)),(c,W,HH)=>{c.fillStyle=color;c.textAlign="center";c.textBaseline="middle";c.font=`${font} ${HH*.92}px ${/[^ -~]/.test(text)?'"Heiti TC","PingFang HK","Noto Sans TC",':""}Arial,sans-serif`;c.strokeStyle=color;c.lineWidth=HH*bold;const k=W*.985/c.measureText(text).width;c.translate(W/2,HH/2);c.scale(k,1);c.fillText(text,0,HH*.03);if(bold)c.strokeText(text,0,HH*.03);});
+    const m=std("#ffffff",.5,0,{map,alphaTest:.45});for(let i=0;i<layers;i++){const s=new T.Mesh(new T.PlaneGeometry(w,h),m);s.position.set(p[0]+Math.sin(angle)*(.012+i*.009),p[1],p[2]+Math.cos(angle)*(.012+i*.009));s.rotation.y=angle;g.add(s);}
   };
-  m.glazing.forEach((mat,i)=>hk.glass("entry"+i,mat,.48,16,1.39));
-  for(const metal of [m.steel,m.trim,m.gunmetal])hk.satin(metal,.48);
-  hk.masonry(m.coping,1.24,.42,2);hk.masonry(m.wall,1.13,.44,1);
-  function batch(parent,geometry,material,position,size,angle=0,axis=null){
-    const id=parent.id+"/"+geometry.id+"/"+material.id;
-    if(!batches.has(id)) batches.set(id,{parent,geometry,material,transforms:[]});
-    dummy.position.copy(position);dummy.scale.copy(size);
-    if(axis){
-      dummy.quaternion.setFromUnitVectors(up,axis);
-      if(angle)dummy.rotateY(angle);
-    }else dummy.rotation.set(0,angle,0);
-    dummy.updateMatrix();batches.get(id).transforms.push(dummy.matrix.clone());
-  }
-  const box=(p,m,x,y,z,sx,sy,sz,a=0)=>batch(p,cube,m,v(x,y,z),v(sx,sy,sz),a);
-  const cylinder=(p,m,x,y,z,r,h)=>batch(p,rodShape,m,v(x,y,z),v(r,h,r));
-  function beam(p,m,a,b,r,depth=r,shape=rodShape){
-    const d=b.clone().sub(a);
-    batch(p,shape,m,a.clone().lerp(b,.5),v(r,d.length(),depth),0,d.normalize());
-  }
-  function sheet(p,m,x,y,z,w,h,angle=0){
-    const mesh=new T.Mesh(flat,m);
-    mesh.position.set(x,y,z);mesh.scale.set(w,h,1);mesh.rotation.y=angle;p.add(mesh);
-  }
-  function surface(p,m,points,indices,uv){
-    const geometry=new T.BufferGeometry();
-    geometry.setAttribute("position",new T.Float32BufferAttribute(points.flatMap(t=>Array.isArray(t)?t:t.toArray()),3));
-    geometry.setAttribute("uv",new T.Float32BufferAttribute(uv.flat(),2));
-    geometry.setIndex(indices);geometry.computeVertexNormals();
-    const mesh=new T.Mesh(geometry,m);p.add(mesh);return mesh;
-  }
-  function quad(p,m,a,b,c,d,uv=[[0,0],[1,0],[1,1],[0,1]]){
-    return surface(p,m,[a,b,c,d],[0,1,2,0,2,3],uv);
-  }
-  const close=(points)=>points.concat([points[0]]);
-  function paved(p,m,outline,y,depth=.19,holes=[]){
-    const outer=outline.map(([x,z])=>new T.Vector2(x,z));
-    const cuts=holes.map(a=>a.map(([x,z])=>new T.Vector2(x,z)));
-    const tris=T.ShapeUtils.triangulateShape(outer,cuts);
-    const points=[...outer,...cuts.flat()];
-    const idx=[];
-    for(const [a,b,c] of tris){
-      const A=points[a],B=points[b],C=points[c];
-      if((B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x)>0)idx.push(a,c,b);
-      else idx.push(a,b,c);
-    }
-    surface(p,m,points.map(q=>v(q.x,y,q.y)),idx,points.map(q=>[q.x*.18,q.y*.18]));
-    if(depth>0) for(const ring of [outline,...holes]){
-      const line=close(ring);
-      for(let i=1;i<line.length;i++){
-        const [x,z]=line[i-1],[xx,zz]=line[i],length=Math.hypot(xx-x,zz-z);
-        box(p,m,(x+xx)*.5,y-depth*.5,(z+zz)*.5,length+.006,depth,.055,Math.atan2(z-zz,xx-x));
-      }
-    }
+  {
+    const a=NAME.a,b=NAME.b,l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=[(b[0]-a[0])/l,(b[1]-a[1])/l],n=[-t[1]*-1,-t[0]],P=(s,y,o=0)=>[a[0]+t[0]*s-Math.abs(t[1])*o,y,a[1]+t[1]*s-Math.abs(t[0])*o],angle=Math.atan2(-Math.abs(t[1]),-Math.abs(t[0]));
+    word(signs,"香港太空館",2.95,.5,P(2.72,2.74),angle,"bold");word(signs,"HONG KONG SPACE MUSEUM",3.4,.235,P(2.72,2.29),angle,"bold");
+    const c=Math.atan2(.034,-1);word(signs,"梳士巴利道十號",1.43,.185,[-1.57,.93,-28.70],c,"bold",far?1:4,"#26221f");word(signs,"10 Salisbury Road",1.43,.17,[-1.57,.68,-28.70],c,"bold",far?1:4,"#26221f");
+    M.lampbox=std("#cfc3a4",.9);for(let i=0;i<5;i++){const q=P(.7+i*1.25,3.25,-.25);box(signs,M.lampbox,q[0]-.11,q[0]+.11,3.25,3.5,q[2]-.09,q[2]+.09);}
   }
 
-  // The actual shell outline is an egg spread at a slight angle in plan.
-  // The west springing is flatter where the public pavilion meets the dome.
-  const foot=[
-    [-2.04,-15.02],[-0.36,-17.68],[0.99,-19.08],[1.84,-19.96],[4.45,-21.72],
-    [7.37,-22.93],[10.48,-23.54],[13.65,-23.5],[16.74,-22.82],[20.42,-21.35],
-    [23.91,-19.48],[27.16,-17.21],[30.13,-14.58],[32.77,-11.64],[35.05,-8.41],
-    [36.94,-4.93],[38.41,-1.27],[39.29,2.68],[39.37,6.73],[38.65,10.7],
-    [37.13,14.47],[34.91,17.85],[32.06,20.73],[28.69,22.99],[24.95,24.54],
-    [20.96,25.33],[16.89,25.31],[12.91,24.5],[9.16,22.92],[5.82,20.64],
-    [2.98,17.74],[1.61,15.87],[0.71,14.61],[-1.17,11.23],[-2.62,7.66],
-    [-3.65,3.93],[-4.23,0.11],[-4.36,-3.74],[-4.23,-5.22],[-4.04,-7.58],
-    [-3.26,-11.36]
-  ];
-  const outline=new T.CatmullRomCurve3(foot.map(([x,z])=>v(x,0,z)),true,"centripetal");
-  const center=[17.75,1.28],apex=[16.6,-.43];
-  const steps=188,rises=64,baseY=1.18,rise=23.86;
-  const lower=[];
-  for(let i=0;i<steps;i++){
-    const p=outline.getPointAt(i/steps);
-    lower.push([p.x,p.z]);
-  }
-  const shellCoords=[],shellIndices=[],shellUV=[];
-  for(let j=0;j<=rises;j++){
-    const t=j/rises,lat=t*Math.PI*.5;
-    const radius=Math.max(.000045,Math.cos(lat));
-    for(let i=0;i<=steps;i++){
-      const [x,z]=lower[i%steps];
-      const cx=lerp(center[0],apex[0],t),cz=lerp(center[1],apex[1],t);
-      const fade=(1-t)*(1-t);
-      const y=baseY+rise*Math.sin(lat)+fade*.254*Math.sin(TAU*i/steps-.82);
-      shellCoords.push(v(cx+radius*(x-center[0]),y,cz+radius*(z-center[1])));
-      shellUV.push([i/steps,t]);
-      if(i&&j){
-        const n=j*(steps+1)+i,prev=n-steps-1;
-        shellIndices.push(prev-1,prev,n-1,prev,n,n-1);
-      }
-    }
-  }
-  const tipIndex=shellCoords.length,tipRing=rises*(steps+1);
-  shellCoords.push(v(apex[0],baseY+rise,apex[1]));
-  shellUV.push([.5,1]);
-  for(let i=0;i<steps;i++) shellIndices.push(tipRing+i,tipRing+i+1,tipIndex);
-  const egg=surface(shell,m.shell,shellCoords,shellIndices,shellUV);
-  egg.geometry.computeBoundingSphere();
-  // The measured outline is clockwise as seen from above in x/z coordinates.
-  // Reconcile the winding automatically so the shell lights from the exterior.
-  const p=egg.geometry.getAttribute("position"),normal=egg.geometry.getAttribute("normal");
-  const test=steps*8+7;
-  if((p.getX(test)-center[0])*normal.getX(test)+(p.getZ(test)-center[1])*normal.getZ(test)<0){
-    const idx=egg.geometry.index;
-    for(let i=0;i<idx.count;i+=3){
-      const b=idx.getX(i+1);idx.setX(i+1,idx.getX(i+2));idx.setX(i+2,b);
-    }
-    idx.needsUpdate=true;egg.geometry.computeVertexNormals();
-  }
-  if(!hk.far){
-    // Twin diagonal seal bands follow the aspherical ceramic surface. Work
-    // on mesh edges so a straight chord never falls inside the dome.
-    const grout=mat(0xb5b3a7,.9),lip=mat(0xe1daca,.73);
-    const rim=(i,j,h)=>{
-      const k=j*(steps+1)+(i+steps*3)%steps;
-      return shellCoords[k].clone().addScaledVector(v(0,0,0).fromBufferAttribute(normal,k),h);
-    };
-    for(const sign of [-1,1])for(let i=0;i<steps;i+=4){
-      for(let j=0;j<61;j++){
-        const r=(a,j)=>rim(Math.floor(a),j,.009).lerp(rim(Math.ceil(a),j,.009),a%1===0?0:.5);
-        const w=.027*(1-j*.011);
-        beam(shell,grout,r(i+sign*j/2,j),r(i+sign*(j+1)/2,j+1),w,w,cube);
-      }
-    }
-    for(let i=0;i<steps;i++){
-      for(const j of [1,61])beam(shell,lip,rim(i,j,.027),rim(i+1,j,.027),.043,.072,cube);
-      const at=(k,d,y)=>{
-        const [x,z]=lower[k%steps],u=v(x-center[0],0,z-center[1]).normalize();
-        return v(x,y,z).addScaledVector(u,d);
-      };
-      for(const d of [.08,.19,.54])beam(drum,m.trim,at(i,d,1.265),at(i+1,d,1.265),.024,.035,cube);
-      if(i%2===0)beam(drum,m.steel,at(i,.09,1.272),at(i,.54,1.272),.037,.027,cube);
-      if(i%8===0)for(let j=0;j<8;j++){
-        const q=at(i,1.94,.641);
-        box(drum,j===0?m.gunmetal:m.steel,q.x,.637+.01*(j>0),q.z+(j?j*.054-.22:0),.48,.023,j?.016:.42);
-      }
-    }
-    cylinder(shell,m.steel,apex[0],baseY+rise+.011,apex[1],.725,.061);
-    cylinder(shell,m.cream,apex[0],baseY+rise+.052,apex[1],.617,.037);
-    for(let i=0;i<12;i++)cylinder(shell,m.trim,apex[0]+.64*Math.cos(i*TAU/12),baseY+rise+.061,apex[1]+.64*Math.sin(i*TAU/12),.025,.035);
-  }
-  const bedOutline=lower.filter((_,i)=>i%2===0);
-  const offset=(ring,n)=>ring.map(([x,z])=>{
-    const dx=x-center[0],dz=z-center[1],len=Math.hypot(dx,dz);
-    return [x+n*dx/len,z+n*dz/len];
-  });
-  const apronPath=offset(bedOutline,4.15);
-  paved(drum,m.dark,bedOutline,1.08,1.04);
-  paved(drum,m.wall,offset(bedOutline,.42),1.22,.19,[offset(bedOutline,-.11)]);
-  paved(drum,m.coping,offset(bedOutline,.61),1.25,.13,[offset(bedOutline,.24)]);
-  paved(drum,m.apron,apronPath,.62,.49,[offset(bedOutline,.29)]);
-  const apronOuter=offset(apronPath,.085);
-  for(let i=0;i<apronOuter.length;i++){
-    const [x,z]=apronOuter[i],[xx,zz]=apronOuter[(i+1)%apronOuter.length];
-    if(x<-.8&&z>-13&&z<16) continue;
-    beam(drum,m.brick,v(x,.46,z),v(xx,.46,zz),.42,.36,cube);
-    for(const r of [.77,1.45]) beam(drum,m.trim,v(x,r,z),v(xx,r,zz),.037,.056,cube);
-    if(i%2===0){
-      const a=v(x,.63,z),b=v(x,1.47,z);
-      beam(drum,m.trim,a,b,.047,.051,cube);
-      box(drum,m.gunmetal,x,.648,z,.13,.038,.13);
-    }
-  }
-  const warmWindow=mat(0xffdaae,.54,{emissive:0xffbd6d,emissiveIntensity:1.8});
-  for(let i=0;i<lower.length;i+=5){
-    const [x,z]=lower[i];
-    if(x<-1.0&&z>-15&&z<17) continue;
-    const dx=x-center[0],dz=z-center[1],r=Math.hypot(dx,dz);
-    const bx=x+dx*.72/r,bz=z+dz*.72/r;
-    box(drum,m.gunmetal,bx,.654,bz,.23,.062,.134,Math.atan2(dx,dz));
-    box(night,warmWindow,bx,.692,bz,.137,.021,.091,Math.atan2(dx,dz));
-    if(i%15===0){
-      const light=new T.PointLight(0xffb568,74,8.1,1.68);
-      light.position.set(x+dx*1.82/r,1.13,z+dz*1.82/r);
-      night.add(light);
-    }
-  }
+  const CRAB=[24.75,34.45];
+  const api={CRAB,HS,T,hk,M,D,std,clad,tile,face,wall,flat,box,prism,offset,smooth,rod,strip,dome,ring,level,foot,at0,hole,word,lerp,groups:{shell,pool,stair,wing,entrance,roof,garden,ground,signs,art},S,H,Y,HALL,TROUGH,POOL,RIM,WATER,DOOR,floorAt,topAt,STEPS,LAWN,NAME,BANK,root,detail};
+  if(far){   // the bronze in the pool, just its outline
+    const m=std("#5d685e",.7,.2),[x,z]=CRAB;for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.05,X=x+1.05*Math.cos(a),Z=z+1.05*Math.sin(a);rod(art,m,[X,-.1,Z],[X,1.58,Z],.07);rod(art,m,[X,1.52,Z],[x,1.48,z],.08);}for(const s of [-1,1]){rod(art,m,[x,1.5,z-s*.15],[x,2.08,z-s*.23],.06);rod(art,m,[x-.2,2.13,z-s*.23],[x+.35,2.22,z-s*.23],.06);}
+  }else window.SpaceMuseumClose?.(api);
 
-  const westFoot=[[-45.2,-4.94],[-26.1,-5.4],[-15.4,-5.4],[-4.3,-5.22],[-4.15,1],[-2.63,7.66],[.71,14.61],[1.6,15.87],[-5.85,15.93],
-    [-10.22,20.38],[-23.26,20.44],[-23.25,21.27],[-45.02,21.41]];
-  paved(west,m.concrete,westFoot,.93,.82);
-  box(west,m.inside,-25.7,2.56,8.68,36.55,5.20,18.4);
-  box(west,m.inside,-29.0,7.00,9.20,28.2,4.43,15.5);
-  const topProfile=[
-    [-45.21,13.16,-4.91],[-41.9,12.53,-5.17],[-36.6,11.01,-5.03],
-    [-31.0,10.86,-4.80],[-25.5,11.18,-4.49],[-19.2,11.98,-4.76],[-12.4,13.30,-5.28],[-6.2,14.53,-5.14]
-  ];
-  const curve=new T.CatmullRomCurve3(topProfile.map(row=>v(...row)),false,"centripetal");
-  const shape=curve.getPoints(76);
-  const panels=new Map();
-  function ribbon(p,material,positions,uv,idx){
-    if(!panels.has(material))panels.set(material,{positions:[],uv:[],idx:[]});
-    const data=panels.get(material),first=data.positions.length;
-    data.positions.push(...positions);data.uv.push(...uv);data.idx.push(...idx.map(i=>i+first));
+  // ---- build what was gathered
+  for(const {parent,material,p,uv} of sheets.values()){
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+    const m=new T.Mesh(g,material);m.name=parent.name+"_"+(Object.keys(M).find(k=>M[k]===material)??"part");parent.add(m);
   }
-  const ribbonBreak=p=>({bottom:p.y*.53-.77,top:p.y});
-  for(let i=1;i<shape.length;i++){
-    const a=shape[i-1],b=shape[i],P=ribbonBreak(a),Q=ribbonBreak(b);
-    const bands=[[0,.30],[.30,.327],[.327,.63],[.63,.659],[.659,1]];
-    for(let j=0;j<bands.length;j++){
-      const [low,high]=bands[j],isCourse=j===1||j===3,w=isCourse?.021:0;
-      const v0=v(a.x,lerp(P.bottom,P.top,low),a.z+w),v1=v(b.x,lerp(Q.bottom,Q.top,low),b.z+w);
-      const v2=v(b.x,lerp(Q.bottom,Q.top,high),b.z+w),v3=v(a.x,lerp(P.bottom,P.top,high),a.z+w);
-      ribbon(west,isCourse?m.soffit:m.tile,[v0,v1,v2,v3],[[0,0],[1,0],[1,1],[0,1]],[0,2,1,0,3,2]);
-    }
-    const endZ=3.1;
-    ribbon(west,m.soffit,[v(a.x,P.bottom,a.z),v(b.x,Q.bottom,b.z),v(b.x,Q.bottom-.71,endZ),v(a.x,P.bottom-.71,endZ)],
-      [[0,0],[1,0],[1,1],[0,1]],[0,1,2,0,2,3]);
-    ribbon(west,m.tile,[v(a.x,P.top,a.z),v(b.x,Q.top,b.z),v(b.x,Q.top,15.15),v(a.x,P.top,15.15)],
-      [[0,0],[1,0],[1,1],[0,1]],[0,2,1,0,3,2]);
-    ribbon(west,m.tile,[v(a.x,5.63,15.15),v(b.x,5.63,15.15),v(b.x,Q.top,15.15),v(a.x,P.top,15.15)],
-      [[0,0],[1,0],[1,1],[0,1]],[0,1,2,0,2,3]);
-    beam(west,m.coping,v(a.x,P.top+.032,a.z),v(b.x,Q.top+.032,b.z),.051,.065,cube);
+  const up=new T.Vector3(0,1,0),pose=new T.Object3D();
+  for(const {g,m,sides,list} of round.values()){
+    const mesh=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,sides,1),m,list.length);
+    list.forEach(([a,b,r],i)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A);pose.position.copy(A).addScaledVector(d,.5);pose.quaternion.setFromUnitVectors(up,d.clone().normalize());pose.scale.set(r,d.length(),r);pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);});
+    mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.name=g.name+"_rods";g.add(mesh);
   }
-  for(const [m,data] of panels)surface(west,m,data.positions,data.idx,data.uv);
-  box(west,m.tile,-45.15,6.63,7.41,.68,12.91,25.23);
-  box(west,m.tile,-5.31,10.82,-4.67,1.86,18.37,1.33);
-  box(west,m.coping,-5.30,20.02,-4.65,1.91,.126,1.41);
-  box(west,m.tile,-6.55,7.81,4.33,.84,13.78,13.11);
-  box(west,m.soffit,-5.20,10.25,13.1,3.15,4.39,6.93);
-  box(west,m.tile,-25.56,4.22,19.63,37.98,5.03,2.55);
-  box(west,m.coping,-25.61,6.79,20.97,38.12,.19,.42);
-  for(let bay=0;bay<15;bay++){
-    const x=-44.1+bay*2.56;
-    box(west,m.glazing[(bay+2)%5],x,3.40,21.02,2.42,2.51,.107);
-    box(west,m.trim,x-1.18,3.40,21.11,.089,2.65,.1);
-    box(west,m.gunmetal,x,4.43,21.097,2.42,.065,.092);
-    if(bay%3===0)box(west,m.tile,x,2.02,21.05,2.21,.335,.31);
-  }
-
-  // Tilted roof monitor and lower maintenance terrace.
-  function roofMonitor(x,z,w,d,low,high){
-    const x0=x-w*.5,x1=x+w*.5,z0=z-d*.5,z1=z+d*.5;
-    quad(skylights,m.tile,v(x0,low,z0),v(x0,high,z1),v(x1,high,z1),v(x1,low,z0));
-    quad(skylights,m.soffit,v(x0,low,z1),v(x1,low,z1),v(x1,high,z1),v(x0,high,z1));
-    for(const xx of [x0,x1]){
-      surface(skylights,m.tile,[v(xx,low,z0),v(xx,low,z1),v(xx,high,z1)],xx===x0?[0,1,2]:[0,2,1],[[0,0],[1,0],[1,1]]);
-    }
-    for(let i=1;i<11;i++){
-      const xx=lerp(x0,x1,i/11);
-      beam(skylights,m.coping,v(xx,low+.049,z0),v(xx,high+.048,z1),.067,.089,cube);
-      box(skylights,m.gunmetal,xx,high-.47,z1+.044,.56,.32,.046);
-    }
-    beam(skylights,m.coping,v(x0,high+.083,z1),v(x1,high+.083,z1),.109,.109,cube);
-  }
-  roofMonitor(-21.4,9.86,13.13,10.9,12.68,16.60);
-  box(skylights,m.tile,-41.1,13.3,9.8,5.11,1.79,8.94);
-  box(skylights,m.coping,-41.1,14.25,9.79,5.44,.16,9.15);
-  for(const [x,z,y,w,d] of [[-34.8,10.1,11.78,4.3,1.93],[-34.0,14.2,11.87,4.65,1.15],[-12.7,11.3,13.8,3.74,2.06]]){
-    box(skylights,m.cream,x,y,z,w,.43,d);
-    for(let i=0;i<10;i++)box(skylights,m.gunmetal,x+(i-4.5)*w/10,y+.235,z,.075,.058,d*.80);
-  }
-  for(const z of [15.45,19.48]){
-    beam(skylights,m.steel,v(-43,12.25,z),v(-11,12.25,z),.033);
-    for(let i=0;i<17;i++)beam(skylights,m.steel,v(-43+i*2.0,11.3,z),v(-43+i*2.0,12.27,z),.037);
-  }
-
-  // Recessed entrance, bronze mullions and working pedestrian approaches.
-  for(let bay=0;bay<13;bay++){
-    const x=-39.8+bay*2.51;
-    const y=2.97;
-    box(doors,m.glazing[bay%5],x,y,-3.28,2.39,3.71,.135);
-    box(doors,m.trim,x-1.16,y,-3.42,.124,3.79,.18);
-    box(doors,m.trim,x,y+.25,-3.45,2.435,.093,.11);
-    box(doors,m.cream,x,1.061,-3.45,2.36,.104,.31);
-    if(bay>=7&&bay<=11){
-      box(doors,m.gunmetal,x,y-.15,-3.458,.085,3.53,.143);
-      for(const side of [-1,1]){
-        box(doors,m.steel,x+side*.126,2.134,-3.55,.031,.56,.119);
-        box(doors,m.gunmetal,x+side*.44,1.46,-3.523,.91,.066,.031);
-      }
-    }
-  }
-  for(const x of [-38.1,-31.4,-23.6,-16.27,-9.6]){
-    box(doors,m.tile,x,3.7,-4.27,1.03,5.58,.91);
-    box(doors,m.gunmetal,x,6.435,-3.07,.462,.07,.235);
-    box(doors,m.warm,x,6.38,-3.10,.32,.06,.179);
-  }
-  box(doors,m.dark,-17.5,1.008,-4.19,11.73,.071,1.36);
-  box(doors,m.soffit,-20.0,5.69,-2.08,36.53,.129,6.09);
-  for(let i=0;i<17;i++){
-    box(doors,m.trim,-39.3+i*1.92,5.62,-3.1,.083,.075,4.1);
-    if(i%2===0)box(doors,m.warm,-39.23+i*1.92,5.548,-4.55,.135,.045,.124);
-  }
-  if(!hk.far){
-    for(let j=0;j<13;j++){
-      const x=-39.8+2.51*j;
-      for(const h of [1.17,2.34,4.61])box(doors,h===2.34?m.cream:m.trim,x,h,-3.486,2.32,.047,.047);
-      for(const side of [-1,1]){
-        box(doors,m.gunmetal,x+side*1.068,2.19,-3.54,.061,2.19,.071);
-        box(doors,m.steel,x+side*.559,3.078,-3.55,.312,.136,.081);
-        for(const h of [1.89,2.38])box(doors,m.steel,x+side*.128,h,-3.586,.033,.041,.185);
-        for(let i=0;i<4;i++)box(doors,m.cream,x+side*(.23+i*.21),2.19,-3.558,.061,.066,.02);
-      }
-    }
-    for(const [x,text] of [[-19.72,"出口  EXIT"],[-14.7,"入口  ENTRANCE"],[-12.19,"入口  ENTRANCE"]]){
-      box(doors,m.trim,x,3.63,-3.531,2.12,.374,.088);
-      hk.lettering(doors,text,1.72,.243,x,3.63,-3.581,Math.PI,"#fff5ce","Arial");
-      box(doors,m.warm,x,3.862,-3.58,1.72,.04,.077);
-      hk.contact(doors,x,1.064,-4.32,3.46,1.39,.84);
-    }
-    for(let j=0;j<25;j++){
-      const x=-39.24+j*1.39;
-      for(let i=0;i<3;i++)box(doors,m.trim,x,5.594,-4.23+i*.094,1.224,.054,.049);
-      box(doors,m.warm,x,5.564,-3.83,.547,.051,.111);
-    }
-    box(doors,m.brick,-19.57,.501,-7.94,3.01,.83,2.45);
-    for(let j=0;j<19;j++){
-      const z=-13.21+j*.441;
-      for(let i=0;i<4;i++)box(doors,m.yolk,-12.72+i*.105,.921,z,.051,.022,.349);
-    }
-    for(let j=0;j<4;j++)for(let i=0;i<58;i++)cylinder(doors,m.yolk,-15.68+i*.146,.922,-13.44+j*.113,.025,.02);
-    for(const x of [-15.65,-7.56]){
-      for(let i=0;i<6;i++)cylinder(doors,m.steel,x,1.39,-12.94+i*.968,.036,.985);
-      for(const y of [1.07,1.51,1.88])box(doors,m.steel,x,y,-10.515,.048,.052,4.91);
-    }
-    hk.contact(doors,-22.2,.155,-12.9,15.8,2.96,.81);
-  }
-  const bilingual=texture(1024,300,(ctx,w,h)=>{
-    ctx.textAlign="center";ctx.fillStyle="#27302b";
-    ctx.font="650 137px 'PingFang HK', 'Heiti TC', sans-serif";
-    ctx.fillText("香港太空館",w*.5,141,w-49);
-    ctx.font="620 59px 'Helvetica Neue', sans-serif";
-    ctx.fillText("HONG KONG SPACE MUSEUM",w*.5,236,w-20);
-  },false);
-  const lettering=new T.MeshBasicMaterial({map:bilingual,alphaTest:.20,transparent:true,depthWrite:false});
-  box(doors,m.tile,-22.2,1.70,-12.48,10.91,2.05,1.04,-.042);
-  box(doors,m.coping,-22.2,2.745,-12.48,11.03,.105,1.135,-.042);
-  sheet(doors,lettering,-22.2,1.92,-13.024,8.97,2.14,Math.PI-.042);
-  const entryName=texture(744,142,(ctx,w,h)=>{
-    ctx.textAlign="center";ctx.fillStyle="#eddaca";
-    ctx.font="44px 'PingFang HK', sans-serif";ctx.fillText("天象廳  SPACE THEATRE",w*.5,57,w-18);
-    ctx.font="26px 'Helvetica Neue', sans-serif";ctx.fillText("展覽廳  ·  EXHIBITION HALL",w*.5,110,w-22);
-  },false);
-  const directions=new T.MeshBasicMaterial({map:entryName,transparent:true,depthWrite:false});
-  box(doors,m.gunmetal,-12.91,5.15,-3.45,5.36,.89,.15);
-  sheet(doors,directions,-12.91,5.15,-3.534,5.14,.92,Math.PI);
-
-  const site=[[ -45.25,-4.98],[-10.89,-27.81],[2.46,-28.53],[34.86,-27.03],
-    [45.29,-12.72],[45.88,27.0],[29.64,38.75],[.61,38.79],[-4.93,33.45],[-5.01,21.15],
-    [-23.25,21.27],[-45.02,21.41]];
-  // Red-brown brick before the entrance and west of it (2021-07-22), setts on the side of the dome.
-  paved(plaza,m.court,[...site.slice(0,3),[6,-28.37],[6,38.78],...site.slice(7)],.075,.19);
-  paved(plaza,m.setts,[[6,-28.37],...site.slice(3,7),[6,38.78]],.075,.19);
-  const redCourt=[[-18.36,-22.55],[-7.25,-23.3],[-5.54,-17.96],[-4.76,-4.82],
-    [-19.77,-5.04],[-30.18,-5.33],[-30.16,-13.82],[-22.32,-13.72],[-19.7,-17.55]];
-  paved(plaza,m.brick,redCourt,.144,.038);
-  for(let j=0;j<5;j++){
-    const w=10.39+j*.22,z=-16.41+j*.596,y=.146+(j+1)*.157;
-    box(doors,m.brick,-11.38,y*.5,z,w,y,.62);
-    box(doors,m.slate,-11.38,y-.019,z-.292,w+.027,.072,.137);
-    for(const x of [-16.05,-6.80])box(doors,m.cream,x,y+.007,z,.20,.019,.594);
-  }
-  box(doors,m.brick,-12.18,.505,-8.58,11.80,.80,11.52);
-  for(const [x,a,z,b,c] of [[-16.34,.15,-16.8,.933,-13.4],[-6.15,.15,-16.8,.933,-13.4]]){
-    beam(doors,m.steel,v(x,a+1.04,z),v(x,b+1.04,c),.039);
-    for(let i=0;i<=4;i++){
-      const y=lerp(a,b,i/4),zz=lerp(z,c,i/4);
-      beam(doors,m.steel,v(x,y,zz),v(x,y+1.04,zz),.028);
-    }
-  }
-  function ramp(p,finish,x0,z0,y0,x1,z1,y1,w){
-    const direction=v(x1-x0,0,z1-z0).normalize(),n=v(-direction.z,0,direction.x).multiplyScalar(w/2);
-    const a=v(x0,y0,z0),b=v(x1,y1,z1);
-    quad(p,finish,a.clone().sub(n),a.clone().add(n),b.clone().add(n),b.clone().sub(n));
-    for(const s of [-1,1]){
-      const c=a.clone().addScaledVector(n,s),d=b.clone().addScaledVector(n,s);
-      for(const y of [.16,.98])beam(p,m.steel,c.clone().add(v(0,y,0)),d.clone().add(v(0,y,0)),.031);
-      for(let i=0;i<=10;i++){
-        const k=c.clone().lerp(d,i/10);
-        beam(p,m.steel,k,k.clone().add(v(0,.99,0)),.028);
-      }
-    }
-  }
-  ramp(doors,m.concrete,-34.26,-10.96,.145,-20.9,-8.00,.928,2.16);
-  for(let i=0;i<29;i++){
-    const x=-33.8+i*.445,z=lerp(-10.78,-8.03,i/28),y=lerp(.164,.953,i/28);
-    for(const off of [-.239,-.095,.056,.208])box(doors,m.yolk,x,y,z+off,.291,.017,.027,-.214);
-  }
-  for(let i=0;i<12;i++) for(let j=0;j<4;j++){
-    cylinder(doors,m.yolk,-14.09+i*.150,.155,-18.35+j*.160,.032,.018);
-  }
-  const panelMap=texture(520,360,(ctx,w,h)=>{
-    ctx.fillStyle="#a5b8b4";ctx.fillRect(0,0,w,h);
-    ctx.strokeStyle="#314643";ctx.lineWidth=6;
-    ctx.strokeRect(31,28,458,303);
-    ctx.fillStyle="#324841";ctx.font="25px 'PingFang HK', sans-serif";ctx.fillText("香港太空館  Hong Kong Space Museum",43,62,w-74);
-    ctx.strokeRect(81,115,185,153);ctx.beginPath();ctx.arc(336,200,72,0,TAU);ctx.stroke();
-    ctx.fillStyle="#846541";ctx.font="24px Helvetica";ctx.fillText("G/F",100,241);
-    ctx.fillStyle="#6f543c";ctx.fillRect(262,194,58,11);
-  },false);
-  const tactile=new T.Mesh(new T.PlaneGeometry(.74,.47),new T.MeshBasicMaterial({map:panelMap}));
-  tactile.rotation.x=-1.19;tactile.position.set(-17.38,1.76,-6.18);doors.add(tactile);
-  box(doors,m.steel,-17.36,1.36,-6.12,.097,.775,.094);
-  box(doors,m.gunmetal,-17.36,.997,-6.12,.33,.044,.39);
-
-  // Salisbury Road planting and the low planted retaining wall beside the West Wing.
-  const gardens=[
-    [[-43.5,-6.1],[-33.3,-6.2],[-33.65,-10],[-29.57,-13.89],[-25.1,-14.92],[-17.11,-17.4],
-      [-17.75,-23.2],[-25.02,-21.57],[-34.98,-15.68],[-42.53,-10.7]],
-    [[-31.41,-12.5],[-23.55,-14.41],[-19.1,-15.0],[-19.4,-12.2],[-27.13,-9.08],[-31.5,-9.52]],
-    [[38.8,27.52],[44.79,22.81],[43.6,11.73],[41.38,14.89],[37.31,25.13]]
-  ];
-  function within(poly,x,z){
-    let inside=false;
-    for(let i=0;i<poly.length;i++){
-      const [a,b]=poly[i],[c,d]=poly.at(i-1);
-      if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a) inside=!inside;
-    }
-    return inside;
-  }
-  // Trees and shrubs come from the shared grove. The corner towards Nathan Road is brick paving without a bed or a tree (photograph of 2022-10-26).
-  const grove=window.HK_PROPS.grove({group:foliage,seed:"space-museum"},detail==="map"||detail==="district"?"map":undefined);
-  for(const [index,bed] of gardens.entries()){
-    paved(foliage,m.tile,bed,.28,.212);
-    paved(foliage,m.grass,bed.map(([x,z])=>[x+.12,z+.12]),.31,0);
-    const x0=Math.min(...bed.map(a=>a[0])),x1=Math.max(...bed.map(a=>a[0]));
-    const z0=Math.min(...bed.map(a=>a[1])),z1=Math.max(...bed.map(a=>a[1]));
-    // Rows of shrubs 1.1 m apart, each as far as the bed reaches; the first bed leaves the second one free.
-    const free=(x,z)=>within(bed,x,z)&&!(index===0&&x>-33.8&&x<-22.45&&z>-17.10&&z<-8.3);
-    let run=[],row=0;const end=()=>{if(run.length>1)grove.shrubs([run[0],run.at(-1)],{height:.55+.2*(row%3)/2,width:1.1,kind:row%3===1?"light":"green",seed:index*20+row});run=[];};
-    for(let z=z0+.55;z<z1;z+=1.1,row++){for(let x=x0;x<=x1;x+=.4)if(free(x,z))run.push([x,.31,z]);else end();end();}
-  }
-  for(const [x,z,h,spread,kind] of [[-40.82,-10.27,8.7,9.5,"camphor"],[-35.50,-15.09,6.80,6.6,"camphor"],[-27.49,-17.58,5.03,5.2,"camphor"],[42.63,19.26,5.94,4.4,"acacia"]])
-    grove.tree(x,.32,z,h,{kind,spread,seed:Math.round(x+z)&7});
-  grove.plant("space_museum_grove");
-  for(const [x,z,d] of [[44.95,0,0],[45.18,19.28,0]]){
-    const h=4.45;
-    cylinder(plaza,m.gunmetal,x,.43,z,.12,.85);
-    beam(plaza,m.gunmetal,v(x,.0,z),v(x,h,z),.055);
-    const a=v(x,h,z),b=v(x+(d?0:-.73),h+.08,z+(d?.78:0));
-    beam(plaza,m.gunmetal,a,b,.039);
-    box(plaza,m.gunmetal,b.x,b.y,b.z,.38,.115,.229);
-    box(plaza,m.warm,b.x,b.y-.062,b.z,.24,.023,.158);
-  }
-  for(const [x,z,angle] of [[-27.9,-14.83,-.42],[-34.6,-13.18,-.27],[41.44,13.05,1.5],[29.0,34.73,-.38]]){
-    box(plaza,m.wall,x,.37,z,2.16,.46,.68,angle);
-    for(let i=0;i<4;i++)box(plaza,m.coping,x+Math.sin(angle)*(i-1.5)*.143,.614,z+Math.cos(angle)*(i-1.5)*.143,2.23,.054,.122,angle);
-  }
-  for(let i=0;i<9;i++){
-    const x=6+i*3.8;
-    box(plaza,m.slate,x,.10,-26.96,.457,.043,.365);
-    for(let j=0;j<7;j++) box(plaza,m.gunmetal,x+(j-3)*.053,.125,-26.96,.018,.025,.304);
-  }
-  const softRoad=texture(512,128,(ctx,w,h)=>{
-    const image=ctx.createImageData(w,h),D=image.data;
-    for(let y=0;y<h;y++) for(let x=0;x<w;x++){
-      const k=4*(y*w+x),u=x/(w-1),v0=y/(h-1),n=(rand()-.5)*8;
-      D[k]=53+n;D[k+1]=60+n;D[k+2]=61+n;
-      D[k+3]=235*T.MathUtils.smoothstep(Math.min(u,1-u),0,.12)*T.MathUtils.smoothstep(Math.min(v0,1-v0),0,.2);
-    }
-    ctx.putImageData(image,0,0);
-  },false);
-  quad(staging,new T.MeshBasicMaterial({map:softRoad,transparent:true,side:T.DoubleSide,depthWrite:false}),
-    v(-59,.01,-44.0),v(58,.01,-44.0),v(58,.01,-25.6),v(-59,.01,-25.6));
-  for(let i=0;i<10;i++){
-    if(i!==5&&i!==6)box(staging,m.roadWhite,-48+i*10,.022,-35.9,4.94,.011,.104);
-  }
-  for(let i=0;i<8;i++)box(staging,m.yolk,30.61+i*.866,.027,-36.09,.351,.013,11.64,.012);
-
-  for(const data of batches.values()){
-    const m=new T.InstancedMesh(data.geometry,data.material,data.transforms.length);
-    for(const [i,transform] of data.transforms.entries())m.setMatrixAt(i,transform);
-    m.computeBoundingBox();m.computeBoundingSphere();data.parent.add(m);
-  }
-  hk.finish();
   root.userData.detailViews={
-    lobby:{target:[-13.65,3.18,-3.66],theta:2.98,phi:1.641,distance:8.08,fieldOfView:47},
-    ceramic:{target:[30,5,-16],theta:2.70,phi:1.49,distance:10.81,fieldOfView:56},
-    ramp:{target:[-22,2.15,-12],theta:-2.08,phi:1.53,distance:16.8,fieldOfView:56},
-    salisbury:{target:[-1.4,8,-4],theta:2.51,phi:1.12,span:61,frameWidth:110,exposure:1.06},
-    entrance:{target:[-15.45,3.42,-8.40],theta:2.62,phi:1.59,distance:17.45,fieldOfView:61,exposure:1.09,
-      mobile:{target:[-18.66,3.48,-8.53],distance:23.0,fieldOfView:62}},
-    shell:{target:[20.65,12.91,-8.5],theta:2.35,phi:1.34,distance:47.2,fieldOfView:48,exposure:1.04},
-    roof:{target:[-4.3,11.9,4.2],theta:-.63,phi:.48,span:82,frameWidth:109,exposure:1.06},
-    night:{target:[4.44,8.05,-6.1],theta:2.69,phi:1.23,span:62,frameWidth:113,exposure:.94,
-      lightScale:[.18,.08,.33]}
+    salisbury:{target:[10,7,-6],theta:2.7,phi:1.52,distance:44,fieldOfView:60,mobile:{distance:62}},
+    shell:{target:[21,8.5,1],theta:2.1,phi:1.55,distance:44,fieldOfView:56,mobile:{distance:62}},
+    entrance:{target:[-9,4.6,-14],theta:-2.75,phi:1.6,distance:22,fieldOfView:66,mobile:{distance:28}},
+    stair:{target:[41.4,2.7,-3.6],theta:2.42,phi:1.56,distance:9.6,fieldOfView:60},
+    ceramic:{target:[31.5,2.6,-13.6],theta:2.42,phi:1.6,distance:7,fieldOfView:52},
+    lobby:{target:[-12.4,2.9,-1],theta:3.05,phi:1.6,distance:8.4,fieldOfView:66},
+    pool:{target:[10,5,20],theta:.5,phi:1.52,distance:34,fieldOfView:58,mobile:{distance:46}},
+    crab:{target:[24.75,1.25,34.4],theta:.55,phi:1.5,distance:5.6,fieldOfView:52},
+    roof:{target:[-2,7,2],theta:-2.9,phi:.92,distance:68,fieldOfView:46,mobile:{distance:92}},
+    night:{target:[9,5.5,-15],theta:2.66,phi:1.63,distance:31,fieldOfView:64,exposure:1.05,lightScale:[.2,.16,.22],mobile:{distance:44}},
   };
-  root.userData.setPreviewView=view=>{
-    night.visible=view==="night";
-    for(const pane of m.glazing)pane.emissive.setHex(view==="night"?0x593716:0);
-    m.warm.emissiveIntensity=view==="night"?1.92:.24;
-    staging.visible=detail!=="district"&&(view==="salisbury"||view==="entrance"||view==="night");
-    hk.strength.value=view==="night"?.19:1;
-  };
-  root.userData.setPreviewView("map");
+  if(!detail)root.userData.setPreviewView=id=>{const on=id==="night";hk.strength.value=on?.17:1;root.userData.night?.(on);};
+  if(!far)window.SpaceMuseumAge?.(api);
+  hk.finish();
   return root;
 };

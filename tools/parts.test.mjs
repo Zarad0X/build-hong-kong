@@ -1,0 +1,79 @@
+// Parts that are drawn from figures read off a photograph: shopfront, railing, lettering (docs/props.md). They refuse what cannot be
+// built, no two of their faces fight for one plane, nothing hangs in the air, and they stay light.
+import assert from "node:assert/strict";
+import test from "node:test";
+import {atlasContext} from "./sandbox.mjs";
+
+const context=async(kinds,tier="close")=>{const ctx=await atlasContext();await ctx.HK_LOADER.loadProps(["street",...kinds],tier);return ctx;};
+const count=meshes=>meshes.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3*(m.isInstancedMesh?m.count:1),0);
+
+// Every triangle with its corners, colour and mesh, in metres.
+function triangles(T,meshes){
+  const out=[],v=new T.Vector3(),one=new T.Matrix4();
+  for(const m of meshes){const {position:p,color:c}=m.geometry.attributes,ix=m.geometry.index;m.updateMatrixWorld(true);
+    for(let k=0;k<(m.isInstancedMesh?m.count:1);k++){if(m.isInstancedMesh)m.getMatrixAt(k,one);for(let i=0;i<(ix?.count??p.count);i+=3){const t=[0,1,2].map(j=>ix?ix.getX(i+j):i+j);
+      out.push({p:t.map(j=>{v.fromBufferAttribute(p,j);if(m.isInstancedMesh)v.applyMatrix4(one);return v.applyMatrix4(m.matrixWorld).toArray();}),c:c?[c.getX(t[0]),c.getY(t[0]),c.getZ(t[0])].map(x=>x.toFixed(3)).join():"",mesh:m.name,face:`${m.name}${k}:${Math.min(...t)}`});}}}
+  return out;
+}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+// Area two triangles share, both drawn on one plane.
+function shared(a,b){
+  const area=q=>q.reduce((s,p,i)=>{const n=q[(i+1)%q.length];return s+p[0]*n[1]-n[0]*p[1];},0)/2;if(area(b)<0)b=[...b].reverse();let q=a;
+  for(let i=0;i<3&&q.length;i++){const [p,n]=[b[i],b[(i+1)%3]],side=v=>(n[0]-p[0])*(v[1]-p[1])-(n[1]-p[1])*(v[0]-p[0]),out=[];
+    q.forEach((v,j)=>{const w=q[(j+1)%q.length],s=side(v),t=side(w);if(s>=0)out.push(v);if(s*t<0)out.push(v.map((x,m)=>x+(w[m]-x)*s/(s-t)));});q=out;}
+  return q.length<3?0:Math.abs(area(q));
+}
+// Faces of different colours or materials that look the same way from one plane: they flicker as the camera moves.
+export function fighting(T,meshes,{near=.0025,least=2e-4}={}){
+  const planes=new Map(),found=[];
+  for(const t of triangles(T,meshes)){const n=cross(sub(t.p[1],t.p[0]),sub(t.p[2],t.p[0])),l=Math.hypot(...n);if(l<1e-6)continue;t.n=n.map(v=>v/l);t.d=dot(t.n,t.p[0]);const key=t.n.map(v=>Math.round(v*100)).join();if(!planes.has(key))planes.set(key,[]);planes.get(key).push(t);}
+  for(const list of planes.values()){
+    list.sort((a,b)=>a.d-b.d);const n=list[0].n,u=(()=>{const a=cross(n,Math.abs(n[1])>.7?[1,0,0]:[0,1,0]),l=Math.hypot(...a);return a.map(v=>v/l);})(),w=cross(n,u);
+    for(const t of list){t.q=t.p.map(p=>[dot(p,u),dot(p,w)]);t.box=[0,1].flatMap(k=>[Math.min(...t.q.map(p=>p[k])),Math.max(...t.q.map(p=>p[k]))]);}
+    for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length&&list[j].d-list[i].d<near;j++){const [a,b]=[list[i],list[j]];if(a.face===b.face||a.mesh===b.mesh&&a.c===b.c)continue;
+      if(a.box[0]>=b.box[1]||b.box[0]>=a.box[1]||a.box[2]>=b.box[3]||b.box[2]>=a.box[3])continue;const s=shared(a.q,b.q);if(s>least)found.push({s,mesh:[a.mesh,b.mesh],at:a.p[0].map(v=>+v.toFixed(2)),n:a.n.map(v=>+v.toFixed(2)),c:[a.c,b.c]});}
+  }
+  return found.sort((a,b)=>b.s-a.s);
+}
+// Groups of faces that touch nothing else: whatever hangs in the air. `grounded` says which of them may stand alone.
+export function floating(T,meshes,{reach=.01,grounded=()=>false}={}){
+  const list=triangles(T,meshes),parent=list.map((_,i)=>i),find=i=>{while(parent[i]!==i)i=parent[i]=parent[parent[i]];return i;},cells=new Map(),S=.25;
+  list.forEach((t,i)=>{t.lo=[0,1,2].map(k=>Math.min(...t.p.map(p=>p[k]))-reach/2);t.hi=[0,1,2].map(k=>Math.max(...t.p.map(p=>p[k]))+reach/2);
+    const tried=new Set();for(let x=Math.floor(t.lo[0]/S);x<=t.hi[0]/S;x++)for(let y=Math.floor(t.lo[1]/S);y<=t.hi[1]/S;y++)for(let z=Math.floor(t.lo[2]/S);z<=t.hi[2]/S;z++){const key=x+","+y+","+z,c=cells.get(key)??cells.set(key,[]).get(key);
+      for(const j of c){if(tried.has(j))continue;tried.add(j);const o=list[j];if([0,1,2].every(k=>t.lo[k]<=o.hi[k]&&o.lo[k]<=t.hi[k]))parent[find(i)]=find(j);}c.push(i);}});
+  const groups=new Map();list.forEach((t,i)=>{const r=find(i),g=groups.get(r)??groups.set(r,{n:0,lo:[...t.lo],hi:[...t.hi],mesh:t.mesh}).get(r);g.n++;for(let k=0;k<3;k++){g.lo[k]=Math.min(g.lo[k],t.lo[k]);g.hi[k]=Math.max(g.hi[k],t.hi[k]);}});
+  const all=[...groups.values()].sort((a,b)=>b.n-a.n);return all.filter((g,i)=>i>0&&!grounded(g)).map(g=>({...g,lo:g.lo.map(v=>+v.toFixed(2)),hi:g.hi.map(v=>+v.toFixed(2))}));
+}
+const sound=(meshes,name)=>{for(const m of meshes)for(const [k,a] of Object.entries(m.geometry.attributes))assert(a.array.every(Number.isFinite),`${name}: ${m.name} has a ${k} that is no number`);};
+
+// ---- shopfront
+const SHOP={width:5,head:2.7,bays:["glass",["door",1.6],"glass"],sells:"clothes"};
+test("a shopfront refuses what no photograph can show",async()=>{
+  const {plan}=(await context(["shopfront"])).HK_PROPS.shopfront,bad=[[{width:null},/width is 0.8 to 30/],[{head:1.7},/head is 1.9/],[{bays:null},/from left to right/],[{bays:["glas"]},/"glass" or "door"/],[{bays:[["glass",2],["door",1]]},/take 3.00 of 5/],[{bays:[["glass",4.9],"door"]},/too little/],
+    [{bays:["wall","wall"]},/is a wall/],[{bays:["glass",["door",.5]]},/door bay is 0.7/],[{sells:null},/say what it sells/],[{sells:"cars"},/sells is/],[{sill:2.5},/sill is 0/],[{transom:1.2},/transom, above the pavement, is 1.9/],[{floor:.45},/need a setback of at least 0.72/],
+    [{floor:1.2,setback:3},/nobody gets in/],[{frame:"black"},/frame is a colour/],[{tones:["#ffffff"]},/at least two/],[{figures:2,window:"cases"},/dummies/],[{window:"figures"},/dummies/],[{fascia:{}},/fascia.height is 0.1/],[{fascia:{height:.5,colour:"red"}},/fascia.colour/],[{colour:"#000000"},/no option "colour"/],[{at:[1,2]},/point/],[{lit:1},/lit is true/],[{stands:0},/stands is false/],[{window:"cases",depth:.55},/need a depth of 0.62/],[{ceiling:2},/ceiling, above the pavement, is 2.7/]];
+  for(const [o,why] of bad)assert.throws(()=>plan({...SHOP,...o}),why,JSON.stringify(o));
+  const P=(await context(["shopfront"],"map")).HK_PROPS,set=P.shopfront({});set(SHOP);assert.throws(()=>set.finish(),/close tier/);assert.throws(()=>P.shopfront({},"map").finish(),/no shop/);assert.throws(()=>P.shopfront({width:3}),/belongs to a shop/);
+});
+
+test("shopfronts of every trade are sound, still and light",async()=>{
+  const ctx=await context(["shopfront"]),P=ctx.HK_PROPS,T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),fascia={height:.6,out:.2,under:"spots"};
+  const shops=[...P.shopfront.SELLS.map(sells=>({...SHOP,sells,fascia})),{...SHOP,figures:5,sill:.4,transom:2.2,frameWidth:.04,lamps:"tubes",fascia:{height:.5,under:"strip"}},{...SHOP,sells:"medicine",window:"cases",frameWidth:0,header:"#d9622c",cards:"#ef8b2c",lamps:"panels",ceiling:3},
+    {...SHOP,width:7.5,sells:"bags",floor:.32,setback:.8,grid:[3,2],bays:["wall","glass","open","shutter"],lamps:"pendants"},{...SHOP,width:3,depth:1.2,bays:["glass"],sells:"shoes",window:"cases"},{...SHOP,sells:"clothes",depth:.62,sill:.3,lit:true,cards:"#ee7f2a"},{...SHOP,sells:"books",window:"table",stock:.4,depth:9},{...SHOP,bays:["shutter"]}];
+  for(const o of shops){
+    const set=P.shopfront({hk,seed:3}),name=`${o.sells} ${JSON.stringify(o.bays)}`;set(o);const m=set.finish(),n=count(m);sound(m,name);
+    assert(m.length<=4&&n<=2500*o.width+2000,`${name}: ${n} triangles in ${m.length} draws`);
+    const f=fighting(T,m.filter(x=>x.name!=="shopfront_glass"));assert.equal(f.length,0,`${name}: ${f.length} pairs of faces in one plane, such as ${JSON.stringify(f.slice(0,3))}`);
+    const air=floating(T,m);assert.equal(air.length,0,`${name}: hanging in the air: ${JSON.stringify(air.slice(0,3))}`);
+    const far=P.shopfront({hk},"map");far(o);const flat=far.finish();assert(flat.length===1&&count(flat)<=60,`${name}: ${count(flat)} triangles on the map`);
+  }
+  // Its own faces keep clear of the wall round it: that wall stands in the plane of the front and ends at the opening.
+  const wall=new T.Mesh(new T.BoxGeometry(2,3.4,8),new T.MeshBasicMaterial());wall.name="wall";
+  for(const o of [{},{floor:.35,steps:"none"},{floor:.3,setback:.8}]){const s=P.shopfront({hk,seed:3});s({...SHOP,...o,fascia});const m=s.finish().filter(x=>x.name!=="shopfront_glass");for(const [x,y,z] of [[3.5,1.7,-4],[-3.5,1.7,-4],[2.5,(o.floor??0)/2-1.7,-4]]){wall.position.set(x,y,z);const f=fighting(T,[...m,wall]).filter(p=>p.mesh.includes("wall"));if(y>0||o.steps)assert.equal(f.length,0,`${JSON.stringify(o)} against the wall: ${JSON.stringify(f.slice(0,2))}`);}}
+  // Through every pane and every open door one sees the room, never past it.
+  const set=P.shopfront({hk,seed:3}),ray=new T.Raycaster();set({...SHOP,sells:"nothing",ceiling:3.2});const room=set.finish().filter(x=>x.name!=="shopfront_glass");
+  for(const x of [-2.3,-1,0,1.4,2.3])for(const y of [.3,1.4,2.5])for(const eye of [[-6,1.6,3],[0,1.6,4],[5,1.6,1.5],[1,.4,.8],[x,1.6,1.2]]){const from=new T.Vector3(...eye);ray.set(from,new T.Vector3(x,y,-.12).sub(from).normalize());assert(ray.intersectObjects(room).length,`the room is open to the sky, seen from ${eye} through ${x}, ${y}`);}
+  // Placed and turned by the caller; the same seed gives the same shop.
+  const place=()=>{const s=P.shopfront({hk,seed:"a"}),p=s({...SHOP,at:[10,2,5],turn:Math.PI/2,fascia});return [p,s.finish()];},[p,a]=place(),[,b]=place(),box=new T.Box3();for(const m of a)box.expandByObject(m);
+  assert(Math.abs(box.max.x-10.2)<.02&&Math.abs(box.min.y-2)<.02&&Math.abs(box.max.z-7.5)<.01,"the front looks to +X after a quarter turn");assert.deepEqual([...p.place(p.fascia.middle)].map(v=>+v.toFixed(3)),[10.2,5,5]);assert.deepEqual([...a[2].geometry.attributes.position.array],[...b[2].geometry.attributes.position.array]);
+});

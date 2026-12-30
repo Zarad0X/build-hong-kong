@@ -31,6 +31,7 @@
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
 | `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、混凝土車路、磚鋪行人路；只有近景 | 同上 |
 | `escalator.js`、`escalator-parts.js` | `HK_PROPS.escalator({hk,rise,angle,step,flights,gap,directions,balustrade,light,…})`：扶手電梯，原點在下層梳齒正中，+X 向上；長度由升高和角度得出，不合理的數值會報錯。要同時列出 `street`；尺寸出處和估計部分寫在檔案開頭 | 遠景層只有 `HK_PROPS.escalator.plan({rise,…})`：長度、上層樓板由哪裏開始、淨空和樓板開口；模型在近景層 |
+| `shopfront.js`、`shopfront-rooms.js` | `HK_PROPS.shopfront({hk,seed}, detail)`：店面連玻璃後面的房間、貨物和燈；見下文 | 遠景層是每間店幾塊面；房間在近景層 |
 | `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
@@ -41,7 +42,7 @@
 | `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪，另有港澳線高速船 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
-新地標的扶手電梯一律用 `HK_PROPS.escalator`，不要自己畫。
+新地標的扶手電梯和店面一律用這裏的部件，不要自己畫；只有那間店才有的東西（櫃枱、花籃、海報）另外做，放進店裏。
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
 
@@ -217,6 +218,23 @@ r.finish("street");
 地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
 
 位置、數量和消防栓的顏色要有照片或地圖記錄；歪斜、深淺和污漬由種子決定，所以兩條街不會一樣。路牌、店名和停車牌上的字不在這裏，由地標自己按照片寫。
+
+### `shopfront({hk, seed}, detail)`
+
+照片上看到甚麼就填甚麼。一次收集多間店，`finish` 時合成：遠景 1 次繪製，近景 4 次。要同時列出 `street`。
+
+```js
+const shop = HK_PROPS.shopfront({ hk, seed: "x" }, detail);
+shop({ at: [0, 0, 0], turn: 0, width: 6, head: 2.8, bays: ["glass", ["door", 1.6], "glass"], sells: "clothes",
+  figures: 3, window: "figures", fascia: { height: .8, out: .3, colour: "#20201f", under: "spots" } });
+shop.finish(group);
+```
+
+- `at` 是行人路面、牆面上、開口正中；正面向 +Z，再轉 `turn`。**牆要自己留出 `width` × `head` 的洞**，店面填滿它。`shop()` 傳回的 `place(fascia.middle)` 是招牌正中，給招牌字用。
+- 必填：`width`、`head`（行人路到楣底）、`bays`（由街上看，左至右：`glass`、`door`、`open`、`wall`、`shutter`，可寫 `[種類, 米]`）、`sells`（`clothes`、`bags`、`shoes`、`cosmetics`、`medicine`、`drinks`、`books`、`phones`、`jewels`、`food`；`nothing` 是空房間）。
+- 門面：`floor`（室內高出多少，會自動做梯級；`steps:"none"` 由地標自己做）、`setback`、`sill`、`transom`、`grid`（每格玻璃再分幾塊）、`frame`、`frameWidth`（0 是無框）、`lit`（豎框有燈帶）、`base`、`reveal`、`fascia`。
+- 店內：`tones`（貨物的顏色）、`stock`（多滿）、`window`（玻璃後面：`figures`、`cases`、`blocks`、`table`、`nothing`）、`header`、`cards`（貨架頂帶和價牌的顏色）、`lamps`、`light`、`flooring`、`wall`、`back`、`depth`、`ceiling`；`stands:false` 留空中間的地面給自己做的東西。飾櫃用 `depth:.62`。
+- 看不出的才用預設：進深、天花高度、框寬、貨有多滿。數值不可能（例如梯級放不進 `setback`）會報錯。
 
 ### `cladding({hk, across, roofs, seed})`
 

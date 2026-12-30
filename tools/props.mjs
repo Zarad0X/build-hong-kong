@@ -111,6 +111,13 @@ const renderer=`
   function shoot(scene,renderer,canvas,camera){renderer.render(scene,camera);const d=canvas.toDataURL("image/png");renderer.dispose();renderer.forceContextLoss();return d;}
 `;
 
+// Four trades that have little in common, and what is odd about each front.
+const SHOPS=[{width:6,head:2.8,bays:["glass",["door",1.7],"glass"],sells:"clothes",figures:4,fascia:{height:.8,under:"spots"},lamps:"spots",light:"warm",flooring:"wood",floorColour:"#a88a66"},
+  {width:5,head:2.6,floor:.3,setback:.7,bays:["glass",["open",1.6],"glass"],sells:"medicine",header:"#d9622c",cards:"#ef8b2c",lamps:"tubes",light:"cool",frame:"#1f5fae",fascia:{height:.7,out:.25,colour:"#1f5fae"},sill:.2},
+  {width:5,head:3,bays:["glass","glass",["door",1]],sells:"bags",sill:.4,transom:2.3,frame:"#b9bab8",base:"#2b2a29",wall:"#c9a27a",lamps:"pendants",light:"warm"},
+  {width:4.5,head:2.7,frameWidth:0,bays:["glass",["door",1.6],"glass"],sells:"shoes",window:"cases",lamps:"panels",fascia:{height:.5,colour:"#e8e6e0"}}],
+  MORE=[["books","table","pendants","warm"],["jewels","cases","spots","warm"],["phones","nothing","panels","cool"],["food","nothing","pendants","warm"],["drinks","nothing","tubes","cool"],["cosmetics","blocks","spots","neutral"]].map(([sells,window,lamps,light])=>({width:4.4,head:2.7,bays:["glass",["door",1.6]],sells,window,lamps,light,fascia:{height:.5}}));
+
 const pages={
   banyanClose:`(()=>{${renderer}
     return grid((seed,detail)=>P.tree({species:"banyan",seed},detail),undefined,{elevation:.16,margin:.78,caption:(p,s)=>{const d=p.userData.prop;
@@ -196,6 +203,15 @@ const pages={
     for(const [y,x0,x1,a,b] of [[0,-8,far,p.start,p.breaks[0]+1],[p.rise,from-1,far,from-1,p.end]]){slab(x0,a,-w-5,w+5,y,stone);slab(b,x1,-w-5,w+5,y,stone);slab(a,b,-w-5,-w-.02,y,stone);slab(a,b,w+.02,w+5,y,stone);}
     const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-.4,0,w+1.3);man.castShadow=true;scene.add(man);
     fitShadow(key,new T.Box3().setFromObject(e));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Shops side by side in a plain wall, 0.8 m of it between them, with a figure of 1.7 m on the pavement.
+  shopfront:(shops,eye,look,fov=50,detail)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),set=P.shopfront({hk,seed:"gallery"},${JSON.stringify(detail)}),list=${JSON.stringify(shops)},stone=new T.MeshStandardMaterial({color:0xa89f92,roughness:.8});
+    const block=(x0,x1,y0,y1,z0,z1,m=stone)=>{const b=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);b.castShadow=b.receiveShadow=true;scene.add(b);};
+    let x=0;for(const o of list){block(x-.8,x,0,5,-.3,0);const p=set({...o,at:[x+o.width/2,0,0]});block(x,x+o.width,o.head,5,-.3,0);x+=o.width+.8;}block(x-.8,x,0,5,-.3,0);const all=set.finish(scene);window.lastProp=all.reduce((t,m)=>t+m.geometry.index.count/3,0);
+    block(-20,x+20,-.3,0,-12,14,P.street({hk}).paving(0x9b9790,[.6,.6],0));const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-.4,0,.6);man.castShadow=true;scene.add(man);
+    fitShadow(key,new T.Box3(new T.Vector3(-1,0,-1),new T.Vector3(x,5,3)));
     const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // Ground that dissolves into the map: a road round a corner, and a brick apron all round a building.
   fade:`(()=>{${renderer}
@@ -434,6 +450,8 @@ async function gallery(){
       ["escalator-side",pages.escalator({rise:5,directions:"up"},"4.5,3.2,13","5.6,2.6,0",50)],["escalator-below",pages.escalator({rise:5,directions:"up"},"9.6,1.4,5.4","6.4,2.6,0",70)],
       ["escalator-foot",pages.escalator({rise:5,flights:2,directions:["up","down"],light:"skirt",border:false,steps:"#3a3b3d",panel:"#77706a"},"-3.6,1.65,2.2","2.5,1.5,0",56)],["escalator-top",pages.escalator({rise:5,flights:2,directions:["down","up"]},"13.6,6.65,.9","9.4,4.6,.9",60)],
       ["escalator-steps",pages.escalator({rise:12,light:"handrail"},"1.9,1.75,.1","5.4,2.6,0",62)],["escalator-panel",pages.escalator({rise:5,flights:2,balustrade:"panel"},"-4.2,2.3,3.4","2.5,1.4,0",50)],["escalator-panel-top",pages.escalator({rise:5,flights:2,balustrade:"panel"},"15,6.7,3","11.2,5.4,.4",50)],
+      ["shopfront-row",pages.shopfront(SHOPS,"12,1.7,10.5","11.6,1.9,0",82)],["shopfront-near",pages.shopfront(SHOPS,"2.2,1.6,3.4","3.4,1.5,-1.4",66)],["shopfront-steps",pages.shopfront(SHOPS,"8.6,1.6,3.2","9.6,1.5,-1.4",66)],["shopfront-bags",pages.shopfront(SHOPS,"14.4,1.6,2.8","15.6,1.5,-1.4",66)],["shopfront-cases",pages.shopfront(SHOPS,"20.6,1.6,2.6","21.2,1.4,-1.4",66)],
+      ["shopfront-more",pages.shopfront(MORE,"15.6,1.7,13","15.4,1.8,0",80)],["shopfront-books",pages.shopfront(MORE,"5,1.6,3.4","4.6,1.5,-1.4",84)],["shopfront-food",pages.shopfront(MORE,"15.4,1.6,3.4","15,1.5,-1.4",84)],["shopfront-drinks",pages.shopfront(MORE,"26,1.6,3.4","25.4,1.5,-1.4",84)],["shopfront-far",pages.shopfront(SHOPS,"12,1.7,10.5","11.6,1.9,0",82,"map")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){

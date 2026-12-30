@@ -192,7 +192,41 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
     return Math.round(n);
   }
 
-  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles};
+  // ---- For parts drawn from figures read off a photograph (shopfront, railing, lettering).
+  // What a part accepts. An unknown option, a missing figure or one outside its limits stops with a sentence that says what to give.
+  function accepting(part,defaults){
+    const wrong=text=>{throw new Error(`HK_PROPS.${part}: ${text}`);},show=v=>JSON.stringify(v)??String(v);
+    return {wrong,
+      all(given={}){for(const k of Object.keys(given))if(!(k in defaults))wrong(`no option "${k}". There are: ${Object.keys(defaults).join(", ")}.`);return {...defaults,...given};},
+      number(name,v,lo,hi,unit=" metres"){if(!(Number.isFinite(v)&&v>=lo-1e-9&&v<=hi+1e-9))wrong(`${name} is ${lo} to ${+hi.toFixed(3)}${unit}, not ${show(v)}.`);return v;},
+      whole(name,v,lo,hi){if(!(Number.isInteger(v)&&v>=lo&&v<=hi))wrong(`${name} is a whole number from ${lo} to ${hi}, not ${show(v)}.`);return v;},
+      one(name,v,list){if(!list.includes(v))wrong(`${name} is ${list.map(show).join(" or ")}, not ${show(v)}.`);return v;},
+      colour(name,v){if(!/^#[0-9a-f]{6}$/i.test(v))wrong(`${name} is a colour such as "#17181a", not ${show(v)}.`);return v;},
+      point(name,v){if(!(Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)))wrong(`${name} is a point [x, y, z] in metres, not ${show(v)}.`);return v;},
+    };
+  }
+  // Faces of many pieces in one draw. A face is three or four corners in order round it, the side it looks to (one direction, or one
+  // for each corner), a linear colour (or one for each corner), uv, and four numbers for the shader. It turns itself to look that way.
+  function pile(){
+    const p=[],n=[],c=[],u=[],k=[],ix=[];let co=1,si=0,o=[0,0,0];
+    const turned=v=>[v[0]*co+v[2]*si,v[1],v[2]*co-v[0]*si];
+    return {
+      get size(){return ix.length/3;},
+      place(at=[0,0,0],turn=0){co=Math.cos(turn);si=Math.sin(turn);o=at;},
+      face(q,want,colour,uv,ink=[0,0,0,0]){
+        const first=p.length/3,own=Array.isArray(want[0]),many=Array.isArray(colour[0]),N=own?want:q.map(()=>want),d=q.length===4?3:2;
+        const a=q[2].map((v,i)=>v-q[0][i]),e=q[d].map((v,i)=>v-q[1][i]),f=[a[1]*e[2]-a[2]*e[1],a[2]*e[0]-a[0]*e[2],a[0]*e[1]-a[1]*e[0]];
+        const s=N.reduce((t,v)=>t+f[0]*v[0]+f[1]*v[1]+f[2]*v[2],0);
+        q.forEach((v,i)=>{const w=turned(v);p.push(w[0]+o[0],w[1]+o[1],w[2]+o[2]);n.push(...turned(N[i]));c.push(...(many?colour[i]:colour));u.push(...(uv?.[i]??[0,0]));k.push(...ink);});
+        const order=q.length===4?[0,1,2,0,2,3]:[0,1,2];for(let i=0;i<order.length;i+=3)ix.push(first+order[i],first+order[s>0?i+1:i+2],first+order[s>0?i+2:i+1]);
+      },
+      geometry({normals=true}={}){
+        const g=new T.BufferGeometry(),put=(name,list,size)=>g.setAttribute(name,new T.Float32BufferAttribute(list,size));
+        put("position",p,3);if(normals)put("normal",n,3);put("color",c,3);put("uv",u,2);put("ink",k,4);g.setIndex(ix);return g;
+      },
+    };
+  }
+  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles,accepting,pile};
 })();
 window.HK_PROPS.triangles=window.HK_PROPS.lib.triangles;
 window.HK_PROPS.rng=window.HK_PROPS.lib.rng;

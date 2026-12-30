@@ -1,0 +1,90 @@
+// Shopfronts: HK_PROPS.shopfront({hk, seed}, detail) gives a function that takes one shop at a time, in figures read off
+// a photograph, and draws all of them together:
+//   const shop = HK_PROPS.shopfront({ hk, seed: "x" }, detail);
+//   shop({ at: [0, 0, 0], turn: 0, width: 6, head: 2.7, bays: ["glass", "door", "glass"], sells: "clothes" });
+//   shop.finish(group);
+// `at` is on the pavement, in the plane of the wall, in the middle of the opening; before `turn` the shop looks to +Z, and +X
+// is to the right for somebody in the street. The wall must be open over width and head: the shop fills the hole.
+// This file works out where everything lies (shopfront.plan) and draws the map model, a few faces for a shop;
+// shopfront-rooms.js draws the near one, with a room behind the glass. See docs/props.md.
+window.HK_PROPS = window.HK_PROPS || {};
+window.HK_PROPS.shopfront = window.HK_PROPS.shopfront || (() => {
+  const { accepting, pile, rgb } = window.HK_PROPS.lib;
+  // Estimated where a photograph rarely tells: depth of the room, height of its ceiling, width of the frame, how full the shelves are.
+  const OPTIONS = { at: [0, 0, 0], turn: 0, width: null, head: null, bays: null, floor: 0, steps: "front", setback: .12, sill: 0, transom: null, grid: [1, 1],
+    frame: "#1c1d1f", frameWidth: .06, base: "#3a3b3d", reveal: "#8d8a84", fascia: null, depth: 4, ceiling: null,
+    wall: "#e6e0d4", back: null, flooring: "tile", floorColour: "#b9b2a6", ceilingColour: "#e9e6df", lamps: "spots", light: "neutral",
+    sells: null, tones: null, stock: .9, window: null, figures: 0, header: null, cards: null, lit: false, stands: true };
+  const FASCIA = { height: null, out: .1, colour: "#1c1d1f", under: "none" };
+  const BAYS = ["glass", "door", "open", "wall", "shutter"], SELLS = ["clothes", "bags", "shoes", "cosmetics", "medicine", "drinks", "books", "phones", "jewels", "food", "nothing"];
+  // What stands right behind the glass when the photograph does not say.
+  const WINDOW = { clothes: "nothing", bags: "blocks", shoes: "blocks", books: "table", jewels: "cases", phones: "nothing", cosmetics: "nothing", medicine: "nothing", drinks: "nothing", food: "nothing", nothing: "nothing" };
+  const { all, number, whole, one, colour, point, wrong } = accepting("shopfront", OPTIONS), fasciaOf = accepting("shopfront", FASCIA);
+
+  function plan(given) {
+    const o = all(given), w = o.width;
+    point("at", o.at); if (!Number.isFinite(o.turn)) wrong("turn is an angle in radians.");
+    number("width", w, .8, 30); number("head", o.head, 1.9, 7); number("floor", o.floor, 0, 1.5); number("setback", o.setback, .05, 4);
+    const clear = o.head - o.floor; if (clear < 1.9) wrong(`from the floor to the head there are ${clear.toFixed(2)} metres; nobody gets in under 1.9.`);
+    number("sill", o.sill, 0, clear - .5); number("depth", o.depth, .5, 20); number("frameWidth", o.frameWidth, 0, .3); number("stock", o.stock, 0, 1, "");
+    if (o.transom !== null) number("transom, above the pavement,", o.transom, o.floor + 1.9, o.head - .2);
+    if (!(Array.isArray(o.grid) && o.grid.length === 2)) wrong("grid is [panes across, panes up] in one bay of glass."); whole("grid, across,", o.grid[0], 1, 12); whole("grid, up,", o.grid[1], 1, 8);
+    for (const k of ["frame", "base", "reveal", "wall", "floorColour", "ceilingColour"]) colour(k, o[k]);
+    for (const k of ["back", "header", "cards"]) if (o[k] !== null) colour(k, o[k]);
+    if (typeof o.stands !== "boolean") wrong("stands is false where the caller furnishes the middle of the floor, else true.");
+    if (typeof o.lit !== "boolean") wrong("lit is true where strips of light run up the uprights, else false.");
+    one("flooring", o.flooring, ["tile", "wood", "plain"]); one("lamps", o.lamps, ["spots", "tubes", "panels", "pendants", "off"]); one("light", o.light, ["warm", "neutral", "cool"]);
+    if (o.sells === null) wrong(`say what it sells: ${SELLS.join(", ")}. "nothing" is a bare room, such as an office or a lobby.`); one("sells", o.sells, SELLS);
+    if (o.tones !== null && !(Array.isArray(o.tones) && o.tones.length > 1)) wrong("tones is a list of at least two colours of the goods."); (o.tones ?? []).forEach((c, i) => colour(`tones[${i}]`, c));
+    const window_ = o.window ?? (o.sells === "clothes" && o.figures ? "figures" : WINDOW[o.sells]); one("window", window_, ["figures", "cases", "blocks", "table", "nothing"]); whole("figures", o.figures, 0, 12);
+    if ((window_ === "figures") !== o.figures > 0) wrong(`figures is the number of dummies in the window, with window: "figures" and only then.`);
+    const ceiling = o.ceiling ?? o.head; number("ceiling, above the pavement,", ceiling, o.head, o.head + 3);
+
+    // Steps rise within the setback, so the front stands behind them.
+    // Where they lead to one bay only, or run out on the pavement, they are the caller's own: steps: "none".
+    one("steps", o.steps, ["front", "none"]); const steps = o.floor > .05 && o.steps === "front" ? Math.max(1, Math.round(o.floor / .16)) : 0, going = steps ? o.setback / steps : 0;
+    if (steps && going < .24) wrong(`${steps} step${steps > 1 ? "s" : ""} up to ${o.floor} m need a setback of at least ${(steps * .24).toFixed(2)} metres.`);
+
+    if (!Array.isArray(o.bays) || !o.bays.length) wrong(`bays, from left to right as seen from the street, is a list of ${BAYS.join(", ")}, or [kind, metres] where the widths differ.`);
+    const list = o.bays.map(b => Array.isArray(b) ? b : [b, null]); let fixed = 0, free = 0;
+    for (const [kind, wide] of list) { one("a bay", kind, BAYS); if (wide === null) free++; else fixed += number(`a bay of ${kind}`, wide, .1, w); }
+    if (free ? fixed > w - free * .3 : Math.abs(fixed - w) > .02) wrong(`the bays given take ${fixed.toFixed(2)} of ${w} metres${free ? `, which leaves too little for the other ${free}` : ""}.`);
+    if (window_ === "cases" && o.depth < .62) wrong(`cases behind the glass need a depth of 0.62, not ${o.depth}.`);
+    let x = -w / 2; const bays = list.map(([kind, wide]) => { const x0 = x; x += wide ?? (w - fixed) / free; return { kind, x0, x1: x }; });
+    for (const b of bays) if (b.kind === "door") number("a door bay", b.x1 - b.x0, .7, 4);
+    if (bays.every(b => b.kind === "wall")) wrong("a front of nothing but wall is a wall.");
+
+    let fascia = null;
+    if (o.fascia !== null) { fascia = fasciaOf.all(o.fascia); fasciaOf.number("fascia.height", fascia.height, .1, 4); fasciaOf.number("fascia.out", fascia.out, .02, 2); fasciaOf.colour("fascia.colour", fascia.colour); fasciaOf.one("fascia.under", fascia.under, ["none", "spots", "strip"]);
+      Object.assign(fascia, { y0: o.head, y1: o.head + fascia.height, middle: [0, o.head + fascia.height / 2, fascia.out] }); }
+    return { ...o, bays, window: window_, ceiling, steps, going, fascia, front: -o.setback, end: -o.setback - o.depth, sillTop: o.floor + o.sill, closed: bays.every(b => b.kind === "wall" || b.kind === "shutter"),
+      // From the shop's own axes to those of whoever placed it, for lettering on the fascia and the like.
+      place: ([a, y, z]) => { const c = Math.cos(o.turn), s = Math.sin(o.turn); return [o.at[0] + a * c + z * s, o.at[1] + y, o.at[2] + z * c - a * s]; } };
+  }
+
+  // The map model: the fascia, the frame's two heaviest lines, and panes in the colour a lit room has from afar.
+  function far(plans) {
+    const b = pile(), mix = (a, c, t) => a.map((v, i) => v + (c[i] - v) * t);
+    for (const p of plans) {
+      b.place(p.at, p.turn); const w = p.width / 2, z = p.front, room = mix(rgb(p.wall).map(v => v * (p.lamps === "off" ? .08 : .5)), rgb("#7d8a8c"), .35), base = rgb(p.base), frame = rgb(p.frame);
+      const quad = (x0, x1, y0, y1, d, c) => b.face([[x0, y0, d], [x1, y0, d], [x1, y1, d], [x0, y1, d]], [0, 0, 1], c);
+      for (const { kind, x0, x1 } of p.bays) {
+        if (kind === "wall" || kind === "shutter") quad(x0, x1, 0, p.head, z, kind === "wall" ? base : rgb("#8f908e"));
+        else { const s = kind === "glass" ? p.sillTop : p.floor; if (s > .02) quad(x0, x1, 0, s, z, base); quad(x0, x1, s, p.head, z, kind === "open" ? mix(room, [0, 0, 0], .25) : room); if (x0 > -w + .01) quad(x0 - .04, x0 + .04, s, p.head, z + .03, frame); }
+      }
+      if (p.setback > .2) { const c = rgb(p.reveal), e = w - .01; for (const s of [-1, 1]) b.face([[s * e, 0, z], [s * e, 0, 0], [s * e, p.head, 0], [s * e, p.head, z]], [-s, 0, 0], c); b.face([[-w, p.head - .01, z], [w, p.head - .01, z], [w, p.head - .01, 0], [-w, p.head - .01, 0]], [0, -1, 0], c); if (p.floor > .05) { b.face([[-w, 0, 0], [w, 0, 0], [w, p.floor, z], [-w, p.floor, z]], [0, 1, 1], rgb(p.floorColour)); } }
+      if (p.fascia) { const { y0, y1, out, colour } = p.fascia, c = rgb(colour); quad(-w, w, y0, y1, out, c); b.face([[-w, y0, 0], [w, y0, 0], [w, y0, out], [-w, y0, out]], [0, -1, 0], c); b.face([[-w, y1, 0], [w, y1, 0], [w, y1, out], [-w, y1, out]], [0, 1, 0], c);
+        for (const s of [-1, 1]) b.face([[s * w, y0, 0], [s * w, y0, out], [s * w, y1, out], [s * w, y1, 0]], [s, 0, 0], c); }
+    }
+    const T = window.THREE, mesh = new T.Mesh(b.geometry(), new T.MeshStandardMaterial({ vertexColors: true, roughness: .5 })); mesh.name = "shopfronts"; return [mesh];
+  }
+
+  function shopfront({ hk, seed = 1, ...rest } = {}, detail) {
+    for (const k of Object.keys(rest)) wrong(`"${k}" belongs to a shop, not to the set: HK_PROPS.shopfront({ hk, seed }, detail) returns the function that takes it.`);
+    const plans = [], draw = detail === "map" ? far : list => { if (!shopfront.near) wrong("the near model needs the close tier: shopfront-rooms.js is not loaded."); if (!hk) wrong("give `hk`, the landmark's own makeHKFinishes(...)."); return shopfront.near(list, hk, seed); };
+    const shop = options => { const p = plan(options); plans.push(p); return p; };
+    shop.finish = group => { if (!plans.length) wrong("no shop was given before finish()."); const meshes = draw(plans.splice(0)); if (group) group.add(...meshes); return meshes; };
+    return shop;
+  }
+  return Object.assign(shopfront, { plan, SELLS, BAYS });
+})();

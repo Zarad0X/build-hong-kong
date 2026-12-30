@@ -220,11 +220,18 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
         q.forEach((v,i)=>{const w=turned(v);p.push(w[0]+o[0],w[1]+o[1],w[2]+o[2]);n.push(...turned(N[i]));c.push(...(many?colour[i]:colour));u.push(...(uv?.[i]??[0,0]));k.push(...ink);});
         const order=q.length===4?[0,1,2,0,2,3]:[0,1,2];for(let i=0;i<order.length;i+=3)ix.push(first+order[i],first+order[s>0?i+1:i+2],first+order[s>0?i+2:i+1]);
       },
-      geometry({normals=true}={}){
+      geometry({normals=true,plain=false,colours=!plain}={}){
         const g=new T.BufferGeometry(),put=(name,list,size)=>g.setAttribute(name,new T.Float32BufferAttribute(list,size));
-        put("position",p,3);if(normals)put("normal",n,3);put("color",c,3);put("uv",u,2);put("ink",k,4);g.setIndex(ix);return g;
+        put("position",p,3);if(normals)put("normal",n,3);if(colours)put("color",c,3);put("uv",u,2);if(!plain)put("ink",k,4);g.setIndex(ix);return g;
       },
     };
+  }
+  // One pile for each of a part's own materials, by name, and one for each material that a caller hands in.
+  function piles(made){
+    const all=new Map(Object.keys(made).map(k=>[k,pile()])),own=[];let spot=[];
+    const of=f=>{const k=f?.isMaterial?f:String(f);if(!all.has(k)){const b=pile();b.place(...spot);all.set(k,b);own.push(k);}return all.get(k);};
+    return {of,place(...where){spot=where;for(const b of all.values())b.place(...where);},
+      meshes:name=>[...all].filter(([,b])=>b.size).map(([k,b])=>{const theirs=own.includes(k),m=new T.Mesh(theirs?b.geometry({plain:true,colours:k.vertexColors}):b.geometry(),theirs?k:made[k]);m.name=name+"_"+(theirs?"own":k);m.castShadow=m.receiveShadow=true;return m;})};
   }
   // The four numbers of a face of pile() travel to the shader as vInk; a draw that carries them is left alone by map batching.
   function inked(m){
@@ -242,7 +249,7 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
     outgoingLight=hsStreet(hkPos,reflect(ray,n))*hkStrength;diffuseColor.a=min(.92,a);}`,s.uniforms(),s.STREET);sheets.set(hk,inked(m));}
     return sheets.get(hk);
   }
-  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles,accepting,pile,inked,sheet};
+  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles,accepting,pile,piles,inked,sheet};
 })();
 window.HK_PROPS.triangles=window.HK_PROPS.lib.triangles;
 window.HK_PROPS.rng=window.HK_PROPS.lib.rng;

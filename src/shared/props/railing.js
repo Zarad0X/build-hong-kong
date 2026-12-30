@@ -9,9 +9,10 @@
 window.HK_PROPS = window.HK_PROPS || {};
 window.HK_PROPS.railing = window.HK_PROPS.railing || (() => {
   const { accepting, pile, rgb } = window.HK_PROPS.lib;
-  // Estimated where a photograph rarely tells: section of the rails and bars, thickness of the panels, gap under them.
-  const OPTIONS = { path: null, height: null, infill: null, posts: null, risers: 0, closed: false, colour: "#2a2b2d", finish: "paint",
-    post: .045, postShape: "square", top: .05, topShape: "round", topColour: null, rails: null, rail: .03, bars: .12, bar: .014, gap: .1, cells: .05, panel: null, pane: 1.2,
+  // Estimated where a photograph rarely tells: section of the rails and bars, thickness of the panels. What holds a run and the gap under
+  // its panels differ from place to place and show at once, so they have to be given. `finish` is "paint", "steel" or the landmark's own material.
+  const OPTIONS = { path: null, height: null, infill: null, posts: null, risers: 0, closed: false, colour: "#2a2b2d", finish: "paint", fixings: null,
+    post: .045, postShape: "square", top: .05, topShape: "round", topColour: null, topFinish: null, rails: null, rail: .03, bars: .12, bar: .014, gap: null, cells: .05, panel: null, pane: 1.2,
     ends: "post", handrail: null, handrailSide: 1 };
   const INFILL = ["none", "bars", "glass", "mesh", "solid"], TURN = Math.PI / 180;
   const { all, number, whole, one, colour, point, wrong } = accepting("railing", OPTIONS);
@@ -22,9 +23,12 @@ window.HK_PROPS.railing = window.HK_PROPS.railing || (() => {
     if (!(Array.isArray(o.path) && o.path.length > 1)) wrong("path is the line it stands on, [[x, y, z], …], two points or more.");
     o.path.forEach((q, i) => point(`path[${i}]`, q));
     if (o.height === null) wrong("give the height from the floor to the top of the rail."); number("height", o.height, .3, 3);
-    if (o.infill === null) wrong(`say what fills it: ${INFILL.join(", ")}.`); one("infill", o.infill, INFILL); one("finish", o.finish, ["paint", "steel"]);
+    if (o.infill === null) wrong(`say what fills it: ${INFILL.join(", ")}.`); one("infill", o.infill, INFILL); for (const k of ["finish", "topFinish"]) if (!o[k]?.isMaterial && !(k === "topFinish" && o[k] === null)) one(k, o[k], ["paint", "steel"]);
     if (o.posts === null) wrong("posts is the distance between them in metres, or 0 for sheets of glass that stand in a channel."); if (o.posts !== 0) number("posts", o.posts, .3, 4);
     if (o.posts === 0 && !["glass", "solid"].includes(o.infill)) wrong(`only glass or solid panels stand without posts, not "${o.infill}".`);
+    if (o.posts && o.fixings === null) wrong('fixings is what shows where the posts meet the floor and the panels: "none", "plates", "clamps", or ["plates", "clamps"].');
+    const fixings = o.fixings === null ? [] : [o.fixings].flat(); fixings.forEach(f => one("fixings", f, ["none", "plates", "clamps"])); if (fixings.length && !o.posts) wrong("fixings belong to posts."); if (fixings.includes("clamps") && !["glass", "mesh", "solid"].includes(o.infill)) wrong("clamps hold panels: glass, mesh or solid.");
+    if (o.gap === null) { if (o.posts && ["glass", "mesh", "solid"].includes(o.infill)) wrong("gap is the opening between the floor and the panels, 0 where they reach it."); o.gap = .1; }
     one("postShape", o.postShape, ["square", "round", "flat"]); one("topShape", o.topShape, ["round", "square", "flat", "none"]); one("handrailSide", o.handrailSide, [1, -1]);
     if (o.topShape === "none" && o.infill !== "glass" && o.infill !== "solid") wrong("only glass or a solid panel does without a top rail.");
     number("post", o.post, .012, .5); number("top", o.top, .015, .4); number("rail", o.rail, .008, .15); number("bar", o.bar, .004, .08); number("pane", o.pane, .4, 4); number("cells", o.cells, .01, .3);
@@ -60,7 +64,7 @@ window.HK_PROPS.railing = window.HK_PROPS.railing || (() => {
         stands.push({ ...where(first && !o.closed ? inset : last ? total - inset : t), corner: !first && !last }); });
       for (const q of stands) if (q.leg.n && !q.corner) { const g = q.leg, tread = g.l / g.n, k = Math.floor((q.t - g.s) / tread + 1e-6), t = g.s + (Math.min(g.n - 1, k) + .5) * tread; if (q.t > inset + 1e-6 && q.t < total - inset - 1e-6) Object.assign(q, where(t, g)); }
       stands.sort((a, b) => a.t - b.t); for (let i = stands.length - 1; i > 0; i--) if (stands[i].t - stands[i - 1].t < o.post * 1.5) stands.splice(stands[i].corner ? i - 1 : i, 1); }
-    return { ...o, path, legs, total, ends, rails, topH, under, stands, inset, where };
+    return { ...o, path, legs, total, ends, fixings, rails, topH, under, stands, inset, where };
   }
 
   // The map model: the top rail, posts as two crossed strips, one line for the rails, and a sheet for panels; glass is its edges.

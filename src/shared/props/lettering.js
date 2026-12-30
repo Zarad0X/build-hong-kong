@@ -11,7 +11,7 @@ window.HK_PROPS.lettering = window.HK_PROPS.lettering || (() => {
   const { accepting, pile } = window.HK_PROPS.lib;
   // Estimated where a photograph rarely tells: depth, distance from the wall, colour of the sides.
   const OPTIONS = { text: null, font: null, weight: 700, italic: false, spacing: 0, vertical: false, at: [0, 0, 0], turn: 0, height: null, width: null,
-    depth: .05, off: 0, colour: null, side: null, finish: "paint", light: "none", lightColour: "#fff3dc", board: null };
+    depth: .05, off: 0, colour: null, side: null, finish: "paint", sideFinish: null, shade: null, light: "none", lightColour: "#fff3dc", board: null };
   const BOARD = { width: null, height: null, depth: .1, colour: null, lit: false, both: false };
   const { all, number, one, colour, point, wrong } = accepting("lettering", OPTIONS), boardOf = accepting("lettering", BOARD);
 
@@ -33,14 +33,14 @@ window.HK_PROPS.lettering = window.HK_PROPS.lettering || (() => {
   function plan(given) {
     const o = all(given); if (typeof o.text !== "string" || !o.text.trim()) wrong("text is what the photograph shows, letter for letter."); if (typeof o.font !== "string" || !o.font.trim()) wrong('font is the typeface nearest to the photograph, such as "Georgia,serif".');
     if (o.height === null) wrong("height is that of the ink, from the lowest edge of the letters to the highest."); number("height", o.height, .015, 20); number("weight", o.weight, 100, 900, ""); number("spacing", o.spacing, -.2, 3, " of the size of the letters"); number("turn", o.turn, -10, 10, ""); point("at", o.at);
-    number("depth", o.depth, 0, 1.5); number("off", o.off, 0, .6); if (o.colour === null) wrong("colour is that of the face of the letters."); for (const k of ["colour", "lightColour", "side"]) if (o[k] !== null) colour(k, o[k]); one("finish", o.finish, ["paint", "steel"]); one("light", o.light, ["none", "face", "halo", "both"]);
+    number("depth", o.depth, 0, 1.5); number("off", o.off, 0, .6); if (o.colour === null) wrong("colour is that of the face of the letters."); for (const k of ["colour", "lightColour", "side"]) if (o[k] !== null) colour(k, o[k]); for (const k of ["finish", "sideFinish"]) if (!o[k]?.isMaterial && !(k === "sideFinish" && o[k] === null)) one(k, o[k], ["paint", "steel"]); one("light", o.light, ["none", "face", "halo", "both"]);
     if (o.off && !o.depth) wrong("only letters with a depth stand off from the wall."); if (["halo", "both"].includes(o.light) && !(o.depth + o.off >= .02)) wrong("light behind the letters needs depth and off of 0.02 or more together.");
-    if (typeof o.vertical !== "boolean" || typeof o.italic !== "boolean") wrong("vertical and italic are true or false.");
+    if (o.shade !== null) number("shade", o.shade, 0, 1, ""); if (typeof o.vertical !== "boolean" || typeof o.italic !== "boolean") wrong("vertical and italic are true or false.");
     const lay = layout(o), own = o.height * lay.aspect, width = o.width === null ? own : number("width", o.width, .01, 100), stretch = width / own;
     if (draws() && (stretch < .55 || stretch > 1.8)) wrong(`${JSON.stringify(o.text)} is ${own.toFixed(2)} metres wide in this typeface at that height, not ${width}: another typeface, weight or spacing was photographed.`);
     let board = null; if (o.board !== null) { board = boardOf.all(o.board); boardOf.number("board.width", board.width, width, 60); boardOf.number("board.height", board.height, o.height, 40); boardOf.number("board.depth", board.depth, .005, 3); boardOf.colour("board.colour", board.colour); }
     const face = (board?.depth ?? 0) + (o.depth ? o.off + o.depth : .004);
-    return { ...o, lay, width, board, base: board?.depth ?? 0, face, sideColour: o.side ?? o.colour };
+    return { ...o, lay, width, board, base: board?.depth ?? 0, face, sideColour: o.side ?? o.colour, bright: o.light === "face" || o.light === "both", shade: o.light === "none" && o.depth + o.off >= .015 ? o.shade ?? .6 : 0 };
   }
 
   // The ink in pixels, `high` of them from top to bottom, with a margin of m all round.

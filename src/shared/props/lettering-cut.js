@@ -2,7 +2,7 @@
 // depth, so that the edges stay sharp however near one stands. lettering.js lays the text out; see docs/props.md.
 // Whatever the lines, they take at most four draws: paint, bare steel, lit faces, and the shade or glow on the surface behind.
 (() => {
-  const { pile, rgb, scale3, inked } = window.HK_PROPS.lib, kits = new WeakMap(), PI = Math.PI;
+  const { pile, piles, rgb, scale3, inked } = window.HK_PROPS.lib, kits = new WeakMap(), PI = Math.PI;
   const PAINT = `{float n=hsValue(hkPos.xy*3.1+hkPos.z*2.3);outgoingLight*=.95+.09*n;outgoingLight*=1.-.10*smoothstep(.55,.95,hsValue(vec2((hkPos.x+hkPos.z)*14.,hkPos.y*1.7)));}`;
 
   function kit(hk) {
@@ -43,35 +43,35 @@
     const T = window.THREE, L = cover(p, Math.min(200, Math.max(90, Math.round(p.height * 260)))), k = p.height / L.H, kx = p.width / L.W, out = q => [(q[0] - L.m + .5) * kx - p.width / 2, p.height / 2 - (q[1] - L.m + .5) * k];
     const loops = trace(L.a, L.w, L.h).map(l => thin(l, .28)).filter(l => l.length > 2).map(l => l.map(out)), outer = loops.filter(l => area(l) > 0).map(l => ({ l, holes: [], size: area(l) })).filter(o => o.size > p.height * p.height * 2e-5).sort((a, b) => a.size - b.size);
     for (const h of loops) if (area(h) < 0) outer.find(o => within(h[0], o.l))?.holes.push(h);
-    const M = p.finish === "steel" ? B.steel : B.paint, c = rgb(p.colour), side = rgb(p.sideColour), lit = p.light === "face" || p.light === "both", F = lit ? B.lit : M, z0 = p.depth ? p.off : 0, z1 = p.depth ? p.off + p.depth : .004, glow = lit ? scale3(c, 1.12) : c;
-    const draw = (place, base) => { B.paint.place(...place); B.steel.place(...place); B.lit.place(...place); const at = (q, z) => [q[0], q[1], base + z];
+    const S_ = p.bright && !p.sideFinish && p.side === null ? "lit" : p.sideFinish ?? (p.finish?.isMaterial && p.side !== null ? "paint" : p.finish), M = B.of(S_), c = rgb(p.colour), lit = p.bright, side = S_ === "lit" ? scale3(c, .78) : rgb(p.sideColour), F = lit && !p.finish?.isMaterial ? B.of("lit") : B.of(p.finish), over = q => [(q[0] / p.width) + .5, q[1] / p.height + .5], z0 = p.depth ? p.off : 0, z1 = p.depth ? p.off + p.depth : .004, glow = lit ? scale3(c, 1.12) : c;
+    const draw = (place, base) => { B.place(...place); const at = (q, z) => [q[0], q[1], base + z];
       for (const o of outer) { const V = q => new T.Vector2(q[0], q[1]), all = [o.l, ...o.holes].flat(); let best = null, wide = 0;
-        for (const t of T.ShapeUtils.triangulateShape(o.l.map(V), o.holes.map(h => h.map(V)))) { const q = t.map(i => all[i]); F.face(q.map(v => at(v, z1)), [0, 0, 1], glow, q.map(v => [v[0], v[1]]), [0, 0, 0, 0]);
+        for (const t of T.ShapeUtils.triangulateShape(o.l.map(V), o.holes.map(h => h.map(V)))) { const q = t.map(i => all[i]); F.face(q.map(v => at(v, z1)), [0, 0, 1], glow, q.map(over), [0, 0, 0, 0]);
           const s = Math.abs(area(q)) / Math.max(...q.map((v, i) => Math.hypot(v[0] - q[(i + 1) % 3][0], v[1] - q[(i + 1) % 3][1]))); if (s > wide) { wide = s; best = q; } }
         if (p.depth) for (const l of [o.l, ...o.holes]) { const n = l.length, N = l.map((a, i) => { const b = l[(i + 1) % n], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / d, -(b[0] - a[0]) / d, 0]; }), soft = (i, j) => { const a = N[i], b = N[j]; if (a[0] * b[0] + a[1] * b[1] < .82) return a; const v = [a[0] + b[0], a[1] + b[1], 0], d = Math.hypot(v[0], v[1]); return [v[0] / d, v[1] / d, 0]; };
           l.forEach((a, i) => { const j = (i + 1) % n, b = l[j], u = soft(i, (i + n - 1) % n), v = soft(i, j); M.face([at(a, z0), at(b, z0), at(b, z1), at(a, z1)], [u, v, v, u], side, [[0, 0], [1, 0], [1, 1], [0, 1]], [0, 0, 0, 0]); }); }
         // What holds a letter off the wall: a pin behind the broadest part of each piece.
         if (z0 > .001 && best) { const mid = [0, 1].map(i => (best[0][i] + best[1][i] + best[2][i]) / 3), r = Math.min(.012, Math.max(.0015, wide * .5)); for (let i = 0; i < 6; i++) { const e = i / 6 * 2 * PI, f = (i + 1) / 6 * 2 * PI, v = (t, z) => [mid[0] + r * Math.cos(t), mid[1] + r * Math.sin(t), base + z], n = t => [Math.cos(t), Math.sin(t), 0]; M.face([v(e, 0), v(f, 0), v(f, z1 - .003), v(e, z1 - .003)], [n(e), n(f), n(f), n(e)], scale3(side, .6)); } } } };
-    if (p.board) { const { width: w, height: h, depth: d, colour, lit: on, both } = p.board, C = rgb(colour), front = (z, n) => (on ? B.lit : B.paint).face([[-w / 2, -h / 2, z], [w / 2, -h / 2, z], [w / 2, h / 2, z], [-w / 2, h / 2, z]], n, C); for (const b of [B.paint, B.lit]) b.place(p.at, p.turn); front(d, [0, 0, 1]); if (both) front(0, [0, 0, -1]);
-      const S = on ? scale3(C, .55) : C; for (const s of [-1, 1]) { B.paint.face([[s * w / 2, -h / 2, 0], [s * w / 2, -h / 2, d], [s * w / 2, h / 2, d], [s * w / 2, h / 2, 0]], [s, 0, 0], S); B.paint.face([[-w / 2, s * h / 2, 0], [w / 2, s * h / 2, 0], [w / 2, s * h / 2, d], [-w / 2, s * h / 2, d]], [0, s, 0], S); } }
+    if (p.board) { const { width: w, height: h, depth: d, colour, lit: on, both } = p.board, C = rgb(colour), front = (z, n) => (on ? B.of("lit") : B.of("paint")).face([[-w / 2, -h / 2, z], [w / 2, -h / 2, z], [w / 2, h / 2, z], [-w / 2, h / 2, z]], n, C); B.place(p.at, p.turn); front(d, [0, 0, 1]); if (both) front(0, [0, 0, -1]);
+      const S = on ? scale3(C, .55) : C; for (const s of [-1, 1]) { B.of("paint").face([[s * w / 2, -h / 2, 0], [s * w / 2, -h / 2, d], [s * w / 2, h / 2, d], [s * w / 2, h / 2, 0]], [s, 0, 0], S); B.of("paint").face([[-w / 2, s * h / 2, 0], [w / 2, s * h / 2, 0], [w / 2, s * h / 2, d], [-w / 2, s * h / 2, d]], [0, s, 0], S); } }
     draw([p.at, p.turn], p.base); if (p.board?.both) { const s = Math.sin(p.turn), e = Math.cos(p.turn), d = p.board.depth; draw([[p.at[0] + s * d, p.at[1], p.at[2] + e * d], p.turn + PI], d); }
   }
 
   // On the surface behind: the letters' light, or the shade they throw on it, soft and read from one picture for all lines.
   function behind(plans) {
-    const list = plans.filter(p => p.depth && (p.light === "halo" || p.light === "both" || p.depth + p.off >= .015)); if (!list.length) return null;
+    const list = plans.filter(p => p.depth && (p.light === "halo" || p.light === "both" || p.shade > 0)); if (!list.length) return null;
     const T = window.THREE, L = window.HK_PROPS.lettering, b = pile(), WIDE = 1024; let X = 0, y = 0, row = 0; const cells = list.map(p => { const high = Math.min(90, (WIDE - 90) * p.height / p.width), pad = 26, W = Math.ceil(high * p.width / p.height) + 2 * pad, H = Math.ceil(high) + 2 * pad; if (X + W > WIDE) { y += row; X = row = 0; } const cell = { p, high, pad, W, H, x: X, y }; X += W; row = Math.max(row, H); return cell; });
     const high = 2 ** Math.ceil(Math.log2(Math.max(4, y + row))), [c, x] = L.canvas(WIDE, high);
     for (const { p, high: h, pad, W, H, x: u, y: v } of cells) { const lit = p.light === "halo" || p.light === "both", m = p.height / h, blur = Math.min(pad * .8, Math.max(2, (lit ? .05 + 1.6 * p.off : .010 + .30 * (p.depth + p.off)) / m)), drop = lit ? 0 : Math.min(pad * .3, .35 * (p.depth + p.off) / m), inkW = h * p.width / p.height;
-      x.save(); x.beginPath(); x.rect(u, v, W, H); x.clip(); x.filter = `blur(${(blur / 2).toFixed(1)}px)`; const tone = lit ? p.lightColour : "#0b0a09"; for (let i = 0; i < (lit ? 2 : 1); i++) L.ink(p, h, 0, tone, [c, x, [u + (W - inkW) / 2, v + (H - h) / 2 + drop]]); x.restore();
+      x.save(); x.beginPath(); x.rect(u, v, W, H); x.clip(); x.filter = `blur(${(blur / 2).toFixed(1)}px)`; const tone = lit ? p.lightColour : "#0b0a09"; x.globalAlpha = lit ? .38 : p.shade; for (let i = 0; i < (lit ? 2 : 1); i++) L.ink(p, h, 0, tone, [c, x, [u + (W - inkW) / 2, v + (H - h) / 2 + drop]]); x.restore();
       b.place(p.at, p.turn); const w = W * m / 2, t = H * m / 2, z = p.base + .003, [bw, bh] = p.board ? [Math.min(w, p.board.width / 2), Math.min(t, p.board.height / 2)] : [w, t], uv = (a, d) => [(u + W / 2 + a / m) / WIDE, 1 - (v + H / 2 - d / m) / high];
-      b.face([[-bw, -bh, z], [bw, -bh, z], [bw, bh, z], [-bw, bh, z]], [0, 0, 1], lit ? [1, 1, 1] : [.6, .6, .6], [uv(-bw, -bh), uv(bw, -bh), uv(bw, bh), uv(-bw, bh)]); }
-    const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(b.geometry(), new T.MeshBasicMaterial({ map, vertexColors: true, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.material.userData.mergeable = false; m.name = "lettering_shade"; m.renderOrder = 1; return m;
+      b.face([[-bw, -bh, z], [bw, -bh, z], [bw, bh, z], [-bw, bh, z]], [0, 0, 1], [1, 1, 1], [uv(-bw, -bh), uv(bw, -bh), uv(bw, bh), uv(-bw, bh)]); }
+    const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(b.geometry(), new T.MeshBasicMaterial({ map, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.material.userData.mergeable = false; m.name = "lettering_shade"; m.renderOrder = 1; return m;
   }
 
   window.HK_PROPS.lettering.trace = trace;
   window.HK_PROPS.lettering.near = (plans, hk) => {
-    const T = window.THREE, M = kit(hk), B = { paint: pile(), steel: pile(), lit: pile() }; for (const p of plans) build(p, B);
-    const out = Object.entries(B).filter(([, b]) => b.size).map(([k, b]) => { const m = new T.Mesh(b.geometry(), M[k]); m.name = "lettering_" + k; m.castShadow = true; m.receiveShadow = k !== "lit"; return m; }), shade = behind(plans); if (shade) out.push(shade); return out;
+    const B = piles(kit(hk)); for (const p of plans) build(p, B);
+    const out = B.meshes("lettering"), shade = behind(plans); for (const m of out) if (m.name === "lettering_lit") m.castShadow = m.receiveShadow = false; if (shade) out.push(shade); return out;
   };
 })();

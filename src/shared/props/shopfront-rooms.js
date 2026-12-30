@@ -1,5 +1,5 @@
 // The near model of HK_PROPS.shopfront: reveal, steps, frames, doors and fascia, and behind the glass a room with floor, walls,
-// ceiling, lamps and goods. All shops of one set are four draws: painted parts, metal, rooms, glass. Needs core.js, shopfront.js
+// ceiling, lamps and goods. All shops of one set are four draws: painted parts, metal, rooms, glass; a fifth where callers drew faces of their own. Needs core.js, shopfront.js
 // and street.js. Goods and their arrangement are our own; first made from photographs of Tsim Sha Tsui shops, 2020 to 2024.
 window.HK_PROPS.shopfront.near = (() => {
   const { pile, rgb, rng, clamp, scale3, inked, sheet } = window.HK_PROPS.lib, PI = Math.PI, kits = new WeakMap();
@@ -11,6 +11,8 @@ window.HK_PROPS.shopfront.near = (() => {
     cosmetics: ["#efe6e2", "#e3b7b9", "#ffffff", "#c98a90", "#d9c39a", "#2b2a2e", "#b5cdd0", "#8a6a86"], medicine: ["#f3f4f1", "#d9544d", "#3f82b8", "#eec25a", "#77b086", "#f2ad9d", "#ffffff", "#c43139", "#2f6f8f", "#dfe9ee"],
     drinks: ["#2f8a45", "#c8322c", "#2f63a8", "#e39b2f", "#e9eeee", "#6b3f22", "#d8c63c", "#1f1f22"], books: ["#7a2f2c", "#e7e1d3", "#2f4660", "#c79a4a", "#40543f", "#b8b2a4", "#1f2226", "#d9663a"],
     phones: ["#1d1e21", "#f1f1ef", "#3c5a86", "#c7c9cc", "#d7b48e", "#6f7378"], jewels: ["#e3c88a", "#f4f1ea", "#c9a24f", "#b6c6cf", "#e8e8e8"], food: ["#d9a34e", "#b4572c", "#efe3c8", "#7a3b22", "#c9ba92", "#7d8f45"], nothing: ["#8a8d8e", "#c9c6be"] };
+  // Goods whose colours nobody gave are quiet: a strong colour is only ever one that the caller read off a photograph.
+  const quiet = c => { const m = c[0] * .3 + c[1] * .55 + c[2] * .15; return c.map(v => m + (v - m) * .22); };
   const LIGHT = { warm: [1.10, .97, .80], neutral: [1.03, 1, .93], cool: [.95, 1, 1.05] };
 
   const INSIDE = `{
@@ -33,7 +35,7 @@ window.HK_PROPS.shopfront.near = (() => {
       vec3 ray=hsRay();float g=pow(1.-abs(ray.y),3.);c=mix(c,vec3(1.,.96,.88)*(.35+.5*hsValue(vec2(hkPos.x+hkPos.z,hkPos.x-hkPos.z)*.9)),(k==5.?.22:.42)*g);
     }else if(k==7.){ // a lit board: pictures and lines, no words
       vec2 n=vec2(max(1.,floor(size.x/.42+.5)),max(1.,floor(size.y/.34+.5))),q=vUv*n,id=floor(q),e=fract(q);float t=hsHash(id+sd*13.),fade=1.-smoothstep(.03,.12,px);
-      vec3 pic=t<.35?vec3(.72,.38,.14):t<.6?vec3(.62,.12,.08):t<.8?vec3(.80,.62,.28):vec3(.28,.40,.14);float dish=1.-smoothstep(.20,.23,length((e-vec2(.5,.62))*vec2(1.2,1.)));
+      vec3 pic=mix(vec3(.62,.56,.48),vec3(.30,.27,.24),t);float dish=1.-smoothstep(.20,.23,length((e-vec2(.5,.62))*vec2(1.2,1.)));
       float line=step(.12,e.x)*step(e.x,.55+.3*t)*step(.10,e.y)*step(e.y,.30)*step(.45,fract(e.y*12.));vec3 d=mix(c,pic*1.1,dish);d=mix(d,c.g>.4?vec3(.08):vec3(1.),line*.8);c=mix(mix(c,pic,.25),d,fade)*1.25;
     }else if(k==8.){vec2 e=vUv*2.-1.;float r=length(e),w=max(fwidth(r),.02);if(r>1.)discard;c=mix(vec3(1.9,1.8,1.6),c*.8,smoothstep(.70-w,.70+w,r));
     }else if(k==9.)c*=1.7;
@@ -63,7 +65,7 @@ window.HK_PROPS.shopfront.near = (() => {
 
   function build(p, B, seed) {
     const r = rng(`${seed}:${p.sells}:${p.width}:${p.at}`), W = p.width / 2, V = W - .006, zf = p.front, fl = p.floor > .05 ? p.floor : p.floor + .012, top = p.head, ceil = p.ceiling, D = p.depth, lamp = LIGHT[p.light], off = p.lamps === "off";
-    const tones = (p.tones ?? TONES[p.sells]).map(rgb), any = () => tones[Math.floor(r() * tones.length)], white = rgb("#f3f1ec"), dark = rgb("#1f2022"), chrome = [.62, .62, .61], wood = rgb("#9a7048"), pale = rgb("#ddd6c8"), bars = p.fittings ? rgb(p.fittings) : chrome;
+    let tones = p.tones ? p.tones.map(rgb) : TONES[p.sells].map(c => quiet(rgb(c))), stock = p.stock; const any = () => tones[Math.floor(r() * tones.length)], white = rgb("#f3f1ec"), dark = rgb("#1f2022"), chrome = [.62, .62, .61], wood = rgb(p.fittings ?? "#8c8072"), pale = rgb("#ddd6c8"), bars = p.fittings ? rgb(p.fittings) : chrome;
     // Light in the room at a point: strongest on the upper walls, less in corners and towards the back, a little daylight by the glass.
     const glow = (x, y, z) => { const u = clamp((y - fl) / (ceil - fl)), d = zf - z, e = Math.min(W - Math.abs(x), D - d), near = clamp(e / .5); return (off ? .10 : .56 + .32 * u * (2 - u)) * (.72 + .28 * near * (2 - near)) * (1 - .10 * clamp(d / D)) + .10 * Math.exp(-Math.max(0, d) / 1.1); };
     const lit = (q, c, k) => q.map(v => { const g = glow(...v) * k; return c.map((x, i) => x * g * lamp[i]); });
@@ -92,7 +94,7 @@ window.HK_PROPS.shopfront.near = (() => {
       q(o, 1, 1); for (const e of [-1, 1]) put(F, [[t + e * w / 2, y, o - d], [t + e * w / 2, y, o], [t + e * w * .43, y + h, o - d * .27], [t + e * w * .43, y + h, o - d * .73]], [e, 0, 0], c, .7, K.plain, d, h);
       put(F, [[t - w * .43, y + h, o - d * .27], [t + w * .43, y + h, o - d * .27], [t + w * .43, y + h, o - d * .73], [t - w * .43, y + h, o - d * .73]], [0, 1, 0], c, 1, K.plain, w, d);
       const f = (y1, o1) => o - d * .73 * 0 + (o1 ?? 0) - (y1 - y) / h * d * .27; put(F, [[t - w * .41, y + h * .48, f(y + h * .48, .005)], [t + w * .41, y + h * .48, f(y + h * .48, .005)], [t + w * .40, y + h, f(y + h, .005)], [t - w * .40, y + h, f(y + h, .005)]], [0, .2, 1], scale3(c, .72), 1, K.plain, w, h);
-      put(F, [[t - .018 * s, y + h * .42, f(y + h * .42, .011)], [t + .018 * s, y + h * .42, f(y + h * .42, .011)], [t + .018 * s, y + h * .56, f(y + h * .56, .011)], [t - .018 * s, y + h * .56, f(y + h * .56, .011)]], [0, .2, 1], [.85, .62, .25], 1.2, K.plain, .03, .03);
+      put(F, [[t - .018 * s, y + h * .42, f(y + h * .42, .011)], [t + .018 * s, y + h * .42, f(y + h * .42, .011)], [t + .018 * s, y + h * .56, f(y + h * .56, .011)], [t - .018 * s, y + h * .56, f(y + h * .56, .011)]], [0, .2, 1], [.72, .68, .58], 1.2, K.plain, .03, .03);
       const H = .13 * s, R = w * .26, g = .011 * s; for (let i = 0; i < 5; i++) { const a = PI * i / 5, b = PI * (i + 1) / 5, v = (x, m) => [t + (R + m) * Math.cos(x), y + h - .004 + (H + m) * Math.sin(x), o - d * .36]; put(F, [v(a, -g), v(a, g), v(b, g), v(b, -g)], [0, 0, 1], scale3(c, .8), 1, K.plain, .02, .05); } };
     const shoe = (F, t, y, o, c) => { const w = .085, sole = rgb("#e4e0d8"); box(F, t, t + w, y, y + .025, o - .27, o, r() < .5 ? sole : dark, { faces: "flr" });
       const prof = [[o - .005, .055], [o - .10, .085], [o - .17, .125], [o - .27, .135]]; for (let i = 0; i < 3; i++) { const [a, ha] = prof[i], [b, hb] = prof[i + 1]; put(F, [[t + .006, y + ha, a], [t + w - .006, y + ha, a], [t + w - .006, y + hb, b], [t + .006, y + hb, b]], [0, 1, .4], c, 1, K.plain, w, .1);
@@ -120,26 +122,26 @@ window.HK_PROPS.shopfront.near = (() => {
     // ---- furniture
     const goodsOn = (F, a, b, y, high, o, deep, kind) => { // one board of goods, their fronts at o; `high` is the free height over it
       let t = a + .03; const room = () => b - .03 - t;
-      if (kind === "bags") { for (const n = Math.max(1, Math.floor((b - a) / .44)), s = (b - a) / n; t < b - .2; t += s) if (r() < p.stock) { const k = Math.min(1.15, (high - .03) / .36) * (.8 + .2 * r()); bag(F, t + s / 2 - .03, y, o - .05 - .06 * r(), k, any()); } return; }
-      if (kind === "shoes") { for (; room() > .20; t += .30) if (r() < p.stock) { const c = any(); shoe(F, t, y, o - .02, c); shoe(F, t + .10, y, o - .02 - .03 * r(), c); } return; }
-      if (kind === "clothes") { for (; room() > .34; t += .38) if (r() < p.stock) pile_(F, t, y, o - .03, .32, Math.min(high - .05, .10 + .042 * Math.floor(r() * 4)), any()); return; }
-      if (kind === "jewels") { for (; room() > .10; t += .16) if (r() < p.stock) { if (r() < .5) lump(F, t + .06, o - .10, [[y, .045, .03], [y + Math.min(high - .04, .13), .035, .02], [y + Math.min(high - .02, .16), .012, .012]], r() < .6 ? white : dark, 6); else box(F, t, t + .11, y, y + .035, o - .13, o - .02, r() < .5 ? dark : white); box(F, t + .04, t + .07, y + .036, y + .055, o - .07, o - .05, tones[Math.floor(r() * tones.length)], { faces: "ftlr", dim: 1.5 }); } return; }
-      if (kind === "phones") { for (; room() > .16; t += .26) if (r() < p.stock) { const h = Math.min(high - .04, .19); if (h > .1 && r() < .45) packet(F, t, y, o - .04, .11, h, .07, any(), "lr"); else { box(F, t, t + .085, y, y + .02, o - .20, o - .06, dark, { faces: "flr" }); put(F, [[t, y + .021, o - .06], [t + .085, y + .021, o - .06], [t + .085, y + .021, o - .20], [t, y + .021, o - .20]], [0, 1, 0], any(), 1, K.screen, .085, .14); } } return; }
+      if (kind === "bags") { for (const n = Math.max(1, Math.floor((b - a) / .44)), s = (b - a) / n; t < b - .2; t += s) if (r() < stock) { const k = Math.min(1.15, (high - .03) / .36) * (.8 + .2 * r()); bag(F, t + s / 2 - .03, y, o - .05 - .06 * r(), k, any()); } return; }
+      if (kind === "shoes") { for (; room() > .20; t += .30) if (r() < stock) { const c = any(); shoe(F, t, y, o - .02, c); shoe(F, t + .10, y, o - .02 - .03 * r(), c); } return; }
+      if (kind === "clothes") { for (; room() > .34; t += .38) if (r() < stock) pile_(F, t, y, o - .03, .32, Math.min(high - .05, .10 + .042 * Math.floor(r() * 4)), any()); return; }
+      if (kind === "jewels") { for (; room() > .10; t += .16) if (r() < stock) { if (r() < .5) lump(F, t + .06, o - .10, [[y, .045, .03], [y + Math.min(high - .04, .13), .035, .02], [y + Math.min(high - .02, .16), .012, .012]], r() < .6 ? white : dark, 6); else box(F, t, t + .11, y, y + .035, o - .13, o - .02, r() < .5 ? dark : white); box(F, t + .04, t + .07, y + .036, y + .055, o - .07, o - .05, tones[Math.floor(r() * tones.length)], { faces: "ftlr", dim: 1.5 }); } return; }
+      if (kind === "phones") { for (; room() > .16; t += .15) if (r() < stock) { const h = Math.min(high - .04, .19); if (h > .1 && r() < .7) packet(F, t, y, o - .04, .11, h, .07, any(), "lr"); else { box(F, t, t + .085, y, y + .02, o - .20, o - .06, dark, { faces: "flr" }); put(F, [[t, y + .021, o - .06], [t + .085, y + .021, o - .06], [t + .085, y + .021, o - .20], [t, y + .021, o - .20]], [0, 1, 0], any(), 1, K.screen, .085, .14); } } return; }
       while (room() > .03) { // packets, bottles, books: runs of one sort, as shops fill a shelf
         const c = any(), n = kind === "books" ? 1 : 2 + Math.floor(r() * 5), round = kind === "drinks" || (kind !== "books" && r() < .28), w = kind === "books" ? .022 + .03 * r() : round ? .062 + .02 * r() : .055 + .07 * r(), h = Math.min(high - .03, high * (.52 + .40 * r())), z = o - .015 - .04 * r(); if (room() < w) break;
-        for (let i = 0; i < n && room() >= w; i++, t += w * (kind === "books" ? 1.02 : 1.06)) { if (r() > p.stock) continue; const e = (i === 0 ? "l" : "") + (i === n - 1 ? "r" : "");
+        for (let i = 0; i < n && room() >= w; i++, t += w * (kind === "books" ? 1.02 : 1.06)) { if (r() > stock) continue; const e = (i === 0 ? "l" : "") + (i === n - 1 ? "r" : "");
           if (kind === "books") book(F, t, y, z, w, h, c, r() < .15 ? "r" : ""); else if (round) bottle(F, t, y, z, w, h, c); else packet(F, t, y, z, w, h, Math.min(.12, deep - .06), c, e); }
         if (kind === "books" && r() < .06) t += .05 + .1 * r(); } };
     const ROWS = { bags: .46, shoes: .30, clothes: .36, jewels: .30, phones: .34, books: .33, drinks: .31, cosmetics: .27, medicine: .25 };
     // Shelves on a base line: back, uprights, boards with a light edge, goods, price cards.
-    const shelves = (F, a, b, y0, y1, kind, { deep = .36, back = true, board = p.fittings ? rgb(p.fittings) : kind === "books" || kind === "bags" ? wood : pale, from = 0 } = {}) => { const n = Math.max(1, Math.round((y1 - y0) / ROWS[kind])), H = (y1 - y0) / n, m = Math.max(1, Math.round((b - a) / 1.1)), o = from + deep, bc = scale3(rgb(p.back ?? p.wall), .82);
+    const shelves = (F, a, b, y0, y1, kind, { deep = .36, back = true, board = p.fittings ? rgb(p.fittings) : kind === "books" || kind === "bags" ? wood : pale, from = 0, rows = null, cards = p.cards } = {}) => { const n = rows ?? Math.max(1, Math.round((y1 - y0) / ROWS[kind])), H = (y1 - y0) / n, m = Math.max(1, Math.round((b - a) / 1.1)), o = from + deep, bc = scale3(rgb(p.back ?? p.wall), .82);
       
       for (let i = 0; i <= m; i++) { const t = clamp(a + (b - a) * i / m, a + .012, b - .012); box(F, t - .012, t + .012, y0, y1, from + .02, o - .004, scale3(board, .8), { faces: "flrt" }); }
       for (let j = 0; j < n; j++) { const y = y0 + H * j; if (back) box(F, a, b, y, y + H, from + .004, from + .02, bc, { faces: "f", dim: .84, hi: .62, lo: .9 }); for (let i = 0; i < m; i++) { const s = a + (b - a) * i / m + .012 + (i ? 0 : .012), e = a + (b - a) * (i + 1) / m - .012 - (i === m - 1 ? .012 : 0); box(F, s, e, y, y + .022, from + .02, o, board, { faces: j ? "ftu" : "ft", lo: 1.05 }); goodsOn(F, s, e, y + .022, H - .022, o - .02, deep, kind);
-          if (p.cards && r() < .35) { const x = s + (e - s) * (.1 + .7 * r()), c = rgb(p.cards); box(F, x, x + .10, y - .035, y + .035, o + .002, o + .006, c, { faces: "f", dim: 1.1 }); } } }
+          if (cards && r() < .35) { const x = s + (e - s) * (.1 + .7 * r()), c = rgb(cards); box(F, x, x + .10, y - .035, y + .035, o + .002, o + .006, c, { faces: "f", dim: 1.1 }); } } }
       if (y1 < fl + 2.6) box(F, a, b, y1, y1 + .022, from + .004, o, board, { faces: "ftu" }); };
     const rail = (F, a, b, y, len, o = .32, stand = 0) => { box(F, a, b, y, y + .025, o - .012, o + .012, bars, { faces: "ftu" }); if (stand) for (const t of [a, b - .025]) box(F, t, t + .025, stand, y, o - .012, o + .012, bars); else for (const t of [a + .02, b - .04]) box(F, t, t + .02, y + .001, y + .024, 0, o - .012, bars, { faces: "lrt" });
-      let t = a + .06, c = any(); while (t < b - .10) { if (r() < .5) c = any(); const w = .03 + .035 * r(); if (r() < p.stock) garment(F, t, y + .012, o, w, len * (.86 + .2 * r()), c); t += w + .012 + .03 * r(); } };
+      let t = a + .06, c = any(); while (t < b - .10) { if (r() < .5) c = any(); const w = .03 + .035 * r(); if (r() < stock) garment(F, t, y + .012, o, w, len * (.86 + .2 * r()), c); t += w + .012 + .03 * r(); } };
     const table = (F, a, b, y0, h, i, o, c = wood) => { box(F, a, b, y0 + h - .04, y0 + h, i, o, c, { faces: "flrtu" }); for (const t of [a + .04, b - .09]) for (const d of [i + .04, o - .09]) box(F, t, t + .05, y0, y0 + h - .04, d, d + .05, scale3(c, .8), { faces: "flrb" }); };
     // A block to walk round: goods to the street and to the back.
     const gondola = (x, z, w, h, kind) => { const A = base(x - w / 2, z, 1, 0), C = base(x + w / 2, z, -1, 0); for (const F of [A, C]) shelves(F, 0, w, fl + .06, fl + h, kind, { deep: .32 }); for (const s of [0, 1]) { const E = s ? base(x + w / 2, z + .32, 0, -1) : base(x - w / 2, z - .32, 0, 1); box(E, 0, .64, fl, fl + h + .022, 0, .02, pale, { faces: "flrt" }); } for (const F of [A, C]) box(F, 0, w, fl, fl + .06, .02, .30, dark, { faces: "f" }); };
@@ -162,8 +164,8 @@ window.HK_PROPS.shopfront.near = (() => {
       walls.forEach(([F, L], w) => { const isBack = w === 1, inset = isBack && D > 1.2 ? .50 : .05, a = inset, b = L - inset; if (b - a < .5 || D < 1.5 && (!isBack || p.window === "cases")) return;
         if (header) { box(F, a, b, fl + H + .03, fl + H + header, 0, .30, rgb(p.header), { faces: "flru", dim: 1.1 }); }
         if (kind === "food") { if (isBack) { const n = Math.max(1, Math.round((b - a) / 1.2)); box(F, a, b, fl, fl + 1.05, .75, 1.35, wood, { kind: K.slats }); box(F, a - .02, b + .02, fl + 1.05, fl + 1.10, .72, 1.39, dark, { faces: "flrtu" }); for (let i = 0; i < n; i++) box(F, a + (b - a) * i / n + .04, a + (b - a) * (i + 1) / n - .04, fl + 1.75, Math.min(ceil - .1, fl + 2.45), 0, .05, i % 3 === 1 ? dark : white, { faces: "flrt", kind: K.board });
-            for (let t = a + .3; t < b - .5; t += .7) if (r() < p.stock) { const c = any(); box(F, t, t + .34, fl + 1.10, fl + 1.12, .95, 1.2, white); for (let i = 0; i < 3; i++) lump(F, t + .07 + i * .10, 1.08, [[fl + 1.12, .045, .045], [fl + 1.18, .04, .04], [fl + 1.20, .012, .012]], c, 6); } } return; }
-        if (kind === "jewels") { const n = Math.max(1, Math.floor((b - a) / .9)); for (let i = 0; i < n; i++) { const t = a + (b - a) * (i + .5) / n; if (isBack || i > 0) { box(F, t - .34, t + .34, fl + 1.25, fl + 1.97, .01, .03, [1, .92, .76], { faces: "f", dim: 1.15 }); for (const [x0, x1] of [[t - .37, t - .34], [t + .34, t + .37]]) box(F, x0, x1, fl + 1.22, fl + 2, 0, .16, wood); for (const y of [1.22, 1.97]) box(F, t - .34, t + .34, fl + y, fl + y + .03, 0, .155, wood, { faces: "ftu" }); lump(F, t, .10, [[fl + 1.25, .10, .04], [fl + 1.45, .08, .035], [fl + 1.52, .03, .025], [fl + 1.60, .028, .02]], r() < .5 ? dark : white, 8); } }
+            for (let t = a + .3; t < b - .5; t += .7) if (r() < stock) { const c = any(); box(F, t, t + .34, fl + 1.10, fl + 1.12, .95, 1.2, white); for (let i = 0; i < 3; i++) lump(F, t + .07 + i * .10, 1.08, [[fl + 1.12, .045, .045], [fl + 1.18, .04, .04], [fl + 1.20, .012, .012]], c, 6); } } return; }
+        if (kind === "jewels") { const n = Math.max(1, Math.floor((b - a) / .9)); for (let i = 0; i < n; i++) { const t = a + (b - a) * (i + .5) / n; if (isBack || i > 0) { box(F, t - .34, t + .34, fl + 1.25, fl + 1.97, .01, .03, [1, .97, .9], { faces: "f", dim: 1.15 }); for (const [x0, x1] of [[t - .37, t - .34], [t + .34, t + .37]]) box(F, x0, x1, fl + 1.22, fl + 2, 0, .16, wood); for (const y of [1.22, 1.97]) box(F, t - .34, t + .34, fl + y, fl + y + .03, 0, .155, wood, { faces: "ftu" }); lump(F, t, .10, [[fl + 1.25, .10, .04], [fl + 1.45, .08, .035], [fl + 1.52, .03, .025], [fl + 1.60, .028, .02]], r() < .5 ? dark : white, 8); } }
           const c0 = isBack ? .55 : .9, e = isBack ? 1 : .4; if (b - a > 2 * e + .5) { box(F, a + e, b - e, fl, fl + .72, c0 + .02, c0 + .48, wood, { faces: "flr" }); box(F, a + e, b - e, fl + .72, fl + .74, c0, c0 + .50, white, { faces: "ftlr", dim: 1.2 }); goodsOn(F, a + e + .05, b - e - .05, fl + .74, .16, c0 + .46, .4, "jewels"); showcase.push([F, a + e, b - e, fl + .74, fl + .96, c0, c0 + .50]); } return; }
         const units = Math.max(1, Math.round((b - a) / (kind === "clothes" ? 1.25 : 2.2)));
         for (let i = 0; i < units; i++) { const s = a + (b - a) * i / units + .02, e = a + (b - a) * (i + 1) / units - .02, u = r();
@@ -191,6 +193,14 @@ window.HK_PROPS.shopfront.near = (() => {
         else if (p.window === "blocks") { const n = Math.max(1, Math.floor(w / .62)); for (let i = 0; i < n; i++) { const t = a + w * (i + .5) / n, h = (i % 2 ? .55 : .85) + (y - fl), s = .20; box(F, t - s, t + s, fl, fl + h, -.75, -.35, pale, { faces: "flrtb" }); goodsOn(F, t - s, t + s, fl + h, p.sells === "bags" ? .46 : .24, -.36, .36, ["bags", "shoes", "jewels", "phones", "books"].includes(p.sells) ? p.sells : "cosmetics"); } }
         else { const h = Math.max(.74, y - fl + .05); table(F, a, e, fl, h, -.95, -.25); goodsOn(F, a + .05, e - .05, fl + h, .34, -.30, .3, p.sells === "nothing" ? "books" : p.sells); goodsOn(F, a + .05, e - .05, fl + h, .34, -.62, .3, p.sells === "nothing" ? "books" : p.sells); } } }
 
+    // ---- what only this shop has, where the caller saw it
+    function own() { for (const q of p.own) { const [w, h] = q.size, side = q.on === "left" ? base(-V, zf, 0, -1) : q.on === "right" ? base(V, zf - D, 0, 1) : null, F = side ?? (q.on === "back" ? base(-V, zf - D, 1, 0) : base(-V, zf, 1, 0)), t = q.on === "left" ? q.at[0] : q.on === "right" ? D - q.at[0] : q.at[0] + V, a = clamp(t - w / 2, .002, (side ? D : 2 * V) - w - .002), b = a + w;
+        const i = q.on === "glass" ? -.006 - q.out - q.deep : q.on === "floor" ? -q.at[1] - q.deep : .024 + q.out, o = i + q.deep, c = q.colour && rgb(q.colour), keep = [tones, stock]; if (q.tones) { tones = q.tones.map(rgb); stock = q.stock; }
+        if (q.what === "panel" || q.what === "box") { const y0 = q.y0 + (q.what === "box" && q.y0 < fl + .002 ? .001 : 0); box(F, a, b, y0, q.y1, i, o, c, { faces: q.paint ? "lrtbu" : "flrtbu", kind: q.lit ? K.glow : 0, side: 0, dim: q.lit ? .62 : 1.05 }); if (q.what === "panel" && q.out > .05 && q.y1 < ceil - .02) for (const t of [a + w * .1, b - w * .1]) box(F, t - .003, t + .003, q.y1 - .002, ceil, i + .002, i + .008, chrome, { faces: "flr" }); if (q.paint) { const Q = [[a, y0, o], [b, y0, o], [b, q.y1, o], [a, q.y1, o]].map(v => F.at(...v)); B.drawn.push({ p, q: Q, n: F.n(0, 0, 1), paint: q.paint, w, h, c: q.lit ? null : lit(Q, [1, 1, 1], 1.05) }); } }
+        else if (q.what === "shelves") shelves(base(...(z => [F.at(0, 0, z)[0], F.at(0, 0, z)[2]])(i), F.rx, F.rz), a, b, q.foot + .001, q.y1 - .023, q.sells, { deep: q.deep, board: q.board ? rgb(q.board) : undefined, back: q.back, rows: q.rows, cards: null });
+        else rail(F, a, b, q.foot - .025, h, q.on === "floor" ? i + .12 : q.out, q.on === "floor" ? fl : 0);
+        [tones, stock] = keep; } }
+
     // ---- the front itself, in daylight
     const F0 = base(0, 0, 1, 0), fw = p.frameWidth, frame = fw ? rgb(p.frame) : chrome, quadrants = [[0, 0], [1, 0], [1, 1], [0, 1]];
     const plate = (b, q, n, c, w, h, kind = 0, dirt = 0) => b.face(q, n, c, quadrants, [kind, dirt, w, h]);
@@ -206,7 +216,7 @@ window.HK_PROPS.shopfront.near = (() => {
       const stone = p.steps ? rgb(p.base) : scale3(rgb(p.floorColour), .85); if (p.steps) for (let i = 0; i < p.steps; i++) { const h = p.floor / p.steps, z0 = -i * p.going, z1 = i === p.steps - 1 ? zf : z0 - p.going; plate(B.paint, [[-W, i * h, z0], [W, i * h, z0], [W, (i + 1) * h, z0], [-W, (i + 1) * h, z0]], [0, 0, 1], scale3(stone, .8), p.width, h, 0, 1); plate(B.paint, [[-W, (i + 1) * h, z0], [W, (i + 1) * h, z0], [W, (i + 1) * h, z1], [-W, (i + 1) * h, z1]], [0, 1, 0], stone, p.width, p.going); }
       else { if (fl <= .05) plate(B.paint, [[-W, 0, 0], [W, 0, 0], [W, fl, 0], [-W, fl, 0]], [0, 0, 1], stone, p.width, fl); plate(B.paint, [[-W, fl, 0], [W, fl, 0], [W, fl, zf], [-W, fl, zf]], [0, 1, 0], stone, p.width, p.setback); }
       const post = Math.max(fw, .012), upright = i => i === 0 ? [-W, -W + post] : i === p.bays.length ? [W - post, W] : [p.bays[i].x0 - post / 2, p.bays[i].x0 + post / 2], thin = fw === 0, dz = thin ? .012 : .05;
-      for (let i = 0; i <= p.bays.length; i++) { const [a, b] = upright(i), next = [p.bays[i - 1], p.bays[i]].filter(Boolean); if (next.every(b => b.kind === "open")) continue; solid(M, a, b, fl, top, zf - dz - .004, zf + dz + .004, thin ? chrome : frame, "flrb"); if (p.lit) { const m = (a + b) / 2, h = post * .3, z = zf + dz + .012; box(base(0, 0, 1, 0), m - h, m + h, fl + .02, top - .02, zf + dz + .004, z, white, { faces: "flr", kind: K.glow, side: K.glow, dim: 1.4 }); } }
+      for (let i = 0; i <= p.bays.length; i++) { const [a, b] = upright(i), next = [p.bays[i - 1], p.bays[i]].filter(Boolean); if (next.every(b => b.kind === "open")) continue; solid(M, a, b, fl, top, zf - dz - .004, zf + dz + .004, thin ? chrome : frame, "flrb"); if (p.lit) { const m = (a + b) / 2, h = Math.max(.025, post / 2 - .004), z = zf + dz + .012; box(base(0, 0, 1, 0), m - h, m + h, fl + .02, top - .02, zf + dz + .004, z, white, { faces: "flr", kind: K.glow, side: K.glow, dim: 1.4 }); } }
       p.bays.forEach((bay, i) => { const a = upright(i)[1], b = upright(i + 1)[0], w = b - a;
         if (bay.kind === "open") { if (p.fascia || fw) solid(M, a, b, top - bar, top, zf - .05, zf + .05, frame, "fbu"); return; }
         if (bay.kind === "wall") { solid(B.paint, a, b, fl, top, zf - .1, zf + .03, rgb(p.base), "fb", 0, 1); return; }
@@ -227,14 +237,18 @@ window.HK_PROPS.shopfront.near = (() => {
       if (p.fascia) { const { y0, y1, out, colour, under } = p.fascia; solid(B.paint, -W, W, y0, y1, 0, out, rgb(colour), "flrtu"); const nl = Math.max(1, Math.round(p.width / 1.2)), z = Math.max(out / 2, .04), glowing = (x0, x1, h, kind) => { const q = [[x0, y0 - .006, z - h], [x1, y0 - .006, z - h], [x1, y0 - .006, z + h], [x0, y0 - .006, z + h]]; B.inside.face(q, [0, -1, 0], [1, .95, .85], quadrants, [kind, 0, x1 - x0, 2 * h]); };
         if (under !== "none" && out < .1) window.HK_PROPS.lib.accepting("shopfront", {}).wrong(`lamps under a fascia need fascia.out of 0.1 or more, not ${out}.`); if (under === "strip") glowing(-W + .05, W - .05, .015, K.glow); else if (under === "spots") for (let i = 0; i < nl; i++) { const x = -W + p.width * (i + .5) / nl; glowing(x - .045, x + .045, .045, K.spot); } }
     }
-    front(); if (p.closed) return; shell(); if (!off) lamps(); furnish(); display();
+    front(); if (p.closed) return; shell(); if (!off) lamps(); furnish(); display(); own();
     // Glass over the counters: a top and a front.
     for (const [F, a, b, y0, y1, i, o] of showcase) for (const [q, n] of [[[[a, y1, o], [b, y1, o], [b, y1, i], [a, y1, i]], [0, 1, 0]], [[[a, y0, o], [b, y0, o], [b, y1, o], [a, y1, o]], [0, 0, 1]]]) B.glass.face(q.map(v => F.at(...v)), F.n(...n), [1, 1, 1], quadrants, [r() * 9, 0, b - a, .3]);
   }
 
   return (plans, hk, seed) => {
-    const T = window.THREE, M = kit(hk), B = { paint: pile(), metal: pile(), inside: pile(), glass: pile() };
-    for (const p of plans) { for (const b of Object.values(B)) b.place(p.at, p.turn); build(p, B, seed); }
-    return Object.entries(B).filter(([, b]) => b.size).map(([k, b]) => { const m = new T.Mesh(b.geometry({ normals: k !== "inside" }), M[k]); m.name = "shopfront_" + k; if (k === "glass") m.renderOrder = 2; return m; });
+    const T = window.THREE, M = kit(hk), B = { paint: pile(), metal: pile(), inside: pile(), glass: pile() }, drawn = [];
+    for (const p of plans) { for (const b of Object.values(B)) b.place(p.at, p.turn); build(p, { ...B, drawn }, seed); }
+    // The faces the callers drew, on one picture for the whole set.
+    const pictures = () => { const WIDE = 1024, b = pile(); let x = 0, y = 0, row = 0; const cells = drawn.map(d => { const k = Math.min(300, 508 / Math.max(d.w, d.h)), W = Math.max(8, Math.round(d.w * k)), H = Math.max(8, Math.round(d.h * k)); if (x + W + 4 > WIDE) { y += row; x = row = 0; } const cell = [d, x + 2, y + 2, W, H]; x += W + 4; row = Math.max(row, H + 4); return cell; }), high = 2 ** Math.ceil(Math.log2(y + row)), c = document.createElement("canvas"); c.width = WIDE; c.height = high; const g = c.getContext("2d");
+      for (const [d, u, v, W, H] of cells) { g.save(); g.beginPath(); g.rect(u - 1, v - 1, W + 2, H + 2); g.clip(); g.translate(u, v); d.paint(g, W, H); g.restore(); b.place(d.p.at, d.p.turn); b.face(d.q, d.n, d.c ?? [1.25, 1.25, 1.25], [[u, v + H], [u + W, v + H], [u + W, v], [u, v]].map(([s, t]) => [s / WIDE, 1 - t / high])); }
+      const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4; const m = new T.Mesh(b.geometry(), new T.MeshBasicMaterial({ map, vertexColors: true })); m.material.userData.mergeable = false; m.name = "shopfront_drawn"; return m; };
+    const out = Object.entries(B).filter(([, b]) => b.size).map(([k, b]) => { const m = new T.Mesh(b.geometry({ normals: k !== "inside" }), M[k]); m.name = "shopfront_" + k; if (k === "glass") m.renderOrder = 2; return m; }); if (drawn.length) out.push(pictures()); return out;
   };
 })();

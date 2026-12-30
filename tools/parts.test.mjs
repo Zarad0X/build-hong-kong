@@ -51,18 +51,26 @@ const SHOP={width:5,head:2.7,bays:["glass",["door",1.6],"glass"],sells:"clothes"
 test("a shopfront refuses what no photograph can show",async()=>{
   const {plan}=(await context(["shopfront"])).HK_PROPS.shopfront,bad=[[{width:null},/width is 0.8 to 30/],[{head:1.7},/head is 1.9/],[{bays:null},/from left to right/],[{bays:["glas"]},/"glass" or "door"/],[{bays:[["glass",2],["door",1]]},/take 3.00 of 5/],[{bays:[["glass",4.9],"door"]},/too little/],
     [{bays:["wall","wall"]},/is a wall/],[{bays:["glass",["door",.5]]},/door bay is 0.7/],[{sells:null},/say what it sells/],[{sells:"cars"},/sells is/],[{sill:2.5},/sill is 0/],[{transom:1.2},/transom, above the pavement, is 1.9/],[{floor:.45},/need a setback of at least 0.72/],
-    [{floor:1.2,setback:3},/nobody gets in/],[{frame:"black"},/frame is a colour/],[{tones:["#ffffff"]},/at least two/],[{figures:2,window:"cases"},/dummies/],[{window:"figures"},/dummies/],[{fascia:{}},/fascia.height is 0.1/],[{fascia:{height:.5,colour:"red"}},/fascia.colour/],[{colour:"#000000"},/no option "colour"/],[{at:[1,2]},/point/],[{lit:1},/lit is true/],[{stands:0},/stands is false/],[{window:"cases",depth:.55},/need a depth of 0.62/],[{ceiling:2},/ceiling, above the pavement, is 2.7/]];
+    [{floor:1.2,setback:3},/nobody gets in/],[{frame:"black"},/frame is a colour/],[{tones:["#ffffff"]},/at least two/],[{figures:2,window:"cases"},/dummies/],[{window:"figures"},/dummies/],[{fascia:{}},/fascia.height is 0.1/],[{fascia:{height:.5,colour:"red"}},/fascia.colour/],[{colour:"#000000"},/no option "colour"/],[{at:[1,2]},/point/],[{lit:1},/lit is true/],[{stands:0},/stands is false/],[{window:"cases",depth:.55},/need a depth of 0.62/],[{ceiling:2},/ceiling, above the pavement, is 2.7/],
+    ...[[{what:"poster"},/what is one of panel/],[{what:"panel",on:"door"},/on is/],[{what:"panel",on:"glass",at:[0]},/its place/],[{what:"panel",on:"glass",at:[0,2],size:[1,.3]},/colour is its colour/],[{what:"panel",on:"glass",at:[0,2.6],size:[1,.4],colour:"#ee8a2a"},/reaches from/],[{what:"panel",on:"back",at:[2.3,2],size:[1,.3],colour:"#ee8a2a"},/does not fit/],[{what:"box",at:[0,3.8],size:[1,1,.5],colour:"#ee8a2a"},/outside the room/],[{what:"shelves",on:"left",at:[1,.2],size:[1,2],sells:"books"},/colours of these goods/]].map(([q,why])=>[{own:[q]},why])];
   for(const [o,why] of bad)assert.throws(()=>plan({...SHOP,...o}),why,JSON.stringify(o));
   const P=(await context(["shopfront"],"map")).HK_PROPS,set=P.shopfront({});set(SHOP);assert.throws(()=>set.finish(),/close tier/);assert.throws(()=>P.shopfront({},"map").finish(),/no shop/);assert.throws(()=>P.shopfront({width:3}),/belongs to a shop/);
+});
+
+const OWN=[{what:"panel",on:"glass",at:[-1.6,2.1],size:[.4,.3],colour:"#ee8a2a"},{what:"panel",on:"back",at:[0,2.4],size:[2,.4],colour:"#ffffff",lit:true,out:.4,paint:c=>c.fillRect(0,0,9,9)},{what:"box",at:[1.5,1],size:[.4,1,.4],colour:"#b0242c"},{what:"shelves",on:"left",at:[2,0],size:[2.4,2],sells:"medicine",tones:["#2f3a5c"],rows:6},{what:"rail",on:"right",at:[2,1.7],size:[1.6,.8],tones:["#23262b"]},{what:"rail",on:"floor",at:[0,2],size:[1.2,.9],tones:["#6d4c86"]},{what:"shelves",on:"floor",at:[-.4,1],size:[1,1.3],sells:"books",tones:["#aa3322","#eeeeee"]}];
+test("no strong colour comes from the part itself",async()=>{
+  const ctx=await context(["shopfront","railing","lettering"]),P=ctx.HK_PROPS,T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined);
+  for(const sells of P.shopfront.SELLS){const set=P.shopfront({hk,seed:5});set({...SHOP,sells,light:"cool",bays:["glass","open"],window:sells==="nothing"?"nothing":undefined??null,figures:0});
+    for(const m of set.finish()){const c=m.geometry.attributes.color;for(let i=0;i<c.count;i++){const v=[c.getX(i),c.getY(i),c.getZ(i)].map(x=>1.055*Math.max(x,.0001)**(1/2.4)-.055),hi=Math.max(...v),lo=Math.min(...v);assert(hi-lo<=.27*Math.max(hi,.5),`${sells}, ${m.name}: a face of ${v.map(x=>x.toFixed(2))}`);}}}
 });
 
 test("shopfronts of every trade are sound, still and light",async()=>{
   const ctx=await context(["shopfront"]),P=ctx.HK_PROPS,T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined),fascia={height:.6,out:.2,under:"spots"};
   const shops=[...P.shopfront.SELLS.map(sells=>({...SHOP,sells,fascia})),{...SHOP,figures:5,sill:.4,transom:2.2,frameWidth:.04,lamps:"tubes",fascia:{height:.5,under:"strip"}},{...SHOP,sells:"medicine",window:"cases",frameWidth:0,header:"#d9622c",cards:"#ef8b2c",lamps:"panels",ceiling:3},
-    {...SHOP,width:7.5,sells:"bags",floor:.32,setback:.8,grid:[3,2],bays:["wall","glass","open","shutter"],lamps:"pendants"},{...SHOP,width:3,depth:1.2,bays:["glass"],sells:"shoes",window:"cases"},{...SHOP,sells:"clothes",depth:.62,sill:.3,lit:true,cards:"#ee7f2a"},{...SHOP,sells:"books",window:"table",stock:.4,depth:9},{...SHOP,bays:["shutter"]}];
+    {...SHOP,width:7.5,sells:"bags",floor:.32,setback:.8,grid:[3,2],bays:["wall","glass","open","shutter"],lamps:"pendants"},{...SHOP,width:3,depth:1.2,bays:["glass"],sells:"shoes",window:"cases"},{...SHOP,sells:"clothes",depth:.62,sill:.3,lit:true,cards:"#ee7f2a"},{...SHOP,sells:"books",window:"table",stock:.4,depth:9},{...SHOP,bays:["shutter"]},{...SHOP,sells:"nothing",own:OWN}];
   for(const o of shops){
     const set=P.shopfront({hk,seed:3}),name=`${o.sells} ${JSON.stringify(o.bays)}`;set(o);const m=set.finish(),n=count(m);sound(m,name);
-    assert(m.length<=4&&n<=2500*o.width+2000,`${name}: ${n} triangles in ${m.length} draws`);
+    assert(m.length<=(o.own?5:4)&&n<=2500*o.width+2000,`${name}: ${n} triangles in ${m.length} draws`);
     const f=fighting(T,m.filter(x=>x.name!=="shopfront_glass"));assert.equal(f.length,0,`${name}: ${f.length} pairs of faces in one plane, such as ${JSON.stringify(f.slice(0,3))}`);
     const air=floating(T,m);assert.equal(air.length,0,`${name}: hanging in the air: ${JSON.stringify(air.slice(0,3))}`);
     const far=P.shopfront({hk},"map");far(o);const flat=far.finish();assert(flat.length===1&&count(flat)<=60,`${name}: ${count(flat)} triangles on the map`);
@@ -79,12 +87,12 @@ test("shopfronts of every trade are sound, still and light",async()=>{
 });
 
 // ---- railing
-const RAIL={path:[[0,0,0],[6,0,0]],height:1.1,infill:"bars",posts:1.5};
-const RUNS=[RAIL,{...RAIL,infill:"none",rails:[.2,.6],postShape:"round",ends:"down",finish:"steel",colour:"#a9aca9"},{...RAIL,infill:"glass",topShape:"flat",top:.1,finish:"steel",handrail:.9},{...RAIL,infill:"mesh",post:.06},{...RAIL,infill:"solid",panel:"#c8c4ba",postShape:"flat",post:.06},
-  {...RAIL,infill:"glass",posts:0,topShape:"none",handrail:.9,handrailSide:-1},{...RAIL,infill:"glass",posts:0,top:.06,path:[[0,0,0],[4,0,0],[4,0,3]]},{...RAIL,path:[[0,0,0],[4,0,0],[4,0,3],[0,0,3]],closed:true},{...RAIL,path:[[0,0,0],[2,0,0],...[1,2,3,4,5].map(i=>[2+2*Math.sin(i*Math.PI/10),0,2-2*Math.cos(i*Math.PI/10)]),[4,0,5]]},
-  {...RAIL,path:[[0,0,0],[2,0,0],[4.7,1.5,0],[7,1.5,0]],risers:[0,9,0]},{...RAIL,infill:"none",postShape:"round",finish:"steel",ends:"down",posts:2,path:[[0,1.5,0],[2.7,0,0]],risers:9,handrail:.8},{...RAIL,infill:"glass",path:[[0,0,0],[6,.5,0]]},{...RAIL,infill:"mesh",ends:["wall","post"],path:[[0,1,0],[3,0,2],[3,0,6]]}];
+const RAIL={path:[[0,0,0],[6,0,0]],height:1.1,infill:"bars",posts:1.5,fixings:"plates"};
+const RUNS=[RAIL,{...RAIL,infill:"none",rails:[.2,.6],postShape:"round",ends:"down",finish:"steel",colour:"#a9aca9"},{...RAIL,infill:"glass",gap:.1,fixings:["plates","clamps"],topShape:"flat",top:.1,finish:"steel",handrail:.9},{...RAIL,infill:"mesh",gap:.1,fixings:"clamps",post:.06},{...RAIL,infill:"solid",gap:0,fixings:"none",panel:"#c8c4ba",postShape:"flat",post:.06},
+  {...RAIL,infill:"glass",fixings:null,posts:0,topShape:"none",handrail:.9,handrailSide:-1},{...RAIL,infill:"glass",fixings:null,posts:0,top:.06,path:[[0,0,0],[4,0,0],[4,0,3]]},{...RAIL,path:[[0,0,0],[4,0,0],[4,0,3],[0,0,3]],closed:true},{...RAIL,path:[[0,0,0],[2,0,0],...[1,2,3,4,5].map(i=>[2+2*Math.sin(i*Math.PI/10),0,2-2*Math.cos(i*Math.PI/10)]),[4,0,5]]},
+  {...RAIL,path:[[0,0,0],[2,0,0],[4.7,1.5,0],[7,1.5,0]],risers:[0,9,0]},{...RAIL,infill:"none",postShape:"round",finish:"steel",ends:"down",posts:2,path:[[0,1.5,0],[2.7,0,0]],risers:9,handrail:.8},{...RAIL,infill:"glass",gap:.04,fixings:"none",path:[[0,0,0],[6,.5,0]]},{...RAIL,infill:"mesh",gap:.08,ends:["wall","post"],path:[[0,1,0],[3,0,2],[3,0,6]]}];
 test("a railing refuses what cannot stand",async()=>{
-  const {plan}=(await context(["railing"])).HK_PROPS.railing,bad=[[{path:[[0,0,0]]},/two points or more/],[{path:[[0,0],[1,0]]},/point \[x, y, z\]/],[{height:null},/give the height/],[{height:5},/height is 0.3 to 3/],[{infill:null},/say what fills it/],[{infill:"wood"},/infill is/],[{posts:null},/distance between them/],[{posts:0},/only glass or solid/],
+  const {plan}=(await context(["railing"])).HK_PROPS.railing,bad=[[{path:[[0,0,0]]},/two points or more/],[{path:[[0,0],[1,0]]},/point \[x, y, z\]/],[{height:null},/give the height/],[{height:5},/height is 0.3 to 3/],[{infill:null},/say what fills it/],[{infill:"wood"},/infill is/],[{posts:null},/distance between them/],[{posts:0},/only glass or solid/],[{fixings:null},/fixings is what shows/],[{fixings:"clamps"},/clamps hold panels/],[{infill:"glass"},/gap is the opening/],[{infill:"glass",posts:0},/fixings belong to posts/],[{finish:"brass"},/finish is/],
     [{path:[[0,0,0],[1,2,0]]},/climbs at 63 degrees/],[{path:[[0,0,0],[3,1.5,0]],risers:4},/a riser is 0.08 to 0.23/],[{path:[[0,0,0],[3,0,0],[.1,0,0]]},/turns back on itself/],[{path:[[0,0,0],[0,2,0]]},/no length on the floor plan/],[{rails:[1.2]},/rails\[0\] is/],[{rails:[]},/bars need a rail/],[{ends:"loop"},/ends is/],[{ends:"down",topShape:"flat"},/only a round top rail/],[{topShape:"none"},/does without a top rail/],[{colour:"grey"},/colour is a colour/],[{spacing:2},/no option "spacing"/]];
   for(const [o,why] of bad)assert.throws(()=>plan({...RAIL,...o}),why,JSON.stringify(o));
   const P=(await context(["railing"],"map")).HK_PROPS,set=P.railing({});set(RAIL);assert.throws(()=>set.finish(),/close tier/);assert.throws(()=>P.railing({height:1}),/belongs to a run/);
@@ -102,6 +110,10 @@ test("railings stand on the floor, close at their ends and stay light",async()=>
     const gaps=p.stands.slice(1).map((q,i)=>q.t-p.stands[i].t);if(o.posts)assert(Math.max(...gaps)<o.posts*1.5,`${name}: ${Math.max(...gaps)} between posts`);
     const map=P.railing({hk},"map");map(o);const flat=map.finish();assert(flat.length===1&&count(flat)<=60*p.legs.length+8*p.stands.length,`${name}: ${count(flat)} triangles on the map`);
   }
+  // With no fixings nothing but posts, rails and panels is drawn, and the glass runs up into the rail. The metal is whatever the caller hands in.
+  const parts=o=>{const s=P.railing({hk});s({...RAIL,infill:"glass",gap:.05,...o});return s.finish();},bare=parts({fixings:"none"}),held=parts({fixings:["plates","clamps"]}),pick=(m,k)=>m.find(x=>x.name==="railing_"+k),top=m=>{m.geometry.computeBoundingBox();return m.geometry.boundingBox;};
+  assert(count([pick(bare,"paint")])<count([pick(held,"paint")])-100);assert(top(pick(bare,"glass")).max.y>1.1-.05,"glass up to the rail");
+  const brass=new T.MeshStandardMaterial(),own=pick(parts({fixings:"none",finish:brass}),"own");assert(own.material===brass&&!own.geometry.attributes.ink&&!own.geometry.attributes.color);
   // On stairs each post stands on a tread of its own, not on the slope between them.
   const p=P.railing.plan(RUNS[9]);for(const q of p.stands.filter(q=>q.leg.n&&!q.corner)){const k=q.floor/(1.5/9);assert(Math.abs(k-Math.round(k))<1e-6&&q.floor<=q.at[1]+1e-6&&q.at[1]-q.floor<1.5/9,`a post at ${q.at} on ${q.floor}`);}
 });
@@ -130,4 +142,8 @@ test("letters are cut the right way round, sound and light",async()=>{
   // A gap towards the end of the line stays on the right of whoever reads it, on a wall that looks to +X as on one that looks to +Z.
   const set=P.lettering({hk}),gap=turn=>{set({...LINE,text:"AAA A",turn});const [m]=set.finish(),v=triangles(T,[m]).flatMap(t=>t.p.map(q=>turn?-q[2]:q[0])),W=Math.max(...v),bins=[.1,.3,.5,.7,.9].map(k=>v.some(x=>Math.abs(x-(-W+2*W*k))<W*.17));return bins.join();};
   assert.equal(gap(0),"true,true,true,false,true");assert.equal(gap(Math.PI/2),"true,true,true,false,true");
+  // A lit sign has neither dark sides nor a shadow unless they are asked for; the face and the sides may be the landmark's own metal.
+  const names=o=>{const s=P.lettering({hk});s({...LINE,...o});return s.finish().map(m=>m.name).sort().join();},metal=new T.MeshStandardMaterial();
+  assert.equal(names({light:"face"}),"lettering_lit");assert.equal(names({light:"face",side:"#222222"}),"lettering_lit,lettering_paint");assert.equal(names({shade:0}),"lettering_paint");assert.equal(names({finish:metal,side:"#222222"}),"lettering_own,lettering_paint,lettering_shade");assert.equal(names({finish:metal,sideFinish:metal}),"lettering_own,lettering_shade");
+  assert.throws(()=>P.lettering.plan({...LINE,shade:2}),/shade is/);
 });

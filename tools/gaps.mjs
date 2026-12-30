@@ -55,10 +55,13 @@ export const gapScript=id=>`(async()=>{
   const shoot=(camera,W,H)=>{r.setSize(W,H,false);r.render(scene,camera);const p=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,p);
     const out=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=((H-1-y)*W+x)*4;out[y*W+x]=p[i+2]?(p[i]*256+p[i+1])/65535*400:Infinity;}return out;};
   // The height of whatever lies uppermost, on a grid of about a metre: where one can stand, and where it rises.
-  const w=box.max.x-box.min.x+4,d=box.max.z-box.min.z+4,N=Math.min(480,Math.ceil(w)),M=Math.min(480,Math.ceil(d)),x0=box.min.x-2,z0=box.min.z-2;
-  const top=new T.OrthographicCamera(-w/2,w/2,d/2,-d/2,0,399);top.position.set(x0+w/2,Math.min(box.max.y+1,box.min.y+398),z0+d/2);top.up.set(0,0,-1);top.lookAt(x0+w/2,box.min.y,z0+d/2);
-  const plan=shoot(top,N,M),height=(i,j)=>i<0||j<0||i>=N||j>=M?NaN:plan[j*N+i]===Infinity?NaN:top.position.y-plan[j*N+i];
+  // A model without a pavement of its own stands on the map's street: y 0, all round it.
   const stands=[];
+  for(const bare of [false,true]){
+  if(stands.length)break;
+  const pad=bare?11:2,w=box.max.x-box.min.x+2*pad,d=box.max.z-box.min.z+2*pad,N=Math.min(480,Math.ceil(w)),M=Math.min(480,Math.ceil(d)),x0=box.min.x-pad,z0=box.min.z-pad;
+  const top=new T.OrthographicCamera(-w/2,w/2,d/2,-d/2,0,399);top.position.set(x0+w/2,Math.min(box.max.y+1,box.min.y+398),z0+d/2);top.up.set(0,0,-1);top.lookAt(x0+w/2,box.min.y,z0+d/2);
+  const plan=shoot(top,N,M),height=(i,j)=>i<0||j<0||i>=N||j>=M?NaN:plan[j*N+i]===Infinity?(bare?0:NaN):top.position.y-plan[j*N+i];
   for(let j=0;j<M;j++)for(let i=0;i<N;i++){
     // The street is at y 0 or above; lower down is the sea.
     const y=height(i,j);if(!(y>-1&&y<Math.max(0,box.min.y)+6)||[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>Math.abs(height(i+a,j+b)-y)>.6))continue;
@@ -67,6 +70,7 @@ export const gapScript=id=>`(async()=>{
     if(near<4||near>9)continue;
     const x=x0+(i+.5)*w/N,z=z0+(j+.5)*d/M;
     if(stands.every(s=>Math.hypot(s.x-x,s.z-z)>=rule.every))stands.push({x,z,y,turn:Math.atan2(at[0],at[1])});
+  }
   }
   const W=960,H=640,eye=new T.PerspectiveCamera(64,W/H,.2,390),tan=Math.tan(32*Math.PI/180),metre=z=>2*z*tan/H,found=[],step=Math.max(1,stands.length/rule.most);
   for(let k=0;k<stands.length;k+=step){
@@ -88,7 +92,7 @@ export const gapScript=id=>`(async()=>{
   return {stands:Math.min(stands.length,rule.most),found:found.sort((a,b)=>b.long*b.seen-a.long*a.seen)};
 })()`;
 
-export const gapWarnings=(id,{found})=>found.slice(0,6).map((g,i)=>`${id}: ${i===5&&found.length>6?`(${found.length-6} more) `:""}one sees through a ${g.level?"level":"standing"} crack ${Math.max(1,Math.round(g.wide*100))} cm wide and ${g.long} m long at x ${g.at[0]}, y ${g.at[1]}, z ${g.at[2]}. Close it, or note why it is open. To see it, match --look {"gap":${JSON.stringify(g.look)}}`);
+export const gapWarnings=(id,{found,stands})=>stands===0?[`${id}: no place to stand near a wall, so cracks were not looked for. Look along the walls yourself.`]:found.slice(0,6).map((g,i)=>`${id}: ${i===5&&found.length>6?`(${found.length-6} more) `:""}one sees through a ${g.level?"level":"standing"} crack ${Math.max(1,Math.round(g.wide*100))} cm wide and ${g.long} m long at x ${g.at[0]}, y ${g.at[1]}, z ${g.at[2]}. Close it, or note why it is open. To see it, match --look {"gap":${JSON.stringify(g.look)}}`);
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const ids=process.argv.slice(2),places=await loadRegistry();

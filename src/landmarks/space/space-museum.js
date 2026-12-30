@@ -25,8 +25,6 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   const staging=group("space_museum_studio_streets");
   const cube=new T.BoxGeometry(1,1,1);
   const rodShape=new T.CylinderGeometry(1,1,1,8);
-  const tapered=new T.CylinderGeometry(.60,1,1,8);
-  const sphere=new T.IcosahedronGeometry(1,1);
   const flat=new T.PlaneGeometry(1,1);
   const dummy=new T.Object3D();
   const batches=new Map();
@@ -108,11 +106,23 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     shaded.addColorStop(.81,"#69797400");shaded.addColorStop(1,"#455e6135");
     ctx.fillStyle=shaded;ctx.fillRect(0,0,w,h);
   });
+  // Blue-grey stone setts round the dome (photograph of 2022-10-26).
+  const settFinish=texture(512,512,(ctx,w,h)=>{
+    ctx.fillStyle="#5d6264";ctx.fillRect(0,0,w,h);
+    for(let j=0;j<16;j++)for(let i=-1;i<11;i++){
+      const l=(rand()-.5)*46,x=i*51.2+(j%2)*25.6,y=j*32,warm=rand()>.86?13:0;
+      ctx.fillStyle=`rgb(${Math.round(126+l+warm)},${Math.round(136+l)},${Math.round(142+l-warm)})`;
+      ctx.beginPath();ctx.roundRect(x+2,y+2,47.5,28.3,5);ctx.fill();
+      ctx.fillStyle="#ffffff1c";ctx.fillRect(x+5,y+3.5,41,2.4);
+    }
+  });
   const m={
     tile:metreMaterial(0xf3e8e0,tiles,.77,3.32,2.02,.012),
     soffit:metreMaterial(0xc7aa98,tiles,.86,3.52,2.15,.010),
     brick:metreMaterial(0xffe2da,redBrick,.91,3.56,2.29,.024),
     apron:metreMaterial(0xf3ebd6,apronFinish,.89,3.49,3.51,.019),
+    court:metreMaterial(0x8f7d78,redBrick,.91,3.56,2.29,.024),
+    setts:metreMaterial(0xffffff,settFinish,.9,2,2,.02),
     concrete:metreMaterial(0xe7e2d9,concreteFinish,.88,4.16,4.05,.018),
     dark:metreMaterial(0xada9a0,darkFinish,.89,1.84,2.21,.013),
     cream:mat(0xcbb39d,.81), coping:mat(0xd8beab,.68), grout:mat(0x8a8171),
@@ -123,8 +133,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     inside:mat(0x333e3c,.90), warm:mat(0xffdc9d,.50,{emissive:0xfdb963,emissiveIntensity:.22}),
     shell:mat(0xece9df,.84,{map:domeFinish,bumpMap:domeFinish,bumpScale:.064}),
     wall:mat(0xb99474), grass:mat(0x576747,.95), earth:mat(0x665843,.95),
-    asphalt:mat(0x495152,.96), roadWhite:mat(0xc6c2ab,.82), yolk:mat(0xc3a249,.86),
-    trunk:mat(0x5c4b3b,.92), shrubs:[0x344b32,0x44653c,0x64804b,0x7b8749,0x4c673b,0x52735a].map(c=>mat(c,.86,{side:T.DoubleSide}))
+    asphalt:mat(0x495152,.96), roadWhite:mat(0xc6c2ab,.82), yolk:mat(0xc3a249,.86)
   };
   m.glazing.forEach((mat,i)=>hk.glass("entry"+i,mat,.48,16,1.39));
   for(const metal of [m.steel,m.trim,m.gunmetal])hk.satin(metal,.48);
@@ -282,7 +291,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   for(let i=0;i<apronOuter.length;i++){
     const [x,z]=apronOuter[i],[xx,zz]=apronOuter[(i+1)%apronOuter.length];
     if(x<-.8&&z>-13&&z<16) continue;
-    beam(drum,m.wall,v(x,.52,z),v(xx,.52,zz),.21,.18,cube);
+    beam(drum,m.brick,v(x,.46,z),v(xx,.46,zz),.42,.36,cube);
     for(const r of [.77,1.45]) beam(drum,m.trim,v(x,r,z),v(xx,r,zz),.037,.056,cube);
     if(i%2===0){
       const a=v(x,.63,z),b=v(x,1.47,z);
@@ -468,7 +477,9 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
   const site=[[ -45.25,-4.98],[-10.89,-27.81],[2.46,-28.53],[34.86,-27.03],
     [45.29,-12.72],[45.88,27.0],[29.64,38.75],[.61,38.79],[-4.93,33.45],[-5.01,21.15],
     [-23.25,21.27],[-45.02,21.41]];
-  paved(plaza,m.concrete,site,.075,.19);
+  // Red-brown brick before the entrance and west of it (2021-07-22), setts on the side of the dome.
+  paved(plaza,m.court,[...site.slice(0,3),[6,-28.37],[6,38.78],...site.slice(7)],.075,.19);
+  paved(plaza,m.setts,[[6,-28.37],...site.slice(3,7),[6,38.78]],.075,.19);
   const redCourt=[[-18.36,-22.55],[-7.25,-23.3],[-5.54,-17.96],[-4.76,-4.82],
     [-19.77,-5.04],[-30.18,-5.33],[-30.16,-13.82],[-22.32,-13.72],[-19.7,-17.55]];
   paved(plaza,m.brick,redCourt,.144,.038);
@@ -526,7 +537,6 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     [[-43.5,-6.1],[-33.3,-6.2],[-33.65,-10],[-29.57,-13.89],[-25.1,-14.92],[-17.11,-17.4],
       [-17.75,-23.2],[-25.02,-21.57],[-34.98,-15.68],[-42.53,-10.7]],
     [[-31.41,-12.5],[-23.55,-14.41],[-19.1,-15.0],[-19.4,-12.2],[-27.13,-9.08],[-31.5,-9.52]],
-    [[34.31,-24.82],[41.73,-18.22],[43.92,-11.85],[42.18,-7.44],[37.77,-8.22],[35.47,-16.43]],
     [[38.8,27.52],[44.79,22.81],[43.6,11.73],[41.38,14.89],[37.31,25.13]]
   ];
   function within(poly,x,z){
@@ -537,64 +547,22 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     }
     return inside;
   }
-  const leafBlade=new T.PlaneGeometry(1,1,2,3);
-  const lp=leafBlade.getAttribute("position");
-  for(let i=0;i<lp.count;i++){
-    const x=lp.getX(i),y=lp.getY(i),t=y+.5;
-    lp.setXYZ(i,x*(.14+.86*Math.sin(t*Math.PI)),y,.18*Math.sin(t*Math.PI)-Math.abs(x)*.17);
-  }
-  leafBlade.computeVertexNormals();
+  // Trees and shrubs come from the shared grove. The corner towards Nathan Road is brick paving without a bed or a tree (photograph of 2022-10-26).
+  const grove=window.HK_PROPS.grove({group:foliage,seed:"space-museum"},detail==="map"||detail==="district"?"map":undefined);
   for(const [index,bed] of gardens.entries()){
     paved(foliage,m.tile,bed,.28,.212);
     paved(foliage,m.grass,bed.map(([x,z])=>[x+.12,z+.12]),.31,0);
     const x0=Math.min(...bed.map(a=>a[0])),x1=Math.max(...bed.map(a=>a[0]));
     const z0=Math.min(...bed.map(a=>a[1])),z1=Math.max(...bed.map(a=>a[1]));
-    for(let x=x0+.32;x<x1;x+=.69) for(let z=z0+.38;z<z1;z+=.63){
-      const X=x+(rand()-.5)*.42,Z=z+(rand()-.5)*.43;
-      if(!within(bed,X,Z)) continue;
-      if(index===0&&X>-33.8&&X<-22.45&&Z>-17.10&&Z<-8.3) continue;
-      const r=.22+rand()*.28;
-      const y=.32+r*.35,tone=Math.floor(rand()*m.shrubs.length);
-      batch(foliage,sphere,m.shrubs[tone],v(X,y,Z),v(r,r*.40,r*.84),rand()*TAU);
-      for(let j=0;j<4;j++){
-        const a=rand()*TAU;
-        const radius=.085+rand()*r*.69;
-        batch(foliage,leafBlade,m.shrubs[(tone+j*2)%6],
-          v(X+Math.cos(a)*radius,y+r*.25+rand()*.09,Z+Math.sin(a)*radius),
-          v(.15+rand()*.11,.19+rand()*.14,1),a,v(Math.cos(a),rand()*1.12,Math.sin(a)).normalize());
-      }
-    }
+    // Rows of shrubs 1.1 m apart, each as far as the bed reaches; the first bed leaves the second one free.
+    const free=(x,z)=>within(bed,x,z)&&!(index===0&&x>-33.8&&x<-22.45&&z>-17.10&&z<-8.3);
+    let run=[],row=0;const end=()=>{if(run.length>1)grove.shrubs([run[0],run.at(-1)],{height:.55+.2*(row%3)/2,width:1.1,kind:row%3===1?"light":"green",seed:index*20+row});run=[];};
+    for(let z=z0+.55;z<z1;z+=1.1,row++){for(let x=x0;x<=x1;x+=.4)if(free(x,z))run.push([x,.31,z]);else end();end();}
   }
-  function tree(x,z,y,h,spread){
-    const base=v(x,y,z),fork=v(x+.18,y+.57*h,z-.14);
-    beam(foliage,m.trunk,base,fork,.10+h*.014,.11+h*.013,tapered);
-    beam(foliage,m.trunk,fork,v(x+.26,y+h*.84,z-.11),.101,.086,tapered);
-    for(let i=0;i<9;i++){
-      const a=i*2.399+rand()*.23,re=spread*(.51+rand()*.34);
-      const middle=v(x+Math.cos(a)*re*.57,y+h*(.67+rand()*.13),z+Math.sin(a)*re*.58);
-      const end=v(x+Math.cos(a)*re,y+h*(.76+rand()*.21),z+Math.sin(a)*re);
-      beam(foliage,m.trunk,fork,middle,.058,.067,tapered);
-      beam(foliage,m.trunk,middle,end,.033,.039,tapered);
-      for(let j=0;j<5;j++){
-        const p=middle.clone().lerp(end,j*.221);
-        p.add(v((rand()-.5)*spread*.67,rand()*h*.133,(rand()-.5)*spread*.61));
-        const rr=spread*(.22+rand()*.12);
-        batch(foliage,sphere,m.shrubs[(j*3+i)%6],p,v(rr*.76,rr*.51,rr*.71),rand()*TAU);
-        for(let k=0;k<21;k++){
-          const ang=k*2.399+rand()*.94;
-          const off=v(Math.cos(ang)*rr*(.41+rand()*.51),(.13+rand()*.54)*rr,Math.sin(ang)*rr*(.56+rand()*.31));
-          batch(foliage,leafBlade,m.shrubs[(k+j+i)%6],p.clone().add(off),
-            v(.19+rand()*.20,.32+rand()*.35,1),rand()*2,v(Math.cos(ang),rand()-.29,Math.sin(ang)).normalize());
-        }
-      }
-    }
-  }
-  tree(-40.82,-10.27,.32,8.7,5.95);
-  tree(-35.50,-15.09,.32,6.80,4.08);
-  tree(-27.49,-17.58,.34,5.03,3.38);
-  tree(38.9,-18.81,.34,8.64,5.52);
-  tree(42.63,19.26,.34,5.94,3.83);
-  for(const [x,z,d] of [[14.2,-27.51,1],[25.7,-27.02,1],[-11.2,-27.8,1],[44.95,0,0],[45.18,19.28,0]]){
+  for(const [x,z,h,spread,kind] of [[-40.82,-10.27,8.7,9.5,"camphor"],[-35.50,-15.09,6.80,6.6,"camphor"],[-27.49,-17.58,5.03,5.2,"camphor"],[42.63,19.26,5.94,4.4,"acacia"]])
+    grove.tree(x,.32,z,h,{kind,spread,seed:Math.round(x+z)&7});
+  grove.plant("space_museum_grove");
+  for(const [x,z,d] of [[44.95,0,0],[45.18,19.28,0]]){
     const h=4.45;
     cylinder(plaza,m.gunmetal,x,.43,z,.12,.85);
     beam(plaza,m.gunmetal,v(x,.0,z),v(x,h,z),.055);
@@ -603,7 +571,7 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     box(plaza,m.gunmetal,b.x,b.y,b.z,.38,.115,.229);
     box(plaza,m.warm,b.x,b.y-.062,b.z,.24,.023,.158);
   }
-  for(const [x,z,angle] of [[-27.9,-14.83,-.42],[-34.6,-13.18,-.27],[39.9,-15.75,.86],[41.44,13.05,1.5],[29.0,34.73,-.38]]){
+  for(const [x,z,angle] of [[-27.9,-14.83,-.42],[-34.6,-13.18,-.27],[41.44,13.05,1.5],[29.0,34.73,-.38]]){
     box(plaza,m.wall,x,.37,z,2.16,.46,.68,angle);
     for(let i=0;i<4;i++)box(plaza,m.coping,x+Math.sin(angle)*(i-1.5)*.143,.614,z+Math.cos(angle)*(i-1.5)*.143,2.23,.054,.122,angle);
   }
@@ -611,17 +579,6 @@ window.buildHongKongSpaceMuseum=function buildHongKongSpaceMuseum(detail){
     const x=6+i*3.8;
     box(plaza,m.slate,x,.10,-26.96,.457,.043,.365);
     for(let j=0;j<7;j++) box(plaza,m.gunmetal,x+(j-3)*.053,.125,-26.96,.018,.025,.304);
-  }
-  const curb=[[-43.7,-11.0],[-18.8,-27],[-10.7,-29.2],[34.79,-28.95],[39.5,-24.03]];
-  for(let i=1;i<curb.length;i++){
-    const [x,z]=curb[i-1],[xx,zz]=curb[i];
-    beam(plaza,m.concrete,v(x,.11,z),v(xx,.11,zz),.268,.189,cube);
-    for(const h of [.55,1.13])beam(plaza,m.steel,v(x,h,z),v(xx,h,zz),.025,.052,cube);
-    const n=Math.ceil(Math.hypot(xx-x,zz-z)/2.10);
-    for(let j=0;j<=n;j++){
-      const a=v(lerp(x,xx,j/n),.125,lerp(z,zz,j/n));
-      beam(plaza,m.gunmetal,a,a.clone().add(v(0,1.05,0)),.042);
-    }
   }
   const softRoad=texture(512,128,(ctx,w,h)=>{
     const image=ctx.createImageData(w,h),D=image.data;

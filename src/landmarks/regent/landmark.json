@@ -10,6 +10,7 @@
   "heading": -3.667,
   "height": 64,
   "breadth": 135,
+  "props": ["grove"],
   "azimuth": -0.56,
   "focusZoom": 17.61,
   "pinBearing": -16,

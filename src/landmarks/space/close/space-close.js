@@ -5,7 +5,7 @@ window.SpaceMuseumClose=api=>{
   const group=(parent,name)=>{const g=new T.Group();g.name="space_museum_"+name;parent.add(g);return g;},lights=[],glow=(color,day=.15,night=1)=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([m,day,night]);return m;};
   const near=window.HK_PROPS,Q=new T.Object3D(),many=(g,geometry,material,poses,name)=>{const m=new T.InstancedMesh(geometry,material,poses.length);poses.forEach(([p,turn=0,tilt=0,k=1],i)=>{Q.position.set(...p);Q.rotation.set(tilt,turn,0,"YXZ");Q.scale.setScalar(k);Q.updateMatrix();m.setMatrixAt(i,Q.matrix);});m.computeBoundingBox();m.computeBoundingSphere();m.name="space_museum_"+name;g.add(m);return m;};
   const along=(path,step,start=step/2)=>{const out=[];let left=start;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);while(left<=l){out.push([lerp(a[0],b[0],left/l),lerp(a[1],b[1],left/l),(b[0]-a[0])/l,(b[1]-a[1])/l]);left+=step;}left-=l;}return out;};
-  Object.assign(M,{ball:std("#d8d5cb",.45),jet:std("#e9efef",.2,0,{transparent:true,opacity:.75}),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#4d4c4e",.95),white:std("#d9d6cd",.85),cabinet:std("#9b9c94",.6),cream:std("#c9bfac",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#90968b",.6,.12),bronzeDark:std("#666c62",.68,.12),rust:std("#7a5340",.9),
+  Object.assign(M,{ball:std("#d8d5cb",.45),jet:std("#e9efef",.2,0,{transparent:true,opacity:.75}),lampHead:std("#3b3a37",.6,.3),lamp:glow("#ffd9a0",.05,1.6),down:glow("#fff0d2",.35,1.5),carpet:std("#504d4b",.95),white:std("#d9d6cd",.85),cabinet:std("#9b9c94",.6),cream:std("#cdb592",.85),blue:std("#33475a",.7),navy:std("#141d3a",.65),counter:std("#8e8c88",.55),counterTop:std("#a5a39f",.35),chrome:std("#c4c4c1",.3,.4),louvre:std("#cfd0cb",.55,.1),nose:M.nose,stud:std("#a3a6a5",.4,.5),notice:std("#c9c8b8",.7),bronze:std("#90968b",.6,.12),bronzeDark:std("#666c62",.68,.12),rust:std("#7a5340",.9),
     pane:std("#20282a",.08,.1,{transparent:true,opacity:.42}),film:std("#c8cccb",.3,0,{transparent:true,opacity:.42})});
 
   // An own abstract picture of a night sky: what really hangs on the building changes.
@@ -81,6 +81,8 @@ window.SpaceMuseumClose=api=>{
     for(const [x,a] of [[DX[0]+.05,1.45],[DX[1]-.05,Math.PI-1.45]]){const leaf=new T.Group();leaf.position.set(x,Y,Z0+.06);leaf.rotation.y=-a;const p=new T.Mesh(new T.PlaneGeometry(1.24,2.2),M.pane.clone());p.material.side=T.DoubleSide;p.position.set(.62,1.12,0);const f=new T.Mesh(new T.PlaneGeometry(1.2,1.05),M.film);f.material.side=T.DoubleSide;f.position.set(.62,.85,.012);leaf.add(p,f);hall.add(leaf);}
     const film=new T.Mesh(new T.PlaneGeometry(1.3,1.1),M.film);film.position.set(DX[1]+.75,Y+.95,Z0-.03);film.rotation.y=Math.PI;hall.add(film);
   }
+  // The hall is lit warm (photographs of 2020): what stands inside it gets light of its own.
+  for(const [k,v] of [["cream",.42],["white",.40],["carpet",.22],["counter",.28],["counterTop",.28],["blue",.3]]){M[k].emissive=M[k].color.clone().multiply(new T.Color(1,.84,.62));M[k].emissiveIntensity=v;}
   // ---- the hall itself, as photographed in January 2020; the depth is a guess, everything beyond is closed
   {
     const g=inside,back=14.6,W=-21,duskline=[];const domeEdge=Array.from({length:13},(_,i)=>{const p=dome(lerp(4.75,9.75,i/12),1.6);return [p[0]-.02,p[2]];});
@@ -109,7 +111,7 @@ window.SpaceMuseumClose=api=>{
       M.nebula=std("#ffffff",.3,0,{map:art,side:T.DoubleSide});for(const path of [n1,n2])for(let i=1;i<3;i++){const [p,q]=[path[i-1],path[i]];wall(g,M.cream,p,q,3.75,4.5);wall(g,M.cream,q,p,3.75,4.5);const o=offset([p,q],path===n1?-.012:.012);path===n1?wall(g,M.dark,o[0],o[1],3.98,4.2):wall(g,M.dark,o[1],o[0],3.98,4.2);const l=Math.hypot(q[0]-p[0],q[1]-p[1]);face(g,M.nebula,[[p[0],4.6,p[1]],[q[0],4.6,q[1]],[q[0],5.4,q[1]],[p[0],5.4,p[1]]],[[0,0],[l/7,0],[l/7,1],[0,1]]);rod(g,M.chrome,[p[0],5.47,p[1]],[q[0],5.47,q[1]],.03);}
     }
     // stair to the upper floor (its place in the hall is a guess)
-    {const n=21,z0=10.6,x=[-20.4,-17.6],run=.29,r=3.4/n;for(let i=0;i<n;i++){const zz=z0-i*run,y=Y+(i+1)*r;wall(g,M.carpet,[x[0],zz],[x[1],zz],y-r,y);flat(g,M.carpet,[[x[0],zz],[x[0],zz-run],[x[1],zz-run],[x[1],zz]],y);rod(g,M.steel,[x[0],y-.01,zz],[x[1],y-.01,zz],.018,4);}for(const xx of [x[0],(x[0]+x[1])/2,x[1]])rod(g,M.chrome,[xx,Y+.95,z0],[xx,Y+.95+3.4,z0-n*run],.03);}
+    {const n=21,z0=10.6,x=[-20.4,-17.6],run=.29,r=3.4/n;for(let i=0;i<n;i++){const zz=z0-i*run,y=Y+(i+1)*r;wall(g,M.carpet,[x[0],zz],[x[1],zz],y-r,y);flat(g,M.carpet,[[x[0],zz],[x[0],zz-run],[x[1],zz-run],[x[1],zz]],y);rod(g,M.steel,[x[0],y-.01,zz],[x[1],y-.01,zz],.03,4);}for(const xx of [x[0]+.08,(x[0]+x[1])/2,x[1]]){const e=[[xx,Y+.12,z0],[xx,Y+.12+3.4,z0-n*run],[xx,Y+.88+3.4,z0-n*run],[xx,Y+.88,z0]],uv=[[0,0],[1,0],[1,1],[0,1]];face(g,M.pane,e,uv);face(g,M.pane,[...e].reverse(),uv);for(let i=0;i<=n;i+=3)rod(g,M.chrome,[xx,Y+i*r,z0-i*run],[xx,Y+.95+i*r,z0-i*run],.02,5);}for(const xx of [x[0]+.08,(x[0]+x[1])/2,x[1]])rod(g,M.chrome,[xx,Y+.95,z0],[xx,Y+.95+3.4,z0-n*run],.03);}
     // ceiling lights, dark show cases at the far end, tactile path from the doors
     const lamps=[];for(let x=-14.4;x<-6;x+=1.9)for(let z=-3.6;z<14;z+=2.1){const p=domeEdge.reduce((m,e)=>Math.abs(e[1]-z)<Math.abs(m[1]-z)?e:m);if(x<p[0]-.8)lamps.push([[x,H.box-.062,z],0,Math.PI/2]);}for(let z=-1.6;z<14;z+=2.1)lamps.push([[-16.8,4.14,z],0,Math.PI/2],[[-19.4,4.14,z],0,Math.PI/2]);
     many(g,new T.CircleGeometry(.1,12),M.down,lamps,"hall_lights");
@@ -148,6 +150,10 @@ window.SpaceMuseumClose=api=>{
     for(let i=0;i<11;i++){const s0=.06+i*.083,s1=s0+.045,t0=T0[i],t1=T1[i],o=.11,u=[[s0*12,t0*13],[s1*12,t0*13],[s1*12,t1*13],[s0*12,t1*13]];face(G.roof,M.wall,[P(s1,t0,o),P(s0,t0,o),P(s0,t1,o),P(s1,t1,o)],[u[1],u[0],u[3],u[2]]);
       for(const [a,b] of [[[s0,t0],[s0,t1]],[[s0,t1],[s1,t1]],[[s1,t1],[s1,t0]],[[s1,t0],[s0,t0]]])face(G.roof,M.edge,[P(...a,0),P(...b,0),P(...b,o),P(...a,o)],[[0,0],[1,0],[1,.11],[0,.11]]);}
   }
+  // Lines between the roof's bays.
+  {for(let x=-40;x<-1;x+=4.2)flat(G.roof,M.line,[[x,-4],[x+.12,-4],[x+.12,x<-21.8||x>-6?14.5:4.2],[x,x<-21.8||x>-6?14.5:4.2]].filter(p=>p[0]<-3.6),H.roof+.03);for(let z=0;z<4.5;z+=4.2)flat(G.roof,M.line,[[-24,z],[-3.6,z],[-3.6,z+.12],[-24,z+.12]],H.roof+.032);}
+  // A low kerb holds the lawn along the steps and the platform.
+  {const e=[[-15.9,-24.5],[-11,-21.5],[-7.3,-18.5],[-9.9,-16.9]],q=offset(e,.14),y=[.16,.8,.8,.8];for(let i=1;i<e.length;i++){const a=[y[i-1],y[i]];wall(G.ground,M.brick,e[i],e[i-1],-.05,[a[1],a[0]]);wall(G.ground,M.brick,q[i-1],q[i],-.05,a);face(G.ground,M.brick,[[e[i][0],y[i],e[i][1]],[q[i][0],y[i],q[i][1]],[q[i-1][0],y[i-1],q[i-1][1]],[e[i-1][0],y[i-1],e[i-1][1]]],[[0,0],[.14,0],[.14,3],[0,3]]);}}
   // Floodlights in the grass; the banyan's hanging roots.
   {
     const spots=[[-21,.55,-13],[-24,.5,-14.6],[-19.8,.55,-10.6]];for(const [x,y,z] of spots)box(G.garden,M.lampHead,x-.2,x+.2,y-.05,y+.2,z-.13,z+.13);

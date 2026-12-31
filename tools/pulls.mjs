@@ -1,7 +1,8 @@
 // For the maintainer: see whose turn each pull request is, check several at once, tidy up after a merge.
 //
 //   npm run pulls                        every open pull request, sorted by whose turn it is
-//   npm run pulls -- 23 27 41            check these: one table, one picture sheet and a draft reply for each
+//   npm run pulls -- 23 27 41            check these: one table, one picture sheet and a draft reply for each,
+//                                        with what the official 3D model says otherwise where its link is here
 //   npm run pulls -- --clean 23 27       remove the working copies of these again
 //   npm run pulls -- --merged <id> ...   after merging: a branch with the wishlist and fonts brought up to date
 //
@@ -11,7 +12,7 @@
 // shots/pulls/<number>/tree, ready for `npm run match -- <id> --look`. Nothing is posted or pushed.
 import {execFile,execFileSync} from "node:child_process";
 import {existsSync} from "node:fs";
-import {mkdir,readFile,readdir,rm,writeFile} from "node:fs/promises";
+import {mkdir,readFile,readdir,rm,symlink,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {promisify} from "node:util";
@@ -63,6 +64,16 @@ export function findings(output){
   return {fails,warnings:warnings.filter(w=>!fails.includes(w))};
 }
 
+// What the official 3D model says otherwise: the lines the ruler marks, under their own headings.
+export function measured(output){
+  const out=[];let head=null;
+  for(const line of output.split("\n")){
+    if(/^(Roofs and terraces|Walls)\s/.test(line)) head=line;
+    else if(line.endsWith("<")){if(head){out.push(head);head=null;}out.push(line.replace(/\s*<$/,""));}
+  }
+  return out;
+}
+
 function openPulls(){
   const [owner,name]=repo.split("/");
   const query=`{repository(owner:"${owner}",name:"${name}"){pullRequests(states:OPEN,first:100,orderBy:{field:CREATED_AT,direction:ASC}){nodes{number title headRefOid headRefName mergeable author{login}
@@ -110,7 +121,7 @@ const run=promisify(execFile),shards=Array.from({length:6},(_,i)=>`tools/landmar
 // Node's fetch passes a proxy by unless told not to.
 const env={...process.env,...(["https_proxy","HTTPS_PROXY","http_proxy","HTTP_PROXY"].some(name=>process.env[name])?{NODE_USE_ENV_PROXY:"1"}:{})};
 async function tool(tree,...args){
-  try{const {stdout,stderr}=await run(process.execPath,args,{cwd:tree,env,maxBuffer:64e6});return {ok:true,output:stdout+stderr};}
+  try{const {stdout,stderr}=await run(process.execPath,args,{cwd:tree,env,maxBuffer:64e6,timeout:600e3});return {ok:true,output:stdout+stderr};}
   catch(error){return {ok:false,output:(error.stdout??"")+(error.stderr??"")||String(error)};}
 }
 
@@ -127,23 +138,36 @@ async function contact(own,tree,id){
   }finally{await page.close();}
 }
 
+// Heights and walls against the official 3D model, on a computer that has the link for it (tools/ruler.mjs).
+async function measure(tree,ids){
+  const data=path.join(root,"shots","ruler"),there=path.join(tree,"shots","ruler");
+  if(!existsSync(path.join(data,"link.txt"))) return [];
+  await mkdir(path.dirname(there),{recursive:true});if(!existsSync(there)) await symlink(data,there);
+  const out=[];for(const id of ids) out.push({id,...await tool(tree,"tools/ruler.mjs",id)});
+  return out;
+}
+
 async function check(pull){
   const {tree,ids,own}=pull,jobs=ids.map(id=>[`inspect ${id}`,"tools/landmark.mjs","inspect",id]);
   // The rest of main has passed CI; what is new here is these landmarks.
   if(ids.length) jobs.push(["studio check","tools/studio.mjs","check",...ids],["npm test","--test",`--test-name-pattern=^(${ids.join("|")}): `,...shards]);
   // They only read the tree, apart from inspect's own shots/<id>/.
+  const ruler=measure(tree,ids);
   const results=await Promise.all(jobs.map(async([label,...args])=>{const from=Date.now(),r=await tool(tree,...args);return {label,seconds:Math.round((Date.now()-from)/1000),...r};}));
   const all=findings(results.map(r=>r.output).join("\n"));
   // A tool that stopped without saying why still has to show.
   for(const r of results) if(!r.ok&&!findings(r.output).fails.length) all.fails.push(`${r.label}: ${r.output.trim().split("\n").slice(-3).join(" ")}`);
   const sheets=[];for(const id of ids) sheets.push(await contact(own,tree,id));
+  const official=await ruler;
+  for(const o of official) await writeFile(path.join(own,`${o.id}-ruler.txt`),o.output);
   const notes=results.flatMap(r=>r.output.split("\n").filter(l=>/^\s+(budget|site|edge|viewer)\s/.test(l)).map(l=>l.trim().replace(/\s+/g," ")));
   const say=[`#${pull.number} · ${ids.join(", ")||"no landmark"} · ${pull.sha.slice(0,7)}`,"",...notes.map(l=>"- "+l),"",
     `## 要改（程式查到 ${all.fails.length} 項）`,"",...all.fails.map(l=>"- "+l),"",`## 請看一看（${all.warnings.length} 項）`,"",...all.warnings.map(l=>"- "+l),"",
     ...(pull.scope.problems.length||pull.groups.shared.length||pull.groups.indexes.length?["## 地標以外的檔案（沒有放進這次檢查）","",...[...pull.groups.shared,...pull.groups.indexes].map(f=>"- "+f),""]:[]),
+    ...official.flatMap(o=>[`## 和地政總署三維模型比：${o.id}`,"",...(o.ok?["```",...measured(o.output),"```","有出入的先對照有日期的照片，兩邊不一致時以照片為準。"]:[`沒有量到：${o.output.trim().split("\n").at(-1)}`]),""]),
     "## 看圖","","待填：對照照片逐項看，寫明位置和數字。"];
   await writeFile(path.join(own,"reply.md"),say.join("\n")+"\n");
-  return {...pull,...all,sheets,times:results.map(r=>`${r.label} ${r.seconds} s`).join(", ")};
+  return {...pull,...all,sheets,official,times:results.map(r=>`${r.label} ${r.seconds} s`).join(", ")};
 }
 
 async function checkAll(numbers){
@@ -156,6 +180,7 @@ async function checkAll(numbers){
     console.log(`\n#${p.number} ${p.ids.join(", ")||"no landmark"} at ${p.sha.slice(0,7)}: ${r.fails.length} to fix, ${r.warnings.length} to look at (${r.times})`);
     for(const l of r.fails) console.log("  FAIL  "+l.slice(0,240));
     for(const l of r.warnings) console.log("  warn  "+l.slice(0,240));
+    for(const o of r.official) console.log(`  ruler ${o.id}: ${o.ok?`${measured(o.output).filter(l=>/^\s/.test(l)).length} places differ from the official model by more than half a metre, see the draft reply`:o.output.trim().split("\n").at(-1)}`);
     if(p.groups.shared.length) console.log(`  READ  not laid over main: ${p.groups.shared.join(", ")}`);
   }}));
   console.log(`\nPictures and draft replies:\n${pulls.map(p=>`  ${path.relative(root,p.own)}/  ${done.get(p.number).sheets.filter(Boolean).map(f=>path.basename(f)).join(", ")} reply.md`).join("\n")}

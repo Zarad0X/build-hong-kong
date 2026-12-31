@@ -22,6 +22,8 @@ window.buildTempleStreet=detail=>{
   const goldTrim=metal(0xc69838,.48);          // antique gilt frames & calligraphy highlights
   const bronzeCarve=mat(0x826032,.48,.22);     // antique gilt-ochre carved lotus brackets (雀替)
   const friezeIvory=mat(0xe2dccb,.22,.08);     // glossy Shiwan ceramic glaze base
+  const friezeGreen=mat(0x224230,.28,.08);     // far-LOD continuous dark jade-green ceramic frieze rail
+  const friezeOrange=mat(0xd47628,.30,.10);    // far-LOD continuous warm orange ceramic floral trim band
 
   // Flanking building palettes calibrated from 2017–2025 photos (04, 10, 30, 39, 40, 41, 50)
   const siu1fPink=mat(0xd8bcc6,.88,.02);       // 韶興大廈 1/F dusty-pink peeling stucco wall
@@ -98,53 +100,52 @@ window.buildTempleStreet=detail=>{
   // 1. TEMPLE STREET ARCHWAY (牌樓, 2010 — 10.5 m tall x 8.9 m outer roof span)
   // ============================================================================
   for(const cx of [-3.12,3.12]){
-    tube(body,archRed,cx,4.12,0,0.425,6.40,0.425,far?14:24);
+    tube(body,archRed,cx,4.15,0,0.425,6.46,0.425,far?14:24);
     tube(body,archRedDark,cx,0.97,0,0.455,0.10,0.455,far?14:22);
-    tube(body,archRedDark,cx,7.28,0,0.455,0.12,0.455,far?14:22);
+    tube(body,archRedDark,cx,7.30,0,0.455,0.12,0.455,far?14:22);
     if(far){
       tube(base,plinthStone,cx,0.47,0,0.48,0.94,0.56,14);
       tube(base,plinthStone,cx,0.06,0,0.60,0.12,0.62,14);
     }
   }
-  // Inner square hanging posts rise cleanly ALL THE WAY up into the white soffit (01.jpg!), with small side bracket ears
-  for(const px of [-1.79,1.79]){
-    box(body,archRed,px,7.03,0,0.36,3.86,0.36);
-    box(body,archRedDark,px,5.08,0,0.44,0.10,0.44);
-    box(body,archRedDark,px,5.16,0,0.40,0.07,0.40);
-    // Compact curved inner bracket ear hugging the rising post (matches 01.jpg!)
+  // Two prominent inner red square columns stand PROUD IN FRONT OF the upper crossbeam, plaque &
+  // ceramic frieze (z = ±0.31 vs ±0.12..±0.17), running straight down from central soffit past lower beam (01.jpg & 04.jpg!)
+  for(const px of [-1.80,1.80]){
+    box(body,archRed,px,7.01,0,0.34,3.90,0.62);
+    // Recessed compact inner & outer curved bracket ears high near the soffit (aligned with dougong arms, never breaking column faces!)
     const inDir=px<0?1:-1;
-    box(body,archRed,px+inDir*0.26,8.46,0,0.20,0.20,0.28);
-    box(body,archRedDark,px+inDir*0.30,8.58,0,0.12,0.10,0.32);
+    box(body,archRed,px+inDir*0.24,8.46,0,0.20,0.20,0.24);
+    box(body,archRed,px+inDir*0.31,8.57,0,0.09,0.12,0.24);
+    box(body,archRed,px-inDir*0.22,8.46,0,0.16,0.20,0.24);
+    box(body,archRed,px-inDir*0.28,8.57,0,0.08,0.12,0.24);
   }
-  box(body,archRed,0,5.55,0,5.88,0.22,0.42);
-  box(body,archRedDark,0,5.42,0,5.88,0.06,0.34);
-  box(body,archRed,0,6.50,0,5.88,0.14,0.36);
-  // Sleeker upper main crossbeam (y = 7.66..8.16 -> leaves wide 0.76 m open sky zone under central soffit per 01.jpg!)
-  box(body,archRed,0,7.91,0,3.86,0.50,0.40);
-  box(body,archRedDark,0,7.65,0,3.92,0.06,0.44);
-  box(body,archRedDark,0,8.17,0,3.92,0.06,0.44);
-  for(const sx of [-2.36,2.36]) box(body,archRed,sx,6.88,0,1.08,0.62,0.38);
+  // Sleek recessed lower red support beam beneath ceramic frieze (y = 5.48..5.64, z = ±0.155 -> recessed behind square columns!)
+  box(body,archRed,0,5.56,0,5.88,0.16,0.31);
+  // Clean recessed upper red crossbeam directly above plaque (y = 7.62..8.20, z = ±0.17 -> recessed behind square columns!)
+  box(body,archRed,0,7.91,0,3.32,0.58,0.34);
+  // GENUINE OPEN-AIR VOIDS:
+  //   - Between plaque bottom (y=6.76) & ceramic frieze top (y=6.42): 0.34 m clear open air seeing sky/buildings behind!
+  //   - Between side ceramic friezes (y=6.42) & side mini-roof soffits (y=7.36): 0.94 m clear open air on both sides!
 
-  // Recessed plaque core (depth 0.18 -> +/-0.09 leaves 48 mm clear behind plaqueTex at +/-0.138, zero flicker!)
-  box(body,plaqueBlack,0,7.15,0,3.18,0.92,0.18);
-  box(body,goldTrim,0,7.62,0,3.26,0.045,0.30);
-  box(body,goldTrim,0,6.68,0,3.26,0.045,0.30);
-  box(body,goldTrim,-1.60,7.15,0,0.045,0.94,0.30);
-  box(body,goldTrim, 1.60,7.15,0,0.045,0.94,0.30);
-
-  // Frieze backing beams (depth 0.24 -> +/-0.12 leaves 50 mm clear behind 3D Shiwan frieze at +/-0.17, zero flicker!)
-  box(body,friezeIvory,0,6.05,0,3.20,0.80,0.24);
-  for(const sx of [-2.36,2.36]) box(body,friezeIvory,sx,6.05,0,0.82,0.80,0.24);
-
+  // Far-LOD full-bleed plaque (edge-to-edge between square columns, flush against upper beam) & green/orange ceramic frieze
+  // (In close-LOD, details.js mounts the airtight textured 3D plaque box & watertight sculpted tsCeramicFrieze triad!)
   if(far){
-    for(const dx of [-0.58,0.58]) box(body,archRed,dx,8.56,0,0.22,0.74,0.34);
+    box(body,plaqueBlack,0,7.19,0,3.28,0.86,0.24);
+    for(const [fx,fw] of [[0,3.28],[-2.35,0.80],[2.35,0.80]]){
+      box(body,friezeGreen,fx,6.34,0,fw,0.16,0.31);
+      box(body,friezeOrange,fx,6.235,0,fw,0.05,0.31);
+      box(body,friezeIvory,fx,6.03,0,fw,0.36,0.30);
+      box(body,friezeOrange,fx,5.825,0,fw,0.05,0.31);
+      box(body,friezeGreen,fx,5.72,0,fw,0.16,0.31);
+    }
+    for(const dx of [-0.58,0.58]) box(body,archRed,dx,8.57,0,0.22,0.76,0.32);
   }
-  // Sleek stepped central white plaster soffit (0.24 m thick x 1.50 m deep -> wide sky visible between dougong from street level!)
+  // Sleek stepped central white plaster soffit & side mini-roof soffits seated flush into square columns (zero eaves gaps!)
   box(roof,roofWhite,0,8.995,0,4.00,0.11,1.36);
   box(roof,roofWhite,0,9.115,0,4.22,0.13,1.50);
-  for(const sx of [-3.10,3.10]){
-    box(roof,roofWhite,sx,7.42,0,2.04,0.12,1.34);
-    box(roof,roofWhite,sx,7.54,0,2.24,0.12,1.48);
+  for(const sx of [-1,1]){
+    box(roof,roofWhite,sx*3.03,7.42,0,2.20,0.12,1.34);
+    box(roof,roofWhite,sx*3.08,7.54,0,2.28,0.12,1.48);
   }
   if(far){
     box(roof,roofJade,0,9.34,0,4.62,0.28,1.80);

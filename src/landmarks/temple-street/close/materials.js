@@ -371,8 +371,9 @@ window.templeStreetMaterials=(kit,ctx)=>{
   const fadeWalkMat=makeFadeMat(0x8e594d,"fade-walk",SIDEWALK_BODY);
 
   function addApron(mat,w,l,x,y,z){
-    const mesh=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-Math.PI/2),mat);
-    mesh.position.set(x,y,z);
+    const geo=y>0.05?new T.BoxGeometry(w,0.14,l):new T.PlaneGeometry(w,l).rotateX(-Math.PI/2);
+    const mesh=new T.Mesh(geo,mat);
+    mesh.position.set(x,y>0.05?y-0.07:y,z);
     mesh.receiveShadow=true;
     mesh.name="studio_only_road_extension";
     ground.add(mesh);
@@ -392,13 +393,15 @@ window.templeStreetMaterials=(kit,ctx)=>{
   addApron(fadeBrickMat,8.90,northLen,-0.80,0.002,-29.20-northLen*0.5);
   addApron(fadeWalkMat,4.00,northLen,-7.25,0.141,-29.20-northLen*0.5);
   addApron(fadeWalkMat,3.00,northLen, 5.15,0.141,-29.20-northLen*0.5);
-  // Outer west & east concrete boundary aprons skirting outer party walls smoothly
+  // Outer west & east concrete boundary aprons skirting outer party walls smoothly (overlap solid core cleanly -> zero perimeter gap!)
   const sideLen=4.36-zNorthMin;
-  addApron(fadeRoadMat,-19.8-xWestMin,sideLen,(xWestMin-19.8)*0.5,0.001,zNorthMin+sideLen*0.5);
-  addApron(fadeRoadMat,xEastMax-22.2,sideLen,(22.2+xEastMax)*0.5,0.001,zNorthMin+sideLen*0.5);
-  // North outer boundary concrete aprons behind 221 & 226
-  addApron(fadeRoadMat,12.0,northLen,-14.0,0.001,-29.20-northLen*0.5);
-  addApron(fadeRoadMat,15.0,northLen, 14.0,0.001,-29.20-northLen*0.5);
+  addApron(fadeRoadMat,-19.6-xWestMin,sideLen,(xWestMin-19.6)*0.5,0.001,zNorthMin+sideLen*0.5);
+  addApron(fadeRoadMat,xEastMax-22.0,sideLen,(22.0+xEastMax)*0.5,0.001,zNorthMin+sideLen*0.5);
+  // North outer boundary concrete aprons behind 221 & 226 (closed edge-to-edge against side aprons!)
+  const northWestW=-9.25-xWestMin;
+  addApron(fadeRoadMat,northWestW,northLen,xWestMin+northWestW*0.5,0.001,-29.20-northLen*0.5);
+  const northEastW=xEastMax-6.65;
+  addApron(fadeRoadMat,northEastW,northLen,6.65+northEastW*0.5,0.001,-29.20-northLen*0.5);
   // West & East Jordan Road sidewalk feathered wing extensions
   const westW=-19.00-xWestMin;
   if(westW>0.2) addApron(fadeWalkMat,westW,2.86,-19.00-westW*0.5,0.141,2.92);

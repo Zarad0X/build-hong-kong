@@ -12,7 +12,7 @@
 window.templeStreetDetails=(kit,ctx)=>{
   const {T,hk,pi,mat,metal,emit,box,tube,beam,body,base,roof,ground}=kit;
   const {
-    archRed,roofJade,roofWhite,plinthStone,bronzeCarve,friezeIvory,
+    archRed,roofJade,roofWhite,plinthStone,plaqueBlack,bronzeCarve,friezeIvory,
     siuPink,siuGrey,siuPale,darkConcrete,darkSteel,galvSteel,stainless,
     stallGlow,signRed,siuCornerYs,nightWindows,shopRecesses,buildingRefs
   }=ctx;
@@ -92,10 +92,10 @@ window.templeStreetDetails=(kit,ctx)=>{
   emit(base,plinthStone,plinthGeo,-3.12,0,0,1,1,1,0);
   emit(base,plinthStone,plinthGeo, 3.12,0,0,1,1,1,0);
   // 2 freestanding sculpted red dougong brackets in the central bay (exact match to 01.jpg & 04.jpg — wide clear sky windows!)
-  for(const dx of [-0.58,0.58]) emit(body,archRed,dougongGeo,dx,8.18,0,1,1,1,0);
+  for(const dx of [-0.58,0.58]) emit(body,archRed,dougongGeo,dx,8.19,0,1,1,1,0);
   for(const sz of [-0.11,0.11]){
-    emit(body,bronzeCarve,lotusGeo,-2.71,5.45,sz,1,1,1,0);
-    emit(body,bronzeCarve,lotusGeo, 2.71,5.45,sz,1,1,1,pi);
+    emit(body,bronzeCarve,lotusGeo,-2.71,5.50,sz,1,1,1,0);
+    emit(body,bronzeCarve,lotusGeo, 2.71,5.50,sz,1,1,1,pi);
   }
   for(const sc of siuCornerYs){
     const bm=sc.kind==="pink"?siuPink:sc.kind==="grey"?siuGrey:siuPale;
@@ -113,39 +113,42 @@ window.templeStreetDetails=(kit,ctx)=>{
   // ============================================================================
   const KAI_FONT="'Kaiti TC','Kaiti SC','STKaiti','AR PL UKai HK','AR PL UKai TW','Noto Serif TC',serif";
 
-  const plaqueTex=paintTex(1024,300,(g,w,h)=>{
-    // Matte weathered charcoal-slate tablet (01.jpg, 46.jpg!)
+  const plaqueTex=paintTex(1152,300,(g,w,h)=>{
+    // Full-bleed matte weathered charcoal-slate tablet running flush between the two red square columns (01.jpg, 04.jpg, 46.jpg!)
     const bg=g.createLinearGradient(0,0,0,h);
-    bg.addColorStop(0,"#2c3034");bg.addColorStop(0.5,"#22262a");bg.addColorStop(1,"#1a1d20");
+    bg.addColorStop(0,"#303438");bg.addColorStop(0.5,"#2a2e32");bg.addColorStop(1,"#212428");
     g.fillStyle=bg;g.fillRect(0,0,w,h);
-    for(let i=0;i<3000;i++){
-      g.fillStyle=i%2?"rgba(255,255,255,0.032)":"rgba(0,0,0,0.085)";
+    for(let i=0;i<3200;i++){
+      g.fillStyle=i%2?"rgba(255,255,255,0.032)":"rgba(0,0,0,0.075)";
       g.fillRect((i*73)%w,(i*41)%h,3,3);
     }
-    // Antique gilded double border & traditional Chinese cloud-fret corners (01.jpg!)
-    g.strokeStyle="#cfa23e";g.lineWidth=6;g.strokeRect(14,14,w-28,h-28);
-    g.lineWidth=2.5;g.strokeRect(28,26,w-56,h-52);
+    // Crisp antique-gilt outer top/bottom border & bold traditional Chinese key-fret (回紋) corners right up to column edges!
+    g.strokeStyle="#cfa23e";g.lineWidth=6.0;
+    g.beginPath();
+    g.moveTo(6,10);g.lineTo(w-6,10);
+    g.moveTo(6,h-10);g.lineTo(w-6,h-10);
+    g.stroke();
     function fret(cx,cy,sx,sy){
       g.save();g.translate(cx,cy);g.scale(sx,sy);
-      g.strokeStyle="#dcb24c";g.lineWidth=6;
+      g.strokeStyle="#e0b650";g.lineWidth=7.5;g.lineJoin="miter";
       g.beginPath();
-      g.moveTo(0,0);g.lineTo(86,0);g.lineTo(86,28);g.lineTo(48,28);g.lineTo(48,14);
-      g.lineTo(68,14);g.moveTo(0,0);g.lineTo(0,72);g.lineTo(32,72);g.lineTo(32,36);
-      g.lineTo(16,36);g.lineTo(16,56);g.stroke();
+      g.moveTo(0,0);g.lineTo(104,0);g.lineTo(104,36);g.lineTo(54,36);g.lineTo(54,18);
+      g.lineTo(80,18);g.moveTo(0,0);g.lineTo(0,96);g.lineTo(40,96);g.lineTo(40,48);
+      g.lineTo(18,48);g.lineTo(18,74);g.stroke();
       g.restore();
     }
-    fret(18,18,1,1);fret(w-18,18,-1,1);fret(18,h-18,1,-1);fret(w-18,h-18,-1,-1);
+    fret(10,10,1,1);fret(w-10,10,-1,1);fret(10,h-10,1,-1);fret(w-10,h-10,-1,-1);
 
     // Sculpted gilded Kai calligraphy "街 廟" (single fillText per char -> clean "街廟"!)
     g.textAlign="center";g.textBaseline="middle";
-    const grd=g.createLinearGradient(0,26,0,224);
+    const grd=g.createLinearGradient(0,24,0,224);
     grd.addColorStop(0,"#fff5b8");grd.addColorStop(0.38,"#edd064");grd.addColorStop(0.72,"#c69028");grd.addColorStop(1,"#8a5c10");
-    g.font=`700 174px ${KAI_FONT}`;
+    g.font=`700 176px ${KAI_FONT}`;
     g.save();
     g.shadowColor="rgba(0,0,0,0.86)";g.shadowOffsetX=5;g.shadowOffsetY=7;g.shadowBlur=4;
     g.fillStyle=grd;
-    g.fillText("街",w*0.40,h*0.43);
-    g.fillText("廟",w*0.64,h*0.43);
+    g.fillText("街",w*0.415,h*0.43);
+    g.fillText("廟",w*0.615,h*0.43);
     g.restore();
 
     // Fine vertical brush-stroke calligrapher mark & vermilion seal on left (pure graphic — NO unverified fillText!)
@@ -156,22 +159,33 @@ window.templeStreetDetails=(kit,ctx)=>{
       [44,[[-6,-4,6,-4],[0,-7,0,7],[-5,1,5,1],[-4,6,4,6]]],
     ]){
       for(const [x1,y1,x2,y2] of strokes){
-        g.beginPath();g.moveTo(w*0.24+x1,h*0.33+dy+y1);g.lineTo(w*0.24+x2,h*0.33+dy+y2);g.stroke();
+        g.beginPath();g.moveTo(w*0.285+x1,h*0.33+dy+y1);g.lineTo(w*0.285+x2,h*0.33+dy+y2);g.stroke();
       }
     }
-    g.fillStyle="#a8241e";g.fillRect(w*0.233,h*0.56,14,14);
-    g.strokeStyle="#e0b860";g.lineWidth=1.5;g.strokeRect(w*0.233,h*0.56,14,14);
+    g.fillStyle="#a8241e";g.fillRect(w*0.278,h*0.56,14,14);
+    g.strokeStyle="#e0b860";g.lineWidth=1.5;g.strokeRect(w*0.278,h*0.56,14,14);
 
     // Italic gilded serif "Temple        Street" (verbatim 01.jpg, 46.jpg!)
     g.font="italic 700 38px Georgia,'Times New Roman',serif";
     g.save();
     g.shadowColor="rgba(0,0,0,0.70)";g.shadowOffsetX=2;g.shadowOffsetY=3;g.shadowBlur=2;
     g.fillStyle=grd;
-    g.fillText("Temple        Street",w*0.52,h*0.81);
+    g.fillText("Temple        Street",w*0.515,h*0.81);
     g.restore();
   });
-  addSignPlane(body,plaqueTex,3.16,0.90,0,7.15, 0.138,0,0.22);
-  addSignPlane(body,plaqueTex,3.16,0.90,0,7.15,-0.138,pi,0.22);
+  // Single watertight 3D plaque box filling FULL central span (x = ±1.64, y = 6.76..7.62, z = ±0.12)
+  // recessed cleanly 19 cm behind the protruding red square columns, flush against upper beam & open air below!
+  const plaqueFaceMat=new T.MeshStandardMaterial({
+    map:plaqueTex,roughness:0.44,metalness:0.10,
+    emissiveMap:plaqueTex,emissive:new T.Color(0xffffff),emissiveIntensity:0.18
+  });
+  glowSignMats.push({m:plaqueFaceMat,day:0.18,night:1.15});
+  const plaqueMesh=new T.Mesh(
+    new T.BoxGeometry(3.28,0.86,0.24),
+    [plaqueBlack,plaqueBlack,plaqueBlack,plaqueBlack,plaqueFaceMat,plaqueFaceMat]
+  );
+  plaqueMesh.position.set(0,7.19,0);
+  body.add(plaqueMesh);
 
   // 5b. SCULPTED 3D SHIWAN GLAZED CERAMIC RELIEF FRIEZE TRIAD (SEVERE Finding #0!)
   //     2048x1024 master Shiwan ceramic glaze color + true Sobel tangent-space normalMap + glaze roughnessMap
@@ -222,71 +236,120 @@ window.templeStreetDetails=(kit,ctx)=>{
     // Pick channel fill by mode (rough: low value = glossy glaze ~0.12 -> #202020; antique bronze recess ~0.42 -> #6c6c6c)
     const col=(hex,hVal,rVal)=>isC?hex:(isH?hVal:rVal);
 
-    // Ornate carved Shiwan top/bottom frieze rail cell painters (matches 01.jpg & 46.jpg!)
-    function drawFiligreeCell(x0,y0,cw,bh){
-      g.fillStyle=col("#15130f","#242424","#727272");g.fillRect(x0+3,y0+3,cw-6,bh-6);
-      // Outer recessed antique gilt-bronze double molding frame
-      g.strokeStyle=col("#d4a43c","#d0d0d0","#363636");g.lineWidth=4.5;
-      g.strokeRect(x0+7,y0+7,cw-14,bh-14);
-      g.strokeStyle=col("#8a621c","#989898","#4c4c4c");g.lineWidth=2.0;
-      g.strokeRect(x0+13,y0+13,cw-26,bh-26);
-      const cx=x0+cw*0.5,cy=y0+bh*0.5;
-      g.save();
-      if(isC){g.shadowColor="rgba(0,0,0,0.75)";g.shadowBlur=4;g.shadowOffsetX=2;g.shadowOffsetY=2;}
-      // Dense interlocking gilded lotus-vine arabesque scrollwork filling the plaque (01.jpg!)
-      for(const sx of [-1,1]){
-        g.strokeStyle=col("#cf982c","#d8d8d8","#323232");g.lineWidth=6.5;g.lineCap="round";
-        g.beginPath();
-        g.moveTo(cx+sx*cw*0.08,cy);
-        g.bezierCurveTo(cx+sx*cw*0.20,cy-bh*0.36,cx+sx*cw*0.38,cy-bh*0.30,cx+sx*cw*0.40,cy-bh*0.04);
-        g.bezierCurveTo(cx+sx*cw*0.42,cy+bh*0.26,cx+sx*cw*0.22,cy+bh*0.34,cx+sx*cw*0.16,cy+bh*0.12);
-        g.stroke();
-        // Highlight ridge along gilded vine scroll
-        g.strokeStyle=col("#ffe48c","#ffffff","#222222");g.lineWidth=2.2;
-        g.beginPath();
-        g.moveTo(cx+sx*cw*0.09,cy-1);
-        g.bezierCurveTo(cx+sx*cw*0.20,cy-bh*0.34,cx+sx*cw*0.36,cy-bh*0.28,cx+sx*cw*0.38,cy-bh*0.04);
-        g.stroke();
-        // Curled acanthus corner tendrils (top & bottom)
-        for(const sy of [-1,1]){
-          g.strokeStyle=col("#be8824","#c8c8c8","#3a3a3a");g.lineWidth=4;
-          g.beginPath();
-          g.arc(cx+sx*cw*0.29,cy+sy*bh*0.20,bh*0.13,0,pi*1.55);
-          g.stroke();
-          g.fillStyle=col("#e8ba4c","#e6e6e6","#282828");
-          g.beginPath();g.ellipse(cx+sx*cw*0.36,cy+sy*bh*0.26,cw*0.055,bh*0.075,sx*sy*0.6,0,pi*2);g.fill();
+    // Continuous deep bottle-jade green ceramic rail bed with bold warm terracotta-orange floral
+    // scrollwork & ribbons running unbroken edge-to-edge (exact match to 01.jpg & 04.jpg — ZERO gold grid boxes!)
+    function paintContinuousGreenBed(ox,ry0,w,bh){
+      if(isC){
+        const bg=g.createLinearGradient(0,ry0,0,ry0+bh);
+        bg.addColorStop(0,"#183223");bg.addColorStop(0.24,"#244935");bg.addColorStop(0.76,"#1b3928");bg.addColorStop(1,"#13291d");
+        g.fillStyle=bg;
+      }else{
+        g.fillStyle=isH?"#4a4a4a":"#242424";
+      }
+      g.fillRect(ox,ry0,w,bh);
+      // Subtle ceramic glaze variation along the continuous deep green band
+      if(isC){
+        for(let i=0;i<Math.floor(w*0.5);i++){
+          g.fillStyle=i%2?"rgba(120,175,135,0.05)":"rgba(6,18,12,0.09)";
+          g.fillRect(ox+((i*83)%w),ry0+((i*37)%bh),4,3);
         }
       }
-      // Sculpted central 8-petal gilded lotus medallion boss
-      for(let p=0;p<8;p++){
-        const a=p*pi*0.25;
-        g.fillStyle=col(p%2?"#e4b240":"#c89026","#e8e8e8","#2a2a2a");
-        g.beginPath();g.ellipse(cx+Math.cos(a)*bh*0.19,cy+Math.sin(a)*bh*0.17,bh*0.12,bh*0.065,a,0,pi*2);g.fill();
+      // Continuous warm terracotta-orange ceramic top & bottom edge borders running unbroken to both ends
+      g.fillStyle=col("#c86820","#b8b8b8","#2c2c2c");
+      g.fillRect(ox,ry0,w,8);g.fillRect(ox,ry0+bh-8,w,8);
+      g.fillStyle=col("#f09b44","#e0e0e0","#222222");
+      g.fillRect(ox,ry0+2,w,3);g.fillRect(ox,ry0+bh-5,w,3);
+    }
+
+    function drawOrangeScrollMotif(x0,y0,cw,bh){
+      const cx=x0+cw*0.5,cy=y0+bh*0.5;
+      g.save();
+      if(isC){g.shadowColor="rgba(6,18,10,0.78)";g.shadowBlur=4;g.shadowOffsetX=2;g.shadowOffsetY=2;}
+      // Bold flowing warm terracotta-orange ceramic floral vine scrollwork directly on deep jade-green glaze!
+      for(const sx of [-1,1]){
+        g.strokeStyle=col("#c9661e","#d4d4d4","#2a2a2a");g.lineWidth=11.0;g.lineCap="round";
+        g.beginPath();
+        g.moveTo(cx+sx*cw*0.06,cy);
+        g.bezierCurveTo(cx+sx*cw*0.18,cy-bh*0.38,cx+sx*cw*0.42,cy-bh*0.34,cx+sx*cw*0.46,cy-bh*0.04);
+        g.bezierCurveTo(cx+sx*cw*0.48,cy+bh*0.30,cx+sx*cw*0.24,cy+bh*0.38,cx+sx*cw*0.14,cy+bh*0.12);
+        g.stroke();
+        g.strokeStyle=col("#f4a44a","#ffffff","#1e1e1e");g.lineWidth=4.2;
+        g.beginPath();
+        g.moveTo(cx+sx*cw*0.07,cy-1.5);
+        g.bezierCurveTo(cx+sx*cw*0.18,cy-bh*0.36,cx+sx*cw*0.40,cy-bh*0.32,cx+sx*cw*0.44,cy-bh*0.04);
+        g.stroke();
+        for(const sy of [-1,1]){
+          g.strokeStyle=col("#dd7c2c","#c8c8c8","#2c2c2c");g.lineWidth=6.5;
+          g.beginPath();
+          g.arc(cx+sx*cw*0.31,cy+sy*bh*0.22,bh*0.16,0,pi*1.65);
+          g.stroke();
+          g.fillStyle=col("#ec963c","#e4e4e4","#242424");
+          g.beginPath();g.ellipse(cx+sx*cw*0.40,cy+sy*bh*0.28,cw*0.075,bh*0.095,sx*sy*0.6,0,pi*2);g.fill();
+        }
       }
-      g.fillStyle=col("#f8d874","#ffffff","#202020");g.beginPath();g.arc(cx,cy,bh*0.14,0,pi*2);g.fill();
-      g.fillStyle=col("#783214","#b8b8b8","#383838");g.beginPath();g.arc(cx,cy,bh*0.065,0,pi*2);g.fill();
+      // Sculpted warm orange ceramic lotus blossom boss in center
+      for(let p=0;p<6;p++){
+        const a=p*pi/3;
+        g.fillStyle=col(p%2?"#ea9238":"#cc6820","#e6e6e6","#242424");
+        g.beginPath();g.ellipse(cx+Math.cos(a)*bh*0.20,cy+Math.sin(a)*bh*0.17,bh*0.13,bh*0.075,a,0,pi*2);g.fill();
+      }
+      g.fillStyle=col("#f7b65c","#ffffff","#1c1c1c");g.beginPath();g.arc(cx,cy,bh*0.14,0,pi*2);g.fill();
+      g.fillStyle=col("#8e3c10","#b0b0b0","#323232");g.beginPath();g.arc(cx,cy,bh*0.06,0,pi*2);g.fill();
       g.restore();
     }
 
-    function drawJadeTileCell(x0,y0,cw,bh){
-      g.fillStyle=col("#0d2c20","#464646","#3c3c3c");g.fillRect(x0+3,y0+3,cw-6,bh-6);
+    function drawOrangeDiamondRosette(x0,y0,cw,bh){
+      const cx=x0+cw*0.5,cy=y0+bh*0.5,hw=cw*0.45,hh=bh*0.40;
+      g.save();
+      if(isC){g.shadowColor="rgba(6,18,10,0.78)";g.shadowBlur=4;g.shadowOffsetX=2;g.shadowOffsetY=2;}
+      // Bold corner orange foliage curls framing the diamond on the deep jade-green bed
+      for(const sx of [-1,1]) for(const sy of [-1,1]){
+        g.strokeStyle=col("#dc7a2a","#c6c6c6","#2c2c2c");g.lineWidth=6.5;g.lineCap="round";
+        g.beginPath();g.moveTo(cx+sx*hw*0.96,cy+sy*hh*0.52);g.quadraticCurveTo(cx+sx*hw*0.80,cy+sy*hh*0.96,cx+sx*hw*0.38,cy+sy*hh*0.96);g.stroke();
+      }
+      // Raised warm orange ceramic double diamond ring enclosing dark green center & bold 4-petal orange blossom (01.jpg!)
+      g.strokeStyle=col("#cf6e22","#dcdcdc","#282828");g.lineWidth=9.5;g.lineJoin="round";
+      g.beginPath();g.moveTo(cx-hw,cy);g.lineTo(cx,cy-hh);g.lineTo(cx+hw,cy);g.lineTo(cx,cy+hh);g.closePath();g.stroke();
+      g.strokeStyle=col("#f5a64a","#ffffff","#1e1e1e");g.lineWidth=3.4;g.stroke();
+      for(let p=0;p<4;p++){
+        const a=p*pi*0.5;
+        g.fillStyle=col("#e68832","#ececec","#222222");
+        g.beginPath();g.ellipse(cx+Math.cos(a)*bh*0.18,cy+Math.sin(a)*bh*0.15,bh*0.14,bh*0.09,a,0,pi*2);g.fill();
+      }
+      g.fillStyle=col("#f8ba62","#ffffff","#1c1c1c");g.beginPath();g.arc(cx,cy,bh*0.11,0,pi*2);g.fill();
+      g.restore();
+    }
+
+    function drawContinuousJadeRibbon(x0,y0,rw,bh){
+      // ONE unbroken curved-end warm orange ceramic ribbon enclosing the continuous dark-green glazed band (01.jpg!)
+      const padX=14,padY=18,r=bh*0.28;
+      g.save();
       if(isC){
-        const tg=g.createLinearGradient(x0,y0,x0,y0+bh);
-        tg.addColorStop(0,"#3e9670");tg.addColorStop(0.24,"#1f6c4e");tg.addColorStop(0.78,"#104230");tg.addColorStop(1,"#09281c");
+        const tg=g.createLinearGradient(0,y0+padY,0,y0+bh-padY);
+        tg.addColorStop(0,"#2c583e");tg.addColorStop(0.28,"#204630");tg.addColorStop(0.80,"#163322");tg.addColorStop(1,"#0f2418");
         g.fillStyle=tg;
       }else{
-        g.fillStyle=isH?"#b8b8b8":"#1e1e1e";
+        g.fillStyle=isH?"#8c8c8c":"#1c1c1c";
       }
-      g.fillRect(x0+8,y0+8,cw-16,bh-16);
-      // Inner raised pillowed ceramic bevel & antique gold hairline frame
-      g.strokeStyle=col("#c89e42","#d8d8d8","#2c2c2c");g.lineWidth=3.0;
-      g.strokeRect(x0+9,y0+9,cw-18,bh-18);
+      g.beginPath();
+      g.roundRect(x0+padX,y0+padY,rw-padX*2,bh-padY*2,r);
+      g.fill();
       if(isC){
-        g.fillStyle="rgba(220,255,235,0.22)";g.fillRect(x0+15,y0+14,cw-30,bh*0.15);
-        g.fillStyle="rgba(0,0,0,0.24)";g.fillRect(x0+14,y0+bh-20,cw-28,7);
-      }else if(isH){
-        g.fillStyle="#d8d8d8";g.fillRect(x0+16,y0+16,cw-32,bh-32);
+        // Subtle vertical ceramic kiln-tile joints (soft dark hairlines, NEVER box frames!)
+        g.strokeStyle="rgba(8,20,12,0.38)";g.lineWidth=2.5;
+        for(let k=1;k<=4;k++){
+          const tx=x0+padX+(rw-padX*2)*(k/5);
+          g.beginPath();g.moveTo(tx,y0+8);g.lineTo(tx,y0+bh-8);g.stroke();
+        }
+        g.fillStyle="rgba(165,215,180,0.12)";
+        g.fillRect(x0+padX+20,y0+padY+8,rw-padX*2-40,10);
       }
+      // Unbroken warm orange-ochre ceramic ribbon outline looping smoothly around both ends
+      if(isC){g.shadowColor="rgba(6,18,10,0.70)";g.shadowBlur=3;g.shadowOffsetX=1.5;g.shadowOffsetY=2;}
+      g.strokeStyle=col("#d47426","#dcdcdc","#262626");g.lineWidth=9.5;
+      g.beginPath();g.roundRect(x0+padX,y0+padY,rw-padX*2,bh-padY*2,r);g.stroke();
+      g.strokeStyle=col("#f5a84e","#ffffff","#1c1c1c");g.lineWidth=3.2;g.stroke();
+      g.restore();
     }
 
     function paintPorcelainBg(ox,oy,w,h){
@@ -409,17 +472,23 @@ window.templeStreetDetails=(kit,ctx)=>{
     // TOP HALF (y = 0..512, w = 2048): CENTRAL BIRD-AND-FLOWER TABLEAU (01.jpg!)
     // ========================================================================
     paintPorcelainBg(0,0,2048,512);
-    // Top & bottom 9-cell ornate Shiwan rails (exact match to 01.jpg!)
-    for(const ry0 of [0,396]){
-      const bh=116;
-      g.fillStyle=col("#123628","#424242","#363636");g.fillRect(0,ry0,2048,bh);
-      const cw=2048/9;
-      for(let i=0;i<9;i++){
-        if(i%2===0) drawFiligreeCell(i*cw,ry0,cw,bh);
-        else drawJadeTileCell(i*cw,ry0,cw,bh);
-      }
+    // Top & bottom continuous green-ground orange-floral ceramic rails (exact 25%/50%/25% split matching 01.jpg!)
+    for(const ry0 of [0,384]){
+      const bh=128;
+      paintContinuousGreenBed(0,ry0,2048,bh);
+      const cw=196;
+      // Left 3 contiguous floral/scroll motifs: [scroll][diamond][scroll]
+      drawOrangeScrollMotif(6,ry0,cw,bh);
+      drawOrangeDiamondRosette(6+cw,ry0,cw,bh);
+      drawOrangeScrollMotif(6+cw*2,ry0,cw,bh);
+      // Center continuous dark-jade ceramic band framed by unbroken orange ceramic ribbon
+      drawContinuousJadeRibbon(6+cw*3,ry0,2048-12-cw*6,bh);
+      // Right 3 contiguous floral/scroll motifs: [scroll][diamond][scroll]
+      drawOrangeScrollMotif(2048-6-cw*3,ry0,cw,bh);
+      drawOrangeDiamondRosette(2048-6-cw*2,ry0,cw,bh);
+      drawOrangeScrollMotif(2048-6-cw,ry0,cw,bh);
     }
-    const yT=120,yB=392,yM=256;
+    const yT=130,yB=382,yM=256;
     g.save();
     if(isC){g.shadowColor="rgba(16,12,8,0.56)";g.shadowBlur=6;g.shadowOffsetX=3;g.shadowOffsetY=4;}
 
@@ -513,17 +582,19 @@ window.templeStreetDetails=(kit,ctx)=>{
     function paintFlankPanel(ox,mirror){
       const w=1024,h=512,oy=512;
       paintPorcelainBg(ox,oy,w,h);
-      // Asymmetric top & bottom molded rails matching 01.jpg & 46.jpg!
-      const wFil=Math.round(w*0.58),wJad=w-wFil;
-      for(const ry0 of [oy,oy+396]){
-        const bh=116;
-        g.fillStyle=col("#123628","#424242","#363636");g.fillRect(ox,ry0,w,bh);
+      // Continuous green-ground orange-floral ceramic top & bottom rails matching 01.jpg & 46.jpg!
+      const wScroll=Math.round(w*0.32),wRib=w-wScroll*2;
+      for(const ry0 of [oy,oy+384]){
+        const bh=128;
+        paintContinuousGreenBed(ox,ry0,w,bh);
         if(!mirror){
-          drawFiligreeCell(ox,ry0,wFil,bh);
-          drawJadeTileCell(ox+wFil,ry0,wJad,bh);
+          drawOrangeScrollMotif(ox,ry0,wScroll,bh);
+          drawOrangeScrollMotif(ox+wScroll,ry0,wScroll,bh);
+          drawContinuousJadeRibbon(ox+wScroll*2,ry0,wRib,bh);
         }else{
-          drawJadeTileCell(ox,ry0,wJad,bh);
-          drawFiligreeCell(ox+wJad,ry0,wFil,bh);
+          drawContinuousJadeRibbon(ox,ry0,wRib,bh);
+          drawOrangeScrollMotif(ox+wRib,ry0,wScroll,bh);
+          drawOrangeScrollMotif(ox+wRib+wScroll,ry0,wScroll,bh);
         }
       }
       g.save();
@@ -639,9 +710,10 @@ window.templeStreetDetails=(kit,ctx)=>{
     emissiveMap:friezeColorTex,emissive:new T.Color(0xffffff),emissiveIntensity:0.06
   });
   glowSignMats.push({m:centerFriezeMat,day:0.06,night:0.42});
-  // Mount sculpted 3D Shiwan ceramic relief triad (center + left & right flanks!) on BOTH south & north faces!
-  emit(body,centerFriezeMat,ceramicFriezeGeo,0,6.05, 0.17,1,1,1,0);
-  emit(body,centerFriezeMat,ceramicFriezeGeo,0,6.05,-0.17,1,1,1,pi);
+  // Mount solid watertight sculpted 3D Shiwan ceramic relief triad (center + left & right flanks!) on BOTH south & north faces
+  // forming a 0.316 m thick beam recessed cleanly behind the prominent red square columns (z = ±0.31 m)!
+  emit(body,centerFriezeMat,ceramicFriezeGeo,0,6.03, 0.002,1,1,1,0);
+  emit(body,centerFriezeMat,ceramicFriezeGeo,0,6.03,-0.002,1,1,1,pi);
 
   // 5c. Engraved Kai Calligraphy Couplets wrapped with EXACT 1:1 square UV ratio onto all 4 column faces!
   //     Canvas 512 x 3584 (ratio 1:7.0) on Cylinder R=0.437, H=4.95, arcLen=(4.95/7.0)/0.437 = 1.6182 rad -> ZERO STRETCH!
@@ -2622,10 +2694,10 @@ window.templeStreetDetails=(kit,ctx)=>{
   // Bright warm eaves cove lighting + crisp top & bottom white LED plaque bars (matched to sleek central soffit!)
   addNightBox(eavesGlowMat,0,8.91, 0.58,3.96,0.06,0.16);
   addNightBox(eavesGlowMat,0,8.91,-0.58,3.96,0.06,0.16);
-  for(const sz of [-0.165,0.165]){
-    addNightBox(ledWhiteMat,0,7.60,sz,3.12,0.045,0.05);
-    addNightBox(ledWhiteMat,0,6.70,sz,3.12,0.045,0.05);
-    addNightBox(ledWhiteMat,0,5.44,sz,3.12,0.040,0.045);
+  for(const sz of [-0.145,0.145]){
+    addNightBox(ledWhiteMat,0,7.60,sz,3.22,0.040,0.045);
+    addNightBox(ledWhiteMat,0,6.75,sz,3.22,0.036,0.040);
+    addNightBox(ledWhiteMat,0,5.47,sz,3.22,0.036,0.040);
   }
   for(const sx of [-3.10,3.10]){
     addNightBox(eavesGlowMat,sx,7.33, 0.52,2.00,0.06,0.14);
@@ -2672,7 +2744,8 @@ window.templeStreetDetails=(kit,ctx)=>{
   nightGroup.add(marketNightGlow2);
 
   // Survey finished geometry for HK_PROPS.rooms (window parallax) & HK_PROPS.weather (ledge water runs & shop shade)!
-  mats.finish(kit.root);
+  const prevFinish=hk.finish;
+  hk.finish=()=>{mats.finish(kit.root);prevFinish();};
 
   return {
     setNight(isNight){

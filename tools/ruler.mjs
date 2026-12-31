@@ -153,13 +153,14 @@ export async function piecesNear(middle,heading,reach,note){
       // The server is often busy for some seconds (502 to 504) or drops the line; then it is asked again, a little later each time.
       let r,lost;for(const wait of [0,3,8,20]){
         if(wait)await new Promise(d=>setTimeout(d,wait*1000));
-        [r,lost]=await fetch(url,{method,headers:{"user-agent":"build-hong-kong-tools",...headers},signal:AbortSignal.timeout(60000)}).then(r=>[r],e=>[null,e]);
+        // A part is read here too, since the line can also drop halfway. Never a whole file: that is hundreds of megabytes.
+        [r,lost]=await fetch(url,{method,headers:{"user-agent":"build-hong-kong-tools",...headers},signal:AbortSignal.timeout(120000)}).then(async r=>[{ok:r.ok,status:r.status,headers:r.headers,part:r.status===206?Buffer.from(await r.arrayBuffer()):null}]).catch(e=>[null,e]);
         if(r&&![502,503,504].includes(r.status))break;
       }
       if(!r)throw new Error(`Sheet ${name}: no connection to the server (${lost.cause?.code??lost.message}).`);
       if(!r.ok)throw new Error(`Sheet ${name}: the server answered ${r.status}.`);
       return r;};
-    let zip;const open=async()=>zip??=await openZip(+(await ask({},"HEAD")).headers.get("content-length"),async(a,b)=>{const r=await ask({range:`bytes=${a}-${b}`});if(r.status!==206)throw new Error(`Sheet ${name}: the server sent the whole file instead of a part, so it was refused.`);const d=Buffer.from(await r.arrayBuffer());note.bytes+=d.length;return d;});
+    let zip;const open=async()=>zip??=await openZip(+(await ask({},"HEAD")).headers.get("content-length"),async(a,b)=>{const r=await ask({range:`bytes=${a}-${b}`});if(r.status!==206)throw new Error(`Sheet ${name}: the server sent the whole file instead of a part, so it was refused.`);const d=r.part;note.bytes+=d.length;return d;});
     const list=JSON.parse(await keep("list.json",async()=>Buffer.from(JSON.stringify((await open()).names.filter(n=>/\.(gltf|bin)$/.test(n))))));
     const near=list.filter(g=>{const at=/^BUILDING/.test(g)&&g.endsWith(".gltf")&&path.basename(g).match(/^[A-Z]+(\d{5})(\d{5})/);return at&&Math.hypot(800000+ +at[1]-middle[0],800000+ +at[2]-middle[1])<=reach;});
     const missing=near.length&&(await Promise.all(near.map(g=>readFile(path.join(folder,path.basename(g).replace(/gltf$/,"bin"))).then(()=>false,()=>true)))).some(Boolean);if(missing)await open();

@@ -26,15 +26,14 @@ const ascii=Array.from({length:95},(_,i)=>String.fromCharCode(32+i));
 
 // {ids, characters}: the landmarks and streets (<id>-fronts.js) that ask for a Kai typeface, and every character of Chinese
 // text or punctuation in their scripts. Comments count too; the few extra glyphs are cheaper than
-// guessing which strings end up on a board.
+// guessing which strings end up on a board. landmark.json does not: its text stands on the page, not on a model.
 export async function kaiUse(places){
   const ids=[],characters=new Set(ascii),add=text=>{for(const c of text) if(/[\p{Script=Han}\u00b7\u3000-\u303f\uff01-\uff5e]/u.test(c)) characters.add(c);};
   for(const place of places){
     const code=(await Promise.all([...place.scripts.map,...place.scripts.close].map(file=>readFile(path.join(source,file),"utf8")))).join("\n");
     if(!asks.test(code)) continue;
     ids.push(place.id);
-    const own=JSON.stringify({...place,scripts:undefined})+code.replace(/\\u([0-9a-fA-F]{4})/g,(_,hex)=>String.fromCharCode(parseInt(hex,16)));
-    add(own);
+    add(code.replace(/\\u([0-9a-fA-F]{4})/g,(_,hex)=>String.fromCharCode(parseInt(hex,16))));
   }
   for(const file of await readdir(path.join(source,"districts/ground"))){
     if(!file.endsWith("-fronts.js")) continue;

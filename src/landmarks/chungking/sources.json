@@ -32,29 +32,19 @@
    "kind": "photo_or_gallery"
   },
   {
-   "label": "地政總署數碼正射影像",
-   "url": "https://portal.csdi.gov.hk/",
-   "kind": "map"
-  },
-  {
-   "label": "基座輪廓（OSM way 39315991）",
-   "url": "https://www.openstreetmap.org/way/39315991",
-   "kind": "map"
-  },
-  {
-   "label": "A座輪廓（OSM way 223292956）",
-   "url": "https://www.openstreetmap.org/way/223292956",
-   "kind": "map"
-  },
-  {
-   "label": "B–E座輪廓（OSM ways 223292961–223292970）",
-   "url": "https://www.openstreetmap.org/way/223292961",
+   "label": "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+   "url": "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71",
    "kind": "map"
   },
   {
    "label": "維基數據 Q943856",
    "url": "https://www.wikidata.org/wiki/Q943856",
    "kind": "page"
+  },
+  {
+   "label": "斜角正面（2026）",
+   "url": "https://commons.wikimedia.org/wiki/File:Chungking_Mansions_-_facade_from_Nathan_Road_%282026_JUN%29_-_img_01.jpg",
+   "kind": "photo_or_gallery"
   }
  ],
  "tile_recipes": [],

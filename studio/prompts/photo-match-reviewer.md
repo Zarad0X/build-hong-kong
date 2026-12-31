@@ -78,7 +78,6 @@
 ```json
 {
   "reviewer": "你的名字，或子代理的名稱和模型",
-  "likeness": 3,
   "photos": {"relevant": ["03.jpg", "26.jpg"], "irrelevant": ["21.jpg"]},
   "signs": {"seen": {"25.jpg": ["四季冰室"]}, "unseen": {"百年粥店": "31.jpg 裏這個位置是另一間粥麵店"}},
   "confirmed": [1, 4],
@@ -95,7 +94,6 @@
 }
 ```
 
-- `likeness`：整體有多像，1 認不出是這裏，2 認得出但一眼是模型，3 大致像，4 要細看才分得出，5 幾乎和照片一樣。照實給，不用客氣。
 - 第一輪沒有 `confirmed` 和 `open`；第二輪起通常沒有 `photos`，`findings` 只寫新發現的差異。
 - `photo` 用照片檔名，必須是你判為相關的照片。`aspect` 和 `verdicts` 用同一組鍵。
 - `real` 和 `model` 寫你在圖上**看到**的，不寫推測。每句盡量短。

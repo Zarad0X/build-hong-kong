@@ -18,8 +18,8 @@ const bundle = /^(?:landmarks\.[a-f0-9]{10}\.js|style\.[a-f0-9]{10}\.css)$/;
 const places = await loadRegistry();
 const ids = places.map(place => place.id);
 assert(ids.length && new Set(ids).size === ids.length, "Invalid landmark registry");
-const files = ["index.html", "icon.png", "og.jpg", ...(await readdir(site)).filter(name => bundle.test(name))];
-assert.equal(files.length, 5, "Expected one JS and one CSS bundle");
+const files = ["index.html", "sw.js", "icon.png", "og.jpg", ...(await readdir(site)).filter(name => bundle.test(name))];
+assert.equal(files.length, 6, "Expected one JS and one CSS bundle");
 // landmarks/ holds one or two hashed chunks per landmark, fetched on demand by loader.js.
 const chunk = /^[a-z0-9-]+\.(?:map|close)\.[a-f0-9]{10}\.js$/;
 // props/ holds the shared trees and buses, which landmarks load the same way.

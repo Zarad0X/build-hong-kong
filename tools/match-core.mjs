@@ -314,9 +314,9 @@ export function checkMatch(match,photoFiles){
     if(!files.has(file))problems.push(`photos.${file}: no such photograph in refs/index.json.`);
     if(entry&&![true,false,null,undefined].includes(entry.relevant))problems.push(`photos.${file}.relevant: true, false or null.`);
     const hint=entry?.hint;
-    const known=["bearing","distance","from","eye","fov","pan","tilt","view","at","to","roll"];
+    const known=["bearing","distance","from","eye","fov","pan","tilt","view","at","to","roll","night"];
     if(hint&&(typeof hint!=="object"||!Object.keys(hint).length||Object.keys(hint).some(k=>!known.includes(k))))
-      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views); or at and to, plus optional fov, roll.`);
+      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views); or at and to, plus optional fov, roll, night.`);
     else if(hint&&("bearing" in hint)!==("distance" in hint))problems.push(`photos.${file}.hint: bearing and distance go together.`);
     else if(hint&&("at" in hint||"to" in hint)&&![hint.at,hint.to].every(point))problems.push(`photos.${file}.hint: at and to go together, each [x, y, z] in the model's own metres.`);
   }
@@ -476,8 +476,8 @@ export function readDiffs(text,key,{sheet=false}={}){
   const [since,...changes]=(line("交付版本")??"").split("："),after=changes.join("：").trim();
   if(sheet&&!/^\d{4}-\d\d-\d\d，([3-9]|\d\d) 張照片：\S{6,}/.test(line("草模對照")??""))fail("no 草模對照. Compare the rough model with at least three photographs before adding detail (npm run match -- <id> --rough cams.json) and write what it changed.");
   if(sheet&&last[2]!==key){
-    if(since!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Say what changed since: npm run match -- <id> --note --since "#3 #7 …" (the numbers fixed), or --since "只改地圖：…".`);
-    if(!/#\d/.test(after)&&!/^只改地圖/.test(after))fail("交付版本: name the differences this fixes (#3 #7), or 只改地圖：…. Anything else needs another round.");
+    if(since!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Say what changed since: npm run match -- <id> --note --since "#3 #7 …" (the numbers fixed), --since "只改地圖：…" or --since "只封裂縫：…".`);
+    if(!/#\d/.test(after)&&!/^只(改地圖|封裂縫)/.test(after))fail("交付版本: name the differences this fixes (#3 #7), 只改地圖：… or 只封裂縫：…. Anything else needs another round.");
   }else if(last[2]!==key)fail(`round ${count} reviewed model ${last[2]}, but the model is now ${key}. Its scripts or placement changed after the review: set "round" to ${count+1} in match.json, run npm run match -- <id>, and have the new pictures reviewed.`);
   if(!/\d/.test(last[3]??""))fail("the last round has no picture from standing height (行人視角). Run npm run match -- <id>; where it finds no place to stand, compare a photograph with a registered view near 1.6 m (hint.view).");
   const verdictOf=new Map();

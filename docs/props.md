@@ -29,8 +29,11 @@
 | `garden.js`、`garden-plants.js` | `HK_PROPS.garden`：松、喬木、灌木、花、蕨和修剪綠球；只有近景 | 遠景層只有一行提示，植物在近景層 |
 | `grove.js`、`grove-leaves.js` | `HK_PROPS.grove`：棕櫚、街樹、疏冠老樹、灌木叢和地被；遠景和近景都有 | 遠景層是 `grove.js`，葉片圖集在近景層 |
 | `street.js`、`street-surfaces.js` | `HK_PROPS.street`：不鏽鋼、壓型鋼板、花崗石鋪地、石塊路面、花崗石；只有近景 | 同上 |
-| `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、磚鋪行人路；只有近景 | 同上 |
+| `roadside.js`、`roadside-furniture.js` | `HK_PROPS.roadside`：護欄、交通燈、燈柱、投光燈、消防栓、垃圾桶、標線、渠蓋、觸覺磚、舊柏油、混凝土車路、磚鋪行人路；只有近景 | 同上 |
 | `escalator.js`、`escalator-parts.js` | `HK_PROPS.escalator({hk,rise,angle,step,flights,gap,directions,balustrade,light,…})`：扶手電梯，原點在下層梳齒正中，+X 向上；長度由升高和角度得出，不合理的數值會報錯。要同時列出 `street`；尺寸出處和估計部分寫在檔案開頭 | 遠景層只有 `HK_PROPS.escalator.plan({rise,…})`：長度、上層樓板由哪裏開始、淨空和樓板開口；模型在近景層 |
+| `shopfront.js`、`shopfront-rooms.js` | `HK_PROPS.shopfront({hk,seed}, detail)`：店面連玻璃後面的房間、貨物和燈；見下文 | 遠景層是每間店幾塊面；房間在近景層 |
+| `railing.js`、`railing-parts.js` | `HK_PROPS.railing({hk,seed}, detail)`：欄杆、欄板和扶手，平路、轉角、弧、斜路和樓梯；見下文 | 遠景層是扶手和柱；細節在近景層 |
+| `lettering.js`、`lettering-cut.js` | `HK_PROPS.lettering({hk,seed}, detail)`：牆上、簷口和招牌板上的字，有厚度、離牆和燈；見下文 | 遠景層是一張貼圖；立體字在近景層 |
 | `cladding.js` | `HK_PROPS.cladding`：反光玻璃幕牆、啞面和拉絲金屬板、肋紋金屬、紙皮石和牆磚；遠景、近景都用 | 遠景層，只有一個檔案 |
 | `weather.js`、`weather-surfaces.js` | `HK_PROPS.weather`：牆和屋頂的水痕、污漬、修補、色差，以及有蓋地方的昏暗；只有近景 | 同上 |
 | `rooms.js`、`rooms-glass.js` | `HK_PROPS.rooms`：窗後的房間、窗簾、百葉、燈和貨架；只有近景 | 同上 |
@@ -41,7 +44,7 @@
 | `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪，另有港澳線高速船 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
-新地標的扶手電梯一律用 `HK_PROPS.escalator`，不要自己畫。
+新地標的扶手電梯、店面、欄杆和招牌字一律用這裏的部件，不要自己畫；只有那間店才有的東西（櫃枱、花籃、海報）另外做，放進店裏。
 
 腳本呼叫了 `HK_PROPS.tree(...)` 卻沒有在 `"props"` 列出，`npm test` 會報錯；列出不存在的種類也會報錯。新增一個種類，就在 `src/shared/props/` 加 `<種類>.js`（只放近景要用的大資料就另加 `<種類>-*.js`），以 `window.HK_PROPS.<種類>=...` 註冊，用 `HK_PROPS.lib` 的工具。
 
@@ -158,7 +161,7 @@ g.plant("heritage");
 |---|---|---|---|
 | `tree(x,y,z,高,{kind,spread,lean,thin,tint,seed})` | `camphor` 濃密圓冠、`acacia` 疏葉圓冠、`flame` 鳳凰木傘冠、`terminalia` 小葉欖仁分層、`paperbark` 白千層窄冠 | 約 800–2,200 | 約 170–250 |
 | 同上，疏冠 | `veteran` 主枝外露的老樹、`slender` 多幹高瘦樹；看得到枝條和天空 | 約 2,500–4,500 | 約 250 |
-| `palm(x,y,z,高,{kind,reach,lean,tint,seed})` | `royal` 王棕、`fan` 蒲葵一類扇葉、`date` 海棗一類密羽葉 | 約 600–1,200 | 約 40 |
+| `palm(x,y,z,高,{kind,reach,lean,tint,seed})` | `royal` 王棕、`foxtail` 狐尾椰子（彌敦道花槽）、`fan` 蒲葵一類扇葉、`date` 海棗一類密羽葉 | 約 600–1,200 | 約 40 |
 | `shrubs(線,{height,width,kind,tint,seed})` | 一排灌木；`kind`：`green`、`light`、`dark`、`purple`、`striped`（花葉條狀） | 每米約 100 | 每米約 15 |
 | `cover(輪廓,{y,height,kind,density,tint,seed})` | 花槽裏的地被，`kind` 同上 | 每平方米約 27 | 只有一塊面 |
 | `clip(點,法線,大小,顏色,r)` | 一片貼着修剪面的小葉，用來蓋滿圓球盆栽或綠籬；只有近景 | 2 | — |
@@ -202,20 +205,73 @@ r.finish("street");
 
 | 方法 | 是甚麼 |
 |---|---|
-| `rail([[x,z],…],{y,height,panel,bars})` | 圓角鋼管護欄，每格約 2 米。`bars:true` 換成連續的直條欄杆。照片裏有缺口的地方分兩次放 |
-| `signal(x,z,heading,{show,pedestrian,pushButton})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換 |
-| `lamp(x,z,heading,{height,reach})` | 街燈柱，燈臂伸向 `heading` |
+| `rail([[x,z],…],{y,height,panel,bars,color})` | 圓角鋼管護欄，每格約 2 米。`bars:true` 換成連續的直條欄杆。照片裏有缺口的地方分兩次放；`color` 是照片量到的顏色，不填是舊鍍鋅，`lamp` 同 |
+| `signal(x,z,heading,{show,pedestrian,pushButton,vehicle,height})` | 交通燈；`show` 是亮着的燈（`red`、`amber`、`green`），行人燈相應轉換；`pedestrian:{turn,scale,up}` 把行人燈轉到燈柱另一面、放大或改高度，`vehicle:false` 只留行人燈，`height` 是柱高（預設 3.5 米） |
+| `lamp(x,z,heading,{height,reach,color})` | 街燈柱，燈臂伸向 `heading` |
 | `floodlight(x,y,z,heading)` | 牆上的小投光燈，`heading` 是離牆的方向 |
-| `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水）和垃圾桶 |
-| `line([[x,z],…],{color,width,dash,gap})` | 磨損的路面標線，`white` 或 `yellow` |
+| `hydrant(x,z,{color})`、`bin(x,z,heading,{color})` | 消防栓（`red` 淡水、`yellow` 鹹水，或照片量到的顏色）和垃圾桶 |
+| `line([[x,z],…],{color,width,dash,gap,wear})` | 磨損的路面標線，`white` 或 `yellow`；`wear` 由 0（新髹）到 1（預設，舊街） |
 | `cover(x,z,{size,turn})`、`grate(x,z,{turn})`、`tactile(x,z,{count,turn})` | 渠蓋、集水溝格柵、一排黃色觸覺磚 |
-| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
-| `asphalt({along,tone,lane})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向 |
-| `bricks({from,to,size,turn})` | 磚鋪行人路：色差、香口膠、用新磚補過的一塊；`from`、`to` 是線性顏色的範圍 |
+| `fade([[x,z],…],{surface,width,out,ends,side,y,closed})` | 會淡出的地面：貼着 `線` 的一邊是實的，向外 `out` 米內溶進底圖，兩端也淡出；`side` 1 在行進方向右邊，-1 在左邊；`closed:true` 繞輪廓一圈。`surface` 是 `asphalt`、`concrete`、`bricks` 或自己的材質；柏油的車轍會跟着路轉彎 |
+| `asphalt({along,tone,lane,wear})` | 舊柏油：車轍、補過的坑、裂縫；`along` 是行車方向；`wear` 由 1（預設，舊橫街）到近 0（新鋪的主幹道），多數大路 0.3 左右 |
+| `concrete({from,to,slab,patch,brush,along,path})` | 混凝土車路，逐板澆成：板與板深淺不一，順橫向掃紋，有縫、裂痕和補過的方角；`slab` 是板的長和闊（米），`patch` 是補過的板的比例。`path:true` 時按 UV 的米數鋪，縫會跟着電車軌轉彎 |
+| `bricks({from,to,size,turn,mix,joint,accent,patch})` | 磚鋪行人路：色差、香口膠、用偏紅的新磚補過的一塊塊（`patch` 是比例，灰磚或石板用 0）；`from`、`to` 是線性顏色的範圍，或用 `mix:[[r,g,b,比例],…]` 混幾種磚；`joint:{color,width}` 令磚縫在平視時仍然清楚；`accent:{color,near:[[x,z,X,Z,半徑],…],out}` 在某處外圍鋪另一種磚，`out` 米內逐塊減少 |
 
 地盤邊緣不要硬切：模型的路面、廣場或牆腳停在半空時，用 `fade` 沿邊補一圈，寬 6–9 米已經夠。只補照片看得見或地圖有記錄的路面，不要為了好看加出一條路。
 
 位置、數量和消防栓的顏色要有照片或地圖記錄；歪斜、深淺和污漬由種子決定，所以兩條街不會一樣。路牌、店名和停車牌上的字不在這裏，由地標自己按照片寫。
+
+### `shopfront({hk, seed}, detail)`
+
+照片上看到甚麼就填甚麼。一次收集多間店，`finish` 時合成：遠景 1 次繪製，近景 4 次，有自己畫的牌面時 5 次。要同時列出 `street`。
+
+```js
+const shop = HK_PROPS.shopfront({ hk, seed: "x" }, detail);
+shop({ at: [0, 0, 0], turn: 0, width: 6, head: 2.8, bays: ["glass", ["door", 1.6], "glass"], sells: "clothes",
+  figures: 3, window: "figures", fascia: { height: .8, out: .3, colour: "#20201f", under: "spots" } });
+shop.finish(group);
+```
+
+- `at` 是行人路面、牆面上、開口正中；正面向 +Z，再轉 `turn`。**牆要自己留出 `width` × `head` 的洞**，店面填滿它。`shop()` 傳回的 `place(fascia.middle)` 是招牌正中，給招牌字用。
+- 必填：`width`、`head`（行人路到楣底）、`bays`（由街上看，左至右：`glass`、`door`、`open`、`wall`、`shutter`，可寫 `[種類, 米]`）、`sells`（`clothes`、`bags`、`shoes`、`cosmetics`、`medicine`、`drinks`、`books`、`phones`、`jewels`、`food`；`nothing` 是空房間）。
+- 門面：`floor`（室內高出多少，會自動做梯級；`steps:"none"` 由地標自己做）、`setback`、`sill`、`transom`、`grid`（每格玻璃再分幾塊）、`frame`、`frameWidth`（0 是無框）、`lit`（豎框有燈帶）、`base`（腳座和梯級的顏色）、`reveal`、`fascia`。
+- 店內：`tones`（貨物的顏色）、`fittings`（貨架和衣架的顏色）、`stock`（多滿）、`window`（玻璃後面：`figures`、`cases`、`blocks`、`table`、`nothing`）、`header`、`cards`（貨架頂帶和價牌的顏色）、`lamps`、`light`、`flooring`、`wall`、`back`、`depth`、`ceiling`；`stands:false` 留空中間的地面給自己做的東西。飾櫃用 `depth:.62`。
+- `own`：只有這間店才有的東西，每件寫種類、位置和大小，例如 `own: [{ what: "panel", on: "glass", at: [.4, 1.6], size: [.3, .4], colour: "#ef8b2c" }]`。`what` 是 `panel`（告示、燈箱、燈帶、橫幅；`lit` 發光，`paint(ctx, w, h)` 自己畫）、`box`（櫃枱、台）、`shelves`、`rail`；`on` 是 `glass`、`back`、`left`、`right`、`floor`。`at` 是［離正中向右，離地］，側牆是［玻璃後多深，離地］，`floor` 是［離正中向右，玻璃後多深］，高度用 `foot`。
+- 預設的貨物、頂帶和價牌都是淡色；搶眼的顏色要在 `tones`、`header`、`cards`、`own` 給。
+- 適合有玻璃、貨架整齊的店。貨堆到天花、掛滿小包、一缸缸藥材的開放式藥房，零件只排得出架和盒，這些貨仍由地標自己做。
+- 看不出的才用預設：進深、天花高度、框寬、貨有多滿。數值不可能（例如梯級放不進 `setback`）會報錯。
+
+### `railing({hk, seed}, detail)`
+
+用法和店面一樣：逐段收集，`finish` 時合成，遠景 1 次繪製，近景最多 4 次。要同時列出 `street`。
+
+```js
+const rail = HK_PROPS.railing({ hk }, detail);
+rail({ path: [[0, 0, 0], [1.2, 0, 0], [3.9, 1.5, 0], [6, 1.5, 0]], risers: [0, 9, 0], height: 1.1, infill: "bars", posts: 1.5, fixings: "plates" });
+rail.finish(group);
+```
+
+- `path` 是地面上的線。`risers` 是每一段有多少級（平路填 0）：樓梯那段由第一級前一個踏面起，到最高一級的邊；柱自動站在踏面正中。不填就是斜路。
+- 必填：`height`（地面到扶手頂；樓梯量到級邊連線）、`infill`（`bars`、`glass`、`mesh`、`solid`、`none`）、`posts`（柱距；`0` 是沒有柱的玻璃或實板）、`fixings`（照片上看到的固定件：`"none"`、`"plates"` 柱腳板、`"clamps"` 夾着玻璃的夾，可寫成一列；沒有柱時是 `"channel"` 地槽或 `"none"`）。有柱的玻璃、網和實板還要 `gap`（板底離地，貼地填 0）；板的上邊一定伸進扶手。
+- 樣子：`post`、`postShape`、`top`、`topShape`（`round`、`square`、`flat`、`none`）、`rails`（中間橫杆的高度）、`rail`、`bars`（直條間距）、`bar`、`cells`（網眼）、`pane`、`panel`（實板顏色）、`handrail`（另一條較低扶手的高度）、`handrailSide`、`colour`、`topColour`、`finish` 和 `topFinish`（`paint`、`steel`，或地標自己的材質，每種材質多 1 次繪製）。橫杆和直條顏色不同，就在同一條線上叫兩次。
+- `ends`：`post`、`down`（圓管彎下來落地）、`wall`（接牆，不落柱），兩端不同寫成一對；`closed` 是首尾相接。
+
+適合直線組成的欄杆。石瓶欄杆和花款鐵欄（圓環、尖矛）每處不同，仍由地標自己做；路邊的行人護欄用 `roadside`。
+
+### `lettering({hk, seed}, detail)`
+
+照字體的輪廓切出來的立體字，近看邊緣不起格。同一組的字不論多少行，近景最多 4 次繪製，遠景 1 次。`props` 要同時列出 `"street"`。
+
+```js
+const letters = HK_PROPS.lettering({ hk }, detail);
+letters({ text: "STAR HOUSE", font: "Arial,sans-serif", weight: 700, at: [0, 4.6, .02], height: .36, width: 2.4, depth: .06, off: .03, colour: "#efece2", side: "#4d4741" });
+letters.finish(group);
+```
+
+- 必填 `text`、`font`、`height`、`colour`。`at` 是字的正中、貼着的那個面上；`height`、`width` 是筆畫本身的高和闊，照片上量到多少就寫多少。`width` 和字體本身的闊度相差太遠會報錯，即是字體或字距不對。
+- `depth` 是字的厚度（0 是漆上去的平面字），`off` 是離牆多少，自動加釘。`light`：`"face"` 字面發光、`"halo"` 光打在牆上、`"both"`。`finish` 是字面，`sideFinish` 是字邊：`"paint"`、`"steel"`（反映街道的金屬）或地標自己的材質，貼圖橫跨整行字。`shade`（0–1）是牆上的影有多深；發光的字不會自己有影，字邊跟着亮，除非給了 `side`。`round` 把筆畫磨圓加粗。另有 `spacing`、`italic`、`vertical`（直排）、`turn`。
+- `board: { width, height, depth, colour, lit, both }` 是字後面的招牌板或燈箱；`both` 兩面都有字，兩面都讀得通。
+- 適合字體認得出的字。商標圖形、手寫字和特製字形不是字體，照照片另外做。
 
 ### `cladding({hk, across, roofs, seed})`
 
@@ -240,6 +296,7 @@ clad.tile(lobby,{color:"#d9dedf",second:"#b5b4aa",grout:"#a3a5a2",size:[20,20],j
 | `finish`、`matte`、`vary` | （金屬）`satin`、`brushed` 橫向拉絲、`brushed-up` 直向、`polished`；`matte` 受日照和陰影影響多少；`vary` 每塊深淺 |
 | `ribs` | （金屬）`{pitch,width,depth,run,behind}` 毫米：肋的間距、肋闊、槽深；`run:"across"` 是橫肋；`behind` 是槽底多亮，0–1 |
 | `size`、`grout`、`bond`、`gloss` | （磚）一塊的闊高（毫米）、灰縫顏色、錯縫 0–1、釉面反光 |
+| `relief`、`bond:"english"` | （磚）縫凹入多深（毫米），預設 0 即平面。磚的上邊受光、縫的上半在影裏，磚邊微微不直，間中崩角；縫細過一個像素就化成平均值，地圖上只留明暗。舊紅磚 3–5，石塊 3；`grout` 填縫本身的顏色，不用再加深。`bond:"english"` 是一皮順磚、一皮丁磚，要同時有 `relief`。加 `uv:true` 時縫的方向跟 UV 走，磚拱一圈圈的豎磚就這樣砌（`size:[76,115]`，U 是弧長，V 向外，單位米；例子見西港城的 `turnWesternMarketArch`） |
 | `vary`、`second`、`share` | （磚）每塊深淺；紙皮石常由兩隻顏色混貼，`second` 是第二隻，`share` 是它佔多少（預設 0.4） |
 | `patches`、`patch` | （磚）補過磚的地方佔多少和補磚的顏色 |
 | `uv:true` | 用以米計的 UV 定位，給弧形的牆 |

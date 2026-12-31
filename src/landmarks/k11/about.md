@@ -1,6 +1,6 @@
 ## K11 MUSEA、文華東方酒店、啟德主場館與紅館
 
-- [K11 MUSEA](http://127.0.0.1:8765/?building=k11) 按建築師平面與地圖落位。模型描繪裙樓兩翼、海濱通道、金立方和相接的一段星光大道。Art House 視角重建四樓售票大堂局部。[西側綠牆地圖近景](https://zarad0x.github.io/build-hong-kong/?map=k11&view=living)可見面向麗晶酒店的兩面植牆、退台、入口雨棚和棕櫚樹列。斜向葉帶與下緣依照片比例重建。[單體近景](https://zarad0x.github.io/build-hong-kong/?building=k11&view=living)可旋轉查看側面。
+- [K11 MUSEA](http://127.0.0.1:8765/?building=k11) 按地政總署輪廓、標高和 2019 至 2025 年的照片重做：石帶與銅色百葉相間的退台、東翼下可以穿過的車道、酒店車庭旁的兩級石柱翼、玻璃管幕牆、視覺通道的鏡面天花，以及天台上的 K11 ARTUS、波希米亞花園和泳池。Art House 視角保留四樓售票大堂局部。[西側綠牆地圖近景](https://zarad0x.github.io/build-hong-kong/?map=k11&view=living)、[模型記錄](../studio/landmarks/k11.md)。
 - [香港文華東方酒店](http://127.0.0.1:8765/?building=mandarin) 按地圖定位塔樓、基座及遮打道天橋。客房幕牆、屋頂和干諾道門廊依酒店發佈的照片與街景近似建模。
 - [啟德主場館](http://127.0.0.1:8765/?building=kaitak) 預設顯示閉合屋頂。「開頂結構」展示 87 × 141 米的開口、鋼桁架、看台與球場。外殼的個別鋁板、屋頂機械與座位分區為照片近似。拉近地圖可看見鋁板錯縫、內凹通風格、F 閘門扇、屋面導軌和種植層。
 - [香港體育館（紅館）](http://127.0.0.1:8765/?building=coliseum) 以公佈剖面校準倒金字塔和平台標高，依現況實景重建白色立縫屋面與肋紋外殼、四色入口閘口、綠閘反光玻璃大堂與上翹樹形雨棚、西南旗杆列與樹群、暢運道落客側及紅磡站東側行人隧道口，並接入[地圖近景](https://zarad0x.github.io/build-hong-kong/?map=coliseum)與紅館夜景。詳見[量測與驗收](../studio/landmarks/coliseum.md)。

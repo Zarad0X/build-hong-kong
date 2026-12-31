@@ -43,8 +43,16 @@ window.kowloonMosqueEntrance=L=>{
     const wood=L.std(0x4a2a1c,.6);L.shade(wood,"counter",`outgoingLight=diffuseColor.rgb*(.55+.2*hsValue(hkPos.xy*vec2(3.,20.)))*mix(1.,1.8,kmNight)*(.7+.3*kmN.z);`);
     box(base,wood,1.4,F+.52,8.95,5.4,1.04,.7);box(base,wood,-7.6,F+.45,8.75,2.2,.9,.6);box(base,wood,8.0,F+1.05,8.2,1.3,2.1,.12);
     L.book=[0x6a2b24,0x2c4a3c,0x27405e,0xb7a681].map((h,i)=>{const x=L.std(h,.7);L.shade(x,"book"+i,"outgoingLight=diffuseColor.rgb*mix(.55,1.2,kmNight);");return x;});
-    const paper=L.std(0xc9cdca,.8);L.shade(paper,"board",`vec2 q=hkPos.xy;vec2 g=fract(q/vec2(.31,.24));float card=step(.10,g.x)*step(.12,g.y)*step(.25,hsHash(floor(q/vec2(.31,.24))));outgoingLight=mix(vec3(.05,.06,.055),mix(vec3(.46,.46,.42),mix(vec3(.16,.26,.30),vec3(.42,.34,.20),hsHash(floor(q/vec2(.31,.24))+8.)),step(.6,hsHash(floor(q/vec2(.31,.24))+3.)))*(.65+.45*g.y),card)*mix(1.,1.9,kmNight)*(1.-.25*step(.5,fract(q.y*22.))*card);`);
-    for(const[u,w]of[[-8.0,1.6],[-1.3,1.7],[1.6,2.6],[6.2,1.5]]){box(base,wood,u,3.95,8.06,w+.14,1.08,.06);box(base,paper,u,3.95,8.10,w,.94,.03);}
+    // Notice cases: sheets of close print over one another, a black tablet with gilt lines, the display with the hours. The words
+    // cannot be read in the photograph (September 2024) and change; only their grey is drawn.
+    const print=(key,w,h,draw)=>{const x=L.std(0xffffff,.6),q=hk.rng(key.length*31+w);x.map=hk.canvas(w,h,(c,W,Q)=>draw(c,W,Q,q));x.map.anisotropy=8;L.shade(x,"case-"+key,`vec3 n=kmN,ray=hsRay();outgoingLight=diffuseColor.rgb*mix(.62,1.35,kmNight)*(.86+.2*smoothstep(3.4,4.5,hkPos.y))+vec3(.55,.52,.45)*pow(max(0.,1.-abs(dot(n,ray))),3.)*.35;`);return x;};
+    const lines=(c,q,x,y,w,h,ink,step=9)=>{c.fillStyle=ink;for(let v=y;v<y+h;v+=step)for(let u=x;u<x+w-6;){const l=5+q()*22;c.globalAlpha=.35+.5*q();c.fillRect(u,v,Math.min(l,x+w-u),step*.42);u+=l+4;}c.globalAlpha=1;};
+    const papers=(c,W,Q,q)=>{c.fillStyle="#5c625c";c.fillRect(0,0,W,Q);const n=Math.round(W/150);for(let i=0;i<n*3;i++){const w=120+q()*80,h=140+q()*90,x=((i%n)+.5)/n*W-w/2+(q()-.5)*40,y=(Math.floor(i/n)+.5)/3*Q-h/2+(q()-.5)*30;c.save();c.translate(x+w/2,y+h/2);c.rotate((q()-.5)*.05);c.translate(-w/2,-h/2);c.fillStyle="rgba(0,0,0,.25)";c.fillRect(3,4,w,h);const k=q();c.fillStyle=k<.55?"#dfe0da":k<.8?"#cdd5d6":k<.92?"#e3d9c0":"#b9c9b4";c.fillRect(0,0,w,h);
+        c.fillStyle="#3c4146";c.fillRect(12,10,w*(.4+.4*q()),9);if(q()<.35){c.fillStyle="#8f9aa0";c.fillRect(12,28,w*.42,h*.28);lines(c,q,w*.5+8,30,w*.5-20,h*.28,"#4a4f54",7);lines(c,q,12,h*.45,w-24,h*.5,"#4a4f54",7);}else{const m=q()<.5?2:1;for(let j=0;j<m;j++)lines(c,q,12+j*(w-18)/m,30,(w-24)/m-8,h-42,"#4a4f54",7);}c.restore();}};
+    const tablet=(c,W,Q,q)=>{c.fillStyle="#16171a";c.fillRect(0,0,W,Q);c.strokeStyle="#7d6a3c";c.lineWidth=3;c.strokeRect(10,10,W-20,Q-20);c.fillStyle="#b99a55";c.fillRect(W*.3,26,W*.4,9);lines(c,q,34,56,W-68,Q-90,"#a88d50",13);};
+    const hours=(c,W,Q)=>{c.fillStyle="#e8edf2";c.fillRect(0,0,W,Q);for(let i=0;i<5;i++){c.fillStyle=i===2?"#c4d3e6":"#1c2346";c.fillRect(6,34+i*46,W-12,42);c.fillStyle=i===2?"#1c2346":"#f2f4f8";c.fillRect(18,50+i*46,34,8);c.fillRect(W*.33,46+i*46,W*.24,16);c.fillRect(W*.65,44+i*46,W*.28,20);}c.fillStyle="#1c2346";c.fillRect(W*.3,300,W*.4,20);c.fillRect(W*.2,332,W*.6,7);c.fillRect(8,Q-52,W*.46,26);c.fillRect(W*.52,Q-52,W*.44,26);c.fillStyle="#c23a34";c.fillRect(0,Q-14,W*.55,14);};
+    const face=(x,u,y,w,h)=>{const p=new T.Mesh(L.leafs,x);p.scale.set(w,h,1);p.position.set(u,y,8.118);base.add(p);};
+    for(const[u,w,h,x]of[[-8.0,1.6,.94,print("papers1",620,364,papers)],[-2.62,1.05,.94,print("papers02",420,376,papers)],[-1.72,.46,.82,print("tablet1",180,320,tablet)],[-.68,1.36,.94,print("tablet002",520,360,tablet)],[1.6,2.6,.94,print("papers0003",1024,370,papers)],[6.2,1.12,1.42,print("hours",320,410,hours)]]){const y=h>1?4.05:3.95;box(base,wood,u,y,8.06,w+.14,h+.14,.10);face(x,u,y,w,h);}
     // Stairs up at the north end.
     for(let i=0;i<9;i++)box(base,b,10.4,F+.09+i*.17,11.6-i*.30,2.0,.17,.31);beam(base,m.iron,[9.4,F+.95,11.7],[9.4,F+2.4,9.1],.05);for(let i=0;i<8;i++)beam(base,m.iron,[9.4,F+.1+i*.18,11.6-i*.33],[9.4,F+.95+i*.18,11.6-i*.33],.02);
     // Table with a white cloth and books, benches, a glass case.
@@ -73,7 +81,7 @@ window.kowloonMosqueEntrance=L=>{
     for(const s of[-1,1]){const o=q=>s<0?[xl(q)-.02,-bed(q)+.02]:[bed(q)-.02,xr(q)+.02],[a,c]=o(z),[d,e]=o(b);
       quad(base,m.step,[a,y-rise,z],[c,y-rise,z],[c,y,z],[a,y,z]);if(b<z)quad(base,m.step,[a,y,z+.03],[c,y,z+.03],[e,y,b],[d,y,b]);
       quad(base,m.step,[a,y-.045,z+.03],[c,y-.045,z+.03],[c,y,z+.03],[a,y,z+.03]);
-      quad(base,m.strip,[a+.05,y-.075,z+.012],[c-.05,y-.075,z+.012],[c-.05,y-.047,z+.028],[a+.05,y-.047,z+.028]);}}
+      quad(base,s>0?m.strip:m.stripOff,[a+.05,y-.075,z+.012],[c-.05,y-.075,z+.012],[c-.05,y-.047,z+.028],[a+.05,y-.047,z+.028]);}}
   // Curved side walls and the edge of the planter with white rails that follow the slope.
   const rail=(pts,posts,lift=.92)=>{for(const h of[lift,lift*.52])for(let i=1;i<pts.length;i++)beam(base,m.tubeWhite,[pts[i-1][0],pts[i-1][1]+h,pts[i-1][2]],[pts[i][0],pts[i][1]+h,pts[i][2]],h===lift?.055:.035);
     for(let i=0;i<pts.length;i+=posts)beam(base,m.tubeWhite,[pts[i][0],pts[i][1]-.05,pts[i][2]],[pts[i][0],pts[i][1]+lift,pts[i][2]],.05);};
@@ -90,7 +98,7 @@ window.kowloonMosqueEntrance=L=>{
   L.bed=(x,z)=>height(z)+.10;
   // Globe lamps on black posts: two large ones low in the planter, two behind.
   L.globe=(g,x,y,z,r,post)=>{if(post)tube(g,m.iron,x,y+post/2,z,r*.20,post,r*.16,12);tube(g,m.iron,x,y+post+.03,z,r*.36,.07,r*.62,18);oval(g,m.globe,x,y+post+r*.98,z,r,r,r);
-    const band=L.band??=new T.TorusGeometry(1.012,.030,6,40).rotateX(pi/2),hoop=L.hoop??=new T.TorusGeometry(1.012,.024,6,20,pi).rotateZ(pi);emit(g,m.iron,band,x,y+post+r*.98,z,r,r,r);for(const a of[0,pi/3,2*pi/3])emit(g,m.iron,hoop,x,y+post+r*.98,z,r,r,r,a);};
+    const band=L.band??=new T.TorusGeometry(1.012,.030,4,26).rotateX(pi/2),hoop=L.hoop??=new T.TorusGeometry(1.012,.024,4,14,pi).rotateZ(pi);emit(g,m.iron,band,x,y+post+r*.98,z,r,r,r);for(const a of[0,pi/3,2*pi/3])emit(g,m.iron,hoop,x,y+post+r*.98,z,r,r,r,a);};
   for(const s of[-1,1]){L.globe(base,s*1.05,L.bed(0,21.25)-.1,21.25,.25,1.55);L.globe(base,s*.95,F,18.55,.19,1.75);}
   // The platform of the stair lift, folded, with its white hoop, at the foot of the planter (2019).
   box(base,m.white,-.05,.58,Z0+.32,1.25,.78,.24);box(base,m.white,-.05,1.02,Z0+.30,1.32,.10,.30);for(const s of[-.6,.6])tube(base,m.tubeWhite,-.05+s,1.32,Z0+.34,.022,.60,.022,8);beam(base,m.tubeWhite,[-.65,1.61,Z0+.34],[.55,1.61,Z0+.34],.045);
@@ -100,7 +108,7 @@ window.kowloonMosqueEntrance=L=>{
   for(const s of[-1,1])box(base,m.white,s*(H-.05),F/2-.02,17.75,.14,F+.04,1.1);
 
   // ---- Gate of nine leaves (four, one, four) and the fence on its low wall.
-  const net=window.kowloonMosqueGateArch(T),ZF=23.3,GL=-5.0,GW=1.2;
+  const net=window.kowloonMosqueGateArch(T),ZF=L.FENCE,GL=-5.0,GW=1.2;
   for(let i=0;i<9;i++)emit(ground,m.gate,net,GL+GW*(i+.5),.05,ZF,GW/1.29,1.06,1);
   for(const x of[GL+4*GW,GL+5*GW]){box(ground,m.gate,x,1.23,ZF,.13,2.46,.13);L.globe(ground,x,2.44,ZF,.155,.05);}
   for(const x of[-3.8,-2.6,-1.4,2.2,3.4,4.6])box(ground,m.gate,x,1.2,ZF+.0,.045,2.36,.055);

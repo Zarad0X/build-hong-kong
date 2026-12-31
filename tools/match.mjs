@@ -31,11 +31,11 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {access,mkdir,readFile,readdir,writeFile} from "node:fs/promises";
+import {access,mkdir,readFile,readdir,stat,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {openPage,serve} from "./browser.mjs";
-import {applyAnswer,briefText,layOut,pageScript,section} from "./match-brief.mjs";
+import {applyAnswer,briefText,layOut,officialProblem,pageScript,section} from "./match-brief.mjs";
 import {atlasRoutes,loadRegistry,root,source} from "./registry.mjs";
 import {version,viewerPrint,viewerState} from "./quality.mjs";
 import {hasSheet,readSheet,sheetProblems} from "./plan.mjs";
@@ -61,6 +61,7 @@ Lining a camera up exactly, only when fine proportions or the place of a part ar
   --pick 03:7      move to camera 7 of that sheet (0 keeps the camera and halves the steps)
   --accept 03      keep the current camera for 03 as lined up, and render it
   --no-plan "why"  start the first round although npm run aerial has not been run (no reply from the server: say so, use satellite pictures)
+  --no-official "why"  the same although npm run ruler -- <id> --faces has not been run (the official model has no such building, no link: say so)
   --answer f.json  put a reviewer's answer into match.json; says what it left out
   --rough cams.json  the same for the rough model, before any detail: at least three cameras with a photograph.
                    Then write in match.json, rough.changed, what the comparison made you change
@@ -478,6 +479,9 @@ async function main(args){
     assert(photos.some(p=>shown.has(p)),"None of these cameras uses a photograph of what only this place has (★).");
     const seen=new Set(await Promise.all(photos.map(async p=>createHash("sha256").update(await readFile(path.isAbsolute(p)?p:path.join(dir,"refs",p))).digest("hex"))));
     assert(seen.size>=3,`${seen.size} different photograph(s); the rough model is compared with at least three.`);
+    // Storeys and heights come from the official 3D model before anything is built on them; its age against ours counts later.
+    const problem=opts["no-official"]?null:officialProblem(id,await newest(path.join(root,"shots",id,"faces")),1,"--rough "+opts.rough+" ");
+    assert(!problem,problem);
     rough={date:new Date().toISOString().slice(0,10),model:await version(place),photos};
     opts.look=opts.rough;
   }
@@ -507,7 +511,7 @@ async function main(args){
     console.log(`shots/${id}/look/: ${names.join(", ")} and sheet.jpg`);
     if(rough){
       const match=await exists(matchFile)?await readJson(matchFile):blankMatch(id,(await readJson(refsIndex)).photographs.filter(p=>p.file));
-      match.sheet=true;match.rough={...rough,changed:match.rough?.changed??""};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
+      match.sheet=true;if(opts["no-official"])match.official="not compared: "+opts["no-official"];match.rough={...rough,changed:match.rough?.changed??""};await writeFile(matchFile,JSON.stringify(match,null,2)+"\n");
       console.log(`Compare them, correct the model, and write what you changed in shots/${id}/match.json, rough.changed.`);
     }
     if(colours.length){
@@ -694,6 +698,12 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
       `Where there is none to compare with (a bridge deck, an interior), say so: npm run match -- ${id} --no-plan "<reason>".`);
     match.plan="orthophoto";
   }else if(opts["no-plan"])match.plan="not compared: "+opts["no-plan"];
+  // The same for heights and storeys: PMQ stood a whole storey too low through six rounds against photographs.
+  if(match.round===1&&!opts["no-official"]&&!match.official){
+    const problem=officialProblem(id,await newest(path.join(dir,"faces")),await newest(path.join(root,"src","landmarks",id)));
+    assert(!problem,problem);
+    match.official="compared";
+  }else if(opts["no-official"])match.official="not compared: "+opts["no-official"];
   if(match.round>2)console.log(`Round ${match.round}: two rounds is the usual limit. If a severe difference is still there, stop and leave it to the maintainer.\n`);
 
   const key=await version(place),eye={street:0,near:0,views:0},began=Date.now();
@@ -750,11 +760,18 @@ When 0 (the current camera) is right at a small step: npm run match -- ${id} --a
   const guide=file=>readFile(path.join(root,"studio",file),"utf8");
   const briefFile=`brief-r${match.round}.md`;
   await writeFile(path.join(out,briefFile),briefText({place,match,prompt:await guide("prompts/photo-match-reviewer.md"),
-    standard:section(await guide("QUALITY.md"),"## 通用標準"),pages:[...(match.round===1?["contact.jpg"]:[]),...pages.map(p=>p.file)]}));
+    standard:section(await guide("QUALITY.md"),"## 通用標準"),pages:[...(match.round===1?["contact.jpg"]:[]),...pages.map(p=>p.file)],
+    faces:match.round===1&&match.official==="compared"?(await readdir(path.join(dir,"faces"))).filter(f=>f.endsWith(".jpg")&&!f.includes("-low")):[]}));
   console.log(`\nshots/${id}/match.html · round ${match.round}, ${chosen.length} photograph(s) and ${eye.street+eye.near} pictures from standing height in ${((Date.now()-began)/1000).toFixed(0)} s. The page keeps the other photographs from their earlier round.
 Roughly the same side is enough.${guessed.length?` Nobody has checked the side of ${guessed.join(", ")}: look at each, set hint.view (or hint.at and hint.to, or hint.bearing and hint.distance) so that both show the same part, then --only those.`:""}
 Look at the page yourself against your own note first. Then give a reviewer who did not build the model shots/${id}/match/${briefFile} and nothing else.
 Its answer: npm run match -- ${id} --answer <file.json>, then npm run match -- ${id} --note.`);
+}
+
+// When a folder was last written to, 0 without one.
+async function newest(folder){
+  const files=await readdir(folder,{recursive:true,withFileTypes:true}).catch(()=>[]);
+  return Math.max(0,...await Promise.all(files.filter(f=>f.isFile()).map(async f=>(await stat(path.join(f.parentPath,f.name))).mtimeMs)));
 }
 
 async function writePage(dir,place,match,index,key){

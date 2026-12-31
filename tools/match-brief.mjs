@@ -25,7 +25,12 @@ export function section(text,heading){
 // With a feature sheet a later round is only about the severe ones: the rest is fixed or kept, and said so.
 export const pending=match=>(match.findings??[]).map((f,i)=>({...f,n:i+1})).filter(f=>(f.status==="addressed"||f.status==="open")&&(!match.sheet||match.round===1||asked(match,f)));
 
-export function briefText({place,match,prompt,standard,pages}){
+// Why the rough comparison or the first round may not start yet: the elevations of the official 3D model beside ours are missing, or show an older model.
+export const officialProblem=(id,drawn,built,how="")=>drawn>=built&&drawn?null:
+  `${drawn?"The elevations beside the official 3D model show an older model":"Compare storeys, heights and every side with the official 3D model before going on"}: npm run ruler -- ${id} --faces. `+
+  `Where there is nothing to compare with, say so: npm run match -- ${id} ${how}--no-official "<reason>".`;
+
+export function briefText({place,match,prompt,standard,pages,faces=[]}){
   const first=match.round===1,review=match.reviews.find(r=>r.round===match.round),wait=pending(match);
   const judge=Object.keys(aspects).filter(a=>!review?.verdicts?.[a]);
   const signs=Object.entries(match.signs??{}).filter(([,s])=>first||s.seen==null).map(([t])=>t);
@@ -34,6 +39,7 @@ export function briefText({place,match,prompt,standard,pages}){
     `**先看這幾頁，多數判斷已經夠用：** ${pages.map(p=>`\`${p}\``).join("、")}。`,
     `有懷疑才開單張原圖（\`<照片>-r${match.round}.jpg\`）或用 \`npm run match -- ${place.id} --look\` 換角度，合共不超過 ${extraLimit} 張。`+
     (first?"":"沒有列出的照片這一輪也拍了新圖，檔名一樣，引用之前先開來看。")+
+    (faces.length?`\n\n**再看和地政總署三維模型並排的正視圖**（\`shots/${place.id}/faces/\`，有米尺）：${faces.map(f=>`\`${f}\``).join("、")}。逐面數層數和窗列，比高度、退縮、背面和屋頂。官方貼圖沒有日期，和有日期的照片不一致時以照片為準。\n\n`:"")+
     "顏色已經量好列在下面，不用自己寫程式量。不要讀工作筆記、模型原始碼和 git 記錄。","",
     section(prompt,"### 你會拿到"),""];
   out.push(section(prompt,first?"### 第一輪":"### 第二輪起，只看改過的"),"");

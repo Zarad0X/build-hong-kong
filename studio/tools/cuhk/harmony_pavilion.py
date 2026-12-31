@@ -1,13 +1,14 @@
 """Blender -b --factory-startup --python-exit-code 1 -P studio/tools/cuhk/harmony_pavilion.py -- src/landmarks/cuhk/close/harmony-pavilion.js
 
-Sculpt the modernist cantilevered steel-and-glass shelter pergola frame of CUHK's
+Sculpt the modernist sloped cantilevered steel-and-glass shelter pergola frame of CUHK's
 Pavilion of Harmony (合一亭, Prof. Freeman Chan Wai-kei, opened Dec 12, 2003),
-verified from Wikimedia Commons photos (Aug 2013 ZR2 02, 08, 09).
+matched directly to Aug 2013 ZR2 08 & ZR2 10 (18.jpg, 20.jpg).
 Local metres, origin at ground-center of the 4-bay open shelter facing +X (East across the pool):
-  Blender +X -> Three.js +X (East, cantilevered front edge over seating deck & pool)
-  Blender +Y -> Three.js -Z (North, along shelter length ~11.2 m)
-  Blender +Z -> Three.js +Y (Up, clear height 3.02 m)
-Completely open on the front (+X) and ends (+-Y) for unobstructed sightlines across the pool.
+  Blender +X -> Three.js +X (East, sloped cantilevered front canopy rising dramatically over bench & pool)
+  Blender +Y -> Three.js -Z (North, along shelter length 11.4 m)
+  Blender +Z -> Three.js +Y (Up; single-pitch roof slopes up from 2.66 m rear to 3.56 m front tip)
+Features 5 slender dark steel H-columns on rear spine, 5 deep tapered upswept steel cantilever rafters,
+and 9 closely-spaced parallel longitudinal steel purlins supporting the sloped laminated glass canopy.
 """
 import sys
 sys.dont_write_bytecode = True
@@ -24,25 +25,41 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 
 bm = bmesh.new()
 
+# Roof plane equation: z_top(x) = Z_MID + SLOPE * x  (x from -1.40 rear eaves to +1.80 front tip -> 3.20 m span)
+X_REAR = -1.40
+X_FRONT = 1.80
+Z_REAR = 2.66
+Z_FRONT = 3.56
+SLOPE = (Z_FRONT - Z_REAR) / (X_FRONT - X_REAR)
 
-def add_box(cx, cy, cz, sx, sy, sz):
+
+def z_roof(x):
+    return Z_REAR + SLOPE * (x - X_REAR)
+
+
+def add_box(cx, cy, cz, sx, sy, sz, rot_y=0.0):
     m = bmesh.ops.create_cube(bm, size=1.0)
+    ca, sa = math.cos(rot_y), math.sin(rot_y)
     for v in m["verts"]:
-        v.co.x = v.co.x * sx + cx
-        v.co.y = v.co.y * sy + cy
-        v.co.z = v.co.z * sz + cz
+        lx, ly, lz = v.co.x * sx, v.co.y * sy, v.co.z * sz
+        rx = lx * ca + lz * sa
+        rz = -lx * sa + lz * ca
+        v.co.x = rx + cx
+        v.co.y = ly + cy
+        v.co.z = rz + cz
 
 
-def add_tapered_cantilever_arm(y_pos):
-    """Sculpt one tapered cantilevered steel structural roof arm with bevelled underside."""
-    # Profile in XZ plane (X from rear -1.25 m to cantilevered tip +1.55 m; Z rises gently from 2.98 to 3.16)
+def add_sloped_rafter(y_pos):
+    """Deep tapered single-pitch cantilevered steel I-beam rafter with crisp top & bottom flanges (20.jpg)."""
+    # Recessed web profile (deepest over rear column spine x = -0.85, tapering gracefully to front overhang tip)
     prof = [
-        (-1.25, 2.94),
-        (1.55, 3.12),   # gently upswept overhanging nose
-        (1.55, 3.20),   # thin tapered steel tip (8 cm)
-        (-1.25, 3.14),  # deeper haunch at rear column (20 cm)
+        (X_REAR, z_roof(X_REAR) - 0.14),
+        (-0.85, z_roof(-0.85) - 0.32),
+        (X_FRONT, z_roof(X_FRONT) - 0.11),
+        (X_FRONT, z_roof(X_FRONT)),
+        (X_REAR, z_roof(X_REAR)),
     ]
-    hy = 0.055  # 11 cm beam thickness
+    hy = 0.022
     r0 = [bm.verts.new(Vector((x, y_pos - hy, z))) for x, z in prof]
     r1 = [bm.verts.new(Vector((x, y_pos + hy, z))) for x, z in prof]
     n = len(prof)
@@ -51,36 +68,54 @@ def add_tapered_cantilever_arm(y_pos):
         bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
     bm.faces.new(list(reversed(r0)))
     bm.faces.new(r1)
-    # Top & bottom steel flange plates for crisp architectural detail
-    add_box(0.15, y_pos, 3.18, 2.76, 0.16, 0.025)
-    add_box(-0.55, y_pos, 2.96, 1.32, 0.15, 0.025)
+    # Crisp projecting top steel flange along full rafter length
+    span = math.hypot(X_FRONT - X_REAR, Z_FRONT - Z_REAR)
+    ang = -math.atan2(Z_FRONT - Z_REAR, X_FRONT - X_REAR)
+    xm = 0.5 * (X_REAR + X_FRONT)
+    zm = 0.5 * (Z_REAR + Z_FRONT)
+    add_box(xm, y_pos, zm + 0.012, span, 0.155, 0.024, rot_y=ang)
+    # Crisp projecting bottom tapered I-beam flanges (front cantilever arm + rear tail arm)
+    f_dx, f_dz = X_FRONT - (-0.85), (z_roof(X_FRONT) - 0.11) - (z_roof(-0.85) - 0.32)
+    add_box(0.5 * (-0.85 + X_FRONT), y_pos, 0.5 * (z_roof(-0.85) - 0.32 + z_roof(X_FRONT) - 0.11),
+            math.hypot(f_dx, f_dz), 0.145, 0.024, rot_y=-math.atan2(f_dz, f_dx))
+    r_dx, r_dz = (-0.85) - X_REAR, (z_roof(-0.85) - 0.32) - (z_roof(X_REAR) - 0.14)
+    add_box(0.5 * (X_REAR - 0.85), y_pos, 0.5 * (z_roof(X_REAR) - 0.14 + z_roof(-0.85) - 0.32),
+            math.hypot(r_dx, r_dz), 0.145, 0.024, rot_y=-math.atan2(r_dz, r_dx))
 
 
-# 5 structural bays = 5 steel H-columns set along the rear-mid line (X = -0.78 m)
-# leaving the front bench and pool edge 100% open & column-free!
+# 5 structural bays = 5 slender steel H-columns along rear spine (x = -0.85 m)
 col_ys = [-5.20, -2.60, 0.00, 2.60, 5.20]
-col_x = -0.78
+col_x = -0.85
+col_h = z_roof(col_x) - 0.24
 for y in col_ys:
-    # Steel H-column (web + twin flanges + steel base plate anchored to slate deck)
-    add_box(col_x, y, 1.50, 0.14, 0.04, 3.00)       # web
-    add_box(col_x - 0.075, y, 1.50, 0.03, 0.16, 3.00)  # rear flange
-    add_box(col_x + 0.075, y, 1.50, 0.03, 0.16, 3.00)  # front flange
-    add_box(col_x, y, 0.03, 0.28, 0.28, 0.06)       # bolted steel baseplate
-    # Gusset collar at column head
-    add_box(col_x + 0.08, y, 2.90, 0.34, 0.14, 0.16)
-    # Tapered cantilevered roof arm
-    add_tapered_cantilever_arm(y)
+    add_box(col_x, y, col_h * 0.5, 0.13, 0.036, col_h)
+    add_box(col_x - 0.068, y, col_h * 0.5, 0.028, 0.145, col_h)
+    add_box(col_x + 0.068, y, col_h * 0.5, 0.028, 0.145, col_h)
+    add_box(col_x, y, 0.03, 0.26, 0.26, 0.06)
+    # Diagonal steel knee-brace collar at column-to-rafter joint
+    add_box(col_x + 0.10, y, col_h - 0.06, 0.34, 0.12, 0.16)
+    add_sloped_rafter(y)
 
-# Longitudinal structural steel header beams & roof purlins spanning the full 11.4 m length
+# Main rear longitudinal spine girder connecting all 5 columns
 total_len = 11.40
-add_box(col_x, 0.0, 3.02, 0.16, total_len, 0.18)    # main rear spine girder
-add_box(0.42, 0.0, 3.14, 0.08, total_len, 0.10)     # mid glass-support purlin
-add_box(1.52, 0.0, 3.17, 0.07, total_len + 0.16, 0.13)  # slender front cantilevered edge fascia
-add_box(-1.22, 0.0, 3.06, 0.07, total_len + 0.16, 0.13) # rear eaves fascia gutter
+add_box(col_x, 0.0, col_h - 0.04, 0.15, total_len, 0.18)
 
-# Intermediate glass-pane mullion ribs between column bays (at mid-bay positions)
+# 9 closely-spaced parallel longitudinal steel purlin channels under the sloped glass canopy (20.jpg!)
+ang_roof = -math.atan2(Z_FRONT - Z_REAR, X_FRONT - X_REAR)
+for k in range(9):
+    t = k / 8.0
+    px = X_REAR + t * (X_FRONT - X_REAR)
+    pz = z_roof(px) - (0.045 if k in (0, 8) else 0.055)
+    pw = 0.065 if k in (0, 8) else 0.055
+    ph = 0.125 if k in (0, 8) else 0.095
+    add_box(px, 0.0, pz, pw, total_len + 0.16, ph, rot_y=ang_roof)
+
+# Slim glazing bar battens between main rafters on top of purlins
+span_full = math.hypot(X_FRONT - X_REAR, Z_FRONT - Z_REAR)
+xm_all = 0.5 * (X_REAR + X_FRONT)
+zm_all = 0.5 * (Z_REAR + Z_FRONT)
 for ym in [-3.90, -1.30, 1.30, 3.90]:
-    add_box(0.16, ym, 3.16, 2.74, 0.045, 0.055)
+    add_box(xm_all, ym, zm_all + 0.022, span_full, 0.042, 0.045, rot_y=ang_roof)
 
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
@@ -94,7 +129,7 @@ bpy.context.view_layer.objects.active = obj
 obj.select_set(True)
 
 bevel = obj.modifiers.new("SteelBevel", "BEVEL")
-bevel.width = 0.008
+bevel.width = 0.006
 bevel.segments = 1
 bevel.angle_limit = math.radians(35.0)
 bpy.ops.object.modifier_apply(modifier=bevel.name)
@@ -108,5 +143,6 @@ write_mesh(
     obj.data,
     "makeCuhkHarmonyPavilion",
     out_path,
-    "CUHK Pavilion of Harmony (Freeman Chan 2003) cantilevered steel pergola structural frame, Blender 5.2, 0.1 mm units.",
+    "CUHK Pavilion of Harmony (Freeman Chan 2003) sloped cantilevered steel pergola & 9 parallel purlins, Blender 5.2, 0.1 mm units.",
+    stable=True,
 )

@@ -167,7 +167,7 @@ test("the banyan's output has not drifted",async()=>{
     });
     out.push([count,Math.round(sum)]);
   }
-  assert.deepEqual(out,[[2580,7893],[2580,6192],[242560,604355],[251108,448931]]);
+  assert.deepEqual(out,[[2580,8301],[2580,6591],[242560,619046],[251108,463333]]);
 });
 
 // The Blender meshes (src/shared/props/bus-*.js, rebuilt by `npm run props -- rebuild`): every

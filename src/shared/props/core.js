@@ -85,8 +85,8 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
   // then tilts each leaf on top of that. A card seen edge-on fades out (its real plane is in
   // the `card` attribute). Alpha is sharpened by its screen derivative and lifted in the
   // smaller mipmaps, so the crown does not thin out as it recedes. w, h: the leaf picture's pixels.
-  function foliage(material,w,h){
-    material.customProgramCacheKey=()=>`hk-prop-foliage-v4-${w}x${h}`;
+  function foliage(material,w,h,through=0){
+    material.customProgramCacheKey=()=>`hk-prop-foliage-v4-${w}x${h}-${through}`;
     material.onBeforeCompile=s=>{
       s.vertexShader="attribute vec3 card;varying float hkFacing;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
         vec3 hkCard=normalize(normalMatrix*card);
@@ -103,6 +103,11 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
           }
           diffuseColor.a*=smoothstep(.1,.38,hkFacing);
           #include <alphatest_fragment>`);
+      // A leaf lets light through: a share of the sky behind it comes out on this side, yellower.
+      if(through) s.fragmentShader=s.fragmentShader.replace("#include <lights_fragment_begin>",`#include <lights_fragment_begin>
+          #if NUM_HEMI_LIGHTS>0
+            irradiance+=getHemisphereLightIrradiance(hemisphereLights[0],-normal)*vec3(1.12,1.1,.7)*${through.toFixed(2)};
+          #endif`);
     };
     return material;
   }

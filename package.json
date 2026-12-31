@@ -22,6 +22,8 @@
     "match": "node tools/match.mjs",
     "plan": "node tools/plan.mjs",
     "street": "node tools/street.mjs",
+    "blind": "node tools/blind.mjs",
+    "ruler": "node tools/ruler.mjs",
     "ledger": "node tools/ledger.mjs",
     "context": "node tools/landmark.mjs context",
     "thumb": "node tools/landmark.mjs thumb",

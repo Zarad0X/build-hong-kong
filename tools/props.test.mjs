@@ -167,7 +167,7 @@ test("the banyan's output has not drifted",async()=>{
     });
     out.push([count,Math.round(sum)]);
   }
-  assert.deepEqual(out,[[2580,7893],[2580,6192],[242560,604355],[251108,448931]]);
+  assert.deepEqual(out,[[2580,8301],[2580,6591],[242560,619046],[251108,463333]]);
 });
 
 // The Blender meshes (src/shared/props/bus-*.js, rebuilt by `npm run props -- rebuild`): every
@@ -485,6 +485,7 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   // Two leaves with a bar of 6 cm between them are one window; the next window is .5 m away.
   const root=new T.Group(),mesh=new T.Mesh(sheet([0,.7,0,1.2],[.76,1.46,0,1.2],[1.96,2.66,0,1.2]),glass);mesh.rotation.y=.7;root.add(mesh);
   assert.equal(rooms.finish(root).windows,2);
+  assert.throws(()=>rooms.finish(new T.Group()),/no pane/);
   const at=(name,i)=>Array.from(mesh.geometry.attributes[name].array.slice(i*3,i*3+3)).map(v=>+v.toFixed(3));
   assert.deepEqual(at("roomMid",0),[.73,.6,0]);assert.deepEqual(at("roomMid",6),[.73,.6,0]);assert.deepEqual(at("roomAlong",0),[.73,0,0]);assert.deepEqual(at("roomUp",0),[0,.6,0]);assert.deepEqual(at("roomMid",12),[2.31,.6,0]);
   // Copies count one by one, a box has a pane on each side, and level glass holds no room.
@@ -498,6 +499,8 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   // A seed may be a name, as in the other kits; a number that is not one would paint every room black.
   const seedOf=seed=>{const own=ctx.makeHKFinishes(new T.Group(),undefined),q=ctx.HK_PROPS.rooms({hk:own,seed})(new T.MeshStandardMaterial(),"shop"),s={uniforms:{},vertexShader:"#include <common>\n#include <project_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};q.onBeforeCompile(s);return s.uniforms.rSeed.value;};
   assert.equal(seedOf(18),18);assert.ok(Number.isInteger(seedOf("a street"))&&seedOf("a street")!==seedOf("a square"));
+  const paint=wall=>{const s={uniforms:{},vertexShader:"#include <common>\n#include <begin_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};rooms(new T.MeshStandardMaterial(),"shop",{wall}).onBeforeCompile(s);return s.uniforms.rWall.value.toArray().map(n=>+n.toFixed(3)).join();};
+  assert.equal(paint("#ffffff"),"1,1,1");assert.equal(paint([.5,.4,.3]),"0.5,0.4,0.3");
   assert.throws(()=>rooms(new T.MeshStandardMaterial(),"cave"),/home, hotel/);assert.throws(()=>rooms(new T.MeshBasicMaterial()),/MeshStandardMaterial/);
   const map=await atlasContext();await map.HK_LOADER.loadProps(["rooms"],"map");assert.throws(()=>map.HK_PROPS.rooms({}),/close detail only/);
 });

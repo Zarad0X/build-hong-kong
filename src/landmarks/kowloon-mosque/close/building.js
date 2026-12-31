@@ -128,25 +128,27 @@ window.kowloonMosqueBuilding=L=>{
     const ac=m.white;for(const[z,w,h]of[[15.6,1.0,.95],[14.2,.95,.85],[12.6,1.1,.95],[11.0,.95,.85]]){const x=x0+.85;kit.box(body,ac,x,y1+.10+h/2,z,.42,h,w);kit.tube(body,m.iron,x-.215,y1+.12+h/2,z-.1,.30,.02,.30,20);kit.emit(body,m.iron,L.disc??=new T.CylinderGeometry(1,1,1,24).rotateZ(pi/2),x-.215,y1+.12+h/2,z-.12,.02,.33,.33);for(let j=0;j<4;j++)kit.box(body,m.louvre,x-.235,y1+.12+h/2+(j-1.5)*.16,z-.12,.012,.018,.66);}
     // Below it: the glazed side door, green canopy, wall.
     kit.box(body,m.wall,(x0+x1)/2+.15,2.45,(z0+z1)/2,x1-x0-.3,4.8,z1-z0-.3);
-    const pane=L.std(0x4e6f6b,.25,.1);L.shade(pane,"shopgreen",`vec3 n=kmN,ray=hsRay();outgoingLight=mix(vec3(.030,.050,.047),vec3(.10,.145,.13),smoothstep(2.3,4.6,hkPos.y)*(.6+.4*step(.5,fract(hkPos.x*1.3+hkPos.z*1.3))))+hsStreet(hkPos,reflect(ray,n))*(.16+.6*pow(1.-abs(dot(n,ray)),4.))*hkStrength*(1.-.8*kmNight)+vec3(.35,.42,.36)*kmNight;`);L.green=pane;
+    const pane=L.std(0x4e6f6b,.25,.1);L.shade(pane,"shopgreen",`vec3 n=kmN,ray=hsRay();// Dark room behind green glass: what stands two metres in shifts with the eye.
+      vec3 in1=hkPos+ray*(1.9/max(abs(dot(ray,n)),.22));float u=in1.x+in1.z;vec3 c0=mix(vec3(.010,.016,.014),vec3(.050,.066,.056),step(.58,hsHash(vec2(floor(u*1.4),floor(in1.y*.8))))*smoothstep(2.2,3.,in1.y)*(.5+.5*hsValue(vec2(u*2.,in1.y*1.5))));
+      outgoingLight=c0*vec3(.80,1.05,.95)+hsStreet(hkPos,reflect(ray,n))*vec3(.80,1.,.92)*(.10+.6*pow(1.-abs(dot(n,ray)),4.))*hkStrength*(1.-.8*kmNight)+vec3(.35,.42,.36)*kmNight;`);L.green=pane;
     kit.box(body,pane,(x0+x1)/2,3.55,z1-.12,1.5,2.3,.05);for(const s of[-.78,0,.78])kit.box(body,m.louvre,(x0+x1)/2+s,3.55,z1-.09,.06,2.36,.06);kit.box(body,m.louvre,(x0+x1)/2,4.72,z1-.09,1.62,.06,.06);
     const awn=L.std(0x2d5a4a,.85,0,{side:T.DoubleSide});L.shade(awn,"greenawn",`outgoingLight*=.8+.3*hsValue(hkPos.xz*4.);`);quad(body,awn,[x0-.1,4.55,z1+.9],[x1,4.55,z1+.9],[x1,4.85,z1],[x0-.1,4.85,z1]);
   }
-  // Two service blocks to the south (OSM ways 724436709 and 724436710): board-marked painted concrete, a band of upright fins
-  // under the roof, one tall opening on the street side of the higher one.
+  // Two service blocks to the south, in metres: outline and roof height of the Lands Department record (22.7 and 18.9 mPD over
+  // a pavement at 7.75), two metres apart. Painted concrete, a band of upright fins under the roof, one tall opening.
   L.pit=L.std(0x55504a,.9);L.shade(L.pit,"pit",`vec3 n=kmN;vec2 q=kmFace(hkPos,n);float pipe=smoothstep(.40,.46,abs(fract(q.x/1.7)-.5));outgoingLight=diffuseColor.rgb*(.16+.30*hsValue(vec2(q.x*.8,q.y*.6))+.22*pipe)*(1.-.4*kmNight);`);
   const vent=(x0,x1,z0,z1,h,band,fins)=>{
-    const g=body,b0=h-band-.75,b1=h-.75,i=.32,w=.42,hr=h-.40,cx=(x0+x1)/2,cz=(z0+z1)/2;
+    const g=L.blocks,b0=h-band-.75,b1=h-.75,i=.32,w=.42,hr=h-.40,cx=(x0+x1)/2,cz=(z0+z1)/2;
     kit.box(g,m.concrete,cx,b0/2,cz,x1-x0,b0,z1-z0);kit.box(g,m.concrete,cx,(b1+hr)/2,cz,x1-x0,hr-b1,z1-z0);
     // White kerb round a sunk dark roof.
     for(const s of[-1,1]){kit.box(g,m.concrete,cx,(hr+h)/2,cz+s*((z1-z0-w)/2),x1-x0,h-hr,w);kit.box(g,m.concrete,cx+s*((x1-x0-w)/2),(hr+h)/2,cz,w,h-hr,z1-z0-2*w);}
-    quad(g,m.flat,[x0+w,hr+.01,z1-w],[x1-w,hr+.01,z1-w],[x1-w,hr+.01,z0+w],[x0+w,hr+.01,z0+w]);
+    quad(g,m.flat,[x0+w,hr+.03,z1-w],[x1-w,hr+.03,z1-w],[x1-w,hr+.03,z0+w],[x0+w,hr+.03,z0+w]);
     for(const x of[x0+i/2,x1-i/2])for(const z of[z0+i/2,z1-i/2])kit.box(g,m.concrete,x,(b0+b1)/2,z,i,b1-b0,i);
     kit.box(g,L.pit,(x0+x1)/2,(b0+b1)/2,(z0+z1)/2,x1-x0-1.5,b1-b0,z1-z0-1.5);
     for(const[a,b,z]of[[x0+i,x1-i,z1],[x0+i,x1-i,z0]])for(let j=0;j<=fins;j++){const x=a+(b-a)*j/fins;kit.box(g,j%fins?m.fin:m.concrete,x,(b0+b1)/2,z-(z===z1?.17:-.17),j%fins?.055:.10,b1-b0,j%fins?.20:.34);}
     for(const x of[x0,x1]){const n=Math.round((z1-z0)/.92);for(let j=0;j<=n;j++)kit.box(g,m.fin,x+(x===x0?.17:-.17),(b0+b1)/2,z0+i+(z1-z0-2*i)*j/n,.20,b1-b0,.055);}
   };
-  vent(-29.3,-22.7,7.8,12.5,15.9,2.1,7);vent(-29.2,-23.6,-1.2,7.8,12.8,2.4,7);
+  vent(-27.75,-21.13,6.6,11.2,14.95,2.0,6);vent(-27.7,-21.1,-3.0,4.6,11.15,2.25,7);
   // The tall opening on its south side, with frame and cross-bars.
-  kit.box(body,m.fin,-29.31,11.1,10.4,.10,4.3,1.35);kit.box(body,m.dark,-29.34,11.1,10.4,.08,4.1,1.13);for(const y of[9.9,11.4])kit.box(body,m.fin,-29.38,y,10.4,.06,.08,1.2);
+  {const g=L.blocks,x=-27.75,z=9.15;kit.box(g,m.fin,x-.01,10.5,z,.10,4.1,1.27);kit.box(g,m.dark,x-.04,10.5,z,.08,3.9,1.07);for(const y of[9.4,10.8])kit.box(g,m.fin,x-.08,y,z,.06,.08,1.13);}
 };

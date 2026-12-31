@@ -1,0 +1,166 @@
+{
+  "id": "star-house",
+  "name": "星光行",
+  "english": "Star House",
+  "district": "尖沙咀",
+  "year": 1967,
+  "builder": "buildStarHouse",
+  "order": 1069,
+  "coordinates": [
+    114.1690145,
+    22.2946694
+  ],
+  "heading": -12.76,
+  "height": 66.4,
+  "breadth": 89,
+  "shape": "一幢扁長的米黃色十九層舊商廈，南面十七格深凹的小窗排成密格，每格窗台向外微鼓，天台橫着一面長長的廣告屏幕，兩端再各掛一幅。",
+  "credit": "1967 年落成 · 霍英東等人投資興建",
+  "builtBy": "Zarad0X",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "樓宇輪廓",
+      "https://www.openstreetmap.org/way/1169655254"
+    ],
+    [
+      "維基百科：星光行",
+      "https://zh.wikipedia.org/wiki/%E6%98%9F%E5%85%89%E8%A1%8C"
+    ],
+    [
+      "維基共享：南面全貌（2020-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_bus_terminus_Star_House_facade_ads_sign_Prudential_Life_March_2020_SSG_03.jpg"
+    ],
+    [
+      "維基共享：廣東道轉角（2020-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Canton_Road_Star_House_rainy_day_October_2020_SS2.jpg"
+    ],
+    [
+      "維基共享：1881 轉角所見（2020-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Star_House_May_2020_SSG_02.jpg"
+    ],
+    [
+      "維基共享：西南面街鋪（2020-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Star_Ferry_Public_Transport_Interchange_wild_birds_pigeons_March_2020_SSG_06.jpg"
+    ],
+    [
+      "維基共享：西南角仰視（2020-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Star_House_facade_wild_birds_pigeons_March_2020_SSG_10.jpg"
+    ],
+    [
+      "維基共享：西端店舖黃昏（2020-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_near_%E5%A4%A9%E6%98%9F%E7%A2%BC%E9%A0%AD%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Star_Ferry_Transport_Interchange_%E9%BB%83%E6%98%8F_evening_September_2020_SS2_01.jpg"
+    ],
+    [
+      "維基共享：正門（2020-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_3_Salisbury_Road_Star_House_mall_September_2020_SS2_02.jpg"
+    ],
+    [
+      "維基共享：正門夜間（2020-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Star_House_mall_bookstore_night_October_2020_SS2_08.jpg"
+    ],
+    [
+      "維基共享：地庫商場入口（2020-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_%E6%98%9F%E5%85%89%E8%A1%8C_Star_House_mall_basement_entrance_May_2020_SSG.jpg"
+    ],
+    [
+      "維基共享：地庫商場入口夜間（2020-09）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_3_Salisbury_Road_Star_House_mall_September_2020_SS2_01.jpg"
+    ],
+    [
+      "維基共享：簷篷下的行人路（2020-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_night_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_near_%E6%98%9F%E5%85%89%E6%B8%A1%E8%BC%AA%E7%A2%BC%E9%A0%AD%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Star_Ferry_Piers_Bus_Terminus_November_2020_SS2_14.jpg"
+    ],
+    [
+      "維基共享：廣東道入口（2021-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Starhouse_Canton_Road_shop_April_2021_SS2.jpg"
+    ],
+    [
+      "維基共享：海上所見（2021-04）",
+      "https://commons.wikimedia.org/wiki/File:Tsim_Sha_Tsui_Ferry_Pier_04-04-2021.jpg"
+    ],
+    [
+      "維基共享：西面和立體字（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Star_Ferry_Pier_viewed_from_Ocean_Terminal.jpg"
+    ],
+    [
+      "維基共享：西面全貌（2013-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_Ocean_Terminal_Piers_view_Star_House_Mar-2013.JPG"
+    ],
+    [
+      "維基共享：東面立體字和平台（2009-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_1881_mall_Lanscape_Garden_Signal_Tower_house_view_Star_House.JPG"
+    ],
+    [
+      "維基共享：南面（2025-09，只作對照）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Star_Ferry_Public_Transport_Interchange_Star_House_facade_top_roof_ads_sign_September_2025_R12S.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "south",
+      "梳士巴利道正面"
+    ],
+    [
+      "corner",
+      "廣東道轉角"
+    ],
+    [
+      "west",
+      "西面和立體字"
+    ],
+    [
+      "grid",
+      "窗格近看"
+    ],
+    [
+      "entrance",
+      "正門"
+    ],
+    [
+      "plaza",
+      "地庫商場入口"
+    ],
+    [
+      "shops",
+      "西端店舖"
+    ],
+    [
+      "canton",
+      "廣東道"
+    ],
+    [
+      "roof",
+      "天台"
+    ]
+  ],
+  "scenery": [],
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "street",
+    "escalator"
+  ],
+  "shadows": true,
+  "closeUp": [
+    90,
+    60,
+    120
+  ],
+  "azimuth": 0.35,
+  "focusZoom": 17.4,
+  "pinBearing": 335,
+  "short": "星光行",
+  "color": "#c4b5a3",
+  "occlusion": true,
+  "viewerLight": {
+    "study": true
+  }
+}

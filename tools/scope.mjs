@@ -24,7 +24,7 @@ import {askReason,loosenedSince} from "./limits.mjs";
 import {root} from "./registry.mjs";
 
 export const waivers="tools/match-waived.json";
-const records=new Set([waivers,"tools/map-budget.json","tools/terrain-baseline.json","tools/detail-baseline.json","tools/match-baseline.json","tools/site-baseline.json","tools/notes-baseline.json"]);
+const records=new Set([waivers,"tools/map-budget.json","tools/terrain-baseline.json","tools/detail-baseline.json","tools/match-baseline.json","tools/site-baseline.json","tools/notes-baseline.json","tools/old-form.json"]);
 const indexes=new Set(["docs/WISHLIST.md","studio/SOURCES.md","studio/ledger.json"]);
 const sharedRecipes=new Set(["studio/tools/export_mesh.py","studio/tools/fonts.py"]);
 

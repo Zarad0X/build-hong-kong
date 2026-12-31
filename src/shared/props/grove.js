@@ -17,6 +17,7 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
   };
   const PALMS = {
     royal: { height: [8, 14], fronds: 17, reach: 3.9, girth: .026, bark: [.52, .5, .45], tone: [.82, .95, .72] },
+    foxtail: { height: [5, 10], fronds: 10, reach: 2.75, girth: .017, bark: [.33, .30, .265], tone: [.50, .47, .50] },
     fan: { height: [4, 9], fronds: 34, reach: 1.7, girth: .02, bark: [.3, .26, .21], tone: [.66, .66, .56] },
     date: { height: [5, 10], fronds: 34, reach: 3.1, girth: .036, bark: [.27, .23, .18], tone: [.72, .82, .66] },
   };

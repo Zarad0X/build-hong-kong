@@ -1,0 +1,129 @@
+{
+  "id": "cosco-tower",
+  "name": "中遠大廈與新紀元廣場",
+  "english": "COSCO Tower and Grand Millennium Plaza",
+  "district": "上環",
+  "year": 1997,
+  "builder": "buildCoscoTower",
+  "order": 1038,
+  "coordinates": [
+    114.1532,
+    22.2855
+  ],
+  "heading": 15.1,
+  "height": 224.4,
+  "breadth": 128,
+  "shape": "兩座藍灰玻璃塔樓夾着一個廣場：高的一座四面玻璃向外鼓，頂上一級級收窄，再蓋一個斜屋頂；矮的一座像一彎新月。腳下是連着鐘樓的粉褐色花崗石基座。",
+  "credit": "1997 年落成",
+  "builtBy": "",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "地圖輪廓：中遠大廈",
+      "https://www.openstreetmap.org/way/148228836"
+    ],
+    [
+      "地圖輪廓：低座",
+      "https://www.openstreetmap.org/way/148228839"
+    ],
+    [
+      "維基共享：北面遠攝（2011-07）",
+      "https://commons.wikimedia.org/wiki/File:Cosco_Tower_from_West_KLN.JPG"
+    ],
+    [
+      "維基共享：由高處看南面（2011-08）",
+      "https://commons.wikimedia.org/wiki/File:Cosco_Tower_2011.jpg"
+    ],
+    [
+      "維基共享：永樂街仰望（2022-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%B0%B8%E6%A8%82%E8%A1%97_Wing_Lok_Street_%E6%96%B0%E7%B4%80%E5%85%83%E5%BB%A3%E5%A0%B4_Grand_Millennium_Plaza_n_garden_n_COSCO_Tower_n_The_Wellington_Hotel_November_2022_Px3.jpg"
+    ],
+    [
+      "維基共享：永樂街仰望兩座塔樓（2022-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%B0%B8%E6%A8%82%E8%A1%97_Wing_Lok_Street_%E6%96%B0%E7%B4%80%E5%85%83%E5%BB%A3%E5%A0%B4_Grand_Millennium_Plaza_n_garden_n_Cosco_Tower_facades_November_2022_Px3_01.jpg"
+    ],
+    [
+      "維基共享：低座基座（2026-08）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%B0%B8%E6%A8%82%E8%A1%97_Wing_Lok_Street_1153am_morning_Grand_Millennium_Plaza_August_2026_N13P_02.jpg"
+    ],
+    [
+      "維基共享：廣場的太陽鋪地（2026-08）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%B0%E7%B4%80%E5%85%83%E5%BB%A3%E5%A0%B4_Grand_Millennium_Plaza_view_outdoor_square_sun_sign_1716pm_August_2026_N13P.jpg"
+    ],
+    [
+      "維基共享：上層噴泉（2026-08）",
+      "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E6%96%B0%E7%B4%80%E5%85%83%E5%BB%A3%E5%A0%B4_Grand_Millennium_Plaza_view_outdoor_square_fountain_1716pm_August_2026_N13P_01.jpg"
+    ],
+    [
+      "維基百科：新紀元廣場（1997 年 11 月開幕）",
+      "https://zh.wikipedia.org/wiki/%E6%96%B0%E7%B4%80%E5%85%83%E5%BB%A3%E5%A0%B4"
+    ],
+    [
+      "維基共享：黃昏仰望兩座塔樓（2013-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_Central_%E6%96%B0%E7%B4%80%E5%85%83%E5%BB%A3%E5%A0%B4_Grand_Millennium_Plaza_%E4%B8%8A%E7%92%B0_Sheung_Wan_Queen%27s_Road_night_Nov-2013_Cosco_Tower_Golden_Centre.JPG"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整組"
+    ],
+    [
+      "street",
+      "永樂街"
+    ],
+    [
+      "square",
+      "廣場"
+    ],
+    [
+      "entrance",
+      "大門"
+    ],
+    [
+      "clock",
+      "鐘樓"
+    ],
+    [
+      "queens",
+      "皇后大道中"
+    ],
+    [
+      "roof",
+      "塔頂"
+    ],
+    [
+      "night",
+      "夜景"
+    ]
+  ],
+  "scenery": [
+    "cosco-tower_square",
+    "cosco-tower_green"
+  ],
+  "occlusion": true,
+  "props": [
+    "cladding",
+    "weather",
+    "rooms",
+    "grove",
+    "roadside"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 17.6,
+  "pinBearing": 240,
+  "viewerLight": {
+    "study": true
+  },
+  "short": "中遠大廈",
+  "color": "#5f7790"
+}

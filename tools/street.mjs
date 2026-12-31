@@ -6,7 +6,7 @@
 //   npm run street -- <views.json> --open [port]   walk about in it, with the photographs beside it
 //   npm run street -- <views.json> --where <view> col,row …   where in the street the foot of something in a photograph is,
 //                                                  from the view's "size" [w, h] and "marks" [[s, d, height, col, row], …]
-//   npm run street -- <views.json> --answer f.json the reviewer's answer: checked, averaged, ready for the ledger
+//   npm run street -- <views.json> --answer f.json the reviewer's answer: checked, counted, ready for the ledger
 //   npm run street -- --landmark <id> [any of the above but --where, --answer]   a landmark in its area, among its neighbours,
 //                                                  from the cameras of its own photographs (npm run match, "hint"). `fov` here is up and down; in match it is across
 //
@@ -71,8 +71,11 @@ export function solveCamera(marks,[W,H],eye=1.6){
 // What street furniture is called in a feature sheet.
 const named={lamp:"燈柱",post:"路牌",plate:"路牌",parking:"路牌",oneway:"路牌",name:"街名牌",bin:"垃圾桶",bollard:"護柱",cone:"雪糕筒",rail:"欄杆",crate:"貨箱",trolley:"手推車",board:"餐牌架"};
 // `at` turns street metres into [x, z]; `buildings` are outlines at street level, `streets` lines with half their width.
-export function groundProblems({across=[]}={},{at,streets,buildings,stands},note){
-  const out=[],m=v=>v.toFixed(1),road=(s,d)=>{const [x,z]=at(s,d);return Math.min(...streets.map(r=>beside({line:r.trace},x,z)-r.half));},wall=(s,d)=>{const [x,z]=at(s,d);return buildings.some(b=>inside(b,x,z));};
+export function groundProblems({across=[],main}={},{at,streets,buildings,stands},note){
+  const out=[],m=v=>v.toFixed(1);
+  // A street with bus bays is drawn from the kerbs themselves (tools/ground.mjs, "main"): there they are the edge.
+  const within=(s,d)=>{const i=Math.max(1,across.findIndex(r=>r[0]>=s));if(!main||s<across[0][0]||s>across.at(-1)[0])return Infinity;const [a,b]=[across[i-1],across[i]],t=(s-a[0])/(b[0]-a[0]),k=n=>a[n]*(1-t)+b[n]*t;return Math.max(d-k(2),k(3)-d);};
+  const road=(s,d)=>{const [x,z]=at(s,d);return Math.min(within(s,d),...streets.map(r=>beside({line:r.trace},x,z)-r.half));},wall=(s,d)=>{const [x,z]=at(s,d);return buildings.some(b=>inside(b,x,z));};
   if(across.length<3)out.push("measured.across: measure the street first, walls and kerbs, at three places or more.");
   across.forEach(([s,...row],i)=>{
     const source=row.pop(),[w0,k0,k1,w1]=row,here=`${s} m along`;
@@ -87,27 +90,30 @@ export function groundProblems({across=[]}={},{at,streets,buildings,stands},note
   for(const name of new Set(stands.map(([kind])=>named[kind]??kind)))if(!seen.includes(name))out.push(`${name}: no row of the feature sheet has a dated photograph of it.`);
   return [...new Set(out)];
 }
-// The same for an area of the atlas: nothing to check without fronts of its own.
+// A camera inside a building looks through its walls and shows their upper edges as bars in the sky.
+export const indoors=(views,blocks)=>Object.entries(views).flatMap(([name,{eye:[x,y,z]}])=>blocks.filter(r=>{const ring=r[8][0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]);return y>=r[1]&&y<r[2]&&inside(ring,x,z)&&beside({line:[...ring,ring[0]].map(([a,b])=>[a,0,b])},x,z)>.6;}).slice(0,1).map(r=>`${name}: the camera stands inside building ${r[0]}; move it to where the photographer stood.`));
+// The same for an area of the atlas; furniture is checked where an area has fronts of its own.
 export async function areaProblems(spec,note){
   const ctx=await atlasContext(),{id,box,scripts,blocks}=ctx.HK_STREETS.find(s=>s.id===spec.district);
-  if(!scripts.some(f=>f.endsWith("-fronts.js")))return [];
-  await ctx.HK_LOADER.files(scripts);const own=ctx.HK_STREET_FRONTS[id],[tx,tz]=own.along,at=(s,d)=>[own.origin[0]+s*tx+d*tz,own.origin[1]+s*tz-d*tx];
+  await ctx.HK_LOADER.files(scripts);const boxed=indoors(spec.views,ctx.HK_BLOCK_DATA?.[id]??[]);
+  if(boxed.length||!scripts.some(f=>f.endsWith("-fronts.js")))return boxed;
+  const own=ctx.HK_STREET_FRONTS[id],[tx,tz]=own.along,at=(s,d)=>[own.origin[0]+s*tx+d*tz,own.origin[1]+s*tz-d*tx];
   const buildings=ctx.HK_BLOCK_DATA[id].filter(r=>r[1]===0).map(r=>r[8][0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]));let stands;
   ctx.buildStreetBlocks(id).traverse(o=>{stands??=o.userData.stands;});
-  return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets,buildings,stands},note);
+  return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets.filter(r=>!r.slabs),buildings,stands},note);
 }
 
-export function answerProblems(spec,answer){
-  const out=[],asked=Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>n);
+export function answerProblems(answer){
+  const out=[];
   if(!answer.reviewer?.trim())out.push("reviewer: who looked.");
-  for(const n of asked)if(!(answer.views?.[n]?.likeness>=1&&answer.views[n].likeness<=5))out.push(`views.${n}.likeness: 1 to 5.`);
-  (answer.findings??[]).forEach((f,i)=>{if(!levels.includes(f.severity)||!(f.cause in causes)||!f.real||!f.model||!f.fix)out.push(`findings[${i}]: severity, cause, real, model and fix.`);});
+  if(!Array.isArray(answer.findings))out.push("findings: the list of differences, [] when there is none.");
+  else answer.findings.forEach((f,i)=>{if(!levels.includes(f.severity)||!(f.cause in causes)||!f.real||!f.model||!f.fix)out.push(`findings[${i}]: severity, cause, real, model and fix.`);});
   return out;
 }
-export function summary(spec,answer){
-  const seen=Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>answer.views[n].likeness),found=answer.findings??[],by={};
+export function summary({findings:found}){
+  const by={};
   for(const f of found)by[f.cause]=(by[f.cause]??0)+1;
-  return {likeness:Math.round(seen.reduce((a,b)=>a+b,0)/seen.length*10)/10,review:Object.fromEntries(levels.map(l=>[l,found.filter(f=>f.severity===l).length])),causes:by};
+  return {review:Object.fromEntries(levels.map(l=>[l,found.filter(f=>f.severity===l).length])),causes:by};
 }
 
 // A landmark's photographs and their cameras (shots/<id>/match.json: its own metres, fov across the picture) as views of the area it stands in.
@@ -120,9 +126,10 @@ export function landmarkViews(place,areas,match,index){
   return {district:area.id,views};
 }
 
-async function page(spec,photos){
-  const html=await readFile(new URL("./street.html",import.meta.url),"utf8"),tags=["vendor/three.min.js",...await coreScripts()].map(s=>`<script src="/${s}"></script>`).join("");
-  const routes={...atlasRoutes,"/street":async()=>({type:"text/html; charset=utf-8",body:html.replace("<!--scripts-->",tags).replace("/*spec*/null",()=>JSON.stringify(spec).replaceAll("<","\\u003c"))})};
+// `tree`: the routes and the core scripts of another version of the atlas (tools/blind.mjs).
+export async function page(spec,photos,tree={atlasRoutes,coreScripts}){
+  const html=await readFile(new URL("./street.html",import.meta.url),"utf8"),tags=["vendor/three.min.js",...await tree.coreScripts()].map(s=>`<script src="/${s}"></script>`).join("");
+  const routes={...tree.atlasRoutes,"/street":async()=>({type:"text/html; charset=utf-8",body:html.replace("<!--scripts-->",tags).replace("/*spec*/null",()=>JSON.stringify(spec).replaceAll("<","\\u003c"))})};
   for(const [name,v] of Object.entries(spec.views))if(v.file)routes["/photo/"+name]=async()=>({type:/png$/i.test(v.file)?"image/png":"image/jpeg",body:await readFile(path.join(photos,v.file))});
   return routes;
 }
@@ -156,10 +163,10 @@ async function main([file,...args]){
   }
   if(!own&&mode!=="--answer"){const wrong=await areaProblems(spec,await readFile(path.join(root,`studio/districts/${spec.district}.md`),"utf8").catch(()=>""));assert(!wrong.length,"The ground does not agree with what was measured (docs/blocks.md):\n  "+wrong.join("\n  "));}
   if(mode==="--answer"){
-    const answer=JSON.parse(await readFile(path.resolve(args[1]),"utf8")),wrong=answerProblems(spec,answer);
+    const answer=JSON.parse(await readFile(path.resolve(args[1]),"utf8")),wrong=answerProblems(answer);
     assert(!wrong.length,"The answer cannot be used as it is:\n  "+wrong.join("\n  "));
-    for(const l of levels)for(const f of (answer.findings??[]).filter(f=>f.severity===l))console.log(`${l}  ${f.view??""} ${JSON.stringify(f.at??"")}\n   實景：${f.real}\n   模型：${f.model}\n   改法：${f.fix}（${causes[f.cause]}）`);
-    console.log("\nFor studio/ledger.json: "+JSON.stringify(summary(spec,answer)));return;
+    for(const l of levels)for(const f of answer.findings.filter(f=>f.severity===l))console.log(`${l}  ${f.view??""} ${JSON.stringify(f.at??"")}\n   實景：${f.real}\n   模型：${f.model}\n   改法：${f.fix}（${causes[f.cause]}）`);
+    console.log("\nFor studio/ledger.json: "+JSON.stringify(summary(answer)));return;
   }
   for(const [n,v] of Object.entries(spec.views))if(v.file)await access(path.join(photos,v.file)).catch(()=>{throw new Error(`${n}: put ${v.file} (${v.page}) in shots/street/${name}/photos/.`);});
   if(mode==="--look")args.slice(1).forEach((t,i)=>{const [eye,to,fov]=t.split(";");spec.views["look-"+(i+1)]={eye:eye.split(",").map(Number),to:to.split(",").map(Number),fov:Number(fov??60)};});
@@ -186,7 +193,7 @@ async function main([file,...args]){
     console.log(`shots/street/${name}/: ${pages.join(", ")} (${made.length} views).`);
     if(!mode&&!own){
       const prompt=await readFile(path.join(root,"studio/prompts/street-reviewer.md"),"utf8");
-      await writeFile(path.join(out,"brief.md"),`# ${name} · 獨立複核\n\n對照頁在 \`shots/street/${name}/\`：${pages.join("、")}。機位檔：\`${path.relative(root,path.resolve(file))}\`。\n\n${prompt}\n要打分的角度：${Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>n).join("、")}\n`);
+      await writeFile(path.join(out,"brief.md"),`# ${name} · 獨立複核\n\n對照頁在 \`shots/street/${name}/\`：${pages.join("、")}。機位檔：\`${path.relative(root,path.resolve(file))}\`。\n\n${prompt}\n有照片的角度：${Object.entries(spec.views).filter(([,v])=>v.file).map(([n])=>n).join("、")}\n`);
       console.log(`Look at the pages yourself first. Then give a fresh reviewer shots/street/${name}/brief.md and a path for the answer.`);
     }
   }finally{await viewer.close();await server.close();}

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
-import {findings,mergeRecord,strike,turn} from "./pulls.mjs";
+import {findings,measured,mergeRecord,strike,turn} from "./pulls.mjs";
 import {root} from "./registry.mjs";
 
 test("it is the maintainer's turn when commits are newer than their last word",()=>{
@@ -36,4 +36,11 @@ test("only a pull request's own entries reach the shared records",()=>{
 test("each failure of a check is listed once",()=>{
   const out="  FAIL  pmq: a hole\n  warn  pmq: hard edge\n✖ pmq: each tier builds (12.5ms)\n  AssertionError [ERR_ASSERTION]: pmq: a hole\n  TypeError: x is not a function\n  site  0 holes\n  warn  pmq: hard edge\nNo failures.";
   assert.deepEqual(findings(out),{fails:["pmq: a hole","x is not a function"],warnings:["pmq: hard edge"]});
+});
+
+test("only what the official model says otherwise reaches the draft reply",()=>{
+  const roofs="Roofs and terraces   area m²   at x, z        official   model   difference",walls="Walls   area m²   facing   at x, z        heights        model lies";
+  const low="                         475   -8, 13           22.2     26.4   +4.2";
+  const out=[roofs,"                         818   -25, -4          27.8     27.8   +0.0",low+"  <","",walls,"            822    223°   -32, -4      0.7 to 27.9    0.1 m further in","","< more than half a metre."].join("\n");
+  assert.deepEqual(measured(out),[roofs,low]);
 });

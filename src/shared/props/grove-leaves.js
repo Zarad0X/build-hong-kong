@@ -78,7 +78,8 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
   const depthMat = once("grove-leaf-depth", () => new T.MeshDepthMaterial({ map, alphaTest: .5, depthPacking: T.RGBADepthPacking, side: T.DoubleSide }));
   const barkMap = painted("grove-bark", 128, 512, (c, w, h) => { const r = rng("grove-bark"); c.fillStyle = "#b9b2a6"; c.fillRect(0, 0, w, h); for (let k = 0; k < 1500; k++) { const v = 110 + r() * 120; c.fillStyle = `rgba(${v},${v * .96},${v * .9},.34)`; c.fillRect(r() * w, r() * h, 1 + r() * 3, 6 + r() * 34); } });
   const ringMap = painted("grove-palm-bark", 128, 512, (c, w, h) => { const r = rng("grove-rings"); c.fillStyle = "#c4beb2"; c.fillRect(0, 0, w, h); for (let k = 0; k < 700; k++) { const v = 130 + r() * 110; c.fillStyle = `rgba(${v},${v * .97},${v * .9},.25)`; c.fillRect(r() * w, r() * h, 3 + r() * 9, 2 + r() * 12); } for (let y = 6; y < h; y += 20 + r() * 9) { c.fillStyle = "rgba(60,54,44,.42)"; c.fillRect(0, y, w, 2.4); c.fillStyle = "rgba(240,236,224,.3)"; c.fillRect(0, y + 3, w, 2); } });
-  const woodMat = once("grove-wood", () => new T.MeshStandardMaterial({ map: barkMap, bumpMap: barkMap, bumpScale: 1.4, roughness: .94, vertexColors: true }));
+  // Bark and the dark inside of a bush do not mirror the sky, however flat the view across them.
+  const woodMat = once("grove-wood", () => { const m = new T.MeshStandardMaterial({ map: barkMap, bumpMap: barkMap, bumpScale: 1.4, roughness: .94, vertexColors: true }); m.customProgramCacheKey = () => "hk-prop-grove-wood"; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\nmaterial.specularColor*=.1;material.specularF90*=.1;"); }; return m; });
   const palmMat = once("grove-palm-wood", () => new T.MeshStandardMaterial({ map: ringMap, bumpMap: ringMap, bumpScale: 1.4, roughness: .9, vertexColors: true }));
 
   const leaves = builder(), wood = builder(), stem = builder(), near = key => rng(seed + "/" + key);
@@ -164,16 +165,18 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
   }
 
   function palm(x, y, z, height, { kind = "royal", reach, lean = .02, tint, seed: s = 0 } = {}) {
-    const K = tinted(pick(PALMS, kind, "palm"), tint), r = near("palm" + kind + s), L = (reach ?? K.reach) * (.92 + .16 * r()), la = r() * TAU, g = height * K.girth * .5 + .07, at = t => V(x + Math.cos(la) * lean * height * t * t, y + height * t, z + Math.sin(la) * lean * height * t * t);
+    const fox = kind === "foxtail", royal = kind === "royal" || fox, K = tinted(pick(PALMS, kind, "palm"), tint), r = near("palm" + kind + s), L = (reach ?? K.reach) * (.92 + .16 * r()), la = r() * TAU, g = height * K.girth * .5 + .07, at = t => V(x + Math.cos(la) * lean * height * t * t, y + height * t, z + Math.sin(la) * lean * height * t * t);
     const bark = p => { const k = (.8 + .3 * noise3(p.x * 5, p.y * 3, p.z * 5, 6)) * (.74 + .26 * smooth(y, y + .5, p.y)); return K.bark.map(v => v * k); }, top = at(1);
     // Royal palms swell a little half way up and end in a smooth green crownshaft.
-    const girth = t => kind === "royal" ? g * (.82 + .3 * Math.sin(Math.PI * clamp(t * 1.15)) - .22 * t + .3 * Math.pow(1 - clamp(t * 9), 2)) : g * (1 - .22 * t + .35 * Math.pow(1 - clamp(t * 7), 2));
-    tube(stem, Array.from({ length: 11 }, (_, i) => at(i / 10).add(V(0, i ? 0 : -.2, 0))), girth, 10, bark, { uRepeat: 2, vScale: 2.2 });
-    if (kind === "royal") { const shaft = Math.min(1.5, height * .13); tube(stem, [0, .2, .6, 1].map(t => top.clone().add(V(0, shaft * t, 0))), t => g * mix(.86, .4, t) * (1 + .2 * Math.sin(Math.PI * clamp(t * 2.2))), 10, () => [.17, .3, .1]); top.y += shaft * .92; }
+    const girth = t => royal ? g * (.82 + .3 * Math.sin(Math.PI * clamp(t * 1.15)) - .22 * t + .3 * Math.pow(1 - clamp(t * 9), 2)) : g * (1 - .22 * t + .35 * Math.pow(1 - clamp(t * 7), 2));
+    // The trunk of a foxtail is smooth, its rings hardly to be seen; the royal palm shows them.
+    const trunk = fox ? wood : stem;
+    tube(trunk, Array.from({ length: 11 }, (_, i) => at(i / 10).add(V(0, i ? 0 : -.2, 0))), girth, 10, bark, { uRepeat: 2, vScale: fox ? 1.2 : 2.2 });
+    if (royal) { const shaft = Math.min(1.5, height * .13); tube(trunk, [0, .2, .6, 1].map(t => top.clone().add(V(0, shaft * t, 0))), t => g * mix(.86, .4, t) * (1 + .2 * Math.sin(Math.PI * clamp(t * 2.2))), 10, () => fox ? [.30, .33, .25] : [.17, .3, .1]); top.y += shaft * .92; }
     const hue = .9 + .2 * r(), n = Math.round(K.fronds * (.9 + .2 * r()));
     for (let i = 0; i < n; i++) {
       // The youngest stand up in the middle, the oldest hang.
-      const age = (i + .5) / n, a = i * 2.399963 + r() * .3, out = V(Math.cos(a), 0, Math.sin(a)), side = V(-out.z, 0, out.x), rise = mix(1.35, kind === "royal" ? -.12 : kind === "fan" ? -.95 : -.62, Math.pow(age, .8)), len = L * (.84 + .26 * r()) * (kind === "fan" ? .8 : mix(.8, 1, Math.min(1, age * 2.5)));
+      const age = (i + .5) / n, a = i * 2.399963 + r() * .3, out = V(Math.cos(a), 0, Math.sin(a)), side = V(-out.z, 0, out.x), rise = mix(1.35, fox ? .12 : royal ? -.12 : kind === "fan" ? -.95 : -.62, Math.pow(age, .8)), len = L * (.84 + .26 * r()) * (kind === "fan" ? .8 : mix(.8, 1, Math.min(1, age * 2.5)));
       const tone = K.tone.map(v => v * hue * mix(1.08, .74, age) * (.88 + .24 * r()));
       if (kind === "fan") {
         const d = out.clone().multiplyScalar(Math.cos(rise)).add(V(0, Math.sin(rise), 0)), p0 = top.clone(), p1 = p0.clone().addScaledVector(d, len * .62).add(V(0, -.08 * len, 0));
@@ -182,14 +185,15 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
         card(p1.clone().addScaledVector(up, len * .25), face, up, "fan", CELL.fan.metres * .74 * (.85 + .3 * r()) * clamp(L / 1.7, .5, 1.15), face.clone().add(V(0, .6, 0)).addScaledVector(out, .4).normalize(), tone, r); continue;
       }
       // Two half-blades folded along the stalk, so that a frond has depth from the side and from below.
-      const steps = 7, droop = mix(1, 1.5, r()) * (kind === "royal" ? 1 : .72), pts = []; let ang = rise, p = top.clone().addScaledVector(out, g * .3);
+      const steps = 7, droop = mix(1, 1.5, r()) * (fox ? 1.2 : royal ? 1 : .72), pts = []; let ang = rise, p = top.clone().addScaledVector(out, g * .3);
       for (let k = 0; k <= steps; k++) { pts.push(p.clone()); p.addScaledVector(out, Math.cos(ang) * len / steps).add(V(0, Math.sin(ang) * len / steps, 0)); ang -= droop * (.5 + k / steps) / steps * 1.5; ang = Math.max(ang, -1.45); }
-      const [u0, v0, du, dv] = uv(kind), half = len * U / (6 * U) * (kind === "royal" ? 1.35 : .9), fold = kind === "royal" ? .5 : .5, twist = (r() - .5) * .7;
-      for (const s2 of [-1, 1]) { let last = null;
+      const [u0, v0, du, dv] = uv(fox ? "date" : kind), half = len * U / (6 * U) * (fox ? .85 : royal ? 1.35 : .9), twist = (r() - .5) * .7;
+      // The leaflets of a foxtail stand out all round the stalk, like a brush with an uneven edge; its stalk is hidden among them.
+      for (const fold of fox ? [.1, .8, -.65, 1.35] : [.5]) for (const s2 of [-1, 1]) { let last = null;
         for (let k = 0; k <= steps; k++) {
           const d = pts[Math.min(steps, k + 1)].clone().sub(pts[Math.max(0, k - 1)]).normalize(), nn = V(0, 0, 0).crossVectors(side, d).normalize(); if (nn.y < 0) nn.negate();
-          const sd = side.clone().applyAxisAngle(d, twist * k / steps), edge = pts[k].clone().addScaledVector(sd, s2 * half * Math.cos(fold)).addScaledVector(nn, -half * Math.sin(fold)), face = nn.clone().multiplyScalar(Math.cos(fold)).addScaledVector(sd, s2 * Math.sin(fold)).normalize(), nrm = face.clone().multiplyScalar(.6).add(V(0, .6, 0)).addScaledVector(out, .3).normalize(), row = [], shade = mix(.72, 1.08, k / steps);
-          for (const [q, v] of [[pts[k], .5], [edge, .5 + s2 * .5]]) { row.push(leaves.vert(q.x, q.y, q.z, tone.map(t => t * shade), u0 + du * k / steps, v0 + dv * v, [nrm.x, nrm.y, nrm.z])); leaves.attr("card", [face.x, face.y, face.z]); }
+          const sd = side.clone().applyAxisAngle(d, twist * k / steps), wide = half * (fox ? .6 + .34 * r() : 1), edge = pts[k].clone().addScaledVector(sd, s2 * wide * Math.cos(fold)).addScaledVector(nn, -wide * Math.sin(fold)), face = nn.clone().multiplyScalar(Math.cos(fold)).addScaledVector(sd, s2 * Math.sin(fold)).normalize(), nrm = face.clone().multiplyScalar(.6).add(V(0, .6, 0)).addScaledVector(out, .3).normalize(), row = [], shade = mix(.72, 1.08, k / steps);
+          for (const [q, v] of [[pts[k], fox ? .5 + s2 * .035 : .5], [edge, .5 + s2 * .5]]) { row.push(leaves.vert(q.x, q.y, q.z, tone.map(t => t * shade), u0 + du * k / steps, v0 + dv * v, [nrm.x, nrm.y, nrm.z])); leaves.attr("card", [face.x, face.y, face.z]); }
           if (last) { leaves.tri(last[0], row[0], row[1]); leaves.tri(last[0], row[1], last[1]); } last = row;
         } }
     }

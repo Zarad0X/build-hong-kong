@@ -1,0 +1,160 @@
+{
+  "id": "one-peking",
+  "name": "北京道一號",
+  "english": "One Peking",
+  "district": "尖沙咀",
+  "year": 2003,
+  "builder": "buildOnePeking",
+  "order": 1049,
+  "coordinates": [
+    114.16975,
+    22.29605
+  ],
+  "heading": -7.6,
+  "height": 155.2,
+  "breadth": 83,
+  "shape": "一幢帆形玻璃高樓：南面玻璃逐層外凸，頂上一幅深色光伏板斜向後收，北面是一個淺灰金屬框，兩旁伸出薄翼。",
+  "credit": "2003 年落成 · 許李嚴建築師事務所",
+  "builtBy": "",
+  "sources": [
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "塔樓輪廓",
+      "https://www.openstreetmap.org/way/225366636"
+    ],
+    [
+      "Skyscraper Center：高度、層數、落成年份",
+      "https://www.skyscrapercenter.com/building/wd/3373"
+    ],
+    [
+      "維基百科：北京道一號",
+      "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E9%81%93%E4%B8%80%E8%99%9F"
+    ],
+    [
+      "Asian Architect and Contractor：外牆設計",
+      "https://hkapi.lib.cuhk.edu.hk/handle/msO8s77aBT/9580"
+    ],
+    [
+      "維基共享：九龍公園徑轉角（2022-12）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_One_Peking_Road_December_2022_Px3_01.jpg"
+    ],
+    [
+      "維基共享：同一轉角晴天（2020-11）",
+      "https://commons.wikimedia.org/wiki/File:One_Peking_View_202011.jpg"
+    ],
+    [
+      "維基共享：東南面（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_111.jpg"
+    ],
+    [
+      "維基共享：九龍公園徑南端（2017-06）",
+      "https://commons.wikimedia.org/wiki/File:Kowloon_Park_Drive_South_End.jpg"
+    ],
+    [
+      "維基共享：北立面（2016-07）",
+      "https://commons.wikimedia.org/wiki/File:Kowloon_Park_Drive_201607.jpg"
+    ],
+    [
+      "維基共享：西南面，沒有橫額（2009-05）",
+      "https://commons.wikimedia.org/wiki/File:One_Peking_2009.jpg"
+    ],
+    [
+      "維基共享：招牌塔（2021-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_One_Peking_Road_n_Langham_Hotel_April_2021_SS2_02.jpg"
+    ],
+    [
+      "維基共享：ZEGNA 櫥窗（2021-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_One_Peking_Road_clothing_shop_window_April_2021_SS2.jpg"
+    ],
+    [
+      "維基共享：Tiffany 門口（2021-04）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_One_Peking_Road_shop_Tiffany_%26_Co_April_2021_SS2.jpg"
+    ],
+    [
+      "維基共享：Dior 轉角（2020-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_Peking_Road_Dior_shop_March_2020_SSG_02.jpg"
+    ],
+    [
+      "維基共享：北京道店舖（2021-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93_1_One_Peking_Road_shop_Dior_clothing_store_July_2021_SS2_02.jpg"
+    ],
+    [
+      "維基共享：停車場入口（2021-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BB%A3%E6%9D%B1%E9%81%93_Canton_Road_ONE_Peking_indoor_carpark_entrance_n_mall_sign_July_2021_SS2.jpg"
+    ],
+    [
+      "維基共享：扶手電梯（2020-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%8C%97%E4%BA%AC%E9%81%93%E5%A3%B9%E8%99%9F_One_Peking_Road_escalators_March_2020_SSG.jpg"
+    ],
+    [
+      "維基共享：大堂（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:One_Peking_Lobby_202007.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "harbour",
+      "海港一面"
+    ],
+    [
+      "corner",
+      "九龍公園徑轉角"
+    ],
+    [
+      "north",
+      "北面金屬框"
+    ],
+    [
+      "crown",
+      "光伏帆頂"
+    ],
+    [
+      "entrance",
+      "入口和招牌塔"
+    ],
+    [
+      "peking",
+      "北京道店舖"
+    ],
+    [
+      "dior",
+      "廣東道轉角"
+    ],
+    [
+      "roof",
+      "平台和天台"
+    ]
+  ],
+  "scenery": [
+    "one-peking_ground"
+  ],
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "street",
+    "escalator"
+  ],
+  "shadows": true,
+  "closeUp": [
+    90,
+    60,
+    120
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 17,
+  "pinBearing": 330,
+  "occlusion": true,
+  "short": "北京道一號",
+  "color": "#8fa3ac",
+  "viewerLight": {
+    "study": true
+  }
+}

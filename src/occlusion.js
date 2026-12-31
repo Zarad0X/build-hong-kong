@@ -56,18 +56,24 @@ window.HK_OCCLUSION=(()=>{
     for(let i=0;i<many;i++){const y=1-(2*i+1)/many,r=Math.sqrt(1-y*y),a=i*2.399963;rays.push([Math.cos(a)*r,y,Math.sin(a)*r]);}
     const near=new Uint8Array(full.length),sums=new Float32Array(full.length*4),out=new Uint8Array(full.length*4);
     for(let z=2;z<Z-2;z++)for(let y=2;y<Y-2;y++)for(let x=2;x<X-2;x++){const i=x+y*X+z*XY;if(full[i]>.2)for(let c=-2;c<3;c++)for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)near[i+a+b*X+c*XY]=1;}
-    for(let z=0;z<Z;z++)for(let y=0;y<Y;y++)for(let x=0;x<X;x++){
-      const i=x+y*X+z*XY;if(!near[i]||full[i]>=.5)continue;
+    // Where each step of a ray leads, counted in cells from where it begins: whole numbers, the same for every cell.
+    const lead=(list,at)=>list.map(d=>{const path=new Int32Array(at.length*3);at.forEach((t,k)=>{for(let a=0;a<3;a++)path[k*3+a]=Math.floor(.5+d[a]*t);});return path;});
+    // How many steps of a path stay inside the box, by where it begins along each side.
+    const staying=(path,sides)=>sides.map((n,a)=>{const list=new Int32Array(n);for(let at=0;at<n;at++){let k=0;while(k*3<path.length&&at+path[k*3+a]>=0&&at+path[k*3+a]<n)k++;list[at]=k;}return list;});
+    // On the coarse grid they depend on which half of a coarse cell the ray begins in, so there are eight tables.
+    const S=steps.length,fine=steps.filter(t=>t<10).length,fades=steps.map(t=>1-(t/far)**2),paths=lead(rays,steps),stay=paths.map(path=>staying(path,size)),fineTo=new Int32Array(many*S),coarseTo=[];
+    for(let r=0,k=0;r<many;r++)for(let n=0;n<S*3;n+=3,k++)fineTo[k]=paths[r][n]+paths[r][n+1]*X+paths[r][n+2]*XY;
+    for(let odd=0;odd<8;odd++){const table=new Int32Array(many*S);for(let r=0,k=0;r<many;r++)for(let n=0;n<S*3;n+=3,k++)table[k]=((odd&1)+paths[r][n]>>1)+((odd>>1&1)+paths[r][n+1]>>1)*x2+((odd>>2)+paths[r][n+2]>>1)*x2*y2;coarseTo.push(table);}
+    for(let z=0,i=0;z<Z;z++)for(let y=0;y<Y;y++)for(let x=0;x<X;x++,i++){
+      if(!near[i]||full[i]>=.5)continue;
+      const h=(x>>1)+(y>>1)*x2+(z>>1)*x2*y2,table=coarseTo[x&1|(y&1)<<1|(z&1)<<2];
       let c0=0,c1=0,c2=0,c3=0;
-      for(const [dx,dy,dz] of rays){
-        let left=1,seen=1;
-        for(const t of steps){
-          const px=x+.5+dx*t,py=y+.5+dy*t,pz=z+.5+dz*t;
-          if(px<0||py<0||pz<0||px>=X||py>=Y||pz>=Z)break;
-          const o=t<10?full[(px|0)+(py|0)*X+(pz|0)*XY]:half[(px>>1)+(py>>1)*x2+(pz>>1)*x2*y2];
-          if(o>.02){const hit=left*o;seen-=hit*(1-(t/far)**2);left-=hit;if(left<.03)break;}
-        }
-        c0+=seen;c1+=seen*dx;c2+=seen*dy;c3+=seen*dz;
+      for(let r=0;r<many;r++){
+        const room=stay[r],end=Math.min(room[0][x],room[1][y],room[2][z]),turn=Math.min(end,fine),k=r*S;
+        let left=1,seen=1,n=0;
+        for(;n<turn;n++){const o=full[i+fineTo[k+n]];if(o>.02){const hit=left*o;seen-=hit*fades[n];left-=hit;if(left<.03)break;}}
+        if(left>=.03)for(;n<end;n++){const o=half[h+table[k+n]];if(o>.02){const hit=left*o;seen-=hit*fades[n];left-=hit;if(left<.03)break;}}
+        const d=rays[r];c0+=seen;c1+=seen*d[0];c2+=seen*d[1];c3+=seen*d[2];
       }
       sums[i*4]=c1*3/many;sums[i*4+1]=c2*3/many;sums[i*4+2]=c3*3/many;sums[i*4+3]=c0/many;near[i]=2;
     }
@@ -85,17 +91,16 @@ window.HK_OCCLUSION=(()=>{
     // Indoors: how much of the outside a large cell sees, along rays that end only at a wall. Glass lets them through.
     const sky=new Uint8Array(half.length),dirs=[],spread=26,xy=x2*y2,farthest=Math.ceil(Math.hypot(x2,y2,z2));
     for(let i=0;i<spread;i++){const y=1-(i+.5)/spread*1.25,r=Math.sqrt(1-y*y),a=i*2.399963;dirs.push([Math.cos(a)*r,y,Math.sin(a)*r]);}
+    const strides=[];for(let t=1;t<farthest;t+=t<4?.7:1.1)strides.push(t);
+    const ways=lead(dirs,strides).map(path=>({room:staying(path,[x2,y2,z2]),jump:Int32Array.from(strides,(t,k)=>path[k*3]+path[k*3+1]*x2+path[k*3+2]*xy)}));
+    const dark=new Float32Array(half.length);for(let i=0;i<dark.length;i++)dark[i]=half[i]>.05?1-Math.min(1,half[i]*2):1;
     for(let z=0,i=0;z<z2;z++)for(let y=0;y<y2;y++)for(let x=0;x<x2;x++,i++){
       if(half[i]>=.45)continue;
       let free=0;
-      for(const [dx,dy,dz] of dirs){
+      for(let r=0;r<spread;r++){
+        const {jump,room}=ways[r],n=Math.min(room[0][x],room[1][y],room[2][z]);
         let left=1;
-        for(let t=1;t<farthest;t+=t<4?.7:1.1){
-          const px=x+.5+dx*t,py=y+.5+dy*t,pz=z+.5+dz*t;
-          if(px<0||py<0||pz<0||px>=x2||py>=y2||pz>=z2)break;
-          const o=half[(px|0)+(py|0)*x2+(pz|0)*xy];
-          if(o>.05){left*=1-Math.min(1,o*2);if(left<.05){left=0;break;}}
-        }
+        for(let k=0;k<n;k++){const o=dark[i+jump[k]];if(o!==1){left*=o;if(left<.05){left=0;break;}}}
         free+=left;
       }
       sky[i]=1+Math.round(free/spread*254);
@@ -129,14 +134,24 @@ window.HK_OCCLUSION=(()=>{
     return parts;
   }
 
-  let worker=null,jobs=new Map(),next=0;
-  function behind(parts){
-    if(!worker){
-      worker=new Worker(URL.createObjectURL(new Blob([`const bake=${bake};onmessage=e=>{const r=bake(e.data);postMessage({id:e.data.id,r},r?[r.data.buffer,r.sky.buffer]:[]);}`],{type:"text/javascript"})));
-      worker.onmessage=({data:{id,r}})=>{jobs.get(id)(r);jobs.delete(id);};
-    }
-    return new Promise(done=>{const id=++next;jobs.set(id,done);worker.postMessage({id,parts,most:api.most},parts.flatMap(p=>[p.position.buffer,p.matrices.buffer,...(p.index?[p.index.buffer]:[])]));});
+  // Two at a time where there is room: a district opens with several of them waiting.
+  const queue=[],workers=[];
+  function hire(){
+    const worker=new Worker(URL.createObjectURL(new Blob([`const bake=${bake};onmessage=e=>{const r=bake(e.data);postMessage(r,r?[r.data.buffer,r.sky.buffer]:[]);}`],{type:"text/javascript"})));
+    const free=()=>{worker.job=null;hand();};
+    worker.onmessage=({data})=>{worker.job.done(data);free();};
+    // Nothing may fail unseen: without this the shade would only be missing.
+    worker.onerror=error=>{worker.job?.fail(error.message);free();};
+    workers.push(worker);return worker;
   }
+  function hand(){
+    while(queue.length){
+      const worker=workers.find(one=>!one.job)??(workers.length<api.workers?hire():null);if(!worker)return;
+      const job=worker.job=queue.shift(),parts=job.parts;
+      worker.postMessage({parts,most:api.most},parts.flatMap(p=>[p.position.buffer,p.matrices.buffer,...(p.index?[p.index.buffer]:[])]));
+    }
+  }
+  const behind=parts=>new Promise((done,fail)=>{queue.push({parts,done,fail});hand();});
 
   // Lets every solid material of a finished model read the texture. The cells are filled when the first of them is
   // compiled: at once in the tools, in a worker on the site, where the shade then fades in and `repaint` is called.
@@ -145,22 +160,26 @@ window.HK_OCCLUSION=(()=>{
     const T=window.THREE,empty=()=>Object.assign(new T.Data3DTexture(new Uint8Array([128,128,128,255]),1,1,1),{needsUpdate:true});
     // A cutaway takes parts away, and with them the shade they threw.
     const shade={hkOcc:{value:empty()},hkOccAt:{value:new T.Matrix4()},hkOccCell:{value:0},hkOccCut:{value:0},hkOccOn:{get value(){return shown.every(o=>o.visible)?lit:0;}},hkOccDay:{value:empty()},hkOccDayOn:{value:street?1:2}},swapped=new Map();
-    let begun=false,gone=false,whole=1,lit=0,shown=[];
-    function fill(r){
+    let begun=false,by=null,gone=false,whole=1,lit=0,shown=[];
+    async function fill(r){
       if(!r||gone)return;
       const [x,y,z]=r.size,t=new T.Data3DTexture(r.data,x,y,z);
       t.format=T.RGBAFormat;t.minFilter=t.magFilter=T.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;
-      shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;shade.hkOccCut.value=r.cut;
       const sky=new T.Data3DTexture(r.sky,...r.skySize);
       sky.format=T.RedFormat;sky.minFilter=sky.magFilter=T.LinearFilter;sky.unpackAlignment=1;sky.needsUpdate=true;
+      // On the map they go to the card a few layers a frame.
+      if(repaint&&api.upload){await Promise.all([t,sky].map(cells=>api.upload(cells,by)));if(gone){t.dispose();sky.dispose();return;}}
+      shade.hkOcc.value.dispose();shade.hkOcc.value=t;shade.hkOccCell.value=r.cell;shade.hkOccCut.value=r.cut;
       shade.hkOccDay.value.dispose();shade.hkOccDay.value=sky;
+      // The numbers are kept: a prop of the pool is worn by several models, and when one of them is given up and its
+      // textures with it, the next to be drawn sends them to the card again.
       root.updateWorldMatrix(true,false);
       shade.hkOccAt.value.makeTranslation(-r.min[0],-r.min[1],-r.min[2]).premultiply(new T.Matrix4().makeScale(1/(x*r.cell),1/(y*r.cell),1/(z*r.cell))).multiply(root.matrixWorld.clone().invert());
       if(!repaint){lit=strength*whole;return;}
       const from=performance.now(),rise=()=>{const k=Math.min(1,(performance.now()-from)/600);lit=strength*k*whole;repaint();if(k<1&&!gone)requestAnimationFrame(rise);};rise();
     }
-    function begin(){
-      if(begun)return;begun=true;
+    function begin(renderer){
+      if(begun)return;begun=true;by=renderer;
       const parts=collect(root);shown=root.children.filter(o=>o.visible);
       if(repaint)behind(parts).then(fill,error=>console.warn("凹處變暗未能計算",error));else fill(bake({parts}));
     }
@@ -172,11 +191,11 @@ window.HK_OCCLUSION=(()=>{
       if(worn.has(material)){m=material.clone();if(Object.hasOwn(material,"onBeforeCompile")){m.onBeforeCompile=material.userData.hkBare?.[0]??material.onBeforeCompile;m.customProgramCacheKey=material.userData.hkBare?.[1]??material.customProgramCacheKey;}}
       swapped.set(material,m);swapped.set(m,m);worn.add(m);
       const own=Object.hasOwn(m,"onBeforeCompile"),before=own?m.onBeforeCompile:null,named=own||Object.hasOwn(m,"customProgramCacheKey")?m.customProgramCacheKey:null;
-      const key=named?named.call(m):"";
+      const key=named?named.call(m):"",under=window.HK_LOOK?.of(m);
       Object.defineProperty(m.userData,"hkBare",{value:[before??(()=>{}),()=>key],enumerable:false,configurable:true});
       m.customProgramCacheKey=()=>`hk-occlusion|${named?named.call(m):""}`;
       m.onBeforeCompile=function(s,renderer){
-        before?.call(m,s,renderer);begin();
+        before?.call(m,s,renderer);begin(renderer);
         if(!s.fragmentShader.includes("#include <aomap_fragment>"))return;
         Object.assign(s.uniforms,shade);
         s.vertexShader="uniform mat4 hkOccAt;varying vec3 hkOccPos;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
@@ -214,6 +233,7 @@ window.HK_OCCLUSION=(()=>{
             }
           }`);
       };
+      window.HK_LOOK?.set(m,{},shade,under);
       // It goes by the position in the world, so meshes may still be merged for the map.
       if(!own&&!named)m.userData.mergeable=true;
       m.needsUpdate=true;
@@ -225,6 +245,6 @@ window.HK_OCCLUSION=(()=>{
     return root;
   }
   // The page sets `repaint`; the tools leave it, and get the finished shade in their first frame.
-  const api={apply,bake,collect,read,repaint:null,most:3.6e6};
+  const api={apply,bake,collect,read,repaint:null,upload:null,most:3.6e6,workers:1};
   return api;
 })();

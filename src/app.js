@@ -35,6 +35,9 @@
   // The opening orbit runs until the visitor touches the map; links are only
   // written to the address bar after that.
   let touring=false;
+  // The middle button turns the view in jumps, between which MapLibre thinks it stands still.
+  let turning=false;
+  const moving=()=>turning||map.isMoving();
   let touched=false;
   let current=null;
   let is3D=true;
@@ -64,6 +67,7 @@
       img.alt="";
       img.loading="lazy";
       img.decoding="async";
+      img.fetchPriority="low";
       img.width=img.height=52;
       thumbnail.append(img);
       const labels=element("span");
@@ -87,7 +91,10 @@
     const view=match[2]?match.slice(2).map(Number):null;
     return {place:byId.get(match[1]),view:view?.every(Number.isFinite)?view:null};
   }
-  function writeLink(){
+  // Once the view rests: Safari refuses more than a hundred of these in half a minute.
+  let linkTimer;
+  const writeLink=()=>{clearTimeout(linkTimer);linkTimer=setTimeout(()=>{if(!moving())putLink();},180);};
+  function putLink(){
     if(!ready) return;
     const centre=map.getCenter();
     const hash=`#${current?.id??""}@${centre.lng.toFixed(5)},${centre.lat.toFixed(5)},${map.getZoom().toFixed(2)},${Math.round(map.getBearing())},${Math.round(map.getPitch())}`;
@@ -200,7 +207,9 @@
     }
   }
 
+  let pictures;
   function release(old){
+    pictures?.forget(old);
     old.userData.occlusion?.dispose();
     const seen=new Set();
     old.traverse(part=>{
@@ -209,7 +218,7 @@
       seen.add(part.geometry);
       for(const material of [].concat(part.material)){
         seen.add(material);
-        for(const value of Object.values(material)) if(value?.isTexture&&!value.isRenderTargetTexture) seen.add(value);
+        for(const key in material) if(material[key]?.isTexture&&!material[key].isRenderTargetTexture) seen.add(material[key]);
       }
     });
     for(const resource of seen) resource?.dispose?.();
@@ -224,6 +233,8 @@
       .scale(vector(metre,-metre,metre))
       .multiply(new T.Matrix4().makeRotationX(Math.PI/2));
     const scene=new T.Scene();
+    // Nothing moves the scene itself; were it worked out anew each frame, so would be everything in it.
+    scene.matrixAutoUpdate=false;
     const camera=new T.Camera();
     const raycaster=new T.Raycaster();
     const inverseProjection=new T.Matrix4();
@@ -242,26 +253,148 @@
     // dense district; a phone has neither the memory nor the pixels for more than two.
     const handheld=smallScreen()||matchMedia("(pointer: coarse)").matches;
     let samples=0;
-    const lods=[],cache=window.createExteriorCache(release,handheld?2:8);
-    // Starts the shaders of a hidden model and resolves once the driver has them, at most 1.5 s later.
-    // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
-    function compiled(model,wanted){
-      const from=performance.now(),waiting=renderer.compile(model,camera,scene);
-      return new Promise(done=>{
-        const check=()=>{
-          if(wanted())for(const material of waiting){
-            const program=renderer.properties.get(material).currentProgram;
-            if(!program||program.isReady())waiting.delete(material);
-          }
-          if(!wanted()||!waiting.size||performance.now()-from>1500)done();else setTimeout(check,20);
-        };
-        setTimeout(check,20);
+    const lods=[],cache=window.createExteriorCache(old=>{keepShaders(old);release(old);},handheld?2:8,handheld?0:(navigator.deviceMemory??8)>=8?5e8:3e8);
+    // Three.js deletes a shader with the last material that uses it, and compiling it again for the next model halts
+    // the drawing. One use too many keeps it; there are a few hundred at most, whatever is built and given up.
+    const kept=new Set();
+    function keepShaders(old){
+      old.traverse(part=>{
+        for(const material of part.material?[].concat(part.material):[])
+          for(const program of renderer.properties.get(material).programs?.values()??[])if(!kept.has(program)){kept.add(program);program.usedTimes++;}
       });
     }
+    // Starts the shaders of a hidden model and resolves once the driver has them, at most 1.5 s later.
+    // Not compileAsync: it throws if the model is given up, and its materials disposed, while it waits.
+    // A few at a time (src/steps.js), and then each is asked for its inputs, which waits for the graphics card.
+    // What has been made comes before what is still to be made, so models appear one after another and not all at the end.
+    async function shaded(model,wanted=()=>true,later=false){
+      if(!renderer)return new Set();
+      const rank=later?1:-.5;
+      const parts=[],worn=new Set(),programs=new Set(),pause=ms=>new Promise(done=>setTimeout(done,ms));
+      model.traverse(part=>{if(part.material)parts.push(part);});
+      await work.add((function*(){
+        for(let i=0;i<parts.length&&wanted();i+=12){
+          const few=parts.slice(i,i+12);
+          for(const material of renderer.compile({traverse:see=>few.forEach(see),traverseVisible(){}},camera,scene))worn.add(material);
+          yield;
+        }
+      })(),rank);
+      if(wanted())for(const material of worn)for(const program of renderer.properties.get(material).programs?.values()??[])programs.add(program);
+      const from=performance.now();
+      // To ask is to wait for all that was sent to the card before: seldom while the map moves.
+      while(wanted()&&performance.now()-from<1500&&[...programs].some(program=>!program.isReady()))await pause(moving()?250:20);
+      await work.add((function*(){for(const program of programs){if(!wanted())return;if(program.isReady()){program.getUniforms();yield;}}})(),rank);
+      return worn;
+    }
+    async function compiled(model,wanted=()=>true,later=false){
+      const worn=await shaded(model,wanted,later),pause=ms=>new Promise(done=>setTimeout(done,ms));
+      if(later||!renderer)return;
+      // Its pictures go to the card during the next few frames, not all in the one that first shows it.
+      const mine=new Set();
+      if(wanted())for(const material of worn)for(const value of [...picturesOf(material),...Object.values(renderer.properties.get(material).uniforms??{}).map(u=>u?.value)])
+        if(value?.isTexture&&value.version>0&&value.image&&!value.isRenderTargetTexture){mine.add(value);uploads.add(value);}
+      const since=performance.now();
+      while(wanted()&&performance.now()-since<1500&&[...mine].some(picture=>uploads.has(picture))){map.triggerRepaint();await pause(20);}
+      for(const picture of mine)uploads.delete(picture);
+      if(wanted())emptyCanvases(worn,model);
+    }
+    // Streets the visitor starts with are shown as soon as their shaders are made: the card would otherwise hold up the
+    // first picture for half a second. Their pictures are seen to when the opening is over.
+    const settled=models=>{
+      const all=()=>Promise.all(models.map(model=>compiled(model)));
+      if(moved)return all();
+      setTimeout(all,4000);return Promise.all(models.map(model=>shaded(model)));
+    };
+    // The card has its own copy of the pictures of a finished model; the canvases they were painted on are as large again,
+    // twice over. Those are emptied, except where another model may ask for them (HK_KEPT).
+    function emptyCanvases(materials,model){
+      const seen=new Map();
+      for(const material of materials)for(const picture of [...picturesOf(material),...Object.values(renderer.properties.get(material).uniforms??{}).map(u=>u?.value)]){
+        if(!(picture?.isTexture&&picture.image instanceof HTMLCanvasElement))continue;
+        const there=renderer.properties.get(picture);
+        seen.set(picture.source,(seen.get(picture.source)??true)&&Boolean(there.__webglTexture)&&there.__version===picture.version&&!window.HK_KEPT.has(picture));
+      }
+      const done=new Set([...seen].filter(([{data},there])=>there&&data.width).map(([source])=>source));
+      pictures.adopt(model,done);
+      for(const {data} of done)data.width=data.height=0;
+    }
+    let moved=false;
+    const uploads=new Set();
+    // A twin (map-batching.js) reads its pictures from the first.
+    const picturesOf=material=>{const list=[];for(const key in material)if(material[key]?.isTexture)list.push(material[key]);return list;};
+    // The shade of a model is a block of up to 14 MB (occlusion.js): it goes a megabyte at a time.
+    const blocks=[];
+    window.HK_OCCLUSION.upload=(cells,by)=>by===renderer&&renderer?new Promise(done=>{blocks.push({cells,done,at:0});map.triggerRepaint();}):null;
+    function uploadBlock(block){
+      const {cells}=block,{image}=cells,gl=renderer.getContext(),one=cells.format===T.RedFormat,format=one?gl.RED:gl.RGBA,layer=image.width*image.height*(one?1:4);
+      const fresh=!block.made;if(fresh)block.made=gl.createTexture();
+      renderer.state.bindTexture(gl.TEXTURE_3D,block.made);
+      if(fresh){
+        gl.texStorage3D(gl.TEXTURE_3D,1,one?gl.R8:gl.RGBA8,image.width,image.height,image.depth);
+        for(const name of ["MIN_FILTER","MAG_FILTER"])gl.texParameteri(gl.TEXTURE_3D,gl["TEXTURE_"+name],gl.LINEAR);
+        for(const name of ["S","T","R"])gl.texParameteri(gl.TEXTURE_3D,gl["TEXTURE_WRAP_"+name],gl.CLAMP_TO_EDGE);
+      }
+      for(const [name,value] of [["UNPACK_FLIP_Y_WEBGL",false],["UNPACK_PREMULTIPLY_ALPHA_WEBGL",false],["UNPACK_ALIGNMENT",1]])gl.pixelStorei(gl[name],value);
+      const n=Math.min(image.depth-block.at,Math.max(1,Math.floor(1e6/layer)));
+      gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,block.at,image.width,image.height,n,format,gl.UNSIGNED_BYTE,image.data.subarray(block.at*layer,(block.at+n)*layer));
+      if((block.at+=n)<image.depth)return false;
+      // From here on three.js takes it for one of its own.
+      Object.assign(renderer.properties.get(cells),{__webglTexture:block.made,__webglInit:true,__version:cells.version});
+      cells.addEventListener("dispose",()=>{gl.deleteTexture(block.made);renderer.properties.remove(cells);});
+      block.done();
+      return true;
+    }
+    function upload(){
+      const from=performance.now();
+      if(blocks.length){if(uploadBlock(blocks[0]))blocks.shift();map.triggerRepaint();}
+      for(const picture of uploads){if(performance.now()-from>(moved?3:12))return;uploads.delete(picture);renderer.initTexture(picture);}
+    }
+    // Everything that takes long is done here, in the pauses between frames: little of it while the map moves.
+    // Until the visitor first moves it, the opening view is to be complete soon, and nothing else is begun.
+    map.on("movestart",event=>{if(event.originalEvent)moved=true;});
+    const laying=()=>streets.some(street=>street.busy||street.growing);
+    const work=window.createWorkQueue(later=>later&&(moving()&&!touring||laying())?0:moving()?5:moved?16:40);
+    // Once the map rests, the close models round the visitor are made ready one by one, nearest first, so the next
+    // drag or turn finds them standing. Not on a phone, nor for someone who saves data.
+    let resting;
+    const thrifty=handheld||navigator.connection?.saveData;
+    function lookAhead(){
+      if(thrifty||!cache.roomy())return;
+      if(moving()||work.busy()){resting=setTimeout(lookAhead,300);return;}
+      let next,most=0;
+      for(const lod of lods){const wish=lod.wants();if(wish>most){most=wish;next=lod;}}
+      if(next){next.ahead();map.triggerRepaint();}
+    }
+    // A landmark stands still once it is made: where its thousands of parts are is worked out once, here, and those
+    // with a `tick` (the hands of a clock) again after it, in boc-map-lod.js. When all of it is out of sight three.js
+    // is not even asked to look through its parts.
+    const standing=[],sight=new T.Frustum(),hidden=[],extent=new T.Box3();
+    function still(model){
+      model.updateMatrixWorld(true);model.matrixWorldAutoUpdate=false;
+      const whole={model,bounds:new T.Box3().setFromObject(model).expandByScalar(5),far:0};
+      standing.push(whole);
+      // Solid parts wholly above the ground go before the street, which then need not be worked out behind them.
+      model.traverse(part=>{
+        part.whole=whole;
+        if(!part.isMesh||part.renderOrder||[].concat(part.material).some(m=>m.transparent||!m.depthWrite||!m.depthTest||m.blending!==T.NormalBlending))return;
+        if(extent.copy(part.boundingBox??part.geometry.boundingBox).applyMatrix4(part.matrixWorld).min.y>.4)part.userData.overGround=true;
+      });
+    }
+    function hideUnseen(projection){
+      sight.setFromProjectionMatrix(projection);
+      for(let i=standing.length-1;i>=0;i--){
+        const {model,bounds}=standing[i];
+        standing[i].far=bounds.distanceToPoint(siteEye);
+        if(!model.parent)standing.splice(i,1);
+        else if(model.visible&&!sight.intersectsBox(bounds)){model.visible=false;hidden.push(model);}
+      }
+    }
+    function showAgain(){for(const model of hidden)model.visible=true;hidden.length=0;}
     // Parts of the distant models that would cover well under a pixel are not drawn.
     // They are switched by layer, leaving each generator's own visibility flags alone.
     // A part returns before it reaches the size at which it was dropped.
     const details=[],detailPoint=new T.Vector4();
+    const addDetails=(parts,whole)=>details.push({parts,copies:parts.map(({mesh})=>({mesh,sizes:mesh.userData.copySizes})).filter(one=>one.sizes),centre:whole.center,radius:whole.radius,hidden:0,scale:0});
     const dropBelow=.4,restoreAt=.5;
     function cullDetail(projection,width){
       const e=projection.elements;
@@ -272,12 +405,21 @@
         // Scale at the nearest point of the landmark, in CSS pixels per metre.
         const depth=detailPoint.w-item.radius*depthPerMetre;
         const scale=depth>1e-9?perMetre/depth:Infinity;
+        // The same for the copies within one draw, a little later; looked at again once the scale is a tenth other.
+        if(!(Math.abs(scale/item.scale-1)<.1)){
+          item.scale=scale;
+          for(const {mesh,sizes} of item.copies){
+            let low=0,high=sizes.length;
+            while(low<high){const mid=low+high>>1;if(sizes[mid]*scale*1.1>=dropBelow)low=mid+1;else high=mid;}
+            mesh.count=low;
+          }
+        }
         while(item.hidden<parts.length&&parts[item.hidden].size*scale<dropBelow) parts[item.hidden++].mesh.layers.mask=0;
         while(item.hidden>0&&parts[item.hidden-1].size*scale>=restoreAt) parts[--item.hidden].mesh.layers.mask=1;
       }
     }
-        function addLandmark(place){
-      const model=window.buildHongKongLandmark(place.id,"map");
+    function* addLandmark(place){
+      const model=yield* window.stepsOf(window.buildHongKongLandmark,place.id,"map");
       const here=maplibregl.MercatorCoordinate.fromLngLat(place.coordinates,0);
       const ratio=here.meterInMercatorCoordinateUnits()/metre;
       // A model whose origin is not at street level says how far to lift it (metres, before scaling).
@@ -285,9 +427,10 @@
       model.position.set((here.x-origin.x)/metre,.7+datum*ratio,(here.y-origin.y)/metre);
       model.rotation.y=-T.MathUtils.degToRad(place.heading);
       model.scale.multiplyScalar(ratio);
-      scene.add(model);
       // Nothing in a map model moves after this point, so its meshes can share draw calls.
-      const meshes=window.batchLandmarkForMap(model,isScenery);
+      const meshes=yield* window.stepsOf(window.batchLandmarkForMap,model,isScenery);
+      // Only now: frames are drawn in between, and the shade in its corners is worked out from what the first one sees.
+      scene.add(model);
       const bounds=new T.Box3();
       for(const mesh of meshes) bounds.expandByObject(mesh);
       const target={place,meshes,bounds,center:bounds.getCenter(vector())};
@@ -299,24 +442,36 @@
         view.onMap.value=true;
         glazed.push(view);
       }
-      cover(model,meshes);
+      cover(model,meshes);still(model);
       const whole=new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere());
-      details.push({parts:model.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
+      addDetails(model.userData.sizedParts,whole);
       // Close exteriors are built on the way in: half of them take under 50 ms, and waiting for the view to
       // settle left the distant model filling the screen. During a gesture only those about to be needed near
       // the middle of the view are built; the rest wait, since the slowest take a quarter of a second.
       const options={scene,base:model,target,isScenery,repaint:()=>map.triggerRepaint(),cache,
-        busy:due=>map.isMoving()&&!touring&&!due,
-        warm:compiled,early:handheld?1:.6,
+        busy:due=>moving()&&!touring&&!due,
+        still,warm:compiled,work:steps=>work.add(steps),early:handheld?1:.6,
         blend:()=>samples>1};
       // `closeUp` in landmark.json: [reference span in metres, mid pixels, close pixels].
       // A generator that has not adopted makeHKFinishes has no finished exterior to swap in.
       if(place.closeUp&&model.userData.facade)lods.push(window.createLandmarkLod(options,place.closeUp));
+      // It is shown once its shaders are there. Drawn before that, the page would stand still and wait for them.
+      model.visible=false;
+      return compiled(model).then(()=>{model.visible=true;map.triggerRepaint();});
     }
     // The surrounding city is extruded here from the map's own building outlines, one
     // outline at a time, so that any outline standing where a model stands can be left out.
     // The tiles merge unrelated buildings into one feature, which rules out a style layer.
-    const zones=[],zoneBox=new T.Box3();
+    // Asked of every corner of every building around, so the zones are kept by the 128 m squares they touch.
+    const zones=new Map(),zoneBox=new T.Box3(),square=v=>Math.floor(v/128),squareOf=(i,j)=>(i+4096)*8192+j+4096;
+    function putZone(zone){
+      const xs=[],zs=[];
+      for(const lx of [zone.minX,zone.maxX])for(const lz of [zone.minZ,zone.maxZ]){xs.push(zone.x+lx*zone.cos+lz*zone.sin);zs.push(zone.z-lx*zone.sin+lz*zone.cos);}
+      for(let i=square(Math.min(...xs));i<=square(Math.max(...xs));i++)for(let j=square(Math.min(...zs));j<=square(Math.max(...zs));j++){
+        const key=squareOf(i,j);
+        if(zones.has(key))zones.get(key).push(zone);else zones.set(key,[zone]);
+      }
+    }
     function cover(model,meshes){
       // Measured with the heading taken off, so the box stays tight to the building.
       const turn=model.rotation.y;
@@ -331,7 +486,7 @@
       addZone(zone);
     }
     function addZone(zone){
-      zones.push(zone);
+      putZone(zone);
       // A model built after the city around it was raised: redo the blocks that reach it.
       const reach=Math.hypot(Math.max(-zone.minX,zone.maxX),Math.max(-zone.minZ,zone.maxZ));
       for(let index=cityChunks.length-1;index>=0;index--){
@@ -341,11 +496,22 @@
       for(const cell of farCells.values())if(Math.hypot(cell.x-zone.x,cell.z-zone.z)<cell.radius+reach)farQueue.add(cell);
       if(farQueue.size)map.triggerRepaint();
     }
+    // How far a point lies inside an outline; less than nothing outside it.
+    function depth(ring,x,z){
+      let near=Infinity,inside=false;
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+        const [ax,az]=ring[j],[bx,bz]=ring[i],vx=bx-ax,vz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*vx+(z-az)*vz)/(vx*vx+vz*vz||1)));
+        near=Math.min(near,Math.hypot(x-ax-vx*t,z-az-vz*t));
+        if((az>z)!==(bz>z)&&x<(ax-bx)*(z-bz)/(az-bz)+bx) inside=!inside;
+      }
+      return inside?near:-near;
+    }
     function covered(x,z){
-      for(const zone of zones){
+      const near=zones.get(squareOf(square(x),square(z)));
+      if(near)for(const zone of near){
         const dx=x-zone.x,dz=z-zone.z;
         const lx=dx*zone.cos-dz*zone.sin,lz=dx*zone.sin+dz*zone.cos;
-        if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ) return true;
+        if(lx>=zone.minX&&lx<=zone.maxX&&lz>=zone.minZ&&lz<=zone.maxZ&&(!zone.ring||depth(zone.ring,lx,lz)>=0)) return true;
       }
       return false;
     }
@@ -555,8 +721,9 @@
       };
       const nearestFirst=list=>list.sort((a,b)=>(a===current?-1:b===current?1:span(a)-span(b)));
       const urgent=nearestFirst(queue.filter(inView)),rest=queue.filter(place=>!urgent.includes(place));
+      let waiting=total+1;
       const report=()=>{
-        const left=urgent.length+rest.length;
+        const left=--waiting;
         progress.hidden=!left;
         progress.firstElementChild.style.transform=`scaleX(${1-left/total})`;
         map.triggerRepaint();
@@ -566,33 +733,26 @@
       // One that fails to load is left out; the rest of the map still stands.
       const loader=window.HK_LOADER,skipped=new Set();
       const fetchScripts=place=>loader.load(place.id,"map").catch(error=>{skipped.add(place);console.warn(place.name+"未能載入",error);});
-      const build=place=>{if(!skipped.has(place)) addLandmark(place);};
+      const build=async(place,later)=>{
+        if(!skipped.has(place))await work.add(addLandmark(place),later).catch(error=>console.warn(place.name+"未能建成",error));
+        report();
+      };
       function later(){
         if(!rest.length) return;
         whenIdle(()=>{
           nearestFirst(rest);
-          // Building takes a frame or more. While the view is moving, whether by the visitor's
-          // hand or in the opening turn, only what is coming into sight is worth a dropped frame.
-          if(map.isMoving()&&!inView(rest[0])){setTimeout(later,250);return;}
+          // While the visitor moves the view, only what is coming into sight.
+          if(moving()&&!touring&&!inView(rest[0])){setTimeout(later,250);return;}
           // The next few are fetched while this one builds, so idle time is not spent on the network.
           for(const place of rest.slice(1,4)) loader.prefetch(place.id,"map");
           const place=rest.shift();
           fetchScripts(place).then(()=>{
-            // The download may end after a zoom or flight has begun: wait for it rather than drop a frame.
-            if(map.isMoving()&&!inView(place)){rest.unshift(place);setTimeout(later,250);return;}
-            build(place);report();later();
+            build(place,!inView(place)).then(later);
           });
         });
       }
-      function step(){
-        const started=performance.now();
-        while(urgent.length&&performance.now()-started<8) build(urgent.shift());
-        report();
-        if(urgent.length) requestAnimationFrame(step);
-        else{done();later();}
-      }
-      // Everything in view is fetched together before the first of it is built.
-      Promise.all(urgent.map(fetchScripts)).then(step);
+      // Everything in view is fetched together before the first of it is built, and stands before a close model is begun.
+      Promise.all(urgent.map(fetchScripts)).then(()=>{report();return Promise.all(urgent.map(place=>build(place,-1)));}).then(()=>{done();later();});
     }
     // The street layer has no pick meshes. Its metre frame is shared with
     // the inspector, independent of the active pair of high-detail buildings.
@@ -602,7 +762,7 @@
     const siteBounds=new T.Box3(sitePoint.clone().add(vector(-246,-4,-268)),sitePoint.clone().add(vector(679,282,111)));
     const siteFrustum=new T.Frustum(),siteEye=new T.Vector4();
     // The waterfront street model has its own paving and minor buildings.
-    zones.push({x:sitePoint.x,z:sitePoint.z,cos:1,sin:0,minX:-246,maxX:679,minZ:-268,maxZ:111});
+    putZone({x:sitePoint.x,z:sitePoint.z,cos:1,sin:0,minX:-246,maxX:679,minZ:-268,maxZ:111});
     // After a failed download the street layer waits before trying again, instead of every frame.
     let ground,pending,retire,needed=false,groundRetryAt=0;
     function syncGround(){
@@ -629,7 +789,7 @@
         // share a few dozen materials. None of it is clickable.
         window.batchLandmarkForMap(ground,()=>true);
         const whole=new T.Box3().setFromObject(ground).getBoundingSphere(new T.Sphere());
-        details.push({parts:ground.userData.sizedParts,centre:whole.center,radius:whole.radius,hidden:0});
+        addDetails(ground.userData.sizedParts,whole);
         ground.userData.facade.view.toLocal.copy(ground.matrixWorld).invert();
         ground.userData.alignStreet();
         map.triggerRepaint();
@@ -637,10 +797,10 @@
     }
     // Street surfaces between the landmarks: fetched and built when the view first comes near.
     // `blocks` is the area whose ordinary buildings are modelled too; the plain city leaves it out.
-    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,scripts,planting=[],props=[]})=>{
+    const streets=window.HK_STREETS.map(({id,coordinates,box,blocks,within,scripts,planting=[],props=[]})=>{
       const at=maplibregl.MercatorCoordinate.fromLngLat(coordinates),scale=at.meterInMercatorCoordinateUnits()/metre;
       const point=vector((at.x-origin.x)/metre,.32,(at.y-origin.y)/metre);
-      return {id,box,blocks,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
+      return {id,box,blocks,within,scripts,planting,props,scale,point,bounds:new T.Box3(vector(box[0],-1,box[1]).multiplyScalar(scale).add(point),vector(box[2],blocks?250:30,box[3]).multiplyScalar(scale).add(point)),model:null,since:0,retryAt:0,replantAt:0};
     });
     const streetEye=vector(0,0,0);
     function syncStreets(){
@@ -671,24 +831,37 @@
         const again=()=>{setTimeout(()=>map.triggerRepaint(),30100);return performance.now()+30000;};
         if(!street.model&&!street.busy&&performance.now()>=street.retryAt){
           street.busy=true;
+          // The district under the middle of the screen comes first, its neighbours with the landmarks, in turn,
+          // and one a kilometre off, across the harbour, after them: the plain city stands there meanwhile.
+          const middle=maplibregl.MercatorCoordinate.fromLngLat(map.getCenter(),0),x=(middle.x-origin.x)/metre,z=(middle.y-origin.y)/metre,{min,max}=street.bounds;
+          const away=Math.hypot(Math.max(min.x-x,0,x-max.x),Math.max(min.z-z,0,z-max.z)),rank=away?away>1000?0:-1:-2;
           // The planted beds of the surface come from the list of trees, if that arrives.
           Promise.all([window.HK_LOADER.files(street.scripts,street.id),window.HK_LOADER.files(street.planting).catch(()=>{})]).then(()=>{
-            const model=street.model=window.buildStreetGround(street.id,{box:street.box});
+            return work.add((function*(){
+              const parts=[yield* window.stepsOf(window.buildStreetGround,street.id,{box:street.box})];yield;
+              parts.push(window.HK_WALKWAYS?.[street.id]&&(yield* window.stepsOf(window.buildWalkways,street.id,{box:street.box})));yield;
+              parts.push(street.blocks&&(yield* window.stepsOf(window.buildStreetBlocks,street.id)));
+              return parts;
+            })(),rank);
+          }).then(async parts=>{for(const part of parts)if(part)window.HK_WEAR.all(part);await settled(parts.filter(Boolean));return parts;}).then(([model,walks,city])=>{
+            street.model=model;
             model.position.copy(street.point);model.scale.setScalar(street.scale);
             scene.add(model);model.updateMatrixWorld(true);street.since=performance.now();
-            if(window.HK_WALKWAYS?.[street.id]){
-              const walks=street.walks=window.buildWalkways(street.id,{box:street.box});
+            if(walks){
+              street.walks=walks;
               walks.position.copy(street.point);walks.scale.setScalar(street.scale);scene.add(walks);walks.updateMatrixWorld(true);
             }
-            if(street.blocks){
-              const city=street.city=window.buildStreetBlocks(street.id),[minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
+            if(city){
+              street.city=city;
+              const [minX,minZ,maxX,maxZ]=street.blocks.map(v=>v*street.scale);
               city.position.copy(street.point);city.scale.setScalar(street.scale);scene.add(city);
-              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ});
+              addZone({x:street.point.x,z:street.point.z,cos:1,sin:0,minX,maxX,minZ,maxZ,ring:street.within?.map(p=>p.map(v=>v*street.scale))});
               // The map cuts outlines a little differently: a building centred on the edge, or a tower beyond it on a podium
               // within, would keep its plain copy. Each of these clears its own place.
+              const [x0,z0,x1,z1]=street.blocks,rim=street.within??[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
               for(const r of window.HK_BLOCK_DATA[street.id]){
-                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,[x0,z0,x1,z1]=street.blocks,near=2*street.scale;
-                if(Math.min(cx-x0,x1-cx,cz-z0,z1-cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
+                const xs=r[8][0].filter((_,i)=>i%2===0),zs=r[8][0].filter((_,i)=>i%2),cx=(Math.min(...xs)+Math.max(...xs))/20,cz=(Math.min(...zs)+Math.max(...zs))/20,near=2*street.scale;
+                if(depth(rim,cx,cz)<3)addZone({x:street.point.x+cx*street.scale,z:street.point.z+cz*street.scale,cos:1,sin:0,minX:-near,maxX:near,minZ:-near,maxZ:near});
               }
             }
             map.triggerRepaint();
@@ -698,7 +871,10 @@
         if(street.props.length&&street.model&&!street.trees&&!street.growing&&performance.now()>=street.replantAt){
           street.growing=true;
           Promise.all([window.HK_LOADER.loadProps(street.props,"map"),window.HK_LOADER.files(street.planting)]).then(()=>{
-            const trees=street.trees=window.buildStreetTrees(street.id);
+            const trees=window.buildStreetTrees(street.id);
+            return settled([trees]).then(()=>trees);
+          }).then(trees=>{
+            street.trees=trees;
             trees.position.copy(street.point);trees.scale.setScalar(street.scale);scene.add(trees);trees.updateMatrixWorld(true);map.triggerRepaint();
           }).catch(error=>{console.warn("街樹未能載入",error);street.replantAt=again();}).finally(()=>{street.growing=false;});
         }
@@ -745,7 +921,15 @@
       renderingMode:"3d",
       onAdd(host,gl){
         renderer=new T.WebGLRenderer({canvas:host.getCanvas(),context:gl,antialias:true});
+        pictures=window.createPictureStore(renderer,{work,wake:()=>map.triggerRepaint()});
+        // Solid things: before all others what stands wholly over the ground. Then the nearest model first, as it hides much
+        // of the rest, and within it program by program, material by material, where three.js goes by the material alone.
+        const programs=[],programOf=({material})=>programs[material.id]??=renderer.properties.get(material).currentProgram?.id;
+        const low=({object})=>object.userData.overGround?0:1,far=({object})=>object.whole?.far??0;
+        renderer.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||low(a)-low(b)||a.renderOrder-b.renderOrder||far(a)-far(b)||(programOf(a)??0)-(programOf(b)??0)||a.material.id-b.material.id||a.z-b.z||a.id-b.id);
         renderer.autoClear=false;
+        // Asking the graphics card for the log of every shader costs a third of a second. The tools and `npm start` do.
+        renderer.debug.checkShaderErrors=!window.HK_PACKED;
         renderer.outputColorSpace=T.SRGBColorSpace;
         renderer.toneMapping=T.ACESFilmicToneMapping;
         renderer.toneMappingExposure=1.12;
@@ -758,6 +942,7 @@
         syncGround();
         siteEye.set(0,0,1,0).applyMatrix4(inverseProjection).divideScalar(siteEye.w);
         for(const view of glazed) view.eye.copy(siteEye);
+        cache.eye.copy(siteEye);
         if(ground?.visible){
           ground.userData.facade.view.eye.copy(siteEye);
           ground.userData.streetEye.copy(ground.userData.facade.view.eye);
@@ -777,11 +962,17 @@
         if(!minuteTimer&&lods.some(l=>l.clockVisible())){
           minuteTimer=setTimeout(()=>{minuteTimer=0;map.triggerRepaint()},60030-Date.now()%60000);
         }
+        clearTimeout(resting);resting=setTimeout(lookAhead,500);
         rendered=true;
+        pictures.tend(camera.projectionMatrix,map.getCanvas().width,!moving());
         renderer.resetState();
+        renderer.clearStencil();   // the map's own marks; the street makes its own (surface.js)
+        upload();
+        hideUnseen(camera.projectionMatrix);
         renderer.render(scene,camera);
+        showAgain();
       },
-      onRemove(){clearTimeout(cityTimer);cancelAnimationFrame(cityFrame);clearTimeout(pending);clearTimeout(retire);if(ground)release(ground);clearTimeout(minuteTimer);for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
+      onRemove(){clearTimeout(cityTimer);cancelAnimationFrame(cityFrame);clearTimeout(pending);clearTimeout(retire);if(ground)release(ground);clearTimeout(minuteTimer);clearTimeout(resting);work.clear();for(const lod of lods)lod.stop();cache.clear();renderer?.dispose();}
     };
     return {layer,pick,buildAll,startCity};
   }
@@ -829,7 +1020,8 @@
     function finishRotation(){
       if(!drag) return;
       const pointerId=drag.id;
-      drag=undefined;
+      drag=undefined;turning=false;
+      map.triggerRepaint();if(touched)writeLink();
       container.classList.remove("is-rotating");
       if(canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
     }
@@ -838,6 +1030,7 @@
       event.preventDefault();
       map.stop();
       canvas.setPointerCapture(event.pointerId);
+      turning=true;
       drag={id:event.pointerId,x:event.clientX,y:event.clientY,bearing:map.getBearing(),pitch:map.getPitch()};
       container.classList.add("is-rotating");
     });
@@ -877,8 +1070,55 @@
     }
   }
 
+  // On a sharp screen whose graphics card cannot keep up, the picture is drawn with fewer pixels while it moves and with
+  // all of them as soon as it rests. Where that does not help, it is not done again.
+  const sharpness=()=>Math.min(window.devicePixelRatio||1,2);
+  function keepUp(){
+    // The middle one of the last frames, so a halt while something loads does not count.
+    const slow=32,gaps=[],middle=()=>[...gaps].sort((a,b)=>a-b)[gaps.length>>1];
+    let last=0,before=0,rest,useless=false;
+    const restore=()=>{
+      if(!before)return;
+      if(moving()){rest=setTimeout(restore,160);return;}
+      before=gaps.length=0;map.setPixelRatio(sharpness());
+    };
+    map.on("render",()=>{
+      const now=performance.now(),gap=now-last;last=now;
+      if(!moving()||touring)return;
+      if(before){clearTimeout(rest);rest=setTimeout(restore,160);}
+      if(useless||gap>250)return;
+      gaps.push(gap);
+      if(gaps.length<24)return;
+      const typical=middle();
+      if(before){if(typical>before*.88)useless=true;}
+      else if(typical>slow&&sharpness()>1.2){
+        before=typical;gaps.length=0;rest=setTimeout(restore,160);
+        setTimeout(()=>{if(before)map.setPixelRatio(Math.max(1,sharpness()*.62));});
+      }
+      if(gaps.length)gaps.shift();
+    });
+  }
+
+  // MapLibre calls its labels out of date whenever it draws within a third of a second of placing them, even if nothing
+  // has moved, and then draws for a third of a second more: twenty pictures for the one a finished model asks for. Where
+  // the view and the labels are those that were placed, they are up to date.
+  function calmLabels(){
+    const {style}=map,index=style?.crossTileSymbolIndex;
+    if(!style?._updatePlacement||!index?.addLayer)return;
+    const {addLayer}=index,place=style._updatePlacement;let changed=false;
+    index.addLayer=function(...given){const new_=addLayer.apply(this,given);changed||=new_;return new_;};
+    style._updatePlacement=function(view,...given){
+      const {placement:before}=this,known=before&&!before.stale;changed=false;
+      const dirty=place.call(this,view,...given),{placement}=this,placed=placement?.transform?.mercatorMatrix;
+      if(!dirty||changed||!known||placement!==before||!placement.stale||!placed||!this.pauseablePlacement?.isDone())return dirty;
+      if(!view.mercatorMatrix.every((v,i)=>v===placed[i]))return dirty;
+      placement.stale=false;
+      return placement.hasTransitions(performance.now());
+    };
+  }
+
   function startMap() {
-    Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6});
+    Object.assign(window.HK_OCCLUSION,{repaint(){studio?.draw();map?.triggerRepaint();},most:smallScreen()?1.2e6:3.6e6,workers:!smallScreen()&&navigator.hardwareConcurrency>=6?2:1});
     try {
       map=new maplibregl.Map({
         container:"map",
@@ -887,7 +1127,7 @@
         zoom:13.3,pitch:basePitch,bearing:baseBearing,
         minZoom:10.6,maxZoom:22,maxPitch:67,antialias:true,
         // Phones report a ratio of 3; drawing nine pixels per point costs more than it shows.
-        pixelRatio:Math.min(window.devicePixelRatio||1,2),
+        pixelRatio:sharpness(),
         // Covers Hong Kong including northern New Territories and Sai Kung (matches tools/registry.mjs bounds).
         maxBounds:[[113.79,22.14],[114.45,22.58]],
         attributionControl:false,
@@ -905,6 +1145,9 @@
     map.addControl(new maplibregl.ScaleControl({maxWidth:105,unit:"metric"}),"bottom-left");
     map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:"樓高：地政總署"}),"bottom-right");
     let vectorDataSeen=false;
+    // A phone may take the graphics card away from a page in the background, and with it the only copy of the pictures
+    // (emptyCanvases). The page is opened again at the same view; its files are all at hand.
+    map.on("webglcontextrestored",()=>{putLink();location.reload();});
     map.on("sourcedata",event=>{
       if(event.sourceId==="openmaptiles" && event.tile?.state==="loaded") vectorDataSeen=true;
     });
@@ -933,7 +1176,7 @@
         if(touring) touring=false;
         else if(touched) writeLink();
       });
-      addMapRotation();
+      addMapRotation();keepUp();calmLabels();
       let opening=false;
       // A link that names a place or a camera counts as the visitor's own choice.
       if(followLink()) touched=true;
@@ -996,9 +1239,12 @@
     let frameWidthPx=0,frameHeightPx=0,motionFrame=0;
 
     let clockTimer;
-    dialog.addEventListener("close",()=>{clearTimeout(clockTimer);cancelAnimationFrame(motionFrame);});
+    dialog.addEventListener("close",()=>{clearTimeout(clockTimer);cancelAnimationFrame(motionFrame);giveUp();});
+    // Several events may come between two frames; the model is drawn once.
+    let asked=0;
+    function drawSoon(){asked||=requestAnimationFrame(()=>{asked=0;draw();});}
     function draw() {
-      if(!model||!dialog.open) return;
+      if(!shown||!dialog.open) return;
       if(model.userData.tick){
         clearTimeout(clockTimer);
         model.userData.tick();
@@ -1054,12 +1300,61 @@
       play(!reduceMotion);
     }
 
+    // The page stays awake while a model is made: a large one takes a second, and its shaders several more on a
+    // graphics card that has not seen them before.
+    const work=window.createWorkQueue(()=>40,undefined,true);
+    // `shown`: the model stands complete. Until then a chosen view is kept in `wantedView`, and nothing is drawn.
+    const warmed=new WeakSet();
+    let making=null,wantedView,shown=false;
+    function giveUp(){making?.job?.cancel();making=null;}
+    // The shaders of the model in the light it will stand in, made side by side by the driver; those of its reflection
+    // in water too. Then a rehearsal, a few parts at a time on the hidden canvas: shadows, pictures and what the
+    // driver leaves until something is first drawn.
+    async function warm(wanted){
+      const parts=[],programs=new Set(),nothing=new T.Scene(),{properties}=renderer;
+      model.traverse(part=>{if(part.material)parts.push(part);});
+      const compile=()=>work.add((function*(){
+        for(let i=0;i<parts.length&&wanted();i+=12){
+          const few=parts.slice(i,i+12);
+          for(const material of renderer.compile({traverse:see=>few.forEach(see),traverseVisible(){}},activeCamera,scene))
+            for(const program of properties.get(material).programs?.values()??[])programs.add(program);
+          yield;
+        }
+      })());
+      await compile();
+      const water=parts.find(part=>part.userData.mirror)?.userData.mirror;
+      if(water){
+        const planes=renderer.clippingPlanes;
+        renderer.setRenderTarget(water.target);renderer.clippingPlanes=water.planes;renderer.render(nothing,activeCamera);
+        await compile();
+        renderer.setRenderTarget(null);renderer.clippingPlanes=planes;renderer.render(nothing,activeCamera);
+      }
+      const from=performance.now();
+      while(wanted()&&performance.now()-from<15000&&[...programs].some(program=>!program.isReady()))await new Promise(done=>setTimeout(done,50));
+      const act=new T.Scene(),others=scene.children.filter(one=>one!==model),seen=[];
+      scene.updateMatrixWorld();act.matrixWorldAutoUpdate=false;act.environment=scene.environment;
+      model.traverseVisible(part=>{if(part.isLight)others.push(Object.create(part,{children:{value:[]}}));else if(part.material)seen.push(Object.create(part,{children:{value:[]},frustumCulled:{value:false}}));});
+      const always=seen.filter(part=>part.userData.mirror);
+      await work.add((function*(){
+        for(let i=0;i<seen.length&&wanted();i+=6){
+          act.children=[...others,...new Set([...seen.slice(i,i+6),...always])];
+          renderer.shadowMap.needsUpdate=key.castShadow;
+          renderer.render(act,activeCamera);
+          yield;
+        }
+      })());
+      renderer.shadowMap.needsUpdate=key.castShadow;
+    }
+
     // Keep the last three detailed models. Rebuild evicted entries on demand.
-    function open(spec,requestedView){
+    async function open(spec,requestedView){
+      giveUp();wantedView=requestedView;
       if(model) scene.remove(model);
-      const cached=models.get(spec.id);
-      models.delete(spec.id);
-      models.set(spec.id,cached??window.buildHongKongLandmark(spec.id));
+      model=null;shown=false;
+      const mine=making={},wanted=()=>making===mine;
+      const made=models.get(spec.id)??await (mine.job=work.add(window.stepsOf(window.buildHongKongLandmark,spec.id)));
+      mine.job=null;
+      models.delete(spec.id);models.set(spec.id,made);
       for(const [id,old] of models){
         if(models.size<=(models.has("tst")||models.has("central")?2:3)) break;
         models.delete(id);
@@ -1070,12 +1365,20 @@
       model.userData.setSeparation?.(0);model.userData.occlusion?.apart(0);
       canvas.setAttribute("aria-label",`${place.name}三維模型`);
       scene.add(model);
-      const views=viewsOf(spec);
-      setView(views.some(([id])=>id===requestedView)?requestedView:views[0]?.[0]??"orbit");
+      const views=viewsOf(spec),first=()=>views.some(([id])=>id===wantedView)?wantedView:views[0]?.[0]??"orbit";
+      if(!warmed.has(made)){
+        frame(first());
+        await warm(wanted);
+        if(!wanted())return false;
+        warmed.add(made);
+      }
+      shown=true;making=null;
+      frame(first());
+      return true;
     }
 
     const usage=matchMedia("(pointer: coarse)").matches?"單指旋轉 · 雙指平移與縮放 · 點兩下對準該處":"拖曳旋轉 · 右鍵或 Shift 拖曳平移 · 滾輪縮放 · 雙擊對準該處";
-    function setView(view){
+    function frame(view){
       currentView=view;
       cancelAnimationFrame(drift);cancelAnimationFrame(glide);
       const box=new T.Box3();
@@ -1133,6 +1436,7 @@
       for(const button of viewStrip.querySelectorAll("button"))
         button.setAttribute("aria-pressed",String(button.dataset.modelView===view));
       roam.copy(box).expandByScalar(Math.max(extent.x,extent.y,extent.z)*.12).expandByPoint(target);
+      if(!shown)return;
       draw();
       animatePreview(documentedView?.animate&&model.userData.advancePreview,documentedView?.controls);
     }
@@ -1184,13 +1488,16 @@
       };
       glide=requestAnimationFrame(step);
     }
+    function setView(view){if(shown)frame(view);else wantedView=view;}
     function stepZoom(factor){
+      if(!shown)return;
       const frame=canvas.getBoundingClientRect();
       settle();
       zoomAt(factor,frame.left+frame.width/2,frame.top+frame.height/2);
       draw();
     }
     canvas.addEventListener("pointerdown",event=>{
+      if(!shown)return;
       settle();
       pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,slide:event.button!==0||event.shiftKey});
       canvas.setPointerCapture(event.pointerId);
@@ -1220,7 +1527,7 @@
         orbit(dx,dy);
         spin={x:dx,y:dy};
       }
-      draw();
+      drawSoon();
     });
     for(const type of ["pointerup","pointercancel","lostpointercapture"])
       canvas.addEventListener(type,event=>{
@@ -1242,13 +1549,15 @@
     canvas.addEventListener("contextmenu",event=>event.preventDefault());
     canvas.addEventListener("wheel",event=>{
       event.preventDefault();
+      if(!shown)return;
       settle();
       // A trackpad pinch arrives as a wheel event with ctrlKey and small steps.
       const step=T.MathUtils.clamp(event.deltaY,-160,160)*(event.ctrlKey?.012:event.deltaMode===1?.05:.0018);
       zoomAt(Math.exp(-step),event.clientX,event.clientY);
-      draw();
+      drawSoon();
     },{passive:false});
     canvas.addEventListener("dblclick",event=>{
+      if(!shown)return;
       const frame=canvas.getBoundingClientRect();
       aim.set((event.clientX-frame.left)/frame.width*2-1,1-(event.clientY-frame.top)/frame.height*2);
       activeCamera.updateMatrixWorld();
@@ -1266,7 +1575,7 @@
     document.getElementById("zoom-out").addEventListener("click",()=>stepZoom(1/1.5));
     document.getElementById("reset-view").addEventListener("click",()=>{settle();if(currentView) setView(currentView);});
     dialog.addEventListener("keydown",event=>{
-      if(!model||event.target.matches("input,button,a")&&!["+","=","-","0"].includes(event.key)) return;
+      if(!shown||event.target.matches("input,button,a")&&!["+","=","-","0"].includes(event.key)) return;
       const turn={ArrowLeft:[-28,0],ArrowRight:[28,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[event.key];
       if(turn){event.preventDefault();settle();orbit(...turn);draw();}
       else if(event.key==="+"||event.key==="=") stepZoom(1.3);
@@ -1277,7 +1586,8 @@
       open,
       draw,
       setView,
-      setSeparation(value){model?.userData.setSeparation?.(value);model?.userData.occlusion?.apart(value);renderer.shadowMap.needsUpdate=key.castShadow;draw();}
+      shown:()=>shown,
+      setSeparation(value){if(!shown)return;model?.userData.setSeparation?.(value);model?.userData.occlusion?.apart(value);renderer.shadowMap.needsUpdate=key.castShadow;drawSoon();}
     };
   }
 
@@ -1325,14 +1635,22 @@
     slider.value="0";
     if(!dialog.open)dialog.showModal();
     const message=document.getElementById("model-message");
-    const show=()=>{
+    // Hide the previous model until this one can replace it, so it never shows under the new title.
+    const hide=away=>{
       const canvas=stage.querySelector("canvas");
-      if(canvas)canvas.style.visibility="";
+      if(canvas)canvas.style.visibility=away?"hidden":"";
+      message.hidden=!away;
+      if(away)message.textContent="正在載入模型…";
+    };
+    const show=async()=>{
       try {
         studio ||= createStudio();
-        studio.open(current,requestedView);
-        message.hidden=true;
+        const opened=studio.open(current,requestedView);
+        if(!studio.shown()){hide(true);if(!await opened)return;}
+        hide(false);
+        if(Number(slider.value))studio.setSeparation(Number(slider.value)/100);
       } catch {
+        if(modelRequest!==current)return;
         message.hidden=false;
         message.textContent="此瀏覽器無法載入 WebGL 模型。";
       }
@@ -1342,11 +1660,7 @@
     const loader=window.HK_LOADER;
     modelRequest=current;
     if(loader.ready(current.id,"close")){show();return;}
-    // Hide the previous model until this one can replace it, so it never shows under the new title.
-    const canvas=stage.querySelector("canvas");
-    if(canvas)canvas.style.visibility="hidden";
-    message.hidden=false;
-    message.textContent="正在載入模型…";
+    hide(true);
     loader.load(current.id,"close").then(()=>{
       if(modelRequest===current&&dialog.open) show();
     },()=>{
@@ -1365,7 +1679,7 @@
   for(const type of ["pointerdown","wheel","keydown"])
     document.querySelector(".atlas").addEventListener(type,endTour,{capture:true,passive:true});
   share.addEventListener("click",async()=>{
-    writeLink();
+    putLink();
     try{
       if(navigator.share&&smallScreen()) await navigator.share({title:document.title,url:location.href});
       else{

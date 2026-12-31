@@ -15,8 +15,8 @@ window.buildPedderWest=(k,local,m)=>{
     // The stock nameplate canvas is wide. Crop the blank margins on
     // short route numbers so that the numerals fill the destination box.
     const width=Math.min(1,Array.from(text).reduce((n,t)=>n+(t.charCodeAt(0)>255?.085:.055),.036));
-    label.material.map.repeat.x=width;
-    label.material.map.offset.x=(1-width)/2;
+    const map=label.material.map=label.material.map.clone();
+    map.repeat.x=width;map.offset.x=(1-width)/2;
   };
   const pair=[-1,1],half=Math.PI/2;
   const tar=mat(0x686664),kerb=mat(0xaba69c),tyre=mat(0x202328),black=mat(0x182125);

@@ -86,6 +86,8 @@ window.taiOReflectiveWater = (T, root, level, width, depth, options={}) => {
   const position=new T.Vector3(),look=new T.Vector3(),vertical=new T.Vector3();
   const normal=new T.Vector3(0,1,0),across=new T.Plane(normal,0);
   const clipping=[across];
+  // The viewer makes the shaders of the reflection ahead of the first picture (app.js).
+  surface.userData.mirror={target,planes:clipping};
   const rgba=new T.Color();
   let capturing=false;
   const nothing=new T.Scene();

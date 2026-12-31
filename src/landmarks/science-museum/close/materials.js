@@ -746,10 +746,10 @@ window.scienceMuseumMaterials=L=>{
     outgoingLight=c*light*.96*smDay(hkPos,vec3(0.,1.,0.));
     if(smNight>.5)outgoingLight+=c*smNightGlow(hkPos,vec3(0.,1.,0.))*.95;`);
 
-  // Earthy muted reddish-brown small square wall tiles (inward-sloping stepped stair curbs & Upper Piazza circular planter: 11.jpg, 08.jpg, 25.jpg!)
+  // Muted greyish red-brown small square ceramic tiles (inward-sloping stepped stair curbs & Upper Piazza circular planter: 25.jpg, 26.jpg, 08.jpg!)
   // Uses polar cylindrical wrap around the Upper Piazza circular sloped planter (-11.5, 42.6) so courses run strictly HORIZONTAL (ZERO diagonal skew!)
-  m.piazzaBrick=std(0xae8c73,.84,.03);
-  shade(m.piazzaBrick,"piazza-brick-v7",`
+  m.piazzaBrick=std(0x76645d,.82,.03);
+  shade(m.piazzaBrick,"piazza-brick-v10",`
     vec3 n=smN;
     vec2 pd=hkPos.xz-vec2(-11.5,42.6);
     float pr=length(pd);
@@ -757,12 +757,12 @@ window.scienceMuseumMaterials=L=>{
     vec2 q=isCircPlanter?vec2(atan(pd.y,pd.x)*7.25,(hkPos.y-5.5)*1.42):smFace(hkPos,n);
     float fw=isCircPlanter?max(length(fwidth(hkPos.xz)),1e-4):smFine(q);
     float near=1.-smoothstep(.003,.024,fw);
-    vec2 tg=q/.142,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.142;
+    vec2 tg=q/.145,tid=floor(tg),tr=min(fract(tg),1.-fract(tg))*.145;
     float th=hsHash(tid+23.);
-    float j=(1.-smoothstep(.003,.009+fw*.85,min(tr.x,tr.y)))*clamp(.032/fw,.26,1.);
-    vec3 tone=mix(vec3(.78,.76,.74),vec3(1.18,1.10,1.00),th)*(.82+.34*hsValue(q*.75));
-    tone*=1.-.62*j+near*.14*(hsHash(floor(q*150.))-.5);
-    if(n.y>.35&&!isCircPlanter)tone*=vec3(1.18,1.14,1.06);
+    float jw=max(.0024,fw*.58);
+    float j=(1.-smoothstep(.0016,.0016+jw,min(tr.x,tr.y)))*clamp(.018/max(fw,.018),.20,1.);
+    vec3 tone=mix(vec3(.92,.91,.91),vec3(1.07,1.06,1.05),th)*(.90+.20*hsValue(q*.65));
+    tone*=1.-.32*j+near*.07*(hsHash(floor(q*150.))-.5);
     ${HOLD}outgoingLight*=tone*smDay(hkPos,n);${NIGHT}`);
 
   // Crisp small 10 cm ivory-white ceramic tiles for SW Forecourt circular bench planter (06.jpg, 12.jpg!)

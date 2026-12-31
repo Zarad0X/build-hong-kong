@@ -420,23 +420,194 @@ window.scienceMuseumPlanting=L=>{
   }
 
   // ---- 2F. LOWER PIAZZA: 12 TOWERING PALE-PEELING-BARK PAPERBARK TREES (白千層, 25.jpg!) ----
-  // 100% sculpted sinuous uneven-thickness peeling paperbark trunks & 5 crooked V-fork sub-trunks rising cleanly
-  // to y = 13.2 m (grove starts strictly HIGH inside the upper canopy at y = 12.4 m -> ZERO smooth grey cylinder ever shows!)
+  // Keeps sculpted flaky peeling paperbark trunks & crooked V-fork branches intact, clothed from the forks upward
+  // in dense billowing dark olive-green weeping clumps of fine elongated Melaleuca leaves (1/3 former leaf size, shrouding most limbs!).
   {
-    const g=P.grove({group:trees,seed:"science-museum-pb"},tier);
+    const {painted,foliage,builder,once,clamp,mix,rng:propRng}=P.lib;
+    const PB_S=512,PB_SZ=1024;
+    const drawPb=normals=>(c,w,h)=>{
+      const pr=propRng("sm-melaleuca-weeping-v3");
+      c.clearRect(0,0,w,h);
+      if(normals){c.fillStyle="rgb(128,128,255)";c.fillRect(0,0,w,h);}
+      c.lineCap="round";c.lineJoin="round";
+      const enc=v=>Math.round(128+127*v);
+      const css=(col,k)=>`rgb(${col.map(v=>clamp(v*k,0,255)|0)})`;
+      const vary=(col,d=10)=>{const q=(pr()-.5)*2*d;return [col[0]+q,col[1]+q*1.02,col[2]+q*.75];};
+      const fineLeaf=(x,y,a,len,wid,col,k)=>{
+        const tx=(pr()-.5)*.9,ty=(pr()-.5)*.9;
+        c.save();c.translate(x,y);c.rotate(a);
+        for(const s of [-1,1]){
+          c.beginPath();c.moveTo(0,0);
+          c.bezierCurveTo(len*.24,s*wid*.54,len*.72,s*wid*.48,len,0);c.closePath();
+          if(normals){
+            const nx=tx-Math.sin(a)*s*.42,ny=ty+Math.cos(a)*s*.42,q=Math.hypot(nx,ny,1);
+            c.fillStyle=`rgb(${enc(nx/q)},${enc(-ny/q)},${enc(1/q)})`;
+          }else c.fillStyle=css(col,k*(s<0?1.10:.90));
+          c.fill();
+        }
+        c.restore();
+      };
+      // Graceful arching-and-drooping Melaleuca shoot clothed in dense tiny narrow elongated leaves
+      const archShoot=(x0,y0,ang0,len,grav,nLeaves,col,k)=>{
+        const bend=(pr()-.5)*.38;
+        const at=t=>{
+          const a=ang0+bend*t;
+          return [x0+Math.cos(a)*len*t,y0+Math.sin(a)*len*t+grav*len*t*t];
+        };
+        if(!normals){
+          c.strokeStyle=css([74,66,52],k*.78);c.lineWidth=1.5;
+          c.beginPath();c.moveTo(...at(0));c.quadraticCurveTo(...at(.5),...at(1));c.stroke();
+        }
+        for(let j=0;j<nLeaves;j++){
+          const t=.08+.92*(j+.35*pr())/nLeaves,q=at(t),q2=at(Math.min(1,t+.05));
+          const tang=Math.atan2(q2[1]-q[1],q2[0]-q[0]);
+          const side=j%2?1:-1;
+          const la=tang+side*(.26+.54*pr());
+          const ll=16+pr()*10,lw=3.2+pr()*1.6;
+          fineLeaf(q[0],q[1],la,ll,lw,vary(col,8),k*(.76+.34*t)*(.88+.24*pr()));
+        }
+      };
+      const cell=(cx,cy,fn)=>{
+        c.save();c.beginPath();c.rect(cx*PB_S+4,cy*PB_S+4,PB_S-8,PB_S-8);c.clip();
+        c.translate(cx*PB_S,cy*PB_S);fn();c.restore();
+      };
+      // Cells 0..2: dense billowing fountain-weeping clumps of fine elongated dark-olive leaves (with lacy feathered edges!)
+      for(let ci=0;ci<3;ci++)cell(ci%2,(ci/2)|0,()=>{
+        const ox=PB_S*(.50+(ci===1?.03:ci===2?-.03:0)),oy=PB_S*.44;
+        // Soft inner tuft of fine dark-olive leaves so clumps read as rich dense masses rather than see-through cobwebs
+        for(let i=0;i<140;i++){
+          const a=pr()*TAU,d=Math.pow(pr(),.62)*PB_S*.26;
+          fineLeaf(ox+Math.cos(a)*d,oy+Math.sin(a)*d*1.04,a+(pr()-.5)*1.2,16+pr()*9,3.4+pr()*1.5,vary([40,45,27],6),.74+.28*(i/140));
+        }
+        // 40 radial arching-and-drooping fine twigs in 3 muted olive tonal passes
+        for(let pass=0;pass<3;pass++){
+          const nTw=pass===0?15:pass===1?15:10;
+          const col=pass===0?[44,49,30]:pass===1?[66,72,44]:[92,96,60];
+          const kBase=pass===0?.78:pass===1?.94:1.06;
+          for(let s=0;s<nTw;s++){
+            const a=s*TAU/nTw+pass*.9+ci*1.1+(pr()-.5)*.40;
+            const r0=PB_S*(.02+.08*pr());
+            const sx=ox+Math.cos(a)*r0,sy=oy+Math.sin(a)*r0;
+            const len=PB_S*(.26+.18*pr())*(pass===0?.92:1.0);
+            const grav=.26+.20*pr();
+            archShoot(sx,sy,a,len,grav,22+((pr()*8)|0),col,kBase*(.86+.26*pr()));
+          }
+        }
+      });
+      // Cell 3: full feathery weeping curtain cluster cascading downward from branch forks & clump undersides
+      cell(1,1,()=>{
+        for(let i=0;i<90;i++){
+          const a=pr()*TAU,d=Math.pow(pr(),.65)*PB_S*.22;
+          fineLeaf(PB_S*.5+Math.cos(a)*d*1.1,PB_S*.36+Math.sin(a)*d*.95,Math.PI*.5+(pr()-.5)*1.4,16+pr()*9,3.3+pr()*1.5,vary([40,45,27],6),.74+.26*(i/90));
+        }
+        for(let pass=0;pass<3;pass++){
+          const nTw=pass===0?12:pass===1?13:8;
+          const col=pass===0?[44,49,30]:pass===1?[68,74,45]:[95,99,62];
+          const kBase=pass===0?.78:pass===1?.94:1.06;
+          for(let s=0;s<nTw;s++){
+            const u=(s+.5)/nTw-.5;
+            const sx=PB_S*(.50+u*.58)+(pr()-.5)*26;
+            const sy=PB_S*(.12+.16*pr())+Math.abs(u)*38;
+            const ang=Math.PI*.5+u*1.15+(pr()-.5)*.28;
+            const len=PB_S*(.40+.28*pr())*(1-.20*Math.abs(u));
+            archShoot(sx,sy,ang,len,.28+.18*pr(),24+((pr()*8)|0),col,kBase*(.86+.26*pr()));
+          }
+        }
+      });
+    };
+    const pbMap=painted("sm-pb-leaves-col-v3",PB_SZ,PB_SZ,drawPb(false),{repeat:false});
+    const pbNorm=painted("sm-pb-leaves-nrm-v3",PB_SZ,PB_SZ,drawPb(true),{srgb:false,repeat:false});
+    const pbMat=once("sm-pb-leaves-mat-v4",()=>{
+      const mat=foliage(new T.MeshStandardMaterial({
+        map:pbMap,normalMap:pbNorm,normalScale:new T.Vector2(.55,.55),
+        alphaTest:.42,side:T.DoubleSide,roughness:.80,metalness:0,vertexColors:true
+      }),PB_SZ,PB_SZ,.34);
+      const before=mat.onBeforeCompile,key=mat.customProgramCacheKey();
+      mat.name="science_museum_paperbark_leaves";
+      mat.customProgramCacheKey=()=>key+"-sm-pb-v4";
+      mat.onBeforeCompile=s=>{
+        before(s);
+        s.fragmentShader=s.fragmentShader
+          .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb/=clamp(diffuseColor.a,.22,1.);")
+          .replace("#include <lights_physical_fragment>","#include <lights_physical_fragment>\nmaterial.specularColor*=.10;material.specularF90*=.10;");
+      };
+      mat.userData.leafCards={width:PB_SZ,height:PB_SZ,cells:[
+        {name:"pb-spray-a",x:0,y:0,w:PB_S,h:PB_S,metres:1.20},
+        {name:"pb-spray-b",x:PB_S,y:0,w:PB_S,h:PB_S,metres:1.20},
+        {name:"pb-spray-c",x:0,y:PB_S,w:PB_S,h:PB_S,metres:1.20},
+        {name:"pb-weeping",x:PB_S,y:PB_S,w:PB_S,h:PB_S,metres:1.20},
+      ]};
+      return mat;
+    });
+    const pbDepth=once("sm-pb-leaves-depth-v3",()=>new T.MeshDepthMaterial({
+      map:pbMap,alphaTest:.42,depthPacking:T.RGBADepthPacking,side:T.DoubleSide
+    }));
+    const pbLeaves=builder();
+    const pbCard=(centre,face,up,w,h,cellIdx,normal,tint,tr)=>{
+      const right=V(0,0,0).crossVectors(up,face).normalize();
+      if(right.lengthSq()<.001)return;
+      const cx=cellIdx%2,cy=(cellIdx/2)|0;
+      const u0=cx*.5,u1=u0+.5,v0=1-(cy+1)*.5,v1=1-cy*.5;
+      const flip=tr()<.5,ids=[];
+      for(const [x,y] of [[0,0],[1,0],[1,1],[0,1]]){
+        const p=centre.clone().addScaledVector(right,(x-.5)*w).addScaledVector(up,(y-.5)*h);
+        ids.push(pbLeaves.vert(p.x,p.y,p.z,tint,mix(u0,u1,flip?1-x:x),mix(v0,v1,y),[normal.x,normal.y,normal.z]));
+        pbLeaves.attr("card",[face.x,face.y,face.z]);
+      }
+      pbLeaves.tri(ids[0],ids[1],ids[2]);pbLeaves.tri(ids[0],ids[2],ids[3]);
+    };
+    // Build one cohesive, densely packed dark-olive weeping foliage clump (ZERO stray floating outer cards!)
+    const addWeepingClump=(cx,cy,cz,rx,ry,rz,nCards,bronze,tr,crownRef)=>{
+      for(let i=0;i<nCards;i++){
+        const isWeep=i>=nCards*.70;
+        const a=i*2.399963+tr()*.55;
+        const yy=isWeep?(-.28-.66*tr()):(1-2*(i+.5)/(nCards*.70));
+        const q=Math.sqrt(Math.max(.04,1-yy*yy));
+        // Tight cohesive packing (radK <= 0.78) so every clump reads as a dense organic mass with ZERO detached strays!
+        const radK=isWeep?(.18+.52*tr()):(.14+.64*Math.sqrt(tr()));
+        const dx=Math.cos(a)*q,dz=Math.sin(a)*q;
+        const px=cx+dx*rx*radK,py=cy+yy*ry*(isWeep?1.04:radK),pz=cz+dz*rz*radK;
+        let up,face;
+        if(isWeep){
+          up=V(dx*.22+(tr()-.5)*.24,1.0,dz*.22+(tr()-.5)*.24).normalize();
+          const fa=a+(i%2?0:pi*.46)+(tr()-.5)*.55;
+          face=V(Math.cos(fa),(tr()-.5)*.45,Math.sin(fa));
+          face.addScaledVector(up,-face.dot(up)).normalize();
+        }else{
+          face=V(dx*.85+(tr()-.5)*.85,yy*.75+.35+(tr()-.5)*.65,dz*.85+(tr()-.5)*.85).normalize();
+          up=V((tr()-.5)*.80,1.0,(tr()-.5)*.80);
+          up.addScaledVector(face,-up.dot(face));
+          if(up.lengthSq()<.01)up.set(1,0,0);else up.normalize();
+        }
+        const out=V(px-crownRef.x,(py-crownRef.y)*.55,pz-crownRef.z);
+        if(out.lengthSq()<.01)out.set(dx,.5,dz);else out.normalize();
+        const nrm=out.clone().multiplyScalar(.66).add(V(dx*.28,yy*.35+.52,dz*.28)).normalize();
+        // Rich dark muted olive-green (25.jpg #2f3522..#5a623c): soft dusty olive shadows -> sunlit olive-grey outer tops
+        const sunlit=clamp(radK*.60+(yy*.5+.5)*.52,0,1);
+        const lit=(.48+.74*sunlit)*(.86+.28*tr());
+        const warmTip=bronze&&sunlit>.45&&yy>-.15;
+        const tint=warmTip?[1.16*lit,.95*lit,.68*lit]:[.78*lit,.76*lit,.68*lit];
+        const w=(isWeep?.62:.66)+tr()*.22;
+        const h=w*(isWeep?1.08:1.00);
+        const cellIdx=isWeep?3:((i+(tr()*3|0))%3);
+        pbCard(V(px,py,pz),face,up,w,h,cellIdx,nrm,tint,tr);
+      }
+    };
+
     const paperbarks=[
       [48.0,22.8,18.6,7.6,11],[48.2,29.6,19.4,7.8,22],[52.4,22.4,19.0,7.6,33],[52.6,29.0,18.4,7.4,44],
       [58.6,21.8,18.2,7.6,55],[61.2,27.0,19.2,8.0,66],[61.6,33.8,20.0,8.4,77],[61.6,40.6,19.6,8.2,88],
       [61.0,47.2,18.8,7.8,99],[49.6,49.4,18.0,7.4,110],[55.2,49.4,19.0,8.0,121],[59.8,49.2,18.6,7.6,132],
     ];
-    // Sculpted sinuous gnarled uneven-thickness peeling paperbark trunk (y = 0..13.2 m) + 5 crooked peeling V-forks
-    const buildFlakyTrunk=(tx,tz,h,sd)=>{
+    // Sculpted sinuous gnarled uneven-thickness peeling paperbark trunk (y = 0..13.6 m) + 5 crooked peeling V-forks
+    const buildPaperbark=(tx,tz,h,sp,sd)=>{
       const tr=hk.rng(sd*7919+17);
-      const crownBase=12.2; // grove starts high up inside the leafy crown -> ZERO smooth grey trunk visible below!
+      const crownBase=12.2;
       const topTrunkY=13.6;
       const segY=30,segA=12;
       const ph1=tr()*TAU,ph2=tr()*TAU,leanX=(tr()-.5)*.72,leanZ=(tr()-.5)*.72;
       const topX=tx+leanX,topZ=tz+leanZ;
+      const crownRef=V(topX,10.8,topZ);
       const pos=[],idx=[];
       const centerAt=y=>{
         const u=Math.min(1,Math.max(0,y/crownBase));
@@ -447,7 +618,6 @@ window.scienceMuseumPlanting=L=>{
       for(let iy=0;iy<=segY;iy++){
         const t=iy/segY,y=-.16+t*(topTrunkY+.16);
         const [cx,cz]=centerAt(y);
-        // Pronounced flared root buttresses at base + lumpy knobby thickness swellings & pinched waists (粗細不一!)
         const rootFlare=Math.pow(Math.max(0,1-y/2.1),2.3)*.22;
         const burl=.060*Math.sin(y*1.90+ph1)+.044*Math.cos(y*3.20+ph2);
         const rBase=.32*(1-.46*(y/topTrunkY))+rootFlare+burl;
@@ -470,19 +640,22 @@ window.scienceMuseumPlanting=L=>{
       const mesh=new T.Mesh(geo,m.paperbarkMat);
       mesh.castShadow=mesh.receiveShadow=true;
       trees.add(mesh);
-      // 5 organic crooked pale peeling V-fork sub-trunks splitting from y = 4.0..8.0 m up into the airy canopy (25.jpg!)
-      const bronze=sd%4===1;
+      // Warm bronzy-olive outer sunlit tips on SW-side paperbarks (matching 25.jpg right side!)
+      const bronze=sd===66||sd===77;
+      // 5 organic crooked pale peeling V-fork sub-trunks splitting from y = 4.0..8.0 m up into the dense billowing canopy
       for(let b=0;b<5;b++){
         const splitY=4.0+b*.88+tr()*.40;
         const [bx,bz]=centerAt(splitY);
         const ba=b*TAU/5+ph1*.7+(tr()-.5)*.45;
         const reach=1.65+tr()*1.55,limbTopY=splitY+5.8+tr()*2.8;
         const lSegY=12,lSegA=8,lPos=[],lIdx=[];
+        const limbAt=t=>[
+          bx+Math.cos(ba)*reach*Math.pow(t,.76)+Math.sin(t*5.8+b)*.18,
+          splitY+t*(limbTopY-splitY),
+          bz+Math.sin(ba)*reach*Math.pow(t,.76)+Math.cos(t*4.8+b)*.18
+        ];
         for(let iy=0;iy<=lSegY;iy++){
-          const t=iy/lSegY;
-          const lx=bx+Math.cos(ba)*reach*Math.pow(t,.76)+Math.sin(t*5.8+b)*.18;
-          const lz=bz+Math.sin(ba)*reach*Math.pow(t,.76)+Math.cos(t*4.8+b)*.18;
-          const ly=splitY+t*(limbTopY-splitY);
+          const t=iy/lSegY,[lx,ly,lz]=limbAt(t);
           const rad=Math.max(.045,.18*(1-.66*t)+.026*Math.sin(t*14.+b));
           for(let ia=0;ia<=lSegA;ia++){
             const a=(ia/lSegA)*TAU;
@@ -501,18 +674,34 @@ window.scienceMuseumPlanting=L=>{
         const lMesh=new T.Mesh(lGeo,m.paperbarkMat);
         lMesh.castShadow=lMesh.receiveShadow=true;
         trees.add(lMesh);
-        // Delicate airy weeping fine Melaleuca lance & olive foliage clustering naturally along mid-upper crooked limbs (25.jpg!)
-        for(let lf=0;lf<(atlas?36:56);lf++){
-          const u=.24+.76*tr();
-          const spreadR=1.3+1.4*u;
-          const lx=bx+Math.cos(ba)*reach*Math.pow(u,.76)+(tr()-.5)*spreadR*2.0;
-          const lz=bz+Math.sin(ba)*reach*Math.pow(u,.76)+(tr()-.5)*spreadR*2.0;
-          const ly=splitY+u*(limbTopY-splitY)+(tr()-.42)*1.4;
-          const sz=.50+tr()*.30,lit=.76+.40*tr();
-          const f=V(tr()-.5,.32,tr()-.5).normalize(),up=V(tr()-.5,-1,tr()-.5).normalize();
-          const col=bronze?[1.46*lit,1.14*lit,.58*lit]:[1.04*lit,1.12*lit,.68*lit];
-          k.card(V(lx,ly,lz),f,up,sz,sz*1.16,lf%3===0?"olive":"lance",V(0,.82,.2).normalize(),col,r);
+        // Dense dark-olive weeping clumps enveloping every limb from the fork upward, cascading down & shrouding ~80% of branches!
+        for(const u of [.10,.28,.48,.70,.92]){
+          const [lx,ly,lz]=limbAt(u);
+          const outPush=.18+.36*u;
+          const crx=1.42+.68*u+tr()*.25,cry=1.18+.48*u+tr()*.22;
+          const hangDrop=.48+.42*(1-u);
+          addWeepingClump(
+            lx+Math.cos(ba)*outPush+(tr()-.5)*.32,
+            ly-hangDrop,
+            lz+Math.sin(ba)*outPush+(tr()-.5)*.32,
+            crx,cry,crx,atlas?15:32,bronze,tr,crownRef
+          );
         }
+      }
+      // Dense weeping clumps clothing the mid-upper central trunk & fork core (y = 5.0..13.2 m -> hides inner branches!)
+      for(const ty of [5.2,6.8,8.4,10.0,11.6,13.2]){
+        const [cx,cz]=centerAt(ty);
+        const rad=1.75+.40*tr();
+        addWeepingClump(cx+(tr()-.5)*.38,ty-.32,cz+(tr()-.5)*.38,rad,1.42+.30*tr(),rad,atlas?14:30,bronze,tr,crownRef);
+      }
+      // Full stately wide billowing multi-lobed upper Melaleuca crown (y = 12.6..h m)
+      const nCrown=10;
+      for(let ci=0;ci<nCrown;ci++){
+        const ct=ci/(nCrown-1),ang=ci*2.399963+ph2;
+        const rDist=sp*(.18+.22*(1-.40*ct))*(.75+.45*tr());
+        const cy=12.6+ct*(h-13.2);
+        const rx=sp*(.28+.12*(1-.30*ct)),ry=1.60+.45*tr();
+        addWeepingClump(topX+Math.cos(ang)*rDist,cy,topZ+Math.sin(ang)*rDist,rx,ry,rx,atlas?14:28,bronze,tr,crownRef);
       }
       // 10 thin ragged papery peeling bark shreds lifting organically off the lower/mid trunk (25.jpg!)
       for(let p=0;p<10;p++){
@@ -521,15 +710,13 @@ window.scienceMuseumPlanting=L=>{
         const rad=.32*(1-.46*(py/topTrunkY))+.04;
         box(trees,m.paperbarkMat,cx+Math.cos(pa)*rad,py,cz+Math.sin(pa)*rad,.024,ph,.085,[.14*(tr()-.5),pa,.14*(tr()-.5)]);
       }
-      return [topX,topZ,crownBase];
     };
-    paperbarks.forEach(([tx,tz,h,sp,sd],i)=>{
-      const [topX,topZ,crownBase]=buildFlakyTrunk(tx,tz,h,sd);
-      // High upper canopy (y = 12.2..20 m) via HK_PROPS.grove("paperbark") — completely above mid-trunk view!
-      const tint=i%4===1?[1.48,1.16,.74]:[1.24,1.20,.90];
-      g.tree(topX,crownBase,topZ,h-crownBase,{kind:"paperbark",spread:sp,lean:0,thin:.38,tint,seed:sd});
-    });
-    g.plant("science-museum-pb");
+    paperbarks.forEach(([tx,tz,h,sp,sd])=>buildPaperbark(tx,tz,h,sp,sd));
+    const pbMesh=new T.Mesh(pbLeaves.geometry(),pbMat);
+    pbMesh.name="science_museum_paperbark_leaves";
+    pbMesh.castShadow=pbMesh.receiveShadow=true;
+    pbMesh.customDepthMaterial=pbDepth;
+    trees.add(pbMesh);
   }
 
   // ---- 2G. GRANVILLE ROAD NE & SW URBAN AVENUE STREET TREES (10.jpg, 13.jpg!) ----

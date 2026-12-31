@@ -149,7 +149,16 @@ export async function piecesNear(middle,heading,reach,note){
   const names=new Set([[0,0],[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,y])=>sheet([middle[0]+x*reach,middle[1]+y*reach]))),out=[];
   for(const name of names){
     const folder=path.join(dir,name),keep=async(as,make)=>{const f=path.join(folder,path.basename(as));try{return await readFile(f);}catch{const b=await make();await mkdir(folder,{recursive:true});await writeFile(f,b);return b;}};
-    const url=link.replace(/3d-zip\/[A-Z0-9]+\/[0-9A-Z-]+\.zip/,`3d-zip/GLTF/${name}.zip`),ask=async(headers,method="GET")=>{const go=()=>fetch(url,{method,headers:{"user-agent":"build-hong-kong-tools",...headers},signal:AbortSignal.timeout(60000)}),r=await go().catch(()=>new Promise(d=>setTimeout(d,3000)).then(go)).catch(e=>{throw new Error(`Sheet ${name}: no connection to the server (${e.cause?.code??e.message}).`);});if(!r.ok)throw new Error(`Sheet ${name}: the server answered ${r.status}.`);return r;};
+    const url=link.replace(/3d-zip\/[A-Z0-9]+\/[0-9A-Z-]+\.zip/,`3d-zip/GLTF/${name}.zip`),ask=async(headers,method="GET")=>{
+      // The server is often busy for some seconds (502 to 504) or drops the line; then it is asked again, a little later each time.
+      let r,lost;for(const wait of [0,3,8,20]){
+        if(wait)await new Promise(d=>setTimeout(d,wait*1000));
+        [r,lost]=await fetch(url,{method,headers:{"user-agent":"build-hong-kong-tools",...headers},signal:AbortSignal.timeout(60000)}).then(r=>[r],e=>[null,e]);
+        if(r&&![502,503,504].includes(r.status))break;
+      }
+      if(!r)throw new Error(`Sheet ${name}: no connection to the server (${lost.cause?.code??lost.message}).`);
+      if(!r.ok)throw new Error(`Sheet ${name}: the server answered ${r.status}.`);
+      return r;};
     let zip;const open=async()=>zip??=await openZip(+(await ask({},"HEAD")).headers.get("content-length"),async(a,b)=>{const r=await ask({range:`bytes=${a}-${b}`});if(r.status!==206)throw new Error(`Sheet ${name}: the server sent the whole file instead of a part, so it was refused.`);const d=Buffer.from(await r.arrayBuffer());note.bytes+=d.length;return d;});
     const list=JSON.parse(await keep("list.json",async()=>Buffer.from(JSON.stringify((await open()).names.filter(n=>/\.(gltf|bin)$/.test(n))))));
     const near=list.filter(g=>{const at=/^BUILDING/.test(g)&&g.endsWith(".gltf")&&path.basename(g).match(/^[A-Z]+(\d{5})(\d{5})/);return at&&Math.hypot(800000+ +at[1]-middle[0],800000+ +at[2]-middle[1])<=reach;});

@@ -224,8 +224,7 @@ make({front,street,odd,even,rand,pipe}){
     const W=front(39.55,-5.15,39.55,-6.35);fence(W,0,1.2);const N2=front(39.4,-5.12,32.5,-5.12);fence(N2,0,6.8);
   }
   // Signals: a grey post, a black head with hoods, red lit; the round plates beside them (2023-10, 2025-08).
-  const heads=(s,d,turn,{v=2.35,man=false}={})=>{const c=Math.cos(turn),n=Math.sin(turn),F=front(s+.5*n,d-.5*c,s-.5*n,d+.5*c),black={colour:"17191a",kind:"paint",skip:"",dirt:.2};
-    F.box(.34,.66,v,v+(man?.62:.95),.06,.24,black);(man?["ff3a24","1c2622"]:["ff3a24","2b2418","18241f"]).forEach((k,i)=>{const y=v+(man?.46:.79)-i*.3;F.pipe([[.5,y,.24],[.5,y,.255]],.095,{colour:k,sides:14,cap:true,kind:i?"paint":"lamp"});F.box(.39,.61,y+.09,y+.115,.24,.42,black);});};
+  const heads=street.signal;
   const noEntry=(x,w,h)=>{x.fillStyle="#c3241f";x.beginPath();x.arc(w/2,h/2,w*.48,0,7);x.fill();x.strokeStyle="#eeeae2";x.lineWidth=w*.03;x.stroke();x.fillStyle="#eeeae2";x.fillRect(w*.16,h*.42,w*.68,h*.16);};
   for(const [s,k] of [[52.5,.7],[65.6,.75]]){street.post("odd",s,k,3.5,"6a7072");heads(s,odd(s,k),Math.PI);heads(s,odd(s,k),-Math.PI/2,{v:2.3,man:true});}
   street.plate("odd",53.6,.8,-Math.PI/2,{v:2.1,w:.62,h:.62,round:true,draw:noEntry});street.plate("odd",66.9,.75,-Math.PI/2,{v:2.1,w:.62,h:.62,round:true,draw:noEntry});

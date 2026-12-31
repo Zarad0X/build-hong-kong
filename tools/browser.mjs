@@ -62,7 +62,9 @@ async function tileCache(){
     const dir=path.join(tmpdir(),`bhk-tiles-${slot}`),lock=path.join(dir,"in-use");
     await mkdir(dir,{recursive:true});
     for(let attempt=0;attempt<2;attempt++){
-      try{await writeFile(lock,String(process.pid),{flag:"wx"});return {dir,release:()=>rm(lock,{force:true})};}
+      try{await writeFile(lock,String(process.pid),{flag:"wx"});
+        // Compiled scripts are kept by address, and the port is a new one each time: they are never used again, only pile up.
+        await rm(path.join(dir,"Default","Code Cache"),{recursive:true,force:true});return {dir,release:()=>rm(lock,{force:true})};}
       catch{
         // Left behind by a run that was killed: take it over.
         const owner=Number(await readFile(lock,"utf8").catch(()=>""));
@@ -82,6 +84,12 @@ function exitOnSignals(){
   watching=true;
   for(const [signal,number] of [["SIGHUP",1],["SIGINT",2],["SIGALRM",14],["SIGTERM",15]])
     try{process.once(signal,()=>process.exit(128+number));}catch{}
+}
+
+// A working folder that is gone when the run is, also when somebody stops it half way.
+export async function workFolder(name){
+  exitOnSignals();const dir=await mkdtemp(path.join(tmpdir(),`bhk-${name}-`));
+  process.once("exit",()=>{try{rmSync(dir,{recursive:true,force:true});}catch{}});return dir;
 }
 
 // Opens one page. `errors` collects uncaught exceptions and console errors from it.

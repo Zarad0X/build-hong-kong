@@ -85,8 +85,8 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
   // then tilts each leaf on top of that. A card seen edge-on fades out (its real plane is in
   // the `card` attribute). Alpha is sharpened by its screen derivative and lifted in the
   // smaller mipmaps, so the crown does not thin out as it recedes. w, h: the leaf picture's pixels.
-  function foliage(material,w,h){
-    material.customProgramCacheKey=()=>`hk-prop-foliage-v4-${w}x${h}`;
+  function foliage(material,w,h,through=0){
+    material.customProgramCacheKey=()=>`hk-prop-foliage-v4-${w}x${h}-${through}`;
     material.onBeforeCompile=s=>{
       s.vertexShader="attribute vec3 card;varying float hkFacing;\n"+s.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
         vec3 hkCard=normalize(normalMatrix*card);
@@ -103,6 +103,11 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
           }
           diffuseColor.a*=smoothstep(.1,.38,hkFacing);
           #include <alphatest_fragment>`);
+      // A leaf lets light through: a share of the sky behind it comes out on this side, yellower.
+      if(through) s.fragmentShader=s.fragmentShader.replace("#include <lights_fragment_begin>",`#include <lights_fragment_begin>
+          #if NUM_HEMI_LIGHTS>0
+            irradiance+=getHemisphereLightIrradiance(hemisphereLights[0],-normal)*vec3(1.12,1.1,.7)*${through.toFixed(2)};
+          #endif`);
     };
     return material;
   }
@@ -192,7 +197,64 @@ window.HK_PROPS.lib=window.HK_PROPS.lib||(()=>{
     return Math.round(n);
   }
 
-  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles};
+  // ---- For parts drawn from figures read off a photograph (shopfront, railing, lettering).
+  // What a part accepts. An unknown option, a missing figure or one outside its limits stops with a sentence that says what to give.
+  function accepting(part,defaults){
+    const wrong=text=>{throw new Error(`HK_PROPS.${part}: ${text}`);},show=v=>JSON.stringify(v)??String(v);
+    return {wrong,
+      all(given={}){for(const k of Object.keys(given))if(!(k in defaults))wrong(`no option "${k}". There are: ${Object.keys(defaults).join(", ")}.`);return {...defaults,...given};},
+      number(name,v,lo,hi,unit=" metres"){if(!(Number.isFinite(v)&&v>=lo-1e-9&&v<=hi+1e-9))wrong(`${name} is ${lo} to ${+hi.toFixed(3)}${unit}, not ${show(v)}.`);return v;},
+      whole(name,v,lo,hi){if(!(Number.isInteger(v)&&v>=lo&&v<=hi))wrong(`${name} is a whole number from ${lo} to ${hi}, not ${show(v)}.`);return v;},
+      one(name,v,list){if(!list.includes(v))wrong(`${name} is ${list.map(show).join(" or ")}, not ${show(v)}.`);return v;},
+      colour(name,v){if(!/^#[0-9a-f]{6}$/i.test(v))wrong(`${name} is a colour such as "#17181a", not ${show(v)}.`);return v;},
+      point(name,v){if(!(Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)))wrong(`${name} is a point [x, y, z] in metres, not ${show(v)}.`);return v;},
+    };
+  }
+  // Faces of many pieces in one draw. A face is three or four corners in order round it, the side it looks to (one direction, or one
+  // for each corner), a linear colour (or one for each corner), uv, and four numbers for the shader. It turns itself to look that way.
+  function pile(){
+    const p=[],n=[],c=[],u=[],k=[],ix=[];let co=1,si=0,o=[0,0,0];
+    const turned=v=>[v[0]*co+v[2]*si,v[1],v[2]*co-v[0]*si];
+    return {
+      get size(){return ix.length/3;},
+      place(at=[0,0,0],turn=0){co=Math.cos(turn);si=Math.sin(turn);o=at;},
+      face(q,want,colour,uv,ink=[0,0,0,0]){
+        const first=p.length/3,own=Array.isArray(want[0]),many=Array.isArray(colour[0]),N=own?want:q.map(()=>want),d=q.length===4?3:2;
+        const a=q[2].map((v,i)=>v-q[0][i]),e=q[d].map((v,i)=>v-q[1][i]),f=[a[1]*e[2]-a[2]*e[1],a[2]*e[0]-a[0]*e[2],a[0]*e[1]-a[1]*e[0]];
+        const s=N.reduce((t,v)=>t+f[0]*v[0]+f[1]*v[1]+f[2]*v[2],0);
+        q.forEach((v,i)=>{const w=turned(v);p.push(w[0]+o[0],w[1]+o[1],w[2]+o[2]);n.push(...turned(N[i]));c.push(...(many?colour[i]:colour));u.push(...(uv?.[i]??[0,0]));k.push(...ink);});
+        const order=q.length===4?[0,1,2,0,2,3]:[0,1,2];for(let i=0;i<order.length;i+=3)ix.push(first+order[i],first+order[s>0?i+1:i+2],first+order[s>0?i+2:i+1]);
+      },
+      geometry({normals=true,plain=false,colours=!plain}={}){
+        const g=new T.BufferGeometry(),put=(name,list,size)=>g.setAttribute(name,new T.Float32BufferAttribute(list,size));
+        put("position",p,3);if(normals)put("normal",n,3);if(colours)put("color",c,3);put("uv",u,2);if(!plain)put("ink",k,4);g.setIndex(ix);return g;
+      },
+    };
+  }
+  // One pile for each of a part's own materials, by name, and one for each material that a caller hands in.
+  function piles(made){
+    const all=new Map(Object.keys(made).map(k=>[k,pile()])),own=[];let spot=[];
+    const of=f=>{const k=f?.isMaterial?f:String(f);if(!all.has(k)){const b=pile();b.place(...spot);all.set(k,b);own.push(k);}return all.get(k);};
+    return {of,place(...where){spot=where;for(const b of all.values())b.place(...where);},
+      meshes:name=>[...all].filter(([,b])=>b.size).map(([k,b])=>{const theirs=own.includes(k),m=new T.Mesh(theirs?b.geometry({plain:true,colours:k.vertexColors}):b.geometry(),theirs?k:made[k]);m.name=name+"_"+(theirs?"own":k);m.castShadow=m.receiveShadow=true;return m;})};
+  }
+  // The four numbers of a face of pile() travel to the shader as vInk; a draw that carries them is left alone by map batching.
+  function inked(m){
+    m.defines={...m.defines,USE_UV:""};const own=m.onBeforeCompile;
+    m.onBeforeCompile=(x,r)=>{own.call(m,x,r);x.vertexShader="attribute vec4 ink;varying vec4 vInk;\n"+x.vertexShader.replace("#include <project_vertex>","vInk=ink;\n#include <project_vertex>");x.fragmentShader="varying vec4 vInk;\n"+x.fragmentShader;};
+    m.userData.mergeable=false;return m;
+  }
+  // Clear sheets of glass for faces of pile(), ink = two numbers of its own, width, height: the street in them, each a hair out of true.
+  const sheets=new WeakMap();
+  function sheet(hk){
+    if(!sheets.has(hk)){const s=window.HK_PROPS.street({hk}),m=new T.MeshStandardMaterial({color:0x8fa39d,transparent:true,opacity:.1,roughness:.1,depthWrite:false});
+      hk.shader(m,"hk-sheet-glass-v1",`{
+    vec3 n=normalize(hsAxis(inverseTransformDirection(normal,viewMatrix))+(vec3(hsHash(vInk.xy),hsHash(vInk.yx+3.),hsHash(vInk.xy+7.))-.5)*.012),ray=hsRay();float a=.07+.85*pow(1.-min(1.,abs(dot(n,ray))),4.5);
+    float edge=min(min(vUv.x,1.-vUv.x)*vInk.z,min(vUv.y,1.-vUv.y)*vInk.w);a+=.12*(1.-smoothstep(.0,.012,edge));
+    outgoingLight=hsStreet(hkPos,reflect(ray,n))*hkStrength;diffuseColor.a=min(.92,a);}`,s.uniforms(),s.STREET);sheets.set(hk,inked(m));}
+    return sheets.get(hk);
+  }
+  return {T,TAU,clamp,mix,hash,rng,lattice,noise3,once,painted,dataTexture,gridNoise,foliage,rgb,scale3,contact,builder,tube,bezier,triangles,accepting,pile,piles,inked,sheet};
 })();
 window.HK_PROPS.triangles=window.HK_PROPS.lib.triangles;
 window.HK_PROPS.rng=window.HK_PROPS.lib.rng;

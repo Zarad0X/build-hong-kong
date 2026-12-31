@@ -2,7 +2,7 @@
 // The three upper outlines follow the mapped 13, 15 and 17-storey parts.
 window.buildRegent=function(detail){
   const {T,root,pi,v,body,frame,base:b,far,studio,hk,m,rand,put,line,quad,slab,edges,rail,tree,shrub,sweep,ellipse,car,material,finish}=kowloonParts(detail,"regent");
-  const droplet=new T.IcosahedronGeometry(1,0),palm=material("#738c42");
+  const droplet=new T.IcosahedronGeometry(1,0);
   const enamel=material("#e4e1db",.47),coal=material("#3c3638",.42),bronze=material("#70543b",.43),
     granite=material("#80756c"),mirror=material("#27232d",.23),amber=material("#7e5941",.28),
     glazed=material("#709f9a",.24,{transparent:true,opacity:.54,depthWrite:false}),cream=material("#e8dfce"),
@@ -226,12 +226,13 @@ window.buildRegent=function(detail){
     }
     entry.cyl(sun,r*Math.sin(a),.61,hz+r*Math.cos(a),.097,.069);
   }
-  // Palm-fringed bridge, tapering down to Salisbury Road.
-  const start=-56,end=-126,at=(z)=>5.19*(z-end)/(start-end),cx=-37.7;
-  const pavement=[v(cx-10,.02,end),v(cx+10,.02,end),v(cx+10,5.25,start),v(cx-10,5.25,start)];
-  quad(red,...pavement);
+  // Palm-fringed bridge down to Salisbury Road: a carriageway of about 8 m between two planted edges (width from aerial imagery).
+  const start=-56,end=-126,at=(z)=>5.19*(z-end)/(start-end),cx=-37.7,half=6.3,drive=material("#8d7a70");
+  const grove=window.HK_PROPS.grove({group:root,seed:"regent"},far?"map":undefined);
+  hk.masonry(drive,.225,.106,1);
+  quad(drive,v(cx-half,.02,end),v(cx+half,.02,end),v(cx+half,5.25,start),v(cx-half,5.25,start));
   for(let s of [-1,1]){
-    const x=cx+10*s;
+    const x=cx+half*s,line=[];
     quad(granite,v(x,.01,end),v(x,.01,start),v(x,5.23,start),v(x,.02,end));
     b.beam(cream,[x,.32,end],[x,5.52,start],.54,.48);
     b.beam(m.silver,[x,.99,end],[x,6.19,start],.061);
@@ -240,27 +241,14 @@ window.buildRegent=function(detail){
       b.cyl(m.silver,x,at(z)+.62,z,.031,.682);
     }
     for(let i=0;i<8;i++){
-      const z=-63-i*7.91,y=at(z)+.16,f=b.sub(x-s*1.51,z,0,y);
-      const H=8.36+rand()*2.27;
-      f.box(m.granite,0,.17,0,2.3,.45,7.84);
-      for(let k=-3;k<=3;k++)shrub(f,0,.75,k,1.03,.63,.81);
-      f.cyl(m.bark,0,H/2,0,.189,H);
-      if(!far)for(let k=0;k<24;k++)f.cyl(granite,0,H*.04*k,0,.203,.031);
-      for(let k=0;k<15;k++){
-        const a=k*2.4,r=2.89+rand()*1.13,up=1.18+rand()*2.33;
-        const sp=f.sub(0,0,a),pt=(u,t)=>sp.at(u,H+t*up-3.18*t*t,r*t);
-        for(let j=0;j<7;j++){
-          const t=j/7,t2=(j+1)/7;
-          const span=t=>.44*Math.sin(t*pi)+.034;
-          for(const s of [-1,1]){
-            const edge=t=>pt(s*span(t),t).add(v(0,-span(t)*.48,0));
-            quad(k%3?m.green:palm,pt(0,t),pt(0,t2),edge(t2),edge(t));
-            if(!far&&j%2)line(palm,pt(0,t),edge(t2),.026);
-          }
-        }
-      }
+      const z=-63-i*7.91,y=at(z)+.16;
+      b.sub(x-s*1.3,z,0,y).box(m.granite,0,.17,0,1.7,.45,7.84);
+      line.push([x-s*1.3,y+.4,z]);
+      grove.palm(x-s*1.3,y+.35,z,8.3+rand()*2.6,{kind:"royal",tint:[.5,.66,.5],seed:i+(s>0?8:0)});
     }
+    grove.shrubs(line,{height:.8,width:1.3,kind:"green",seed:s>0?31:32});
   }
+  grove.plant("regent_drive");
   const water=studio?window.taiOReflectiveWater(T,root,-2.48,275,162,{center:[0,41],landFade:true}):null;
   if(water)water.surface.renderOrder=99;
   root.userData.detailViews={

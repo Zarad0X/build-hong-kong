@@ -116,7 +116,7 @@ window.heritageSouth=k=>{
     flat(platform,m.pave2,rect(tx-2.2,Z(64),tx+2.2,Z(68.2)),H+.04);flat(platform,m.pave2,rect(tx-1.2,Z(68),tx+1.2,Z(70.4)),H+.045);
     // Escalator and steps from Salisbury Road up to the first ring (52.jpg).
     k.escalator(platform,[-8.8,L.street,Z(85.4)],[-15.8,y1+.2,Z(79)]);
-    grove.tree(-44.5,L.street,Z(80),14,{kind:"camphor",spread:20,seed:66});
+    grove.tree(-41,L.street,Z(79),15.5,{kind:"camphor",spread:26,tint:[.6,.68,.66],seed:66});   // dark and broad, down to the bus roofs (2020-05-09)
   }
 
   // ---------- Time ball tower (59.jpg, 61.jpg) ----------

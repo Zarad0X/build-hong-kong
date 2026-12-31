@@ -232,6 +232,8 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
 
   aged.finish = root => {
     if (!materials.size) return 0;
+    let any = false; root.traverse(o => { any ||= o.isMesh && [].concat(o.material).some(x => materials.has(x)); });
+    if (!any) { console.warn("HK_PROPS.weather: finish() found nothing weathered under this root. Build the meshes first."); return 0; }
     const { tops, overhead, undersides, walls, box } = survey(root), sides = facings(walls);
     if (!box.isEmpty()) covering(overhead, box);
     for (const m of materials) m.weatherCover = chart.cover.value;
@@ -308,7 +310,7 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     const shade = sprite(4, 64, c => { const g = c.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, "rgba(0,255,0,1)"); g.addColorStop(.18, "rgba(0,255,0,.5)"); g.addColorStop(1, "rgba(0,255,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 4, 64); });
     const page = (part, paint, filter) => {
       const t = new T.CanvasTexture(sprite(W * COLS * part, H * rowsUsed * part, c => { c.scale(part, part); c.fillStyle = "#000"; c.fillRect(0, 0, W * COLS, H * rowsUsed); paint(c); }));
-      t.generateMipmaps = false; t.minFilter = t.magFilter = filter; return t;
+      t.format = T.RGFormat; t.generateMipmaps = false; t.minFilter = t.magFilter = filter; return t;   // only red and green are read
     };
     const clip = (c, l, draw) => { c.save(); c.beginPath(); c.rect(l.ox, l.oy, W, H); c.clip(); draw(l.ox + l.u, l.oy + l.v); c.restore(); };
     // Depth in two bytes, on whole pixels: a blended edge would read as a depth of its own.

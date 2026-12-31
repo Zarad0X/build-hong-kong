@@ -314,9 +314,9 @@ export function checkMatch(match,photoFiles){
     if(!files.has(file))problems.push(`photos.${file}: no such photograph in refs/index.json.`);
     if(entry&&![true,false,null,undefined].includes(entry.relevant))problems.push(`photos.${file}.relevant: true, false or null.`);
     const hint=entry?.hint;
-    const known=["bearing","distance","from","eye","fov","pan","tilt","view","at","to","roll"];
+    const known=["bearing","distance","from","eye","fov","pan","tilt","view","at","to","roll","night"];
     if(hint&&(typeof hint!=="object"||!Object.keys(hint).length||Object.keys(hint).some(k=>!known.includes(k))))
-      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views); or at and to, plus optional fov, roll.`);
+      problems.push(`photos.${file}.hint: bearing and distance, or from [lng, lat], plus optional eye, fov, pan, tilt; or view (one of the viewer's detail views); or at and to, plus optional fov, roll, night.`);
     else if(hint&&("bearing" in hint)!==("distance" in hint))problems.push(`photos.${file}.hint: bearing and distance go together.`);
     else if(hint&&("at" in hint||"to" in hint)&&![hint.at,hint.to].every(point))problems.push(`photos.${file}.hint: at and to go together, each [x, y, z] in the model's own metres.`);
   }

@@ -29,7 +29,9 @@ window.HK_PROPS=window.HK_PROPS||{};
   // Leaf and bark colours, shared by the close and distant models so the two read the same.
   // Linear values: the mean of the leaf picture and of the bark picture as the close model
   // shows them at a distance, measured from renders of both tiers side by side.
-  const LEAF_MEAN=[.022,.031,.013],BARK=[.2,.185,.155];
+  // LEAF_TINT brings the leaf picture to the crowns of Forbes Street (2022-01) and Hong Kong Park
+  // (2026-05), seen from below in shade: median level 39 to 67 of 255, here 45. It was 10 to 21.
+  const LEAF_TINT=[1.45,1.16,1.35],LEAF_MEAN=[.0215,.0285,.0102],BARK=[.2,.185,.155];
 
   // ---- Leaves: eight clusters of sprays in a 4x2 atlas, each cell 1.2-1.7 m across on its
   // card, so a 6 cm leaf is about 20 pixels. A colour picture and a normal map are drawn with the same paths: each leaf is
@@ -83,7 +85,7 @@ window.HK_PROPS=window.HK_PROPS||{};
         for(const {twigs,leaves} of sprays){
           c.lineCap="round";
           for(const tw of twigs){
-            c.strokeStyle=asNormal?"rgb(128,128,255)":"rgb(92,78,62)";c.lineWidth=tw.w;
+            c.strokeStyle=asNormal?"rgb(128,128,255)":"rgb(78,73,53)";c.lineWidth=tw.w; // brown once LEAF_TINT is on it
             c.beginPath();c.moveTo(tw.sx,tw.sy);c.quadraticCurveTo(tw.qx,tw.qy,tw.tx,tw.ty);c.stroke();
           }
           for(const l of leaves){
@@ -109,7 +111,7 @@ window.HK_PROPS=window.HK_PROPS||{};
         }
         // Alpha: the normal map is opaque; the colour picture keeps its transparent background.
       };
-      const map=painted("banyan-leaves-colour-v3",W,H,paint(false),{repeat:false});
+      const map=painted("banyan-leaves-colour-v4",W,H,paint(false),{repeat:false});
       const normalMap=painted("banyan-leaves-normal-v3",W,H,paint(true),{srgb:false,repeat:false});
       for(const t of [map,normalMap]){t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;}
       return {map,normalMap};
@@ -247,7 +249,7 @@ window.HK_PROPS=window.HK_PROPS||{};
     });
   }
   function treeMaterials(far){
-    return once("banyan-materials-v3-"+(far?"far":"close"),()=>{
+    return once("banyan-materials-v7-"+(far?"far":"close"),()=>{
       if(far) return {
         bark:new T.MeshStandardMaterial({color:new T.Color(...BARK),roughness:.9,vertexColors:true}),
         crown:new T.MeshStandardMaterial({color:new T.Color(...LEAF_MEAN).multiplyScalar(1.55),roughness:.85,vertexColors:true}),
@@ -255,8 +257,8 @@ window.HK_PROPS=window.HK_PROPS||{};
       const atlas=leafAtlas();
       return {
         bark:barkMaterial(),
-        leaves:foliage(new T.MeshStandardMaterial({map:atlas.map,normalMap:atlas.normalMap,normalScale:new T.Vector2(.65,.65),
-          alphaTest:.5,side:T.DoubleSide,roughness:.56,metalness:0,vertexColors:true}),ATLAS.w,ATLAS.h),
+        leaves:foliage(new T.MeshStandardMaterial({color:new T.Color(...LEAF_TINT),map:atlas.map,normalMap:atlas.normalMap,normalScale:new T.Vector2(.65,.65),
+          alphaTest:.5,side:T.DoubleSide,roughness:.56,metalness:0,vertexColors:true}),ATLAS.w,ATLAS.h,.9),
         roots:new T.MeshStandardMaterial({roughness:.86,metalness:0,vertexColors:true}),
         leafDepth:new T.MeshDepthMaterial({map:atlas.map,alphaTest:.5,depthPacking:T.RGBADepthPacking,side:T.DoubleSide}),
         curtain:new T.MeshStandardMaterial({map:rootTexture(),alphaTest:.5,side:T.DoubleSide,roughness:.9,vertexColors:true}),
@@ -330,7 +332,7 @@ window.HK_PROPS=window.HK_PROPS||{};
       const top=clamp((p.y-crownBase)/(crownTop-crownBase));
       const edge=clamp(Math.hypot(p.x-crownCentre.x,p.z-crownCentre.z)/R,0,1.2);
       // Dark underneath and inside, lit on top and at the rim.
-      let k=(.42+.78*top)*(n.y<0?1+n.y*.55:1+.1*n.y)*(.72+.34*edge)*(1-.3*depth);
+      let k=(.72+.48*top)*(n.y<0?1+n.y*.2:1+.1*n.y)*(.8+.26*edge)*(1-.25*depth);
       const col=[k*cl.tint[0]*season.tint[0],k*cl.tint[1]*season.tint[1],k*cl.tint[2]*season.tint[2]];
       if(flush&&n.y>.2){const f=flush*n.y*top;col[0]=mix(col[0],1.25,f*.5);col[1]=mix(col[1],1.3,f*.45);col[2]=mix(col[2],.6,f*.5);}
       return col;

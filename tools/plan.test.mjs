@@ -5,7 +5,7 @@ import {readFile,readdir} from "node:fs/promises";
 import {ledgerProblems} from "./ledger.mjs";
 import {oldForm} from "./notes.mjs";
 import {hasSheet,needsBlender,readSheet,sheetProblems} from "./plan.mjs";
-import {answerProblems,areaProblems,groundProblems,solveCamera,summary,viewProblems} from "./street.mjs";
+import {answerProblems,areaProblems,groundProblems,indoors,solveCamera,summary,viewProblems} from "./street.mjs";
 
 const at=file=>readFile(new URL("../"+file,import.meta.url),"utf8"),read=at,photo=n=>`[202${n}-05](https://example.org/${n})`;
 const row=(...c)=>`| ${c.join(" | ")} |`;
@@ -40,18 +40,22 @@ test("the templates hold a sheet that still has to be filled in",async()=>{
   }
 });
 
-test("the list of notes from before the feature sheet only shrinks",()=>assert(oldForm.size<=125));
+test("the list of notes from before the feature sheet only shrinks",async()=>{
+  assert(oldForm.size<=122);
+  const remade=[];for(const id of oldForm) if(/^## 特徵表/m.test(await at(`studio/landmarks/${id}.md`).catch(()=>""))) remade.push(id);
+  assert.deepEqual(remade,[],"these notes have a feature sheet now; take them out of tools/old-form.json");
+});
 
 const view=(n,over={})=>({eye:[0,1.6,n],to:[0,3,0],file:n+".jpg",date:"2025-01",page:"https://example.org/"+n,...over});
 const spec={district:"central-west",views:{a:view(1),b:view(2),c:view(3),d:{eye:[0,1,0],to:[1,1,1]}}};
-test("street views need three dated photographs, and the answer a score for each",()=>{
+test("street views need three dated photographs, and the answer a list of differences",()=>{
   assert.deepEqual(viewProblems(spec),[]);
   assert.match(viewProblems({...spec,views:{a:view(1),b:view(2)}}).join(),/at least 3/);
   assert.match(viewProblems({...spec,views:{...spec.views,a:view(1,{date:"去年"})}}).join(),/^a: a photograph/);
-  const answer={reviewer:"x",views:{a:{likeness:3},b:{likeness:4},c:{likeness:3}},findings:[{severity:"severe",cause:"misread",real:"1",model:"2",fix:"3"}]};
-  assert.deepEqual(answerProblems(spec,answer),[]);
-  assert.deepEqual(summary(spec,answer),{likeness:3.3,review:{severe:1,moderate:0,minor:0},causes:{misread:1}});
-  assert.equal(answerProblems(spec,{...answer,views:{a:{likeness:9}}}).length,3);
+  const answer={reviewer:"x",findings:[{severity:"severe",cause:"misread",real:"1",model:"2",fix:"3"}]};
+  assert.deepEqual(answerProblems(answer),[]);
+  assert.deepEqual(summary(answer),{review:{severe:1,moderate:0,minor:0},causes:{misread:1}});
+  assert.equal(answerProblems({findings:[{severity:"bad"}]}).length,2);assert.match(answerProblems({reviewer:"x"}).join(),/findings/);
 });
 test("a street agrees with what was measured, and nothing stands in the road",async()=>{
   const at=(s,d)=>[s,-d],streets=[{half:3,trace:[[-10,0,0],[60,0,0]]}],wall=d=>[[-10,-d],[60,-d],[60,-d*3],[-10,-d*3]],buildings=[wall(6),wall(-5)];
@@ -63,6 +67,8 @@ test("a street agrees with what was measured, and nothing stands in the road",as
   assert.match(groundProblems({across:across.map(r=>r.with(2,2.2))},site([]),note).join(),/odd kerb is at 3\.0, measured 2\.2/);
   assert.match(groundProblems({across:across.map(r=>r.with(1,9))},site([]),note).join(),/odd wall is not at 9\.0/);
   assert.match(groundProblems(undefined,site([]),note).join(),/measure the street first/);
+  const house=[[7,0,20,6,0,"","","",[[0,0,100,0,100,100,0,100]]]],eye=p=>indoors({a:{eye:p}},house).length;
+  assert.deepEqual([eye([5,1.6,5]),eye([5,25,5]),eye([5,1.6,9.8]),eye([5,1.6,12])],[1,0,0,0],"cameras in, over, at the wall of and beside a house");
   for(const f of (await readdir(new URL("../studio/districts/",import.meta.url))).filter(f=>f.endsWith(".views.json"))){const spec=JSON.parse(await read("studio/districts/"+f));assert.deepEqual(await areaProblems(spec,await read(`studio/districts/${spec.district}.md`).catch(()=>"")),[],f);}
 });
 test("a camera is solved from marks and tells when one of them is wrong",()=>{
@@ -74,15 +80,15 @@ test("a camera is solved from marks and tells when one of them is wrong",()=>{
   assert.equal(solveCamera(marks.slice(0,4),[W,H])?.off??Infinity,Infinity,"four marks prove nothing");
 });
 // CI cannot see the photographs, so it holds a finished street to its record: the sheet with its results, a view
-// for the photograph of everything only this street has, and a review with a score.
+// for the photograph of everything only this street has, and a review.
 const streetProblems=(text,views,entry)=>{
   const pages=new Set(Object.values(views?.views??{}).map(v=>v.page)),out=sheetProblems(text,{kind:"district",done:true});
   for(const r of readSheet(text))if(r.own&&!r.photos.some(p=>pages.has(p)))out.push(`★ ${r.feature}: no view compares its photograph`);
-  if(!entry?.reviews?.length||!(entry.likeness>=1))out.push("no review with a likeness in studio/ledger.json");
+  if(!entry?.reviews?.length)out.push("no review in studio/ledger.json");
   return out;
 };
-test("a street with a feature sheet has been compared, reviewed and scored",async()=>{
-  const text=sheet(),views={views:Object.fromEntries([1,2,3].map(n=>[n,view(n,{page:`https://example.org/${n}`})]))},entry={likeness:3,reviews:[{}]};
+test("a street with a feature sheet has been compared and reviewed",async()=>{
+  const text=sheet(),views={views:Object.fromEntries([1,2,3].map(n=>[n,view(n,{page:`https://example.org/${n}`})]))},entry={reviews:[{}]};
   assert.deepEqual(streetProblems(text,views,entry),[]);
   assert.match(streetProblems(text,{views:{}},entry).join(),/no view compares/);
   assert.match(streetProblems(text,views,undefined).join(),/no review/);
@@ -96,5 +102,6 @@ test("kept street views and the ledger are usable",async()=>{
   for(const f of (await readdir(new URL("../studio/districts/",import.meta.url))).filter(f=>f.endsWith(".views.json")))assert.deepEqual(viewProblems(JSON.parse(await at("studio/districts/"+f))),[],f);
   const list=JSON.parse(await at("studio/ledger.json"));
   assert.deepEqual(ledgerProblems(list),[]);
-  assert.match(ledgerProblems([{...list[0],lessons:[]}]).join(),/needs a lesson/);
+  const {likeness,...entry}=list[0];assert.deepEqual(ledgerProblems([entry]),[],"new entries have no score");
+  assert.match(ledgerProblems([{...list[0],lessons:[]}]).join(),/shared part or a check/);
 });

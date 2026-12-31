@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
-import {applyAnswer,briefText,layOut,section} from "./match-brief.mjs";
+import {applyAnswer,briefText,layOut,officialProblem,section} from "./match-brief.mjs";
 import {aspects} from "./match-core.mjs";
 
 const guide=file=>readFile(new URL("../studio/"+file,import.meta.url),"utf8");
@@ -24,6 +24,14 @@ test("the brief holds what this round asks and nothing of the other round",async
   assert(two.includes("#111111 → #222222")&&two.includes("`severe`")&&!two.includes("`far` 地圖遠看"));
   assert(two.length<one.length);
   assert.throws(()=>section("# a","## b"),/missing/);
+  const official=briefText({place,match:record(1),prompt,standard,pages:["contact.jpg"],faces:["front.jpg","roof.jpg"]});
+  assert(official.includes("`shots/x/faces/`")&&official.includes("`front.jpg`、`roof.jpg`")&&!one.includes("/faces/"));
+});
+
+test("no first review without the official model beside this version of ours",()=>{
+  assert.match(officialProblem("x",0,5),/before going on.*ruler -- x --faces/);
+  assert.match(officialProblem("x",4,5),/older model/);
+  assert.equal(officialProblem("x",6,5),null);
 });
 
 test("an answer goes into the record without touching cameras or colours",()=>{
@@ -35,8 +43,7 @@ test("an answer goes into the record without touching cameras or colours",()=>{
   assert.equal(m.reviews[0].reviewer,"","the record handed in is left alone");
   assert.throws(()=>applyAnswer(next,{reviewer:"丙"},"k"),/already has an answer/);
   assert.throws(()=>applyAnswer(m,{reviewer:"乙"},"other"),/model has changed/);
-  const scored=v=>applyAnswer({...m,sheet:true},{reviewer:"乙",likeness:v,verdicts:all(),findings:[finding()]},"k").reviews[0].likeness;
-  assert.equal(scored(3),3);for(const v of [undefined,0,6])assert.throws(()=>scored(v),/likeness/);
+  assert(applyAnswer({...m,sheet:true},{reviewer:"乙",verdicts:all(),findings:[finding()]},"k"),"no score is asked for");
 });
 
 test("a later answer settles every difference it was asked about",()=>{
@@ -55,6 +62,7 @@ test("pictures of one round share a few pages, with the last look beside them",a
     const m=record(3,[finding({status:"addressed"})]);m.photos={};
     for(let i=1;i<=5;i++){m.photos[`0${i}.jpg`]={solved:{round:i===5?2:3}};await writeFile(path.join(dir,`0${i}-r3.jpg`),"");}
     for(const f of ["01-r1.jpg","eye-street-r3.jpg","eye-street-r2.jpg","eye-near-r3.jpg"])await writeFile(path.join(dir,f),"");
+    m.photos["06.jpg"]={solved:{round:3,beside:true}};await writeFile(path.join(dir,"06-r3.jpg"),"");   // taken again, not on a page
     const pages=await layOut(dir,m);
     assert.deepEqual(pages.map(p=>[p.file,p.kind,p.items.length]),[["page-r3-1.jpg","rows",4],["page-r3-2.jpg","eyes",2],["page-r3-3.jpg","eyes",1]]);
     assert.deepEqual([pages[0].items[0].before,pages[0].items[0].title,pages[0].items[1].before],["01-r1.jpg","01.jpg · 差異 #1",undefined]);

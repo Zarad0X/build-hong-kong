@@ -16,6 +16,7 @@
 import {politeFetch} from "./polite.mjs";
 import assert from "node:assert/strict";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import {openPage, serve} from "./browser.mjs";
 import {atlasRoutes, lintRegistry, loadRegistry, reserved, root, slug, source} from "./registry.mjs";
@@ -235,7 +236,9 @@ async function inspect(id,quick=false){
   if(!place.closeUp) errors.push(`${id}: no "closeUp" in src/landmarks/${id}/landmark.json, so the map never swaps in the finished exterior and the landmark stays flat when approached. Add closeUp:[<widest side in metres>, 30, 78] and build the "mapExterior" detail. See docs/architecture.md.`);
   const folder=path.join("shots",id);
   await mkdir(path.join(root,folder),{recursive:true});
-  // The viewer and the map each get a browser and run side by side: together they are most of the time this takes.
+  // The viewer and the map each get a browser, side by side where there is memory for both (together over 5 GB);
+  // with 16 GB or less the map waits for the viewer to close: two at once have brought such a machine down.
+  const roomForTwo=os.totalmem()>24*2**30;
   const aside=["detail","site"].map(job=>measureAside(job,place));
   // Awaited further down; until then a failure must not count as unhandled.
   for(const job of aside) job.catch(()=>{});
@@ -252,11 +255,14 @@ async function inspect(id,quick=false){
     await writeFile(path.join(root,folder,"sheet.png"),png(await page.evaluate(sheet(id,place.azimuth,place.heading))));
 
     if(quick) return;
+    // Cracks one sees the sky through, from standing height all round (tools/gaps.mjs).
+    const {gapScript,gapWarnings}=await import("./gaps.mjs"),cracks=await page.evaluate(gapScript(id));
+    notes.push(`gaps    ${cracks.found.length} cracks seen from ${cracks.stands} places on the pavement`);warnings.push(...gapWarnings(id,cracks));
     const views=(place.views??[]).map(view=>view[0]);
     async function viewer(name,phone){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
       await page.goto(`${url}?building=${id}`);
-      if(!await page.waitFor(`document.getElementById("inspector").open&&document.querySelector("#model-stage canvas")`,25000)){
+      if(!await page.waitFor(`document.getElementById("inspector").open&&document.querySelector("#model-stage canvas")&&document.getElementById("model-message").hidden`,40000)){
         errors.push(`${id}: the single-model viewer did not open at ?building=${id}.`);return;
       }
       await page.settled(600);
@@ -278,7 +284,7 @@ async function inspect(id,quick=false){
     await viewer("viewer-phone",true);
     for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
   }).finally(()=>measured());
-  const onMap=quick?null:withAtlas(async(page,url)=>{
+  const onMap=quick?null:(roomForTwo?Promise.resolve():single.catch(()=>{})).then(()=>withAtlas(async(page,url)=>{
     // `hash` picks the camera. Returns false when the base map never arrived.
     async function map(name,phone,hash=`#${id}`,alone=false){
       await page.resize(phone?390:1280,phone?844:800,phone?2:1,phone);
@@ -328,7 +334,7 @@ async function inspect(id,quick=false){
     const zoom=Math.min(19.6,Math.log2(72557/(place.breadth*2.4/800)));
     await map("map-top",false,`#@${lng},${lat},${zoom.toFixed(2)},0,0`);
     for(const message of new Set(page.errors)) errors.push(`${id}: page error. ${String(message).split("\n")[0]}`);
-  });
+  }));
   // Both are waited for even when one fails, so that no browser is left running.
   for(const part of await Promise.allSettled([single,onMap])) if(part.status==="rejected") throw part.reason;
 
@@ -340,10 +346,10 @@ async function inspect(id,quick=false){
   warnings.push(...spent.warnings);errors.push(...spent.problems);
   if(detail.aged.area>200&&detail.aged.share<.3)warnings.push(`${id}: ${Math.round(detail.aged.share*100)}% of the large walls, roofs and floors (${detail.aged.area} m², glass left out) use the shared weathering. If the photographs show runs, stains or dark covered ways, lay HK_PROPS.weather over them (docs/props.md); if the building is new and clean, say so in the note.`);
   // Holes in the ground, parts that touch nothing, walls without ground (tools/site.mjs).
-  const {readSiteBaseline,siteProblems,summary}=await import("./site.mjs");
+  const {readSiteBaseline,siteProblems,siteWarnings,summary}=await import("./site.mjs");
   const site=await aside[1],found=summary(site);
   notes.push(`site    ${found.holes} holes in the ground, ${found.floating} parts that touch nothing, ${Math.round(found.barefoot*100)}% of the walls without ground beside them`);
-  errors.push(...siteProblems(id,site,await readSiteBaseline()));
+  errors.push(...siteProblems(id,site,await readSiteBaseline()));warnings.push(...siteWarnings(id,site));
   if(!quick) await writeFile(path.join(root,folder,"report.json"),JSON.stringify({id,version:reviewed,captured,stats,errors,warnings},null,2)+"\n");
 
   console.log(`\n${place.name} · ${place.english} (${id})\n`);

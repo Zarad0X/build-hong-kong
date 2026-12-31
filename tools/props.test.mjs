@@ -110,13 +110,18 @@ test("the tram keeps its measured size, its facts and its wire",async()=>{
 
 test("ferries keep their size, their name and the water line",async()=>{
   const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE;
-  for(const [model,length,beam] of [["lamma",28,8],["bay",35,10],["swift",30,8.6],["triple",65,14]])for(const detail of ["map",undefined]){
+  for(const [model,length,beam] of [["lamma",28,8],["bay",35,10],["swift",30,8.6],["triple",65,14],["jet",47.5,11.8]])for(const detail of ["map",undefined]){
     const boat=P.ferry({model,name:"TEST",seed:1},detail),box=new T.Box3().setFromObject(boat),size=box.getSize(new T.Vector3()),name=`${model} ${detail??"close"}`;
     assert(Math.abs(size.x-length)<.3&&size.z>=beam-.05&&size.z<beam+.9,`${name}: ${size.toArray().map(v=>v.toFixed(2))}`);
     assert(box.min.y<-.4&&box.min.y>-1,`${name}: the hull starts ${box.min.y.toFixed(2)} m from the water`);
     assert.deepEqual([boat.userData.prop.name,boat.userData.prop.length],["TEST",length]);
   }
   assert.throws(()=>P.ferry({model:"junk"}),/lamma, bay, swift, triple/);
+  // The jet takes its colours from the caller, shares its shape, and never comes up unasked.
+  const jets=["red","blue","white"].map(hull=>P.ferry({model:"jet",hull,seed:1}).getObjectByName("prop_ferry_body"));
+  assert(new Set(jets.map(j=>j.material)).size===3&&jets[1].geometry===jets[2].geometry);
+  assert.throws(()=>P.ferry({model:"jet",hull:"pink"}),/red, blue, white/);
+  for(let seed=0;seed<40;seed++)assert.notEqual(P.ferry({seed},"map").userData.prop.model,"jet");
   assert.equal(P.ferry({seed:4}).userData.prop.dirt,P.ferry({seed:4,name:"TEST"}).userData.prop.dirt);
 });
 
@@ -162,7 +167,7 @@ test("the banyan's output has not drifted",async()=>{
     });
     out.push([count,Math.round(sum)]);
   }
-  assert.deepEqual(out,[[2580,7893],[2580,6192],[242560,604355],[251108,448931]]);
+  assert.deepEqual(out,[[2580,8301],[2580,6591],[242560,619046],[251108,463333]]);
 });
 
 // The Blender meshes (src/shared/props/bus-*.js, rebuilt by `npm run props -- rebuild`): every
@@ -318,12 +323,58 @@ test("roadside furniture is deterministic per seed, drawn as instances and close
   assert.equal(a.k.finish().length,0,"nothing is drawn twice");
   // The dashes: four of 2 m in 20 m, so four quads.
   assert.equal(a.made.find(m=>m.name==="road_paint").geometry.index.count,4*6);
+  const fresh=furnished(ctx,"a").k;fresh.line([[0,0],[4,0]]);fresh.line([[0,1],[4,1]],{wear:.3});
+  assert.equal(new Set(fresh.finish().map(m=>m.material.customProgramCacheKey())).size,2,"fresh and worn paint are two materials");
   const T=ctx.THREE,far=new T.Box3().setFromObject(a.group);
   assert(far.min.y>-.05&&far.max.y<11,"everything stands on the ground");
-  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt()].map(m=>m.customProgramCacheKey());
+  const keys=[a.k.asphalt(),a.k.asphalt({along:"x"}),a.k.bricks(),a.k.bricks({turn:true}),c.k.asphalt(),
+    a.k.bricks({joint:{}}),a.k.bricks({mix:[[.2,.1,.1,.6],[.1,.1,.1,.4]]}),a.k.bricks({accent:{color:[.5,.3,.2],near:[[0,0,0,0,2]]}}),
+    a.k.concrete(),a.k.concrete({path:true}),a.k.concrete({slab:[6,2.4]}),a.k.concrete({patch:0}),a.k.concrete({brush:.5})].map(m=>m.customProgramCacheKey());
   assert.equal(new Set(keys).size,keys.length,"surfaces that differ in code must not share a program");
+  for(const m of [a.k.bricks({turn:true,joint:{width:.01},mix:[[.2,.1,.1,.6],[.1,.1,.1,.4]],accent:{color:[.5,.3,.2],near:[[0,0,3,0,2],[1,1,1,1,.5]],out:1.5}}),a.k.bricks(),a.k.concrete(),a.k.concrete({path:true,from:[.2,.2,.2],to:[.3,.3,.3]})]){
+    const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
+    assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option of the concrete reaches the shader");
+  }
   const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
   assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
+});
+
+test("escalators refuse what no escalator can be",async()=>{
+  const ctx=await propsContext(),{escalator}=ctx.HK_PROPS,bad=[[{},/height between the two floors/],[{rise:.4},/1 to 50/],[{rise:5,angle:32},/30 or 35/],[{rise:7,angle:35},/6 m only/],[{rise:5,step:.9},/0.6 or 0.8 or 1/],
+    [{rise:8,flat:2},/3 to 4/],[{rise:5,flights:2,directions:"up"},/one for each/],[{rise:5,gap:-1},/clear distance/],[{rise:5,balustrade:"mesh"},/glass/],[{rise:5,light:"blue"},/handrail/],[{rise:5,handrail:"black"},/colour/],[{rise:5,length:9},/follows from rise and angle/]];
+  for(const [o,why] of bad)assert.throws(()=>escalator.plan(o),why,JSON.stringify(o));
+  const map=await atlasContext();await map.HK_LOADER.loadProps(["escalator"],"map");
+  assert.throws(()=>map.HK_PROPS.escalator({rise:5}),/close detail only/);assert(map.HK_PROPS.escalator.plan({rise:5}).length>10,"the map model can ask for the plan");
+});
+
+test("escalators meet both floors, carry the handrail on the balustrade and stay light",async()=>{
+  const ctx=await propsContext(),P=ctx.HK_PROPS,T=ctx.THREE,hk=ctx.makeHKFinishes(new T.Group(),undefined);
+  const hit=(g,from,to)=>new T.Raycaster(new T.Vector3(...from),new T.Vector3(...to)).intersectObject(g,true)[0];
+  for(const balustrade of ["glass","panel"])for(const angle of [30,35])for(const [rise,step] of [[1,.6],[3.37,.8],[5,1],[6,1]]){
+    const g=P.escalator({hk,rise,angle,step,balustrade,light:"skirt",directions:"up"}),f=g.userData.prop,plan=P.escalator.plan({rise,angle,step,balustrade}),name=`${balustrade} ${angle} degrees, ${rise} m`;
+    g.updateMatrixWorld(true);
+    for(const [x,y] of [[f.start+.3,0],[f.length+.6,rise]])assert(Math.abs(hit(g,[x,y+2,0],[0,-1,0]).point.y-y)<1e-6,`${name}: the plate at ${x.toFixed(2)} lies in its floor`);
+    let last=-1;
+    for(let x=.02;x<f.length;x+=.03){
+      const y=hit(g,[x,rise+3,0],[0,-1,0]).point.y;assert(y>=last-1e-6,`${name}: steps only rise`);assert(y-last<.25||last<0,`${name}: no riser above 24 cm`);last=y;
+      assert(y-plan.y(x)<.01&&plan.y(x)-y<.24,`${name}: a step ${(y-plan.y(x)).toFixed(3)} m off its line`);
+    }
+    // From the middle outwards: the balustrade below, the handrail above it, on both sides and round the newels.
+    for(const side of [-1,1])for(const x of [-.55,.2,f.length/2,f.length-.2,f.length+.55]){
+      const y=plan.y(x),panel=hit(g,[x,y+.6,0],[0,0,side]),rail=hit(g,[x,rise+3,side*(step/2+.18)],[0,-1,0]);
+      assert(panel&&Math.abs(panel.point.z)>step/2&&Math.abs(panel.point.z)<=step/2+.18,`${name}: a balustrade stands at ${x.toFixed(2)}`);
+      const height=rail.point.y-y;assert(Math.abs(x)<f.length&&x>0?Math.abs(height-1)<.004:height>.85&&height<1,`${name}: handrail at ${height.toFixed(3)} m, x ${x.toFixed(2)}`);
+      const edge=hit(g,[x,rail.point.y-.018,0],[0,0,side]);assert(Math.abs(Math.abs(edge.point.z)-step/2-.14)<.012,`${name}: the handrail lies over its balustrade`);
+    }
+    let bad=0;g.traverse(o=>{if(o.isMesh)for(const a of Object.values(o.geometry.attributes))for(const v of a.array)bad+=!Number.isFinite(v);});
+    assert.equal(bad,0);assert(P.triangles(g)<=6000&&g.children.length<=4,`${name}: ${P.triangles(g)} triangles, ${g.children.length} draws`);
+  }
+  const two=P.escalator({hk,rise:5,flights:2,gap:.4,directions:["up","down"],seed:"a"}),same=P.escalator({hk,rise:5,flights:2,gap:.4,directions:["up","down"],seed:"a"}),other=P.escalator({hk,rise:5,flights:2,gap:.4,directions:["up","down"],seed:"b"});
+  assert.equal(fingerprint(two),fingerprint(same));assert.notEqual(fingerprint(two),fingerprint(other));
+  assert(two.children.length<=4&&Math.abs(new T.Box3().setFromObject(two).getSize(new T.Vector3()).z-3.7)<1e-4,"two flights and their gap, in the same draws");
+  // Against a manufacturer's table (TK Elevator, page 10: 2 level steps, 30 degrees): 2.21 and 2.49 m beyond the slope's own length.
+  const p=P.escalator.plan({rise:5});assert(Math.abs(p.overall-5*Math.sqrt(3)-4.7)<.12,`${p.overall.toFixed(2)} m over all`);
+  const [from]=p.opening(.3);assert(p.y(from)+2.3<=4.71&&p.y(from+.05)+2.3>4.7,"the upper floor opens where the headroom ends");
 });
 
 test("street materials get their own shader for every set of options",async()=>{
@@ -408,6 +459,14 @@ test("cladding asks for its colours, keeps its programs apart and works on the m
     assert.ok(all[0].userData.mergeable,"the map may merge panes");
     const mixed=compile(clad.tile(std(),{color:"#808080",second:"#404040",share:.3,grout:"#a3a5a2",size:[20,20]})).uniforms;
     assert.equal(mixed.cMix.value.w,.3);assert(mixed.cRib.value.x<.3,"the second colour of a mosaic is kept as a share of the first");
+    // Sunk joints bend the normal before the lights and hand the flat one back; on the map only their shade is kept.
+    const both=m=>{const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <normal_fragment_maps>\n#include <opaque_fragment>"};m.onBeforeCompile(s);assert(!/undefined|NaN|\[object/.test(s.fragmentShader));return s;},brick={color:"#97685e",grout:"#7f5148",size:[235,76],joint:5};
+    const flat=clad.tile(std(),brick),sunk=clad.tile(std(),{...brick,relief:3.5}),english=clad.tile(std(),{...brick,relief:3.5,bond:"english"});
+    assert.equal(new Set([flat,sunk,english].map(m=>m.customProgramCacheKey())).size,3);assert.doesNotMatch(both(flat).fragmentShader,/cDeep|cFlat/,"without relief the shader is the old one");
+    for(const m of [sunk,english]){const s=both(m),near=tier==="close";assert.equal(s.uniforms.cDeep.value.x,.0035);assert.equal(s.fragmentShader.includes("cFlat=normal"),near);assert.equal(s.fragmentShader.includes("{normal=cFlat;"),near);}
+    const arch=both(clad.tile(std(),{...brick,relief:3.5,uv:true})).fragmentShader;
+    assert.match(arch,/dFdx\(vUv\)/,"a pattern laid by the UV finds which way it runs");assert.doesNotMatch(both(clad.tile(std(),{...brick,relief:3.5})).fragmentShader,/vUv/);
+    assert.throws(()=>clad.tile(std(),{...brick,relief:-1}),/`relief`/);assert.throws(()=>clad.tile(std(),{...brick,joint:0,relief:3}),/needs a `joint`/);assert.throws(()=>clad.tile(std(),{...brick,bond:"english"}),/`relief` too/);
     assert.throws(()=>clad.glass(std(),{sky:"#b9ccd6"}),/give `town`/);assert.throws(()=>clad.metal(std(),{...c,pitch:3}),/no option "pitch"/);assert.throws(()=>clad.metal(std(),{...c,ribs:{pitch:30,width:34,depth:9}}),/less than the pitch/);
     assert.throws(()=>clad.tile(std(),{color:"#b9b2a4"}),/give `grout`/);assert.throws(()=>clad.glass(all[0],c),/clad already/);
     // The colour asked for is the colour on the screen, after the viewer's film curve.
@@ -426,6 +485,7 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   // Two leaves with a bar of 6 cm between them are one window; the next window is .5 m away.
   const root=new T.Group(),mesh=new T.Mesh(sheet([0,.7,0,1.2],[.76,1.46,0,1.2],[1.96,2.66,0,1.2]),glass);mesh.rotation.y=.7;root.add(mesh);
   assert.equal(rooms.finish(root).windows,2);
+  assert.throws(()=>rooms.finish(new T.Group()),/no pane/);
   const at=(name,i)=>Array.from(mesh.geometry.attributes[name].array.slice(i*3,i*3+3)).map(v=>+v.toFixed(3));
   assert.deepEqual(at("roomMid",0),[.73,.6,0]);assert.deepEqual(at("roomMid",6),[.73,.6,0]);assert.deepEqual(at("roomAlong",0),[.73,0,0]);assert.deepEqual(at("roomUp",0),[0,.6,0]);assert.deepEqual(at("roomMid",12),[2.31,.6,0]);
   // Copies count one by one, a box has a pane on each side, and level glass holds no room.
@@ -439,6 +499,8 @@ test("rooms find each window, join its leaves and leave the panes light",async()
   // A seed may be a name, as in the other kits; a number that is not one would paint every room black.
   const seedOf=seed=>{const own=ctx.makeHKFinishes(new T.Group(),undefined),q=ctx.HK_PROPS.rooms({hk:own,seed})(new T.MeshStandardMaterial(),"shop"),s={uniforms:{},vertexShader:"#include <common>\n#include <project_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};q.onBeforeCompile(s);return s.uniforms.rSeed.value;};
   assert.equal(seedOf(18),18);assert.ok(Number.isInteger(seedOf("a street"))&&seedOf("a street")!==seedOf("a square"));
+  const paint=wall=>{const s={uniforms:{},vertexShader:"#include <common>\n#include <begin_vertex>",fragmentShader:"#include <common>\n#include <opaque_fragment>"};rooms(new T.MeshStandardMaterial(),"shop",{wall}).onBeforeCompile(s);return s.uniforms.rWall.value.toArray().map(n=>+n.toFixed(3)).join();};
+  assert.equal(paint("#ffffff"),"1,1,1");assert.equal(paint([.5,.4,.3]),"0.5,0.4,0.3");
   assert.throws(()=>rooms(new T.MeshStandardMaterial(),"cave"),/home, hotel/);assert.throws(()=>rooms(new T.MeshBasicMaterial()),/MeshStandardMaterial/);
   const map=await atlasContext();await map.HK_LOADER.loadProps(["rooms"],"map");assert.throws(()=>map.HK_PROPS.rooms({}),/close detail only/);
 });

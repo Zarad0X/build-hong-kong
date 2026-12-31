@@ -1,21 +1,33 @@
 // 九龍清真寺暨伊斯蘭中心 · Kowloon Mosque and Islamic Centre (105 Nathan Road, Tsim Sha Tsui, 1984; I. M. Kadri)
-// Local metres, heading -93.08 degrees, origin at the middle of OSM way 149352980, y = 0 on the pavement of Nathan Road:
+// Heading -93.08 degrees, origin at the middle of the building (Lands Department outline), y = 0 on the pavement of Nathan Road:
 //   +Z east, Nathan Road and the gate    -Z west, Kowloon Park    +X north, park steps    -X south, service blocks
-// Heights and widths come from cameras solved together on two aerial views (2003) and three street views (2006, 2009,
-// 2026): see studio/landmarks/kowloon-mosque.md.
+// The building, its steps, lawns and the park steps are drawn in photograph units: their proportions come from cameras solved
+// together on two aerial views (2003) and three street views (2006, 2009, 2026). K turns a unit into metres; it comes from the
+// Lands Department outlines and roof heights and from four satellite pictures. The service blocks, the forecourt and the street
+// are drawn in metres along the street. See studio/landmarks/kowloon-mosque.md.
 window.buildKowloonMosque=detail=>{
   const kit=window.makeLandmarkParts("kowloon-mosque",detail),{T,hk,root,far,pi,mat,emit,box,slab,tree,body,base,roof,ground,done}=kit;
-  const H=17.2,N=15,PITCH=1.98;
+  const K=.944,TURN=.0141,FENCE=23.9/K,LOW=2.35,H=17.2,N=15,PITCH=1.98;
   const Y={floor:2.2,soffit:6.75,sill:8.48,lip:14.03,ledge:14.28,terrace:14.45,gap:15.50,pSill:14.86};
-  // Outer edge of the raised ground, from the north-east corner round the back to the south steps: x, z, height. From here
+  // Outer edge of the raised ground, from the north-east corner round the back to the south steps: x, z, height, width of the bank (6.5). From here
   // the ground falls away as a planted bank to the level of the map.
-  const BANK=[[31.5,19.6,.6],[31.5,13,2.9],[31.5,7.2,5.1],[31.5,1.6,7.2],[31.5,-24.6,7.2],[-34,-24.6,7.2],[-34,.4,7.2],[-39.9,6.6,2.4],[-39.9,18.2,2.4],[-39.9,22.6,.1]];
+  const BANK=[[31.5,19.6,.6],[31.5,13,2.9],[31.5,7.2,5.1],[31.5,1.6,7.2],[31.5,-24.6,7.2],[-16,-24.6,7.2],[-23.5,-24.6,LOW],[-32.3,-24.6,LOW],[-32.3,-1.6,LOW,4],[-41,-1.6,LOW,3.5],[-41,11,LOW,3.5]];
+  // Top of the white wall by the park steps, from the park to the street: z, height. Read off the photograph of June 2026 with its solved camera.
+  const WALL=[[-17.9,7.2],[1,7.2],[7.5,7.95],[13.1,7.95],[17.8,6.25],[20.35,5.1],[23.9,3.0],[FENCE+.3,2.2]];
+  const WALLTOP=WALL.slice(1).reduceRight((e,[z,h],i)=>`(hkPos.z<${z.toFixed(3)}?${WALL[i][1].toFixed(3)}+(hkPos.z-(${WALL[i][0].toFixed(3)}))*${((h-WALL[i][1])/(z-WALL[i][0])).toFixed(5)}:${e})`,WALL.at(-1)[1].toFixed(3));
+  for(const g of[body,base,roof,ground])g.scale.setScalar(K);
+  // Two more groups in metres, square to the street: x north along it, z towards it. SD: distance along and across the street.
+  const own=name=>{const g=new T.Group();g.name="kowloon-mosque_"+name;g.rotation.y=TURN;root.add(g);return g;},blocks=own("blocks"),plaza=own("street"),SD=(s,d)=>[s-373.1,39.6-d];
+  // The steps from the forecourt to the park stand askew: eight and a half degrees. x along their foot, z down them.
+  const yard=new T.Group();yard.position.set(...(([x,z])=>[x,0,z])(SD(334.9,24.5)));yard.rotation.y=-.148;plaza.add(yard);
   let night=null;
   if(far)distant();
   else{
-    const L={kit,H,N,PITCH,Y,pi,BANK,atlas:detail==="mapExterior"};
+    const turned=`vec3(hkPos.x*${Math.cos(TURN).toFixed(6)}-hkPos.z*${Math.sin(TURN).toFixed(6)},hkPos.y,hkPos.z*${Math.cos(TURN).toFixed(6)}+hkPos.x*${Math.sin(TURN).toFixed(6)})`;
+    const FRAMES={drawn:["drawn",`hkPos/${K}`],metres:["metres",turned],road:["road",turned+"+vec3(0.,0.,1.)"]};
+    const L={kit,H,N,PITCH,Y,pi,BANK,K,TURN,WALL,WALLTOP,FENCE,LOW,SD,FRAMES,frame:FRAMES.drawn,blocks,plaza,yard,atlas:detail==="mapExterior"};
     const mats=window.kowloonMosqueMaterials(L);
-    for(const part of["Building","Entrance","Street","Park","Planting","Median"])window["kowloonMosque"+part]?.(L);
+    for(const part of["Building","Entrance","Street","Park","Forecourt","Planting","Median"])window["kowloonMosque"+part]?.(L);
     L.flush();night=on=>{mats.setNight(on);L.setNight?.(on);};L.after?.(root);
   }
   root.userData.setPreviewView=id=>{const on=id==="night";hk.strength.value=on?.14:1;night?.(on);};
@@ -23,7 +35,7 @@ window.buildKowloonMosque=detail=>{
   // ---- Seen from the map: the same outline with painted sheets for arches, tiles and merlons.
   function distant(){
     const stone=mat(0xbdbab2,.8),soffit=mat(0xa8a399,.9),shell=mat(0xbcbcb8,.75),red=mat(0x7c453d,.95),felt=mat(0x5c5a56,.95),grey=mat(0xaeaca5,.9),
-      lawn=mat(0x44563a,.95),leaf=mat(0x35472c,.95),pave=mat(0x8b8981,.95),road=mat(0x34474f,.95),dark=mat(0x4a443e,.9),green=mat(0x2c5847,.7),brick=mat(0x804b3a,.95),step=mat(0x86817a,.95),steel=mat(0x8d8b84,.6,.3);
+      lawn=mat(0x44563a,.95),leaf=mat(0x35472c,.95),pave=mat(0x8b8981,.95),dark=mat(0x4a443e,.9),teal=mat(0x4d8583,.8),brick=mat(0x804b3a,.95),step=mat(0x86817a,.95),steel=mat(0x8d8b84,.6,.3);
     const picture=(w,h,paint)=>{const m=mat(0xffffff,.85);m.map=hk.canvas(w,h,paint);m.map.anisotropy=8;return m;};
     const arches=(n,groups)=>picture(1024,groups?192:160,(c,W,Q)=>{c.fillStyle="#d6d5ce";c.fillRect(0,0,W,Q);const u=W/(groups?20.4:N*PITCH);
       for(const x of groups??Array.from({length:N},(_,i)=>(i+.5)*PITCH)){const cx=x*u,a=(groups?.76:.87)*u,y=Q,sp=Q*(groups?.30:.385),top=Q*(groups?.12:.135);c.fillStyle="#97907a";c.beginPath();c.moveTo(cx-a,y);c.lineTo(cx-a,sp);c.quadraticCurveTo(cx-a*.75,top+(sp-top)*.35,cx,top);c.quadraticCurveTo(cx+a*.75,top+(sp-top)*.35,cx+a,sp);c.lineTo(cx+a,y);c.fill();
@@ -52,19 +64,22 @@ window.buildKowloonMosque=detail=>{
       // Curved ends of the parapet.
       for(const[y,h,w]of[[14.9,1.3,2.9],[15.75,.5,1.9],[16.25,.6,1.35],[16.85,.7,1.05]]){box(roof,stone,a-x*w/2,y,z*16.87,w,h,.2);box(roof,stone,x*16.87,y,b-z*w/2,.2,h,w);}}
     // South blocks, north wall and steps, forecourt.
-    box(body,grey,-23.7,7.3,9.15,6.2,14.6,4.1);box(body,dark,-23.7,12.65,9.15,6.24,2.4,3.5);box(body,dark,-23.7,12.65,9.15,5.6,2.4,4.14);box(body,grey,-24.4,5.8,1.1,8,11.6,7.4);box(body,dark,-24.4,9.6,1.1,7.4,2.5,7.44);box(body,dark,-24.4,9.6,1.1,8.04,2.5,6.8);box(body,grey,-18.4,6.6,13.3,2.4,3.7,7.2);
-    slab(ground,pave,[[-40,18],[-28,18],[-28,29.3],[-40,29.3]],-.15,.15);slab(ground,pave,[[-29,-17.2],[31,-17.2],[31,29.3],[-29,29.3]],-.15,.15);slab(ground,road,[[-29,29.3],[31,29.3],[31,32.4],[-29,32.4]],-.18,.14);
-    box(base,step,0,.75,20.4,13.6,1.5,4.2);box(ground,leaf,0,1.55,20.2,2.8,1.4,3.6);for(const[x,w]of[[-13.4,9.2],[13,9]])box(ground,leaf,x,.75,20.6,w,1.5,4.4);
-    box(ground,steel,-12.5,1.3,23.3,14.2,1.6,.08);box(ground,steel,12.6,1.3,23.3,12.4,1.6,.08);box(ground,steel,.4,1.2,23.3,10.8,2.2,.06);
-    for(const[x,l]of[[-25,8],[-8,10.9],[9.6,5.5],[24,13]])box(ground,green,x,2.72,27.6,l,.14,1.7);
-    for(let i=0;i<9;i++)box(ground,step,26,.4*(i+1),17.6-i*1.85,8,.8*(i+1),1.86);box(ground,lawn,-24.4,1,16.4,7.6,2,5.8);box(ground,step,-34.2,1.2,12.4,10.8,2.4,12);for(let i=0;i<6;i++)box(ground,step,-31.4,1.2+i*.4,11.4-i*2,4.8,2.4+i*.8,2.02);box(ground,brick,-24.4,.9,19.4,7.7,1.8,.2);
-    box(ground,grey,18.6,3.5,-1.5,1.0,7,32);box(ground,step,25.4,3.6,-9,12.2,7.2,16.6);slab(ground,lawn,[[-34,-24.6],[31.5,-24.6],[31.5,-17.2],[-34,-17.2]],0,7.2);slab(ground,lawn,[[-34,-17.2],[-28.4,-17.2],[-28.4,.4],[-34,.4]],0,7.2);
+    for(const[z,w,h,y]of[[8.9,4.6,14.95,13.2],[.8,7.6,11.15,9.3]]){box(blocks,grey,-24.42,h/2,z,6.6,h,w);box(blocks,dark,-24.42,y,z,6.64,2,w-.7);box(blocks,dark,-24.42,y,z,5.9,2,w+.04);}box(body,grey,-18.4,6.6,13.3,2.4,3.7,7.2);
+    slab(ground,pave,[[-19.7,-17.2],[31,-17.2],[31,19],[19,19],[19,FENCE],[-19.7,FENCE]],-.15,.17);slab(ground,pave,[[-41,-17.9],[-17.3,-17.9],[-17.3,10],[-41,10]].map(([x,z])=>[z<-2?Math.max(x,-32.3):x,z]),0,LOW);
+    // Forecourt: raised deck with its glass wall, grey steps, turquoise steps, ramp and planted bank.
+    {const at=(...p)=>p.map(([s,d])=>SD(s,d));slab(plaza,step,at([331.95,18.2],[334.05,18.2],[334.2,20.7],[343.7,19.4],[343.8,16],[345.9,16],[345.9,22.6],[344.5,23.2],[334.9,24.5],[334.85,29.1],[331.95,29.1]),0,.5);
+      slab(plaza,brick,at([334.15,24.5],[334.85,24.5],[335.2,29.1],[334.25,29.1]),0,2.5);slab(plaza,brick,at([340.2,28.5],[344.6,25.4],[345.4,26],[345.4,30],[343,29.8]),0,3.1);for(const[x,z]of[SD(348.5,20.2)])box(plaza,leaf,x,.9,z,6,1.8,5.6);{const[x,z]=SD(348.6,26);box(plaza,leaf,x,1.5,z,6.6,3,4.6);}
+      for(let i=0;i<4;i++)box(yard,teal,4.8,(.93+i*.43)/2,-.48-i*.96,9.6,.93+i*.43,.98);box(yard,step,4.6,1.1,-5.2,9.6,2.2,3.4);{const[x,z]=SD(333,18.35);box(plaza,dark,x,.38,z,2.1,.76,.3);box(plaza,steel,x,1.88,z,2.1,.07,.07);}}
+    box(base,step,0,.75,20.4,13.6,1.5,4.2);box(ground,leaf,0,1.55,20.2,2.8,1.4,3.6);for(const[x,w]of[[-13.4,9.2],[13,9]])box(ground,leaf,x,.75,21.7,w,1.5,6.6);
+    box(ground,steel,-12.5,1.3,FENCE,14.2,1.6,.08);box(ground,steel,12.6,1.3,FENCE,12.4,1.6,.08);box(ground,steel,.4,1.2,FENCE,10.8,2.2,.06);
+    for(let i=0;i<9;i++)box(ground,step,26,.4*(i+1),17.6-i*1.85,8,.8*(i+1),1.86);
+    box(ground,grey,18.6,3.5,-1.5,1.0,7,32);for(let i=2;i<WALL.length;i++){const[z0,h0]=WALL[i-1],[z1,h1]=WALL[i];box(ground,stone,19.2,(h0+h1)/4,(z0+z1)/2,.4,(h0+h1)/2,z1-z0);}box(ground,step,25.4,3.6,-9,12.2,7.2,16.6);slab(ground,lawn,[[-16,-24.6],[31.5,-24.6],[31.5,-17.2],[-16,-17.2]],0,7.2);slab(ground,lawn,[[-32.3,-24.6],[-19.5,-24.6],[-19.5,-17.2],[-32.3,-17.2]],0,LOW);
     {const out=(i,w)=>{const a=BANK[Math.max(0,i-1)],b=BANK[i],c=BANK[Math.min(BANK.length-1,i+1)],n=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[-(q[1]-p[1])/l,(q[0]-p[0])/l];},u=i?n(a,b):n(b,c),v=i<BANK.length-1?n(b,c):u,k=w/Math.max(.5,1+u[0]*v[0]+u[1]*v[1]);return[b[0]+(u[0]+v[0])*k,0,b[1]+(u[1]+v[1])*k];},p=[];
-      for(let i=1;i<BANK.length;i++){const a=[BANK[i-1][0],BANK[i-1][2],BANK[i-1][1]],b=[BANK[i][0],BANK[i][2],BANK[i][1]],c=out(i,6.5),d=out(i-1,6.5);p.push(...a,...c,...b,...a,...d,...c);}
+      for(let i=1;i<BANK.length;i++){const a=[BANK[i-1][0],BANK[i-1][2],BANK[i-1][1]],b=[BANK[i][0],BANK[i][2],BANK[i][1]],c=out(i,BANK[i][3]??6.5),d=out(i-1,BANK[i-1][3]??6.5);p.push(...a,...c,...b,...a,...d,...c);}
       const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.computeVertexNormals();const x=mat(0x3d4d31,.95);x.side=T.DoubleSide;ground.add(new T.Mesh(g,x));}
-    for(const[x,y,z,h]of[[11.8,.8,21.6,13.5],[-22,7,-20.5,13],[-13,7,-22,14],[-3,7,-22,15],[8,7,-22,14],[17.5,7,-21,13],[27,7,-20,12],[-24,2,14.5,8]])tree(ground,x,y,z,h);
+    for(const[x,y,z,h]of[[11.8,.8,21.6,13.5],[-27,2.3,-20.5,13],[-13,7,-22,14],[-3,7,-22,15],[8,7,-22,14],[17.5,7,-21,13],[27,7,-20,12],[-28.2,2.8,11.6,12]])tree(ground,x,y,z,h);
   }
-  return done({
+  const views={
     orbit:{target:[0,11.5,2],theta:.52,phi:1.10,span:50,frameWidth:64},
     nathan:{target:[0,13.2,15],theta:-.10,phi:1.19,distance:52,fieldOfView:44},
     entrance:{target:[0,4.7,17.2],theta:.10,phi:1.49,distance:17,fieldOfView:45},
@@ -72,6 +87,8 @@ window.buildKowloonMosque=detail=>{
     minaret:{target:[-15.6,19.2,15.4],theta:-.52,phi:1.40,distance:19.5,fieldOfView:42},
     park:{target:[17,8.5,4],theta:.80,phi:1.22,distance:37,fieldOfView:46},
     roofs:{target:[0,15,0],theta:.42,phi:.62,span:52,frameWidth:66},
-    night:{target:[0,11.6,14.5],theta:-.12,phi:1.17,distance:46,fieldOfView:46,lightScale:[.22,.28,.24],exposure:1.26,note:"入夜：石級燈帶、窗花後的燈光、大堂與門廊；亮度按 2019、2022 年照片估計"}
-  });
+    night:{target:[0,11.6,14.5],theta:-.12,phi:1.17,distance:46,fieldOfView:46,lightScale:[.13,.17,.14],exposure:1.26,note:"入夜：石級燈帶、窗花後的燈光、大堂與門廊；亮度按 2019、2022 年照片估計"}
+  };
+  for(const v of Object.values(views)){v.target=v.target.map(q=>q*K);for(const k of["span","frameWidth","distance"])if(v[k])v[k]*=K;}
+  return done(views);
 };

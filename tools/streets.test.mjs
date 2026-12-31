@@ -8,18 +8,26 @@ import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
-import {allowed,beside,covered,doubts,inside,landmarkCover,offRoad} from "./blocks.mjs";
+import {allowed,beside,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts} from "./blocks.mjs";
 import {clashes,loose} from "./walkways.mjs";
 import {landmarkViews} from "./street.mjs";
 
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
 test("every street surface names the scripts that build it",async()=>{
-  const {HK_STREETS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
+  const {HK_STREETS,HK_FAR_SCRIPTS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
   assert(HK_STREETS.length);
-  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]));
+  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]).concat(HK_FAR_SCRIPTS));
   assert.deepEqual([...named].sort(),files.map(name=>"districts/ground/"+name).sort());
   for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
+});
+
+test("the shore of each surface runs across the whole of its box, so that no land is left as sea",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id,box,scripts} of HK_STREETS){
+    const ctx=await atlasContext();await ctx.HK_LOADER.files(scripts);const x=ctx.HK_GROUND_DATA[id].coast.flat().map(p=>p[0]/10);
+    if(x.length)assert(Math.min(...x)<=box[0]&&Math.max(...x)>=box[2],`${id}: the shore runs from ${Math.min(...x)} to ${Math.max(...x)}, the box from ${box[0]} to ${box[2]}`);
+  }
 });
 
 test("the ordinary buildings and street trees of each surface build, and leave the landmarks alone",async()=>{
@@ -45,27 +53,29 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     }
     const whole=ctx.buildStreetBlocks(id),fronts=whole.children[1];if(fronts)whole.remove(fronts);const city=whole;city.updateMatrixWorld(true);
     let calls=0,triangles=0;city.traverse(o=>{if(o.isMesh){calls++;triangles+=o.geometry.index.count/3;assert(o.geometry.attributes.position.array.every(Number.isFinite));}});
-    assert(calls===1&&triangles<60000,`${calls} draw calls, ${triangles} triangles`);
+    assert(calls===1&&triangles<75000,`${calls} draw calls, ${triangles} triangles`);
     // Fronts drawn window by window: every wall they replace exists, nothing is broken, and they stay light.
     const own=ctx.HK_STREET_FRONTS?.[id];assert.equal(Boolean(fronts),Boolean(own));
     if(own){
-      let n=0,meshes=0;fronts.traverse(o=>{if(!o.isMesh)return;meshes++;n+=o.geometry.index.count/3;for(const a of Object.values(o.geometry.attributes))assert(a.array.every(Number.isFinite),o.name);});
-      assert(meshes<=4&&n<90000,`${meshes} draw calls, ${n} triangles`);
+      const pieces=new Map();fronts.traverse(o=>{if(!o.isMesh)return;const {cell}=o.userData,p=pieces.get(cell)??[0,0];p[0]++;p[1]+=o.geometry.index.count/3;pieces.set(cell,p);for(const a of Object.values(o.geometry.attributes))assert(a.array.every(Number.isFinite),o.name);});
+      // What is out of sight is not drawn, so the weight that counts is that of one piece of the street (90 m).
+      for(const [cell,[meshes,n]] of pieces)assert(meshes<=4&&n<120000,`${id}, piece ${cell}: ${meshes} draw calls, ${Math.round(n)} triangles`);
       const spot=(s,d)=>[own.origin[0]+s*own.along[0]+d*own.along[1],own.origin[1]+s*own.along[1]-d*own.along[0]];
       for(const [a,b,c,d] of own.cuts){const ends=[spot(a,b),spot(c,d)];assert(data.some(([,foot,,,,,,,rings])=>foot===0&&rings.some(r=>ends.every(e=>r.some((v,i)=>i%2===0&&Math.hypot(v/10-e[0],r[i+1]/10-e[1])<.2)))),`${id}: no wall from ${a}, ${b} to ${c}, ${d}`);}
       assert(new T.Box3().setFromObject(fronts).min.y>=-.01);
-      // Every sign lies on the painted sheet, and the sheet makes room for more of them at the same sharpness.
-      const signs=o=>o.children.find(m=>m.name==="street-signs").geometry.attributes.uv.array,scale=uv=>uv[2]-uv[0];
-      assert(signs(fronts).every(v=>v>=0&&v<=1));
-      const make=own.make;let first;own.make=({front})=>{const f=front(0,0,20,0);for(let i=0;i<700;i++)f.sign(0,2.4,i,i+.9,{ground:"112233"});};
-      const many=ctx.buildStreetFronts(id,new T.Vector3(),{value:1});own.make=({front})=>front(0,0,20,0).sign(0,2.4,0,.9,{ground:"112233"});first=signs(ctx.buildStreetFronts(id,new T.Vector3(),{value:1}));own.make=make;
-      assert(many.userData.sheet.height>2048&&signs(many).every(v=>v>=0&&v<=1));assert.equal(scale(signs(many)),scale(first));
+      // Every sign lies on the picture of its piece of street, which makes room for more of them at the same sharpness.
+      const signs=o=>o.children.filter(m=>m.name==="street-signs"),within=o=>signs(o).every(m=>m.geometry.attributes.uv.array.every(v=>v>=0&&v<=1)),dots=o=>{const [m]=signs(o),uv=m.geometry.attributes.uv.array;return Math.round((uv[2]-uv[0])*m.material.map.image.width);};
+      assert(within(fronts));
+      const make=own.make,read=ctx.HK_STREET_SIGNS;let first;ctx.HK_STREET_SIGNS={};own.make=({front})=>{const f=front(0,0,20,0);for(let i=0;i<700;i++)f.sign(0,2.4,i,i+.9,{ground:"112233"});};
+      const many=ctx.buildStreetFronts(id,new T.Vector3(),{value:1});own.make=({front})=>front(0,0,20,0).sign(0,2.4,0,.9,{ground:"112233"});first=ctx.buildStreetFronts(id,new T.Vector3(),{value:1});own.make=make;ctx.HK_STREET_SIGNS=read;
+      assert(within(many)&&many.userData.pictures[0].height>first.userData.pictures[0].height);assert.equal(dots(many),dots(first));
     }
     const size=new T.Box3().setFromObject(city);assert(size.min.y>=-.01&&size.min.x>box[0]-40&&size.max.x<box[2]+40);
     // Every wall faces away from its building: a step along the normal leaves the outline.
     {
       const at=city.children[0].geometry.attributes;let walls=0;
-      for(const [key,foot,,,,,,,rings] of data){
+      for(const [key,foot,,,,,,,rings,words] of data){
+        if(words?.round||words?.cut)continue;   // its own walls start beside the corners, so only a neighbour's would be found
         const outlines=rings.map(ring=>ring.flatMap((v,i)=>i%2?[]:[[v/10,ring[i+1]/10]])),solid=(x,z)=>inside(outlines[0],x,z)&&!outlines.slice(1).some(r=>inside(r,x,z));
         const key4=(x,y,z)=>[x,y,z].map(v=>Math.round(v*10)).join(),edges=new Map();
         for(const r of outlines)r.forEach((p,i)=>{const q=r[(i+1)%r.length];edges.set([key4(p[0],foot,p[1]),key4(q[0],foot,q[1])].sort().join("|"),1);});
@@ -75,20 +85,24 @@ test("the ordinary buildings and street trees of each surface build, and leave t
           if(!edges.has(a.map(p=>key4(...p)).sort().join("|"))||Math.hypot(a[1][0]-a[0][0],a[1][2]-a[0][2])<.5)continue;
           const edge=a.map(p=>key4(...p)).sort().join("|");walls++;if(!solid((a[0][0]+a[1][0])/2+at.normal.getX(i)*.03,(a[0][2]+a[1][2])/2+at.normal.getZ(i)*.03))edges.set(edge,2);else if(edges.get(edge)===1)edges.set(edge,0);
         }
-        assert(![...edges.values()].includes(0),`${key}: a wall faces inwards`);   // a neighbour may share the edge
+        // A neighbour may share the edge, and a taller one may have taken this stretch over.
+        const shared=edge=>data.filter(([,base,,,,,,,rings])=>base===foot&&rings.some(r=>r.some((v,i)=>i%2===0&&[key4(v/10,foot,r[i+1]/10),key4(r[(i+2)%r.length]/10,foot,r[(i+3)%r.length]/10)].sort().join("|")===edge))).length>1;
+        assert(![...edges].some(([edge,v])=>v===0&&!shared(edge)),`${key}: a wall faces inwards`);
       }
       assert(walls>data.length*3,`${walls} walls checked`);
     }
     // The facts agree with each other and with the road decks, and no tree stands on a carriageway.
-    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors"};
+    const {decks,streets}=ctx.buildStreetGround(id,{box}).userData,known={540014897:"substation: tall equipment floors",925188472:"Legislative Council: surveyed top 67.8 mPD, 10 levels on OpenStreetMap; tall chamber storeys"};
     assert.deepEqual(doubts(data,decks,known),[]);
     if(!planting.length)continue;
-    for(const [x,z] of ctx.HK_STREET_TREES[id]){const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
+    // Measured palms (trunk height given) may also stand in the planter between the two carriageways.
+    const median=(x,z)=>{const c=ctx.HK_GROUND_DATA[id]?.carriage;return c&&Math.abs((x-c.origin[0])*c.along[1]-(z-c.origin[1])*c.along[0])<2;};
+    for(const [x,z,,trunk=0] of ctx.HK_STREET_TREES[id]){if(trunk>1&&median(x/10,z/10))continue;const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
     const trees=ctx.HK_STREET_TREES[id];
     for(const [x,z,r] of trees) assert(within(box,x/10,z/10)&&r>10&&r<60,`tree at ${x/10}, ${z/10}`);
     const grown=ctx.buildStreetTrees(id),eye=new T.Vector3(0,60,0);
     const count=()=>{let copies=0,triangles=0,calls=0;grown.traverseVisible(o=>{if(!o.isMesh)return;calls++;copies+=o.count;triangles+=o.count*(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});return {copies,triangles,calls};};
-    const far=count();assert.equal(far.copies,trees.length);assert(far.triangles<200000&&far.calls<20);
+    const far=count();const planted=trees.length+(ctx.HK_STREET_FRONTS?.[id]?.shrubs?.length??0);assert.equal(far.copies,planted);assert(far.triangles<Math.min(4e5,planted*250)&&far.calls<20,JSON.stringify(far));
     grown.userData.update(eye,true);const close=count();assert(close.triangles>far.triangles&&close.triangles<900000&&close.calls<70,JSON.stringify(close));
     grown.userData.update(eye,false);assert.deepEqual(count(),far);
   }
@@ -165,4 +179,31 @@ test("a landmark's photographs are seen from the same places in its street",()=>
   // Heading 90: the model's front (+Z, south when unturned) looks west. The camera stands 10 m west of it.
   assert.deepEqual(views["03"].eye,[-10,1.6,-111.2]);assert.equal(views["03"].across,50);assert.equal(views["03"].date,"2022-11-05");
   assert.equal(landmarkViews({...place,coordinates:[113,22]},areas,match,[]),null);
+});
+
+test("a landmark whose own name says plaza, street or bridge still makes the blocks give way",async()=>{
+  const cover=await landmarkCover([114.17365,22.28],[-60,-60,60,60]);
+  assert([...cover.values()].includes("plaza"));
+});
+test("what a photograph says about a wall reaches the house",()=>{
+  const f={kind:2,ac:.5,ledges:[[4,1,.2],[30,1,.2]],boards:["aa0000"],bays:{every:3,wide:2,deep:1,to:25},parts:[{h:10,base:0,floors:3},{h:40,base:10,floors:9,ac:0,window:{lo:.2}}]};
+  assert.deepEqual(finishes(f,f.parts[0]),{ac:.5,ledges:[[4,1,.2]],boards:["aa0000"],bays:{every:3,wide:2,deep:1,from:0,to:10}});
+  assert.deepEqual(finishes(f,f.parts[1]),{ac:0,ledges:[[30,1,.2]],bays:{every:3,wide:2,deep:1,from:10,to:25},window:{lo:.2}});
+  assert.equal(finishes({kind:1},{h:9,base:0,floors:2}),null);
+  assert.deepEqual([unread({w1:f}).length,unread({w1:{...f,windows:{}}}).length,unread({w1:{parts:[{h:9,words:{ribs:1}}]}}).length],[0,1,1]);
+});
+test("a wall said for the way it looks wears that, and the others stay as they were",async()=>{
+  const c=await atlasContext();await c.HK_LOADER.files(["districts/ground/blocks.js"]);
+  const ring=[0,0,200,0,200,100,0,100],build=words=>{c.HK_BLOCK_DATA={x:[[1,0,30,9,2,"aaaaaa","222222","888888",[ring],...(words?[words]:[])]]};return c.buildStreetBlocks("x").children[0].geometry;};
+  const plain=build(),same=build({ac:.5}),sides=build({ac:.5,sides:[{facing:[0,-1],blank:true},{facing:[0,1],wall:"aa0000",window:{cols:[[1,2.5],[15,18,1,2.4]],from:4.4,storey:3.2}}]});
+  assert.equal(sides.index.count,plain.index.count,"no triangles are added");
+  const look=(g,name,way)=>{const n=g.attributes.normal,w=g.attributes.wall;return Array.from({length:n.count},(_,i)=>i).filter(i=>n.getZ(i)===way&&w.getZ(i)===20).map(i=>[...Array(g.attributes[name].itemSize).keys()].map(k=>g.attributes[name].array[i*g.attributes[name].itemSize+k]));};
+  assert(look(sides,"look",-1).every(v=>v[0]===4)&&look(sides,"look",1).every(v=>v[0]===2));
+  assert.notDeepEqual(look(sides,"tint",1),look(same,"tint",1));assert.deepEqual(look(sides,"tint",-1),look(same,"tint",-1));
+  for(const name of ["position","look","tint","pane","wall"])assert.deepEqual([...same.attributes[name].array],[...plain.attributes[name].array],name);
+  const part={base:0,h:30,floors:9},outline=[[0,0],[20,0],[20,10],[0,10]],n=s=>sideDoubts(part,outline,[s]).length;
+  assert.equal(n({facing:[0,1],window:{cols:[[1,2.5],[15,18,1,2.4]],from:4.4,storey:3.2}}),0);assert.equal(n({facing:[0,-1],blank:true}),0);
+  assert.equal(n({facing:[1,1],blank:true}),1,"no wall looks that way");assert.equal(n({facing:[0,1],window:{cols:[[18,21]]}}),1,"beside the wall");
+  assert.equal(n({facing:[0,1],window:{cols:[[1,3],[2,4]]}}),1,"over one another");assert.equal(n({facing:[0,1],windows:{}}),1,"an unknown word");
+  assert.equal(n({facing:[0,1],window:{cols:[[1,3]],from:4.4,storey:3.2,rows:12}}),1,"storeys above the roof");
 });

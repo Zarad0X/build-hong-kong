@@ -99,6 +99,19 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     for(const o of along(st,step,.05))post(o,u,-.3,1.08,.05,metal,{n:4,lean:k*lean});
   }
 
+  // A light bridge under a low vault of ribbed sheets, one post each side at every rib; colours are the bridge's own.
+  function vault(b,st,{post:steel,bars:bar,rail,roof,belly="#e6e3d8",deck,pots}){
+    const h=b.half,H=2.75,rise=.62,e=h+.35,N=8,arc=k=>{const a=-1+2*k/N;return [a*e,H+rise*(1-a*a)];},up=[],down=[];for(let k=0;k<=N;k++){const [u,v]=arc(k);up.push([u,v+.05]);down.unshift([u,v]);}
+    sweep(st,FLOOR,"#8a8986",[[-h,0],[h,0]],{open:true,mark:0});sweep(st,PAINT,deck,[[-h-.12,-.02],[h+.12,-.02],[h+.12,-.32],[h*.55,-.75],[-h*.55,-.75],[-h-.12,-.32]]);curbs(st,b.gaps,h-.02,h+.12,.14,deck);
+    sweep(st,PAINT,roof,[...up,...down],{belly});for(const k of [-1,1])pipe(st,k*(h+.02),H+.06,.13,steel);pipe(st,0,H+rise-.1,.08,"#77736b");
+    for(const o of along(st,2.6,.5)){for(let k=1;k<=N;k++){const p=arc(k-1),q=arc(k);rib(o,p,q,.07,.07,.07,"#cfcabd");}for(const k of [-1,1])if(!(b.gaps??[]).some(([p,q,side])=>side===k&&o.s>p-.6&&o.s<q+.6))post(o,k*(h+.02),0,H+.04,.06,steel,{n:6});}
+    lamps(st,5.2,[.22],H+rise-.16,1.2,.09);
+    for(const [s,u] of b.columns){const o=between(st,s);post(o,u,-o.y,-.7,.42,"#b3b0a7",{n:16,kind:PAINT});}
+    for(const k of [-1,1])for(const run of runs(st,b.gaps,k)){sweep(run,BARS,bar,[[k*(h-.08),.14],[k*(h-.08),1.02]],{open:true});sweep(run,METAL,rail,rect(k*(h-.08)-.07,k*(h-.08)+.07,1.02,1.12));pipe(run,k*(h-.08),.16,.05,bar);
+      // Troughs close against the bars, with something growing in only some of them.
+      if(pots){sweep(run,PAINT,"#8f8b80",rect(...(k<0?[-h+.12,-h+.4]:[h-.4,h-.12]),.05,.36));for(const o of along(run,4.6,1.7)){const p=between(st,Math.max(run[0].s,o.s-.5)),q=between(st,Math.min(run.at(-1).s,o.s+.5));shrub([p,o,q],k*(h-.26),.36,.16,.2,{a:"#69764a",b:"#46543a",size:.26,dense:22});}}}
+  }
+
   // ---- One entry for each bridge design ----
   const KINDS={
     // Connaught Road Central: a concrete roof carried by a pair of beams over the middle, ribs reaching out to a thin
@@ -201,6 +214,68 @@ window.buildWalkways=function(id,{box,fade=70}={}){
       }
       for(const [s] of b.columns){const o=between(st,s);for(const u of [-h*.55,h*.55])post(o,u,-o.y,-1.1,.6,"#aaa79e",{n:18,kind:PAINT});}
     },
+    // Pacific Place to Rodney Street, over Queensway: two white wings rise to the edges from a strip of skylights with
+    // broad beams across it; white posts and long diagonals stand along both sides; grey slabs, clear railings, plants.
+    "rodney-truss"(b,st){
+      const h=b.half,H=3.5,white="#c9cecd",top=u=>H+.95*(Math.abs(u)-.9)/(h-.6);
+      sweep(st,FLOOR,"#7f807d",[[-h,0],[h,0]],{open:true,mark:1});
+      sweep(st,METAL,"#b4bab9",[[-h-.35,.1],[-h-.2,.1],[-h-.2,-.02],[h+.2,-.02],[h+.2,.1],[h+.35,.1],[h+.35,-.75],[-h-.35,-.75]]);sweep(st,METAL,"#6d6f6d",[[h+.3,-.74],[h*.5,-1.55],[-h*.5,-1.55],[-h-.3,-.74]],{open:true});
+      sweep(st,GLASS,"#cfe0de",[[-.95,H+.5],[.95,H+.5]],{s:glass,open:true,mark:2.4});for(const o of along(st,2.4,.4))rib(o,[-.95,H+.5],[.95,H+.5],.42,.5,.5,white,METAL);
+      for(const k of [-1,1]){sweep(st,METAL,white,[[k*.9,H],[k*(h+.55),top(h+.55)],[k*(h+.55),top(h+.55)+.16],[k*.95,H+.62]],{belly:"#8b908f"});
+        const bays=along(st,6.4,.6);bays.forEach((o,i)=>{post(o,k*(h+.12),-.3,top(h),.17,white,{n:10});const q=bays[i+1];if(!q)return;const a=at(o,k*(h+.12),i%2?0:top(h)-.1),c=at(q,k*(h+.12),i%2?top(h)-.1:0),w=.13;for(const [x,z] of [[o.nx*w,o.nz*w],[-o.nx*w,-o.nz*w]])quad(solid,METAL,white,[[a[0]+x,a[1]-w,a[2]+z],[c[0]+x,c[1]-w,c[2]+z],[c[0]+x,c[1]+w,c[2]+z],[a[0]+x,a[1]+w,a[2]+z]]);for(const v of [-w,w])quad(solid,METAL,white,[[a[0]+o.nx*w,a[1]+v,a[2]+o.nz*w],[c[0]+o.nx*w,c[1]+v,c[2]+o.nz*w],[c[0]-o.nx*w,c[1]+v,c[2]-o.nz*w],[a[0]-o.nx*w,a[1]+v,a[2]-o.nz*w]]);});
+        for(const run of runs(st,b.gaps,k)){blades(run,k*(h-.25),{lean:0,step:2.1,glassColour:"#a9cdc4"});for(const o of along(run,7.5,3))bench([between(st,Math.max(0,o.s-1.1)),o,between(st,Math.min(st.at(-1).s,o.s+1.1))],k*(h-.62),0,.4,.38,"#c4c4bf",{a:"#5f8038",b:"#2f4a26"});}}
+      // No column stands in the road: a broad pier of dark concrete, wider at its head, carries the far end (b.pier, metres before it).
+      for(const back of b.pier??[]){const e=st.at(-1).s-back,o=between(st,e),c="#6b665f",half=[[.55,1.3],[.62,1.5],[.95,1.9]],ys=[-o.y,-3.4,-1.5];for(let i=0;i<2;i++){const ring=(j)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,d])=>{const p=at(o,a*h*half[j][0],ys[j]);return [p[0]+o.tx*d*half[j][1],p[1],p[2]+o.tz*d*half[j][1]];}),A=ring(i),B=ring(i+1);for(let k=0;k<4;k++)quad(solid,PAINT,c,[A[k],A[(k+1)%4],B[(k+1)%4],B[k]]);}}
+    },
+    // Rodney Street to Tamar: a slim covered deck; over Harcourt Road (b.arch, metres along) two flat steel arches rise beside
+    // it, tied by crossing rods below the deck, and the roof there is open between its beams.
+    "harcourt-arch"(b,st){
+      const h=b.half,H=2.9,pale="#cfd0cb",[p,q]=b.arch,end=st.at(-1).s,part=(a,c)=>[between(st,a),...st.filter(o=>o.s>a+.05&&o.s<c-.05),between(st,c)];
+      sweep(st,FLOOR,"#8f8d87",[[-h,0],[h,0]],{open:true,mark:0});sweep(st,METAL,"#b7b9b5",[[-h-.25,.08],[h+.25,.08],[h+.25,-.75],[-h-.25,-.75]].map(([u,v])=>[u,v>0?-.02:v]));
+      for(const run of [part(0,p),part(q,end)])sweep(run,METAL,pale,rect(-h-.5,h+.5,H,H+.22));const mid=part(p,q);
+      for(const k of [-1,1]){sweep(mid,METAL,pale,rect(k*(h+.1)-.16,k*(h+.1)+.16,H,H+.26));for(const o of along(st,4,.6))post(o,k*(h-.02),0,H,.09,pale,{n:8});for(const run of runs(st,b.gaps,k))blades(run,k*(h-.1),{lean:0,step:2,glassColour:"#a9c4bd"});}
+      for(const o of along(mid,3,.5))rib(o,[-h-.1,H+.24],[h+.1,H+.24],.2,.22,.22,pale,METAL);
+      const rise=s=>{const t=(s-p)/(q-p)*2-1;return -.9+5.3*(1-t*t);},n=28;
+      for(const k of [-1,1])for(let i=0;i<n;i++){const a=p+(q-p)*i/n,c=p+(q-p)*(i+1)/n,A=between(st,a),C=between(st,c),u=k*(h+.75);for(const w of [-.3,.3])quad(solid,METAL,pale,[at(A,u+w,rise(a)-.4),at(C,u+w,rise(c)-.4),at(C,u+w,rise(c)+.4),at(A,u+w,rise(a)+.4)]);for(const v of [-.4,.4])quad(solid,METAL,pale,[at(A,u-.3,rise(a)+v),at(C,u-.3,rise(c)+v),at(C,u+.3,rise(c)+v),at(A,u+.3,rise(a)+v)]);}
+      for(const [s,u] of b.columns)post(between(st,s),u,-between(st,s).y,-.75,.5,"#b5b3ab",{n:18,kind:PAINT});
+    },
+    // Admiralty Centre to the Government Headquarters: a deep plain concrete girder under a thin greenish grey roof on steel posts.
+    "admiralty-gov"(b,st){
+      const h=b.half,H=2.9,steel="#59605f";
+      sweep(st,FLOOR,"#8b8983",[[-h,0],[h,0]],{open:true,mark:0});sweep(st,PAINT,"#a9aba8",[[-h-.2,-.02],[h+.2,-.02],[h+.2,-1.35],[-h-.2,-1.35]]);curbs(st,b.gaps,h+.05,h+.2,.2,"#a9aba8");
+      sweep(st,PAINT,"#6f7a74",rect(-h-.5,h+.5,H+.06,H+.26),{belly:"#8d928c"});for(const o of along(st,6,.5))rib(o,[-h-.4,H+.05],[h+.4,H+.05],.16,.24,.24,steel,METAL);
+      for(const k of [-1,1]){pipe(st,k*(h+.4),H+.14,.2,steel);for(const o of along(st,6,.5))post(o,k*(h-.05),0,H+.05,.1,steel,{n:8});for(const run of runs(st,b.gaps,k))blades(run,k*(h-.12),{lean:0,step:2,glassColour:"#a5beb6",metal:"#7f8583"});}
+      for(const [s,u] of b.columns)post(between(st,s),u,-between(st,s).y,-1.35,.7,"#aaa8a1",{n:18,kind:PAINT});
+    },
+    // United Centre to Pacific Place, over Queensway: a closed box of glass on a dark slab.
+    "queensway-glass"(b,st){
+      const h=b.half,H=3,dark="#4b4d4c";
+      sweep(st,FLOOR,"#85837e",[[-h,0],[h,0]],{open:true,mark:0});sweep(st,PAINT,"#6f6d68",[[-h-.3,-.02],[h+.3,-.02],[h+.3,-.8],[-h-.3,-.8]]);sweep(st,METAL,"#8d908e",rect(-h-.25,h+.25,H,H+.3));
+      for(const k of [-1,1])for(const run of runs(st,b.gaps,k)){sweep(run,GLASS,"#a3b8b6",[[k*h,.02],[k*h,H]],{s:glass,open:true,mark:1.4});pipe(run,k*h,1.05,.06,dark);for(const o of along(run,2.8,.1))post(o,k*h,0,H,.06,dark,{n:4});}
+      for(const [s,u] of b.columns)post(between(st,s),u,-between(st,s).y,-.8,.55,"#77756f",{n:18,kind:PAINT});
+    },
+    // Murray Road to Edinburgh Place: solid sides of pale panels with a steel rail inside, broad piers between long
+    // openings, a dark metal ceiling, a floor of large slabs in three greys.
+    murray(b,st){
+      const h=b.half,H=2.7,skin="#cfcec8";
+      sweep(st,FLOOR,"#4c4c4b",[[-h,0],[h,0]],{open:true,mark:1});sweep(st,PAINT,skin,[[-h-.3,-.02],[h+.3,-.02],[h+.3,-.9],[-h-.3,-.9]]);sweep(st,PAINT,skin,rect(-h-.35,h+.35,H+.02,H+.95));sweep(st,METAL,"#55585b",[[-h,H],[h,H]],{open:true});lamps(st,5,[0],H-.012,2,.14);
+      for(const k of [-1,1])for(const run of runs(st,b.gaps,k)){sweep(run,PAINT,skin,rect(k*(h+.18)-.14,k*(h+.18)+.14,-.1,1.12));pipe(run,k*(h-.06),.92,.06,"#a5a7a6");for(const o of along(run,7,1))for(const w of [-.45,.45]){const e=between(st,Math.max(0,Math.min(st.at(-1).s,o.s+w)));post(e,k*(h+.18),1.1,H+.05,.2,skin,{n:4,kind:PAINT});}}
+      for(const [s,u] of b.columns)post(between(st,s),u,-between(st,s).y,-.9,.55,"#b5b3ab",{n:18,kind:PAINT});
+    },
+    // Lambeth Walk over Cotton Tree Drive: a white roof with a broad rounded edge on square white posts, a deep pale deck,
+    // grey upright bars.
+    "cotton-tree"(b,st){
+      const h=b.half,H=2.9,white="#dfddd4";
+      sweep(st,FLOOR,"#85837e",[[-h,0],[h,0]],{open:true,mark:0});sweep(st,PAINT,"#c6c4bc",[[-h-.3,-.02],[h+.3,-.02],[h+.3,-.55],[h-.5,-1.15],[-h+.5,-1.15],[-h-.3,-.55]]);curbs(st,b.gaps,h+.05,h+.3,.18,"#c6c4bc");
+      sweep(st,PAINT,white,[[-h-1,H+.2],[-h-.8,H+.55],[-h-.2,H+.8],[h+.2,H+.8],[h+.8,H+.55],[h+1,H+.2],[h+.6,H],[-h-.6,H]],{belly:"#c9c8c1"});
+      for(const k of [-1,1]){for(const o of along(st,6,1))post(o,k*(h-.1),0,H+.02,.2,white,{n:4,kind:PAINT});for(const run of runs(st,b.gaps,k))bars(run,k*(h-.1),"#8f918f");}
+      for(const [s,u] of b.columns)post(between(st,s),u,-between(st,s).y,-1.1,.55,"#b5b3ab",{n:18,kind:PAINT});
+    },
+    // Tung Hing Lane, over Connaught Road West: a shallow vault of ribbed white sheets on blue posts, a round purlin and
+    // short tubes of light under the crown, pale green bars under a broad green rail, troughs along the floor.
+    "tung-hing"(b,st){vault(b,st,{post:"#6f9fb8",bars:"#a9c9bf",rail:"#2f7a66",roof:"#8a8272",deck:"#c9c5bb",pots:true});},
+    // Morrison Street, over Connaught Road Central: the same vault, red posts, navy bars and a buff rail.
+    morrison(b,st){vault(b,st,{post:"#b5382f",bars:"#2f3a55",rail:"#c2a475",roof:"#cfc8b6",belly:"#ebe5d4",deck:"#bdb9b0"});},
     // A plain covered link, where no photograph shows what it looks like: slab, flat roof, bars. Inferred.
     plain(b,st){
       const h=b.half,H=3.1,grey="#b3b0a7";
@@ -216,6 +291,11 @@ window.buildWalkways=function(id,{box,fade=70}={}){
   const STAIRS={
     plain:{wall:.16,rail:"#5d5248",roof:{colour:"#c4c1b7",thick:.22}},
     open:{wall:.16,rail:"#5d5248"},
+    // Tung Hing Lane: the bridge's own bars and rail, its roof carried on down as a pale sheet. Morrison Street (2022-11): in flights.
+    "tung-hing":{wall:.14,post:"#6f9fb8",rail:"#a9c9bf",hand:"#2f7a66",roof:{colour:"#a29b8b",thick:.1}},
+    // Admiralty Centre to the Government Headquarters: the bridge's thin greenish grey roof carried on down.
+    "admiralty-gov":{wall:.3,post:"#59605f",rail:"#7f8583",roof:{colour:"#6f7a74",thick:.2}},
+    morrison:{flights:3,post:"#b5382f",rail:"#2f3a55",hand:"#c2a475",side:"#c98f84",step:"#5b5955",roof:"#cfc8b6",belly:"#ebe5d4"},
     broad:{wall:0,bare:true},
     // Harbour Building: a white plate folded over the head of the stair, thin bars under a purple handrail.
     harbour:{wall:.16,rail:"#c9c8c4",hand:"#7b5a94",roof:{colour:"#e4e2da",thick:.3,flat:1.4,lip:.35}},
@@ -224,7 +304,35 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     // The General Post Office: a deep white fold of concrete over the stair and the escalator, solid parapets in steps.
     post:{wall:.95,stepped:true,cap:"#c9c7bf",roof:{colour:"#dedcd4",thick:.55,flat:2.2,lip:.5}},
   };
+  // Stairs in flights with landings between, under a vault that goes down with them: dark terrazzo with black nosings,
+  // yellow warning strips at every landing, painted sides, bars, a broad hand rail and a steel one inside it.
+  function flights({top,foot,half,back:gap=.4},own){
+    const first=solid.pos.length;
+    const L=Math.hypot(foot[0]-top[0],foot[2]-top[2]),fall=top[1]-foot[1],n=Math.max(2,Math.round(fall/.165)),m=own.flights,tx=(foot[0]-top[0])/L,tz=(foot[2]-top[2])/L,tread=Math.min(.31,(L-(m-1)*1.2)/n),rest=(L-n*tread)/(m-1),rise=fall/n;
+    const P=(s,y,u)=>[top[0]+tx*s-tz*u,y,top[2]+tz*s+tx*u],line=[[-gap,top[1]],[0,top[1]]];let s=0,y=top[1],done=0;
+    const flat=(a,b,y,c,u=half)=>quad(solid,PAINT,c,[P(a,y,-u),P(b,y,-u),P(b,y,u),P(a,y,u)],null,1);
+    for(let f=0;f<m;f++){
+      const count=Math.round(n*(f+1)/m)-done;done+=count;
+      for(let i=0;i<count;i++){quad(solid,PAINT,"#5d5c60",[P(s,y,-half),P(s,y-rise,-half),P(s,y-rise,half),P(s,y,half)]);flat(s-.06,s,y+.004,"#26262a");y-=rise;if(i<count-1){flat(s,s+tread,y,own.step);s+=tread;}}
+      line.push([s,y]);if(f<m-1){const e=s+tread+rest;flat(s,e,y,own.step);for(const a of [s+.22,e-.72])flat(a,a+.42,y+.005,"#a8823a",half-.08);s=e;line.push([s,y]);}
+    }
+    const st=stations(line.map(([a,b])=>[top[0]+tx*a,b,top[2]+tz*a]),1.25),H=2.6,up=.5,e=half+.38,N=6,arc=k=>{const a=-1+2*k/N;return [a*e,H+up*(1-a*a)];},over=[],under=[];
+    for(let k=0;k<=N;k++){const [u,v]=arc(k);over.push([u,v+.05]);under.unshift([u,v]);}
+    sweep(st,PAINT,"#a9a69c",[[-half-.14,-.2],[half+.14,-.2],[half+.14,-.42],[-half-.14,-.42]]);
+    for(const k of [-1,1]){const side=(a,b,c,d,kind,tone)=>sweep(st,kind,tone,rect(...(k<0?[-b,-a]:[a,b]),c,d));side(half,half+.14,-.42,.16,PAINT,own.side);sweep(st,BARS,own.rail,[[k*(half+.07),.16],[k*(half+.07),1.02]],{open:true});side(half-.03,half+.17,1.02,1.1,PAINT,own.hand);side(half-.12,half-.07,.86,.91,METAL,"#b9bcbc");}
+    sweep(st,PAINT,own.roof,[...over,...under],{belly:own.belly});
+    for(const o of along(st,1.3,.3))for(let k=1;k<=N;k++)rib(o,arc(k-1),arc(k),.08,.09,.09,"#d6cfbd");
+    // One post on each side at every break and midway along a flight, up to a beam under the edge of the vault.
+    for(const k of [-1,1])sweep(st,PAINT,own.roof,rect(k*(half+.07)-.05,k*(half+.07)+.05,H+.06,H+.19));
+    for(const [a] of line.slice(1)){const o=between(st,Math.max(.1,Math.min(st.at(-1).s-.1,a+gap)));for(const k of [-1,1])post(o,k*(half+.07),-.4,H+.1,.075,own.post,{n:4});}
+    for(const o of along(st,2.4,.8))if(line.every(([a])=>Math.abs(o.s-a-gap)>.8))for(const k of [-1,1])post(o,k*(half+.07),0,H+.1,.075,own.post,{n:4});
+    // One long line of narrow dark trays hangs below the crown, a tube in every second one.
+    for(const [i,o] of along(st,1.35,.7).entries()){const run=[between(st,Math.max(0,o.s-.6)),between(st,Math.min(st.at(-1).s,o.s+.6))],y=H+up-.3;sweep(run,METAL,"#3b3733",rect(-.12,.12,y,y+.05));if(i%2===0)quad(solid,LAMP,"#f3e3bd",[[0,-.035],[1,-.035],[1,.035],[0,.035]].map(([e,u])=>at(run[e],u,y-.006)));}
+    for(const [a,b] of line.slice(2,-1))if(b>1.6)for(const k of [-1,1])post(between(st,a+gap+.1),k*(half-.25),-b+foot[1],-.4,.16,"#b3b0a7",{n:10,kind:PAINT});
+    for(let i=first+1;i<solid.pos.length;i+=3)solid.pos[i]=Math.max(foot[1],solid.pos[i]);   // the last flight ends on the street, not in it
+  }
   function stair({top,foot,half,style,moving,cover,back:gap=.4}){
+    if(STAIRS[style].flights)return flights({top,foot,half,back:gap},STAIRS[style]);
     const own=STAIRS[style],L=Math.hypot(foot[0]-top[0],foot[2]-top[2]),fall=top[1]-foot[1],n=Math.max(2,Math.round(fall/.165)),tx=(foot[0]-top[0])/L,tz=(foot[2]-top[2])/L,o={x:top[0],y:top[1],z:top[2],tx,tz,nx:-tz,nz:tx,s:0},P=(s,y,u)=>[o.x+tx*s+o.nx*u,y,o.z+tz*s+o.nz*u],Y=s=>top[1]-fall*Math.max(0,Math.min(1,s/L)),c=moving?"#6f7170":"#a5a29a",pale=own.tiles?"#c6c8c4":style==="post"?"#d6d4cc":"#b8b4aa",mark=own.tiles?3:0;
     for(let i=0;i<n;i++){const s0=L*i/n,s1=L*(i+1)/n,y0=top[1]-fall*i/n,y1=top[1]-fall*(i+1)/n;quad(solid,PAINT,c,[P(s0,y1,-half),P(s1,y1,-half),P(s1,y1,half),P(s0,y1,half)]);quad(solid,PAINT,"#8d8a83",[P(s0,y0,-half),P(s0,y1,-half),P(s0,y1,half),P(s0,y0,half)]);
       if(own.bare)quad(solid,PAINT,"#c9a93e",[P(s0-.07,y0+.006,-half),P(s0,y0+.006,-half),P(s0,y0+.006,half),P(s0-.07,y0+.006,half)]);}
@@ -250,7 +358,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     }else{const T0=roof.thick,lip=roof.lip??0;for(let i=1;i<line.length;i++){const [a,b]=[line[i-1],line[i]],R=(d,u)=>[P(a[0],a[1]+d,u),P(b[0],b[1]+d,u)];
         const face=(d0,w0,d1,w1,m)=>{const [p,q]=R(d0,w0),[r1,t]=R(d1,w1);quad(solid,PAINT,roof.colour,[p,q,t,r1],null,m);};face(T0,u0,T0,u1,1);face(0,u0,0,u1,2);for(const u of [u0,u1])face(-lip*.4,u,T0+lip*.6,u,0);}
       for(const [s,y] of [line[0],line.at(-1)])quad(solid,PAINT,roof.colour,[P(s,y,u0),P(s,y,u1),P(s,y+T0,u1),P(s,y+T0,u0)]);
-      for(const f of style==="post"?[.5,.97]:[.03,.5,.97])for(const u of [u0+.38,u1-.38]){const s=L*f,y=Y(s),hi=s<flat?top[1]+v:line.at(-2)[1]+(line.at(-1)[1]-line.at(-2)[1])*(s-line.at(-2)[0])/(line.at(-1)[0]-line.at(-2)[0]);post({...o,x:o.x+tx*s,z:o.z+tz*s,y},u,cover?-y+foot[1]:0,hi-y,cover?.16:.08,cover?"#d6d4cc":"#a9aaa6",{n:cover?12:6,kind:cover?PAINT:METAL});}}
+      for(const f of style==="post"?[.5,.97]:[.03,.5,.97])for(const u of [u0+.38,u1-.38]){const s=L*f,y=Y(s),hi=s<flat?top[1]+v:line.at(-2)[1]+(line.at(-1)[1]-line.at(-2)[1])*(s-line.at(-2)[0])/(line.at(-1)[0]-line.at(-2)[0]);post({...o,x:o.x+tx*s,z:o.z+tz*s,y},u,cover?-y+foot[1]:0,hi-y,cover?.16:.08,cover?"#d6d4cc":own.post??"#a9aaa6",{n:cover?12:6,kind:cover?PAINT:METAL});}}
   }
   // The floor between a bridge and the heads of its stairs, with a railing along what is left open.
   function landing({y,ring,rails,style}){
@@ -325,6 +433,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
   for(const [s,clear] of [[solid,false],[glass,true]]){
     if(!s.index.length)continue;
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(s.pos,3));g.setAttribute("color",new T.Float32BufferAttribute(s.col,3));g.setAttribute("way",new T.Float32BufferAttribute(s.way,4));g.setIndex(s.index);g.computeVertexNormals();for(const [i,...n] of s.round)g.attributes.normal.setXYZ(i,...n);
+    for(const k in s)s[k].length=0;   // copied into the mesh; the materials would keep these alive
     const o=new T.Mesh(g,material(clear));o.name=clear?"walkway-glass":"walkways";o.castShadow=o.receiveShadow=!clear;if(clear)o.renderOrder=3;root.add(o);
   }
   root.userData.show=t=>{uniforms.hkIn.value=t;root.visible=t>0;};

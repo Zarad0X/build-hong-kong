@@ -1,7 +1,7 @@
 // Surfaces that flicker while the map turns: two faces of different materials lying in one plane, or
 // closer than the depth buffer can tell apart. Each frame the one or the other wins.
 //
-//   npm run flicker -- <id> ...    places in model metres, largest first
+//   npm run flicker -- <id> ...    places in model metres, largest first; <id> may also be a street area
 //
 // Every triangle of the close exterior is put on a grid in its own plane; a cell that two materials
 // claim within `gap` metres, both facing the same way, is counted. Glass and other see-through sheets are left out,
@@ -82,12 +82,34 @@ export function flickerReport(ctx,model,{cell,gap,least}=flickerRule){
   });
 }
 
+// The same for the buildings of a street area. All of them share one material, so faces are told apart by their colour,
+// and each is met by points laid over it rather than by a grid: hand-drawn walls may stand a hair askew.
+// Two faces of one material whose colours differ by less than `12` of 255 may share a plane: nobody can see them change places.
+const alike=(f,g)=>f.kind===g.kind&&f.tone&&g.tone&&f.tone.every((v,i)=>Math.abs(v-g.tone[i])<12);
+export function areaFlicker(ctx,root,{near=.004,step=.4,least=.12}={}){
+  const faces=[],cells=new Map(),points=[],half=ctx.THREE.DataUtils.fromHalfFloat,cell=(x,y,z)=>(Math.floor(x/step)+4096)*67108864+(Math.floor(y/step)+64)*16384+Math.floor(z/step)+4096,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  root.traverse(o=>{const g=o.geometry;if(!g||/veil/.test(o.name))return;const {position:p,info}=g.attributes,ix=g.index,tint=g.attributes.tint??g.attributes.wall;
+    for(let i=0,n=ix?ix.count:p.count;i<n;i+=3){const v=[0,1,2].map(j=>ix?ix.getX(i+j):i+j),q=v.map(k=>[p.getX(k),p.getY(k),p.getZ(k)]),c=cross(sub(q[1],q[0]),sub(q[2],q[0])),l=Math.hypot(...c);if(l<.1)continue;
+      const tone=tint?[0,1,2].map(j=>tint.array[v[0]*tint.itemSize+j]*(tint.array instanceof Float32Array?255:1)):null,kind=info?Math.floor(half(info.array[v[0]*4])):-1;
+      faces.push({q,n:c.map(w=>w/l),area:l/2,tone,kind,look:o.name.replace("street-","")+" "+(tint?[0,1,2].map(j=>+tint.array[v[0]*tint.itemSize+j].toFixed(3)).join():"")+(info?" "+Math.floor(half(info.array[v[0]*4])):"")});}});
+  faces.forEach((f,id)=>{const L=[0,1,2].map(i=>Math.hypot(...sub(f.q[(i+1)%3],f.q[i]))),o=L.indexOf(Math.max(...L)),[a,b,c]=[0,1,2].map(i=>f.q[(o+i)%3]),rows=Math.max(1,Math.round(2*f.area/L[o]/step));let count=0;
+    for(let j=0;j<rows;j++){const v=(j+.37)/rows,cols=Math.max(1,Math.round(L[o]*(1-v)/step));for(let i=0;i<cols;i++){const u=(i+.41)/cols*(1-v),x=[0,1,2].map(k=>a[k]+(b[k]-a[k])*u+(c[k]-a[k])*v),at=cell(...x);points.push([id,x]);count++;if(!cells.has(at))cells.set(at,[]);const list=cells.get(at);if(list.at(-1)!==id)list.push(id);}}
+    f.share=f.area/count;});
+  const found=new Map(),inside=(f,x)=>[0,1,2].every(i=>dot(cross(sub(f.q[(i+1)%3],f.q[i]),sub(x,f.q[i])),f.n)>1e-3);
+  for(const [id,x] of points){const f=faces[id],met=new Set([id]);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let c=-1;c<2;c++)for(const o of cells.get(cell(x[0]+a*step,x[1]+b*step,x[2]+c*step))??[]){if(met.has(o))continue;met.add(o);const g=faces[o];
+    if(g.look===f.look||alike(f,g)||dot(g.n,f.n)<.998||Math.abs(dot(sub(x,g.q[0]),g.n))>near||!inside(g,x))continue;
+    const pair=[f.look,g.look].sort().join("  |  "),e=found.get(pair)??{pair,area:0,from:[...x],to:[...x]};e.area+=f.share/2;for(let k=0;k<3;k++){e.from[k]=Math.min(e.from[k],x[k]);e.to[k]=Math.max(e.to[k],x[k]);}found.set(pair,e);}}
+  return [...found.values()].filter(e=>e.area>=least).sort((a,b)=>b.area-a.area).map(e=>({pair:e.pair,area:+e.area.toFixed(1),from:e.from.map(v=>+v.toFixed(1)),to:e.to.map(v=>+v.toFixed(1))}));
+}
+
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const ids=process.argv.slice(2);
   if(!ids.length){console.log("npm run flicker -- <id> ...");process.exit(1);}
   const places=await loadRegistry();
   for(const arg of ids){
-    const ctx=await atlasContext(),T=ctx.THREE,all=new T.Group(),members=arg.split("+").map(id=>places.find(p=>p.id===id)??(()=>{throw new Error("沒有登記 "+id);})());
+    const ctx=await atlasContext(),T=ctx.THREE,street=ctx.HK_STREETS.find(s=>s.id===arg);let found;
+    if(street){await ctx.HK_LOADER.loadProps?.(street.props??[],"close");await ctx.HK_LOADER.files([...street.scripts,...street.planting??[]]);found=areaFlicker(ctx,ctx.buildStreetBlocks(arg));}
+    else{const all=new T.Group(),members=arg.split("+").map(id=>places.find(p=>p.id===id)??(()=>{throw new Error("沒有登記 "+id);})());
     // Several joined with + stand as they do on the map, in the frame of the first.
     const [home]=members,K=Math.cos(home.coordinates[1]*Math.PI/180)*111320,inner=new T.Group();all.add(inner);
     for(const place of members){
@@ -97,8 +119,8 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       model.rotation.y=-place.heading*Math.PI/180;inner.add(model);
     }
     all.rotation.y=home.heading*Math.PI/180;
-    const found=flickerReport(ctx,all);
-    console.log(arg,found.length?"":"沒有疊面");
-    for(const f of found.slice(0,24))console.log(`  ${f.area} m²  ${f.pair}  x ${f.from[0]}…${f.to[0]}  y ${f.from[1]}…${f.to[1]}  z ${f.from[2]}…${f.to[2]}`);
+    found=flickerReport(ctx,all);}
+    console.log(arg,found.length?found.reduce((a,f)=>a+f.area,0).toFixed(0)+" m²":"沒有疊面");
+    for(const f of found.slice(0,60))console.log(`  ${f.area} m²  ${f.pair}  x ${f.from[0]}…${f.to[0]}  y ${f.from[1]}…${f.to[1]}  z ${f.from[2]}…${f.to[2]}`);
   }
 }

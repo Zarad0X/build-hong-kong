@@ -12,6 +12,7 @@ window.HK_PROPS.rooms = function({ hk, seed = 1 }) {
   const T = window.THREE;
   // A name does as well as a number; the shader needs a small number.
   if (!Number.isFinite(seed)) seed = Math.floor(window.HK_PROPS.lib.rng(String(seed) + ":rooms")() * 97) + 1;
+  // Colours are three shares of light, or any colour three.js reads ("#c9b9a0").
   // hang: share of windows with [side curtains, a sheer, a blind, curtains drawn]; the others are bare.
   // cell: a wider or taller sheet of glass is divided into rooms of about this size. depth: of the room.
   // lit: share with the light on. mirror: reflection seen square on. fill: furniture. shelves: goods on the walls.
@@ -118,7 +119,7 @@ window.HK_PROPS.rooms = function({ hk, seed = 1 }) {
   function rooms(material, kind = "home", over = {}) {
     if (!KINDS[kind]) throw new Error(`HK_PROPS.rooms: no kind "${kind}". There are: ${Object.keys(KINDS).join(", ")}.`);
     if (!material.isMeshStandardMaterial) throw new Error("HK_PROPS.rooms: the glass must be a MeshStandardMaterial.");
-    const k = { ...KINDS[kind], ...over }, v = c => new T.Vector3(...c);
+    const k = { ...KINDS[kind], ...over }, v = c => new T.Vector3(...(Array.isArray(c) ? c : new T.Color(c).toArray()));
     // The rooms are painted on the pane, so it is no longer see-through: nothing to sort, and one layer to draw.
     Object.assign(material, { transparent: false, opacity: 1, metalness: 0, roughness: Math.max(.08, Math.min(material.roughness, .25)), depthWrite: true });
     const own = {
@@ -212,6 +213,8 @@ window.HK_PROPS.rooms = function({ hk, seed = 1 }) {
       }
       const d = done.get(g); o.geometry = d.geometry; found += d.windows * (o.isInstancedMesh ? o.count : 1);
     });
+    // Run before the meshes were made, it would leave every window blank and say nothing.
+    if (materials.size && !done.size) throw new Error("HK_PROPS.rooms: finish() found no pane under this root. Build the meshes first.");
     return { windows: found };
   };
   rooms.night = night;

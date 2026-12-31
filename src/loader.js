@@ -90,11 +90,12 @@
   window.buildHongKongLandmark=(id,detail)=>{
     const tier=tierFor(detail);
     if(!loader.ready(id,tier)) throw new Error(`${id} 的${tier==="map"?"遠景":"近景"}腳本尚未載入。先呼叫 HK_LOADER.load("${id}","${tier}")。`);
-    const name=(districts.get(id)??places.get(id)).builder;
+    const place=districts.get(id)??places.get(id),name=place.builder;
     const build=window[name];
     if(typeof build!=="function") throw new Error(`${id} 的生成器 window.${name} 不存在。`);
     const result=build(detail);
     result.name=id;
+    if(place.occlusion&&tier!=="map")window.HK_OCCLUSION.apply(result,{street:detail==="mapExterior"});
     return result;
   };
 })();

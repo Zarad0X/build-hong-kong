@@ -111,6 +111,22 @@ const renderer=`
   function shoot(scene,renderer,canvas,camera){renderer.render(scene,camera);const d=canvas.toDataURL("image/png");renderer.dispose();renderer.forceContextLoss();return d;}
 `;
 
+// Railings on their own floors: what stands in them, how they climb and how they end.
+const RUNS=(R=>[{...R,path:[[0,0,0],[3,0,0],[3,0,-2]]},{...R,path:[[4,0,0],[7,0,0]],infill:"glass",gap:.1,fixings:["plates","clamps"],topShape:"flat",top:.1,finish:"steel",colour:"#b9bab8",handrail:.9},{...R,path:[[8,0,0],[11,0,0]],infill:"mesh",gap:.1,fixings:"clamps",post:.06,colour:"#4b5a55"},{...R,path:[[12,0,0],[15,0,0]],infill:"glass",fixings:"channel",posts:0,top:.05,finish:"steel",colour:"#b9bab8"},
+  {...R,path:[[0,0,4],[1.2,0,4],[3.9,1.5,4],[5.5,1.5,4]],risers:[0,9,0]},{...R,path:[[7,0,4],[9.7,1.5,4]],risers:9,infill:"none",postShape:"round",finish:"steel",colour:"#c6c7c5",ends:"down",posts:2.4,handrail:.78},{...R,path:[[11,0,4],[13,0,4],...[1,2,3,4,5,6].map(i=>[13+2*Math.sin(i*Math.PI/12),0,6-2*Math.cos(i*Math.PI/12)])],infill:"none",rails:[.2,.55],postShape:"round",top:.06,post:.05,colour:"#8d9192"}])({height:1.1,infill:"bars",posts:1.5,fixings:"plates"});
+// Letters on a wall: thick and thin strokes, light in front and behind, on a board, down a blade, and of steel.
+const LINES=(hei=>[{text:"ADMIRALTY CENTRE",font:"Georgia,serif",at:[-.2,4.2,0],height:.46,depth:.12,off:.06,colour:"#3b3d44",side:"#26272c"},{text:"海富中心",font:hei,weight:600,at:[6,4.2,0],height:.7,depth:.12,off:.05,colour:"#3b3d44"},{text:"中環街市",font:'"Songti TC","Noto Serif TC",serif',at:[6,2.9,0],height:.6,depth:.08,colour:"#b98a3c",side:"#6d4e1e"},
+  {text:"COACH",font:"Didot,Georgia,serif",at:[-1.6,2.9,0],height:.34,depth:.03,off:.03,light:"halo",colour:"#e8c893"},{text:"watsons",font:"Arial,sans-serif",weight:700,at:[2.2,2.9,0],height:.42,depth:.05,light:"face",colour:"#ffffff",side:"#0d6a6a",board:{width:2.6,height:.8,depth:.16,colour:"#12a79c"}},
+  {text:"大藥房",font:hei,weight:800,vertical:true,at:[8.6,3.4,0],height:1.9,depth:.04,colour:"#ffffff",board:{width:.9,height:2.3,depth:.2,colour:"#b3242c",both:true}},{text:"HOTEL & Restaurant",font:"Helvetica,Arial,sans-serif",weight:500,at:[1.2,1.9,0],height:.3,depth:.04,off:.03,finish:"steel",colour:"#c9cac8"},{text:"龍華藥妝 24小時",font:hei,at:[5.4,1.9,0],height:.4,depth:0,colour:"#f4d53a",board:{width:3.2,height:.6,depth:.12,colour:"#1f5fae",lit:true}}])('"PingFang TC","Noto Sans TC",sans-serif');
+// Four trades that have little in common, and what is odd about each front.
+const SHOPS=[{width:6,head:2.8,bays:["glass",["door",1.7],"glass"],sells:"clothes",figures:4,fascia:{height:.8,under:"spots"},lamps:"spots",light:"warm",flooring:"wood",floorColour:"#a88a66"},
+  {width:5,head:2.6,floor:.3,setback:.7,bays:["glass",["open",1.6],"glass"],sells:"medicine",header:"#d9622c",cards:"#ef8b2c",lamps:"tubes",light:"cool",frame:"#1f5fae",fascia:{height:.7,out:.25,colour:"#1f5fae"},sill:.2},
+  {width:5,head:3,bays:["glass","glass",["door",1]],sells:"bags",sill:.4,transom:2.3,frame:"#b9bab8",base:"#2b2a29",wall:"#c9a27a",lamps:"pendants",light:"warm"},
+  {width:4.5,head:2.7,frameWidth:0,bays:["glass",["door",1.6],"glass"],sells:"shoes",window:"cases",lamps:"panels",fascia:{height:.5,colour:"#e8e6e0"}},
+  {width:5,head:2.7,bays:[["open",2],["glass",3]],grid:[2,1],sells:"nothing",lit:true,lamps:"tubes",own:[{what:"shelves",on:"back",at:[.6,.1],size:[3.4,2.2],sells:"medicine",tones:["#e9eef0","#2f3a5c","#d9b98a"],rows:7},{what:"shelves",on:"left",at:[2,.1],size:[2.6,2],sells:"bags",tones:["#2a2422","#b98d5e"]},{what:"rail",on:"floor",at:[1.2,1.4],size:[1.4,.95],tones:["#23262b","#8a93a0"]},
+    {what:"box",at:[-1.6,1.2],size:[.6,.9,.5],colour:"#b0242c"},{what:"panel",on:"glass",at:[.4,2.3],size:[.4,.3],colour:"#ee8a2a"},{what:"panel",on:"glass",at:[1.4,2.3],size:[.4,.3],colour:"#ee8a2a"},{what:"panel",on:"back",at:[.6,2.5],size:[3,.3],colour:"#f4f1e8",lit:true,out:.5}]}],
+  MORE=[["books","table","pendants","warm"],["jewels","cases","spots","warm"],["phones","nothing","panels","cool"],["food","nothing","pendants","warm"],["drinks","nothing","tubes","cool"],["cosmetics","blocks","spots","neutral"]].map(([sells,window,lamps,light])=>({width:4.4,head:2.7,bays:["glass",["door",1.6]],sells,window,lamps,light,fascia:{height:.5}}));
+
 const pages={
   banyanClose:`(()=>{${renderer}
     return grid((seed,detail)=>P.tree({species:"banyan",seed},detail),undefined,{elevation:.16,margin:.78,caption:(p,s)=>{const d=p.userData.prop;
@@ -186,6 +202,40 @@ const pages={
     k.finish();const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.99,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(4.2,0,5);scene.add(man);shadows(man);
     fitShadow(key,new T.Box3(new T.Vector3(-18,0,-17),new T.Vector3(18,9,9)));
     const camera=new T.PerspectiveCamera(${fov},1.9,.1,400);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Escalators between two floors, with the upper floor cut open as their plan says. A figure of 1.7 m stands below.
+  escalator:(options,eye,look,fov=50)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),s=P.street({hk}),o=${JSON.stringify(options)},p=P.escalator.plan(o),e=P.escalator({hk,...o});scene.add(e);
+    const slab=(x0,x1,z0,z1,y,m)=>{const b=new T.Mesh(new T.BoxGeometry(x1-x0,.3,z1-z0),m);b.position.set((x0+x1)/2,y-.15,(z0+z1)/2);b.castShadow=b.receiveShadow=true;scene.add(b);};
+    const stone=s.paving(0x9b9790,[.6,.6],0),[from]=p.opening(.3),w=p.width/2,far=p.end+7;
+    // The lower floor stops at the plates and is open over the pit; the upper one begins behind its plates.
+    for(const [y,x0,x1,a,b] of [[0,-8,far,p.start,p.breaks[0]+1],[p.rise,from-1,far,from-1,p.end]]){slab(x0,a,-w-5,w+5,y,stone);slab(b,x1,-w-5,w+5,y,stone);slab(a,b,-w-5,-w-.02,y,stone);slab(a,b,w+.02,w+5,y,stone);}
+    const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-.4,0,w+1.3);man.castShadow=true;scene.add(man);
+    fitShadow(key,new T.Box3().setFromObject(e));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Each run on a floor or a flight of its own.
+  railing:(runs,eye,look,fov=50,detail)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),rail=P.railing({hk,seed:"gallery"},${JSON.stringify(detail)}),list=${JSON.stringify(runs)},stone=new T.MeshStandardMaterial({color:0xa89f92,roughness:.8});
+    const block=(x0,x1,y0,y1,z0,z1,m=stone)=>{const b=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);b.castShadow=b.receiveShadow=true;scene.add(b);};
+    for(const o of list){const p=rail(o);for(const g of p.legs){const z=g.a[2],[x0,x1]=[g.a[0],g.b[0]];for(let i=1;i<g.n;i++)block(x0+(x1-x0)*i/g.n,x1,g.a[1],g.b[1]*i/g.n,z-1.4,z+.2);if(!g.n&&g.a[1]>.1||g.n)block(g.n?x1:x0,g.n?x1+.3:x1,0,g.b[1],z-1.4,z+.2);}}
+    const all=rail.finish(scene);window.lastProp=all.reduce((t,m)=>t+m.geometry.index.count/3,0);block(-20,36,-.3,0,-14,16,P.street({hk}).paving(0x9b9790,[.6,.6],0));fitShadow(key,new T.Box3(new T.Vector3(-1,0,-3),new T.Vector3(16,3,7)));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Letters on a stone wall.
+  lettering:(lines,eye,look,fov=50,detail)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),letters=P.lettering({hk,seed:"gallery"},${JSON.stringify(detail)});for(const o of ${JSON.stringify(lines)})letters(o);const all=letters.finish(scene);window.lastProp=all.reduce((t,m)=>t+m.geometry.index.count/3,0);
+    const wall=new T.Mesh(new T.BoxGeometry(20,6,.4),new T.MeshStandardMaterial({color:0xbdb2a2,roughness:.8}));wall.position.set(3,3,-.2);wall.receiveShadow=true;scene.add(wall);fitShadow(key,new T.Box3(new T.Vector3(-4,1,-1),new T.Vector3(10,5,1)));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
+  // Shops side by side in a plain wall, 0.8 m of it between them, with a figure of 1.7 m on the pavement.
+  shopfront:(shops,eye,look,fov=50,detail)=>`(()=>{${renderer}
+    const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
+    const hk=window.makeHKFinishes(scene,undefined),set=P.shopfront({hk,seed:"gallery"},${JSON.stringify(detail)}),list=${JSON.stringify(shops)},stone=new T.MeshStandardMaterial({color:0xa89f92,roughness:.8});
+    const block=(x0,x1,y0,y1,z0,z1,m=stone)=>{const b=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);b.castShadow=b.receiveShadow=true;scene.add(b);};
+    let x=0;for(const o of list){block(x-.8,x,0,5,-.3,0);const p=set({...o,at:[x+o.width/2,0,0]});block(x,x+o.width,o.head,5,-.3,0);x+=o.width+.8;}block(x-.8,x,0,5,-.3,0);const all=set.finish(scene);window.lastProp=all.reduce((t,m)=>t+m.geometry.index.count/3,0);
+    block(-20,x+20,-.3,0,-12,14,P.street({hk}).paving(0x9b9790,[.6,.6],0));const man=new T.Mesh(new T.CapsuleGeometry(.2,1.3,4,12).translate(0,.85,0),new T.MeshStandardMaterial({color:0x6d7f8c}));man.position.set(-.4,0,.6);man.castShadow=true;scene.add(man);
+    fitShadow(key,new T.Box3(new T.Vector3(-1,0,-1),new T.Vector3(x,5,3)));
+    const camera=new T.PerspectiveCamera(${fov},1.9,.05,300);camera.position.set(${eye});camera.lookAt(${look});renderer.render(scene,camera);return canvas.toDataURL();})()`,
   // Ground that dissolves into the map: a road round a corner, and a brick apron all round a building.
   fade:`(()=>{${renderer}
     const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
@@ -413,12 +463,20 @@ async function gallery(){
       ["minibus-front",pages.minibus([[{seed:3,roof:"red"},0,0]],"9.2,1.6,5.2","0,1.3,0",36)],["minibus-side",pages.minibus([[{seed:4,roof:"green",route:"22",to:["薄扶林花園","PFL GARDEN"]},0,0]],"6.5,1.8,-7.5","0,1.3,0",42)],["minibus-rear",pages.minibus([[{seed:5,roof:"green"},0,0]],"-7.6,1.9,-5","0,1.3,0",38)],
       ["minibus-far",pages.minibus([[{seed:1,roof:"red",detail:"map"},0,0],[{seed:2,roof:"green",detail:"map"},0,3.6,3.14]],"11,4,13","0,1.1,1.8",34)],["minibus-grid",pages.minibusGrid()],["minibus-grid-map",pages.minibusGrid("map")],
       ["ferry-lamma",pages.ferry([[{model:"lamma",name:["SEA STAR","海鈴"],dirt:.5},0,0]],"34,5.5,17","5,3.2,0",36)],["ferry-bay",pages.ferry([[{model:"bay",name:"DiscoveryBay 3",dirt:.4},0,0]],"24,5,36","1,4,0",42)],["ferry-swift",pages.ferry([[{model:"swift",dirt:.4},0,0]],"17,5,-38","-1,3.4,0",38)],
+      ["ferry-jet-side",pages.ferry([[{model:"jet",hull:"red",dirt:.4},0,0]],"14,7,95","0,4.6,0",19)],["ferry-jet-bow",pages.ferry([[{model:"jet",hull:"blue",dirt:.4},0,0]],"52,10,30","6,3.6,0",30)],["ferry-jet-stern",pages.ferry([[{model:"jet",hull:"white",dirt:.4},0,0],[{model:"jet",hull:"red",dirt:.4},0,20]],"-50,13,50","-4,3,9",32)],["ferry-jet-far",pages.ferry([[{model:"jet",hull:"red",detail:"map"},0,0],[{model:"jet",hull:"blue",detail:"map"},0,18]],"50,16,75","2,3,8",27)],
       ["ferry-triple",pages.ferry([[{model:"triple",name:["XIN FEI","新飛"],dirt:.5},0,0]],"34,7,92","0,7,0",36)],["ferry-triple-bow",pages.ferry([[{model:"triple",name:["XIN FEI","新飛"],dirt:.5},0,0]],"58,5,22","18,7,0",42)],["ferry-stern",pages.ferry([[{model:"lamma"},0,0],[{model:"bay"},-2,16],[{model:"swift"},0,-14]],"-42,12,22","0,2,0",36)],["ferry-far",pages.ferry([[{model:"lamma",detail:"map"},0,0],[{model:"bay",detail:"map"},0,16],[{model:"swift",detail:"map"},0,-14],[{model:"triple",detail:"map"},0,-36]],"70,30,70","0,3,-6",36)],
       ["tram-front",pages.tram([[{seed:3,number:25,to:["跑馬地","Happy Valley"],wrap:null},0,0]],"25.4,1.92,12.3","3.95,2.56,1.57",13.9)],["tram-left",pages.tram([[{seed:4,number:157,to:["筲箕灣","Shau Kei Wan"],wrap:"#45214a"},0,0]],"10,2.1,-11.5","0,2.4,0",36)],["tram-rear",pages.tram([[{seed:6,number:41,to:["堅尼地城","Kennedy Town"],wrap:["#93b4ca","#dda513"]},0,0]],"-11.6,3,9","0,2.4,0",36)],
       ["tram-near",pages.tram([[{seed:3,number:25,wrap:null},0,0]],"7.6,1.7,2.4","3.6,1.6,.2",52)],["tram-truck",pages.tram([[{seed:3,number:25,wrap:null},0,0]],"2.4,1.3,5","0,.9,0",44)],["tram-far",pages.tram([[{seed:1,wrap:null,detail:"map"},0,0],[{seed:2,wrap:"#a81526",detail:"map"},0,4.4,3.14]],"16,6,18","0,2.2,2.2",32)],["tram-grid",pages.tramGrid()],["tram-grid-map",pages.tramGrid("map")],
       ["rooms-home",pages.rooms("home","5,6,15","0,7.5,0",48)],["rooms-home-near",pages.rooms("home","-1.2,1.7,3.4",".2,2.2,0",50)],["rooms-home-night",pages.rooms("home","5,6,15","0,7.5,0",48,1)],["rooms-hotel",pages.rooms("hotel","-6,5,15","0,6,0",46)],
       ["rooms-office",pages.rooms("office","9,5,17","0,8,0",50)],["rooms-shop",pages.rooms("shop","-3,1.7,7","1,1.7,0",56)],["rooms-hall",pages.rooms("hall","-2.4,1.7,6","0,1.7,0",56)],["rooms-far",pages.rooms("home","60,20,110","0,8,0",16)],
       ["ground-fade",pages.fade],["roadside-all",pages.roadside("2,3.2,13","0,1.2,-3",64)],["roadside-near",pages.roadside("3.2,1.65,7.2","7.4,1.3,1",62)],["roadside-seed",pages.roadside("2,3.2,13","0,1.2,-3",64,"other")],
+      ["escalator-side",pages.escalator({rise:5,directions:"up"},"4.5,3.2,13","5.6,2.6,0",50)],["escalator-below",pages.escalator({rise:5,directions:"up"},"9.6,1.4,5.4","6.4,2.6,0",70)],
+      ["escalator-foot",pages.escalator({rise:5,flights:2,directions:["up","down"],light:"skirt",border:false,steps:"#3a3b3d",panel:"#77706a"},"-3.6,1.65,2.2","2.5,1.5,0",56)],["escalator-top",pages.escalator({rise:5,flights:2,directions:["down","up"]},"13.6,6.65,.9","9.4,4.6,.9",60)],
+      ["escalator-steps",pages.escalator({rise:12,light:"handrail"},"1.9,1.75,.1","5.4,2.6,0",62)],["escalator-panel",pages.escalator({rise:5,flights:2,balustrade:"panel"},"-4.2,2.3,3.4","2.5,1.4,0",50)],["escalator-panel-top",pages.escalator({rise:5,flights:2,balustrade:"panel"},"15,6.7,3","11.2,5.4,.4",50)],
+      ["railing-row",pages.railing(RUNS,"7.5,3.4,12","7.5,.6,2",62)],["railing-near",pages.railing(RUNS,"4.4,1.7,2.4","5.2,.6,0",64)],["railing-stairs",pages.railing(RUNS,"5.6,1.8,7.6","5.6,1.2,4",72)],["railing-far",pages.railing(RUNS,"7.5,3.4,12","7.5,.6,2",62,"map")],
+      ["lettering-row",pages.lettering(LINES,"3,2.6,8.6","3,3,0",50)],["lettering-near",pages.lettering(LINES,"-2.6,3.4,2.2","-1.2,3.7,0",56)],["lettering-boards",pages.lettering(LINES,"6.4,2.4,2.8","6.6,2.9,0",60)],["lettering-far",pages.lettering(LINES,"3,2.6,8.6","3,3,0",50,"map")],
+      ["shopfront-row",pages.shopfront(SHOPS,"12,1.7,10.5","11.6,1.9,0",82)],["shopfront-near",pages.shopfront(SHOPS,"2.2,1.6,3.4","3.4,1.5,-1.4",66)],["shopfront-steps",pages.shopfront(SHOPS,"8.6,1.6,3.2","9.6,1.5,-1.4",66)],["shopfront-bags",pages.shopfront(SHOPS,"14.4,1.6,2.8","15.6,1.5,-1.4",66)],["shopfront-cases",pages.shopfront(SHOPS,"20.6,1.6,2.6","21.2,1.4,-1.4",66)],
+      ["shopfront-own",pages.shopfront(SHOPS,"25.6,1.6,3.4","26.4,1.5,-1.4",70)],["shopfront-more",pages.shopfront(MORE,"15.6,1.7,13","15.4,1.8,0",80)],["shopfront-books",pages.shopfront(MORE,"5,1.6,3.4","4.6,1.5,-1.4",84)],["shopfront-food",pages.shopfront(MORE,"15.4,1.6,3.4","15,1.5,-1.4",84)],["shopfront-drinks",pages.shopfront(MORE,"26,1.6,3.4","25.4,1.5,-1.4",84)],["shopfront-far",pages.shopfront(SHOPS,"12,1.7,10.5","11.6,1.9,0",82,"map")],
       ["scene-street-day",pages.street(false)],["scene-street-night",pages.street(true)]];
     const only=process.argv.slice(4);
     for(const [name,code] of jobs.filter(([name])=>!only.length||only.some(part=>name.includes(part)))){

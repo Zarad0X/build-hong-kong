@@ -2,6 +2,7 @@
 // Nothing to install: it uses the Chrome or Chromium already on the machine and Node 22+.
 import {spawn} from "node:child_process";
 import {createServer} from "node:http";
+import {rmSync} from "node:fs";
 import {access, mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
@@ -61,7 +62,9 @@ async function tileCache(){
     const dir=path.join(tmpdir(),`bhk-tiles-${slot}`),lock=path.join(dir,"in-use");
     await mkdir(dir,{recursive:true});
     for(let attempt=0;attempt<2;attempt++){
-      try{await writeFile(lock,String(process.pid),{flag:"wx"});return {dir,release:()=>rm(lock,{force:true})};}
+      try{await writeFile(lock,String(process.pid),{flag:"wx"});
+        // Compiled scripts are kept by address, and the port is a new one each time: they are never used again, only pile up.
+        await rm(path.join(dir,"Default","Code Cache"),{recursive:true,force:true});return {dir,release:()=>rm(lock,{force:true})};}
       catch{
         // Left behind by a run that was killed: take it over.
         const owner=Number(await readFile(lock,"utf8").catch(()=>""));
@@ -75,10 +78,25 @@ async function tileCache(){
   return null;
 }
 
+let watching=false;
+function exitOnSignals(){
+  if(watching) return;
+  watching=true;
+  for(const [signal,number] of [["SIGHUP",1],["SIGINT",2],["SIGALRM",14],["SIGTERM",15]])
+    try{process.once(signal,()=>process.exit(128+number));}catch{}
+}
+
+// A working folder that is gone when the run is, also when somebody stops it half way.
+export async function workFolder(name){
+  exitOnSignals();const dir=await mkdtemp(path.join(tmpdir(),`bhk-${name}-`));
+  process.once("exit",()=>{try{rmSync(dir,{recursive:true,force:true});}catch{}});return dir;
+}
+
 // Opens one page. `errors` collects uncaught exceptions and console errors from it.
 export async function openPage({width=1280,height=800,scale=1}={}){
   if(typeof WebSocket==="undefined") throw new Error("This tool needs Node 22 or newer (for the built-in WebSocket).");
   const executable=await findChrome();
+  exitOnSignals();
   const profile=await mkdtemp(path.join(tmpdir(),"bhk-chrome-"));
   const flags=["--headless=new","--remote-debugging-port=0",`--user-data-dir=${profile}`,`--window-size=${width},${height}`,
     "--no-first-run","--no-default-browser-check","--disable-extensions","--hide-scrollbars","--mute-audio",
@@ -87,6 +105,9 @@ export async function openPage({width=1280,height=800,scale=1}={}){
   if(cache) flags.push(`--disk-cache-dir=${cache.dir}`,"--disk-cache-size=83886080");
   if(process.env.CI||process.env.CHROME_NO_SANDBOX) flags.push("--no-sandbox");
   const chrome=spawn(executable,[...flags,"about:blank"],{stdio:"ignore"});
+  // A run that is interrupted or stopped by a time limit takes its browser along instead of leaving it running.
+  const leave=()=>{chrome.kill("SIGKILL");try{rmSync(profile,{recursive:true,force:true});}catch{}};
+  process.once("exit",leave);
   let port;
   for(let attempt=0;attempt<80&&!port;attempt++){
     await sleep(125);
@@ -172,6 +193,7 @@ export async function openPage({width=1280,height=800,scale=1}={}){
       await Promise.race([gone,sleep(2000)]);
       await cache?.release();
       await rm(profile,{recursive:true,force:true}).catch(()=>{});
+      process.off("exit",leave);
     }
   };
   await page.resize(width,height,scale);

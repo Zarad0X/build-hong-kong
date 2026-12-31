@@ -114,7 +114,8 @@ window.buildChiLin=function buildChiLin(detail){
     waterBed:mat("#121f18",.96),
     moss:mat("#25361c",.96),
     hillSlope:mat("#24351c",.96),
-    pineCore:mat("#1e3d19",.94),
+    pineCore:mat("#252d22",.94),
+    bougCore:mat("#1b2817",.94),
     soil:mat("#42392d",.96),
     rock:mat("#5c554c",.92),
     rockPurple:mat("#201c1d",.42),
@@ -128,7 +129,7 @@ window.buildChiLin=function buildChiLin(detail){
     lanternGlow:mat("#7a623c",.36,{emissive:"#c98228",emissiveIntensity:.34}),
     interiorGlow:mat("#e8b86a",.54,{emissive:"#d88e2e",emissiveIntensity:.52}),
   };
-  const greens=["#244022","#2d4e29","#375a30","#1d371d","#3e6334"].map(c=>mat(c,.92));
+  const greens=["#263122","#2e3a28","#364330","#202a1d","#3b4834"].map(c=>mat(c,.92));
   if(far)hk.glass("chi_lin_pond_water_far",m.water,.26,36,2.4);
 
   function localFrame(parent,x,y,z,yaw=0){
@@ -1008,8 +1009,10 @@ window.buildChiLin=function buildChiLin(detail){
     box(arch,m.granite,cx,Y_L2+.16,cz,bw+.35,.32,bd+.35);
     if(far){
       box(planting,m.moss,cx,Y_L2+.32,cz,bw,.18,bd);
-      farPine(cx+sx*.6,Y_L2+.48,cz-.2,2.85,1.72,false);
-      farPine(cx-sx*2.4,Y_L2+.40,cz-.8,2.05,1.22,false);
+      const isSouth=z0>-10;
+      farPine(cx+sx*.4,Y_L2+(isSouth?.95:.52),cz+.2,isSouth?2.4:2.8,isSouth?2.0:1.7,false);
+      farPine(cx-sx*2.2,Y_L2+(isSouth?.65:.42),cz-.9,isSouth?1.8:2.1,1.35,false);
+      if(isSouth)farPine(cx+sx*2.6,Y_L2+.55,cz-1.1,2.6,1.55,false);
     }
   }
 

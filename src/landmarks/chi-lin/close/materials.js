@@ -441,21 +441,31 @@ window.buildChiLinCloseMaterials = function buildChiLinCloseMaterials(k) {
     outgoingLight = mix(outgoingLight * .45, wood, .82);
   `);
 
-  // 12b. FINE SLENDER-NEEDLE FLAT CLOUD-PAD INNER CORE (m.pineCore — 51.jpg, 64.jpg, 65.jpg, 42.jpg!)
-  shade(m.pineCore, "pine-core-v8", HOLD + `
+  // 12b. FINE MICRO-NEEDLE FLAT-OVOID PODOCARPUS CLOUD-PAD INNER SHADOW CORE (m.pineCore — 51.jpg, 64.jpg, 65.jpg, 42.jpg, 19.jpg!)
+  // Tucked inside the dense micro-needle card shell to block sky leaks while supplying deep realistic pine interior depth!
+  shade(m.pineCore, "pine-core-v10", HOLD + `
     vec3 n = clN;
     vec3 p = hkPos;
-    float clump = hsValue(p.xz * 14.0 + p.y * 10.0) * .55 + hsValue(p.xz * 42.0 - p.y * 28.0) * .45;
-    float needles = hsHash(floor(p.xz * 180.0 + p.y * 120.0));
-    float top = smoothstep(-.45, .75, n.y);
-    vec3 deepPine = vec3(.018, .038, .014);
-    vec3 midPine  = vec3(.034, .068, .022);
-    vec3 sunTip   = vec3(.082, .128, .038);
-    vec3 c = mix(deepPine, midPine, clamp(.28 + .72 * clump, 0., 1.));
-    c = mix(c, sunTip, top * smoothstep(.38, .84, clump) * .68);
-    c *= .80 + .42 * needles;
+    float macro = hsValue(p.xz * 9.0 + p.y * 11.0) * .55 + hsValue(p.xz * 28.0 - p.y * 22.0) * .45;
+    float micro = hsValue(p.xz * 78.0 + p.y * 64.0) * .52 + hsHash(floor(p.xz * 280.0 + p.y * 200.0)) * .48;
+    float top = smoothstep(-.35, .75, n.y);
+    vec3 deepPine = vec3(.015, .019, .011);
+    vec3 midPine  = vec3(.032, .039, .022);
+    vec3 sageTip  = vec3(.066, .074, .046);
+    vec3 c = mix(deepPine, midPine, clamp(.22 + .78 * macro, 0., 1.));
+    c = mix(c, sageTip, top * smoothstep(.42, .84, macro * .55 + micro * .45) * .55);
+    c *= .76 + .48 * micro;
     float lum = max(0.32, dot(outgoingLight, vec3(.28,.58,.14)) / max(dot(diffuseColor.rgb, vec3(.28,.58,.14)), .01));
-    outgoingLight = c * lum * mix(.72, 1.12, top);
+    outgoingLight = c * lum * mix(.58, 1.04, top);
+  `);
+  // Deep shaded evergreen leaf core tucked snugly inside bougainvillea flower canopy (zero flat green saucer!)
+  shade(m.bougCore, "boug-core-v9", HOLD + `
+    vec3 n = clN, p = hkPos;
+    float leaf = hsValue(p.xz * 18.0 + p.y * 14.0) * .55 + hsHash(floor(p.xz * 95.0 + p.y * 75.0)) * .45;
+    float top = smoothstep(-.40, .75, n.y);
+    vec3 c = mix(vec3(.009, .015, .008), vec3(.024, .036, .018), leaf);
+    float lum = max(0.26, dot(outgoingLight, vec3(.28,.58,.14)) / max(dot(diffuseColor.rgb, vec3(.28,.58,.14)), .01));
+    outgoingLight = c * lum * mix(.45, 1.00, top);
   `);
 
   // 12c. WOODED HILLSIDE SLOPE BASE TEXTURE (m.hillSlope — north/west perimeter slopes fading into basemap!)

@@ -1197,23 +1197,6 @@
    "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_July_2022_Px3_03.jpg",
    "error": "由牆角、樓層線和招牌邊擬合後，沿視線向前移 4 米到行人路上，鏡頭相應放闊；照片微斜約 3.6 度，鏡頭當作水平"
   },
-  "加拿分道口望美麗都大廈": {
-   "eye": [
-    -18.51,
-    1.6,
-    -70.07
-   ],
-   "to": [
-    -5.33,
-    11.19,
-    -58.49
-   ],
-   "fov": 49,
-   "file": "e006.jpg",
-   "date": "2017-06-29",
-   "page": "https://commons.wikimedia.org/wiki/File:Mirador_Mansion_%28blue_sky%29.jpg",
-   "error": "由官方樓宇輪廓的牆角和量得的樓高擬合；牆角平均差是畫面闊的 0.8%，鏡頭當作水平"
-  },
   "喜來登正面": {"eye": [83.0, 1.7, 310.3], "to": [80.55, 7.65, 291.3], "fov": 85.6, "file": "s013.jpg", "date": "2021-07-22", "page": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_20_Nathan_Road_%E6%A2%B3%E5%A3%AB%E5%B7%B4%E5%88%A9%E9%81%93_Salisbury_Road_Sheraton_Hong_Kong_Hotel_%26_Towers_July_2021_SS2_03.jpg", "error": "酒店立面和 2021-07-22 照片的邊相差約 1% 畫面闊；前後位置改用落客路的長島和路緣反算，約準至 1 米"},
   "梳士巴利道口望喜來登": {
    "eye": [

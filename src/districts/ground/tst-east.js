@@ -1,8 +1,7 @@
-// 彌敦道東側南段：彌敦道26號至金冠大廈（重慶大廈是地標，不在這裏）。逐幢照有日期的照片做，出處見 studio/districts/tst.md。
+// 彌敦道東側南段：彌敦道26號至金冠大廈（重慶大廈和美麗都大廈是地標，不在這裏）。逐幢照有日期的照片做，出處見 studio/districts/tst.md。
 // s 由 (13, 200) 起沿彌敦道向北，d 向西為正。招牌只寫照片拍到的字。
 (window.HK_TST_SIDES??={}).east={
 cuts:[
-  [244.1,-15.1,182.8,-16.2],[182.8,-16.2,184.4,-77.3],[245.2,-75.9,244.9,-45.3],[244.9,-45.3,244.1,-15.1],
   [167.1,-17.2,135.9,-17.0],[170.3,-80.7,167.1,-17.2],
   [97.2,-14.2,72.2,-14.2],[72.2,-14.2,72.1,-35.7],[96.4,-35.6,97.2,-14.2],
   [290.4,-15.5,260.8,-15.2],[260.8,-15.2,259.8,-15.4],[259.8,-15.4,259.1,-16.0],[259.1,-16.0,258.8,-16.9],[258.8,-16.9,258.4,-48.2],
@@ -24,8 +23,6 @@ make({front,rand}){
   const TINS=["d9d8d0","cfcdc2","c4c0b4","b5b0a3"];
   const unit=(F,u,v,w=0,{wide=.64,reach=.46,c=pick(TINS)}={})=>{const h=wide*.64,o={colour:c,kind:"metal",dirt:.8,small:true};F.box(u-wide/2,u+wide/2,v,v+h,w-.1,w+reach,o);F.plane(u-wide*.42,u+wide*.42,v+h*.12,v+h*.88,w+reach+.01,{...o,colour:"77756e",kind:"grille",uv:[[0,0],[wide,0],[wide,h],[0,h]]});};
   const split=(F,u,v,w=0,{wide=.8,c=pick(TINS)}={})=>{const h=wide*.72,z=w+.44,r=h*.42,x=u-wide*.1,o={colour:c,kind:"metal",dirt:.8,small:true};F.box(u-wide/2,u+wide/2,v,v+h,w+.1,z,o);F.plane(x-r,x+r,v+h/2-r,v+h/2+r,z+.01,{...o,kind:"fan",uv:[[-1,-1],[1,-1],[1,1],[-1,1]]});F.box(u-wide/2-.03,u+wide/2+.03,v-.05,v,w,z+.04,{colour:"5b5850",kind:"metal",small:true});};
-  const shed=(F,u0,u1,v,reach=.95,c="4a4b50")=>{F.box(u0,u1,v,v+.07,0,reach,{colour:c,kind:"metal",dirt:.6});for(let u=u0+.2;u<u1;u+=1.5)F.pipe([[u,v-.55,.02],[u,v,reach-.1]],.02,{colour:"4a4843",sides:3});};
-
   // A lit room behind an opening u0..u1, v0..v1, `far` deep: floor, ceiling, sides, back and lamps, nothing in it. Returns the opening.
   const hall=(F,u0,u1,v0,v1,far,{floor="b8a98c",wall="d9d5cb",ceiling=wall,end=wall,lit=1.2,lamps=2,w=0,side=wall,open=false}={})=>{
     const o={kind:"room",dirt:.1,light:lit};F.box(u0,u1,v0-.04,v0,w-far,w,{...o,colour:floor,skip:"bfulr"});F.box(u0,u1,v1,v1+.04,w-far,w,{...o,colour:ceiling,skip:"bftlr"});
@@ -40,148 +37,6 @@ make({front,rand}){
   const rust=(F,a,b,v0,v1,{w=.014,wash="58514d"}={})=>{F.patch(a-.1,b+.1,v0,v1,wash,{w});if(b-a>.2){F.plane(a+.04,b-.1,v0+(v1-v0)*.12,v1,w+.002,{kind:"asphalt",colour:"74543f"});F.plane(b-.1,b-.02,v0+(v1-v0)*.45,v1-.2,w+.002,{kind:"asphalt",colour:"74543f"});}for(let u=a;u<b;){const t=.02+.07*rand(),l=(v1-v0)*(.35+.65*rand()),top=v1-(rand()<.6?0:(v1-v0)*.25*rand());F.plane(u,u+t,Math.max(v0,top-l),top,w+.004,{kind:"asphalt",colour:pick(["7a4a2a","5a3825","a8632e","4d3322","8a4f28"])});u+=t+.05*rand();}};
   // Rain has drawn black marks down from a ledge at v1.
   const runs=(F,a,b,v0,v1,n)=>{for(let i=0;i<n;i++){const t=.12+.3*rand(),u=a+(b-a-t)*rand();F.patch(u,u+t,v1-(v1-v0)*(.3+.7*rand()),v1,pick(["a5a29b","94918a","827f79"]),{w:.017});}};
-
-  { // ==== 美麗都大廈 54–64（正面 2014-12、2017-06；南端 2023-02；店面 2020-06、2022-06）。十四層住宅，每層高 2.885 米，懸出平台 1.4 米。 ====
-    const DARK="6c6d74",PALE="cfcfcc",T=front(244.06,-14.4,187.7,-14.4),P=front(244.1,-15.8,182.8,-15.8),each=2.885,sill=k=>11.8+k*each,top=51.4,low=9.8,bay=T.L/12,rows=14;
-    const CLOTH=["b9b5a8","c7c2b2","8f958f","a9b7b5","6f8f8a","d8d4c8"],FRAMES=["dfe0dc","dfe0dc","d2d4d0","8e9b94","4a4f52","b6b2a4"];
-    // One flat's front: a wide window, a raised rail below it, and what the tenants have hung on it.
-    const flat=(F,u0,u1,k,c,{ac=1,rail=true}={})=>{
-      const v=sill(k),H=1.36,style=rand(),a=u0+.24,b=u1-.2,W=b-a,cut=pick([[.25,.5,.75],[.2,.4,.6,.8],[.3,.4,.6,.7],[.17,.33,.5,.67,.83],[.34,.67],[.12,.25,.5,.75,.88]]);
-      const h=win(F,a,b,v,v+H,{cut,top:rand()<.45?.28:0,frame:pick(FRAMES),glass:style<.06?"2c5f8f":style<.14?"2f5a55":pick(["2b3438","262d31","343b3c"]),curtain:rand()<.55?pick(CLOTH):null,open:rand()<.25});
-      if(rail)F.box(u0+.35,u1-.4,v-.42,v-.36,0,.05,{colour:c,dirt:.9,skip:"blr"});
-      const n=ac*(rand()<.14?0:rand()<.5?1:rand()<.8?2:3),x0=a+.5+rand()*(W*.3);for(let i=0;i<n;i++)unit(F,Math.min(b-.35,x0+i*(rand()<.5?.72:1.35)),v+H-.46-(rand()<.2?.5:0),0,{reach:.4+.25*rand()});
-      if(ac&&rand()<.12)for(let i=0,m=2+Math.floor(rand()*3);i<m;i++)split(F,a+.5+i*.88,v-.75);
-      return h;
-    };
-    // The front: two bays blue-grey, eight near white, two blue-grey; a rib and rain pipes between them.
-    for(let i=0;i<12;i++){const c=i<2||i>9?DARK:PALE,u0=i*bay,u1=u0+bay,hole=range(rows,k=>flat(T,u0,u1,k,c));T.wall(u0,u1,low,top,hole,{colour:c,dirt:.75});
-      const x=u0+(i?0:.12);T.box(x-.12,x+.12,low,top+.05,0,.13,{colour:c===DARK?"8f919b":"c3c4c4",dirt:.7});T.pipe([[x+.2,top-.4,.1],[x+.2,low+.1,.1]],.055,{colour:"d4d5d3"});if(i%3)T.pipe([[x-.22,top-2,.09],[x-.22,low+.6,.09]],.04,{colour:"bfc0bd",sides:5});}
-    T.box(T.L-.12,T.L,low,50.6,0,.1,{colour:"8f919b"});
-    for(const [k,a,b] of [[13,0,2],[13,9,11],[12,5,6],[12,7,8],[10,4,6],[9,4,5],[7,7,8],[7,9,12],[5,0,2],[6,2.95,4],[5,3,4],[2,6.9,8.4],[4,3.9,5]])shed(T,a*bay+.1,b*bay-.1,sill(k)+1.42,.8+.3*rand());
-    // Rows of outdoor units on racks (2014, 2017).
-    for(const [k,i,n] of [[7,3,4],[4,2,5],[3,3,4],[5,5,3],[9,7,4],[2,9,3],[10,8,3]])for(let j=0;j<n;j++)split(T,i*bay+.7+j*.9,sill(k)-.82);
-    T.box(0,T.L,low-.02,low+.25,-.1,.06,{colour:"b9babb",skip:"bu"});T.box(0,T.L,low-.02,low,-1.45,.06,{colour:"dcdcd8",skip:"tbf",light:1.2});
-    for(let i=0;i<=12;i++)T.box(Math.min(T.L-.3,Math.max(0,i*bay-.15)),Math.min(T.L,Math.max(.3,i*bay+.15)),low-.5,low,-1.4,-.05,{colour:"d5d5d0",light:1.1});
-    T.box(0,T.L,top-1,top+.02,-.25,.02,{colour:PALE,skip:"fu",dirt:.8});T.box(0,T.L,50.3,50.42,-2.4,-.2,{colour:"a5a39c",skip:"lrubf"});
-    for(let u=9.6;u<T.L-10;u+=1.6)T.pipe([[u,top,-.1],[u,top+1,-.1]],.025,{colour:"6d6c68",sides:4});T.pipe([[9.6,top+1,-.1],[T.L-10,top+1,-.1]],.025,{colour:"6d6c68",sides:4});
-    for(const [a,b,v0,v1] of [[9.5,14,30,37],[24,28,20,24],[33,37,38,46],[47,52,13,20]])T.patch(a,b,v0,v1,"8f8d86");
-
-    // The white end towards Carnarvon Road: 12 m wide, four columns of small windows with a bundle of pipes.
-    const N=front(244.47,-26.4,244.06,-14.4),nw="dcdad4",nh=[];
-    for(let k=2;k<rows;k++){const v=sill(k)-.05,o=()=>({panes:2,frame:pick(["6a6a66","8b8a84","c9c9c4","4a4b4a"]),curtain:rand()<.4?pick(CLOTH):null,deep:.16,open:rand()<.2});
-      for(const [a,b,h] of [[3.4,4.3,1.15],[4.95,5.45,1.1],[6.4,7.25,1.15],[8.1,9.0,1.15]]){if(k===13&&a<4)continue;nh.push(win(N,a,b,v,v+h,o()));}
-      if(k>=11||k===9)nh.push(win(N,9.9,10.4,v+.1,v+1.1,{...o(),panes:1}));if(k===9)nh.push(win(N,11.1,11.75,v,v+1.15,o()));if(k===7)nh.push(win(N,9.8,11.1,v,v+1.2,{...o(),panes:3}));
-      N.box(3.1,5.7,v-.08,v,0,.07,{colour:nw});N.box(6.2,9.3,v-.08,v,0,.07,{colour:nw});
-      for(const u of [3.7,5.2,6.7,8.5])if(rand()<.72)unit(N,u,v+.62,0,{reach:.7+.4*rand(),c:pick(["8f8d86","a9a69b","c4c0b4"])});}
-    const L2={frame:"6f716d",curtain:"8f958f",glass:"2f4a46"};for(const [a,b,k,p] of [[3,5.2,1,4],[6.6,9,1,3],[3.2,5.15,0,3],[5.63,6.3,0,1],[7.2,9.45,0,3]])nh.push(win(N,a,b,sill(k)-.1,sill(k)+1.25,{...L2,panes:p}));
-    N.wall(0,N.L,low,top,nh,{colour:nw,dirt:.8});N.box(N.L-.2,N.L,low-.05,top+.02,-.2,.03,{colour:"dcdcd8",dirt:.5});
-    for(const [u,r] of [[5.75,.07],[5.95,.06],[6.1,.04]])N.pipe([[u,top-.6,.09],[u,13.3,.09]],r,{colour:"d2d1cb"});
-    shed(N,1.4,N.L-1.6,sill(2)-.75,1.0,"4a4842");rust(N,5.55,6.25,low,11.55);rust(N,8.22,8.28,low,11.3,{wash:"a19d95"});N.patch(2.6,4.6,9.9,14.5,"a8a59c");runs(N,.3,N.L-.3,low,11.5,16);N.patch(9.2,11.6,16,30,"a3a29c");N.patch(.3,3,30,50,"b3b1ab");
-    for(const [u,v] of [[3.6,12.5],[3.2,14.6],[7,13.0],[7.3,15.3]])unit(N,u,v,0,{wide:.74,reach:.55});
-    N.box(0,N.L,top-1,top+.02,-.25,.02,{colour:nw,skip:"fu"});N.pipe([[.2,top+.75,-.1],[N.L-.2,top+.75,-.1]],.03,{colour:"6d6c68",sides:4});for(let u=.3;u<N.L;u+=1.6)N.pipe([[u,top,-.1],[u,top+.75,-.1]],.025,{colour:"6d6c68",sides:4});
-    const NE=front(241.2,-26.4,244.47,-26.4);NE.plane(0,NE.L,low,top,0,{colour:"b3b3b2",dirt:.9});
-
-    // Carnarvon Road behind it: the flats stand back 3.2 m over the old podium (2017-06, 2020-06).
-    const R=front(242.0,-75.9,241.4,-26.4),rb=R.L/11;
-    for(let i=0;i<11;i++){const c=i>8||i%5===3?DARK:"b9bcc2",u0=i*rb,hole=range(rows,k=>flat(R,u0,u0+rb,k,c,{ac:i>4?1:.7,rail:false}));R.wall(u0,u0+rb,low,top,hole,{colour:c,dirt:.85});R.box(u0-.12,u0+.12,low,top,0,.14,{colour:"9a9da8"});R.pipe([[u0+.2,top-1,.1],[u0+.2,low,.1]],.05,{colour:"cfcfcc",sides:5});}
-    for(const [k,a,b] of [[13,9,11],[11,7,9],[8,9,10],[6,9.5,11],[5,6,8],[3,8,9]])shed(R,a*rb+.1,b*rb-.2,sill(k)+1.42,1);
-
-    // The south end: a blue-grey end wall 2.7 m deep, then the white block standing back behind the front (2010-01, 2023-02).
-    const E=front(187.7,-14.4,187.7,-17.1),eh=range(rows,k=>{const v=sill(k);if(rand()<.75){unit(E,1.0,v-.55,0,{wide:.72});if(rand()<.6)unit(E,1.9,v-.55,0,{wide:.72});}return win(E,.55,2.2,v,v+1.3,{panes:rand()<.5?2:4,top:rand()<.4?.3:0,frame:pick(["dfe0dc","5f6266"]),glass:pick(["2f5a55","2b3438"]),curtain:rand()<.5?pick(CLOTH):null});});
-    E.wall(0,E.L,low,50.6,eh,{colour:"7b7881",dirt:.6});for(let k=0;k<rows;k++)E.box(0,E.L,sill(k)-1.02,sill(k)-.96,0,.03,{colour:"6a657a",skip:"blr"});E.pipe([[2.5,50,.08],[2.5,low,.08]],.05,{colour:"a9a7b0",sides:5});E.box(0,E.L,low-.02,low,-.1,.03,{colour:"dcdcd8",skip:"tbf"});
-    const WW="c9cccf",foot=12.2,ws=k=>sill(k)+.28,D=front(187.7,-17.1,182.83,-17.1),S=front(182.83,-17.1,183.09,-27.1),dh=[],sh=[];
-    for(let k=1;k<rows;k++){const v=ws(k),f=pick(["5f6266","dfe0dc","5f6266"]),dark=rand()<.6,g={frame:f,glass:dark?"1f282c":"2f3f42",curtain:dark?null:pick(CLOTH)};
-      dh.push(win(D,.5,.95,v+.15,v+1.05,{...g,panes:1}),win(D,2.2,4.3,v,v+1.25,{...g,panes:4}));if(rand()<.7)unit(D,1.5,v+.1);
-      sh.push(win(S,.55,2.2,v,v+1.25,{...g,panes:3}),win(S,2.75,3.85,v,v+1.25,{...g,panes:2}),win(S,5.3,6.9,v,v+1.25,{...g,panes:3,curtain:pick([null,"c7c2b2"])}),win(S,7.8,8.9,v,v+1.25,{...g,panes:2}));
-      if(!dark||rand()<.4){unit(S,1.4,v-.5);if(rand()<.7)unit(S,3.3,v-.5);if(rand()<.7)unit(S,6.1,v-.5);}
-      for(const [F,l] of [[D,D.L],[S,S.L]])F.box(0,l,v-.09,v-.03,0,.04,{colour:WW,skip:"blr"});}
-    D.wall(0,D.L,foot,top+.2,dh,{colour:WW,dirt:.5});S.wall(0,S.L,foot,top+.2,sh,{colour:WW,dirt:.5});shed(S,.3,4.4,ws(9)+1.4,.5);shed(S,1,4,ws(8)+1.35,.6);
-    for(const [F,l] of [[D,D.L],[S,S.L]]){F.box(0,l,top-.8,top+.22,-.25,.02,{colour:WW,skip:"fu"});F.pipe([[0,top+1.1,-.1],[l,top+1.1,-.1]],.025,{colour:"8d8d8a",sides:4});for(let u=.1;u<l;u+=1.5)F.pipe([[u,top+.2,-.1],[u,top+1.1,-.1]],.022,{colour:"8d8d8a",sides:4});}
-    const Q=front(184.2,-27.1,185.6,-77.3),qb=Q.L/10;
-    for(let i=0;i<10;i++){const c=i===2||i===3||i===7?DARK:"c3c5c8",u0=i*qb,hole=range(rows,k=>flat(Q,u0,u0+qb,k,c,{ac:i<6?1:.6,rail:false}));Q.wall(u0,u0+qb,low,top,hole,{colour:c,dirt:.8});Q.box(u0-.12,u0+.12,low,top,0,.14,{colour:"a3a6b0"});}
-    // The return of the white block faces east; its frame is turned round.
-    front(183.09,-27.1,184.25,-27.1).plane(0,1.16,foot,top,0,{colour:"b5b7ba"});
-
-    // ---- The podium: three levels under white beams. ----
-    const wall={colour:"d2cfc8",dirt:.8},holes=[],up=(F,list,a,b,v0,v1,o)=>list.push(win(F,a,b,v0,v1,{frame:"8b8d8a",glass:"1f2629",panes:3,deep:.25,...o})),louvre=(F,list,a,b,v0,v1,c="8f8f8b")=>{list.push({u0:a,u1:b,v0,v1,deep:.12});F.plane(a,b,v0,v1,-.12,{kind:"grille",colour:c});for(let u=a;u<=b+.01;u+=(b-a)/3)F.box(u-.03,u+.03,v0,v1,-.12,-.04,{kind:"metal",colour:"b9b9b4"});};
-    louvre(P,holes,.55,4.3,7.4,9.25,"6f6f6b");up(P,holes,5.3,8.6,7.5,9.1);louvre(P,holes,9.9,13.3,7.4,9.1,"4b4b49");
-    for(let i=3;i<13;i++){const u=i*bay+.5;if(i===3){up(P,holes,u,u+3.6,7.3,9.2,{glass:"17191a",frame:"5b5b58"});continue;}up(P,holes,u,Math.min(u+3.6,P.L-.6),7.4,9.1,{panes:4,glass:i%3?"222a2c":"3a4a4a",curtain:i%4===1?"8f958f":null});}
-    for(let i=1;i<13;i++)P.box(i*bay-.2,i*bay+.2,0,low,0,.1,wall);
-    // Ground floor, from the Carnarvon Road corner: read off 2020-06 photographs; the fronts south of 六福 are not on any and stay without names.
-    const wood={colour:"9a6238",kind:"slats"},lit=(a,b,v0,v1,c="a4683a")=>{holes.push({u0:a,u1:b,v0,v1,deep:.55});P.plane(a,b,v0,v1,-.55,{kind:"room",colour:c,light:2.3,dirt:.1});P.box(a+.05,b-.05,v1-.12,v1-.05,-.5,-.38,{kind:"lamp",colour:"ffe3ad",skip:"b"});};
-    const TSL=(F,a,b,v0,v1,w,ink="#f7f6f0")=>F.sign(a,b,v0,v1,{ground:null,w,deep:.05,glow:.7,px:110,lines:[["T S L",.2,.53,.66,ink,{latin:true,weight:900,fit:.4}],["謝瑞麟",.73,.5,.62,ink,{kai:true,gap:.185}]],draw:(x,w,h)=>{x.fillStyle=ink;x.fillRect(w*.435,h*.2,Math.max(2,w*.008),h*.62);}});
-    const lattice=(F,a,b,v0,v1,w,c="24262a")=>{F.box(a,b,v0,v1,0,w,{colour:c,kind:"metal",dirt:.2});for(let u=a+.12,i=0;u<b-.1;u+=.33,i++){F.box(u,u+.05,v0,v1,w,w+.07,{colour:"34373c",kind:"metal",small:true});for(let y=v0+.1+(i*.29)%.55;y<v1;y+=.62)F.box(u,u+.33,y,y+.05,w,w+.06,{colour:"34373c",kind:"metal",small:true,skip:"blr"});}};
-    lit(.5,4.0,4.75,6.45);lit(5.0,8.3,4.75,6.5);lit(9.3,13.2,4.8,6.4,"b0702f");TSL(P,.8,3.8,5.2,6.05,-.5);TSL(P,5.2,8.1,5.2,6.05,-.5);
-    P.sign(9.5,13,5.0,5.75,{ground:null,w:-.5,deep:.05,glow:.5,px:110,lines:[["粵港澳湛周生生",.5,.5,.58,"#fff6e2",{gap:.135,weight:700}]]});
-    holes.push(hall(P,.75,2.15,.3,2.95,4,{floor:"a8794e",wall:"d9b080",end:"a9553a",lit:1.4}),jewels(P,2.36,4.5,1.0,2.9));
-    P.box(2.15,2.32,0,3,-.3,.03,wood);P.box(2.32,4.55,.02,.95,-.2,.02,{colour:"2a2623",kind:"metal"});P.box(.05,.72,0,3,-.1,.05,{colour:"b9b5aa",kind:"stone"});
-    lattice(P,-.35,4.75,3.0,4.6,.38);TSL(P,.2,4.4,3.35,4.25,.42);P.box(.6,4.6,.02,.16,0,.62,{colour:"6d675f",kind:"stone"});P.box(.6,4.6,.16,.3,0,.32,{colour:"6d675f",kind:"stone"});
-    for(const u of [1.15,2.6,4.0])P.box(u-.12,u+.12,4.62,4.8,.1,.75,{colour:"2a2a2a",kind:"metal",small:true});
-    // 港信大藥粧: a white honeycomb board, goods out to the pavement.
-    holes.push(P.shop(5.0,9.05,{top:2.9,type:"open",goods:1,room:"dcc7a0",lit:1.4,floor:"a49a88",inside:5}));for(let u=6.75;u<8;u+=1.05){P.box(u-.24,u+.24,.02,1.5,-4.2,-.9,{kind:"beauty",colour:"dccfb8",dirt:.95,light:1.3});for(const v of [.45,.8,1.15,1.5])P.box(u-.3,u+.3,v-.03,v,-4.2,-.78,{colour:"efeadd",kind:"paint",small:true,light:1.2});}P.box(4.75,9.2,2.95,4.7,0,.45,{colour:"a4a29c",kind:"metal"});
-    for(let i=0;i<22;i++)for(let j=0;j<8;j++)P.plane(4.86+i*.196,4.97+i*.196,3.05+j*.2,3.15+j*.2,.46,{colour:(i+j)%2?"efeeea":"33322f",kind:"paint",dirt:0,small:true});P.box(4.75,9.2,2.9,3.0,0,.5,{colour:"d9d8d2",kind:"metal"});P.box(4.75,9.2,4.63,4.75,0,.5,{colour:"d9d8d2",kind:"metal"});
-    P.sign(6.3,8.4,3.02,4.12,{w:.47,deep:.12,ground:"17191c",glow:.35,lines:[["港信大藥粧",.5,.38,.33,"#ffffff",{gap:.18}],["環球中西藥 美妝 母嬰產品",.5,.76,.17,"#ffffff"]]});P.sign(5.02,5.95,2.3,2.7,{w:-.1,deep:.04,ground:"17191c",glow:.3,lines:[["免稅藥粧",.5,.5,.55,"#fff"]]});
-    for(const [a,b,c] of [[5.05,6.4,"b9b19c"],[8.1,9.0,"a88f60"]]){P.box(a,b,.02,.95,.05,.5,{colour:c,kind:"goods",dirt:1});P.box(a,b,.95,1.35,.05,.35,{colour:"c9c2ae",kind:"goods",dirt:1});}
-    // 周生生: brown metal and a roller shutter.
-    holes.push(P.shop(9.55,13.0,{top:2.85,type:"shutter",colour:"5d5852"}));P.box(9.3,13.3,2.9,4.6,0,.42,{colour:"4d4230",kind:"metal",dirt:.2});for(let u=9.3;u<13.4;u+=.57)P.box(u-.02,u+.02,2.9,4.6,.42,.46,{colour:"6c5a35",kind:"metal",small:true});
-    P.sign(9.5,13.1,3.3,4.15,{w:.47,deep:.04,ground:null,glow:.5,px:110,lines:[["粵港澳湛周生生",.5,.5,.56,"#ffffff",{gap:.137,weight:700}]]});P.box(9.3,13.3,.02,.3,0,.3,{colour:"8f8d88",kind:"stone"});P.blade(13.55,3.1,4.2,{reach:1.2,from:.1,ground:"7a6c52",lines:[["粵港澳湛周生生",.5,.3,.16,"#efe6cf"],["CSS",.5,.62,.34,"#efe6cf",LATIN]]});
-    // 六福珠寶 south of the entrance, and the entrance itself: polished black stone with silver letters.
-    const e0=14.6,e1=18.4;holes.push(hall(P,e0,e1,.02,3.05,1.2,{wall:"b9b5aa",floor:"232427",open:true,lamps:1}));hall(P,e0,e1,.51,3.05,12.8,{w:-1.2,floor:"c9b79a",wall:"d5d1c6",end:"6d675c",lamps:5,lit:1.05});
-    for(let i=0;i<3;i++)P.box(e0,e1,.02,.17*(i+1),-1.2,-.3-.3*i,{colour:"232427",kind:"stone",dirt:.2});
-    for(const [a,b] of [[e0-.55,e0],[e1,e1+.6]]){P.box(a,b,0,1.25,0,.16,{colour:"26282b",kind:"stone",dirt:.2});P.box(a,b,1.25,3.0,0,.16,{colour:"5a3a30",kind:"stone",dirt:.1});}P.sign(e1+.08,e1+.52,.45,.95,{w:.16,deep:.02,ground:"d9d8d4",edge:"9a9a98",lines:[["F.S. INLET",.5,.35,.2,"#b3261e",LATIN],["消防入水掣",.5,.66,.2,"#b3261e"]]});
-    P.box(e0-.6,e1+.65,3.0,4.45,0,.5,{colour:"b9bbbd",kind:"metal",dirt:.2});P.sign(e0-.5,e1+.55,3.12,4.33,{w:.5,deep:.04,ground:"15171a",px:120,lines:[["美麗都大廈",.44,.33,.46,"#c4c9cc",{kai:true,gap:.17,shade:"#555"}],["MIRADOR MANSION",.44,.74,.25,"#d3d7d9",{latin:true,weight:700}],["彌敦道62號",.89,.82,.12,"#c4c9cc",{weight:500}]]});
-    for(const u of [e0+.12,e1-.12])P.pipe([[u,.1,.25],[u,1.0,.25],[u,1.45,-1.0],[u,.55,-1.0]],.022,{colour:"c9ccce"});
-    P.box(e0,e0+.05,.51,3.0,-3.2,-.9,{kind:"room",colour:"e9e6dc",light:1.6,skip:"b"});P.box(e1-.06,e1,.9,2.6,-2.6,-1.3,{kind:"lamp",colour:"2f7a4c",light:.35,skip:"b"});P.box(e1-.06,e1,.9,2.6,-4.4,-3.2,{kind:"lamp",colour:"b3262c",light:.45,skip:"b"});
-    for(let i=0;i<9;i++){const z=-3-1.1*i,u=e0+.5+(i*1.7)%2.7,b=.55+.3*(i%3);P.sign(u,Math.min(e1-.1,u+b),2.45-.05*(i%3),2.85,{w:z,deep:.05,ground:["e9e6da","b3262c","22304a","e4d9a8","f0efe9"][i%5],glow:.35});}
-    P.notices(e1+.05,e1+.55,1.5,2.9,4,.18);P.sign(e0+1.1,e0+2.9,2.62,2.86,{w:-1.6,deep:.04,ground:"3b3a37",lines:[["58 NATHAN ROAD  彌敦道58號",.5,.5,.6,"#4fae5b"]]});
-    holes.push(jewels(P,19.5,22.6,.85,2.9,{back:"d3a066",far:1.3}),hall(P,22.8,24.6,.05,2.95,4,{wall:"d8a869",floor:"b59a74",end:"6a3b28",lit:1.4}));P.box(22.6,22.8,0,3,-.1,.05,{colour:"4a4a48",kind:"metal"});P.box(19.5,22.6,.02,.85,-.2,.03,{colour:"4a3a2c",kind:"slats"});P.box(19.05,25,3.0,4.5,0,.55,{colour:"4d5152",kind:"metal",dirt:.2});
-    P.sign(19.5,24.8,3.35,4.15,{w:.55,deep:.05,ground:"53585a",glow:.35,lines:[["六福珠寶",.27,.5,.62,"#ffffff",{gap:.12}],["LUKFOOK JEWELLERY",.76,.52,.4,"#ffffff",{latin:true,fit:.46,weight:600}]]});
-    P.blade(19.0,3.1,4.75,{reach:1.35,from:.55,deep:.3,ground:"3c2f29",glow:.2,lines:[["六福",.5,.38,.34,"#fff"],["LUKFOOK",.5,.72,.2,"#fff",{latin:true}]]});for(const u of [20.5,22,23.5])P.box(u-.14,u+.14,4.55,4.72,.3,1.1,{colour:"8f9294",kind:"metal",small:true});
-    P.sign(19.6,24.6,4.85,6.7,{w:.05,deep:.5,ground:"e4e3dc",side:"4d5152",glow:.25});
-    let at=25.4,n60=0;for(const [w,type,c,board] of [[4.3,"glass","d8c7a8","2b2d30"],[4.4,"open","cfc6b0","7b2f2b"],[4.6,"glass","e0d6c2","3b4a4a"],[4.4,"shutter","","6d6a62"],[4.5,"glass","d9cdb6","1f2023"],[4.4,"open","d5c9ae","c2b48f"],[6.6,"glass","c9c6bd","2a3442"]]){
-      const b=Math.min(at+w,P.L-.25);holes.push(P.shop(at,b-.35,{top:2.85+.1*rand(),type,frame:pick(["26282a","6d6a63","9a7c4c"]),room:c||"888",goods:.7,sells:n60++%2?"goods":"wear",lit:1.1,inside:3}));P.sign(at-.12,b-.18,3.02,3.95+.4*rand(),{ground:board,deep:.22+.2*rand()});at=b;}
-    for(const [i,b] of [[5,1],[7,0],[8,1],[10,0]])if(b)louvre(P,holes,i*bay+1.4,i*bay+4.1,4.9,6.4);else up(P,holes,i*bay+1.0,i*bay+4.2,4.85,6.5,{panes:4,curtain:"8f958f"});
-    up(P,holes,43.4,46.4,4.8,6.5);up(P,holes,52.3,55.8,4.8,6.5,{panes:4});up(P,holes,57.2,60.6,4.85,6.5,{panes:4,frame:"c9cbc8"});
-    P.wall(0,56.4,0,low,holes.filter(h=>h.u1<56.4),wall);P.wall(56.4,P.L,0,foot,holes.filter(h=>h.u1>56.4),{colour:"c9c9c6",dirt:.8});
-    for(const [u,v] of [[26,6.8],[27,6.8],[34,6.7],[35.1,6.7],[43,6.9],[48,6.7],[51,4.6],[33.6,4.6]])split(P,u,v,0,{wide:.9});
-    // The south corner rises one storey higher, with two white bands; round it, Mody Road.
-    P.box(56.4,P.L,10.3,10.6,0,.18,{colour:"d6d6d2"});P.box(56.4,P.L,11.95,12.25,-1.35,.18,{colour:"d6d6d2"});P.box(56.38,56.42,low,12.2,-1.4,0,{colour:"c9c9c6",skip:"rb"});
-    P.sign(57.5,60.9,12.35,13.6,{w:-.5,deep:.14,ground:"1d1b1c",edge:"3a3630"});P.foot();
-
-    // Carnarvon Road side of the podium: the corner jeweller, then old service windows and rust.
-    // Read off 2020-06, in metres from the corner: off-white render, a band of rust 4.4–5 m in, two rows of small windows.
-    const C=front(244.9,-45.3,244.1,-15.8),B=front(245.2,-75.9,244.9,-45.3),c0=C.L-10.6,ch=[],at20=D=>C.L-D,box20=(D1,D0,v0,v1,o)=>ch.push(win(C,at20(D1),at20(D0),v0,v1,{panes:1,frame:"8d8d88",deep:.16,...o}));
-    louvre(C,ch,at20(3.8),at20(.55),7.95,9.65,"55554f");for(let i=0;i<20;i++)for(let k=0;k<3;k++)if(!(k&&i<6&&i%2))C.slope(at20(3.8)+.05+k*1.083,at20(3.8)+1.03+k*1.083,7.99+i*.083,-.02,8.045+i*.083,-.08,{colour:"c4c3bd",kind:"metal",dirt:.7});
-    ch.push({u0:at20(3.8),u1:at20(.6),v0:4.55,v1:6.25,deep:.55});C.plane(at20(3.8),at20(.6),4.55,6.25,-.55,{kind:"room",colour:"a4683a",light:2.3});C.box(at20(3.7),at20(.7),6.13,6.2,-.5,-.38,{kind:"lamp",colour:"ffe3ad"});TSL(C,at20(3.65),at20(.75),4.95,5.85,-.5);
-    box20(7.42,6.73,8.95,9.7,{curtain:"b9c0b8"});box20(6.38,5.63,8.95,9.7,{curtain:"b9c0b8"});box20(5.26,4.57,8.95,9.7,{glass:"17191a"});ch.push({u0:at20(9.3),u1:at20(8.75),v0:7.4,v1:8.1,deep:.4});C.plane(at20(9.3),at20(8.75),7.4,8.1,-.4,{kind:"paint",colour:"17181a"});
-    box20(7.5,6.8,5.3,6.2,{frame:"6f6f69"});box20(6.45,5.75,5.3,6.2,{frame:"6f6f69"});box20(5.3,4.6,5.3,6.2,{frame:"6f6f69"});unit(C,at20(4.9),9.0,0,{wide:.6,c:"b5b0a3"});
-    ch.push(C.shop(C.L-5.3,C.L-.9,{top:2.7,panes:1,type:"glass",frame:"17181a",room:"e4dcc8",goods:0,sill:.75,inside:.25,lit:1.6}));C.sign(C.L-5.1,C.L-1.1,.95,2.6,{w:-.16,deep:.03,ground:"e9e0cd",glow:.35,draw:(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,"#b9ad92");g.addColorStop(1,"#f0e8d6");x.fillStyle=g;x.fillRect(0,0,w,h*.88);x.fillStyle="#cdbd9d";x.beginPath();x.ellipse(w*.4,h*.5,w*.12,h*.34,0,0,7);x.fill();x.fillStyle="#8b6a45";x.fillRect(w*.68,h*.2,w*.2,h*.03);x.fillRect(w*.68,h*.27,w*.14,h*.025);}});
-    C.box(C.L-8.4,C.L-5.4,.02,2.8,-.02,.06,{colour:"c9c4b8",kind:"stone"});C.sign(C.L-7.9,C.L-6.1,.9,2.6,{w:.06,deep:.05,ground:"e3cfb0",edge:"2a2320",glow:.3});lattice(C,C.L-8.6,C.L+.35,3.0,4.6,.38);TSL(C,C.L-6.6,C.L-1.2,3.35,4.25,.42);
-    C.wall(c0,at20(4.4),0,low,ch.filter(h=>h.u1<at20(4.4)),{colour:"c3c1ba",dirt:1});C.wall(at20(4.4),C.L,0,low,ch.filter(h=>h.u1>=at20(4.4)),{colour:"e2e0d9",dirt:.6});
-    rust(C,at20(5.05),at20(4.4),4.65,low);C.patch(at20(10.4),at20(5.2),4.7,8.6,"a5a39c");C.patch(at20(9.6),at20(6),6.3,8.2,"8b8983",{w:.013});runs(C,c0+.2,at20(5.2),4.8,low,12);runs(C,at20(4.3),at20(.1),6.3,7.9,7);
-    for(const [D,v,a,h] of [[.35,9.45,.4,.7],[.0,8.7,.35,.9],[.3,5.1,.35,.8],[5.4,7.2,.7,.9],[8,8.6,.9,.6]])C.patch(Math.max(c0,at20(D)-a),Math.min(C.L,at20(D)+a),v-h,Math.min(low,v+h),"c2b2a9",{w:.016});
-    C.pipe([[at20(4.05),9.05,.07],[at20(4.05),6.6,.07]],.05,{colour:"cfcdc6"});C.pipe([[at20(4.05),6.6,.07],[at20(4.2),6.45,.07],[at20(4.2),4.65,.07]],.05,{colour:"b9b6ad"});C.pipe([[at20(9.9),9.7,.05],[at20(8),7.9,.09],[at20(6),6.95,.1],[at20(4.1),6.8,.05]],.01,{colour:"3f3d3a",sides:4});C.pipe([[c0,8.75,.05],[at20(5.3),8.75,.05]],.022,{colour:"9a988f",sides:5});
-    N.pipe([[.1,11.15,.05],[3.5,10.95,.09],[6.8,10.9,.05]],.018,{colour:"3f3d3a",sides:4});C.box(c0-.06,c0+.06,0,low,0,.05,{colour:"d8d6cf",dirt:.8});
-    // Further in: a lower strip of steel windows full of condensers, shops below it.
-    for(const [F,a0,a1] of [[C,0,c0],[B,0,B.L]]){const list=[];let n=0;for(let u=a0+.4;u<a1-2.8;u+=4.4,n++){const b=Math.min(u+3.6,a1-.4);list.push(win(F,u,b,8.1,9.55,{panes:6,frame:pick(["6d6f6c","4f5254"]),glass:"252b2d",curtain:pick([null,"8f958f"]),deep:.25}));if(F===C&&u>a1-9.5&&b>a1-8){list.push(hall(F,u+.1,b,4.9,6.65,1.6,{wall:"cdb58c",end:"a98c62",lamps:2}));F.plane(u+.1,b,4.9,6.65,-.08,{kind:"glass",colour:"20262a",dirt:-1});}else list.push(win(F,u+.2,b-.3,4.9,6.4,{panes:4,frame:"5b5e5d",glass:"1e2426",deep:.25}));
-        list.push(F.shop(u,b,{top:2.8,type:n%3===1?"shutter":n%3?"open":"glass",goods:.8,sells:n%2?"goods":"wear",room:pick(["cfc6b0","d9cdb6","c9b48f"]),frame:"4a4a48",inside:2.6}));F.sign(u-.1,b+.1,2.95,3.9+.4*rand(),{ground:pick(["7a2a22","2b3a52","d0b23a","2d2b28","41604a"]),deep:.25});
-        for(const x of [.6,1.6,2.6])if(rand()<.75)split(F,u+x,rand()<.5?6.9:4.3,0,{wide:.9});F.box(u-.3,b+.3,7.86,7.98,0,.45,{colour:"a19e96",dirt:1});if(rand()<.5)F.slope(u-.1,b+.1,6.55,.8,6.85,.02,{colour:pick(["5f625f","77756c"]),kind:"cloth",dirt:.9});}
-      F.wall(a0,a1,0,low,list,{colour:"bfbcb4",dirt:1});F.box(a0,a1,low-.1,low+.55,-3.2,.15,{colour:"bab7ae",dirt:1});for(let u=a0;u<a1-3;u+=6)F.patch(u,Math.min(a1,u+6.5),6.4,8.0,"807e77",{w:.012+.001*(u%5)});runs(F,a0+.3,a1-.3,6.6,8.0,Math.round((a1-a0)*2.2));for(let u=a0+3+rand()*4;u<a1-2;u+=8+5*rand())rust(F,u,u+.3,6.6,8.0);F.foot();
-      for(let u=a0+1;u<a1-1;u+=2.2)split(F,u+rand(),low+.6,-1.2-rand(),{wide:.95});}
-
-    // Mody Road, from the corner (2022-06): a dark glazed corner shop, a stair down in yellow, a steel door, a long shop with three stripes.
-    const Y=front(182.8,-15.8,184.4,-77.3),yh=[];
-    yh.push(Y.shop(.4,5.6,{top:3.0,panes:2,frame:"232629",room:"9aa0a2",goods:.5,sells:"goods",sill:.5,inside:3}));Y.box(-.2,5.9,3.05,4.55,0,.5,{colour:"2b2f38",kind:"metal",dirt:.2});
-    yh.push(hall(Y,6.6,8.5,.05,2.75,1.7,{wall:"e8bf2c",floor:"8a7350",lit:1.7,lamps:1}));Y.sign(6.9,8.2,.3,2.3,{w:-1.69,deep:.02,ground:"f2c81a",glow:.2,lines:[["日本城",.5,.24,.13,"#1f6fb5",{}],["JHC",.5,.37,.12,"#1f6fb5",LATIN]]});for(const u of [6.35,8.5])Y.box(u,u+.25,0,2.8,0,.14,{colour:"e8c22a",kind:"metal",dirt:.2});
-    Y.sign(6.3,10.3,3.45,5.0,{deep:.4,ground:"f3d012",glow:.3,lines:[["日本城",.34,.5,.44,"#1f6fb5",{fit:.5}],["JHC",.77,.52,.4,"#1f6fb5",{latin:true,weight:600,fit:.34}]]});Y.sign(6.3,8.85,2.8,3.43,{deep:.3,ground:"f3d012",glow:.3,lines:[["jhceshop.com",.5,.5,.42,"#1f6fb5",LATIN]]});
-    yh.push({u0:9.0,u1:10.1,v0:.3,v1:2.6,deep:.12});Y.plane(9,10.1,.3,2.6,-.12,{kind:"metal",colour:"6b6258",dirt:.8});Y.notices(9.15,9.95,1.3,2.2,3,-.1);Y.box(8.9,10.2,.02,.3,0,.35,{colour:"2f2f2f",kind:"stone"});Y.pipe([[10.4,9,.12],[10.4,.05,.12]],.09,{colour:"8a6f62"});
-    yh.push(Y.shop(11.2,16.0,{top:3.0,panes:2,frame:"9fa3a5",room:"e6ebe6",goods:.8,sells:"goods",sill:1.0,lit:1.6,inside:4}),Y.shop(17.2,19.0,{top:2.9,type:"open",goods:.7,sells:"goods",room:"e6ebe6",lit:1.6}));Y.box(10.9,19.4,0,.95,0,.06,{colour:"33373a",kind:"tile"});Y.box(16.0,17.2,1.0,3.05,-.05,.05,{colour:"b3401f",kind:"metal"});
-    Y.sign(10.8,19.4,3.15,4.05,{deep:.4,ground:"e6e7e4",glow:.25,draw:(x,w,h)=>{for(const [y,c] of [[.14,"#e2702c"],[.40,"#1f7a45"],[.68,"#c5272c"]]){x.fillStyle=c;x.fillRect(0,h*y,w*.42,h*.16);x.fillRect(w*.58,h*y,w*.42,h*.16);}},lines:[["7-ELEVEN",.5,.5,.3,"#1f7a45",{latin:true,fit:.13}]]});
-    for(const u of [11.6,13.1,14.6])split(Y,u,4.35,.1,{wide:1.25,c:"cfcdc2"});for(const [a,b] of [[11,12.6],[13,16.4],[16.8,18.6]]){Y.pipe([[a,.02,.45],[a,.75,.45],[b,.75,.45],[b,.02,.45]],.03,{colour:"c0c3c5"});Y.pipe([[a,.4,.45],[b,.4,.45]],.02,{colour:"c0c3c5"});}
-    let n=0;for(let u=20;u<Y.L-3.4;u+=4.6,n++){yh.push(Y.shop(u,u+3.9,{top:2.8,type:n%3===2?"shutter":n%2?"open":"glass",goods:.8,sells:n%4?"goods":"wear",room:pick(["cfc6b0","d9cdb6"]),frame:"4a4a48",inside:2.6}));Y.sign(u-.1,u+4,2.95,3.9+.4*rand(),{ground:pick(["2b3a52","7a2a22","2d2b28","b9a46a"]),deep:.25});}
-    for(let u=.8;u<Y.L-3;u+=4.6){yh.push(win(Y,u,u+3.2,7.4,8.9,{panes:5,frame:"5b5e5d",glass:"252b2d",curtain:pick([null,"8f958f"]),deep:.25}));if(u>10.2||u<5)yh.push(win(Y,u+.3,u+2.8,5.15,6.4,{panes:4,frame:"5b5e5d",glass:"1e2426",deep:.25}));split(Y,u+1,6.5,0,{wide:.95});if(rand()<.6)split(Y,u+2.2,6.5,0,{wide:.95});}
-    runs(Y,.5,Y.L-1,6.5,low-.2,60);for(const u of [14.6,28.4,41.9,51])rust(Y,u,u+.35,6.5,low-.2);Y.wall(0,Y.L,0,low,yh,{colour:"c4c1b9",dirt:1});Y.wall(0,10.8,low,foot,[win(Y,.6,3.4,10.7,11.85,{panes:4,frame:"dfe0dc",deep:.2}),win(Y,5,8.4,10.7,11.85,{panes:4,frame:"6b6e6c",deep:.2})],{colour:"c9c9c6",dirt:.8});Y.box(0,10.9,10.3,10.6,0,.18,{colour:"d6d6d2"});Y.box(0,10.9,11.95,12.25,-1.3,.18,{colour:"d6d6d2"});Y.box(10.8,Y.L,low-.1,low+.5,-1.6,.12,{colour:"bab7ae",dirt:1});Y.patch(9.5,12,4.4,10,"7d7a73");Y.foot();
-  }
 
   { // ==== 香港金域假日酒店 50（2022-04、2022-12、2023-02；麼地道口和正門 2020-06）。塔樓十四層、每層 2.6 米；兩個長邊是蛋格形的斜窗台和直身板。 ====
     const T=front(164.4,-14.9,143.4,-14.9),P=front(167.1,-14.9,135.9,-14.9),K=front(170.3,-80.7,167.1,-14.9),TILE="a6aeb8",PALE2="a9aeb5",INK="33363a",roof=52.6,led=k=>16.2+2.6*k;

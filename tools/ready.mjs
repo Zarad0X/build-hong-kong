@@ -10,6 +10,7 @@
 // facts, whether the model looks like the place. Those are for you and the reviewer.
 import {spawn, spawnSync} from "node:child_process";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import {needsMatch,version} from "./quality.mjs";
 import {loadRegistry, root} from "./registry.mjs";
@@ -79,8 +80,11 @@ console.log("");
 const node=process.execPath;
 const checks=[];
 // Tests and records cover the landmarks this branch can have changed (tools/affected.mjs); main checks them all.
-checks.push(...await Promise.all([run("npm test",node,["--test","tools/*.test.mjs"]),run("studio check",node,["tools/studio.mjs","check"]),
-  run("build",node,["tools/build-site.mjs",path.join(root,"site")])]));
+// Each test file takes up to 1 GB: side by side only as many as the memory holds, and with little of it one check after another.
+const gigabytes=os.totalmem()/2**30,jobs=[()=>run("npm test",node,["--test",`--test-concurrency=${Math.max(1,Math.min(os.cpus().length-1,Math.floor(gigabytes/4)))}`,"tools/*.test.mjs"]),()=>run("studio check",node,["tools/studio.mjs","check"]),
+  ()=>run("build",node,["tools/build-site.mjs",path.join(root,"site")])];
+if(gigabytes<24)for(const job of jobs)checks.push(await job());
+else checks.push(...await Promise.all(jobs.map(job=>job())));
 const inspected=new Map();
 for(const id of ids){
   if(!browser) break;

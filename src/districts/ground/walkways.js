@@ -112,6 +112,31 @@ window.buildWalkways=function(id,{box,fade=70}={}){
       if(pots){sweep(run,PAINT,"#8f8b80",rect(...(k<0?[-h+.12,-h+.4]:[h-.4,h-.12]),.05,.36));for(const o of along(run,4.6,1.7)){const p=between(st,Math.max(run[0].s,o.s-.5)),q=between(st,Math.min(run.at(-1).s,o.s+.5));shrub([p,o,q],k*(h-.26),.36,.16,.2,{a:"#69764a",b:"#46543a",size:.26,dense:22});}}}
   }
 
+  // A bridge of the plain sort that the 1980s and later built in Wan Chai North: floor slab, flat roof or none, posts along both edges.
+  // Each design below says its own colours, railing, posts, body and piers.
+  function level(b,st,{deck,under=deck,deep=.7,body="slab",floor="#8a8986",tiles=0,roof,post:pole,side,pier}){
+    const h=b.half,H=roof?.high??2.9,roofed=roof&&b.roof!==false,first=solid.pos.length;
+    sweep(st,FLOOR,floor,[[-h,0],[h,0]],{open:true,mark:tiles});
+    sweep(st,PAINT,deck,body==="hex"?[[-h-.18,-.02],[h+.18,-.02],[h+.18,-.35],[h*.5,-deep],[-h*.5,-deep],[-h-.18,-.35]]:body==="box"?[[-h-.18,-.02],[h+.18,-.02],[h+.18,-.38],[h*.62,-.46],[h*.5,-deep],[-h*.5,-deep],[-h*.62,-.46],[-h-.18,-.38]]:[[-h-.18,-.02],[h+.18,-.02],[h+.18,-deep],[-h-.18,-deep]],{belly:under});
+    curbs(st,b.gaps,h-.04,h+.18,.12,deck);
+    if(roofed){const e=h+(roof.out??.35),t=roof.thick??.25,lip=roof.lip??0;
+      sweep(st,PAINT,roof.colour,lip?[[-e,H+t],[-e+.12,H+t],[-e+.12,H+t-lip],[e-.12,H+t-lip],[e-.12,H+t],[e,H+t],[e,H],[-e,H]]:roof.round?[[-e,H+t*.5],[-e+.25,H+t],[e-.25,H+t],[e,H+t*.5],[e-.18,H],[-e+.18,H]]:roof.pitch?[[-e,H+.08],[0,H+roof.pitch],[e,H+.08],[e,H],[0,H+roof.pitch-.1],[-e,H]]:rect(-e,e,H,H+t),{belly:roof.under??roof.colour});
+      if(roof.slats)for(const o of along(st,roof.slats))rib(o,[-h,H-.02],[h,H-.02],.09,.16,.16,roof.slat??"#6d7274",METAL);
+      lamps(st,5,[0],H-.03,1.2,.12);}
+    if(pole&&roofed)for(const k of [-1,1]){sweep(st,METAL,pole.colour,rect(k*(h+.05)-.07,k*(h+.05)+.07,H-.18,H));for(const o of along(st,pole.every,.3))if(!(b.gaps??[]).some(([p,q,w])=>w===k&&o.s>p-.4&&o.s<q+.4))post(o,k*(h+.05),0,H-.1,pole.r??.08,pole.colour,{n:pole.n??4});}
+    // A frame of slanting members along both sides, over the whole height under the roof or only below the deck.
+    if(pole?.brace)for(const k of [-1,1]){const list=along(st,pole.brace,.3);list.slice(1).forEach((o,i)=>{const a=list[i],m=between(st,(a.s+o.s)/2);for(const [p,q] of [[a,m],[m,o]]){const up=p===a,A=at(p,k*(h+.06),up?0:H-.15),B=at(q,k*(h+.06),up?H-.15:0),c=pole.braceColour??pole.colour;for(const [dx,dy] of [[.06,0],[0,.06]])quad(solid,METAL,c,[[A[0]-p.tx*dx,A[1]-dy,A[2]-p.tz*dx],[A[0]+p.tx*dx,A[1]+dy,A[2]+p.tz*dx],[B[0]+p.tx*dx,B[1]+dy,B[2]+p.tz*dx],[B[0]-p.tx*dx,B[1]-dy,B[2]-p.tz*dx]]);}});}
+    for(const k of [-1,1])for(const run of runs(st,b.gaps,k)){const u=k*(h+.02);
+      if(side.wall)sweep(run,PAINT,side.wall,rect(u-.07,u+.07,-.02,side.high??1.1));
+      if(side.glass){sweep(run,GLASS,side.glass,[[u,side.wall?side.high??1.1:.1],[u,side.to??1.08]],{s:glass,open:true,mark:1.5});if(side.stiles)for(const o of along(run,side.stiles,.08))post(o,u,-.1,(side.to??1.08)+.02,.045,side.stile??"#8d9192",{n:4});}
+      if(side.bars)sweep(run,BARS,side.bars,[[u,side.wall?side.high??1.1:.1],[u,1.04]],{open:true});
+      if(side.hand){const w=side.broad??.06;sweep(run,METAL,side.hand,rect(u-w,u+w,1.06,1.16));}
+      if(side.net&&roofed){const list=along(run,.6,.1);list.slice(1).forEach((o,i)=>{const a=list[i];for(const [v0,v1] of [[1.16,H-.2],[H-.2,1.16]]){const A=at(a,u,v0),B=at(o,u,v1);for(const [dx,dy] of [[.007,0],[0,.007]])quad(solid,METAL,side.net,[[A[0],A[1]-dy,A[2]-dx],[A[0],A[1]+dy,A[2]+dx],[B[0],B[1]+dy,B[2]+dx],[B[0],B[1]-dy,B[2]-dx]]);}});}
+    }
+    for(const [s,u] of b.columns){const o=between(st,s),r=pier.r??.5;post(o,u,-o.y,-deep,r,pier.colour,{n:pier.n??18,kind:PAINT});if(pier.cap)post(o,u,-deep-.7,-deep+.02,r,pier.colour,{n:pier.n??18,kind:PAINT,top:r*1.5});if(pier.band)post(o,u,-o.y+.1,-o.y+1.3,r+.02,pier.band,{n:18,kind:PAINT});}
+    for(let i=first+1;i<solid.pos.length;i+=3)solid.pos[i]=Math.max(0,solid.pos[i]);   // the foot of a ramp ends on the street
+  }
+
   // ---- One entry for each bridge design ----
   const KINDS={
     // Connaught Road Central: a concrete roof carried by a pair of beams over the middle, ribs reaching out to a thin
@@ -276,6 +301,31 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     "tung-hing"(b,st){vault(b,st,{post:"#6f9fb8",bars:"#a9c9bf",rail:"#2f7a66",roof:"#8a8272",deck:"#c9c5bb",pots:true});},
     // Morrison Street, over Connaught Road Central: the same vault, red posts, navy bars and a buff rail.
     morrison(b,st){vault(b,st,{post:"#b5382f",bars:"#2f3a55",rail:"#c2a475",roof:"#cfc8b6",belly:"#ebe5d4",deck:"#bdb9b0"});},
+    // ---- Wan Chai North, between Fenwick Pier Street and Stewart Road. ----
+    // Gloucester Road at Fenwick Street (2021-07, 2022-12): flat concrete roof with a pinkish edge on green steel posts, pale bars, a broad red-brown handrail.
+    "fenwick-street"(b,st){level(b,st,{deck:"#b98f86",under:"#92897c",roof:{colour:"#a09b9c",under:"#92897c",thick:.3},post:{colour:"#2f6b52",every:4,r:.1},side:{bars:"#bdbdb1",hand:"#7a2f3c",broad:.1},pier:{colour:"#a39d92",r:.48,cap:true}});},
+    // Revenue Tower (2021-07, 2022-06): open to the sky, greenish grey bars with a red handrail, a smooth body that swells towards the middle.
+    revenue(b,st){level(b,st,{deck:"#7d8a80",body:"box",deep:1.05,side:{bars:"#b3bbb8",hand:"#9c2636"},pier:{colour:"#a8a79f",r:.55,cap:true}});},
+    // O'Brien Road (2021-11, 2022-01): a broad bridge with a flat concrete roof, dark bars, green slanting frames along both sides.
+    obrien(b,st){level(b,st,{deck:"#a3a09a",deep:.9,roof:{colour:"#b0aeb3",under:"#a5a29c",thick:.3},post:{colour:"#4f7a5c",every:5,r:.1,brace:5,braceColour:"#5a8a68"},side:{bars:"#6a6d6c",hand:"#3d3935"},pier:{colour:"#aeaaa0",r:.6}});},
+    // Fleming Road at Gloucester Road (2024-04): cream roof, green uprights, yellow handrail, a net of steel cable from there to the roof.
+    fleming(b,st){level(b,st,{deck:"#b9b5a6",floor:"#8f8d86",roof:{colour:"#b9b5a6",under:"#9a968a",thick:.26},post:{colour:"#5f8f7b",every:3.2,r:.06},side:{bars:"#5f8f7b",hand:"#c99a2c",net:"#3a3a38"},pier:{colour:"#b3ae9f",r:.5}});},
+    // Across Harbour Road and Fleming Road to the Convention Plaza (2022-10, 2022-11): a thick white roof on blue square posts, a white wall for a parapet.
+    "harbour-white"(b,st){level(b,st,{deck:"#d2d1cb",under:"#bab8b0",deep:.9,roof:{colour:"#d2d1cb",under:"#c3c1b9",thick:.5,out:.5},post:{colour:"#2f5f94",every:3,r:.11},side:{wall:"#d2d1cb",high:1.1},pier:{colour:"#c9c7bf",r:.55}});},
+    // Stewart Road (2021-08, 2022-01): all green, a low pitched roof of steel sheet, round posts of pale orange, cream piers with a red band.
+    stewart(b,st){level(b,st,{deck:"#cfc7b4",under:"#b8b09e",roof:{colour:"#588373",under:"#a9b5a8",pitch:.45,out:.4},post:{colour:"#c99a86",every:4,r:.11,n:8},side:{bars:"#6f9a84",hand:"#c9a23a"},pier:{colour:"#d6ccb8",r:.5,band:"#a8483c"}});},
+    // West of Great Eagle Centre and over to China Resources (2022-10, 2025-11): a flat grey metal roof with rounded edges, glass, dark posts far apart.
+    "eagle-west"(b,st){level(b,st,{deck:"#9a9da0",under:"#85888a",deep:.9,roof:{colour:"#8a9095",under:"#aeb1b1",thick:.4,round:true,out:.5},post:{colour:"#3a3d41",every:6,r:.11},side:{glass:"#7f9a90",hand:"#a9adab",stiles:2},pier:{colour:"#a9a8a2",r:.55}});},
+    // From Harbour Centre eastwards and along the bus terminus (2022-10): a dark roof, glass.
+    "eagle-east"(b,st){level(b,st,{deck:"#8a8885",under:"#6f6d6a",deep:.9,roof:{colour:"#2b2c2f",under:"#4a4a4a",thick:.34,out:.45},post:{colour:"#34363a",every:5,r:.1},side:{glass:"#7f9a90",hand:"#a9adab",stiles:2},pier:{colour:"#9b9992",r:.55}});},
+    // Over Convention Avenue to the ferries (2022-11): a grey roof with slats under it, one row of leaning steel members along each side.
+    terminus(b,st){level(b,st,{deck:"#8a9095",under:"#7d8184",deep:.8,roof:{colour:"#8a9095",under:"#a3a7a8",high:3.2,thick:.35,out:.5,slats:1.2},post:{colour:"#7d8184",every:8,r:.09,brace:4},side:{bars:"#9aa0a2",hand:"#b9bdbd"},pier:{colour:"#a7a9a7",r:.6}});},
+    // Fenwick Pier Street to the Arts Centre (2022-11, 2023): open, a concrete body with slanted flanks, a wall with a strip of glass over it.
+    "fenwick-pier"(b,st){level(b,st,{deck:"#b5b1a6",under:"#9f9b90",body:"hex",deep:1.15,side:{wall:"#b5b1a6",high:.62,glass:"#a9bdb5",to:1.06,hand:"#8f8d86",stiles:1.6},pier:{colour:"#aaa69b",r:.6,cap:true}});},
+    // Shui On Centre (2024-09): dark blue steel and glass.
+    "shui-on"(b,st){level(b,st,{deck:"#1e2c37",under:"#2b3942",deep:.55,side:{glass:"#93aeb0",hand:"#1e2c37",stiles:1.5,stile:"#1e2c37"},pier:{colour:"#1e2c37",r:.2,n:4}});},
+    // The terrace along Causeway Centre (2022-05): paved in bands, a screen of glass between grey uprights taller than a man.
+    causeway(b,st){level(b,st,{deck:"#c9c4b8",under:"#a8a398",tiles:1,deep:.9,side:{wall:"#b9b4a8",high:.35,glass:"#9fbcae",to:1.75,stiles:1.5,stile:"#8d9496"},pier:{colour:"#8a5f4e",r:.55,n:4}});},
     // A plain covered link, where no photograph shows what it looks like: slab, flat roof, bars. Inferred.
     plain(b,st){
       const h=b.half,H=3.1,grey="#b3b0a7";
@@ -291,6 +341,13 @@ window.buildWalkways=function(id,{box,fade=70}={}){
   const STAIRS={
     plain:{wall:.16,rail:"#5d5248",roof:{colour:"#c4c1b7",thick:.22}},
     open:{wall:.16,rail:"#5d5248"},
+    // Wan Chai North: every stair wears the roof, posts and rail of the bridge it belongs to (2021-07 to 2024-04).
+    "fenwick-street":{wall:.16,post:"#2f6b52",rail:"#bdbdb1",hand:"#7a2f3c",roof:{colour:"#a09b9c",thick:.26}},
+    fleming:{wall:.16,post:"#5f8f7b",rail:"#5f8f7b",hand:"#c99a2c",roof:{colour:"#b9b5a6",thick:.24}},
+    stewart:{wall:.16,post:"#c99a86",rail:"#6f9a84",hand:"#c9a23a",roof:{colour:"#588373",thick:.14}},
+    obrien:{wall:.16,post:"#4f7a5c",rail:"#6a6d6c",hand:"#3d3935",roof:{colour:"#a3ab62",thick:.16}},
+    terminus:{wall:.16,post:"#7d8184",rail:"#9aa0a2",hand:"#b9bdbd",roof:{colour:"#8a9095",thick:.3}},
+    causeway:{wall:.5,rail:"#8d9496"},
     // Tung Hing Lane: the bridge's own bars and rail, its roof carried on down as a pale sheet. Morrison Street (2022-11): in flights.
     "tung-hing":{wall:.14,post:"#6f9fb8",rail:"#a9c9bf",hand:"#2f7a66",roof:{colour:"#a29b8b",thick:.1}},
     // Admiralty Centre to the Government Headquarters: the bridge's thin greenish grey roof carried on down.

@@ -158,6 +158,12 @@ test("two surfaces in one plane are found, and hidden contacts are not",async()=
     put("#888888",10,1,10,.5);put("#cc2222",4,1,4,y);g.updateMatrixWorld(true);return g;};
   assert(flickerReport(ctx,scene(.5)).length,"tops at the same height flicker");
   assert.equal(flickerReport(ctx,scene(1.5)).length,0,"a block standing on another does not");
+  // A roofed hall of boxes, 20 m deep, with two panels in one plane on its far wall: seen once one walks in, if it has a door.
+  const hall=door=>{const g=new T.Group(),put=(color,w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));m.position.set(x,y,z);g.add(m);};
+    put("#999999",8,1,20,0,-.5,0);put("#999999",8,1,20,0,4.5,0);put("#999999",1,6,20,-4,2,0);put("#999999",1,6,20,4,2,0);put("#999999",8,6,1,0,2,-10);put("#999999",door?5:8,6,1,door?-1.5:0,2,10);
+    put("#222222",2,2,.2,0,2,-9.4);put("#eeeeee",2,2,.2,1,2,-9.4);g.updateMatrixWorld(true);return g;};
+  assert(flickerReport(ctx,hall(true)).some(f=>/222222/.test(f.pair)),"in a roofed room as well");
+  assert(!flickerReport(ctx,hall(false)).some(f=>/222222/.test(f.pair)),"but not where nobody can come");
 });
 
 test("facts that cannot both be right are found before anything is built",()=>{

@@ -98,8 +98,8 @@ window.miradorPrints=({T,F,parent})=>{
 
   // ---- decay: sheets with a ragged alpha, laid on the wall one over the other ---------------------------
   const lay=(key,W,H,n,draw)=>once("ly"+key,()=>{const [c,g,r]=sheet(key,W,H);draw(g,r,W,H);return std("#ffffff",.95,0,{map:texture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-n,polygonOffsetUnits:-3*n});});
-  // smooth noise, 0 to 1, that repeats after `n` cells sideways
-  const grain=(key,n)=>{const q=(x,y)=>dice(key,((x%n)+n)%n,y),e=t=>t*t*(3-2*t),one=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=e(x-i),b=e(y-j);return (q(i,j)*(1-a)+q(i+1,j)*a)*(1-b)+(q(i,j+1)*(1-a)+q(i+1,j+1)*a)*b;};return (x,y,o=4)=>{let s=0,a=.5,t=0;for(let i=0,k=1;i<o;i++,k*=2){s+=a*one(x*k,y*k+k*17);t+=a;a*=.5;}return s/t;};};
+  // smooth noise, 0 to 1, that repeats after `n` cells sideways; each corner's number is worked out once, for a sheet asks for it a thousand times
+  const grain=(key,n)=>{const known=new Map(),q=(x,y)=>{const a=((x%n)+n)%n,at=a+y*n;let v=known.get(at);if(v===undefined)known.set(at,v=dice(key,a,y));return v;},e=t=>t*t*(3-2*t),one=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=e(x-i),b=e(y-j);return (q(i,j)*(1-a)+q(i+1,j)*a)*(1-b)+(q(i,j+1)*(1-a)+q(i+1,j+1)*a)*b;};return (x,y,o=4)=>{let s=0,a=.5,t=0;for(let i=0,k=1;i<o;i++,k*=2){s+=a*one(x*k,y*k+k*17);t+=a;a*=.5;}return s/t;};};
   const pixels=(g,W,H,f)=>{const d=g.createImageData(W,H);for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4){const c=f(x,y);if(c)[d.data[i],d.data[i+1],d.data[i+2],d.data[i+3]]=[c[0],c[1],c[2],c[3]*255];}g.putImageData(d,0,0);};
   // Paint gone in sheets half a metre to two metres across, June 2020: a hard ragged edge with a white lip above and a shadow below, grey
   // render inside and here and there the pale red of the wall under it; grey-blue chips strewn round about.

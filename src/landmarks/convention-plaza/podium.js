@@ -9,39 +9,42 @@ window.CONVENTION_PLAZA.podium=K=>{
   const within=(y,...rows)=>rows.some(([p,q])=>y>p&&y<q),split=(p,q,at,low,high)=>[[p,at,low],[at,q,high]];
   const east=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?L:within(p,[38,39])?split(p,q,40.7,G,L):within(p,[25.5,26.5])?split(p,q,28.5,G,L):p<1?S:G,y0,y1);
   const corner=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?L:within(p,[31,32])?split(p,q,34,G,L):within(p,[25.5,26.5])?split(p,q,27.6,G,L):p<1?m.dark:G,y0,y1);
-  const south=(y0=0,y1=52)=>fill(E,p=>p>48?L:p<1?S:G,y0,y1);
-  const lined=(y0=0,y1=52)=>fill(E,p=>p>48?L:p<1?S:X,y0,y1);
-  const west=(y0=0,y1=52)=>fill(W,p=>p>48?L:G,y0,y1),southWest=(y0=0,y1=52)=>fill(W,p=>p>48||within(p,[37.5,37.7])?L:p<1?S:G,y0,y1);
-  const door=(y0,y1,a,b,c,d)=>{/* a hall behind an opening: floor, ceiling, warm back wall */B(m.warm,a,b,y0,y1,c,d);};
+  // se21 (June 2021): fine level blades; the top row runs along the whole wall, in one bay every row is blades, and right
+  // of it the three rows under the top have them in their upper part only.
+  const south=(y0=0,y1=52)=>fill(E,p=>p>48?X:p<1?S:G,y0,y1);
+  const lined=(y0=0,y1=52)=>fill(E,p=>p<1?S:X,y0,y1);
+  const upper=(y0=0,y1=52)=>fill(E,(p,q)=>p>48?X:p<1?S:within(p,[44,44.2],[38,38.3],[31.7,31.9])?split(p,q,q-.45*(q-p),G,X):G,y0,y1);
+  const west=(y0=0,y1=52)=>fill(W,p=>p>48?L:G,y0,y1),southWest=(y0=0,y1=52)=>fill(W,(p,q)=>p>48||within(p,[37.5,37.7])?m.night:within(p,[42.5,42.7])?split(p,q,45.1,G,m.night):p<1?S:G,y0,y1);
+  const door=(y0,y1,a,b,c,d)=>{/* the back wall of the hall behind an opening; close by street.js furnishes it */if(far)B(m.warm,a,b,y0,y1,c,d);};
 
   // ---- South wall, from the west corner to the east corner ----
   wall([-102.8,23.5],[-80,46.5],southWest(12));
   wall([-80,46.5],[-27.7,46.6],southWest());
   wall([33.5,46.8],[57.8,46.8],south());wall([57.8,46.8],[67,46.85],lined(),{cuts:[[4.6,9.2,0,4]]});
-  wall([67,46.85],[86.6,46.89],south(),{cuts:[[0,2.3,0,4],[11.3,19.2,6.1,9.4]]});wall([86.6,46.89],[90.7,46.9],[[7.6,8.1,S],...south(8.1)]);door(6.1,9.4,78.3,86.2,42,42.3);B(m.concrete,78,86.5,5.85,6.1,42,46.84);B(S,77.9,78.3,5.85,9.8,42,46.86);B(S,86.2,86.6,5.85,9.8,42,46.88);
+  wall([67,46.85],[86.6,46.89],upper(),{cuts:[[0,2.3,0,4],[11.3,19.2,6.1,9.4]]});wall([86.6,46.89],[90.7,46.9],[[7.6,8.1,S],...upper(8.1)]);door(6.1,9.4,78.3,86.2,42,42.3);B(m.concrete,78,86.5,5.85,6.1,42,46.84);B(S,77.9,78.3,5.85,9.8,42,46.86);B(S,86.2,86.6,5.85,9.8,42,46.88);
   // South-east corner: the stone stops at 7.6 m over round columns; behind them a glazed strip, a stone band and dark doors (July 2021).
   wall([90.7,46.9],[107.8,29.9],[[7.6,8.1,S],...corner(8.1)]);wall([86.6,43.6],[89.4,43.6],[[0,4.2,m.dark],[4.2,5.9,S],[5.9,7.6,G]]);wall([89.4,43.6],[101.5,31.5],[[0,4.2,m.dark],[4.2,5.9,S],[5.9,7.6,G]]);wall([101.5,31.5],[101.5,29.9],[[0,7.6,S]]);wall([86.6,46.9],[86.6,43.6],[[0,7.6,S]]);flat(m.soffit,[[86.6,46.9],[90.7,46.9],[107.8,29.9],[101.5,29.9],[101.5,31.5],[89.4,43.6],[86.6,43.6]],7.6,{down:true});wall([101.5,29.9],[107.8,29.9],[[4.2,7.6,S]]);
   for(const t of[.14,.5,.86])post(m.column,90.7+17.1*t-.95,0,7.6,46.9-17*t-.95,1);post(m.column,88.2,0,7.6,45.5,1);
-  wall([107.8,29.9],[107.8,-.2],east(4.2),{cuts:[[5.3,11.2,7.5,10.4]]});door(7.5,10.4,103.2,103.5,18.7,24.6);B(m.concrete,103.4,107.74,7.25,7.5,18.4,24.9);B(S,103.4,107.78,7.2,10.8,18.3,18.7);B(S,103.4,107.78,7.2,10.8,24.6,25);
+  wall([107.8,29.9],[107.8,-1.9],east(4.2),{cuts:[[5.3,11.2,7.5,10.4]]});door(7.5,10.4,103.2,103.5,18.7,24.6);B(m.concrete,103.4,107.74,7.25,7.5,18.4,24.9);B(S,103.4,107.78,7.2,10.8,18.3,18.7);B(S,103.4,107.78,7.2,10.8,24.6,25);
   // The joint under the slot between the two east towers. North of it the lobby bar of the Renaissance has one tall glass
   // storey, and the stone beam under it runs on round the corner (July 2021).
   const tall=[[4.2,6.3,S],[6.3,12,m.bar],[12,13.9,S],[13.9,15.6,G]],turn=[107.9,-29.2],far_=[89.5,-48.15];
-  wall([107.8,-.2],[107.4,-.6],[[4.2,52,m.groove]]);wall([107.4,-.6],[107.4,-5.1],east(4.2));wall([107.4,-5.1],[107.8,-5.6],[[4.2,52,m.groove]]);
-  wall([107.8,-5.6],turn,[...tall,...east(15.6)]);wall(turn,[107.9,-30],east(15.7));
+  wall([107.8,-1.9],[106.3,-2.2],[[4.2,52,m.frame]]);wall([106.3,-2.2],[106.3,-4.1],[[4.2,52,m.slot]]);wall([106.3,-4.1],[107.8,-4.4],[[4.2,52,m.frame]]);
+  wall([107.8,-4.4],turn,[...tall,...east(15.6)]);wall(turn,[107.9,-30],east(15.7));
   // Street level: columns, doors and walls set back.
   flat(m.soffit,[[101.5,29.9],[107.8,29.9],[107.8,-5.6],turn,far_,[90,-48.1],[90,-26],[101.5,-10]],4.2,{down:true});
-  for(const z of[25.7,18.3,11,3.7,-3.6,-11,-18.3,-25.8])post(m.column,106.7,0,4.2,z,.85);for(const[x,z]of[[102.6,-32.4],[97.4,-37.7],[92.4,-42.8]])post(m.column,x,0,4.2,z,.85);
+  for(const z of[25.7,18.3,11,3.7,-3.6,-11,-26])post(m.column,106.7,0,4.2,z,.92);for(const[x,z]of[[102.6,-32.4],[97.4,-37.7],[92.4,-42.8]])post(m.column,x,0,4.2,z,.85);
   wall([101.5,29.9],[101.5,-10],[[0,4.2,S]],{cuts:[[9,16,0,3],[26,31,0,3]]});wall([101.4,21.6],[101.4,13.2],[[0,3.5,m.dark]],{flush:true});wall([101.4,4.6],[101.4,-1.8],[[0,3.5,m.dark]],{flush:true});wall([101.5,-10],[105.2,-10],[[0,4.2,S]]);
   wall([105.2,-10],[105.2,-25.9],[[0,4.2,m.hall]],{cuts:[[9.4,13.8,0,3]]});wall([105.2,-25.9],[90,-25.9],[[0,4.2,m.hall]]);wall([90,-25.9],[90,-48.1],[[0,4.2,S]],{cuts:[[8,18,0,3.9]]});wall([89.9,-33.3],[89.9,-44.5],[[0,4.2,m.gap]],{flush:true});
   // White strip over the planters, both sides of the porch.
-  B(m.white,34,79,4.55,4.8,46.7,47.7);B(m.white,-76,-29,4.55,4.8,46.5,47.5);B(S,34,61,0,1.5,46.8,48.6);B(S,70.2,77.6,0,2.3,46.8,48.6);B(m.gap,62.4,69.3,0,4,41,41.3);B(m.concrete,62.1,62.4,0,4,41,46.8);B(m.concrete,69.3,69.6,0,4,41,46.8);flat(m.soffit,[[62.4,41],[69.3,41],[69.3,46.9],[62.4,46.9]],4,{down:true});B(S,-76,-31,0,1.5,46.6,48.4);B(m.soil,34.3,60.7,1.5,1.9,47,48.3);B(m.soil,-75.7,-31.3,1.5,1.9,46.8,48.1);
+  B(m.white,34,79,4.55,4.8,46.7,47.7);B(m.white,-76,-29,4.55,4.8,46.5,47.5);B(S,34,61,0,3.1,46.8,48.8);B(S,70.2,77.6,0,2.3,46.8,48.6);B(m.gap,62.4,69.3,0,4,41,41.3);B(m.concrete,62.1,62.4,0,4,41,46.8);B(m.concrete,69.3,69.6,0,4,41,46.8);flat(m.soffit,[[62.4,41],[69.3,41],[69.3,46.9],[62.4,46.9]],4,{down:true});B(S,-76,-31,0,1.5,46.6,48.4);if(far){B(m.soil,34.3,60.7,3.1,3.8,47,48.6);B(m.soil,-75.7,-31.3,1.5,2.2,46.8,48.2);}
 
   // ---- North-east corner: overhangs the drive from 15.7 m, roof of sloping glass at 44 to 47 m ----
   const ne=[[107.9,-30],[107.9,-43.7],[103.5,-48.2],[89.5,-48.2]],rise=(x,z,[a,b],[c,d])=>{const n=[b-d,c-a],l=Math.hypot(...n);return Math.abs((x-a)*n[0]+(z-b)*n[1])/l;};
-  const capped=(p,y0)=>{const inner=K.inset(p,1.1),a=p[0],b=p[p.length-1];for(let i=0;i<3;i++){const s=p[i],t=p[i+1],u=inner[i],v=inner[i+1];quad(S,[s[0],44.3,s[1]],[t[0],44.3,t[1]],[v[0],44.3,v[1]],[u[0],44.3,u[1]]);}
-    const h=(x,z)=>47.1-.095*rise(x,z,a,b);flat(m.sky,inner,h);for(let i=0;i<3;i++){const s=inner[i],t=inner[i+1];quad(S,[s[0],44.3,s[1]],[t[0],44.3,t[1]],[t[0],h(...t),t[1]],[s[0],h(...s),s[1]]);}flat(m.soffit,p,y0,{down:true});};
+  const capped=(p,y0,lead=[],tail=[])=>{const inner=K.inset(p,1.1),a=p[0],b=p[p.length-1];for(let i=0;i<3;i++){const s=p[i],t=p[i+1],u=inner[i],v=inner[i+1];quad(S,[s[0],44.3,s[1]],[t[0],44.3,t[1]],[v[0],44.3,v[1]],[u[0],44.3,u[1]]);}
+    const h=(x,z)=>47.1-.095*rise(x,z,a,b);flat(m.sky,inner,h);for(let i=0;i<3;i++){const s=inner[i],t=inner[i+1];quad(S,[s[0],44.3,s[1]],[t[0],44.3,t[1]],[t[0],h(...t),t[1]],[s[0],h(...s),s[1]]);}flat(m.soffit,[...lead,...p,...tail],y0,{down:true});};
   const neRows=fill([[15.7,16.6],[17.6,19.3],[23.3,25.4],[30,31.6],[36,37.7],[42.1,44.3]],p=>within(p,[25,26])?split(25.4,30,28.6,G,L):G,15.7,44.3);
-  for(let i=0;i<3;i++)wall(ne[i],ne[i+1],neRows);capped(ne,15.7);
+  for(let i=0;i<3;i++)wall(ne[i],ne[i+1],neRows);capped(ne,15.7,[turn],[far_]);
   wall([107.9,-30],[89.5,-48.2],[[44.3,48.5,L],[48.5,52,S]]);
   // Under it the lobby bar runs diagonally; two tall columns carry the corner.
   wall(turn,far_,[...tall,[15.6,15.75,S]]);for(const[x,z]of[[106.3,-34.2],[97.6,-43.2]])post(m.column,x,0,15.7,z,.95);
@@ -64,11 +67,11 @@ window.CONVENTION_PLAZA.podium=K=>{
   wall([21.8,-32],[1.7,-32],[[0,5.4,m.gap]]);wall([21.8,-48.3],[21.8,-32],[[0,5.4,m.concrete]]);wall([1.7,-32],[1.7,-48.3],[[0,5.4,m.concrete]]);flat(m.gap,[[1.7,-48.3],[21.8,-48.3],[21.8,-32],[1.7,-32]],5.4,{down:true});for(const x of[6.7,11.7,16.7])B(m.concrete,x-.3,x+.3,0,5.4,-48.2,-47.4);
 
   // ---- West wall: overhangs the drive ----
-  wall([-102.7,-30.4],[-102.8,-5.9],west(19.1));wall([-102.8,-5.9],[-102.3,-5.4],[[19.1,52,m.groove]]);wall([-102.3,-5.4],[-102.3,-1.1],west(19.1));wall([-102.3,-1.1],[-102.8,-.6],[[19.1,52,m.groove]]);wall([-102.8,-.6],[-102.8,23.5],west(19.1));
+  wall([-102.7,-30.4],[-102.8,-4.9],west(19.1));wall([-102.8,-4.9],[-101.3,-4.5],[[19.1,52,m.frame]]);wall([-101.3,-4.5],[-101.3,-2],[[19.1,52,m.slot]]);wall([-101.3,-2],[-102.8,-1.6],[[19.1,52,m.frame]]);wall([-102.8,-1.6],[-102.8,23.5],west(19.1));
   flat(m.soffit,[[-102.8,23.5],[-102.8,-44],[-98.2,-48.5],[-66,-48.5],[-66,-44],[-88,-44],[-88,23.5]],19.12,{down:true});
-  wall([-93.5,-41],[-93.5,23.5],[[12.4,19.1,m.hall]]);wall([-66.16,-46.2],[-88.5,-46.2],[[12.4,19.1,m.hall]]);wall([-88.5,-46.2],[-93.5,-41],[[12.4,19.1,m.hall]]);
+  wall([-93.5,-41],[-93.5,23.5],[[12.4,19.1,m.lounge]]);wall([-66.16,-46.2],[-88.5,-46.2],[[12.4,19.1,m.lounge]]);wall([-88.5,-46.2],[-93.5,-41],[[12.4,19.1,m.lounge]]);
   const ledge=[[-66.1,-47.4],[-89,-47.4],[-94.7,-41.6],[-94.7,23.5],[-86,23.5],[-86,-43],[-66.1,-43]];prism(S,ledge,10.6,12.4,{under:true});
-  const back=[[-66.16,-45.6],[-84,-45.6],[-88.5,-40.5]];wall(back[0],back[1],[[3.6,10.6,m.hall]]);wall(back[1],back[2],[[3.6,10.6,m.hall]]);wall(back[2],[-88.5,-6],[[2,10.6,m.hall]],{cuts:[[20.9,28.1,2,7.2]]});wall([-88.5,-6],[-88.5,41],[[0,4,S],[4,10.6,m.dark]]);wall([-102.8,23.5],[-102.8,23.5001],[]);
+  const back=[[-66.16,-45.6],[-84,-45.6],[-88.5,-40.5]];wall(back[0],back[1],[[3.6,10.6,m.lounge]]);wall(back[1],back[2],[[3.6,10.6,m.lounge]]);wall(back[2],[-88.5,-6],[[2,10.6,m.lounge]],{cuts:[[20.9,28.1,2,7.2]]});wall([-88.5,-6],[-88.5,41],[[0,4,S],[4,10.6,m.dark]]);wall([-102.8,23.5],[-102.8,23.5001],[]);
   flat(m.soffit,[[-102.8,23.5],[-80,46.5],[-80,23.5]],12,{down:true});wall([-94.7,23.5],[-102.8,23.5],[[12,19.1,S]]);
   wall([-88.5,38],[-80,46.5],[[0,3.4,S],[3.4,12,m.dark]]);
   for(const z of[-43,-32,-22,-11,0,10,20,30.5])post(m.column,z<-40?-100.2:-101.6,0,z>23.5?12:19.1,z,.8);for(const z of[-35,-22,-8,6,20])post(m.column,-92.3,0,10.6,z,.55);post(m.column,-82,0,10.6,-46.6,.6);post(m.column,-92,0,19.1,-46.9,.8);
@@ -83,7 +86,7 @@ window.CONVENTION_PLAZA.podium=K=>{
     wall(e<0?[x-7.4,46.8]:[x,46.8],e<0?[x,46.8]:[x+7.4,46.8],[[0,9.55,S]]);
   }
   B(m.frame,a-3.8,b+3.8,48.6,51.9,46.4,49.5);B(X,a-1.5,b+1.5,45.2,48.6,46.4,49.1);B(m.frame,a,b,43,45.2,46.4,48.8);flat(m.frame,[[-28.1,46],[34.1,46],[34.1,49.5],[-28.1,49.5]],51.95);
-  wall([a,48],[b,48],[[25,43,m.porch,26.8]]);for(const[y0,y1,z]of[[24.3,25.2,49.3],[23.6,24.3,49.1],[hi,23.6,48.9]])B(m.frame,a,b,y0,y1,46.4,z);
+  wall([a,48],[b,48],[[25,43,m.porch,26.8]]);for(const[y0,y1,z]of[[24.55,25.2,49.4],[23.95,24.55,49.2],[23.4,23.95,49],[hi,23.4,48.8]])B(m.frame,a,b,y0,y1,46.4,z);
   // Side walls splay inwards; the back wall has a bowed window behind a stone balcony.
   // Photographs of 2005 and July 2021: the glass bows out across half the porch, the stone beam under it bows with it, and
   // beside it stands glass on a higher sill. Heights from the photograph with the eye over the street (3.7 mPD).
@@ -96,9 +99,9 @@ window.CONVENTION_PLAZA.podium=K=>{
   flat(m.soffit,[[a,48.9],[a,38.1],sl,sr,[b,38.3],[b,48.9]],hi,{down:true});flat(m.soffit,[...bow],lip,{down:true});
   for(const[d,w]of[[0,.55],[1.6,.3]]){const x0=-15+d,x1=20.5-d,z1=43-d;B(m.inlay,x0,x1,hi-.06,hi-.02,z1-w,z1);B(m.inlay,x0,x0+w,hi-.06,hi-.02,36,z1-w);B(m.inlay,x1-w,x1,hi-.06,hi-.02,36,z1-w);}
   // The covered court behind it.
-  wall([-25,zb],[-25,-31],[[0,lip,m.frame]]);wall([29,-31],[29,zb],[[0,lip,m.frame]]);wall([-25,-31],[29,-31],[[0,4.4,m.warm],[4.4,lip,m.frame]]);flat(m.soffit,[[-25,-31],[29,-31],[29,zb],[-25,zb]],lip,{down:true});
+  wall([-25,zb],[-25,-31],[[0,lip,m.frame]]);wall([29,-31],[29,zb],[[0,lip,m.frame]]);wall([-25,-31],[29,-31],[[0,1.6,m.frame],[1.6,5,m.dark],[5,lip,m.frame]]);flat(m.soffit,[[-25,-31],[29,-31],[29,zb],[-25,zb]],lip,{down:true});
   wall([-25,zb-.01],[sl[0],zb-.01],[[0,lip,m.frame]]);wall([sr[0],zb-.01],[29,zb-.01],[[0,lip,m.frame]]);
-  for(const[x,z]of[[-10.2,32],[14.7,32],[-10.2,25],[14.7,25],[14.7,16],[-4.4,11.3],[-4.2,-.6],[-4,-17.7]])post(z>20?m.drum:m.column,x,0,lip,z,1.1);
+  for(const[x,z]of[[-10.2,32],[14.7,32],[-10.2,25],[14.7,25],[14.7,16],[-4.4,11.3],[-4.2,-.6],[-4,-17.7]]){post(z>20?m.drum:m.column,x,0,z>20?lip-.28:lip,z,1.1);if(z>20)post(m.gap,x,lip-.28,lip,z,1);}
   if(far)for(let x=-20;x<29;x+=6)for(let z=-26;z<32;z+=6.5)B(m.lamp,x-.4,x+.4,lip-.1,lip-.02,z-.4,z+.4);
 
   // ---- Ground of its own: porch, court and drives ----
@@ -109,5 +112,5 @@ window.CONVENTION_PLAZA.podium=K=>{
   F(m.paving,[[86,-52],[108.5,-52],[108.5,-30],[90,-30],[86,-48.2]],.05);
   const ramp=(x,z)=>z>18?3.4*Math.max(0,(46.5-z)/28.5):z>-34?3.5:3.5-Math.max(0,(-34-z)/18)*2.4;
   for(let i=0;i<14;i++){const z0=46.5-7*i,z1=Math.max(-52,z0-7),x1=-88.5,w=-103.2,R=(x,z)=>[x,ramp(x,z),z];if(z0<=-52)break;const x0=z=>z>38?-88.5+(z-38):-88.5;
-    quad(m.court,R(w,z0),R(x0(z0),z0),R(x0(z1),z1),R(w,z1),[[0,0],[14,0],[14,7],[0,7]],g);quad(S,[w,-.1,z1],[w,-.1,z0],R(w,z0),R(w,z1),undefined,g);}
+    /* close by, street.js lays the setts before the hotel door */if(far||i<5||i>10)quad(m.court,R(w,z0),R(x0(z0),z0),R(x0(z1),z1),R(w,z1),[[0,0],[14,0],[14,7],[0,7]],g);quad(S,[w,-.1,z1],[w,-.1,z0],R(w,z0),R(w,z1),undefined,g);}
 };

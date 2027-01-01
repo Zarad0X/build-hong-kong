@@ -33,7 +33,7 @@ window.CONVENTION_PLAZA.roof=K=>{
   // The long covered walk between the children's pool and the courts (55.8 m in the official model).
   B(m.plant,-50,66,55.5,55.8,20.6,23.2,g);for(let x=-49;x<66;x+=5.7)for(const z of[20.9,22.9])post(m.concrete,x,51.4,55.5,z,.13,g);
   // Trees: thick ones to the east and west, single ones round the pools.
-  const rnd=hk.rng(1101),kinds=["camphor","camphor","acacia","terminalia","flame","paperbark"];let planted=0;const tree=(x,z,h)=>{planted++;if(planted%6===0)K.plants.palm(x,51.6,z,h*.8,{kind:planted%12?"fan":"royal",seed:planted});else K.plants.tree(x,51.6,z,h,{kind:kinds[planted%kinds.length],seed:planted});};
+  const rnd=hk.rng(1101),kinds=["camphor","flame","acacia","slender","terminalia","veteran","paperbark"];let planted=0;const tree=(x,z,h)=>{planted++;if(planted%6===0)K.plants.palm(x,51.6,z,h*.8,{kind:planted%12?"fan":"royal",seed:planted});else K.plants.tree(x,51.6,z,h,{kind:kinds[planted%kinds.length],seed:planted});};
   for(const[x0,x1,z0,z1,n]of[[-74,-44,-24,-3,22],[46,84,-22,16,34],[10,40,-5,-1,7],[-24,2,-3.5,-1,6],[31,44,6,20,8],[-10,0,-46,-38,5],[16,31,-46,-40,5]])for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0);if(x>60&&x-60>24-Math.abs(z+2)*.9)continue;tree(x,z,5+rnd()*3.5);}
   for(const[x,y,h]of[[870,110,8],[690,130,7],[1150,150,7],[540,365,9],[690,260,6],[430,455,7],[470,130,6],[380,330,6],[1030,300,4]]){const[[a,b]]=px(x,y);tree(a,b,h);}
   // The row of tilted dark panels on stands along the edge below the Grand Hyatt's north-west corner (photographs of 2014, 2015, 2019).

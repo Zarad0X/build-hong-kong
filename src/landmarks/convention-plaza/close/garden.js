@@ -1,5 +1,5 @@
 // The podium garden and the roofs close by: rims and beds of the pools, nets, rails, tracks of the gondolas, windows ajar.
-// Places: roof picture of the official model. Glass rail: photograph of August 2014. Windows ajar: March 2023. Beds,
+// Places: roof picture of the official model (no date; no dated photograph shows the garden). Glass rail: photograph of August 2014. Windows ajar: March 2023. Beds,
 // umbrellas and lamps are estimates.
 Object.assign((window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{}).close=window.CONVENTION_PLAZA.close||{},{
 garden(K){
@@ -7,7 +7,7 @@ garden(K){
   const rim=(pts,y,w,k)=>{const q=K.round(pts),o=K.inset(q,-w);q.forEach((a,i)=>{const j=(i+1)%q.length,b=q[j],c=o[j],d=o[i],P=(p,h)=>[p[0],h,p[1]];quad(k,P(d,y),P(c,y),P(b,y),P(a,y),[d,c,b,a].map(p=>[p[0],-p[1]]),g);quad(k,P(a,y),P(b,y),P(b,y-.3),P(a,y-.3),undefined,g);});};
   const coping=mat("#cfc8ba",.8,0),shallow=mat("#8fd0cf",.3,0),bed=mat("#e4e2dc",.8,0),cloth=mat("#e9e4d6",.9,0,{side:T.DoubleSide}),net=mat("#3a4038",.95,0,{transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false});
   rim(pools.lagoon,51.84,.45,coping);rim(pools.wading,52.24,.4,coping);rim(pools.kidney,52.25,.45,coping);
-  rim(K.inset(K.round(pools.lagoon),1.1),51.76,1.1,shallow);
+  rim(K.inset(K.round(pools.lagoon),1.1),51.79,1.1,shallow);flat(mat("#2f8391",.2,.05),K.inset(K.round(pools.lagoon),2.1),51.75,{g});
   const lounger=(x,z,a)=>{const c=Math.cos(a),s=Math.sin(a),at=(u,v)=>[x+u*c+v*s,z-u*s+v*c];const[p,q]=at(0,.25);box(g,bed,p,52,q,.62,.1,1.35,a);const o=new T.Object3D();o.rotation.set(0,a,0);const t=o.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),.7)),[e,f]=at(0,-.66);box(g,bed,e,52.2,f,.62,.08,.72,t);for(const u of[-.24,.24])for(const v of[-.3,.8]){const[h,i]=at(u,v);box(g,m.rail,h,51.83,i,.05,.3,.05,a);}};
   const cone=new T.ConeGeometry(1.45,.62,8,1,true);const umbrella=(x,z)=>{tube(g,m.rail,x,52.9,z,.03,2.5,.03,6);const o=new T.Mesh(cone,cloth);o.position.set(x,54.1,z);g.add(o);};
   for(const[x,z,n,a]of[[-5,-41.6,4,0],[10,-41.8,3,0],[5,-24.6,0,pi],[33.5,-40,1,pi/2],[33.5,-37.4,1,pi/2],[33.5,-34.8,1,pi/2],[33.5,-32.2,1,pi/2],[-45,1.8,3,0],[-35,18.2,3,pi]]){for(let i=0;i<n;i++)lounger(x+i*1.9*Math.cos(a),z-i*1.9*Math.sin(a),a);if(n)umbrella(x+.95,z+.2);}
@@ -21,12 +21,25 @@ garden(K){
   K.railing({path:[[-20,52.1,-136],[-20.9,52.1,-66]].map(([x,y,z])=>[x+1.2,y,z]),...glass});
   // Garden lamps and low hedges along the paths.
   for(const[x,z]of[[-20,-38],[-20,-28],[31,-44],[31,-30],[2,-22],[2,-8],[-40,-27],[40,-10],[-30,22],[0,22],[30,22],[60,22],[-58,18]]){tube(g,m.rail,x,52.4,z,.05,1.6,.05,8);box(g,m.spot,x,53.2,z,.22,.22,.22);}
-  const H=(a,b,z,o={})=>K.plants.shrubs([[a,51.66,z],[b,51.66,z]],{height:.9,width:1.1,kind:"green",seed:z*7+a,...o});
-  H(-60,-20,-30.8);H(10,42,-7.4,{kind:"light"});H(-52,-16,20.1);H(-18,32,-46.6,{kind:"dark"});H(44,66,22.1);
-  for(const p of[[[-75.5,-25.5],[-44,-25.5],[-44,-3],[-75.5,-3]],[[46,-24],[65,-26],[84,-11],[84,0],[65,20],[46,20]]])K.plants.cover(p,{y:51.7,height:.35,kind:"green",density:.25,seed:3});
+  // Beds under the trees: shrubs of several kinds in loose clumps, paths between them. The official roof picture (without
+  // a date) shows where there is green; which plants stand there no dated picture tells.
+  const clumps=(x0,x1,z0,z1,n,seed,ok=()=>true)=>{const r=hk.rng(seed),kinds=["green","dark","light","green","striped","dark","purple"];for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),z=z0+r()*(z1-z0);if(!ok(x,z))continue;const h=.5+r()*1.1,a=r()*3.14,l=.5+r()*1.3;K.plants.shrubs([[x-Math.cos(a)*l,51.66,z-Math.sin(a)*l],[x+Math.cos(a)*l,51.66,z+Math.sin(a)*l]],{height:h,width:.9+h*.6,kind:kinds[Math.floor(r()*7)],seed:seed*31+i});}};
+  clumps(-75,-43,-25,-3,96,11);clumps(45,85,-24,18,170,12,(x,z)=>x-62<22-Math.abs(z+2)*.9);clumps(7,43,-5.5,.5,40,13);clumps(-60,-20,-31.6,-29.8,13,14);clumps(-18,32,-47.2,-45.6,16,15);clumps(-52,-16,19.8,20.5,10,16);
+  // Children's pool: two red slides beside a small tower (colour and place from the same picture; form estimated).
+  {const red=mat("#b5382c",.45,0),[x,z]=[14.5,9];B(m.white,x-1,x+1,54.2,54.35,z-1,z+1,g);for(const u of[-.9,.9])for(const v of[-.9,.9])tube(g,m.white,x+u,53.6,z+v,.06,2.9,.06,8);const o=new T.Mesh(new T.ConeGeometry(1.6,1,6),red);o.position.set(x,56,z);g.add(o);for(const u of[-.9,.9])tube(g,m.white,x+u,54.95,z,.05,1.3,.05,8);
+    for(const s of[-1,1]){let p=null;for(let i=0;i<=10;i++){const t=i/10,a=s*(.3+1.9*t),q=[x+s*1+s*2.6*Math.sin(Math.abs(a)),54.3-1.95*t,z+s*2.4*(1-Math.cos(a))];if(p)beam(g,red,p,q,.85,.12);p=q;}}}
   // ---- Roofs of the towers: twin rails of the window-cleaning cradles on the pale walk, louvres of the plant rooms ----
+  const rust=mat("#8a5a30",.95,0),c0=q=>q.reduce((s,p)=>[s[0]+p[0]/q.length,s[1]+p[1]/q.length],[0,0]);
   for(const{pts,to,floor}of K.tops){if(pts.length<5)continue;const q=K.round(pts);for(const d of[.75,1.75]){const i=K.inset(q,d);i.forEach((a,n)=>{const b=i[(n+1)%i.length];if(Math.hypot(a[0]-b[0],a[1]-b[1])>1.5)beam(K.body,m.steel,[a[0],to+.09,a[1]],[b[0],to+.09,b[1]],.09,.14);});}
-    for(const[x,z]of K.walk([...q,q[0]],6.2)){const c=q.reduce((s,p)=>[s[0]+p[0]/q.length,s[1]+p[1]/q.length],[0,0]),f=.985;tube(K.body,m.steel,c[0]+(x-c[0])*f,to+.12,c[1]+(z-c[1])*f,.05,.24,.05,6);}}
+    for(const[x,z]of K.walk([...q,q[0]],6.2)){const c=q.reduce((s,p)=>[s[0]+p[0]/q.length,s[1]+p[1]/q.length],[0,0]),f=.985;tube(K.body,m.steel,c[0]+(x-c[0])*f,to+.12,c[1]+(z-c[1])*f,.05,.24,.05,6);}
+    // Rusty gutter inside the parapet, beams across the roof, green felt between some of them, chillers, davits, dishes (ap15 and the official roof picture).
+    rim(K.inset(q,2.95),floor+.1,.45,rust);const i=K.inset(q,3.4),zs=i.map(p=>p[1]),[lo,hi]=[Math.min(...zs),Math.max(...zs)],r=hk.rng(Math.round(to*10)),span=z=>{const s=[];i.forEach((a,n)=>{const b=i[(n+1)%i.length];if((a[1]>z)!==(b[1]>z))s.push(a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]));});return s.sort((a,b)=>a-b);};let bay=0;
+    for(let z=lo+2;z<hi-1;z+=5.4,bay++){const s=span(z),t=span(Math.min(z+5.2,hi-.1));for(let n=0;n+1<s.length;n+=2){if(s[n+1]-s[n]<4)continue;B(m.concrete,s[n],s[n+1],floor+.5,floor+.95,z-.16,z+.16);for(const x of[s[n]+.2,s[n+1]-.2])B(m.concrete,x-.15,x+.15,floor,floor+.5,z-.15,z+.15);
+      const a=Math.max(s[n],t[n]??1e9)+.3,b=Math.min(s[n+1],t[n+1]??-1e9)-.3;if(b-a<3)continue;if(bay%2)flat(m.roofGreen,[[a,z+.3],[b,z+.3],[b,z+5],[a,z+5]],floor+.04);
+      for(let x=a+1;x<b-1.5;x+=2.6+r()*3){if(r()<.35)continue;const h=.9+r()*.9,d=1+r()*.7;B(m.plant,x,x+1.5,floor+.25,floor+.25+h,z+1.2,z+1.2+d);B(m.gap,x+.15,x+1.35,floor+.25+h,floor+.3+h,z+1.3,z+1.1+d);}}}
+    for(const[x,z,nx,nz]of K.walk([...q,q[0]],11.5)){const s=(x-c0(q)[0])*nx+(z-c0(q)[1])*nz>0?1:-1,u=nx*s,v=nz*s,p=[x-u*2.7,z-v*2.7];tube(K.body,m.steel,p[0],(floor+to+2.1)/2,p[1],.09,to+2.1-floor,.09,8);beam(K.body,m.steel,[p[0],to+2.1,p[1]],[x+u*.5,to+2.35,z+v*.5],.12,.16);}}
+  const dish=(x,y,z,R,a)=>{const o=new T.Mesh(new T.SphereGeometry(R,20,6,0,2*pi,0,.75),new T.MeshStandardMaterial({color:"#dfe0dc",roughness:.6,side:T.DoubleSide}));const d=new T.Vector3(Math.sin(a)*.8,.6,Math.cos(a)*.8).normalize();o.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),d);o.position.set(x+d.x*R*.9,y+R*.5+d.y*R*.9,z+d.z*R*.9);K.body.add(o);tube(K.body,m.steel,x,y,z,.09,1.4,.09,8);};
+  dish(90,183,16,1.5,2.6);dish(86,183,24,1.2,2.9);dish(80.5,183,31,1.1,-2.6);dish(-50,166,33,1.1,2.8);dish(-88,133.2,-9,.9,-2.5);
   const louvred=(x0,x1,z0,z1,y0,y1)=>{for(const[a,b]of[[[x0,z1+.06],[x1,z1+.06]],[[x1+.06,z1],[x1+.06,z0]],[[x1,z0-.06],[x0,z0-.06]],[[x0-.06,z0],[x0-.06,z1]]]){const l=Math.hypot(a[0]-b[0],a[1]-b[1]),u=[(b[0]-a[0])/l,(b[1]-a[1])/l];K.wall([a[0]+u[0]*.6,a[1]+u[1]*.6],[b[0]-u[0]*.6,b[1]-u[1]*.6],[[y0+.6,y1-.5,m.across]],{flush:true});}};
   louvred(-58,-38,39,43,162.9,165.1);louvred(-92.5,-85.5,-16,-5,127.4,132.45);louvred(66,84,-44,-36,146,148.9);louvred(94,100,-18,-6,146,148.9);louvred(-66,-36,31,35,162.9,164.9);
   // ---- A few windows stand open at the top of a pane; most are in the flats and the Grand Hyatt ----

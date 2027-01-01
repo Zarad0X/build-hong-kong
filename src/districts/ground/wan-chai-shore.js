@@ -79,7 +79,7 @@ return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GA
     for(let i=1;i<9;i++){const [v0,w0]=arc[i-1],[v1,w1]=arc[i];F.slope(0,L,Math.min(v0,v1),v0<v1?w0:w1,Math.max(v0,v1),v0<v1?w1:w0,{colour:"d9dad5",kind:"metal",dirt:.4});}
     const n=Math.max(1,Math.round(L/5));for(let k=0;k<=n;k++)for(const w of [-3.5,3.5])F.box(Math.min(L-.2,k*L/n),Math.min(L,k*L/n+.2),0,3.5,w-.1,w+.1,{colour:"c9ccca",kind:"paint",skip:"ut",dirt:.4});});
   // From the footbridge of Shui On Centre down into the garden.
-  {const F=at([-139.6,14.1],[-135.1,14.1]);for(let k=0;k<15;k++)F.box(k*.3,k*.3+.3,3.6,6.1-(k+1)*.167,-1.6,1.6,{colour:"a8a295",kind:"stone",skip:"u",dirt:.5,small:true});for(const w of [-1.6,1.6])pipe([[-139.6,7.1,14.1+w],[-135.1,4.6,14.1+w]],.03,{colour:STEEL,kind:"metal",sides:5});}
+  {const F=at([-139.9,14.1],[-135.1,14.1]);for(let k=0;k<15;k++)F.box(k*.3,k*.3+.3,3.6,6.1-(k+1)*.167,-1.75,1.75,{colour:"a8a295",kind:"stone",skip:"u",dirt:.5,small:true});for(const w of [-1.6,1.6])pipe([[-139.9,7.1,14.1+w],[-135.4,4.6,14.1+w]],.03,{colour:STEEL,kind:"metal",sides:5});}
   // The foot of the ramp from Fenwick Pier Street, solid until the footbridge takes over (the foot of the ramp: fall inferred).
   {let run=0;const line=[[-244.3,-41.2],[-244.8,-39.7],[-245.7,-38.3],[-246.6,-37.4],[-247.6,-36.6],[-249.0,-36.6],[-250.2,-36.5],[-251.7,-36.7],[-252.7,-37.2]];along(line,(F,L)=>{for(let u=0;u<L;u+=.5)F.box(u,Math.min(L,u+.5),0,.05+(run+u)*0.1055,-1.5,1.5,{colour:"a5a49d",kind:"stone",skip:"u",dirt:.5,small:true});run+=L;});}
   // The floating pier of the cross-harbour ferries and its two gangways: a pontoon under a flat white roof (2025-04-15; heights inferred).

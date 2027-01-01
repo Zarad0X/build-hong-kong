@@ -9,7 +9,7 @@ street(K){
   const say=(text,font,weight,at,turn,height,width,colour="#3b3a3a",o={})=>K.letters({text,font,weight,at,turn,height,width,depth:.05,off:.04,colour,side:"#2b2a2a",...o});
   // ---- Harbour Road entrance: the name on the east wall, on the bowed beam, and on the low wall by the pavement ----
   const E=-pi/2;say("港灣道入口",hei,700,[26.7,14.3,43.6],E,.95,4.1);
-  // The Centre's own mark over them (11 February 2021): two wings, four bars, two pairs of posts; as wide as the letters.
+  // The Centre's own mark over them (16 July 2021): two wings, four bars, two pairs of posts; as wide as the letters.
   {const shape=f=>{const s=new T.Shape();f(s);return s;},bar=(u0,u1,v0,v1)=>shape(s=>{s.moveTo(u0,v0);s.lineTo(u1,v0);s.lineTo(u1,v1);s.lineTo(u0,v1);s.closePath();}),parts=[
       shape(s=>{s.moveTo(0,-.006);s.bezierCurveTo(.10,.015,.19,.128,.31,.128);s.bezierCurveTo(.41,.128,.465,.07,.515,-.022);s.bezierCurveTo(.455,.045,.40,.078,.31,.078);s.bezierCurveTo(.20,.078,.11,.002,0,-.006);}),
       shape(s=>{s.moveTo(.50,-.035);s.bezierCurveTo(.545,.13,.63,.262,.745,.262);s.bezierCurveTo(.88,.262,.965,.15,1,.015);s.bezierCurveTo(.945,.13,.87,.198,.765,.198);s.bezierCurveTo(.66,.198,.58,.09,.50,-.035);}),

@@ -8,7 +8,7 @@ kit(K){
   const lit=(c,e,day,night,o={})=>{const{roughness=.8,...more}=o,k=mat(c,roughness,0,{emissive:e,emissiveIntensity:day,...more});K.lights.push([k,day,night]);return k;};
   Object.assign(m,{
     inside:lit("#7d7262","#6b5b44",.14,.85),floor:lit("#6c6254","#54493a",.14,.6),ceiling:lit("#8c8578","#77694f",.16,.9),lampR:lit("#ffe2a6","#ffcf7a",1.05,1.7),leafdark:mat("#23292a",.2,.1),shade:lit("#3c3935","#302c26",.2,.6),
-    gold:lit("#c9974a","#c4852f",.5,1.3),glow:lit("#ffd596","#ffb54a",1.05,1.7),wood:lit("#7a4a31","#6a3c22",.22,.8),beige:lit("#b9a07c","#9c7c50",.34,.95),brown:lit("#4b4037","#3a2e24",.3,.7),redfloor:lit("#6f3527","#54251a",.16,.5),screen:lit("#1f4a52","#2b7f8c",.5,1.1),spot:lit("#fff3da","#ffe3ae",1.1,1.7),cool:lit("#eef3f0","#dfeee8",.6,1.2),pale:lit("#aeaaa1","#6c675c",.16,.7),
+    gold:lit("#c9974a","#c4852f",.5,1.3),glow:lit("#ffd596","#ffb54a",1.05,1.7),wood:lit("#6a4836","#553423",.2,.75),beige:lit("#b9a07c","#9c7c50",.34,.95),brown:lit("#4b4037","#3a2e24",.3,.7),redfloor:lit("#6f3527","#54251a",.16,.5),screen:lit("#1f4a52","#2b7f8c",.5,1.1),spot:lit("#fff3da","#ffe3ae",1.1,1.7),cool:lit("#eef3f0","#dfeee8",.6,1.2),pale:lit("#aeaaa1","#6c675c",.16,.7),
     marble:mat("#1e1b1a",.14,.15),coffer:lit("#6e4c22","#5a3a14",.35,.8),chrome:lit("#b3b2ae","#8f8e8a",.25,.3,{roughness:.35}),brass:mat("#96783f",.4,.15),rail:mat("#4f5150",.6,0),hedge:mat("#3f5a2c",1,0)
   });
   // Points of a line moved outwards (to the side a wall along it faces); negative: into the building.

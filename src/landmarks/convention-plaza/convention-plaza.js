@@ -34,7 +34,7 @@ window.buildConventionPlaza=detail=>{
     podium:mirrors({tone:shade(.84),pane:[1.5,2.15],joint:45,line:"#4f5658",tilt:.55,bow:1,mirror:far?.9:.8,room:["hall",{cell:[9,4.3],depth:9,lit:.3,glass:"#7d8b89"}]}),
     stone:stone("#a8a29c",[1500,700],{bond:0}),frame:stone("#a59f99",[1500,1000]),column:stone("#c0bdb8",[1250,1500],{grout:"#8f8b86"}),band:stone("#968f89",[1500,1000]),steel:mat("#5d605f",.6,0),soffit:clad.tile(mat("#8f8a84",.9,0,{emissive:"#5d5750",emissiveIntensity:.25}),{color:"#8f8a84",grout:"#6f6a65",size:[1500,1500],joint:12,bond:0,vary:.05,gloss:.05,uv:true}),inlay:mat("#2a2a2c",.8,0),
     louvre:clad.metal(mat("#85827f",.6,.1),{sky:"#a5a29f",town:"#7b7876",ribs:{pitch:280,width:110,depth:130,behind:.3},matte:.8}),
-    across:clad.metal(mat("#8d8a87",.6,.1),{sky:"#a09d9a",town:"#787572",ribs:{pitch:150,width:70,depth:80,run:"across",behind:.06},matte:.8}),
+    across:clad.metal(mat("#9b9a9a",.6,.1),{sky:"#b2b1b1",town:"#8a898a",ribs:{pitch:150,width:80,depth:80,run:"across",behind:.14},matte:.8}),
     // Rows at the foot of the south-west corner: nearly black behind the blades (ap14, sw23).
     night:clad.metal(mat("#3f4143",.6,.1),{sky:"#54575a",town:"#323436",ribs:{pitch:220,width:80,depth:150,run:"across",behind:.03},matte:.85}),
     slot:pane("#7d8d9b","#343d46",{up:"#4d5b69",pane:[1.1,3.03],joint:60,line:"#2c3135",roofs:60,mirror:far?.8:.7}),

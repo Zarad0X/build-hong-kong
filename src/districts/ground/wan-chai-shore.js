@@ -5,7 +5,7 @@
 const SHORE=(window.HK_GROUND_DATA?.["wan-chai"].coast[0]??[]).map(([x,z])=>[x/10,z/10]);   // from east to west, the land on its left
 // Posts and flooring take their sizes from the photographs; what is inferred is said above.
 const reach=(from,to,low=-335)=>{const out=[];for(const p of SHORE){if(p[0]<=from&&p[0]>=to&&p[1]>low)out.push(p);else if(out.length)break;}return out;};
-const BENCH=[212.7,-228.6,222.4,-229.3,250.3,-233.1,252.5,-233.7,254.6,-233.8,303.3,-239.8,305.4,-239.5,307.5,-240.3,364.2,-248.4,376.6,-250.2,383.6,-251,391.2,-252.1,406.5,-254].reduce((o,v,i,l)=>i%2?[...o,[l[i-1],v]]:o,[]);
+const BENCH=[212.7,-228.6,222.4,-229.3,250.3,-233.1,252.5,-233.7,254.6,-233.8,303.3,-239.8,305.4,-239.5,307.5,-240.3,364.2,-248.4,376.6,-250.2,383.6,-251,391.2,-252.1,406.5,-254,195.8,-226.7,199.8,-226.1,204.6,-225.8].reduce((o,v,i,l)=>i%2?[...o,[l[i-1],v]]:o,[]);
 const COVERED=[[136.2,-292.8],[133.6,-317],[132.5,-330],[134.2,-337],[146.2,-375]];
 // Lamps on the middle strips: [where, which way the road runs, arms].
 const LAMPS=[[[-410,-160],[-205,-153.5]],[[-395,-139.5],[-205,-135]],[[121,-300],[122,-222]],[[160,-137],[240,-123.5]],[[262,-127],[345,-131]]];
@@ -26,13 +26,14 @@ return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GA
   const steel=line=>along(line,(F,L)=>{const n=Math.max(1,Math.round(L/2)),o={colour:STEEL,kind:"metal",dirt:.3,small:true};
     for(let k=0;k<n;k++)F.box(k*L/n-.03,k*L/n+.03,.1,1.12,-.75,-.69,{...o,skip:"u"});for(const y of [.35,.6,.85,1.1])F.box(0,L,y-.02,y+.02+(y>1?.03:0),-.75,-.69,{...o,skip:"lr"});});
   const timber=line=>along(line,(F,L)=>{const n=Math.max(1,Math.round(L/2.4));
-    F.box(0,L,0,.05,-1.9,-.3,{colour:"75503f",kind:"paint",skip:"u",dirt:.7});
+    F.box(0,L,0,.05,-1.9,-.3,{colour:"6b5646",kind:"slats",skip:"u",dirt:.5});
     for(let k=0;k<n;k++)F.box(k*L/n-.06,k*L/n+.06,.05,1.05,-.42,-.34,{colour:BRONZE,kind:"metal",skip:"u",small:true});
     F.plane(0,L,.14,.98,-.38,{kind:"glass",colour:"7f9a94",dirt:-.6});F.box(0,L,1.04,1.13,-.52,-.24,{colour:TIMBER,kind:"paint",skip:"lr",dirt:.35});});
   const west=reach(-116,-480),inlet=reach(317,143.9,-264),east=reach(490,356);
   for(const line of [west,inlet,east])coping(line);steel(west);steel(east);timber(inlet);
   // Benches of one balk of timber on two dark legs (2022-10-13).
   for(const [x,z] of BENCH){const F=at([x-.95,z+.12],[x+.95,z-.12]);F.box(0,1.9,.34,.5,-.17,.17,{colour:"c08f5b",kind:"paint",skip:"u",dirt:.3});for(const u of [.25,1.65])F.box(u-.05,u+.05,0,.36,-.1,.1,{colour:"34332f",kind:"metal",small:true,skip:"u"});}
+  for(const [x,z] of [[207.8,-219.8],[228,-220.5]]){const F=at([x-.15,z+.15],[x+.15,z+.15]);F.box(0,.3,0,6.2,-.3,0,{colour:"26282a",kind:"metal",skip:"u"});F.box(.04,.26,5,6,-.02,.01,{colour:"d8d6cc",kind:"paint",small:true});}   // square dark lamp columns
   for(const [p,q,w] of CABINS){const F=at(p,q),L=far(p,q);F.box(0,L,0,2.9,-w/2,w/2,{colour:"303336",kind:"metal",dirt:.4});}
   for(const k of [-1.45,1.45])along(MEDIAN,(F,L)=>F.box(0,L,0,.75,k-.12,k+.12,{colour:"a7a49b",kind:"stone",skip:"u",dirt:.9}));
   // The covered way to the ferries: a low vault, white outside, on two rows of pale posts (2022-10-13).

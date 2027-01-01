@@ -72,7 +72,8 @@ window.HK_WC_KIT=({front,street,pipe,letter,rand})=>{
   // A shelter: a flat or curved roof on posts, glass behind, a bench. L along the kerb.
   const shelter=(p,to,L,{h=2.5,deep=1.7,roof="7b8183",posts="a9adac",glass=true,curved=false}={})=>{const l=Math.hypot(...to),a=to[0]/l,b=to[1]/l,F=wall([p[0]-b*L/2,p[1]+a*L/2],[p[0]+b*L/2,p[1]-a*L/2]),n=Math.max(1,Math.round(L/3));
     for(let k=0;k<=n;k++)F.box(k*(L-.12)/n,k*(L-.12)/n+.12,0,h,-.06,.06,{colour:posts,kind:"metal",skip:"u"});
-    if(curved)for(let i=0;i<6;i++){const a=i/6*Math.PI*.62,b=(i+1)/6*Math.PI*.62,q=x=>[h-.35+.6*Math.sin(x+.35),-.25+deep*(x/(Math.PI*.62))];const [v0,w0]=q(a),[v1,w1]=q(b);F.slope(0,L,v0,w0,v1,w1,{colour:roof,kind:"metal"});}
+    if(curved)for(let i=0;i<6;i++){const a=i/6*Math.PI*.62,b=(i+1)/6*Math.PI*.62,q=x=>[h-.35+.6*Math.sin(x+.35),-.25+deep*(x/(Math.PI*.62))];const [v0,w0]=q(a),[v1,w1]=q(b);const P=(u,v,w)=>{const o=F.P(u,v,w);return [o[0],-o[2],o[1]];},Q=[P(0,v0,w0),P(L,v0,w0),P(L,v1,w1),P(0,v1,w1)],N=F.P(0,0,v0-v1),O=F.P(0,0,0),n=[N[0]-O[0],Math.abs(w1-w0)+.01,N[2]-O[2]];for(const k of [1,-1])street.tilt(Q,{colour:roof,kind:"metal",dirt:.2},n.map(v=>v*k));}
+    if(curved)for(let u=0;u<=L+.01;u+=L/Math.round(L/1.5)){const q=Array.from({length:7},(_,i)=>{const x=i/6*Math.PI*.62;return [u,h-.3+.6*Math.sin(x+.35),-.25+deep*(x/(Math.PI*.62))];});F.pipe(q,.035,{colour:posts,sides:4});}
     else F.box(-.1,L+.1,h,h+.16,-.3,deep,{colour:roof,kind:"metal",skip:""});
     if(glass)F.plane(.1,L-.1,.25,h-.35,0,{kind:"glass",colour:"8aa09c",dirt:-.5});F.box(.5,L-.5,.42,.5,.1,.45,{colour:"b06a3a",kind:"paint",skip:"",small:true});return F;};
   // The orange litter bin of the department: a drum with a domed top and a dark mouth.

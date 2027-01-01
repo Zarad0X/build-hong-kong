@@ -3,7 +3,7 @@
 (window.HK_WC_SIDES??={}).podiums=(()=>{
 // 新鴻基中心外挑花槽、瑞安中心花槽、灣景中心露台的灌木：[x, y, z, 闊, 高, 0]
 const row=(a,b,y,every,w,h,kind=0)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/every));return Array.from({length:n},(_,i)=>{const t=(i+.5)/n;return [+(a[0]+(b[0]-a[0])*t).toFixed(1),y,+(a[1]+(b[1]-a[1])*t).toFixed(1),w,h,kind];});};
-return {cuts:[],shrubs:[...row([371,4.6],[436,-1.6],6.45,1.5,1.5,.75),...row([367.2,8],[373,62],6.45,1.5,1.5,.75),...row([-172.6,49.6],[-144,47.4],1.25,1.1,1.3,.9),...row([312,7.2],[408,-1.2],.1,8.5,1.5,.45,1)],make(kit){
+return {cuts:[],shrubs:[...row([-122,149.6],[-1,142.3],5.15,2.1,2.5,1),...row([26,180.4],[50,178],0,2.1,2.3,.8),...row([50,178],[146,167.4],0,2.1,2.3,.8),...row([371,4.6],[436,-1.6],6.45,1.5,1.5,.75),...row([367.2,8],[373,62],6.45,1.5,1.5,.75),...row([-172.6,49.6],[-144,47.4],1.25,1.1,1.3,.9),...row([208,126.4],[262,121.6],0,3.3,1.25,1.5),...row([190,128.6],[330,113.6],0,3.1,3.4,.75),...row([312,7.2],[408,-1.2],.1,8.5,1.5,.45,1)],make(kit){
   const K=window.HK_WC_KIT(kit),{pipe,street}=kit,{far,mid,wall,along,facing,face,block}=K,METAL={kind:"metal",dirt:.3};
   // A floor of glass between piers: `every` from pier to pier, a door in the middle, a slab over it. Everything stands out from the block's own wall.
   const lobby=(p,{top=4,pier="8d8a84",wide=.7,every=4.5,glass="33403f",frame="6f7375",fascia=null,canopy=0,tone=pier,from=.6,to=.6,door=1,base=.25,deep=.28}={})=>{const F=face(p),a=from,b=F.L-to,n=Math.max(1,Math.round((b-a)/every)),s=(b-a)/n,m=n>>1;
@@ -74,6 +74,14 @@ return {cuts:[],shrubs:[...row([371,4.6],[436,-1.6],6.45,1.5,1.5,.75),...row([36
   // 城市大廈（2022-05）：地舖上一圈白簷篷，二、三樓整圈黃色外牆。
   for(const p of [[403,142],[388,154]]){const F=face(p);F.box(0,F.L,3.9,4.25,0,1.7,{colour:"e6e5df",kind:"paint",skip:"b"});F.box(0,F.L,4.7,10.6,0,.22,{colour:"dcb530",kind:"paint"});const n=Math.round(F.L/4.4);for(let i=0;i<n;i++)F.window(.3+F.L*i/n,F.L*(i+1)/n-.3,.1,3.5,{deep:0,w:.08,panes:3,top:.25,frame:"8d8f8f",glass:"3d4446",curtain:null});}
   {const F=face([309,160]);F.box(0,F.L,3.5,3.8,0,1.3,{colour:"a9a59b",kind:"paint",skip:"b"});F.box(.4,F.L*.62,.03,3.2,.02,.08,{colour:"8c8f8f",kind:"shutter"});F.window(F.L*.68,F.L-.3,.05,3.1,{deep:0,w:.06,panes:2,frame:"6d6f6f",glass:"3a3f41",curtain:null});}   // 樂高大廈 2022-01，招牌看不清，留空
+
+  // 入境事務大樓、稅務大樓前的高架行人平台（2022-12-13）：混凝土板邊，圓柱，南邊一條花槽。位置照 2025-04-15 衛星圖；推斷：闊度、西端、接天橋的幾級。
+  {const F=wall([-123,151.7],[0,144.3]),L=F.L,o={colour:"b3aea3",kind:"stone",dirt:.5};F.box(0,L,3.95,5,-6.6,0,{...o,skip:""});F.box(0,L,5,5.4,-2.5,-2.35,o);F.box(0,L,5,5.4,-.14,0,o);F.box(0,L,5,5.2,-2.35,-.14,{colour:"54473a",kind:"stone"});
+    for(let u=3;u<L;u+=8)for(const w of [-1.1,-5.5])F.pipe([[u,0,w],[u,3.95,w]],.34,{colour:"a7a296",kind:"stone",sides:12});for(const v of [5.55,6.05])F.box(0,L,v,v+.05,-6.5,-6.45,{colour:"8f9496",...METAL,skip:"",small:true});for(let u=0;u<=L;u+=2)F.box(u,u+.05,5,6.1,-6.5,-6.45,{colour:"8f9496",...METAL,small:true});
+    for(let k=0;k<11;k++)F.box(L+k*.45,L+k*.45+.45,4+k*.17,5+(k+1)*.17,-6.4,-2.6,{...o,skip:""});}
+  // 鷹君中心平台頂北面兩塊招牌（2022-10-13）：西面是大廈名，東面的廣告會更換，留空。
+  {const F=wall([236,-53.6],[196,-50.6]);F.box(0,F.L,17,25.6,0,.5,{colour:"2b1f1e",kind:"paint",skip:"b"});F.sign(.6,F.L-.6,17.4,25.2,{w:.52,deep:.05,ground:"2b1f1e",lines:[["Great Eagle 鷹君",.5,.5,.6,"#f3f1ee",{weight:600}]]});}
+  {const F=wall([284,-57.2],[240,-53.9]);F.box(0,F.L,17,29.4,0,.5,{colour:"2f5068",kind:"paint",skip:"b"});}
 
   // ==== 會議道、龍和道。 ====
   for(const p of [[220,-57],[275,-50]])lobby(p,{top:5.2,pier:"3a3634",every:5.2,wide:.8,glass:"4a5557",frame:"2b2a2a"});

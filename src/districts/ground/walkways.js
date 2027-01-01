@@ -131,7 +131,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
       if(side.glass){sweep(run,GLASS,side.glass,[[u,side.wall?side.high??1.1:.1],[u,side.to??1.08]],{s:glass,open:true,mark:1.5});if(side.stiles)for(const o of along(run,side.stiles,.08))post(o,u,-.1,(side.to??1.08)+.02,.045,side.stile??"#8d9192",{n:4});}
       if(side.bars)sweep(run,BARS,side.bars,[[u,side.wall?side.high??1.1:.1],[u,1.04]],{open:true});
       if(side.hand){const w=side.broad??.06;sweep(run,METAL,side.hand,rect(u-w,u+w,1.06,1.16));}
-      if(side.net&&roofed){const list=along(run,.6,.1);list.slice(1).forEach((o,i)=>{const a=list[i];for(const [v0,v1] of [[1.16,H-.2],[H-.2,1.16]]){const A=at(a,u,v0),B=at(o,u,v1);for(const [dx,dy] of [[.007,0],[0,.007]])quad(solid,METAL,side.net,[[A[0],A[1]-dy,A[2]-dx],[A[0],A[1]+dy,A[2]+dx],[B[0],B[1]+dy,B[2]+dx],[B[0],B[1]-dy,B[2]-dx]]);}});}
+      if(side.net&&roofed){const list=along(run,.36,.1),n=4,step=(H-1.36)/n;list.slice(1).forEach((o,i)=>{const a=list[i];for(let j=0;j<n;j++)for(const [v0,v1] of [[1.16+j*step,1.16+(j+1)*step],[1.16+(j+1)*step,1.16+j*step]]){const A=at(a,u,v0),B=at(o,u,v1);for(const [dx,dy] of [[0,.005]])quad(solid,METAL,side.net,[[A[0],A[1]-dy,A[2]-dx],[A[0],A[1]+dy,A[2]+dx],[B[0],B[1]+dy,B[2]+dx],[B[0],B[1]-dy,B[2]-dx]]);}});}
     }
     for(const [s,u] of b.columns){const o=between(st,s),r=pier.r??.5;post(o,u,-o.y,-deep,r,pier.colour,{n:pier.n??18,kind:PAINT});if(pier.cap)post(o,u,-deep-.7,-deep+.02,r,pier.colour,{n:pier.n??18,kind:PAINT,top:r*1.5});if(pier.band)post(o,u,-o.y+.1,-o.y+1.3,r+.02,pier.band,{n:18,kind:PAINT});}
     for(let i=first+1;i<solid.pos.length;i+=3)solid.pos[i]=Math.max(0,solid.pos[i]);   // the foot of a ramp ends on the street
@@ -317,6 +317,8 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     // West of Great Eagle Centre and over to China Resources (2022-10, 2025-11): a flat grey metal roof with rounded edges, glass, dark posts far apart.
     "eagle-west"(b,st){level(b,st,{deck:"#9a9da0",under:"#85888a",deep:.9,roof:{colour:"#8a9095",under:"#aeb1b1",thick:.4,round:true,out:.5},post:{colour:"#3a3d41",every:6,r:.11},side:{glass:"#7f9a90",hand:"#a9adab",stiles:2},pier:{colour:"#a9a8a2",r:.55}});},
     // From Harbour Centre eastwards and along the bus terminus (2022-10): a dark roof, glass.
+    // Harbour Road between Harbour Centre and Causeway Centre (2022-05, 2023-07): concrete above and below, a low wall with a dark round rail over it.
+    "harbour-grey"(b,st){level(b,st,{deck:"#c9c7c0",under:"#9b9993",deep:.95,roof:{colour:"#c9c7c0",under:"#8f8d88",thick:.42,out:.35},post:{colour:"#a9a7a0",every:6,r:.14},side:{wall:"#bdb9b0",high:.72,hand:"#3a3531",broad:.04},pier:{colour:"#b3b0a7",r:.55}});},
     "eagle-east"(b,st){level(b,st,{deck:"#8a8885",under:"#6f6d6a",deep:.9,roof:{colour:"#2b2c2f",under:"#4a4a4a",thick:.34,out:.45},post:{colour:"#34363a",every:5,r:.1},side:{glass:"#7f9a90",hand:"#a9adab",stiles:2},pier:{colour:"#9b9992",r:.55}});},
     // Over Convention Avenue to the ferries (2022-11): a grey roof with slats under it, one row of leaning steel members along each side.
     terminus(b,st){level(b,st,{deck:"#8a9095",under:"#7d8184",deep:.8,roof:{colour:"#8a9095",under:"#a3a7a8",high:3.2,thick:.35,out:.5,slats:1.2},post:{colour:"#7d8184",every:8,r:.09,brace:4},side:{bars:"#9aa0a2",hand:"#b9bdbd"},pier:{colour:"#a7a9a7",r:.6}});},

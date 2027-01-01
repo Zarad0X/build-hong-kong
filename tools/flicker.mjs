@@ -10,9 +10,9 @@ import {fileURLToPath} from "node:url";
 import {loadRegistry} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
-export const flickerRule={cell:.25,gap:.025,least:1.5};
+export const flickerRule={cell:.25,gap:.025,least:1.5,indoors:.004};
 
-export function flickerReport(ctx,model,{cell,gap,least}=flickerRule){
+export function flickerReport(ctx,model,{cell,gap,least,indoors}=flickerRule){
   const T=ctx.THREE,planes=new Map(),m=new T.Matrix4(),one=new T.Matrix4(),p=[0,1,2].map(()=>new T.Vector3()),n=new T.Vector3(),e=new T.Vector3();
   model.updateMatrixWorld(true);
   model.traverseVisible(o=>{
@@ -53,33 +53,82 @@ export function flickerReport(ctx,model,{cell,gap,least}=flickerRule){
           const pair=[old,g].map(w=>w.name+" #"+w.mat.color?.getHexString()).sort().join("  |  ");
           if(!found.has(pair))found.set(pair,{pair,area:0,seen:new Set(),at:[]});
           const f=found.get(pair),spot=key3(N)+id;if(f.seen.has(spot))continue;f.seen.add(spot);f.area+=cell*cell;
-          if(f.at.length<400||f.seen.size%23===0){const q=new T.Vector3().addScaledVector(u,(i+.5)*cell).addScaledVector(v,(j+.5)*cell).addScaledVector(N,g.d);q.n=N;f.at.push(q);}
+          if(f.at.length<400||f.seen.size%23===0){const q=new T.Vector3().addScaledVector(u,(i+.5)*cell).addScaledVector(v,(j+.5)*cell).addScaledVector(N,g.d);q.n=N;q.close=Math.abs(old.d-g.d)<indoors;f.at.push(q);}
         }
       }
     }
   }
   function key3(N){return N.x.toFixed(2)+N.y.toFixed(2)+N.z.toFixed(2)+"/";}
-  // Where one solid stands on another, or a rail lies on a pane, their touching faces share a plane too, but
-  // nobody sees them. A place counts only if a line can leave it for the open air.
-  const solids=[];model.traverseVisible(o=>{if(o.isMesh&&!Array.isArray(o.material)&&!o.material.transparent){solids.push(o);o.material.side=T.DoubleSide;}});
-  const ray=new T.Raycaster(),side=new T.Vector3(),from=new T.Vector3();
-  const outside=(q,n)=>{
-    side.set(-n.z,0,n.x);if(side.lengthSq()<.01)side.set(1,0,0);side.normalize();from.copy(q).addScaledVector(n,.004);
-    for(const [k,h] of [[0,0],[0,.5],[.8,.35],[-.8,.35]]){
-      const way=n.clone().addScaledVector(side,k);way.y+=h;if(way.dot(n)<.1)continue;
-      ray.set(from,way.normalize());if(!ray.intersectObjects(solids,false).some(hit=>hit.distance>.0005))return true;
+  // Where one solid stands on another, or a rail lies on a pane, their touching faces share a plane too, but nobody sees
+  // them. A place counts only if nothing lies on it and the air before it leads to the open: out of a yard or an arcade
+  // as well, but not out of the inside of a solid. What is seen only from within is never seen from afar, where the depth
+  // buffer is coarse: there only faces closer than `indoors` count.
+  const some=[...found.values()].filter(f=>f.area>=least);
+  if(some.length){
+    const air=openAir(T,model);
+    for(const f of some){
+      const step=Math.max(1,Math.floor(f.at.length/25)),few=f.at.filter((_,i)=>i%step===0).slice(0,25);
+      f.area*=few.filter(q=>air(q,q.n,q.close)||air(q,q.n.clone().negate(),q.close)).length/few.length;
     }
-    return false;
-  };
-  for(const f of found.values()){
-    if(f.area<least)continue;
-    const step=Math.max(1,Math.floor(f.at.length/9)),some=f.at.filter((_,i)=>i%step===0).slice(0,9);
-    f.area*=some.filter(q=>outside(q,q.n)||outside(q,q.n.clone().negate())).length/some.length;
   }
   return [...found.values()].filter(f=>f.area>=least).sort((a,b)=>b.area-a.area).map(({pair,area,at})=>{
     const lo=at[0].clone(),hi=at[0].clone();for(const w of at){lo.min(w);hi.max(w);}
     return {pair,area:+area.toFixed(1),from:lo.toArray().map(w=>+w.toFixed(1)),to:hi.toArray().map(w=>+w.toFixed(1))};
   });
+}
+
+// Tells whether one can come from the open air to a point of a surface, seen along `n`. Everything solid is put on a
+// grid of `cell` metres and the air is filled in from outside; what the filling reaches is open.
+function openAir(T,model,cell=.4){
+  const tris=[],m=new T.Matrix4(),one=new T.Matrix4(),v=new T.Vector3(),box=new T.Box3().setFromObject(model).expandByScalar(1.5),size=box.getSize(new T.Vector3());
+  cell=Math.max(cell,Math.cbrt(size.x*size.y*size.z/6e7));
+  const [nx,ny,nz]=size.toArray().map(w=>Math.ceil(w/cell)+1),grid=new Uint8Array(nx*ny*nz),{x:bx,y:by,z:bz}=box.min,near=new Map(),wide=1;
+  const at=(x,y,z)=>Math.floor((x-bx)/cell)+nx*(Math.floor((y-by)/cell)+ny*Math.floor((z-bz)/cell)),name=(x,y,z)=>Math.floor((x-bx)/wide)+4096*(Math.floor((y-by)/wide)+4096*Math.floor((z-bz)/wide));
+  model.traverseVisible(o=>{
+    if(!o.isMesh||Array.isArray(o.material)||!o.material||o.material.transparent||o.material.alphaTest>0)return;
+    const p=o.geometry.attributes.position,ix=o.geometry.index,count=ix?ix.count:p.count;
+    for(let k=0;k<(o.isInstancedMesh?o.count:1);k++){
+      m.copy(o.matrixWorld);if(o.isInstancedMesh){o.getMatrixAt(k,one);m.multiply(one);}
+      for(let i=0;i<count;i+=3){
+        const t=new Float64Array(9);for(let j=0;j<3;j++){v.fromBufferAttribute(p,ix?ix.getX(i+j):i+j).applyMatrix4(m);t[j*3]=v.x;t[j*3+1]=v.y;t[j*3+2]=v.z;}
+        const [ax,ay,az,cx,cy,cz,dx,dy,dz]=t,long=Math.max(Math.hypot(cx-ax,cy-ay,cz-az),Math.hypot(dx-ax,dy-ay,dz-az),Math.hypot(dx-cx,dy-cy,dz-cz)),n=Math.max(1,Math.ceil(long/cell*2)),id=tris.length;tris.push(t);
+        let last=-1;
+        for(let a=0;a<=n;a++)for(let b=0;b<=n-a;b++){
+          const r=a/n,s=b/n,x=ax+(cx-ax)*r+(dx-ax)*s,y=ay+(cy-ay)*r+(dy-ay)*s,z=az+(cz-az)*r+(dz-az)*s,key=name(x,y,z);grid[at(x,y,z)]=1;
+          if(key!==last){last=key;const list=near.get(key);if(!list)near.set(key,[id]);else if(list.at(-1)!==id)list.push(id);}
+        }
+      }
+    }
+  });
+  let edge=[0];grid[0]=2;const steps=[1,-1,nx,-nx,nx*ny,-nx*ny];
+  while(edge.length){const next=[];for(const c of edge)for(const d of steps){const e=c+d;if(e<0||e>=grid.length||grid[e])continue;if(Math.abs(d)===1&&Math.floor(e/nx)!==Math.floor(c/nx)||Math.abs(d)===nx&&Math.floor(e/nx/ny)!==Math.floor(c/nx/ny))continue;grid[e]=2;next.push(e);}edge=next;}
+  const meets=(t,o,d,far)=>{
+    const ex=t[3]-t[0],ey=t[4]-t[1],ez=t[5]-t[2],fx=t[6]-t[0],fy=t[7]-t[1],fz=t[8]-t[2],px=d.y*fz-d.z*fy,py=d.z*fx-d.x*fz,pz=d.x*fy-d.y*fx,det=ex*px+ey*py+ez*pz;if(Math.abs(det)<1e-9)return false;
+    const sx=o.x-t[0],sy=o.y-t[1],sz=o.z-t[2],u=(sx*px+sy*py+sz*pz)/det;if(u<0||u>1)return false;
+    const qx=sy*ez-sz*ey,qy=sz*ex-sx*ez,qz=sx*ey-sy*ex,w=(d.x*qx+d.y*qy+d.z*qz)/det;if(w<0||u+w>1)return false;
+    const h=(fx*qx+fy*qy+fz*qz)/det;return h>5e-4&&h<far;
+  };
+  const side=new T.Vector3(),from=new T.Vector3(),end=new T.Vector3();
+  const clear=(o,d,far)=>{
+    const seen=new Set();
+    for(let s=0;s<=far;s+=wide/3)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let c=-1;c<2;c++)for(const id of near.get(name(o.x+d.x*s+a*.4,o.y+d.y*s+b*.4,o.z+d.z*s+c*.4))??[]){if(seen.has(id))continue;seen.add(id);if(meets(tris[id],o,d,far))return false;}
+    return true;
+  };
+  return (q,n,indoors)=>{
+    side.set(-n.z,0,n.x);if(side.lengthSq()<.01)side.set(1,0,0);side.normalize();from.copy(q).addScaledVector(n,.03);
+    for(const [k,h] of [[0,0],[0,.5],[.8,.35],[-.8,.35]]){
+      const way=n.clone().addScaledVector(side,k);way.y+=h;if(way.dot(n)<.1)continue;way.normalize();
+      for(const far of [1.8,1,.5].map(w=>w*Math.max(1,cell/.4))){
+        end.copy(from).addScaledVector(way,far);if(end.x<bx||end.y<by||end.z<bz||end.x>box.max.x||end.y>box.max.y||end.z>box.max.z)end.clamp(box.min,box.max);else if(grid[at(end.x,end.y,end.z)]!==2)continue;
+        if(!clear(from,way,far))continue;
+        if(indoors)return true;
+        let out=far;while(box.containsPoint(end.copy(from).addScaledVector(way,out)))out+=2;
+        if(clear(from,way,out))return true;
+        break;
+      }
+    }
+    return false;
+  };
 }
 
 // The same for the buildings of a street area. All of them share one material, so faces are told apart by their colour,

@@ -470,7 +470,7 @@ const boat=P.ferry({model:"lamma",name:["SEA STAR","海鈴"],seed:1},detail);boa
 
 ### `starferry({hk, name, letters, star, closed}, detail)`
 
-綠白兩頭船，按經營方北星號的尺寸（35.63 × 8.57 米）做；y 0 是水面，船身沿 z。`name` 是［英文，中文］，`letters` 是船頭上照片見到的字和次序（例如 `"星 SILVER STAR 銀"`），`star` 是煙囪上的營辦商星形，預設不畫；`closed:true` 是 2022 至 2023 年照片的樣子：純白上層、一扇扇分開的黑框窗、下層綠柱。遠景 35 次繪製、約 1 萬面；近景有兩層座椅、救生圈和輪胎，約 9.5 萬面。`userData.night(true)` 亮船艙的燈。
+綠白兩頭船，按經營方北星號的尺寸（35.63 × 8.57 米）做；y 0 是水面，船身沿 z。`name` 是［英文，中文］，`letters` 是船頭上照片見到的字和次序（例如 `"星 SILVER STAR 銀"`），`star` 是煙囪上的營辦商星形，預設不畫；`closed:true` 是 2022 至 2023 年照片的樣子：連續白壁配獨立深色窗、中段大開口、下層綠柱，近景約 7.3 萬面。遠景 35 次繪製、約 1 萬面；近景有兩層座椅、救生圈和輪胎，預設的一款約 9.5 萬面。`userData.night(true)` 亮船艙的燈。
 
 ## 面數
 

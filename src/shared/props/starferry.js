@@ -65,7 +65,7 @@ const kit=({root,hk,detail,connected=false,lights=null,flat=false,spec})=>{
   const coat=(paint,bumpScale)=>{const map=paint();return {map,bumpMap:map,bumpScale};};
   const shut=spec.ferry?.closed,recipe={
     // Of the closed boat only: dark window panes, cream bulkheads, the worn rubbing strake, the blue-grey roof.
-    pane:()=>M("#1e2827",.16,{metalness:.25,emissive:"#ffdf9e",emissiveIntensity:0}),casing:()=>M("#cfc2a3",.8,coat(marine,.02)),strake:()=>M("#66574b",.9,coat(rust,.04)),roofPaint:()=>M("#a7b3ba",.7,coat(marine,.015)),
+    pane:()=>M("#36423f",.14,{metalness:.2,emissive:"#ffdf9e",emissiveIntensity:0}),casing:()=>M("#cfc2a3",.8,coat(marine,.02)),strake:()=>M("#66574b",.9,coat(rust,.04)),roofPaint:()=>M("#a7b3ba",.7,coat(marine,.015)),
     pierWhite:()=>M("#edeadd",.87,coat(coastal,.026)),pale:()=>M("#eeeee0",.83,coat(coastal,.020)),
     weather:()=>M("#bec1b5",.92,coat(cement,.058)),edge:()=>M("#9d9f92",.9,coat(cement,.057)),
     pierGreen:()=>M("#46816d",.83,coat(marine,.027)),darkGreen:()=>M(shut?"#3b6f50":"#385b4b",.79,coat(marine,.032)),
@@ -630,7 +630,7 @@ const vessel=k=>{
         beam(upper,m.railWhite,at(s,d*1.1,4.36,.02),at(s,d*7.5,4.36,.02),.035,.035,tube);
         for(const z of [7.05,7.3])beam(upper,m.railWhite,at(s,d*z,4.1,-.06),at(s,d*z,5.4,-.06),.025,.025);for(let j=0;j<5;j++)beam(upper,m.railWhite,at(s,d*7.05,4.3+j*.22,-.06),at(s,d*7.3,4.3+j*.22,-.06),.02,.02);
         // Lifebuoys: eleven under the windows, six along the opening. Four tyres to a side.
-        const ring=new T.TorusGeometry(.30,.062,8,20).rotateY(pi/2),tyre=new T.TorusGeometry(.30,.13,8,17).rotateY(pi/2);
+        const ring=new T.TorusGeometry(.30,.062,6,18).rotateY(pi/2),tyre=new T.TorusGeometry(.30,.13,8,17).rotateY(pi/2);
         for(const z of [...Array.from({length:11},(_,i)=>8.6+i*.79),...Array.from({length:6},(_,i)=>2.24+i*.762)]){const n=norm(s,d*(z-.1),d*(z+.1));inst(upper,white,rings(ring),at(s,d*z,4.0,.07),v(1,1,1),Math.atan2(-n.z,n.x));}
         for(const z of [2.72,4.68]){const x=s*(breadth(z)+.10);inst(lower,m.blackRubber,rings(tyre),v(x,1.42,d*z),v(1,1,1));beam(lower,m.rope,v(x-s*.12,2.1,d*z),v(x,1.68,d*z),.022,.022,tube);}
         // Name on the bulwark, draught marks at the stem.

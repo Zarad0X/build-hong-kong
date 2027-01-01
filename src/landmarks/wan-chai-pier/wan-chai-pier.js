@@ -6,9 +6,10 @@
 // on its columns. The pier is the same on both sides of x -0.15, so most parts are written once, as distance d from that line.
 window.WAN_CHAI_PIER={
   axis:-.15,sea:-3,
-  floor:3.6,soffit:10.1,roof:10.62,eaves:11.3,canopy:14.6,
+  floor:3.6,stage:1.1,soffit:10.1,roof:10.62,eaves:11.3,canopy:14.6,
   // Columns of the long sides, from the sea to the shore.
   columns:[-34.16,-28.15,-22.06,-15.88,-9.56,-3.2,2.96,9.27,15.46,21.81,27.78,33.75],
+  moorings:[-31.7,-24.9,-10.4,12.8,24.5],
   // Struts of each bay as lines [z, y, z, y, …] in the plane of the columns; every bay is different.
   struts:[
     [[-33.9,7.6,-32.4,9,-31.75,10.4],[-31.25,10.4,-30,8.3,-28.4,7.05],[-32.4,8.9,-29.6,8.1],[-33.9,6.4,-29.4,7.75]],
@@ -53,13 +54,13 @@ window.buildWanChaiPier=detail=>{
   const shore=part("canopies"),green=part("green"),sea=part("sea");
   const clear=(color,opacity)=>mat(color,.18,.05,{transparent:true,opacity,side:T.DoubleSide,depthWrite:false});
   const m={
-    white:mat("#d6d5d2",.72,.02),fascia:mat("#d2d0ca",.85,0),cream:mat("#c9bf9f",.88,0),soffit:mat("#aeb0ac",.9,0),
-    deck:mat("#8d8984",.95,0),concrete:mat("#9a968d",.95,0),paving:mat("#a89c95",.95,0),kerb:mat("#8b8e8e",.9,0),soil:mat("#5d5344",1,0),
+    white:mat("#d6d5d2",.72,.02),fascia:mat("#d2d0ca",.85,0),cream:mat("#c9bf9f",.88,0),soffit:mat("#d4d4cf",.9,0,{emissive:"#6d6e6a",emissiveIntensity:.35}),
+    deck:mat("#8d8984",.95,0),concrete:mat("#9a968d",.95,0),paving:mat("#8f8680",.95,0),kerb:mat("#8b8e8e",.9,0),soil:mat("#5d5344",1,0),
     slate:mat("#3a424b",.5,.3),slateEdge:mat("#4a505a",.5,.3),pile:mat("#353b43",.8,.05),step:mat("#7f736a",.92,0),
-    red:mat("#6a2733",.75,0),mural:mat("#17161a",.7,0),pink:mat("#a83a5c",.5,0),grey:mat("#8c9092",.6,.1),dark:mat("#3b3835",.9,0),warm:mat("#8a6f52",.85,0,{emissive:"#5a3b1c",emissiveIntensity:.35}),
-    hall:mat("#2f4547",.2,.15),tube:mat("#e6e5e0",.5,.05),panel:mat("#e9e8e4",.6,.03),skylight:mat("#3f7d74",.2,.1),
-    steel:mat("#7d8a86",.55,.3),lift:mat("#1f5a3c",.55,.2),ramp:mat("#6e4038",.9,0),purple:mat("#45195a",.35,.3),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
-    rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:clear("#39b877",.72),seat:mat("#7fb5a8",.25,.05)
+    red:mat("#7b3540",.75,0),mural:mat("#17161a",.7,0),pink:mat("#a83a5c",.5,0),grey:mat("#8c9092",.6,.1),dark:mat("#3b3835",.9,0),warm:mat("#8a6f52",.85,0,{emissive:"#5a3b1c",emissiveIntensity:.35}),
+    hall:mat("#41595b",.2,.15),tube:mat("#e6e5e0",.5,.05),panel:mat("#e9e8e4",.6,.03),skylight:mat("#3f7d74",.2,.1),
+    steel:mat("#7d8a86",.55,.3),lift:mat("#1f5a3c",.55,.2),ramp:mat("#6e4038",.9,0),purple:mat("#5a2a78",.4,.15),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
+    rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:mat("#58c790",.25,0,{transparent:true,opacity:.78,side:T.DoubleSide,depthWrite:false,emissive:"#2f9a66",emissiveIntensity:.35}),seat:mat("#7fb5a8",.25,.05)
   };
   const X=(s,d)=>S.axis+s*d,both=f=>{f(-1);f(1);},mirror=half=>[...half.map(([d,z])=>[X(1,d),z]),...half.slice().reverse().map(([d,z])=>[X(-1,d),z])];
   const side=(s,poly)=>poly.map(([d,z])=>[X(s,d),z]);
@@ -74,16 +75,18 @@ window.buildWanChaiPier=detail=>{
   for(let i=1;i<edge.length;i++){
     const [a,b]=[edge[i-1],edge[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(2,Math.round(l/.85)),r=Math.atan2(a[1]-b[1],b[0]-a[0]),long=l>40;
     for(let k=0;k<n;k++){const t=(k+.5)/n,z=a[1]+(b[1]-a[1])*t;if(long&&Math.abs(z)<2.7)continue;box(base,m.pile,a[0]+(b[0]-a[0])*t,-1.75,z,.36,3.3,.34,r);}
-    for(const [u,v] of long?[[0,(36.9-2.7)/l],[(36.9+2.7)/l,1]].map(p=>b[1]>a[1]?p.map(t=>1-t).reverse():p):[[0,1]])for(const y of [-.2,-1.95])beam(base,m.pile,[a[0]+(b[0]-a[0])*u,y,a[1]+(b[1]-a[1])*u],[a[0]+(b[0]-a[0])*v,y,a[1]+(b[1]-a[1])*v],.32,.3);
+    for(const [u,v] of long?[[0,(36.9-2.7)/l],[(36.9+2.7)/l,1]].map(p=>b[1]>a[1]?p.map(t=>1-t).reverse():p):[[0,1]])beam(base,m.pile,[a[0]+(b[0]-a[0])*u,-.15,a[1]+(b[1]-a[1])*u],[a[0]+(b[0]-a[0])*v,-.15,a[1]+(b[1]-a[1])*v],.3,.3);
   }
+  // Pairs of taller mooring piles under one grey cap.
+  for(const z of S.moorings)both(s=>{for(const e of [-.55,.55])B(base,m.pile,X(s,14.6),X(s,14.96),-3.4,.5,z+e-.18,z+e+.18);B(base,m.pile,X(s,14.5),X(s,15.02),.5,.95,z-.85,z+.85);});
   for(const z of S.columns)both(s=>{B(base,m.concrete,X(s,11),X(s,13.9),-1.3,-.5,z-.6,z+.6);tube(base,m.concrete,X(s,12.3),-2.6,z,.6,2.8);});
 
   // ======== Columns, struts and slabs ========
-  S.columns.forEach((z,i)=>both(s=>{const wide=i===0||i===5||i===6,out=wide?13.2:12.9;B(body,m.white,X(s,out-1.15),X(s,out),0,S.soffit,z-(wide?.47:.41),z+(wide?.47:.41));}));
-  both(s=>S.struts.forEach((bay,i)=>{const d=i===5?12.95:12.6;bay.forEach(q=>{for(let k=2;k<q.length;k+=2)beam(body,m.white,[X(s,d),q[k-1],q[k-2]],[X(s,d),q[k+1],q[k]],.34,.44);});
+  S.columns.forEach((z,i)=>both(s=>{const wide=i===0||i===5||i===6,out=wide?13.15:12.9,w=wide?.38:.33;B(body,m.white,X(s,out-.7),X(s,out),0,S.soffit,z-w,z+w);}));
+  both(s=>S.struts.forEach((bay,i)=>{const d=i===5?12.94:12.69,a=S.columns[i],c=S.columns[i+1],reach=z=>z-a<.7?a+.3:c-z<.7?c-.3:z;bay.forEach(q=>{for(let k=2;k<q.length;k+=2)beam(body,m.white,[X(s,d),q[k-1],reach(q[k-2])],[X(s,d),q[k+1],reach(q[k])],.42,.6);});
     if(i===5)B(body,m.grey,X(s,12.55),X(s,12.65),7.7,S.soffit,-2.8,2.6);}));
   for(const x of S.north.columns)B(body,m.white,x-.41,x+.41,0,S.soffit,-34.7,-34.05);
-  for(const q of S.north.struts)for(let k=2;k<q.length;k+=2)beam(body,m.white,[q[k-2],q[k-1],-34.3],[q[k],q[k+1],-34.3],.44,.34);
+  for(const q of S.north.struts)for(let k=2;k<q.length;k+=2)beam(body,m.white,[q[k-2],q[k-1],-34.47],[q[k],q[k+1],-34.47],.6,.42);
   for(const x of [-7.33,6.89])tube(body,m.white,x,S.soffit/2,39.66,.4,S.soffit);
   B(body,m.white,-.59,.06,0,S.soffit,39.25,40.07);
 
@@ -97,9 +100,9 @@ window.buildWanChaiPier=detail=>{
   both(s=>B(body,m.soil,X(s,12.55),X(s,13.52),4,4.1,21.8,36.3));
 
   // Roof slab and the planting trough along its eaves.
-  const eave=mirror(S.eave);slab(roof,m.paving,eave,S.soffit+.02,S.roof-S.soffit-.02);band(roof,m.fascia,eave,S.soffit-.02,S.eaves,true);slab(roof,m.soffit,eave.map(([x,z])=>[S.axis+(x-S.axis)*.998,z]),S.soffit-.01,.02);
+  const eave=mirror(S.eave);slab(roof,m.paving,eave.map(([x,z])=>[S.axis+(x-S.axis)*.996,z*.997]),S.soffit+.02,S.roof-S.soffit-.02);band(roof,m.fascia,eave,S.soffit-.02,S.eaves,true);slab(roof,m.soffit,eave.map(([x,z])=>[S.axis+(x-S.axis)*.996,z*.997]),S.soffit-.01,.02);
   both(s=>{const q=side(s,[[9.9,-35.65],[11.3,-35.5],[12.1,-35],[12.5,-34.2],[12.65,-33],[12.65,36.85],[15.2,38.95],[13.85,40.6]]),o=side(s,S.eave.slice(0,10)),near=[0,1,2,3,3,4,7,9];
-    band(roof,m.fascia,q,S.roof,S.eaves);q.forEach((a,i)=>{if(!i)return;const b=q[i-1],c=o[near[i-1]],e=o[near[i]];face(roof,m.soil,[b[0],S.eaves-.15,b[1]],[a[0],S.eaves-.15,a[1]],[e[0],S.eaves-.15,e[1]],[c[0],S.eaves-.15,c[1]]);});});
+    band(roof,m.fascia,q,S.roof,S.roof+.22);band(roof,m.seat,q,S.roof+.22,S.eaves);line(roof,m.black,q.map(([x,z])=>[x,S.roof+1.05,z]),.06);q.forEach((a,i)=>{if(!i)return;const b=q[i-1],c=o[near[i-1]],e=o[near[i]];face(roof,m.soil,[b[0],S.eaves-.15,b[1]],[a[0],S.eaves-.15,a[1]],[e[0],S.eaves-.15,e[1]],[c[0],S.eaves-.15,c[1]]);});});
   B(roof,m.fascia,X(-1,9.9),X(1,9.9),S.roof,S.eaves,-35.7,-35.6);B(roof,m.soil,X(-1,10.5),X(1,10.5),S.eaves-.16,S.eaves-.14,-36.5,-35.65);
   // Deep curved beam under the shore end.
   const arc=S.eave.slice(12),low=arc.map(([d,z])=>[d*.94,z-1.1]);{const a=mirror(arc),b=mirror(low);for(let i=1;i<a.length;i++)if(i!==arc.length)face(roof,m.fascia,[a[i-1][0],S.soffit,a[i-1][1]],[a[i][0],S.soffit,a[i][1]],[b[i][0],S.soffit-.5,b[i][1]],[b[i-1][0],S.soffit-.5,b[i-1][1]]);}
@@ -115,12 +118,15 @@ window.buildWanChaiPier=detail=>{
 
   // ======== Landing stages and gangways ========
   both(s=>{
-    for(const z of [-2.1,1.9])for(const d of [11.9,13.75])B(base,m.lift,X(s,d-.12),X(s,d+.12),-.6,5,z-.12,z+.12);
-    B(base,m.lift,X(s,11.7),X(s,13.9),3.1,3.4,-2.2,2);B(base,m.lift,X(s,11.7),X(s,13.9),4.85,5,-2.2,2);for(const z of [-2.1,1.9])B(base,m.lift,X(s,11.8),X(s,13.85),3.4,4.85,z-.03,z+.03);
-    B(base,m.concrete,X(s,11.8),X(s,13.6),-3.2,-.9,-2.2,2);B(base,m.ramp,X(s,8),X(s,11.8),3.1,3.35,1.2,6.4);
-    for(const [z0,z1] of [[-12.3,1.4],[18.3,6.2]])for(const d of [7.95,9.85]){const a=[X(s,d),.1,z0],b=[X(s,d),3.25,z1],up=p=>[p[0],p[1]+1.15,p[2]];beam(base,m.lift,a,b,.16,.3);beam(base,m.lift,up(a),up(b),.12,.12);
-      for(let k=0;k<7;k++){const q=t=>[a[0],a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];beam(base,m.lift,q(k/7),up(q((k+.5)/7)),.07);beam(base,m.lift,up(q((k+.5)/7)),q((k+1)/7),.07);}
-      if(d<9)face(base,m.ramp,a,[X(s,9.85),.1,z0],[X(s,9.85),3.25,z1],b);}
+    // The stage is hoisted with the tide; it is drawn low, as on 2023-01-02, with a gangway falling to it from the sea end
+    // and a second one climbing from it to the upper floor.
+    const y=S.stage;for(const z of [-2.1,1.9])for(const d of [11.9,13.75])B(base,m.lift,X(s,d-.12),X(s,d+.12),-.6,5,z-.12,z+.12);
+    B(base,m.lift,X(s,11.7),X(s,13.9),4.75,5,-2.2,2);B(base,m.lift,X(s,7.9),X(s,13.9),y-.3,y,-2.2,2);
+    B(base,m.concrete,X(s,11.8),X(s,13.6),-3.2,-.9,-2.2,2);
+    for(const [z0,y0,z1,y1] of [[-18,.06,-2.2,y],[2,y,14.6,S.floor]]){const run=Math.hypot(z1-z0,y1-y0),n=Math.round(run/1.6);
+      for(const d of [7.95,9.85]){const q=(t,h)=>[X(s,d),y0+(y1-y0)*t+h,z0+(z1-z0)*t];beam(base,m.lift,q(0,-.12),q(1,-.12),.14,.26);beam(base,m.lift,q(.02,1.15),q(1,1.15),.12,.12);
+        for(let k=0;k<n;k++){beam(base,m.lift,q(k/n,0),q((k+.5)/n,1.15),.07);beam(base,m.lift,q((k+.5)/n,1.15),q((k+1)/n,0),.07);}}
+      face(base,m.ramp,[X(s,7.95),y0,z0],[X(s,9.85),y0,z0],[X(s,9.85),y1,z1],[X(s,7.95),y1,z1]);}
   });
 
   // ======== Shore end: stairs, slanting walls, look-outs ========
@@ -145,7 +151,7 @@ window.buildWanChaiPier=detail=>{
     const out=S.platform.slice(0,10),ring=side(s,out),grow=ring.map(([x,z])=>{const c=[X(s,16.4),42.7],l=Math.hypot(x-c[0],z-c[1]);return [x+(x-c[0])/l*.09,z+(z-c[1])/l*.09];});
     slab(base,m.fascia,side(s,S.platform),5.7,.9);band(base,m.band,grow,5.55,6.65);band(base,m.rail,grow,6.65,7.85);
     line(base,m.steel,ring.map(([x,z])=>[x,7.6,z]),.07);if(!far)line(base,m.steel,ring.map(([x,z])=>[x,6.75,z]),.05);
-    const hi=[[18.5,41.6],[16.2,44.6],[14.6,43.2],[16.3,41]],lo=[[17.3,41.2],[16.5,42.4],[15.8,42],[16.5,40.8]];hi.forEach((a,i)=>{const j=(i+1)%4;face(base,m.fascia,p(a,5.7),p(hi[j],5.7),p(lo[j],3.3),p(lo[i],3.3));});
+    const hi=[[18.8,41.4],[16.7,44.4],[15.3,43.2],[17.2,40.7]],lo=[[17.8,40.9],[16.9,42.2],[16.2,41.7],[17.1,40.5]];hi.forEach((a,i)=>{const j=(i+1)%4;face(base,m.fascia,p(a,5.7),p(hi[j],5.7),p(lo[j],3.3),p(lo[i],3.3));});
     // Rail of the gallery over the entrance.
   });
   band(base,m.band,[[X(-1,8.4),43.92],[X(-1,7.3),43.66],[X(1,7.3),43.66],[X(1,8.4),43.92]],2.9,3.65);band(base,m.rail,[[X(-1,8.4),43.92],[X(-1,7.3),43.66],[X(1,7.3),43.66],[X(1,8.4),43.92]],3.65,4.75);
@@ -153,7 +159,7 @@ window.buildWanChaiPier=detail=>{
   // ======== Roof garden ========
   for(const [poly,y] of S.beds){slab(roof,m.kerb,poly,S.roof,y-S.roof);}
   for(const q of S.seats){slab(roof,m.seat,q,S.roof+.3,.45);}
-  for(const [x,z0,z1] of S.benches)B(roof,m.wood,x-.3,x+.3,S.roof,S.roof+.45,z0,z1);
+  for(const [x,z0,z1] of S.benches)B(roof,m.wood,x-.3,x+.3,S.roof,S.roof+.36,z0,z1);
   for(const [x,z] of S.lights){B(roof,m.black,x-.09,x+.09,S.roof,S.roof+1.25,z-.09,z+.09);}
   // Canopy: white rim of round tubes, panels, a long skylight, twelve posts, two dark screens, plant rooms.
   {

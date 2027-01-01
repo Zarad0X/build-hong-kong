@@ -110,8 +110,9 @@ ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
   if(far){wall(m.inside,wallIn,0,lidH);for(const y of[8.4,16.6,24.1,31.6]){wall(m.band,ledge,y-1,y+.5);flat(m.floor,[...ledge,...rev(behind)],y);flat(m.inside,[...ledge,...rev(behind)],y-1,{down:true});}
   flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);for(const[x,z,a,b]of pairs)for(const s of[-1,1])tube(body,m.column,x+a*s,lidW(x,z)/2,z+b*s,.45,lidW(x,z));}
 
-  // ---- south: `convention-plaza` closes this line from 8.6 m to the heights below; only what stands above is drawn here.
-  // A plain wall 1.5 m behind keeps it from looking hollow when shown alone.
+  // ---- south: `convention-plaza` closes this line from 8.6 m to the heights below; above them, west of x -55.8, it is ours.
+  // A plain wall 1.5 m behind hides the hollow.
   const lidS=(x,z)=>x<-20.5?lidE(x,z):x>33.3?lidW(x,z):(x<6.8?under.mainEast:under.mainWest)(x,z);
-  for(const[a,b,t]of[[0,5,40.4],[4,6,47.9],[5,9,40.4],[8,10,37.3]]){const q=joint.slice(a,b);wall(m.stone,q,SOFFIT,8.7);wall(m.dark,q,t-.1,lidS);}wall(m.inside,K.out(joint,-1.5),SOFFIT,lidS);
+  wall(m.stone,joint,SOFFIT,8.7);for(const[a,b,t]of[[0,5,40.3],[4,6,47.8],[5,8,40.3]])wall(m.dark,joint.slice(a,b),t,lidS);
+  const q=K.out(joint,-1.5);wall(m.inside,q.slice(0,8),SOFFIT,lidS);wall(m.inside,q.slice(7),SOFFIT,37.2);
 };

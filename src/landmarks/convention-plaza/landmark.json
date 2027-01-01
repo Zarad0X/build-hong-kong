@@ -1,0 +1,124 @@
+{
+  "id": "convention-plaza",
+  "name": "會展廣場（會展舊翼）",
+  "english": "Convention Plaza & HKCEC Phase One",
+  "district": "灣仔",
+  "year": 1988,
+  "builder": "buildConventionPlaza",
+  "order": 1099,
+  "coordinates": [
+    114.1729,
+    22.2811
+  ],
+  "heading": 355.4,
+  "height": 182,
+  "breadth": 218,
+  "shape": "一個 52 米高、石帶與玻璃相間的大基座，四角各立一座削去轉角的鏡面玻璃塔；南北兩面各有一個層層退入的石框大玻璃牆，平台上是花園、泳池和網球場。",
+  "credit": "伍振民建築師事務所 · 1988",
+  "builtBy": "Zarad0X",
+  "sources": [
+    [
+      "地政總署建築物記錄（輪廓與頂高）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ],
+    [
+      "維基百科：香港會議展覽中心",
+      "https://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E6%9C%83%E8%AD%B0%E5%B1%95%E8%A6%BD%E4%B8%AD%E5%BF%83"
+    ],
+    [
+      "東南面全景（2026-09）",
+      "https://commons.wikimedia.org/wiki/File:Convention_Plaza_11-09-2026%281%29.jpg"
+    ],
+    [
+      "西南面（2023-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_bus_stop_n_hotel_facade_March_2023_Px3_02.jpg"
+    ],
+    [
+      "基座南牆（2021-08）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Harbour_Road_Central_Plaza_flagpoles_HKCEC_Convention_Tower_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_North_August_2021_SS2.jpg"
+    ],
+    [
+      "西北面與中庭連接段（2019-01）",
+      "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_01.jpg"
+    ],
+    [
+      "西北遠景（2015-07）",
+      "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong_%28clear_view%29.JPG"
+    ],
+    [
+      "西北角仰望（2014-08）",
+      "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong.JPG"
+    ],
+    [
+      "港灣道入口（2005-11）",
+      "https://commons.wikimedia.org/wiki/File:HKCEC,_Harbour_Road_Entrance.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整座"
+    ],
+    [
+      "harbour",
+      "海旁一面"
+    ],
+    [
+      "entrance",
+      "港灣道入口"
+    ],
+    [
+      "porch",
+      "西面柱廊"
+    ],
+    [
+      "hyatt",
+      "君悅入口"
+    ],
+    [
+      "renaissance",
+      "萬麗入口"
+    ],
+    [
+      "link",
+      "中庭連接段"
+    ],
+    [
+      "garden",
+      "平台花園"
+    ],
+    [
+      "roof",
+      "俯瞰"
+    ],
+    [
+      "night",
+      "夜景"
+    ]
+  ],
+  "scenery": [
+    "convention-plaza_ground"
+  ],
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "street",
+    "railing",
+    "lettering",
+    "escalator",
+    "grove",
+    "garden"
+  ],
+  "shadows": true,
+  "closeUp": [
+    34,
+    30,
+    78
+  ],
+  "azimuth": 0.65,
+  "focusZoom": 17,
+  "pinBearing": 20,
+  "streets": "wan-chai",
+  "beside": ["hkcec"]
+}

@@ -38,7 +38,7 @@
   pts.forEach(([x,z],i)=>{tube(g,steel,x,.5,z,.062,1);for(let i=0;i<10;i++)box(g,m.cap??=mat("#6d7273",.4,.5),x+Math.sin(i*pi/5)*.063,.48,z+Math.cos(i*pi/5)*.063,.008,.9,.008,i*pi/5);tube(g,m.cap,x,1.01,z,.064,.03);tube(g,steel,x,.91,z,.078,.03);
     const[a,c]=pts[(i+1)%pts.length];let p=[x,.92,z];for(let j=1;j<=8;j++){const f=j/8,q=[x+(a-x)*f,.92-.28*4*f*(1-f),z+(c-z)*f];beam(g,rope,p,q,.03);p=q;}});
   // The dais of the two poles: three steps with nosings, collars, ropes and gilt balls.
-  for(let i=0;i<3;i++)tube(g,mat("#b9b8b2",.7,.02),-92,.19+i*.34,106,4.23-i*.45,.035);
+  for(let i=0;i<3;i++)tube(g,mat("#b9b8b2",.7,.02),-92,.13+i*.34,106,4.23-i*.45,.035);
   // The two flags, drawn as the law lays them out: five stars, and five white petals each with a red star and line.
   const star=(c,x,y,r,a)=>{c.beginPath();for(let i=0;i<10;i++){const q=a+i*pi/5,w=i%2?r*.382:r;c.lineTo(x+Math.sin(q)*w,y-Math.cos(q)*w);}c.fill();};
   const cloth=draw=>new T.MeshStandardMaterial({map:K.hk.canvas(480,320,c=>{c.fillStyle="#c81a22";c.fillRect(0,0,480,320);draw(c);}),roughness:.85,side:T.DoubleSide});

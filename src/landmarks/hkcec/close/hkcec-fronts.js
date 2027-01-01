@@ -21,7 +21,7 @@
   // ---- the louvred wall of the west side: blades of two lengths by turns, a band at each floor.
   const{cut,west,BASE}=p;
   {const rail2=mat("#b9c1c2",.45,.25),rows=[];for(const[y0,y1]of[[BASE+.45,18.6],[20.1,25.9],[27.6,33]])for(let y=y0,i=0;y<y1;y+=1.22,i++)rows.push([y,i]);
-    for(const[y,i]of rows){const s=i%2?70-(i%3)*.6:60.2-(i%3)*1.1;strip(m.louvre,cut(s,10),y,.82,.05,.24);strip(rail2,cut(80,s),y+.36,.12,.05,.2);if(i%3===0)strip(m.louvre,cut(s+5.5,s+2.4),y+.02,.6,.05,.2);}
+    for(const[y,i]of rows){const s=i%2?70-(i%3)*.6:60.2-(i%3)*1.1;strip(m.louvre,cut(s,10),y,.82,.05,.24);strip(rail2,cut(80,s),y+.36,.12,-.02,.17);if(i%3===0)strip(m.louvre,cut(s+5.5,s+2.4),y+.02,.6,.05,.26);}
     for(const y of[19.1,26.5])strip(m.band,west,y,.85,.02,.3);
     for(const q of walk(west,2.8,.03))box(body,steel,q[0],22.4,q[1],.06,21.8,.1,face(q[2],q[3]));
     // Two ladders and a door on the flat roof of the bay.

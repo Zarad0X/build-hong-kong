@@ -15,13 +15,14 @@
   flat(m.under,[...east,...basis,...west.slice(1),...lobby.slice(1),...joint.slice(1,-1)],SOFFIT,{down:true});
   const stoneRows=[[m.stone,5.5],[m.paleStone,SOFFIT-5.5]];
   const front=[[m.stone,5.5],[m.paleStone,2],[m.stone,.3]];
+  const plain=[[m.foot,5.5],[m.paleStone,SOFFIT-5.5]];
   const ground=(pts,rows=stoneRows)=>bands(pts,0,SOFFIT,rows);
   {const c=[[-93.8,38.9],[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.7,69.7]];ground(c.slice(0,2),front);ground(c.slice(1,5),[[m.stone,1.7],[m.shop,2.2],[m.stone,1.6],[m.paleStone,2],[m.stone,.3]]);ground(c.slice(4),[[m.stone,1.7],[m.shop,2.2],[m.stone,1.6],[m.paleStone,2],[m.stone,.3]]);}
   ground([[-79.7,69.7],[-72.3,74.2]],front);wall(m.front,[[-72.3,74.2],[-54.8,84.8]],0,SOFFIT);
-  ground([[-54.8,84.8],[-48.6,93.8],[-42.8,97.7],[-40.2,102.8],[-37.7,100]]);
+  ground([[-54.8,84.8],[-48.6,93.8],[-42.8,97.7],[-40.2,102.8],[-37.7,100]],plain);
   const arcade=[[-37.7,100],[-33.5,107.6],[-27.6,115.7],[-22.1,121.7],[-17,126],[-11,129],[-5.6,129.7],[-.5,128.8],[4.2,126.5],[10,122.5],[15.9,117.1],[21.8,110.7],[27.3,103.6]];
   wall(m.front,arcade,0,SOFFIT);K.plan.arcade=arcade;
-  ground([[27.3,103.6],[29.2,105.1],[32.3,102.3],[38.5,99.4],[45.5,91],[48.3,86],[56.2,79.8],[59.2,80.1],[64.5,64.8],[68.9,49.7]]);
+  ground([[27.3,103.6],[29.2,105.1],[32.3,102.3],[38.5,99.4],[45.5,91],[48.3,86],[56.2,79.8],[59.2,80.1],[64.5,64.8],[68.9,49.7]],plain);
   ground([[68.9,49.7],[59.9,49.2],[49.8,48.7],[36.8,47],[22.9,47.3],[19.7,49.8],[10.5,56],[3.8,60],[-9.5,59.2],[-16.2,54],[-24.3,47.6],[-27,44.1],[-40.9,42.1],[-52,41.4],[-81.2,39.7],[-93.8,38.9]]);
   ground([[-85.1,-77.7],[-89.4,-56.3],[-93.2,-56.7]]);ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
   wall(m.front,K.plan.eastGlass=[[-93.2,-56.7],[-95.5,-10.8],[-96.5,-1.2]],0,7.5);flat(m.deck,[[-93.2,-56.7],[-95.5,-10.8],[-96.5,-1.2],[-94.6,-3.1],[-90.4,-50.4],[-89,-56.3]],7.52);
@@ -34,7 +35,7 @@
   for(const x of[-82,-66,-50,-34])for(const z of[23,32])tube(body,m.column,x,SOFFIT/2,z,.55,SOFFIT);for(const x of[-18,-2,14,30,46,62])for(const z of[27.5,39.5])tube(body,m.column,x,SOFFIT/2,z,.55,SOFFIT);
 
   // ---- the base band and its decks.
-  wall(m.stone,[...east.slice(0,-1),[-80.9,68.9]],SOFFIT,BASE);wall(m.paleStone,basis,SOFFIT,BASE);wall(m.paleStone,west,SOFFIT,BASE);
+  wall(m.stone,[...east.slice(0,-1),[-80.9,68.9]],SOFFIT,BASE);wall(m.paleStone,basis.slice(0,-1),SOFFIT,BASE);wall(m.paleStone,west,SOFFIT,BASE);
   flat(m.deck,[...basis.slice(2,15),...rev(blueW).slice(-2),...rev(bow).slice(1),...rev(blueE).slice(1,2)],BASE-1);
 
   // ---- terraces: a white parapet, its underside and the floor behind it.

@@ -5,11 +5,11 @@
   const glow=(color,day,night)=>{const k=mat(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lit=(color,day,night,warm="#c98f4a")=>{const k=mat(color,.85,0,{emissive:warm,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lamp=glow("#ffe2b0",1.6,2.8),cove=glow("#ffd699",1.3,2.4),lantern=glow("#f4f6f2",.45,1.6);
-  const warm=lit("#a4845a",.22,.9),cream=lit("#cdbfa4",.24,.95),ceiling=lit("#b3a68c",.16,.8),dusk=lit("#22282b",.02,.42),door=lit("#4a3d30",.05,.35),opening=lit("#15181a",.0,.25);
+  const warm=lit("#8a7150",.12,1),cream=lit("#b5aa95",.14,1),ceiling=lit("#9c9078",.10,.9),dusk=lit("#22282b",.02,.42),door=lit("#4a3d30",.05,.35),opening=lit("#15181a",.0,.25);
   const rail=mat("#a3b3b8",.45,.25),rod=mat("#8b989d",.4,.35),shaft=mat("#8faab2",.6,.05),collar=mat("#8d9a9e",.55,.1),glassRail=m.clear;
   const tints=[["#a9c6d6",.42],["#5f93b4",.34],["#2b2620",.44],["#cfd8da",.38],["#16222b",.42]].map(([c,opacity])=>mat(c,.35,.05,{transparent:true,opacity,depthWrite:false,side:T.DoubleSide}));
 
-  const sheen=[["#86b1c1",.34],["#79a7b8",.30],["#a3c2cb",.38],["#0d1e27",.46],["#123046",.46]].map(([c,opacity])=>mat(c,.35,.05,{transparent:true,opacity,depthWrite:false,side:T.DoubleSide}));
+  const sheen=[["#86b1c1",.27],["#79a7b8",.24],["#9dbec8",.31],["#0d1e27",.30],["#123046",.34]].map(([c,opacity])=>mat(c,.35,.05,{transparent:true,opacity,depthWrite:false,side:T.DoubleSide}));
   const deepBlue=[["#0d3a58",.5],["#6fb0c9",.24],["#154f72",.42],["#0b2c44",.55]].map(([c,opacity])=>mat(c,.35,.05,{transparent:true,opacity,depthWrite:false,side:T.DoubleSide}));
 
   // ---- curtain wall: rails outside, a flat truss at each of them behind, rods from floor to roof, panes of many tones.
@@ -25,8 +25,8 @@
   const column=(x,z,r,y0,y1,rings=1.875)=>{tube(body,shaft,x,(y0+y1)/2,z,r,y1-y0);for(let y=y0+rings;y<y1-.3;y+=rings)tube(body,collar,x,y,z,r+.045,.09);};
   const spots=(poly,y,step,size=.26)=>{const xs=poly.map(q=>q[0]),zs=poly.map(q=>q[1]);for(let x=Math.min(...xs)+step/2;x<Math.max(...xs);x+=step)for(let z=Math.min(...zs)+step/2;z<Math.max(...zs);z+=step)if(K.inside(poly,x,z))box(body,lamp,x,y,z,size,.05,size);};
   // A storey's back wall: panels, dark doorways with a frame, a strip of light under the ceiling.
-  const storey=(pts,y0,y1,k,{bay=7,w=3,h=2.9}={})=>{wall(k,pts,y0,y1);strip(cove,pts,y1-.75,.16,.02,.22);strip(collar,pts,y0,.22,0,.05);
-    for(const q of walk(pts,bay,.05,bay/2)){const t=[-q[3],q[2]].map(v=>-v),a=[q[0]+t[0]*w/2,q[1]+t[1]*w/2],b=[q[0]-t[0]*w/2,q[1]-t[1]*w/2];const s=(b[0]-a[0])*q[3]-(b[1]-a[1])*q[2];const[c,d]=s<0?[b,a]:[a,b];
+  const storey=(pts,y0,y1,k,{bay=7,w=3,h=2.9}={})=>{wall(k,pts,y0,y1);strip(cove,pts,y1-.75,.16,.02,.22);strip(collar,pts,y0,.22,-.08,.09);
+    for(const q of walk(pts,bay,.17,bay/2)){const t=[-q[3],q[2]].map(v=>-v),a=[q[0]+t[0]*w/2,q[1]+t[1]*w/2],b=[q[0]-t[0]*w/2,q[1]-t[1]*w/2];const s=(b[0]-a[0])*q[3]-(b[1]-a[1])*q[2];const[c,d]=s<0?[b,a]:[a,b];
       wall(opening,[c,d],y0+.01,y0+h);strip(collar,[c,d],y0+h,.18,-.02,.12);box(body,lamp,q[0]+q[2]*.35,y0+h+.55,q[1]+q[3]*.35,.5,.07,.14,Math.atan2(t[1],-t[0]));}
     for(const q of walk(pts,bay,.06,0))box(body,collar,q[0],(y0+y1)/2,q[1],.16,y1-y0,.16);};
 
@@ -39,8 +39,8 @@
       for(let y=13.125;y<60;y+=1.875){if(Math.min(under.bow(a[0],a[1]),under.bow(b[0],b[1]))<y+1.9||Math.abs(y-25)<2.4||Math.abs(y-17.5)<1.6)continue;const bright=y<s,r=.5+.5*Math.sin(Math.floor(i/3)*2.3+Math.floor(y/5.6)*1.7)*.9+(rng()-.5)*.1;if(!top||rng()<.04)continue;
         wall(sheen[bright?(r<.35?1:r<.85?0:2):(r<.75?3:4)],[[a[0]-a[2]*.09,a[1]-a[3]*.09],[b[0]-b[2]*.09,b[1]-b[3]*.09]],y+.05,y+1.84);}}}
   storey(core,11.3,18.1,warm,{w:3.6});storey(core,18.6,25.6,cream,{w:4.2,h:3.4});flat(m.floor,foyer,11.32);
-  for(const y of[18.1,25.6]){flat(ceiling,foyer,y,{down:true});spots(foyer,y-.05,3.4);strip(cream,inset,y,.5,-.12,.02);}
-  wall(lit("#20282c",.02,.85,"#d2a350"),core,26.1,inner);
+  for(const y of[18.1,25.6]){flat(ceiling,foyer,y,{down:true});spots(foyer,y-.05,3.4);strip(cream,inset,y,.42,-.12,.02);}
+  wall(lit("#20282c",.02,1.3,"#d2a350"),core,26.1,inner);
   // Columns in pairs: a thick one at the glass, a thin one behind, plates between them.
   for(const[x,z,r]of[[-12.9,122,.95],[-1,122.7,.95],[4.4,119.8,.7],[11.4,114,.7],[16,109.2,.7],[20.3,104.6,.7],[-17.4,118.6,.7],[-22.9,112.6,.7],[-27.3,107.3,.7],[-31.6,102,.7]]){const h=under.bow(x,z);
     for(let y=11.2;y<h-.3;y+=1.875)tube(body,collar,x,y,z,r+.05,.1);
@@ -59,7 +59,7 @@
 
   // ---- blue glass: floors, columns and a dark hall wall some metres behind the panes.
   const wing=(pts,y0,lid,{floors,d=4.5,step=5.2,r=.42,back=m.inside,hall=dusk})=>{const b=out(pts,-d);wall(hall,b,y0,lid);
-    for(const y of floors){const f=[...out(pts,-.35),...rev(b)];if(Math.min(...pts.map(q=>lid(q[0],q[1])))>y+.5||floors.indexOf(y)<2){flat(m.floor,f,y);flat(ceiling,f,y-.5,{down:true});strip(cream,pts,y-.5,.5,-.4,-.3,{lid,step:2});strip(cove,b,y-.9,.14,.02,.2,{lid,step:2});}}
+    for(const y of floors){const f=[...out(pts,-.35),...rev(b)];if(Math.min(...pts.map(q=>lid(q[0],q[1])))>y+.5||floors.indexOf(y)<2){flat(m.floor,f,y);flat(ceiling,f,y-.5,{down:true});strip(cream,pts,y-.5,.43,-.4,-.3,{lid,step:2});strip(cove,b,y-.9,.14,.02,.2,{lid,step:2});}}
     for(const q of walk(pts,step,-1.3,step*.35)){const h=lid(q[0],q[1]);if(h>y0+2){tube(body,m.glowcol,q[0],(y0+h)/2,q[1],r,h-y0);}}};
   const{blueE,blueW}=p,tier=[18.6,26.1,33.6,41.1],lidE=under.east,lidW=under.west;
   m.glowcol=lit("#6ea6bf",.10,.3,"#3f8fb4");
@@ -92,6 +92,6 @@
     for(const a of walk(lobby,3.1,-.2))beam(body,m.steel,[a[0],y(a,.9),a[1]],[a[0]-a[2]*3.4,y(a,2.6),a[1]-a[3]*3.4],.12);}
 
   // ---- the louvred box: dark halls behind its glass.
-  {const b=out(p.west,-5);wall(dusk,b,11.3,33.6);for(const y of[11.35,18.9,26.4]){flat(m.floor,[...out(p.west,-.5),...rev(b)],y);strip(cream,p.west,y-.5,.5,-.62,-.5);}for(const y of[18.4,25.9,33.3]){flat(ceiling,[...out(p.west,-.5),...rev(b)],y,{down:true});strip(cove,b,y-.5,.14,.02,.2);}
+  {const b=out(p.west,-5);wall(dusk,b,11.3,33.6);for(const y of[11.35,18.9,26.4]){flat(m.floor,[...out(p.west,-.5),...rev(b)],y);strip(cream,p.west,y-.5,.43,-.62,-.5);}for(const y of[18.4,25.9,33.3]){flat(ceiling,[...out(p.west,-.5),...rev(b)],y,{down:true});strip(cove,b,y-.5,.14,.02,.2);}
     for(const q of walk(p.west,6,-1.6,2.5))tube(body,m.glowcol,q[0],22.4,q[1],.5,22);}
 };

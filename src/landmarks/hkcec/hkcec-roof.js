@@ -74,7 +74,7 @@
     ring.forEach((a,i)=>{const b=ring[(i+1)%ring.length],p=[a[0],bow(...a),a[1]],q=[b[0],bow(...b),b[1]];if(side<0)K.quad(m.soffit,low(p,1.25),low(q,1.25),q,p,undefined,g);else K.quad(m.soffit,low(q,1.25),low(p,1.25),p,q,undefined,g);});}
   // Four slanting struts divide each long opening in five.
   for(const[side,key]of[[-1,"east"],[1,"west"]])for(const z of D.braces[key]){const s=D.slots[key][0],o=v=>line(s,v,0,1),n=v=>line(s,v,0,2),P=(x,v,y)=>[x,bow(x,v)-y,v],q=[[o(z+.1),z+.1],[o(z+.95),z+.95],[n(z-.25),z-.25],[n(z-1.1),z-1.1]];
-    const[a,b,c,d]=q.map(v=>P(v[0],v[1],.14)),[e,f,h,i]=q.map(v=>P(v[0],v[1],1.2)),F=(...v)=>{if(side<0)v.reverse();K.quad(m.brace,...v,undefined,g);};F(a,d,c,b);F(e,f,h,i);F(e,a,b,f);F(i,h,c,d);}
+    const[a,b,c,d]=q.map(v=>P(v[0],v[1],.14)),[e,f,h,i]=q.map(v=>P(v[0],v[1],1.2)),F=(...v)=>{if(side<0)v.reverse();K.quad(m.brace,...v,undefined,g);};F(a,d,c,b);F(e,f,h,i);F(f,b,c,h);F(i,d,a,e);}
   edge(rows.filter(r=>r.z>104).map(r=>r[0]),false,LIP);edge(rows.filter(r=>r.z>108).map(r=>r.at(-1)),true,LIP);
   {const r=rows.at(-1);edge(r,false);}
 

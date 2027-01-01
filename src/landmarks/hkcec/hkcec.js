@@ -19,18 +19,18 @@ window.buildHKCECWaterfrontWing=detail=>{
     eave:clad.tile(mat("#8b877e",.65,.05,{emissive:"#4f4c46",emissiveIntensity:.3}),{color:"#8b877e",grout:"#5c5952",size:[1400,2400],joint:35,vary:.05,gloss:.08,uv:true}),hoodUnder:mat("#b3aea2",.7,.05,{emissive:"#6a675f",emissiveIntensity:.4}),hood:mat("#aaa69c",.5,.1,{emissive:"#55534d",emissiveIntensity:.3}),brace:mat("#77797b",.6,.1),shade:mat("#414443",.9,0,{emissive:"#2c2f2f",emissiveIntensity:.5}),
     skylight:pane("#3f5766","#8fa4b2","#33444f",{pane:[1.2,1.6],line:"#b9bcbb",joint:90,mirror:.6}),skyframe:mat("#c9c9c6",.6,.1),
     hall:pane(far?"#6f8a94":"#31505c",far?"#8fa9b4":"#7fa3b2","#243b45",{pane:[1.55,1.875],line:"#a9bcc0",joint:far?40:22,mirror:far?.34:.15},{transparent:true,opacity:far?.44:.2,side:T.DoubleSide,depthWrite:false}),
-    lobby:pane(far?"#5a7480":"#2c434d","#7e97a4","#2c3d46",{pane:[2.1,1.875],line:"#a3b3b7",joint:far?40:22,mirror:far?.36:.17},{transparent:true,opacity:far?.46:.14,side:T.DoubleSide,depthWrite:false}),
-    blue:pane(far?"#1a5f80":"#155a78","#3a7f9f","#0e3d55",{line:"#22607a",mirror:.42},see(.66)),shop:pane("#26788e","#4a9fb2","#15505f",{pane:[1.5,2.9],line:"#9fb9bd",mirror:.4},see(.72)),pale:mat("#7fb0bf",.35,.05),teal:pane("#7fb9bf","#9bd0d4","#4f9098",{pane:[1.5,3],line:"#a9cdd0"}),
+    lobby:pane(far?"#5a7480":"#263c46",far?"#7e97a4":"#688391","#263740",{pane:[2.1,1.875],line:"#a3b3b7",joint:far?40:22,mirror:far?.36:.17},{transparent:true,opacity:far?.46:.3,side:T.DoubleSide,depthWrite:false}),
+    blue:pane(far?"#1a5f80":"#124f6a","#31718f","#0c3549",{line:"#22607a",mirror:.42},see(.66)),shop:pane("#26788e","#4a9fb2","#15505f",{pane:[1.5,2.9],line:"#9fb9bd",mirror:.4},see(.72)),pale:mat("#7fb0bf",.35,.05),teal:pane("#7fb9bf","#9bd0d4","#4f9098",{pane:[1.5,3],line:"#a9cdd0"}),
     night:pane("#25323f","#42566a","#1a242f",{pane:[1.8,1.875],line:"#7f8c95"}),dark:pane("#2c3a42","#5d717c","#1d272d",{pane:[1.5,3],line:"#56626a"}),
-    west:pane(far?"#1b3f58":"#1a4a68",far?"#44708a":"#4480a2","#112f42",{pane:[2.8,1.875],line:"#a9bcc2",joint:far?70:25,mirror:far?.5:.34},see(.62)),green:pane("#27444c","#4f7078","#182e36",{pane:[1.5,1.25],line:"#435c62"},see(.6)),
-    band:clad.tile(mat("#d2d2cc",.6,.02),{color:"#d2d2cc",grout:"#8f908c",size:[1500,1450],joint:16,vary:.035,gloss:.07,uv:true}),front:pane(far?"#2c3a42":"#2b3f48","#5d717c","#1d272d",{pane:[1.5,2.7],line:"#8d9a9e",joint:30,mirror:far?.5:.3},see(.5)),stone:stone("#aaa59d"),course:stone("#8b877f",[1800,1200]),paleStone:stone("#cac8c1",[1800,1000]),darkStone:mat("#5c5b57",.8,.02),louvre:mat("#cfd2d1",.55,.05),gap:mat("#4a4a46",.9,0),
+    west:pane(far?"#1b3f58":"#163f58",far?"#44708a":"#3a6f8e","#0f2a3b",{pane:[2.8,1.875],line:"#a9bcc2",joint:far?70:25,mirror:far?.5:.34},see(.62)),green:pane("#27444c","#4f7078","#182e36",{pane:[1.5,1.25],line:"#435c62"},see(.6)),
+    band:clad.tile(mat("#d2d2cc",.6,.02),{color:"#d2d2cc",grout:"#8f908c",size:[1500,1450],joint:16,vary:.035,gloss:.07,uv:true}),front:pane(far?"#2c3a42":"#2b3f48","#5d717c","#1d272d",{pane:[1.5,2.7],line:"#8d9a9e",joint:30,mirror:far?.5:.3},see(.5)),stone:stone("#aaa59d"),foot:stone("#a5a199"),course:stone("#8b877f",[1800,1200]),paleStone:stone("#cac8c1",[1800,1000]),darkStone:mat("#5c5b57",.8,.02),louvre:mat("#cfd2d1",.55,.05),gap:mat("#4a4a46",.9,0),
     under:clad.tile(mat("#8f8e89",.9,0,{emissive:"#4c4b48",emissiveIntensity:.4}),{color:"#8f8e89",grout:"#5d5c58",size:[1800,1800],joint:22,vary:.06,gloss:.02,uv:true}),clip:mat("#b9c8cb",.5,.15),deck:mat("#9b978e",.95,0),roof:mat("#8d8c86",.95,0),plant:clad.tile(mat("#a2a29d",.7,.05),{color:"#a2a29d",grout:"#77776f",size:[1200,2600],joint:20,vary:.06,gloss:.05,uv:true}),
     inside:mat("#454a4c",.9,0,{emissive:"#3d382d",emissiveIntensity:.25}),floor:mat("#7b776e",.9,0,{emissive:"#5b5242",emissiveIntensity:.2}),post:mat("#8b908f",.7,.05),column:mat("#c9ced0",.6,.03),clear:pane("#b9cdd0","#c5d6db","#7f9598",{line:"#c5cfcf",mirror:.35},{transparent:true,opacity:.3,side:T.DoubleSide,depthWrite:false}),
     steel:mat("#d4d8d9",.45,.2),slat:mat("#9aa2a5",.5,.2,{emissive:"#555b5d",emissiveIntensity:.35}),
     red:clad.tile(mat("#5d342b",.4,.02),{color:"#5d342b",grout:"#3c201a",size:[1400,1720],joint:5,vary:.06,gloss:.3,uv:true}),gold:mat("#efae3e",.3,.45,{emissive:"#7a4a08",emissiveIntensity:.35}),white:mat("#e4e4e0",.6,.02),flag:mat("#c8202c",.8,0,{side:T.DoubleSide})
   };
   // On the map a few neighbours share one material, for fewer draw calls.
-  if(far)Object.assign(m,{course:m.stone,hoodUnder:m.under,hood:m.rim,shade:m.night,front:m.dark,post:m.column,brace:m.soffit,roof:m.deck,plant:m.grey});
+  if(far)Object.assign(m,{course:m.stone,foot:m.stone,hoodUnder:m.under,hood:m.rim,shade:m.night,front:m.dark,post:m.column,brace:m.soffit,roof:m.deck,plant:m.grey});
   const bags=new Map(),bag=(k,g)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
   const K={...P,W,m,shell,square,far,detail};
   // A quad with its corners anticlockwise; `n` gives each corner its own normal for curved faces.
@@ -64,7 +64,7 @@ window.buildHKCECWaterfrontWing=detail=>{
   const from=([x,y,z],[a,b,c],fieldOfView,more)=>{const d=[x-a,y-b,z-c],distance=Math.hypot(...d);return{target:[a,b,c],theta:Math.atan2(d[0],d[2]),phi:Math.acos(d[1]/distance),distance,fieldOfView,...more};};
   K.finish?.();
   return P.done({
-    harbour:from([-30,6,330],[2,30,60],44),
+    harbour:from([-30,6,330],[2,32,60],29),
     roof:from([120,230,260],[0,45,10],40),
     eaves:from([-64,2.5,138],[-14,44,118],62),
     promenade:from([-112,2,122],[-62,18,84],58),
@@ -72,6 +72,6 @@ window.buildHKCECWaterfrontWing=detail=>{
     east:from([-215,28,60],[-70,28,-6],46),
     west:from([250,22,120],[50,28,10],42),
     entrance:from([118,1.8,-62],[84,20,-18],66),
-    night:from([-30,8,300],[-2,32,70],46,{lightScale:[.16,.16,.24],exposure:1.1})
+    night:from([-60,6,320],[0,33,70],30,{lightScale:[.2,.2,.3],exposure:1.5})
   });
 };

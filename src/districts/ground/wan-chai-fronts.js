@@ -1,6 +1,6 @@
 // 灣仔北第一眼看到的四座：海港中心和鷹君中心、華潤大廈、瑞吉酒店的低座、光大中心。各自照自己的照片量出來（2021-04-22、2022-10-13、2023-07-21、2024-04-04、2024-07-21、2025-11-19）。
 // 高低和間距由對準的鏡頭讀出，誤差約半米；柱的位置取自地圖輪廓。推斷：撐腳向外伸的長度、石塊的排法、凹入部分和門框的深度、照片沒拍到的南面和東面。
-(window.HK_WC_SIDES??={}).fronts={shrubs:[...[[318.5,-296,2.6],[319.5,-291,2],[320,-284,2.4],[322,-280,2.2],[325,-262,2],[327,-258,2.2]].map(([x,z,r])=>[x+3,11.5,z,r,0,3]),...[[191.9,-136.3],[200.8,-134.9],[209.5,-133.4],[218.9,-132.3],[228.4,-131.2],[237.8,-130.1],[260.7,-128.9],[272.2,-129],[283.6,-129.1],[300.2,-130.2],[308.5,-130.7]].map(([x,z])=>[x,0,z,2.3,1,3]),...[[313.1,11.4],[320.3,10.5],[326.9,10],[333.4,9.4],[339.9,8.6]].map(([x,z])=>[x,0,z,2.3,72,3]),...[[376.5,2.8],[380.5,2.7],[385.6,2.1],[390.1,1.6],[394.3,1.4],[399,.9],[404,.5]].map(([x,z])=>[x,0,z,2.3,1,3]),...[376.5,2.8,380.5,2.7,385.6,2.1,390.1,1.6,394.3,1.4,399,.9,404,.5].reduce((o,v,i,a)=>i%2?[...o,[a[i-1],.18,v,1.5,.5,1]]:o,[])],make(kit){
+(window.HK_WC_SIDES??={}).fronts={shrubs:[...[[318.5,-296,2.6],[319.5,-291,2],[320,-284,2.4],[322,-280,2.2],[325,-262,2],[327,-258,2.2]].map(([x,z,r])=>[x+3,11.5,z,r,0,3]),...[[191.9,-136.3],[200.8,-134.9],[209.5,-133.4],[218.9,-132.3],[228.4,-131.2],[237.8,-130.1],[260.7,-128.9],[272.2,-129],[283.6,-129.1],[300.2,-130.2],[308.5,-130.7]].map(([x,z])=>[x,0,z,2.3,1,3]),[-80,0,143,4.2,-235,3],[-41,0,141,4.8,-250,3],...[[313.1,11.4],[320.3,10.5],[326.9,10],[333.4,9.4],[339.9,8.6]].map(([x,z])=>[x,0,z,2.3,72,3]),...[[376.5,2.8],[380.5,2.7],[385.6,2.1],[390.1,1.6],[394.3,1.4],[399,.9],[404,.5]].map(([x,z])=>[x,0,z,2.3,1,3]),...[376.5,2.8,380.5,2.7,385.6,2.1,390.1,1.6,394.3,1.4,399,.9,404,.5].reduce((o,v,i,a)=>i%2?[...o,[a[i-1],.18,v,1.5,.5,1]]:o,[])],make(kit){
   const K=window.HK_WC_KIT(kit),{street,rand}=kit,{wall}=K,M={kind:"metal",dirt:.3};
   // A face of free corners [u, v, w] in the frame F, turned towards `n`, as a piece of folded sheet.
   const fold=(F,pts,n,o)=>{const q=pts.map(p=>F.P(...p)),a=F.P(0,0,0),b=F.P(...n);if(q.length===3)q.push(q[2]);street.tilt(q.map(p=>[p[0],-p[2],p[1]]),{kind:"paint",dirt:.25,...o},[b[0]-a[0],b[1]-a[1],b[2]-a[2]]);};
@@ -32,12 +32,12 @@
   // 低座下的平台：女兒牆頂一排矮植物，兩層深色開口前有欄（2024-04-04）。
   {const F=wall([176.1,111],[227.2,107.2]);F.box(0,F.L,12.1,12.35,-.5,.12,{colour:"5a5c5f",kind:"stone"});F.leaves(.3,34,12.3,-.25,{high:.55,wide:.5,n:900,tones:["5d7a3a","6f8c44","47622e"],size:2.2});for(const y of [7.9,8.4])F.box(0,F.L,y,y+.05,.05,.1,{colour:"8f9496",...M,small:true});for(let u=.5;u<F.L;u+=2)F.box(u,u+.05,7.3,8.45,.05,.1,{colour:"8f9496",...M,small:true});for(let u=4;u<F.L-3;u+=8.2)F.box(u-.6,u+.6,.05,3.6,0,.3,{colour:"55575a",kind:"stone",skip:"bu"});}
 
-  // ==== 華潤大廈：銀白鋁直鰭、兩米闊的淺灰轉角柱，二十八米以下每條鰭分成兩片（2022-01 三張向陽的照片；2024-04-04 一張陰天拍背光面，所以看來深灰，不照它上色）。 ====
+  // ==== 華潤大廈：銀灰鋁直鰭、兩米闊的淺灰轉角柱，二十八米以下每條鰭分成兩片（2022-01 三張向陽的照片；2024-04-04 一張陰天拍背光面，所以看來深灰，不照它上色）。 ====
   for(const [a,b] of [[[227.2,107.2],[284.2,103]],[[284.2,103],[281.5,66.2]],[[281.5,66.2],[224.5,70.5]],[[224.5,70.5],[227.2,107.2]]]){
-    const F=wall(a,b),n=Math.round(F.L/3);for(const u of [0,F.L])F.box(u?u-2:-.9,u?u+.9:2,.1,172.6,0,1.3,{colour:"c3c5c3",kind:"tile",dirt:.25,skip:"bu"});
-    for(let i=1;i<n;i++){const u=F.L*i/n;F.box(u-.5,u-.12,12.2,171.1,1,1.22,{colour:"dcddd8",kind:"panel",skip:"bu",dirt:.3});F.box(u+.2,u+.5,12.2,171.1,1,1.12,{colour:"c9cbc7",kind:"panel",skip:"bu",dirt:.3});
-      if(a[1]>100&&b[1]>100||a[0]<230){const x=F.L*(i+.5)/n;F.box(x-.06,x+.06,.1,28.4,1.9,2.2,{colour:"d6d6d0",...M,skip:"b"});}}
-    if(a[1]>100&&b[1]>100||a[0]<230)for(const v of [27.6,20,12.4])F.box(2,F.L-2,v,v+.16,1.3,2,{colour:"c9cac8",...M,skip:"b"});}
+    const F=wall(a,b),n=Math.round(F.L/3);for(const u of [0,F.L])F.box(u?u-2:-.9,u?u+.9:2,.1,172.6,0,1.3,{colour:"aeb3b5",kind:"tile",dirt:.25,skip:"bu"});
+    for(let i=1;i<n;i++){const u=F.L*i/n;F.box(u-.5,u-.12,12.2,171.1,1,1.22,{colour:"b4babd",kind:"panel",skip:"bu",dirt:.3});F.box(u+.2,u+.5,12.2,171.1,1,1.12,{colour:"a3aaae",kind:"panel",skip:"bu",dirt:.3});
+      if(a[1]>100&&b[1]>100||a[0]<230){const x=F.L*(i+.5)/n;F.box(x-.06,x+.06,.1,28.4,1.9,2.2,{colour:"b9bfc1",...M,skip:"b"});}}
+    if(a[1]>100&&b[1]>100||a[0]<230)for(const v of [27.6,20,12.4])F.box(2,F.L-2,v,v+.16,1.3,2,{colour:"b0b6b8",...M,skip:"b"});}
   // The glazed link to the low block of the hotel (2022-01); how far back it stands is inferred.
   {const F=wall([211.2,100.2],[226.6,99.1]),L=F.L;F.box(0,L,18,18.7,-4,0,{colour:"2e3234",kind:"metal",skip:""});F.box(0,L,24.1,24.6,-4,0,{colour:"6f7677",...M,skip:""});for(const w of [0,-4])F.plane(0,L,18.7,24.1,w,{kind:"glass",colour:"6d8a8b",dirt:-.5});for(let i=0;i<=8;i++)F.box(Math.min(L-.1,i*L/8),Math.min(L,i*L/8+.1),18.7,24.1,-.05,.06,{colour:"b9bdbb",...M,small:true});}
 
@@ -64,12 +64,12 @@
     F.box(0,F.L,20.9,21.05,0,.95,{colour:"b9bdbe",kind:"metal",skip:"b"});}
 
   // ==== 菲林明道口的教會大樓（2022-05-06、2024-04-04、2024-07-21）：橙粉紅磚，北面中央淺灰石格窗由地面直上，頂上山牆圓窗；西北斜角每層一個小露台；頂層縮入，灰色金屬斜頂，方座八角尖塔。推斷：南面和東面、塔的準確位置。 ====
-  {const B={colour:"c98468",kind:"plaster",dirt:.35},S={colour:"c6bfb4",kind:"stone",dirt:.35},R={colour:"8f9493",kind:"metal",dirt:.3},GL={colour:"39464a",kind:"glass",dirt:.1},F=wall([209.6,171.7],[179.4,175]),L=F.L,W=L+2.7,e=48.8,t=57.6,m=-9.4,b=-17.6;
+  {const B={colour:"c8937c",kind:"plaster",dirt:.35},S={colour:"c6bfb4",kind:"stone",dirt:.35},R={colour:"8f9493",kind:"metal",dirt:.3},GL={colour:"39464a",kind:"glass",dirt:.1},F=wall([209.6,171.7],[179.4,175]),L=F.L,W=L+2.7,e=48.8,t=57.6,m=-9.4,b=-17.6;
     // the storey set back under the roof, its corner cut off with the wall below
     F.box(.6,L-.2,44.3,e,-1.2,-1.1,{...B,skip:"b"});fold(F,[[L-.2,44.3,-1.1],[W,44.3,-4.6],[W,52.5,-4.6],[L-.2,e,-1.1]],[.7,0,.7],B);F.box(.6,W,44.3,e,b-.1,b,{...B,skip:"f"});
     for(const [u,n] of [[W,1],[.6,-1]]){const z=u===W?-4.6:-1.1,v=u===W?52.5:e;fold(F,[[u,44.3,z],[u,44.3,b],[u,e,b],[u,v,z]],[n,0,0],B);fold(F,[[u,v,z],[u,e,b],[u,t,m]],[n,0,0],B);for(const w of [-7.2,-11.6])for(const [v0,v1] of [[45.4,47.4],[49.4,51.4]])fold(F,[[u+n*.06,v0,w-.55],[u+n*.06,v0,w+.55],[u+n*.06,v1,w+.55],[u+n*.06,v1,w-.55]],[n,0,0],GL);}
     for(let u=1.6;u<L-1;u+=1.55)if(Math.abs(u-16.2)>4.6)F.window(u-.5,u+.5,45.6,47.5,{deep:0,w:-1.04,panes:2,frame:"c6bfb4",glass:"39464a",curtain:null});
-    fold(F,[[.3,e-.1,-.8],[L-.2,e-.1,-.8],[W+.3,52.6,-4.4],[W+.3,t+.1,m],[.3,t+.1,m]],[0,.7,.7],R);fold(F,[[.3,e-.1,-.8],[W+.3,52.6,-4.4],[W+.3,t+.1,m]],[0,.7,.7],R);fold(F,[[W+.3,e-.1,b-.3],[.3,e-.1,b-.3],[.3,t+.1,m],[W+.3,t+.1,m]],[0,.7,-.7],R);
+    fold(F,[[.3,e-.1,-.8],[L-.2,e-.1,-.8],[L-.2,t+.1,m],[.3,t+.1,m]],[0,.7,.7],R);fold(F,[[L-.2,e-.1,-.8],[W+.3,52.8,-4.5],[W+.3,t+.1,m],[L-.2,t+.1,m]],[0,.7,.7],R);fold(F,[[W+.3,e-.1,b-.3],[.3,e-.1,b-.3],[.3,t+.1,m],[W+.3,t+.1,m]],[0,.7,-.7],R);
     // pale edge of the brick storeys, and bands
     for(const [p,q,o] of [[[209.6,171.7],[179.4,175],.3],[[179.4,175],[175.2,180.4],.3],[[175.2,180.4],[176.7,193.3],.3]]){const G=wall(p,q);G.box(0,G.L,43.7,44.4,0,o,{...S,skip:"b"});G.box(0,G.L,12.5,13,0,.25,{...S,skip:"b"});for(let u=.3;u<G.L-.3;u+=.5)G.box(u,u+.16,44.4,45.2,.05,.2,{...S,skip:"b",small:true});G.box(0,G.L,45.2,45.34,0,.28,{...S,skip:""});}
     // the middle bay
@@ -81,6 +81,10 @@
     F.box(14.3,18.1,51,59.2,-8.3,-4.5,{...H,skip:"b"});F.box(14,18.4,59.2,59.6,-8.6,-4.2,{...H,skip:""});up(59.6,63.6,1.5,1.5,8);for(let k=0;k<4;k++){const a=k*Math.PI/2,G=K.facing([o[0]+1.42*Math.cos(a),o[2]+1.42*Math.sin(a)],[Math.cos(a),Math.sin(a)]);G.box(.15,.85,60.3,62.9,-.02,.08,{colour:"2f3637",kind:"paint"});}up(63.6,64.1,1.95,1.95,8);up(64.1,73,1.35,.04,8);
     // small balconies on the cut corner
     const C=wall([179.4,175],[175.2,180.4]),c=C.L/2;for(let k=0;k<7;k++){const v=13+k*4.5;C.box(c-1.5,c+1.5,v-.3,v,0,1,{...S,skip:"b"});C.window(c-.75,c+.75,v,v+2.6,{deep:.02,w:.06,panes:2,top:.25,frame:"d8d4ca",glass:"39464a",curtain:null});C.box(c-1.5,c+1.5,v+.92,v+1.05,.88,1,{...S,skip:""});for(let u=-1.45;u<1.5;u+=.24)C.box(c+u,c+u+.08,v,v+.95,.9,.98,{...S,skip:"bu",small:true});for(const q of [-1.5,1.42])C.box(c+q,c+q+.08,v,v+1.05,0,1,{...S,skip:"bu"});}}
+
+  // 東惠天台北邊的招牌字架（2022-05-06、2024-07-21），淺色底、紅字；杜老誌道口西面那座的灰牆上一條直窗和方格板縫（2021-04-22）。
+  {const F=wall([150.8,181.7],[124,184.7]);F.box(.6,F.L-.4,88.7,94.6,-.5,.1,{colour:"d6d1cc",kind:"metal",dirt:.4,skip:"b"});F.sign(1.2,F.L-1,89.1,94.3,{w:.14,deep:.12,ground:null,lines:[["李錦記",.5,.5,.9,"#b5392f",{weight:700,gap:.9}]]});for(let u=1;u<F.L;u+=3.2)F.box(u,u+.14,88.6,94.4,-2.6,-.5,{colour:"777b7c",kind:"metal",skip:"b",small:true});}
+  {const F=wall([23.1,191.8],[25.6,214.7]);F.box(5.2,8.2,17,77,0,.05,{colour:"3f6da0",kind:"glass",dirt:.1,skip:"b"});for(let v=17;v<77;v+=3.35)F.box(5.2,8.2,v,v+.1,.05,.1,{colour:"5c6570",kind:"metal",skip:"b",small:true});for(let v=19;v<76;v+=3.35)F.box(13.4,14,v,v+1.1,0,.04,{colour:"2f353c",kind:"glass",skip:"b",small:true});for(let u=2;u<F.L;u+=1.9)if(u<5||u>8.4)F.box(u,u+.03,15,81,0,.02,{colour:"5e5d63",kind:"paint",skip:"b",small:true});}
 
   // ==== 灣仔碼頭西面（2022-10-13）：十二條白柱分十一格，上層每格幾條斜撐像樹枝，第六格是高門；天台種樹，南半有一條白色長簷。推斷：東面和兩端。 ====
   {const F=wall([317.7,-323.8],[322,-250.7]),s=6.1,X=i=>.5+i*s,P={colour:"d6d6d0",kind:"paint",dirt:.45};

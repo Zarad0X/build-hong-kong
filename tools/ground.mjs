@@ -11,7 +11,7 @@
 // and the bays fill the rest up to the kerbs. "other" names the ways of the opposite carriageway, which the measured
 // one covers, and "surface": "concrete" and "pavement": "setts" say what they are paved with.
 // "mouths" are the ends of side streets, whose kerbs curve: [{"by": "the photograph", "ring": [[s, d], ...]}, ...].
-// "paved" are pavements of another kind than the rest: [{"by", "kind": "brick" or "mixed" (red and grey), "ring"}, ...].
+// "paved" are pavements of another kind than the rest: [{"by", "kind": "brick", "mixed" (red and grey) or "grey" (dark grey, in herringbone), "ring"}, ...].
 // Any other road measured to lie elsewhere than on the map goes into "lines" of the same file:
 //   [{"way": OpenStreetMap id, "by": "the photograph or record", "pieces": [{"line": [[x, z], ...], "width": metres or left out}, ...]}, ...]
 // The pieces take the place of the way; x and z are metres east and south of the given point.
@@ -21,7 +21,7 @@ if(!lat){console.log("npm run ground -- <id> <overpass.json> <lng> <lat> [levels
 let {elements}=JSON.parse(await readFile(file));const K=Math.cos(lat*Math.PI/180)*111195;   // metres in a degree, as the map measures them
 const dm=p=>[Math.round((p.lon-lng)*K*10),Math.round(-(p.lat-lat)*1111950)];
 const DRIVE={motorway:2,trunk:2,trunk_link:1,primary:2,primary_link:1,secondary:2,secondary_link:1,tertiary:2,tertiary_link:1,unclassified:1,residential:1,service:0};
-const GROUND=t=>t.leisure==="park"||t["area:highway"]==="footway"?"brick"
+const GROUND=t=>t["area:highway"]==="footway"&&t.colour==="grey"?"grey":t.leisure==="park"||t["area:highway"]==="footway"?"brick"
   :/grass|wood|scrub/.test([t.natural,t.surface,t.landuse].join())||t.leisure==="garden"||t["area:highway"]==="verge"?"grass"
   :t["area:highway"]==="traffic_island"?"island":t.landuse==="highway"||t.amenity==="bus_station"?"asphalt":t.landuse==="construction"?"earth":null;
 const {measured:survey,lines=[]}=JSON.parse(await readFile(`studio/districts/${id}.views.json`,"utf8").catch(()=>"{}")),kerbs=survey?.across.map(([s,,a,b])=>[s,a,b])??[];

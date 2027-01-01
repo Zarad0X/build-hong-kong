@@ -27,13 +27,20 @@
   const sheet=(rows,cols,turn,deep=()=>thick)=>{
     for(let j=1;j<rows.length;j++)for(let i=1;i<rows[j].length;i++){
       let k=cols[i-1];if(k===null)continue;const[a,b,c,d]=[rows[j-1][i-1],rows[j-1][i],rows[j][i],rows[j][i-1]];
-      const top=k,n=q=>q.slice(3),neg=q=>q.slice(3).map(v=>-v),uv=q=>[q[0],q[2]];
+      const top=k,n=q=>q.slice(3,6),neg=q=>q.slice(3,6).map(v=>-v),uv=q=>q.length>6?[q[6],q[7]]:[q[0],q[2]];
       if(turn)K.quad(top,a,b,c,d,[a,b,c,d].map(uv),g,[a,b,c,d].map(n));else K.quad(top,a,d,c,b,[a,d,c,b].map(uv),g,[a,d,c,b].map(n));
       const[e,f,h,q]=[a,b,c,d].map((p,o)=>low(p,deep(o===0||o===3?i-1:i)));
       if(turn)K.quad(m.soffit,e,q,h,f,[a,d,c,b].map(uv),g,[a,d,c,b].map(neg));else K.quad(m.soffit,e,f,h,q,[a,b,c,d].map(uv),g,[a,b,c,d].map(neg));
     }};
   // The rounded edge: a light upper lip and a dark lower half, set back a little.
-  const edge=(pts,turn,h=thick)=>{const lip=h*.62;for(let i=1;i<pts.length;i++){const[a,b]=turn?[pts[i],pts[i-1]]:[pts[i-1],pts[i]],d=(p,y)=>[p[0],p[1]-y,p[2]];K.quad(m.rim,d(a,lip),d(b,lip),b,a,undefined,g);K.quad(m.soffit,d(a,h),d(b,h),d(b,lip),d(a,lip),undefined,g);}};
+  const edge=(pts,turn,h=thick)=>{const lip=h*.62;
+    // Close by it is a true half-round, in lengths of sheet.
+    if(!far){const P=[[0,0],[.16,.02],[.27,.13],[.3,.3],[.24,.48],[.1,.62]].map(([a,b])=>[a*h*1.25,b*h]),q=turn?[...pts].reverse():pts,o=K.out(q.map(p=>[p[0],p[2]]),1).map((p,i)=>[p[0]-q[i][0],p[1]-q[i][2]]).map(v=>{const l=Math.hypot(...v)||1;return[v[0]/l,v[1]/l];});let u=0;
+      for(let i=1;i<q.length;i++){const l=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1],q[i][2]-q[i-1][2]);if(l<.01)continue;
+        for(let j=1;j<P.length;j++){const at=(n,[a,b])=>[q[n][0]+o[n][0]*a,q[n][1]-b,q[n][2]+o[n][1]*a],N=(n,[a,b])=>{const c=a/h/.38,d=(.3-b/h)/.3,l=Math.hypot(c,d)||1;return[o[n][0]*c/l,d/l,o[n][1]*c/l];};
+          K.quad(m.rim,at(i-1,P[j]),at(i,P[j]),at(i,P[j-1]),at(i-1,P[j-1]),[[u,j*.2],[u+l,j*.2],[u+l,j*.2-.2],[u,j*.2-.2]],g,[N(i-1,P[j]),N(i,P[j]),N(i,P[j-1]),N(i-1,P[j-1])]);}
+        const d=(n,y)=>[q[n][0],q[n][1]-y,q[n][2]];K.quad(m.soffit,d(i-1,h),d(i,h),d(i,lip),d(i-1,lip),undefined,g);u+=l;}
+      return;}for(let i=1;i<pts.length;i++){const[a,b]=turn?[pts[i],pts[i-1]]:[pts[i-1],pts[i]],d=(p,y)=>[p[0],p[1]-y,p[2]];K.quad(m.rim,d(a,lip),d(b,lip),b,a,undefined,g);K.quad(m.soffit,d(a,h),d(b,h),d(b,lip),d(a,lip),undefined,g);}};
   const normal=(f,s,t)=>{const e=.004,c=v=>Math.min(1,Math.max(0,v)),a=f(c(s-e),t),b=f(c(s+e),t),p=f(s,c(t-e)),q=f(s,c(t+e)),u=[0,1,2].map(i=>b[i]-a[i]),v=[0,1,2].map(i=>q[i]-p[i]);
     let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)*(n[1]<0?-1:1)||1;return n.map(w=>w/l);};
 
@@ -75,12 +82,12 @@
 
   // ---- the four fields. `marks`: lines in the plan [x,z] between the colour fields, from the inner side outwards.
   const plan=(name,side,marks,cols,counts,nt)=>{
-    const f=fields[name],rowsT=[];
+    const f=fields[name],rowsT=[],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),wide=dist(f(0,.5),f(1,.5));let long=0;for(let i=0;i<20;i++)long+=dist(f(.5,i/20),f(.5,i/20+.05));
     for(let j=0;j<=nt;j++){const t=j/nt,ss=[0];
       for(const[C,off=0]of marks){let a=0,b=1;const over=s=>{const p=f(s,t);return side*(p[0]-line(C,p[2]))-(typeof off==="function"?off(t):off)>0;};
         if(over(0))b=0;else if(!over(1))b=1;else for(let i=0;i<16;i++){const q=(a+b)/2;if(over(q))b=q;else a=q;}ss.push(Math.max(ss.at(-1),b));}
       ss.push(1);const v=[];for(let i=1;i<ss.length;i++)for(let k=0;k<counts[i-1];k++)v.push(ss[i-1]+(ss[i]-ss[i-1])*k/counts[i-1]);v.push(1);
-      rowsT.push(v.map(s=>[...f(s,t),...normal(f,s,t)]));}
+      rowsT.push(v.map(s=>[...f(s,t),...normal(f,s,t),s*wide,t*long]));}
     sheet(rowsT,cols.flatMap((k,i)=>Array(counts[i]).fill(k)),side<0);
     edge(rowsT.map(r=>r.at(-1)),side>0);edge(rowsT[0],side>0);edge(rowsT.at(-1),side<0);return rowsT;};
   const nm=far?34:72,cm=far?[1,4,1,2]:[1,10,1,3];

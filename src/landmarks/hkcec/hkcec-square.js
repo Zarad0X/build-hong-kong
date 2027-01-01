@@ -9,6 +9,7 @@
   block(m.red,7,7,-.3,.36);block(m.red,5.1,5.1,.3,.47);block(m.red,5.1,2.7,.47,1.06);block(m.red,2.24,2.24,1,1.4);
   for(let s=0;s<4;s++)for(let i=-2;i<=2;i++){const u=i*.46,v=1.04,[x,,z]=at(...(s===0?[u,0,v]:s===1?[v,0,u]:s===2?[u,0,-v]:[-v,0,u]));box(g,m.red,x,1.47,z,.26,.16,.26,turn);}
   tube(g,m.red,X,2.2,Z,.9,1.7);
+  if(far){
   // The lotus foot, the stem and six petals that open and curl at the tip.
   const ring=(pts,n)=>{for(let j=1;j<pts.length;j++)for(let i=0;i<n;i++){const a=i/n*2*pi,b=(i+1)/n*2*pi,p=(q,t)=>[X+Math.sin(t)*q[0],q[1],Z+Math.cos(t)*q[0]];quad(m.gold,p(pts[j-1],a),p(pts[j-1],b),p(pts[j],b),p(pts[j],a),undefined,g);}};
   ring([[.86,3.05],[.9,3.14],[.74,3.3],[.78,3.38],[.6,3.52],[.42,3.64],[.4,3.9],[.5,4.15],[.3,4.3]],far?14:28);
@@ -22,6 +23,7 @@
     for(const d of[0,.07])for(let j=0;j<nt;j++)for(let i=0;i<nu;i++){const p=[petal(i/nu,j/nt,d),petal((i+1)/nu,j/nt,d),petal((i+1)/nu,(j+1)/nt,d),petal(i/nu,(j+1)/nt,d)];quad(m.gold,...(d?[p[1],p[0],p[3],p[2]]:p),undefined,g);}
   }
   K.oval(g,m.gold,X,4.8,Z,.16,1,.16);K.oval(g,m.gold,X+.1,5.7,Z,.2,.2,.2);
+  }
   // Two flagpoles on a round dais of three steps.
   const x=-92,z=106;for(let i=0;i<3;i++)tube(g,m.white,x,.1+i*.17,z,4.2-i*.45,.2+i*.34-.001);
   for(const[dx,dz,h]of[[-1,1.2,14],[1,-1.2,11.5]]){tube(g,m.white,x+dx,.6+h/2,z+dz,.13,h,.07);tube(g,m.white,x+dx,.72,z+dz,.34,.4);

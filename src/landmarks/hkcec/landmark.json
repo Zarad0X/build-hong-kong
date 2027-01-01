@@ -117,7 +117,12 @@
     17.82
   ],
   "props": [
-    "cladding"
+    "cladding",
+    "escalator",
+    "street",
+    "railing",
+    "lettering",
+    "weather"
   ],
   "shadows": true
 }

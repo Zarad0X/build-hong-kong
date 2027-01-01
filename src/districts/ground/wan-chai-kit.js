@@ -46,8 +46,11 @@ window.HK_WC_KIT=({front,street,pipe,letter,rand})=>{
     for(let i=0;i<5;i++){const j=(i+1)%5;street.tilt([low[i],low[j],top[j],top[i]],{colour:c,kind:"stone",dirt:.4},[(low[i][0]+low[j][0])/2-x,.5,-((low[i][1]+low[j][1])/2+z)]);}street.tilt([top[0],top[1],top[2],top[3]],{colour:c,kind:"stone",dirt:.3});street.tilt([top[0],top[3],top[4],top[4]],{colour:c,kind:"stone",dirt:.3});};
   // ---- What is there already: the nearest road at a place, and the nearest wall of an ordinary building. ----
   const ROADS=(window.HK_GROUND_DATA?.["wan-chai"].roads??[]).filter(r=>r[0]&&!r[4]).map(([rank,w,lanes,oneway,,l])=>({half:w/20,lanes,oneway,pts:l.reduce((o,v,i)=>i%2?[...o,[l[i-1]/10,v/10]]:o,[])}));
-  const near=(pts,p)=>{let b=null;for(let i=1;i<pts.length;i++){const a=pts[i-1],q=pts[i],L=far(a,q)||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*(q[0]-a[0])+(p[1]-a[1])*(q[1]-a[1]))/L/L)),o=mid(a,q,t),d=far(o,p);if(!b||d<b.d)b={d,o,t:[(q[0]-a[0])/L,(q[1]-a[1])/L],i};}return b;};
-  const road=p=>ROADS.map(r=>({...near(r.pts,p),r})).sort((a,b)=>a.d-a.r.half-b.d+b.r.half)[0];
+  const near=(pts,[x,z])=>{let d=Infinity,o,at=0,T=0;for(let i=1;i<pts.length;i++){const [ax,az]=pts[i-1],[qx,qz]=pts[i],L=Math.hypot(qx-ax,qz-az)||1,t=Math.max(0,Math.min(1,((x-ax)*(qx-ax)+(z-az)*(qz-az))/L/L)),ox=ax+(qx-ax)*t,oz=az+(qz-az)*t,e=Math.hypot(x-ox,z-oz);if(e<d){d=e;o=[ox,oz];at=i;T=L;}}
+    if(!at)return null;const a=pts[at-1],q=pts[at];return {d,o,t:[(q[0]-a[0])/T,(q[1]-a[1])/T],i:at};};
+  // The road whose kerb is nearest; those whose frame lies farther off than the best so far are not looked at.
+  for(const r of ROADS)r.frame=[0,1].flatMap(k=>{const v=r.pts.map(q=>q[k]);return [Math.min(...v),Math.max(...v)];});
+  const road=p=>{let best=null,least=Infinity;for(const r of ROADS){const [x0,x1,z0,z1]=r.frame;if(Math.hypot(Math.max(x0-p[0],p[0]-x1,0),Math.max(z0-p[1],p[1]-z1,0))-r.half>least+.001)continue;const b=near(r.pts,p);if(b&&b.d-r.half<least){least=b.d-r.half;best={...b,r};}}return best;};
   // k metres in from the kerb that p stands at, and the way to the road from there.
   const kerb=(p,k=.6)=>{const {o,t,r}=road(p),n=[-t[1],t[0]],s=(p[0]-o[0])*n[0]+(p[1]-o[1])*n[1]>0?1:-1;return {at:[o[0]+n[0]*s*(r.half+k),o[1]+n[1]*s*(r.half+k)],to:[-n[0]*s,-n[1]*s],along:t,road:r};};
   // Free of every carriageway and bay of asphalt; and the nearest such place from p, looked for along `ways` in turn.

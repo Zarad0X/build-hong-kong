@@ -11,7 +11,7 @@ skins({T,mat,pane,stone,clad}){
     course:stone("#747577"),
     roof:mat("#8d8c86",.95,0),
     plant:clad.tile(mat("#a2a29d",.7,.05),{color:"#a2a29d",grout:"#77776f",size:[1200,2600],joint:20,vary:.06,gloss:.05,uv:true}),
-    hall:pane("#335962","#7599a2","#26424a",{pane:[4.65,1.875],line:"#b3c9cc",joint:26,mirror:.2},see(.49)),
+    hall:pane("#335962","#7599a2","#26424a",{pane:[4.65,1.875],line:"#b3c9cc",joint:26,mirror:.2},see(.4)),
     lobby:pane("#263f49","#587480","#16262e",{pane:[4.2,1.875],line:"#a3b3b7",joint:22,mirror:.14},see(.5)),
     blue:pane("#164b5f","#31718f","#0c3549",{line:"#22607a",mirror:.42},see(.66)),
     west:pane("#12303f","#2f5a70","#0c202c",{pane:[2.8,1.875],line:"#a9bcc2",joint:25,mirror:.34},see(.62)),

@@ -1,7 +1,7 @@
 // Behind the glass: foyers, galleries, columns, escalators and lamps, and the steel that holds the panes. Close only.
 // Spacing of bars (1.875 m), floors (7.5 m) and columns: photographs of 2020 to 2026, inside and out.
 ((window.HKCEC_WING=window.HKCEC_WING||{}).close=window.HKCEC_WING.close||{}).halls=K=>{
-  const{T,hk,mat,pi=Math.PI,m,body,box,beam,tube,wall,flat,strip,walk,out,under,plan:p,lights}=K,rev=a=>[...a].reverse(),rng=hk.rng(1997);
+  const{T,hk,mat,pi=Math.PI,m,body,box,beam,tube,wall,flat,strip,walk,out,under,plan:p,lights}=K,rev=a=>[...a].reverse(),rng=hk.rng(1997); // one sequence for the whole file: a draw added above the night storeys recolours them
   const glow=(color,day,night)=>{const k=mat(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lit=(color,day,night,warm="#c98f4a")=>{const k=mat(color,.85,0,{emissive:warm,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lamp=glow("#ffe2b0",1.6,5),cove=glow("#ffd699",1.3,5),lantern=glow("#f4f6f2",.45,1.6);
@@ -30,9 +30,8 @@
   curtain(bow,13.08,under.bow,{});
   // January 2023: bright cloud stands in the lower panes, the dark underside of the arch in the upper ones.
   K.screen(bow,11.4,62,under.bow,1024,1024,(c,w,h,L)=>{const Y=y=>h-(y-11.4)/50.6*h;c.clearRect(0,0,w,h);
-    // One bright cloud with ragged edges, above the long terrace and left of the middle; the rest stays clear.
-    const P=walk(bow,1.55),n=P.length,top=x=>x<-26?0:x<-14?31+(x+26)*.5:x<3?37:x<17?41.5-(x-3)*.75:0;for(let i=0;i<150;i++){const a=Math.floor(rng()*n),e=top(P[a][0]);if(!e)continue;const r=(1+rng()*rng()*3.4)/50.6*h,x=(a+rng())/n*w,y=Y(27+(e-27)*Math.sqrt(rng())),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(220,233,236,.13)");g.addColorStop(.6,"rgba(214,228,232,.08)");g.addColorStop(1,"rgba(210,224,230,0)");c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);}
-    cloud(c,w,h*.72,7,.12,h*.4);},{off:-.05,night:0});
+    // One bright cloud with a stepped edge, above the long terrace and left of the middle; the rest stays clear.
+    const n=Math.round(L/1.55),P=walk(bow,L/n-1e-4),edge=x=>x<-26?0:x<-14?31+(x+26)*.5:x<3?37:x<17?41.5-(x-3)*.75:0;c.beginPath();c.moveTo(0,Y(26.2));for(let i=0;i<n;i++){const e=edge((P[i]??P.at(-1))[0]),y=e?Y(13.08+Math.round((e-13.08)/1.875)*1.875):Y(26.2);c.lineTo(i/n*w,y);c.lineTo((i+1)/n*w,y);}c.lineTo(w,Y(26.2));c.closePath();c.clip();const g=c.createLinearGradient(0,Y(26),0,Y(42));g.addColorStop(0,"rgba(214,229,232,.34)");g.addColorStop(1,"rgba(190,212,218,.22)");c.fillStyle=g;c.fillRect(0,0,w,h);cloud(c,w,h*.72,7,.12,h*.4);},{off:-.05,night:0});
   storey(core,11.3,18.1,warm);storey(core,18.6,25.6,cream);flat(marble,foyer,11.32);flat(marble,foyer,26.15);flat(marble,foyer,18.65);
   for(const y of[18.1,25.6]){flat(ceiling,foyer,y,{down:true});spots(foyer,y-.05,4.2,.2);strip(pale,inset,y-.1,.62,-.12,.02);}
   // Long pale curtains hang behind the two lowest rows of glass.
@@ -93,6 +92,8 @@
   curtain(lobby,5.58,lidW,{fine:2.1,truss:1.35,k:inside,bar:mat("#8f9b9f",.45,.3)});
   // January 2019: one bank of cloud stands in the panes, lower left; above it the glass is clear and deep.
   K.screen(lobby,3.7,44,lidW,512,512,(c,w,h)=>{c.clearRect(0,0,w,h);for(let i=0;i<9;i++){const x=w*(.25+rng()*.6),y=h*(.5+rng()*.3),r=h*(.07+rng()*.13),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(176,196,206,.13)");g.addColorStop(1,"rgba(176,196,206,0)");c.fillStyle=g;c.fillRect(0,0,w,h);}},{off:-.05,step:2.1,night:0});
+  // Clear things inside the hall are drawn before the glass in front of them, or they would lie on top of it.
+  const clear=new T.Group();clear.name="hkcec_clear";clear.renderOrder=-1;body.add(clear);
   const G=[8.4,16.6,24.1,31.6],deep=[...ledge,...rev(behind)],slot=glow("#a8906a",.12,4.5),plaster=lit("#a3998a",.03,.10),edge=lit("#c6c0b3",.17,1.7),wood=lit("#5d4838",.04,.12),pier=lit("#67645f",.02,.16,"#a09a90"),single=lit("#9b958a",.03,.3,"#a89c88");
   wall(wood,wallIn,.12,7.4);strip(cove,wallIn,6.7,.18,.02,.24);
   flat(marble,[...lobby,...rev(wallIn).slice(0,-1)],.14);
@@ -119,7 +120,7 @@
         {vec2 q=vP.xz-vec2(80.,-18.5);float b=dot(q,D.xz),d=b*b-A*(dot(q,q)-1.96);if(d>0.){float t=(-b-sqrt(d))/A,y=vP.y+D.y*t,m=sqrt(d/A)/1.4;if(t>0.&&t<best&&y>5.2&&y<26.2)c=mix(mix(vec3(.50,.60,.54),vec3(.42,.34,.2),uN),vec3(1.,.66,.26),smoothstep(.985,1.,m));}}
         vec2 g=vP.xz*.8;float o=no(g)*.5+no(g*2.1)*.3+no(g*4.7)*.2,v=pow(1.-abs(sin(dot(g,vec2(2.3,1.1))+o*13.)),9.)*.3*no(g*1.3)+smoothstep(.45,.85,o)*.4;v*=.5*(1.-smoothstep(9.,30.,distance(vP,vC)));
         float F=.05+.75*pow(1.-dn,3.6),a=F+v*(1.-F);diffuseColor=vec4((F*c+(1.-F)*v*mix(vec3(.30,.21,.18),vec3(.10,.065,.045),uN))/a,a);}`);};
-    flat(k,[...lobby,...rev(wallIn).slice(0,-1)],.215);}
+    flat(k,[...lobby,...rev(wallIn).slice(0,-1)],.215,{g:clear});}
   G.forEach((y,i)=>{const top=i<3?G[i+1]-1:lidH;wall(plaster,wallIn.slice(1),y,top);strip(edge,ledge,y-1.5,1.62,-.3,.06);strip(slot,ledge,y-1.66,.15,-.3,-.06);strip(collar,ledge,y-1.52,.05,-.02,.1);flat(marble,deep,y+.02);flat(ceiling,deep,y-.95,{down:true});
     wall(glassRail,out(ledge,-.1),y+.12,y+1.1);strip(rail,ledge,y+1.1,.07,-.14,-.06);spots(deep,y-1,3.4,.16);if(i<3)strip(cove,wallIn.slice(1),G[i+1]-1.8,.22,.05,.3);});
   wall(plaster,wallIn.slice(0,2),7.4,lidH);
@@ -142,8 +143,8 @@
   // The hanging lamp: a tall drum of pale clear glass in a net of thin dark bars, with one warm line of light down the middle.
   {const k=mat("#cfe2d8",.2,.05,{transparent:true,opacity:.7,side:T.DoubleSide,depthWrite:false,emissive:"#c4d8cc",emissiveIntensity:.22}),X=80,Z=-18.5,y0=5.2,hh=21,R=1.4,N=16,M=17;K.nights.push(n=>{k.emissive.set(n?"#e0a860":"#c4d8cc");k.emissiveIntensity=n?.55:.22;});
     const P=(a,j)=>{const t=a/N*2*pi,y=Math.min(M,Math.max(0,j));return[X+Math.cos(t)*R,y0+hh*y/M,Z+Math.sin(t)*R];},net=mat("#4a5552",.4,.3);
-    for(let j=-1;j<M;j++)for(let i=0;i<N;i++){const a=i+(j&1)/2,b=P(a,j),r=P(a-.5,j+1),t=P(a,j+2),l=P(a+.5,j+1);K.quad(k,b,r,t,l);if(j>=0){beam(body,net,b,r,.012);beam(body,net,b,l,.012);beam(body,net,r,l,.012);}}
-    for(const[q,o,w]of[["#ffd078",1,.08],["#ffa838",.4,.24]])tube(body,new T.MeshBasicMaterial({color:q,transparent:o<1,opacity:o,depthWrite:o===1}),X,y0+hh/2,Z,w,hh-1.4);
+    for(let j=-1;j<M;j++)for(let i=0;i<N;i++){const a=i+(j&1)/2,b=P(a,j),r=P(a-.5,j+1),t=P(a,j+2),l=P(a+.5,j+1);K.quad(k,b,r,t,l,undefined,clear);if(j>=0){beam(body,net,b,r,.012);beam(body,net,b,l,.012);beam(body,net,r,l,.012);}}
+    for(const[q,o,w]of[["#ffd078",1,.08],["#ffa838",.4,.24]])tube(clear,new T.MeshBasicMaterial({color:q,transparent:o<1,opacity:o,depthWrite:o===1}),X,y0+hh/2,Z,w,hh-1.4);
     for(const y of[y0,y0+hh])tube(body,collar,X,y,Z,R+.03,.06);beam(body,net,[X,y0+hh,Z],[X,lidW(X,Z),Z],.05);}
   moving(72.5,.14,-49.2,8.28,Math.PI/2);
   // Under the roof a pale space frame, open to view.

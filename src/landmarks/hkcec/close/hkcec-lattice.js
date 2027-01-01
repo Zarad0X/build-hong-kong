@@ -26,7 +26,7 @@
   for(const[x,z,y]of[[94.6,-29,27.9],[89.6,-43,28.6],[84.3,-57,29.6]]){tube(body,node,x,.25,z,.42,.5);tube(body,node,x,y-.3,z,.36,.3);for(const[a,b]of[[1.3,.6],[-1.3,-.6],[.6,-1.3],[-.6,1.3]])beam(body,white,[x,y-1.3,z],[x+a,y+.1,z+b],.1);}
 
   // East: a full, rounded body, pale and closed all round, its underside ribbed close together (March 2021).
-  {const sheet=K.clad.tile(mat("#d2d3d0",.65,.05,{emissive:"#85878a",emissiveIntensity:.35}),{color:"#d2d3d0",grout:"#8c8e8d",size:[9000,420],joint:70,vary:.02,uv:true}),nose=m.rimTube??=mat("#d3d5d3",.45,.12),n=9,belly=t=>.5+.85*Math.sin(Math.min(1,t/.96)*pi)**.8,crown=t=>.28*Math.sin(t*pi);let u=0;
+  {const sheet=K.clad.tile(mat("#bdb8b0",.65,.05,{emissive:"#6a665f",emissiveIntensity:.35}),{color:"#bdb8b0",grout:"#7d7973",size:[9000,420],joint:70,vary:.02,uv:true}),nose=m.rimTube??=mat("#d3d5d3",.45,.12),n=9,belly=t=>.5+.85*Math.sin(Math.min(1,t/.96)*pi)**.8,crown=t=>.28*Math.sin(t*pi);let u=0;
     const P=(r,t,dy)=>{const q=mix(r[0],r[1],t);return[q[0],q[1]+dy,q[2]];};
     C.east.forEach((r,i)=>{if(!i)return;const q=C.east[i-1],l=Math.hypot(...r[1].map((v,j)=>v-q[1][j])),w=Math.hypot(...r[1].map((v,j)=>v-r[0][j]));
       for(let j=0;j<n;j++){const a=j/n,b=(j+1)/n,uv=[[a*w,u],[a*w,u+l],[b*w,u+l],[b*w,u]];K.quad(sheet,P(q,a,-belly(a)),P(r,a,-belly(a)),P(r,b,-belly(b)),P(q,b,-belly(b)),uv);K.quad(nose,P(q,a,crown(a)+.02),P(q,b,crown(b)+.02),P(r,b,crown(b)+.02),P(r,a,crown(a)+.02));}

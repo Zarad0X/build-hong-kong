@@ -1,7 +1,64 @@
-# 香港會議展覽中心新翼 · 2026-12-13
+# hkcec · 工作筆記
 
-沿用 13ac206 的 WGS84 (114.1730014, 22.2833682)，heading 172°，局部 +Z 朝海，高約 49 米。按[來源索引](../../src/landmarks/hkcec/sources.md)的 SOM 實景、1998 年評介第 94 頁及中庭擴建照片，保留新翼、擴建段和海濱廣場的範圍。
+流程見 [AGENTS.md](../../AGENTS.md)。未核實的寫「未核實」，不要填造數字。
 
-- [地圖](https://zarad0x.github.io/build-hong-kong/?map=hkcec)查飛翼重疊和天台。四片屋面以原有站點為基準，[Blender](../tools/roof-loft.py)建立 33 × 33 控制網，沿高度方向平滑內點、修飾脊線和簷口，輸出 −168 至 +327 毫米的造型差值。這是模型調整量。遠景仍用原站點，精細三維網格、立縫、包邊、天窗和排水槽共享校正後的曲面。
-- skylights 看到的深色三角原是展廳盒體穿出屋面，已縮小遮擋體並補沿海接合面。eaves、foyer 核弧形玻璃拉桿及露台，drive 核博覽道入口，garden 核環形種植和桁架。依[會展廣場實景](https://www.hkcec.com/en/node/16)重造花瓣翻邊、花蕊和基座，旗杆保持空杆。場地、入口標字、屋面分格、花座與燈光均有照片估計部分。
-- [驗收、對照與重建](https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/README.md)按中銀基準檢查 10 個視角。若修改控制點，須先重建曲面並檢視最窄的交界。回退可使用不帶修正量的原型函式。
+## 範圍
+
+香港會議展覽中心新翼（1997 年），灣仔博覽道 1 號。重現 2021 至 2026 年的樣子。包括主樓、三層飛翼屋頂、平台、基座、車道入口、兩道雨棚和吊索玻璃簷，以及金紫荊廣場的雕塑、基座和旗桿。不包括：與舊翼之間的中庭連接段（地標 convention-plaza）、博覽道、海濱長廊、樹、欄杆、旅遊巴士停車場（灣仔北街區）。
+
+2027-01-01 整座重建。舊版屋頂低 19 米、外牆多數差 3 米以上，已不採用；只留下座標、朝向和雕塑花瓣的做法。舊版的[驗收與對照](https://github.com/Zarad0X/build-hong-kong/blob/baf7103cc0f110a4b6464b2baf06f8d2374827a9/studio/tools/trio/README.md)。
+
+模型座標：+Z 朝海（方位 352°），+X 是西面（金鐘一邊），−X 是東面（灣仔碼頭一邊）。y 0 是主水平基準上 3.9 米的街面。博覽道在 z 20 至 40 之間從樓底穿過，會議道在 z −78 以南。
+
+## 證據
+
+| 資料 | 連結 | 它能確立甚麼 | 可靠程度、年代 |
+|---|---|---|---|
+| 官方三維模型 | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 三層屋面的曲面、平面、各層高度、平台、雨棚、背面 | 尺寸可靠；貼圖沒有日期，近地面拉花 |
+| 正射影像 | Esri World Imagery Wayback 43291 | 屋面米白與灰的分界、天窗、雕塑和旗桿的位置 | 高處有傾斜，只用來讀地面和分色 |
+| 海上正面 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg) | 大拱、兩邊的開口、玻璃、白色露台 | 清楚，陰天 |
+| 海上西北 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)、[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%282%29.jpg) | 三層屋頂的關係、屋面分色、百葉、吊索簷 | 清楚；前者最新 |
+| 海上東北 | [2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_North_Side.jpg) | 東面石牆、露台、標誌位置 | 清楚，逆光 |
+| 海上西面 | [2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg) | 藍玻璃、百葉、西雨棚、露台端 | 清楚 |
+| 東面 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_March_2021_SS2_01.jpg) | 白色橫帶、屋頂下的開放層、東雨棚 | 清楚；2016 年連接段在維修，不採用那部分 |
+| 廣場 | [2021-02-11](https://commons.wikimedia.org/wiki/File:Golden_Bauhinia_Square_20210211_image.jpg)、[2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg)、[2017-11-22](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_503.jpg) | 雕塑、基座、兩支旗桿、大拱底面 | 清楚 |
+| 西面入口 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg)、[2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_09.jpg) | 尖角玻璃大堂、吊索簷、入口雨棚、室內樓板 | 黃昏 |
+| 室內 | [2022-06-23](https://commons.wikimedia.org/wiki/File:HKCEC_Wan_Chai_North_June_2022_Px3_01.jpg)、[2022-06-23](https://commons.wikimedia.org/wiki/File:HKCEC_Wan_Chai_North_curtain_wall_view_Wan_Chai_June_2022_Px3_06.jpg)、[2025-09-15](https://commons.wikimedia.org/wiki/File:HKCEC_WCN_Wan_Chai_North_lobby_interior_window_wall_view_sky_September_2025_N13P.jpg)、[2023-10-05](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_glass_curtain_window_view_outdoor_coach_bus_carpark_n_Waterfront_Promenade_n_Victoria_Harbour_October_2023_R12S_02.jpg) | 圓柱、斜撐、孖柱、玻璃拉索 | 清楚 |
+| 俯瞰 | [2016-08-21](https://commons.wikimedia.org/wiki/File:HKEC_HongKong_Aug2016.jpg) | 屋面分色、天窗 | 清楚 |
+| 夜景 | [2026](https://commons.wikimedia.org/wiki/File:Hong_Kong,_Part_1_-_HongKong8673.jpg) | 屋頂泛光 | 清楚 |
+
+還缺甚麼：2023 年之後的東面和底層通道；後面屋頂下與連接段交界的近照；大堂平面。
+
+## 特徵表
+
+| 特徵 | 必須做到 | 出處 | 依據 | 做法 | 結果 |
+|---|---|---|---|---|---|
+| ★ 三層飛翼屋頂 | 前拱闊 78 米、頂 67.2 米，尖端伸到 z 144.6；主屋面頂 64.1 米，闊 146 米，兩邊在 z −38 和 −29 有折角；左右翼由 56.7 米降到 37.1 米，再升到 50.6 米，翼尖降到 32 米伸入前拱之下 | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces`；[2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)、[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg) | 量度 | 每 0.5 至 1 米量高度，擬合成四塊三次曲面和一條拱形截面，只存控制數字 | 待核 |
+| ★ 屋面分色 | 米白直縫金屬板，外圍、屋脊一條闊 10 米的帶和拱尖是灰色平板；拱上四條深色橫溝；主屋面每邊六個斜天窗，拱脊六對窄天窗 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)、[2016-08-21](https://commons.wikimedia.org/wiki/File:HKEC_HongKong_Aug2016.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 照片 | 曲面按平面上的分界線切開，不用貼圖 | 待核 |
+| ★ 拱邊開口 | 前拱邊每側一串長條洞，由 50 米高起，越近頂越窄，可以看見天空；洞之間有短橫檔 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_North_Side.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 網格真的開洞，上下兩層穿透 | 待核 |
+| ★ 層間深色帶 | 主屋面與左右翼之間的高窗，4 至 10 米高，深藍黑，四條淺色橫線，跟着屋頂彎 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)、[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%282%29.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 牆頂和牆腳都貼住曲面 | 待核 |
+| ★ 大拱玻璃牆 | 平面是向海凸出的弧，由 11.3 米直上拱底，中間一格闊 11 米、兩旁各一支粗圓柱，左右再各四支；每 1.9 米一條橫線，每 7.5 米一條半透明樓板帶；26 米高中間一段水綠色玻璃 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 透明玻璃，後面有樓板、圓柱和石牆 | 待核 |
+| ★ 白色露台 | 正面兩層長弧形露台（16.0–18.9、23.5–26.2 米），下層連續，上層中間斷開 18 米；東西兩側各四層短露台（8.5、16.0、23.5、31.0 米起，高約 2.8 米） | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_North_Side.jpg)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 白色欄板，實心底，玻璃欄 | 待核 |
+| ★ 藍色條紋玻璃 | 正面兩側內凹的牆：深藍和淺色橫帶相間，1.875 米一組；西面 34 米以上是深藍玻璃加白色細橫線 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg) | 照片 | 逐條橫帶 | 待核 |
+| ★ 東面白帶 | z −65 至 54，10 至 27.6 米，白色橫帶夾深色窄窗，1.875 米一組；兩端是石牆，近海一端圓角，頂升到 37 米 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 逐條橫帶 | 待核 |
+| ★ 東面開放層 | 27.6 米以上到屋簷全是深色的空間，有幾支幼圓柱，裏面是深色玻璃和機房 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_March_2021_SS2_01.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 真的退入 16 至 20 米 | 待核 |
+| ★ 西面百葉盒 | z 10 至 80，頂 33.8 米；白色橫百葉疊在玻璃外，近海一端只有細線；下面凸出一個藍玻璃箱，9 至 18.8 米 | [2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg)、[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%282%29.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 逐條百葉 | 待核 |
+| ★ 西面尖角大堂和吊索簷 | 平面在 x 88、z −16 成一個尖角，玻璃由地面直上屋頂；簷篷由 43.5 米斜下到 26 米再升回 32.5 米，伸到 x 100.5，三支直柱 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg)、[2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_09.jpg)、[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%282%29.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 透明玻璃，樓板退入，簷篷是折板 | 待核 |
+| ★ 兩道彎雨棚 | 西面 z 69 至 −3，高 25 至 28 米；東面 z −62 至 −6，高 12 至 15.5 米；都用上下兩組斜拉桿撐着 | [2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_March_2021_SS2_01.jpg)、[2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 曲面板加拉桿 | 待核 |
+| ★ 金紫荊雕塑 | 金色六瓣連蓮座約 4 米高，頂約 7 米；紅褐花崗石圓柱座徑 1.8 米、雉堞形一圈、斜面台，底下方台約 7 米，中心 x −91、z 90.5 | [2021-02-11](https://commons.wikimedia.org/wiki/File:Golden_Bauhinia_Square_20210211_image.jpg)、[2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg)；位置看正射影像 | 照片 | 花瓣沿用舊版曲面，基座重做 | 待核 |
+| 旗桿 | 兩支白桿，一高一矮，立在三級圓形石台上，中心 x −92、z 106 | [2021-02-11](https://commons.wikimedia.org/wiki/File:Golden_Bauhinia_Square_20210211_image.jpg)；位置看正射影像 | 照片 | 圓柱 | 待核 |
+| 位置與朝向 | 座標 114.1730014, 22.2833682，朝向 172° | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 沿用登記 | 待核 |
+| 總高、層數、層高 | 最高 67.2 米；露台層距 7.5 米；基座頂 11.3 米 | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 所有高度由 3.9 mPD 起計 | 待核 |
+| 主要牆面：材料、顏色、舊痕 | 淺灰花崗石 1.2 × 0.6 米，5.5 至 7.3 米一條較白，下面有深色橫線 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)、[2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg)、[2021-02-11](https://commons.wikimedia.org/wiki/File:Golden_Bauhinia_Square_20210211_image.jpg) | 照片 | cladding 石板 | 待核 |
+| 玻璃與金屬 | 屋底深灰 #43494b，屋邊有一條亮邊，厚約 1 米；米白 #e0ddd9，灰板 #adacb1 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)、[2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)，讀色 | 照片 | cladding | 待核 |
+| 入口與地面層 | 正面弧形柱廊，11 個開口；兩側石牆；東面 z −57 至 −1 是車道入口深色玻璃；西面尖角下有雨棚和玻璃門；樓底有兩條車路穿過，淨空約 7.5 米 | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces`；[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_09.jpg) | 量度 | 底層分成兩座，中間真的通 | 待核 |
+| 背面 | 屋頂伸過連接段上面 10 至 25 米；外牆到與 convention-plaza 共用的折線為止 | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 同一條折線 | 待核 |
+| 周邊 | 地面、路、樹、長廊由街區做；這裏只放雕塑台和旗桿台 | [2021-02-11](https://commons.wikimedia.org/wiki/File:Golden_Bauhinia_Square_20210211_image.jpg) | 照片 | 不畫地面 | 待核 |
+
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+## 現況
+
+- 草模階段。細節未做：屋面縫、檐底縫、玻璃駁爪和拉索、室內陳設、燈、標誌和字、夜景。

@@ -6,6 +6,7 @@
 // outline of that area inside `blocks`, corner by corner. Areas may overlap: a place belongs to the first area of this
 // list that reaches it, and a later one fills only what is left around it. `paving` is what the pavements are laid with (brick, or
 // concrete slabs when it is left out) and `kerb` how wide the kerbstones are;
+// `asphalt` and `brick` do the same for its roads and its red pavements (surface.js);
 // `leaves` darkens or shifts the leaves of its street trees, [red, green, blue], after a photograph.
 window.HK_STREETS=[
   {id:"central-west",coordinates:[114.1575,22.2864],box:[-540,-420,640,500],blocks:[-463,-300,640,434],props:["grove"],

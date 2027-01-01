@@ -1,4 +1,4 @@
-// Golden Bauhinia Square: 永遠盛開的紫荊花, gilt bronze on red granite, 1997, and the two flagpoles. The paving is the area's.
+// Golden Bauhinia Square: 永遠盛開的紫荊花, gilt bronze on red granite and two flagpoles. The paving is the area's.
 (window.HKCEC_WING=window.HKCEC_WING||{}).square=K=>{
   const{T,m,far,square:g,quad,tube,box,pi}=K,X=-91.3,Z=90.5,turn=.14;
   const at=(x,y,z)=>{const c=Math.cos(turn),s=Math.sin(turn);return[X+x*c+z*s,y,Z-x*s+z*c];};
@@ -14,8 +14,8 @@
   tube(g,m.red,41.7,10.5,131.4,.9,21);tube(g,m.red,41.7,21.9,131.4,1.35,1.8);
   // The lotus foot, the stem and five petals, plain: the sizes of close/hkcec-petal.js.
   const ring=(pts,n)=>{for(let j=1;j<pts.length;j++)for(let i=0;i<n;i++){const a=i/n*2*pi,b=(i+1)/n*2*pi,p=(q,t)=>[X+Math.sin(t)*q[0],q[1],Z+Math.cos(t)*q[0]];quad(m.gold,p(pts[j-1],a),p(pts[j-1],b),p(pts[j],b),p(pts[j],a),undefined,g);}};
-  ring([[.74,3.05],[.74,3.17],[.67,3.3],[.64,3.4],[.5,3.53],[.38,3.66],[.4,3.9],[.64,4.24],[.3,4.35]],far?14:28);
-  const nu=far?6:14,nt=far?10:24;
+  ring([[.74,3.05],[.74,3.17],[.67,3.3],[.64,3.4],[.5,3.53],[.38,3.66],[.4,3.9],[.64,4.24],[.3,4.35]],14);
+  const nu=6,nt=10;
   const mix=(C,t)=>K.line(C,t,0,1);
   for(let k=0;k<5;k++){const a0=.31+k*pi*.4,top=6.82,foot=4.29;
     // Along a petal: how far out it stands, half its width.

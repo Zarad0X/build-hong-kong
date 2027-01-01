@@ -8,7 +8,7 @@
   const sample=(n,z0,z1,inX,inY,outX,outY)=>Array.from({length:n+1},(_,i)=>{const z=z0+(z1-z0)*i/n;return[[line(inX,z,0,1),line(inY,z,0,1),z],[line(outX,z,0,1),line(outY,z,0,1),z]];});
 
   // East, over the entrance drive: low and flat to the north, swept up to the south end.
-  // Close by the slats, ribs and rods are built one by one in close/hkcec-lattice.js from the same lines.
+  // Slats, ribs and rods: close/hkcec-lattice.js, from the same lines.
   const C=K.canopy={};
   C.east=sample(far?8:20,-62,-6,[[-62,-92.6],[-48,-91],[-32,-93],[-20,-94],[-6,-94.5]],[[-62,12.6],[-52,12.9],[-40,12.6],[-24,12.3],[-6,12.3]],[[-62,-96.8],[-56,-99],[-48,-100],[-40,-101],[-28,-101.6],[-16,-100.4],[-6,-98.2]],[[-62,13.9],[-56,15.3],[-48,15.8],[-40,15.4],[-28,13.7],[-16,12.8],[-6,12.3]]);slab(m.hood,C.east,.5,m.hoodUnder);
   for(const z of[-53,-40,-27,-13]){const x=line([[-62,-99],[-40,-101],[-16,-100.4],[-6,-98.2]],z,0,1)+1.6,y=line([[-62,14],[-48,15.3],[-40,14.9],[-28,13.4],[-6,12.3]],z,0,1),w=line([[-77.7,-85.1],[-50.4,-90.4],[-17.3,-94],[.7,-94.8]],z,0,1);

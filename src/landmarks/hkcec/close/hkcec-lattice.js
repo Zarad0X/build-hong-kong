@@ -37,8 +37,8 @@
   // ---- roof edges: the gutters between the layers with a cross rib every four metres, and the line along the ridge.
   const g=shell,steel=mat("#9fa3a5",.5,.3),metal=mat("#7f8286",.55,.15);
   const gutter=(pts,f,side,w0=3.4)=>{const q=walk(pts,4);for(let i=0;i<q.length;i++){const[x,z]=q[i],k=[x+side*w0,z],y=f(x,z),y1=f(k[0],k[1]);beam(g,metal,[x,y+.06,z],[k[0],y1+.06,k[1]],.34);if(!i)continue;const[a,c]=q[i-1];beam(g,metal,[a,f(a,c)+.12,c],[x,y+.12,z],.26);beam(g,metal,[a+side*w0,f(a+side*w0,c)+.1,c],[k[0],y1+.1,k[1]],.2);}};
-  gutter([[-40.7,-94],[-45.8,-77.4],[-49.1,-54.7],[-50,-36],[-50,-12],[-48.7,8],[-46,28],[-42.7,42.7],[-40,57.4]],top.mainEast,-1);
-  gutter([[52.3,-90.8],[55.1,-74.8],[56.3,-54.7],[56,-36],[54.7,-13.4],[50.7,5.3],[45.4,28],[38,47.4],[35.5,58]],top.mainWest,1);
+  gutter(K.gutters[0],top.mainEast,-1);
+  gutter(K.gutters[1],top.mainWest,1);
   {const P=z=>{const x=.75-.06*z;return[x,top.bow(x,z),z];};let a=P(-10);for(let z=-7;z<=141;z+=3){const b=P(z);beam(g,steel,[a[0],a[1]+1,a[2]],[b[0],b[1]+1,b[2]],.05);beam(g,steel,[a[0],a[1]+.55,a[2]],[b[0],b[1]+.55,b[2]],.035);beam(g,steel,b,[b[0],b[1]+1,b[2]],.06);a=b;}}
   // Pale frames round the openings of the arch.
   for(const side of["east","west"])for(const s of K.W.shells.slots[side])for(const e of[1,2])for(let i=1;i<s.length;i++){const a=s[i-1],b=s[i],p=[a[e],top.bow(a[e],a[0])+.03,a[0]],q=[b[e],top.bow(b[e],b[0])+.03,b[0]];beam(g,m.rimTube,p,q,.16);beam(g,dark,down(p,.5),down(q,.5),.1);}

@@ -1,10 +1,7 @@
 // 香港會議展覽中心新翼 · the harbour wing of the Hong Kong Convention and Exhibition Centre, 1997.
-//
 // Metres. +Z to the harbour (bearing 352°), +X to the west, −X to the east and Golden Bauhinia Square, y = 0 is the
 // street (3.9 mPD). Plans and heights: official 3D model. Colours, glass, bands: photographs of 2016 to 2026.
-//
-// hkcec.js (frame, materials, views), hkcec-shells.js (the roof in numbers), hkcec-roof.js, hkcec-walls.js,
-// hkcec-canopies.js, hkcec-square.js (the sculpture and the flagpoles). The link to the old wing is `convention-plaza`.
+// The link to the old wing is `convention-plaza`.
 window.HKCEC_WING=window.HKCEC_WING||{};
 window.buildHKCECWaterfrontWing=detail=>{
   const P=window.makeLandmarkParts("hkcec",detail),{T,hk,root,far,mat,box,beam,tube,body}=P,W=window.HKCEC_WING;
@@ -13,24 +10,26 @@ window.buildHKCECWaterfrontWing=detail=>{
   const clad=window.HK_PROPS.cladding({hk,across:400,roofs:0,seed:"hkcec"});
   const pane=(color,sky,town,o={},extra={})=>clad.glass(mat(color,.2,.1,extra),{sky,town,uv:true,pane:[1.5,1.875],joint:45,line:"#8fa3a8",mirror:.5,tilt:.3,bow:.4,...o});
   const stone=(color,size=[1750,886])=>clad.tile(mat(color,.85,0),{color,grout:"#55554f",size,joint:16,vary:.025,gloss:.05,uv:true});
-  const see=opacity=>far?{}:{transparent:true,opacity,side:T.DoubleSide,depthWrite:false};
   const m={
+    green:pane("#27444c","#4f7078","#182e36",{pane:[1.5,1.25],line:"#435c62"}),
+    shop:pane("#26788e","#4a9fb2","#15505f",{pane:[1.5,2.9],line:"#9fb9bd",mirror:.4}),
+    west:pane("#1b3f58","#44708a","#0c202c",{pane:[2.8,1.875],line:"#a9bcc2",joint:70,mirror:.5}),
+    blue:pane("#1a5f80","#31718f","#0c3549",{line:"#22607a",mirror:.42}),
+    lobby:pane("#263f49","#587480","#16262e",{pane:[4.2,1.875],line:"#a3b3b7",joint:40,mirror:.3},{transparent:true,opacity:.66,side:T.DoubleSide,depthWrite:false}),
+    hall:pane("#6f8a94","#7599a2","#26424a",{pane:[4.65,1.875],line:"#b3c9cc",joint:40,mirror:.34},{transparent:true,opacity:.49,side:T.DoubleSide,depthWrite:false}),
     cream:clad.tile(mat("#cbc5b9",.55,.05),{color:"#cbc5b9",grout:"#68635a",size:[40000,420],joint:60,vary:.09,gloss:.08,uv:true}),grey:clad.tile(mat("#84838a",.5,.1),{color:"#84838a",grout:"#605f64",size:[1250,2400],joint:38,vary:.05,gloss:.1,uv:true}),gutter:clad.tile(mat("#77787a",.6,.1),{color:"#77787a",grout:"#4b4e51",size:[1200,420],joint:90,uv:true}),seam:mat("#6f6e6c",.7,.05),rim:clad.tile(mat("#aeb1b2",.45,.15),{color:"#aeb1b2",grout:"#6a6d6f",size:[2500,4000],joint:22,at:[0,2],vary:.04,gloss:.12,uv:true}),soffit:clad.tile(mat("#4d565c",.6,.1,{emissive:"#2c353b",emissiveIntensity:.5}),{color:"#4d565c",grout:"#384046",size:[1250,6000],joint:40,vary:.06,gloss:.14,uv:true}),
-    eave:clad.tile(mat("#8b877e",.65,.05,{emissive:"#4f4c46",emissiveIntensity:.3}),{color:"#8b877e",grout:"#5c5952",size:[1400,2400],joint:35,vary:.05,gloss:.08,uv:true}),hoodUnder:mat("#b3aea2",.7,.05,{emissive:"#6a675f",emissiveIntensity:.4}),hood:mat("#aaa69c",.5,.1,{emissive:"#55534d",emissiveIntensity:.3}),shade:mat("#414443",.9,0,{emissive:"#2c2f2f",emissiveIntensity:.5}),
+    eave:clad.tile(mat("#8b877e",.65,.05,{emissive:"#4f4c46",emissiveIntensity:.3}),{color:"#8b877e",grout:"#5c5952",size:[1400,2400],joint:35,vary:.05,gloss:.08,uv:true}),
     skylight:pane("#25323a","#566872","#1b252b",{pane:[1.2,1.6],line:"#565f64",joint:90,mirror:.4}),skyframe:mat("#c9c9c6",.6,.1),
-    hall:pane(far?"#6f8a94":"#335962","#7599a2","#26424a",{pane:[4.65,1.875],line:"#b3c9cc",joint:far?40:26,mirror:far?.34:.2},{transparent:true,opacity:.49,side:T.DoubleSide,depthWrite:false}),
-    lobby:pane("#263f49","#587480","#16262e",{pane:[4.2,1.875],line:"#a3b3b7",joint:far?40:22,mirror:far?.3:.14},{transparent:true,opacity:far?.66:.5,side:T.DoubleSide,depthWrite:false}),
-    blue:pane(far?"#1a5f80":"#164b5f","#31718f","#0c3549",{line:"#22607a",mirror:.42},see(.66)),shop:pane("#26788e","#4a9fb2","#15505f",{pane:[1.5,2.9],line:"#9fb9bd",mirror:.4},see(.72)),pale:mat("#6899ab",.35,.05),teal:pane("#7fb9bf","#9bd0d4","#4f9098",{pane:[1.5,3],line:"#a9cdd0"}),
+    pale:mat("#6899ab",.35,.05),teal:pane("#7fb9bf","#9bd0d4","#4f9098",{pane:[1.5,3],line:"#a9cdd0"}),
     night:pane("#25323f","#42566a","#1a242f",{pane:[1.8,1.875],line:"#7f8c95"}),dark:pane("#2c3a42","#5d717c","#1d272d",{pane:[1.5,3],line:"#56626a"}),
-    west:pane(far?"#1b3f58":"#12303f",far?"#44708a":"#2f5a70","#0c202c",{pane:[2.8,1.875],line:"#a9bcc2",joint:far?70:25,mirror:far?.5:.34},see(.62)),green:pane("#27444c","#4f7078","#182e36",{pane:[1.5,1.25],line:"#435c62"},see(.6)),
-    band:clad.tile(mat("#d2d2cc",.6,.02),{color:"#d2d2cc",grout:"#6f716e",size:[1900,2900],joint:30,vary:.12,gloss:.07,uv:true}),front:pane(far?"#2c3a42":"#2b3f48","#5d717c","#1d272d",{pane:[1.5,2.7],line:"#8d9a9e",joint:30,mirror:far?.5:.3},see(.5)),stone:stone("#a4a39f"),foot:stone("#a1a09c"),course:stone("#747577"),paleStone:stone("#cac8c1",[1750,1000]),darkStone:mat("#5c5b57",.8,.02),louvre:mat("#cfd2d1",.55,.05),gap:mat("#4a4a46",.9,0),
-    under:clad.tile(mat("#8f8e89",.9,0,{emissive:"#4c4b48",emissiveIntensity:.4}),{color:"#8f8e89",grout:"#5d5c58",size:[1800,1800],joint:22,vary:.06,gloss:.02,uv:true}),clip:mat("#b9c8cb",.5,.15),deck:mat("#9b978e",.95,0),roof:mat("#8d8c86",.95,0),plant:clad.tile(mat("#a2a29d",.7,.05),{color:"#a2a29d",grout:"#77776f",size:[1200,2600],joint:20,vary:.06,gloss:.05,uv:true}),
-    inside:mat("#454a4c",.9,0,{emissive:"#3d382d",emissiveIntensity:.25}),floor:mat("#7b776e",.9,0,{emissive:"#5b5242",emissiveIntensity:.2}),post:mat("#8b908f",.7,.05),column:mat("#c9ced0",.6,.03),clear:pane("#b9cdd0","#c5d6db","#7f9598",{line:"#c5cfcf",mirror:.35},{transparent:true,opacity:.3,side:T.DoubleSide,depthWrite:false}),
+    band:clad.tile(mat("#d2d2cc",.6,.02),{color:"#d2d2cc",grout:"#6f716e",size:[1900,2900],joint:30,vary:.12,gloss:.07,uv:true}),stone:stone("#a4a39f"),paleStone:stone("#cac8c1",[1750,1000]),louvre:mat("#cfd2d1",.55,.05),gap:mat("#4a4a46",.9,0),
+    under:clad.tile(mat("#8f8e89",.9,0,{emissive:"#4c4b48",emissiveIntensity:.4}),{color:"#8f8e89",grout:"#5d5c58",size:[1800,1800],joint:22,vary:.06,gloss:.02,uv:true}),clip:mat("#b9c8cb",.5,.15),deck:mat("#9b978e",.95,0),
+    inside:mat("#454a4c",.9,0,{emissive:"#3d382d",emissiveIntensity:.25}),floor:mat("#7b776e",.9,0,{emissive:"#5b5242",emissiveIntensity:.2}),column:mat("#c9ced0",.6,.03),clear:pane("#b9cdd0","#c5d6db","#7f9598",{line:"#c5cfcf",mirror:.35},{transparent:true,opacity:.3,side:T.DoubleSide,depthWrite:false}),
     steel:mat("#d4d8d9",.45,.2),slat:mat("#9aa2a5",.5,.2,{emissive:"#555b5d",emissiveIntensity:.35}),
     red:clad.tile(mat("#56302a",.28,.02),{color:"#56302a",grout:"#3c201a",size:[1400,1720],joint:5,vary:.03,gloss:.04,uv:true}),gold:mat("#f6bd58",.22,.6,{emissive:"#7a4a0c",emissiveIntensity:.35}),white:mat("#e4e4e0",.6,.02),flag:mat("#c8202c",.8,0,{side:T.DoubleSide})
   };
   // On the map a few neighbours share one material, for fewer draw calls.
-  if(far)Object.assign(m,{course:m.stone,foot:m.stone,hoodUnder:m.under,hood:m.rim,shade:m.night,front:m.dark,post:m.column,roof:m.deck,plant:m.grey});
+  Object.assign(m,far?{course:m.stone,foot:m.stone,hoodUnder:m.under,hood:m.rim,shade:m.night,front:m.dark,roof:m.deck,plant:m.grey}:W.close.skins({T,mat,pane,stone,clad}));
   const bags=new Map(),bag=(k,g)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
   const K={...P,W,m,clad,shell,square,far,detail};
   // A quad with its corners anticlockwise; `n` gives each corner its own normal for curved faces.
@@ -59,19 +58,8 @@ window.buildHKCECWaterfrontWing=detail=>{
   K.lights=[];
   W.roof(K);W.walls(K);W.canopies(K);W.square(K);
   // Close by: what stands behind the glass, the open canopies, doors, signs, gutters and the sculpture itself.
-  if(!far){const{kit,edge,finish,...parts}=W.close;kit(K);for(const f of Object.values(parts))f(K);K.finish=()=>finish(K);}
+  if(!far){const{kit,edge,finish,skins,views,...parts}=W.close;kit(K);for(const f of Object.values(parts))f(K);K.finish=()=>finish(K);}
   for(const[g,by]of bags)for(const[k,{p,u,n}]of by){const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setAttribute("uv",new T.Float32BufferAttribute(u,2));q.setAttribute("normal",new T.Float32BufferAttribute(n,3));g.add(new T.Mesh(q,k));}
-  const from=([x,y,z],[a,b,c],fieldOfView,more)=>{const d=[x-a,y-b,z-c],distance=Math.hypot(...d);return{target:[a,b,c],theta:Math.atan2(d[0],d[2]),phi:Math.acos(d[1]/distance),distance,fieldOfView,...more};};
   K.finish?.();
-  return P.done({
-    harbour:from([-30,6,330],[2,32,60],29),
-    roof:from([120,230,260],[0,45,10],40),
-    eaves:from([-64,2.5,138],[-14,44,118],62),
-    promenade:from([-112,2,122],[-62,18,84],58),
-    flower:from([-98,1.7,101],[-91.3,3.6,90.5],52),
-    east:from([-215,28,60],[-70,28,-6],46),
-    west:from([250,22,120],[50,28,10],42),
-    entrance:from([118,1.8,-62],[84,20,-18],66),
-    night:from([-60,6,320],[0,33,70],30,{lightScale:[.2,.2,.3],exposure:1.5})
-  });
+  return P.done(far?{}:W.close.views());
 };

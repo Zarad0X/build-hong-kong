@@ -17,7 +17,7 @@
   const front=[[m.stone,5.5],[m.paleStone,2],[m.stone,.3]];
   const plain=[[m.foot,5.5],[m.paleStone,SOFFIT-5.5]];
   const ground=(pts,rows=stoneRows)=>bands(pts,0,SOFFIT,rows);
-  {const c=[[-93.8,38.9],[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.7,69.7]];ground(c.slice(0,2),front);ground(c.slice(1,5),[[m.stone,1.7],[m.shop,2.2],[m.stone,1.6],[m.paleStone,2],[m.stone,.3]]);ground(c.slice(4),[[m.stone,1.7],[m.shop,2.2],[m.stone,1.6],[m.paleStone,2],[m.stone,.3]]);}
+  {const c=[[-93.8,38.9],[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.7,69.7]];ground(c.slice(0,2),front);for(const q of[c.slice(1,5),c.slice(4)])ground(q,[[m.stone,1.7],[m.shop,2.2],[m.stone,1.6],...front.slice(1)]);}
   ground([[-79.7,69.7],[-72.3,74.2]],front);wall(m.front,[[-72.3,74.2],[-54.8,84.8]],0,SOFFIT);
   ground([[-54.8,84.8],[-48.6,93.8],[-42.8,97.7],[-40.2,102.8],[-37.7,100]],plain);
   const arcade=[[-37.7,100],[-33.5,107.6],[-27.6,115.7],[-22.1,121.7],[-17,126],[-11,129],[-5.6,129.7],[-.5,128.8],[4.2,126.5],[10,122.5],[15.9,117.1],[21.8,110.7],[27.3,103.6]];
@@ -104,14 +104,14 @@ ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
   // ---- west: the corner lobby, clear glass from the ground to the roof, floors set back behind it.
   wall(m.lobby,lobby,0,lidW);
   if(far)bars(m.clip,lobby,7.5,lidW,.1);
-  // One hall the full height of the glass, about 12 m deep: twin columns 3 m inside, galleries beyond (photographs of 2020, 2022, 2025).
+  // One hall, about 12 m deep: twin columns 3 m inside, galleries beyond (photographs of 2020 to 2025).
   const wallIn=[[76.6,10.1],[62,6],[64,-20],[60.5,-48],[60.5,-85]],behind=wallIn.slice(1),ledge=[[68.5,5],[76,-14],[73.3,-34],[70.2,-49],[70.2,-65],[74.6,-65.2],[72.3,-84.8]],lidH=(x,z)=>lidW(Math.max(x,66),z),pairs=[[80.7,-6.3,.35,-.77],[83.2,-28.9,-.13,-.84],[79.6,-43.1,-.26,-.81]];
   Object.assign(K.plan,{wallIn,ledge,behind,lidH,pairs});
   if(far){wall(m.inside,wallIn,0,lidH);for(const y of[8.4,16.6,24.1,31.6]){wall(m.band,ledge,y-1,y+.5);flat(m.floor,[...ledge,...rev(behind)],y);flat(m.inside,[...ledge,...rev(behind)],y-1,{down:true});}
   flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);for(const[x,z,a,b]of pairs)for(const s of[-1,1])tube(body,m.column,x+a*s,lidW(x,z)/2,z+b*s,.45,lidW(x,z));}
 
   // ---- south: `convention-plaza` closes this line from 8.6 m to the heights below; only what stands above is drawn here.
-  // A plain wall 1.5 m behind it keeps the model from looking hollow when it is shown alone.
+  // A plain wall 1.5 m behind keeps it from looking hollow when shown alone.
   const lidS=(x,z)=>x<-20.5?lidE(x,z):x>33.3?lidW(x,z):(x<6.8?under.mainEast:under.mainWest)(x,z);
   for(const[a,b,t]of[[0,5,40.4],[4,6,47.9],[5,9,40.4],[8,10,37.3]]){const q=joint.slice(a,b);wall(m.stone,q,SOFFIT,8.7);wall(m.dark,q,t-.1,lidS);}wall(m.inside,K.out(joint,-1.5),SOFFIT,lidS);
 };

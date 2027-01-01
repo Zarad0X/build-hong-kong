@@ -54,7 +54,7 @@
     // Between two openings both lines run together, so nothing is left out there.
     slotA[side]=[];slotB[side]=[];for(const s of S){const mid=p=>(p[1]+p[2])/2,a=s[0],b=s.at(-1);for(const[L,i]of[[slotA[side],1],[slotB[side],2]])L.push([mid(a),a[0]-.02],...s.map(p=>[p[i],p[0]]),[mid(b),b[0]+.02]);}}
   const ridge=[-4.3,5.6],stepZ=far?3:1.5,zs=new Set([-14.3,tip-.02]);
-  for(let z=-12;z<100;z+=stepZ)zs.add(z);for(let z=100;z<tip-.4;z+=far?2:.8)zs.add(z);
+  for(let z=-12;z<100;z+=stepZ)zs.add(z);for(let z=100;z<tip-.4;z+=far?2:.5)zs.add(z);
   for(const S of Object.values(D.slots))for(const s of S){for(const p of s)zs.add(p[0]);zs.add(s[0][0]-.02);zs.add(s.at(-1)[0]+.02);}
   const seams=[[18.6,19.3],[45.6,46.3],[72.6,73.3],[95.4,96.1]];for(const s of seams)s.forEach(z=>zs.add(z));
   const rowsZ=[...zs].sort((a,b)=>a-b).filter((z,i,a)=>!i||z-a[i-1]>.015);
@@ -76,7 +76,10 @@
     sheet([rows[j-1],rows[j]],cols.map((k,i)=>k==="slot"?(o(i<cols.length/2?-1:1)?null:m.grey):dark&&k===m.cream?m.seam:k),false,rows[j].z>103?i=>Math.min(i,cols.length-i)<=n1+1?LIP:thick:undefined);}
   // The sides of the openings.
   for(const side of[-1,1])for(const s of D.slots[side<0?"east":"west"]){const ring=[...s.map(p=>[p[1],p[0]]),...[...s].reverse().map(p=>[p[2],p[0]])];
-    ring.forEach((a,i)=>{const b=ring[(i+1)%ring.length],p=[a[0],bow(...a),a[1]],q=[b[0],bow(...b),b[1]];if(side<0)K.quad(m.soffit,low(p,LIP),low(q,LIP),q,p,undefined,g);else K.quad(m.soffit,low(q,LIP),low(p,LIP),p,q,undefined,g);});}
+    ring.forEach((a,i)=>{const b=ring[(i+1)%ring.length],p=[a[0],bow(...a),a[1]],q=[b[0],bow(...b),b[1]];if(side<0)K.quad(m.soffit,low(p,1.25),low(q,1.25),q,p,undefined,g);else K.quad(m.soffit,low(q,1.25),low(p,1.25),p,q,undefined,g);});}
+  // Four slanting struts divide each long opening in five.
+  for(const[side,key]of[[-1,"east"],[1,"west"]])for(const z of D.braces[key]){const s=D.slots[key][0],o=v=>line(s,v,0,1),n=v=>line(s,v,0,2),P=(x,v,y)=>[x,bow(x,v)-y,v],q=[[o(z+.1),z+.1],[o(z+.95),z+.95],[n(z-.25),z-.25],[n(z-1.1),z-1.1]];
+    const[a,b,c,d]=q.map(v=>P(v[0],v[1],.14)),[e,f,h,i]=q.map(v=>P(v[0],v[1],1.2)),F=(...v)=>{if(side<0)v.reverse();K.quad(m.brace,...v,undefined,g);};F(a,d,c,b);F(e,f,h,i);F(e,a,b,f);F(i,h,c,d);}
   edge(rows.filter(r=>r.z>104).map(r=>r[0]),false,LIP);edge(rows.filter(r=>r.z>108).map(r=>r.at(-1)),true,LIP);
   {const r=rows.at(-1);edge(r,false);}
 
@@ -109,6 +112,10 @@
 
   // ---- the dark strip between the layers: glass from the side wing up to the main roof, light lines in it.
   const clere={east:[[-8.9,-91.5],[-35.8,-87.4],[-39.6,-83.6],[-44.3,-82.2],[-49.7,-71.4],[-56.1,-55.1],[-59.2,-43.3],[-58.4,-32.3],[-56.5,-18],[-56.5,-5.3],[-56,3.4],[-52.3,24.3],[-49,35.1],[-45.4,44.8],[-41.5,56],[-39.8,62.5]],west:[[21.5,-94.4],[33.4,-90.8],[47.5,-82.7],[50.8,-78.6],[55.2,-74.7],[59.2,-63.4],[64.2,-43.9],[65.2,-37.3],[64.3,-27.5],[59.6,-12],[58.2,1.8],[55.4,14.2],[53,22.6],[50.2,30.6],[45.6,41.2],[40.2,54.8],[34.5,63.5]]};
+  // The eaves of the main roof slope back from the rim to the head of that glass.
+  const even=(C,n)=>{const q=K.along(C,99),L=q.at(-1)[2];return Array.from({length:n+1},(_,i)=>{const u=L*i/n,x=line(q,u,2,0),z=line(q,u,2,1);return[x,z,u];});};
+  for(const[s,name,side]of[["east","mainEast",-1],["west","mainWest",1]]){const n=far?16:44,f=fields[name],a=even(clere[s],n),b=Array.from({length:n+1},(_,i)=>f(1,i/n)),drop=z=>line([[-95,4.6],[-50,3.6],[-10,2.6],[30,1.5],[60,.5]],z,0,1);
+    const P=i=>[a[i][0],K.under[name](a[i][0],a[i][1])-drop(a[i][1]),a[i][1]],Q=i=>[b[i][0],b[i][1]-.9,b[i][2]];for(let i=1;i<=n;i++){const v=[P(i-1),P(i),Q(i),Q(i-1)],w=Math.hypot(...v[0].map((t,j)=>t-v[3][j])),uv=[[0,a[i-1][2]],[0,a[i][2]],[w,a[i][2]],[w,a[i-1][2]]];if(side>0)K.quad(m.eave,v[3],v[2],v[1],v[0],[uv[3],uv[2],uv[1],uv[0]],g);else K.quad(m.eave,v[0],v[1],v[2],v[3],uv,g);}}
   for(const s of["east","west"]){const pts=s==="east"?clere.east:[...clere.west].reverse(),main=K.under[s==="east"?"mainEast":"mainWest"],foot=(x,z)=>K.top[s](x,z)-.05;
     K.wall(m.night,pts,foot,main,{g});
     for(const f of[.2,.4,.6,.8]){const q=K.out(pts,.12),y=(x,z)=>{const a=foot(x,z),b=main(x,z);return a+(b-a)*f;};K.wall(m.pale,q,(x,z)=>y(x,z)-.1,(x,z)=>y(x,z)+.1,{g});}}

@@ -27,5 +27,5 @@
   // Two flagpoles on a round dais of three steps.
   const x=-92,z=106;for(let i=0;i<3;i++)tube(g,m.white,x,.1+i*.17,z,4.2-i*.45,.2+i*.34-.001);
   for(const[dx,dz,h]of[[-1,1.2,14],[1,-1.2,11.5]]){tube(g,m.white,x+dx,.6+h/2,z+dz,.13,h,.07);tube(g,m.white,x+dx,.72,z+dz,.34,.4);
-    const y=.6+h-.3,n=far?3:8,W=h>13?2.6:2,H=W*2/3,p=(u,v)=>[x+dx+u*W*.93,y-v*H-u*.25,z+dz+Math.sin(u*5)*.16*u+u*W*.3];for(let i=0;i<n;i++)quad(m.flag,p(i/n,1),p((i+1)/n,1),p((i+1)/n,0),p(i/n,0),undefined,g);}
+    const y=.6+h-.3,n=far?3:8,W=h>13?2.6:2,H=W*2/3,p=(u,v)=>[x+dx+u*W*.93,y-v*H-u*.25,z+dz+Math.sin(u*5)*.16*u+u*W*.3];if(far)for(let i=0;i<n;i++)quad(m.flag,p(i/n,1),p((i+1)/n,1),p((i+1)/n,0),p(i/n,0),undefined,g);}
 };

@@ -25,7 +25,7 @@
   for(const[x,z,y]of[[94.6,-29,27.9],[89.6,-43,28.6],[84.3,-57,29.6]]){tube(body,node,x,.25,z,.42,.5);tube(body,node,x,y-.3,z,.36,.3);for(const[a,b]of[[1.3,.6],[-1.3,-.6],[.6,-1.3],[-.6,1.3]])beam(body,white,[x,y-1.3,z],[x+a,y+.1,z+b],.1);}
 
   // East: closed on top, ribs and lamps below, a round edge.
-  C.east.forEach((r,i)=>{beam(body,blade,down(r[0],.62),down(r[1],.6),.16);if(!i)return;const q=C.east[i-1];beam(body,m.rimTube??=mat("#c9cbca",.45,.15),down(q[1],.22),down(r[1],.22),.44);for(let f=.15;f<.95;f+=.16)beam(body,dark,down(mix(q[0],q[1],f),.53),down(mix(r[0],r[1],f),.53),.05);});
+  C.east.forEach((r,i)=>{beam(body,blade,down(r[0],.62),down(r[1],.6),.16);if(!i)return;const q=C.east[i-1];beam(body,m.rimTube??=mat("#c9cbca",.45,.15),down(q[1],.22),down(r[1],.22),.44);for(let f=.15;f<.95;f+=.16)beam(body,blade,down(mix(q[0],q[1],f),.53),down(mix(r[0],r[1],f),.53),.05);});
   for(const z of[-53,-40,-27,-13]){const w=line([[-77.7,-85.1],[-50.4,-90.4],[-17.3,-94],[.7,-94.8]],z,0,1);plate(w-.1,19.5,z);plate(w-.1,8.6,z);}
 
   // ---- roof edges: the gutters between the layers with a cross rib every four metres, and the line along the ridge.

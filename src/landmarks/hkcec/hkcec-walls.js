@@ -14,9 +14,10 @@
   // ---- ground floor: two stone buildings, Expo Drive runs between them under the halls.
   flat(m.under,[...east,...basis,...west.slice(1),...lobby.slice(1),...joint.slice(1,-1)],SOFFIT,{down:true});
   const stoneRows=[[m.stone,5.5],[m.paleStone,SOFFIT-5.5]];
+  const front=[[m.stone,5.5],[m.paleStone,2],[m.stone,.3]];
   const ground=(pts,rows=stoneRows)=>bands(pts,0,SOFFIT,rows);
-  ground([[-93.8,38.9],[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.7,69.7]]);
-  ground([[-79.7,69.7],[-54.8,84.8]],[[m.stone,2.4],[m.shop,2.9],[m.paleStone,2.5]]);
+  {const c=[[-93.8,38.9],[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.7,69.7]];ground(c.slice(0,2),front);ground(c.slice(1,5),[[m.stone,1.7],[m.shop,2.2],[m.stone,1.6],[m.paleStone,2],[m.stone,.3]]);ground(c.slice(4),[[m.stone,1.7],[m.shop,2.2],[m.stone,1.6],[m.paleStone,2],[m.stone,.3]]);}
+  ground([[-79.7,69.7],[-72.3,74.2]],front);wall(m.front,[[-72.3,74.2],[-54.8,84.8]],0,SOFFIT);
   ground([[-54.8,84.8],[-48.6,93.8],[-42.8,97.7],[-40.2,102.8],[-37.7,100]]);
   const arcade=[[-37.7,100],[-33.5,107.6],[-27.6,115.7],[-22.1,121.7],[-17,126],[-11,129],[-5.6,129.7],[-.5,128.8],[4.2,126.5],[10,122.5],[15.9,117.1],[21.8,110.7],[27.3,103.6]];
   wall(m.front,arcade,0,SOFFIT);K.plan.arcade=arcade;
@@ -29,15 +30,15 @@
   // Piers along the curved front carry the terrace.
   const edge=K.along(K.out(basis.slice(2,16),-.9),.5),L=edge.at(-1)[2];
   const spots=[3,9.5,16,22.5,29,35.5,42,48.5,60,66.5,73,79.5,86,L-3];
-  for(const u of spots){let i=1;while(i<edge.length-1&&edge[i][2]<u)i++;const[a,b]=[edge[i-1],edge[i]],r=Math.atan2(a[1]-b[1],b[0]-a[0]);box(body,m.stone,b[0],SOFFIT/2,b[1],1.7,SOFFIT,1.5,r);}
+  for(const u of spots){let i=1;while(i<edge.length-1&&edge[i][2]<u)i++;const[a,b]=[edge[i-1],edge[i]],r=Math.atan2(a[1]-b[1],b[0]-a[0]);const c=Math.cos(r),n=Math.sin(r),P=(u,v)=>[b[0]+c*u+n*v,b[1]-n*u+c*v];wall(m.stone,[P(-.85,.75),P(.85,.75),P(.85,-.75),P(-.85,-.75),P(-.85,.75)],0,SOFFIT);}
   for(const x of[-82,-66,-50,-34])for(const z of[23,32])tube(body,m.column,x,SOFFIT/2,z,.55,SOFFIT);for(const x of[-18,-2,14,30,46,62])for(const z of[27.5,39.5])tube(body,m.column,x,SOFFIT/2,z,.55,SOFFIT);
 
   // ---- the base band and its decks.
-  wall(m.paleStone,[...east.slice(0,-1),[-86.3,65.3],[-80.9,68.9]],SOFFIT,BASE);wall(m.paleStone,basis,SOFFIT,BASE);wall(m.paleStone,west,SOFFIT,BASE);
+  wall(m.stone,[...east.slice(0,-1),[-80.9,68.9]],SOFFIT,BASE);wall(m.paleStone,basis,SOFFIT,BASE);wall(m.paleStone,west,SOFFIT,BASE);
   flat(m.deck,[...basis.slice(2,15),...rev(blueW).slice(-2),...rev(bow).slice(1),...rev(blueE).slice(1,2)],BASE-1);
 
   // ---- terraces: a white parapet, its underside and the floor behind it.
-  const terrace=(front,back,y0,y1)=>{wall(m.band,front,y0,y1);flat(m.under,[...front,...rev(back)],y0,{down:true});flat(m.deck,[...front,...rev(back)],y1-1.1);wall(m.band,rev(K.out(front,-.3)),y1-1.1,y1);
+  const terrace=(front,back,y0,y1)=>{wall(m.band,front,y0,y1);flat(m.hoodUnder,[...front,...rev(back)],y0,{down:true});flat(m.deck,[...front,...rev(back)],y1-1.1);wall(m.band,rev(K.out(front,-.3)),y1-1.1,y1);
     const cap=K.out(front,-.3);for(let i=1;i<front.length;i++)K.quad(m.band,[front[i-1][0],y1,front[i-1][1]],[front[i][0],y1,front[i][1]],[cap[i][0],y1,cap[i][1]],[cap[i-1][0],y1,cap[i-1][1]]);
     for(const[a,b]of[[back[0],front[0]],[front.at(-1),back.at(-1)]])wall(m.band,[a,b],y0,y1);
     K.terraces.push({front,y:y1});if(far)wall(m.clear,K.out(front,-.15),y1,y1+.55);};K.terraces=[];
@@ -73,16 +74,18 @@
 
   // ---- east: the banded wall, the stone at its ends, the open floor under the roof.
   const TOP=27.6,stoneTop=(x,z)=>z<33.1?TOP:z>40?36.7:TOP+(z-33.1)/6.9*(36.7-TOP);
-  wall(m.stone,east.slice(0,4).map((p,i)=>i===3?[-87.6,-64.7]:p),BASE,TOP);
+  // Every fourth course or so is a darker one.
+  const courses=[[m.stone,2.1],[m.course,.6],...Array(7).fill([[m.stone,4.05],[m.course,.6]]).flat()],stoneWall=(pts,y0,y1,o)=>bands(pts,y0,y1,courses,o);
+  stoneWall(east.slice(0,4).map((p,i)=>i===3?[-87.6,-64.7]:p),BASE,TOP);
   bands([[-87.6,-64.7],[-90.4,-50.4],[-94,-17.3],[-94.8,.7],[-94.9,18.7],[-94.2,33.1],[-92.3,54.5]],BASE,TOP,[[m.gap,.72],[m.louvre,1.155]]);
   wall(m.stone,[[-94.2,33.1],[-93.5,41],[-92.3,54.5]],TOP,stoneTop,{step:2});wall(m.stone,rev([[-93.8,33.1],[-93.1,41],[-91.9,54.5],[-90.7,58.8],[-88.9,61.9],[-86.1,64.9],[-80.9,68.4]]),TOP-1.6,stoneTop,{step:2});
-  wall(m.stone,east.slice(8),BASE,36.7);
+  stoneWall(east.slice(8),BASE,36.7);stoneWall([[-80.9,68.9],[-72.3,74.14]],BASE-1,33.9);wall(m.stone,[[-72.3,74.14],[-72.6,74.9]].reverse(),BASE-1,33.9);
   const upE=[[-55.8,-79],[-61.5,-71.1],[-71.1,-55.4],[-76.1,-35.9],[-71.7,-15.6],[-66.4,5.8],[-60.1,24.1],[-55.8,46.8],[-54,53.7],[-59.9,63],[-62.4,65.1],[-58.6,76.8],[-54.8,84.8]];
   flat(m.roof,[...east.slice(0,-1),[-62.4,65.1],...rev(upE).slice(3),[-61.8,-79.3]],25.4);
-  wall(m.dark,upE,25.4,lidE);
-  bands([[-80.9,68.9],[-54.8,84.8]],BASE-1,33.9,stripe);flat(m.roof,[[-86.3,65.3],[-80.9,68.9],[-54.8,84.8],[-58.6,76.8],[-62.4,65.1]],33);
-  for(const[x0,x1,z0,z1,y]of[[-77.6,-65,28,42,39.2],[-90,-66,43,62,33.4],[-82,-72,-74,-60,31]])box(body,m.plant,(x0+x1)/2,(26+y)/2,(z0+z1)/2,x1-x0,y-26,z1-z0);
-  for(const[x,z]of[[-84,-58],[-87.5,-38],[-87,-20],[-85.5,-2],[-82.5,16],[-77,38]])tube(body,m.column,x,(26+lidE(x,z))/2,z,.45,lidE(x,z)-26);
+  wall(m.shade,upE,25.4,lidE);
+  bands([[-72.3,74.14],[-54.8,84.8]],BASE-1,33.9,stripe);flat(m.roof,[[-86.3,65.3],[-80.9,68.9],[-54.8,84.8],[-58.6,76.8],[-62.4,65.1]],33);
+  for(const[x0,x1,z0,z1,y]of[[-77.6,-65,28,42,39.2],[-90,-66,43,62,33.4],[-82,-72,-74,-60,31]]){wall(m.plant,[[x0,z0],[x0,z1],[x1,z1],[x1,z0],[x0,z0]],25.4,y);flat(m.roof,[[x0,z0],[x0,z1],[x1,z1],[x1,z0]],y);}
+  for(const[x,z]of[[-84,-58],[-87.5,-38],[-87,-20],[-85.5,-2],[-82.5,16],[-77,38]])tube(body,m.post,x,(26+lidE(x,z))/2,z,.45,lidE(x,z)-26);
 
   // ---- west: the louvred box, its glass bay, and the dark glass above it.
   const back=K.out(west,-.3);wall(m.green,back,BASE,33.8);

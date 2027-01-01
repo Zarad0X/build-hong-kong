@@ -85,9 +85,9 @@
   rail.finish(body);
   // ---- on the flat roofs: fan units, ducts and a ladder behind the parapets.
   const unit=(x,y,z,w,h,d)=>{box(body,duct,x,y+h/2,z,w,h,d);for(let i=0;i<Math.floor(w/1.3);i++)tube(body,dark,x-w/2+.7+i*1.3,y+h+.03,z,.48,.06);for(let v=.25;v<h-.1;v+=.22)box(body,shutter,x,y+v,z,w+.05,.05,d+.05);};
-  for(const[x,z]of[[-82,-30],[-82.5,-22],[-82,-6],[-80,6],[-82,-48],[-79,26]])unit(x,25.4,z,4,1.7,2.3);beam(body,duct,[-85.5,26,-50],[-86,26,24],.7);
+  for(const[x,z]of[[-82,-30],[-82.5,-22],[-82,-6],[-80,6],[-79,-43],[-79,26]])unit(x,25.4,z,4,1.7,2.3);beam(body,duct,[-85.5,26,-50],[-86,26,24],.7);
   // Louvres in the plant rooms, and the white dish on the highest of them (June 2016).
-  for(const[x,z,y,w]of[[-77.66,35,36,9],[-90.06,52,30.5,7],[-82.06,-67,28.6,8]])vent(x,y,z,-Math.PI/2,w,2.2);
+  for(const[x,z,y,w]of[[-77.66,35,36,9],[-90.06,52,30.5,7]])vent(x,y,z,-Math.PI/2,w,2.2);
   {const o=new T.Mesh(new T.SphereGeometry(2.6,24,8,0,Math.PI*2,0,.72),mat("#e3e3de",.6,.02,{side:T.DoubleSide}));o.scale.set(1,.8,1);o.rotation.set(.15,0,-2.3);o.position.set(-74.6,42.2,34);body.add(o);tube(body,steel,-75.6,40.2,34,.12,2.4);beam(body,steel,[-75.6,41.2,34],[-78,42.6,34],.07);}
   for(const[x,z]of[[-70,71],[-64,76]])unit(x,33,z,3.2,1.4,2);
 };

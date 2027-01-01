@@ -38,6 +38,7 @@ window.HK_STREETS=[
     within:[[-463,-600],[412,-600],[412,193],[381,196],[346,199],[179,217],[161,219],[60,231],[27,234],[-418,218],[-463,216]],props:["grove"],
     scripts:["districts/ground/surface.js","districts/ground/wan-chai.js",
       "districts/ground/blocks.js","districts/ground/wan-chai-blocks.js",
+      "districts/ground/walkways.js","districts/ground/wan-chai-walkways.js",
       "districts/ground/fronts.js","districts/ground/wan-chai-shore.js"]},
 ];
 // The ordinary city from afar, fetched once the opening view stands.

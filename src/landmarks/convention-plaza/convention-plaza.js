@@ -55,6 +55,8 @@ window.buildConventionPlaza=detail=>{
     strip:pane("#84958d","#46534f",{up:"#5f6e68",pane:[1.45,1.7],joint:45,line:"#3a4341",roofs:40,mirror:far?.8:.6,room:["hotel",{cell:[2.9,1.7],lit:.05,hang:[.9,.05,.02,.02],cloth:["#7d8f84","#869789","#788a7f","#8b9b8e"],glass:"#6c7b74"}]}),
     clear:pane("#8a9896","#232a29",{see:.16,pane:[2.4,3.4],joint:45,line:"#3c4241",roofs:0,mirror:far?.5:.2}),dusk:mat("#40372f",.95,0),slim:mat("#242b2a",.5,.2),blade:mat("#8f8e8e",.7,.1),
     green:pane("#a3b8af","#50665e",{see:.3,sunk:.1,pane:[3,3.32],joint:50,line:"#7c8883",roofs:0,mirror:far?.6:.24}),
+    // Low window strip at the foot of the link: dark blue-green, a bar every 3 m (January 2019, October 2020).
+    strip:pane("#7d9096","#1f2a2f",{see:.72,pane:[3,2.1],joint:60,line:"#7f8584",roofs:0,mirror:far?.6:.42}),
     white:mat("#dcdcd6",.6,.1),render:stone("#bdbab4",[1500,600],{grout:"#96938d",vary:.05,plain:true}),post:mat("#bfbeb8",.8,0),drum:mat("#d3d2cf",.55,0,{emissive:"#b4b4b2",emissiveIntensity:1,
       // Daylight from the road falls on the front of the porch columns and dies away round them.
       emissiveMap:hk.canvas(128,4,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);for(const[t,v]of[[0,232],[.12,255],[.3,150],[.5,96],[.72,120],[.9,200],[1,232]])g.addColorStop(t,`rgb(${v},${v},${v})`);c.fillStyle=g;c.fillRect(0,0,w,h);})}),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),under:clad.tile(mat("#85837e",.9,0,{emissive:"#4b4a46",emissiveIntensity:.3}),{color:"#85837e",grout:"#63625e",size:[3000,1200],joint:20,bond:0,vary:.05,gloss:.05,uv:true}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),

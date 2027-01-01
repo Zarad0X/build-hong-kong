@@ -1,7 +1,9 @@
 // The atrium link of 2009 between the old wing and the new wing, whole: a block of halls that hangs over the roads
 // (underside 8.6 m), stepping back to a roof garden at 52 m under two arched trusses. Plan, steps and trusses: official
 // 3D model. Boards, fins and the stone foot on the west side: photograph of January 2019. East side: March 2021.
-// It closes itself on the line where the new wing (hkcec) begins; that line is in `shut`.
+// It closes itself on the line where the new wing (hkcec) begins; that line is in `shut`. A degree of latitude is 0.4 %
+// longer on the map than on the ground, so the new wing stands 1 m further north there than in the official model: `shift`
+// carries the link on to it.
 window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{};
 window.CONVENTION_PLAZA.link=K=>{
   const{m,wall,flat,quad,B,beam,link:g}=K,foot=8.6,top=37.3;
@@ -9,24 +11,26 @@ window.CONVENTION_PLAZA.link=K=>{
   const on=(pts,z)=>{const i=Math.max(1,pts.findIndex((p,k)=>k&&(pts[k-1][1]-z)*(p[1]-z)<=0)),[a,b]=[pts[i-1],pts[i]];return a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]);};
   // Outlines, north to south on the west, south to north on the east.
   const west=[[-44.3,-162.3],[-43.7,-114],[-42.4,-95.6],[-40.5,-69.6],[-38.3,-51],[-37.6,-47.6]];
-  const east=[[78.7,-47.6],[79.6,-101.5],[86.5,-114],[92,-126],[97,-137],[102,-149],[106,-162],[109.1,-174.1]];
-  const base=[[-47.1,-193.5],[-46.3,-164.5],[-44.3,-114]],wing=[[-38.2,-160.7],[-41,-173],[-47.1,-193.5]];
-  const shut=[[109.1,-174.1],[97,-174],[91,-174],[77,-159],[54,-160],[7,-160],[4,-160],[-15,-150],[-26,-160],[-38.2,-160.7]];
+  const east=[[78.7,-47.6],[79.6,-101.5],[86.5,-114],[92,-126],[97,-137],[102,-149],[106,-162],[109.1,-174.1],[109.35,-175.1]];
+  // The stone foot runs on outside the glass of the new wing and narrows to an end .8 m wide (official model; October 2020).
+  const shift=1,corner=[-38.2,-160.7],base=[[-47.15,-195.1],[-46.3,-164.5],[-44.3,-114]],wing=[corner,[-38.16,-161.7],[-44.46,-189.9],[-46.48,-195.1]];
+  const shut=[[109.35,-174.1],[97,-174],[91,-174],[77,-159],[54,-160],[7,-160],[4,-160],[-15,-150],[-26,-160],[-38.1,-160.65]].map(([x,z])=>[x,z-shift]);
 
   K.linkLines={west,east,base,wing};
 
   // ---- West side: glass behind white boards; north of z −114 a foot of stone and dark glass in front ----
   const upper=f=>[[f,36.7,m.green],[36.7,top,m.white]];
   const bend=west.findIndex(p=>p[1]===-114);
-  run(west.slice(0,bend+1),upper(18.3));run(west.slice(bend),[[foot,10.4,m.white],...upper(10.4)]);run([wing[0],west[0]],upper(18.3));
-  const stoneFoot=[[foot,9.9,m.render],[9.9,16.3,m.dark],[16.3,18.3,m.render]];
-  run(base,stoneFoot);run([base[2],west[bend]],stoneFoot);run(wing,[[foot,18.3,m.render]]);flat(m.render,[...base,...west.slice(0,bend+1).reverse(),...wing.slice(0,2)],18.3,{g});
+  run(west.slice(0,bend+1),upper(18.3));run(west.slice(bend),[[foot,10.4,m.white],...upper(10.4)]);run([corner,west[0]],upper(18.3));run([wing[1],corner],[[18.3,top,m.seam]]);
+  const stoneFoot=[[foot,9.9,m.render],[9.9,16.3,m.strip],[16.3,18.3,m.render]];
+  run(base,stoneFoot);run([base[2],west[bend]],stoneFoot);run(wing.slice(1),[[foot,18.3,m.render]]);run([wing[3],base[0]],stoneFoot);flat(m.render,[...base,...west.slice(0,bend+1).reverse(),...wing],18.3,{g});
+  for(const y of[11.9,14.1])for(let i=1;i<base.length;i++)beam(g,m.grey,[base[i-1][0]-.05,y,base[i-1][1]],[base[i][0]-.05,y,base[i][1]],.12,.12);
   // A board along the wall between two z, standing off the glass.
   const board=(y0,y1,zs,ze,off,thick,k=m.white)=>{
     const p=[[on(west,zs),zs],...west.filter(q=>q[1]>zs&&q[1]<ze),[on(west,ze),ze]];
     for(let i=1;i<p.length;i++)beam(g,k,[p[i-1][0]-off,(y0+y1)/2,p[i-1][1]],[p[i][0]-off,(y0+y1)/2,p[i][1]],thick,y1-y0);
   };
-  const round=(y0,y1,off,thick)=>beam(g,m.white,[wing[0][0],(y0+y1)/2,wing[0][1]-off],[west[0][0]-off,(y0+y1)/2,west[0][1]-off],thick,y1-y0);
+  const round=(y0,y1,off,thick)=>beam(g,m.white,[corner[0],(y0+y1)/2,corner[1]-off],[west[0][0]-off,(y0+y1)/2,west[0][1]-off],thick,y1-y0);
   // Fifteen places 1.335 m apart, .65 m high; one is left out. The lower six stop at the stone foot, and towards the old
   // wing they end one after another.
   for(let i=0;i<15;i++){
@@ -36,9 +40,10 @@ window.CONVENTION_PLAZA.link=K=>{
   }
   for(let i=0;i<5;i++){const y=33.7+.55*i;board(y,y+.08,-162.2,-51.5,.2,.08);round(y,y+.08,.2,.08);}
   for(let i=0;i<29;i++)board(11.5+.83*i,11.65+.83*i,-64,-51.5,.28,.3);
-  // Three white fins, like wings, reaching past the north corner.
+  // Three white fins, like wings, reaching past the north corner. Outline: rays of the photograph of January 2019 cut with the
+  // height of each fin; they come back to the short north wall halfway, 3 m clear of the glass of the new wing.
   for(const y of[29.6,24.5,19.3]){
-    const p=[[-44.1,-148],[-44.7,-148],[-45.3,-155],[-45.7,-167.5],[-45.1,-169.3],[-43.4,-168.2],[-41.2,-164],[-38.6,-160.9],[-44.3,-162.3]];
+    const p=[[-44.1,-148],[-44.7,-148],[-45.3,-155],[-45.6,-167.6],[-45,-169.4],[-43.7,-168.8],[-42.8,-166.8],[-41.8,-163.6],[-41,-161.43],[-44.3,-162.3]];
     K.prism(m.white,p,y,y+.5,{g,under:true});
   }
 
@@ -54,16 +59,16 @@ window.CONVENTION_PLAZA.link=K=>{
   for(const y of[...darks,34.8])for(const d of[.75,1.05,1.35])for(let i=1;i<sweep.length;i++)beam(g,m.white,[sweep[i-1][0]+.14,y-d,sweep[i-1][1]],[sweep[i][0]+.14,y-d,sweep[i][1]],.09,.09);
 
   // ---- The line where the new wing begins ----
-  run(shut.slice(0,2),[[foot,top,m.grey]]);run(shut.slice(1,5),[[foot,40.4,m.grey]]);run(shut.slice(4,6),[[foot,47.9,m.grey]]);run(shut.slice(5,9),[[foot,40.4,m.grey]]);run(shut.slice(8),[[foot,40.4,m.grey]]);run([shut[9],[-41.6,-160.6]],[[top,40.4,m.grey]]);
-  const whole=[...west,...east,...shut.slice(1,-1),wing[0]];
+  run(shut.slice(0,2),bands);run(shut.slice(1,5),[[foot,40.4,m.grey]]);run(shut.slice(4,6),[[foot,47.9,m.grey]]);run(shut.slice(5,9),[[foot,40.4,m.grey]]);run(shut.slice(8),[[foot,40.4,m.grey]]);run([shut[9],[-41.6,-161.6]],[[top,40.4,m.grey]]);
+  const whole=[...west,...east,...shut.slice(1,-1),wing[1],corner];
   run([west[west.length-1],east[0]],[[foot,top,m.render]]);flat(m.render,whole,top,{g});
-  flat(m.under,[...west.slice(bend),...east,...shut.slice(1),wing[1],...base],foot,{g,down:true});
+  flat(m.under,[...west.slice(bend),...east,...shut.slice(1),...wing.slice(1),...base],foot,{g,down:true});
 
   // ---- Steps back ----
-  const second=[[-41.6,-160.6],[-40.2,-95],[-38.8,-86],[-35.6,-84],[-33,-50]],n2=[[76,-134.5],[84,-135.5],[90.5,-148],[95.5,-160],[97,-174]];
+  const second=[[-41.6,-161.6],[-40.2,-95],[-38.8,-86],[-35.6,-84],[-33,-50]],n2=[[76,-134.5],[84,-135.5],[90.5,-148],[95.5,-160],[97,-174-shift]];
   run(second,[[top,40.4,m.render]]);run([[-33,-50],[-30.2,-50]],[[top,40.4,m.render]]);run(n2,[[top,40.4,m.groove]]);
-  flat(m.render,[...second,[76,-50],...n2,...shut.slice(2,9),[-38.2,-160.7]],40.4,{g});
-  const t3=[[-31.5,-140.5],[-30.2,-50],[76,-50],[76,-136],[54,-136],[54,-160],[7,-160],[7,-140.5]],third=(f,k)=>[[f,47.9,k]];
+  flat(m.render,[...second,[76,-50],...n2,...shut.slice(2)],40.4,{g});
+  const t3=[[-31.5,-140.5],[-30.2,-50],[76,-50],[76,-136],[54,-136],[54,-160-shift],[7,-160-shift],[7,-140.5]],third=(f,k)=>[[f,47.9,k]];
   run([t3[0],[-31.4,-137]],third(40.4,m.groove));run([[-31.4,-137],[-30.3,-58.3]],[[40.4,41.7,m.groove],[41.7,45,m.green],[45,47.9,m.groove]]);run([[-30.3,-58.3],t3[1]],third(40.4,m.groove));
   for(const y of[42.5,43.4,44.3])beam(g,m.white,[-31.6,y,-137],[-30.5,y,-58.3],.15,.12);
   run([t3[1],t3[2]],third(top,m.grey));run([t3[2],[76,-136]],[[top,41.2,m.groove],[41.2,47.9,m.grey]]);run([t3[3],t3[4],t3[5]],third(40.4,m.groove));run([t3[6],t3[7],t3[0]],third(40.4,m.groove));flat(m.plant,t3,47.9,{g});

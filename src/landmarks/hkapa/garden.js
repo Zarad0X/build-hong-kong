@@ -85,7 +85,7 @@
     garden:{target:[-48,8,-4],theta:-1.9,phi:1.2,distance:80,fieldOfView:50},
     annex:{target:[72,25,-45],theta:2.55,phi:1.5,distance:95,fieldOfView:50},
     roof:{target:[10,15,0],theta:-.5,phi:.75,span:150,frameWidth:215},
-    hall:{target:[3.6,5.6,-2.2],theta:.224,phi:1.326,distance:22.4,fieldOfView:66},
+    hall:{target:[8.18,4.75,-.43],theta:-.0853,phi:1.44,distance:18,fieldOfView:56},
     night:{target:[6,14,34],theta:-.6,phi:1.5,distance:88,fieldOfView:52,lightScale:[.3,.12,.12],exposure:1.15}
   };
 })();

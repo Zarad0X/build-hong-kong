@@ -44,13 +44,13 @@
     sheet(t,m.atrium,[[-3.4,-12.7],[31.4,22.4],[6.2,22.5],[-3.5,12.8]],rise);
     block(t,m.band,[[44.7,35.6],[53.5,26.9],[51.3,24.6],[42.5,33.4]],18.3,20.8,{deck:20.8,roof:m.strip,under:m.grey});
     // Walls of the wing inside the hall, its floor, and the drive below with its slatted ceiling.
-    for(const[a,b]of[[[31.4,22.4],[6.2,22.5]],[[6.2,22.5],[-3.5,12.8]],[[-3.5,12.8],[-3.4,-12.6]]])wall(t,C,a,b,.2,33.2,[]);
+    for(const[a,b]of[[[31.4,22.4],[6.2,22.5]],[[6.2,22.5],[-3.5,12.8]],[[-3.5,12.8],[-3.4,-12.6]]])wall(t,m.shade??C,a,b,.2,33.2,[]);
     sheet(t,m.slats,[[-5.1,-14.3],[46,36.9],[50.8,32.3],[57.1,38.6],[65,38.7],[8,-18.4],[3.4,-23]],4.9,true);
     sheet(t,m.grey,[[-5.1,-14.3],[46,36.9],[50.8,32.3],[54.9,28.2],[8,-18.4],[3.4,-23]],5.4);
     if(far)sheet(t,m.grey,[[-3.4,-12.6],[31.4,22.4],[6.2,22.5],[-3.5,12.8]],.2);
     // Doors and office windows of the wing on the drive
     // (photograph of 2019-09; which bay they stand in is not certain), and the way through the glass lobby, 10 m wide.
-    wall(t,m.under,[31.4,22.4],[-3.4,-12.6],0,4.9,[...S.driveDoors,[59.5,69.1,.2,2.9,"e"]].map(([a,b,...o])=>[a-31.84,b-31.84,...o]));
+    wall(t,m.under,[31.4,22.4],[-3.4,-12.6],0,4.9,[...S.driveDoors,[59.5,69.1,.2,2.9,"e"],[70.05,77.15,.9,2.55,"e"]].map(([a,b,...o])=>[a-31.84,b-31.84,...o]));
     // Both glass ends: blue space frame behind dark glass.
     const end=(a,b,y0,y1)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=[(b[0]-a[0])/L,(b[1]-a[1])/L],n=[-r[1],r[0]],at=(u,y,d=0)=>[a[0]+r[0]*u-n[0]*d,y,a[1]+r[1]*u-n[1]*d];
       quad(t,m.atrium,at(0,y0),at(L,y0),at(L,y1),at(0,y1));const c=Math.max(1,Math.round(L/2.2)),h=Math.max(1,Math.round((y1-y0)/2.2));

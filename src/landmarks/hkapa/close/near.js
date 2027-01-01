@@ -10,11 +10,13 @@
     rooms(m.bay,"hall",{lit:.5,depth:6,mirror:.05,cell:[5.5,5.6]});rooms(m.curtain,"hall",{lit:.35,depth:6,mirror:.05,cell:[2.9,5]});
     for(const k of[m.atrium]){k.transparent=true;k.opacity=.66;k.depthWrite=false;k.side=T.DoubleSide;}
     Object.assign(m,{
+      shade:mat("#7f786f",.93,0),void:mat("#3a322b",.5,.05),sign:mat("#b7a564",.7,0),olive:mat("#454a30",.95,0),front:mat("#14171a",.18,.1),cheek:mat("#cfcbc0",.85,0),tint:mat("#33383b",.08,.1,{transparent:true,opacity:.74,depthWrite:false,side:T.DoubleSide}),fascia:mat("#77756f",.5,.2),riser:mat("#6d5f92",.95,0),spot:glow("#ffd9a0","#ffc070",1.6,2.4),
       steel:mat("#b4b0a6",.4,.08),rail:mat("#dad6ca",.6,0),yellow:mat("#c9a437",.6,.1),pipe:mat("#b7b3a9",.42,.06),board:mat("#cbc8c2",.5,.04),boardEdge:mat("#8d8b84",.5,.3),brown:mat("#8a8378",.6,.1),
       red:mat("#8a5348",.5,.2),ink:mat("#22262e",.5,.2),emblem:mat("#86594f",.5,.1),clear:mat("#1c2326",.08,.1,{transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide}),wallpaint:mat("#cfc9ba",.85,0),
       purple:mat("#5a4a80",.95,0),green:mat("#7d8f58",.95,0),leaf:mat("#5a6142",.95,0),pot:mat("#8d4650",.7,0),stage:mat("#4f7a3a",.95,0),wood:mat("#a9702c",.8,0),bloom:mat("#a97f86",.95,0),door:mat("#22262b",.6,.1),seat:mat("#4b4f57",.8,0),
       lamp:glow("#fff3d6","#ffe9c0",1.1,2.6),warm:glow("#d8c9a4","#ffdca0",.28,1.1),box:glow("#ffffff","#ffffff",.55,1),amber:glow("#ffffff","#ffffff",.5,1)
     });
+    S.skin(hk,m.shade,"tile");
     m.block=mat("#c9cbc6",.25,.05);S.skin(hk,m.block,"glass",{joint:.012,pitch:.2});m.floor=mat("#8a847a",.9,0);
     L.push([m.slats,.5,.35]);
     const posters=S.art(hk),paper=(i,k)=>{const x=posters[i];if(k){m[k].map=x;m[k].emissiveMap=x;return m[k];}return mat("#ffffff",.75,0,{map:x});};
@@ -31,14 +33,14 @@
       finish(K){
         const{G}=K;K.grow.plant("hkapa");K.letters.finish(G.wing);K.rail.finish(G.garden);
         const aged=R.weather({hk,seed:"hkapa"});
-        aged(m.concrete,"concrete",{runs:.42,foot:.25,broad:.05,patch:0,grain:.15,top:.4});aged(m.plain,"concrete",{runs:.3,foot:.2,broad:.05,patch:0,top:.4});aged(m.fresh,"concrete",{runs:.2,foot:0,broad:.05,patch:0,top:.3});
+        aged(m.concrete,"concrete",{runs:.42,foot:.25,broad:.05,patch:0,grain:.15,top:.4});aged(m.plain,"concrete",{runs:.3,foot:.2,broad:.05,patch:0,top:.4});aged(m.shade,"concrete",{runs:.2,foot:0,broad:.06,patch:0,top:0});aged(m.fresh,"concrete",{runs:.2,foot:0,broad:.05,patch:0,top:.3});
         aged(m.annex,"concrete",{runs:.16,foot:.15,broad:.05,patch:0,top:.4});aged(m.grid,"concrete",{runs:.15,foot:0,broad:.06,patch:0});
         for(const k of[m.pale,m.grey,m.dull])aged(k,"concrete",{runs:0,foot:0,broad:.16,patch:0,top:.3});for(const k of[m.sheet,m.strip])aged(k,"concrete",{runs:0,foot:0,broad:.08,patch:0,top:.2});aged(m.coat,"plaster",{runs:.3,foot:.15,broad:.05,patch:0});aged(m.white,"paint",{runs:.2});aged(m.step,"concrete",{runs:.3,foot:.3});
-        for(const k of[m.pave,m.floor,m.wallpaint,m.purple,m.green,m.stage,m.wood])aged(k,"shade",{hold:.9});
+        for(const k of[m.pave,m.floor,m.wallpaint,m.purple,m.green,m.stage,m.wood,m.olive,m.void,m.cheek,m.riser])aged(k,"shade",{hold:.9});
         // The walls of the drive keep clear of the shade cast by its ceiling (a ground far below them): its lamps light them.
         aged(m.under,"concrete",{hold:.92,ground:-100,runs:.15,foot:0,broad:.06,patch:0,top:0});
         // Small metal and paint: no dirt, only the evened daylight, or they would look blue beside the walls.
-        for(const k of[m.steel,m.rail,m.pipe,m.board,m.boardEdge,m.brown,m.black,m.stripe,m.frame,m.soil,m.leaf,m.pot,m.door,m.ink,m.emblem,m.plant])aged(k,"paint",{hold:.92,runs:.05,foot:0,broad:.03,patch:0,top:.1});
+        for(const k of[m.steel,m.rail,m.pipe,m.board,m.boardEdge,m.brown,m.black,m.stripe,m.frame,m.soil,m.leaf,m.pot,m.door,m.ink,m.emblem,m.plant,m.fascia])aged(k,"paint",{hold:.92,runs:.05,foot:0,broad:.03,patch:0,top:.1});
         aged.finish(root);rooms.finish(root);
         root.userData.setPreviewView=v=>{const dark=v==="night";hk.strength.value=dark?.14:1;rooms.night.value=dark?1:0;for(const[k,a,b]of L)k.emissiveIntensity=dark?b:a;};root.userData.setPreviewView("orbit");
       }};
@@ -52,5 +54,5 @@
           c.moveTo(x+R*Math.cos(a+2.2)*.9,y+R*(.95-.25*t));c.bezierCurveTo(x+R*Math.cos(a)*1.3,y+R*(.5-t),x-R*Math.sin(a*1.3)*1.2,y-R*(.1+.5*t),x+R*Math.sin(a+.8)*.8,y-R*(.95+.15*Math.sin(a*3)));c.stroke();}c.globalAlpha=1;}
     });
     return[sheet(384,512,"#3b1830","#a82c46",["#f6dfb4","#e9b84e","#d4566a"],1),sheet(384,512,"#b9782f","#3d1018",["#fff0cc","#e58a4a","#5b1a24"],1),sheet(384,512,"#2f3192","#0b0e2b",["#e8e4ff","#8d78ef","#f2b964"],1),
-      sheet(640,176,"#2c9480","#4fae98",["#fbf7e8","#c8557f","#154d44"],3),sheet(768,160,"#3a2210","#8b4a16",["#ffd68a","#f0a04a","#fff3d2"],6),sheet(512,256,"#c9d8ea","#476fa8",["#ffffff","#b83a44","#22305f"],3)];};
+      sheet(640,176,"#2c9480","#4fae98",["#fbf7e8","#c8557f","#154d44"],3),sheet(768,160,"#3a2210","#8b4a16",["#ffd68a","#f0a04a","#fff3d2"],6),sheet(512,256,"#c9d8ea","#476fa8",["#ffffff","#b83a44","#22305f"],3),sheet(256,512,"#4b2a86","#2a1248",["#e0417f","#f28ab0","#8f6ae0"],1)];};
 })();

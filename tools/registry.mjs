@@ -133,6 +133,19 @@ export function streetProblems(place,areas){
   return room>=0?[]:[`"streets": it reaches ${Number.isFinite(room)?Math.ceil(-room)+" m ":""}past the edge of "${area.id}", where that area has no ground. Name an area whose box holds all of it, or lay its own ground.`];
 }
 
+// Problems with "beside", the landmarks the viewer sets beside this one because they are joined to it. That they really
+// touch is measured on the models (tools/site.mjs); here only that they can, each reaching half its breadth, corners and all.
+export function besideProblems(place,places){
+  const {beside,coordinates:[lng,lat]}=place;
+  if(!Array.isArray(beside)||!beside.length||new Set(beside).size<beside.length) return [`"beside" must be a list of landmark ids, each once, for example ["city-hall"].`];
+  return beside.flatMap(id=>{
+    const other=places.find(one=>one.id===id);
+    if(!other||id===place.id) return [`"beside" names "${id}", which is not another landmark.`];
+    const apart=Math.hypot((other.coordinates[0]-lng)*111195*Math.cos(lat*Math.PI/180),(other.coordinates[1]-lat)*111195)-(place.breadth+other.breadth)*Math.SQRT1_2;
+    return apart>5?[`"beside" names "${id}", which stands at least ${Math.ceil(apart)} m away. It is for buildings that are joined.`]:[];
+  });
+}
+
 // Problems with a landmark's "props" list, given the text of its scripts and the known kinds. A kind
 // the scripts call but the list leaves out would never be fetched, and fail only on the page.
 export function propProblems(props,code,kinds){
@@ -203,6 +216,7 @@ export async function lintRegistry(only){
       }
     }
     if(place.streets!==undefined) for(const problem of streetProblems(place,areas)) fail(problem);
+    if(place.beside!==undefined) for(const problem of besideProblems(place,places)) fail(problem);
     if(place.mapDatum!==undefined&&!number(place.mapDatum)) fail(`"mapDatum" must be a number of metres.`);
     if(place.viewerNote!==undefined&&!text(place.viewerNote)) fail(`"viewerNote" must be text.`);
     if(place.separationControl!==undefined&&typeof place.separationControl!=="boolean") fail(`"separationControl" must be true or false.`);

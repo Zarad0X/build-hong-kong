@@ -10,7 +10,7 @@ kit(K){
   const veneer=hk.canvas(256,256,(c,w,h)=>{const r=hk.rng(63);for(let i=0;i<4;i++){const v=r()*16;c.fillStyle=`rgb(${128+v},${90+v},${60+v*.8})`;c.fillRect(i*64,0,63,h);}c.fillStyle="#54371f";for(let i=0;i<4;i++)c.fillRect(i*64+62.5,0,1.5,h);for(let i=0;i<420;i++){c.fillStyle=r()<.5?"#5a3b2230":"#c0936a2c";c.fillRect(r()*w,0,.6+r()*1.6,h);}});veneer.wrapT=T.RepeatWrapping;
   Object.assign(m,{
     inside:lit("#7d7262","#6b5b44",.14,.85),floor:lit("#6c6254","#54493a",.14,.6),ceiling:lit("#8c8578","#77694f",.16,.9),lampR:lit("#ffe2a6","#ffcf7a",1.05,1.7),leafdark:mat("#23292a",.2,.1),shade:lit("#3c3935","#302c26",.2,.6),
-    gold:lit("#c9974a","#c4852f",.5,1.3),glow:lit("#ffd596","#ffb54a",1.05,1.7),wood:lit("#ffffff","#5e4022",.3,.8,{map:veneer}),beige:lit("#b08a58","#9a6c34",.38,1),gilt:lit("#d3952f","#cc861f",.95,1.4),brown:lit("#4b4037","#3a2e24",.3,.7),redfloor:lit("#6f3527","#54251a",.16,.5),backdrop:lit("#254f7c","#2c6196",.3,.9),screen:lit("#1f4a52","#2b7f8c",.5,1.1),spot:lit("#fff3da","#ffe3ae",1.1,1.7),cool:lit("#eef3f0","#dfeee8",.6,1.2),pale:lit("#aeaaa1","#6c675c",.16,.7),
+    gold:lit("#c9974a","#c4852f",.5,1.3),glow:lit("#ffd596","#ffb54a",1.05,1.7),wood:lit("#ffffff","#5e4022",.3,.8,{map:veneer}),beige:lit("#b08a58","#9a6c34",.38,1),gilt:lit("#d3952f","#cc861f",.95,1.4),brown:lit("#4b4037","#3a2e24",.3,.7),redfloor:lit("#6f3527","#54251a",.16,.5),screen:lit("#1f4a52","#2b7f8c",.5,1.1),spot:lit("#fff3da","#ffe3ae",1.1,1.7),cool:lit("#eef3f0","#dfeee8",.6,1.2),pale:lit("#aeaaa1","#6c675c",.16,.7),
     marble:mat("#1e1b1a",.14,.15),coffer:lit("#8d632a","#7a501c",.5,1),chrome:lit("#b3b2ae","#8f8e8a",.25,.3,{roughness:.35}),brass:mat("#96783f",.4,.15),rail:mat("#4f5150",.6,0),hedge:mat("#3f5a2c",1,0)
   });
   // Points of a line moved outwards (to the side a wall along it faces); negative: into the building.
@@ -50,7 +50,7 @@ finish(K){
   // Drawing the marks is the slowest step of the close model. On the towers they came to nothing one could see: four in five of
   // all ledges are their sills. So the towers stand aside for it.
   root.remove(K.high);aged.finish(root);root.add(K.high);
-  // The porch walls are weathered on their own: seen with the low court behind them, they would take on its dusk in spikes.
-  const own=window.HK_PROPS.weather({hk});own(m.frameIn,"stone",{runs:.1,foot:.16,broad:.05,patch:0});own(m.bandIn,"stone",{runs:.08,foot:.16,broad:.045});own.finish(K.porch);
+  // The porch walls and the slanting wall at the north-east are weathered on their own: with the low ceilings behind them, they would take on its dusk in spikes.
+  const own=window.HK_PROPS.weather({hk});own(m.frameIn,"stone",{runs:.1,foot:.16,broad:.05,patch:0});for(const k of[m.stoneIn,m.bandIn])own(k,"stone",{runs:.08,foot:.16,broad:.045});own(m.court,"shade",{hold:.85});own.finish(K.porch);
   root.userData.setPreviewView=view=>{const night=view==="night";hk.strength.value=night?.14:1;K.rooms.night.value=night?1:0;for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;};
 }});

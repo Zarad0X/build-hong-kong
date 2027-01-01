@@ -47,7 +47,7 @@ window.CONVENTION_PLAZA.podium=K=>{
   for(let i=0;i<3;i++)wall(ne[i],ne[i+1],neRows);capped(ne,15.7,[turn],[far_]);
   wall([107.9,-30],[89.5,-48.2],[[44.3,48.5,L],[48.5,52,S]]);
   // Under it the lobby bar runs diagonally; two tall columns carry the corner.
-  wall(turn,far_,[...tall,[15.6,15.75,S]]);for(const[x,z]of[[106.3,-34.2],[97.6,-43.2]])post(m.column,x,0,15.7,z,.95);
+  wall(turn,far_,[...tall.map(r=>r[2]===S&&!far?[r[0],r[1],m.stoneIn]:r),[15.6,15.75,S]],{g:K.porch??undefined});for(const[x,z]of[[106.3,-34.2],[97.6,-43.2]])post(m.column,x,0,15.7,z,.95);
 
   // ---- North wall ----
   wall([90.02,-48.1],[89.48,-48.2],[[0,4.2,S]]);wall([89.5,-48.2],[71.4,-48.3],[[0,4.2,S],...tall,...east(15.6)]);

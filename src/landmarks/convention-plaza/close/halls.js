@@ -3,7 +3,7 @@
 // 2021; depths and what lies further in are estimates.
 Object.assign((window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{}).close=window.CONVENTION_PLAZA.close||{},{
 halls(K){
-  const{m,wall,flat,quad,B,post,box,beam,body,T,link:g}=K,inner=(a,b,k,y0,y1)=>wall(a,b,[[y0,y1,k]],{flush:true});
+  const{m,wall,flat,quad,B,post,box,beam,tube,body,T,link:g}=K,inner=(a,b,k,y0,y1)=>wall(a,b,[[y0,y1,k]],{flush:true});
   // ---- North window: five foyers, open to the glass, escalators running along it (photograph of January 2019) ----
   const x0=-57.3,x1=-24.2,zf=-47.1,zs=-41,zb=-31,levels=[12.7,19,24,30,35],top=38;
   inner([x1,zb],[x0,zb],m.shade,12.7,top);inner([x0,zb],[x0,zf],m.pale,12.7,top);inner([x1,zf],[x1,zb],m.pale,12.7,top);flat(m.ceiling,[[x0,zf],[x1,zf],[x1,zb],[x0,zb]],top-.02,{down:true});flat(m.floor,[[x0,zf],[x1,zf],[x1,zb],[x0,zb]],12.72);
@@ -37,13 +37,18 @@ halls(K){
   const r0=K.out(bow,-1.6),r1=K.out(bow,-5.2),P=(p,y)=>[p[0],y,p[1]];for(let i=1;i<bow.length;i++){flat(m.gilt,[r1[i-1],r1[i],r0[i],r0[i-1]],hi-.03,{down:true});for(const r of[r0,r1])beam(body,m.glow,P(r[i-1],hi-.05),P(r[i],hi-.05),.07,.05);}
   for(const[x,z]of K.walk(K.out(bow,-3.4),1.9))K.spot(x,hi-.04,z,.11,m.lampR);
   for(let k=0;k<4;k++)for(let i=0;i<11;i++)beam(body,m.glow,[-17+1.05*i,16.4,27.4-1.3*k],[-16.45+1.05*i,16.4,26.5-1.3*k],.12,.08);
-  for(let x=a+2;x<b-1;x+=2.9)for(const z of[19.6,17,14.4])for(const e of[-.35,.35])K.spot(x+e,hi-.03,z,.09,m.lampR);
+  for(let x=a+2;x<b-1;x+=2.9)for(const z of[19.6,17,14.4])for(const[e,f]of[[-.35,0],[.35,0],[0,-.4],[0,.4]])K.spot(x+e,hi-.03,z+f,.08,m.lampR);
+  // Short dark air slots in the ceiling inside the ring (sculp21).
+  for(const[x,z]of K.walk(K.out(bow,-7.2),2.6))box(body,m.rail,x,hi-.03,z,.07,.03,1.3);
   flat(m.floor,[[a,12],[b,12],[b,19],[a,19]],15.5);flat(m.ceiling,[[a,12],[b,12],[b,19],[a,19]],14.9,{down:true});B(m.pale,a,b,14.9,15.52,18.9,19.1);K.railing({path:[[a+.2,15.5,18.95],[b-.2,15.5,18.95]],height:1.1,infill:"glass",gap:.1,posts:1.8,fixings:"plates"});
-  for(let x=-16;x<25;x+=6.4){B(m.gold,x-1.6,x+1.6,10.8,13.6,12.05,12.2);B(m.shade,x+2,x+4,10.12,13,12.05,12.2);}
   for(const x of[-10.2,14.7])post(m.drum,x,10.1,hi,31.4,.95);
   K.escalator(-14,10.12,23.5,5.4,0);
-  // Timber wall and a blue backdrop with lamps over it, seats and plants by the glass (ent, 2005: the kind of thing, not the pieces).
-  B(m.wood,a+.1,b-.1,10.12,14.9,11.95,12.04);B(m.backdrop,4.5,10.5,10.9,15.2,26.4,26.5);B(m.backdrop,10.4,10.5,10.9,15.2,24,26.5);for(let i=0;i<4;i++)box(body,m.glow,5.3+1.5*i,15.45,26.8,.16,.1,.16);for(let x=-14;x<20;x+=3.4)if(x<3||x>11.5){B(m.brown,x,x+1.9,10.12,10.55,28,28.8);B(m.brown,x,x+1.9,10.5,11,27.85,28);}
+  // Timber wall. By the glass four plants in pots (ent, 2005; the cloth and the blue backdrop of that day were an event's).
+  // What else stands in the lobby no dated photograph shows, so it stays out.
+  B(m.wood,a+.1,b-.1,10.12,14.9,11.95,12.04);
+  for(const[x,s]of[[-5.2,1.1],[1.4,.9],[6.7,1],[10.5,.85]]){const z=zg-22.4+Math.sqrt(625-(x-2.5)**2)-1.3;tube(body,m.brown,x,10.34,z,.26*s,.44,.2*s,14);K.plants.shrubs([[x-.1,10.5,z],[x+.1,10.5,z]],{height:.95*s,width:.8*s,kind:"dark",seed:Math.round(x*10)});}
+  // Over the glass beside the bow the ceiling stands higher in a pale trough (2005, hr21c of July 2021).
+  for(const q of[[[a,38.1],sl,bow[0]],[bow[12],sr,[b,38.3]]]){const e=K.out(q,-2.2);for(let i=1;i<3;i++)wall(e[i-1],e[i],[[20.9,hi-.02,m.pale]],{flush:true});}
   // The foyers behind the great window over the porch.
   K.storeys([[a+.1,48],[b-.1,48]],43,[25,31,37],{d:9,posts:9.4,postAt:4.5,r:.6,rows:[4],step:7,wallOf:m.brown,ceil:m.shade,ground:m.shade,lamp:m.lampR,edge:m.brown});
   // ---- The covered court: lamps in the ceiling, further in a lit grid ----

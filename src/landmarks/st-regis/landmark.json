@@ -96,5 +96,6 @@
   ],
   "azimuth": -0.5,
   "focusZoom": 18,
-  "pinBearing": 20
+  "pinBearing": 20,
+  "streets": "wan-chai"
 }

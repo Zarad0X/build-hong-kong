@@ -16,8 +16,9 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
     slender: { height: [8, 14], wide: .62, crown: .7, flat: 1, open: { limbs: 5, forks: 5, rise: 1.5, clump: .3 }, leaf: "feather", tone: [.74, .8, .6], bark: [.3, .27, .23] },
   };
   const PALMS = {
-    royal: { height: [8, 14], fronds: 17, reach: 3.9, girth: .026, bark: [.52, .5, .45], tone: [.82, .95, .72] },
-    foxtail: { height: [5, 10], fronds: 10, reach: 2.75, girth: .017, bark: [.33, .30, .265], tone: [.50, .47, .50] },
+    // Leaves and trunk of the royal palm by two photographs in Gloucester Road, 2024-04 and 2024-07: a dark greyish green, the trunk grey-brown.
+    royal: { height: [8, 14], fronds: 21, reach: 3.9, girth: .026, bark: [.23, .21, .185], tone: [.64, .52, .82] },
+    foxtail: { height: [5, 10], fronds: 10, reach: 2.75, girth: .017, bark: [.27, .245, .215], tone: [.54, .44, .66] },
     fan: { height: [4, 9], fronds: 34, reach: 1.7, girth: .02, bark: [.3, .26, .21], tone: [.66, .66, .56] },
     date: { height: [5, 10], fronds: 34, reach: 3.1, girth: .036, bark: [.27, .23, .18], tone: [.72, .82, .66] },
   };

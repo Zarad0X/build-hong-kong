@@ -6,6 +6,7 @@
 // outline of that area inside `blocks`, corner by corner. Areas may overlap: a place belongs to the first area of this
 // list that reaches it, and a later one fills only what is left around it. `paving` is what the pavements are laid with (brick, or
 // concrete slabs when it is left out) and `kerb` how wide the kerbstones are;
+// `asphalt` and `brick` do the same for its roads and its red pavements (surface.js);
 // `leaves` darkens or shifts the leaves of its street trees, [red, green, blue], after a photograph.
 window.HK_STREETS=[
   {id:"central-west",coordinates:[114.1575,22.2864],box:[-540,-420,640,500],blocks:[-463,-300,640,434],props:["grove"],
@@ -35,5 +36,7 @@ window.HK_STREETS=[
       "districts/ground/fronts.js","districts/ground/old.js","districts/ground/tst-west.js","districts/ground/tst-east.js","districts/ground/tst-north.js","districts/ground/tst-one.js","districts/ground/tst-lanes.js","districts/ground/tst-park.js","districts/ground/tst-salisbury.js","districts/ground/tst-terrace.js","districts/ground/tst-garden.js","districts/ground/tst-museum.js","districts/ground/tst-kimberley.js","districts/ground/tst-signs.js","districts/ground/tst-fronts.js"],
     planting:["districts/ground/trees.js","districts/ground/tst-trees.js","districts/ground/tst-traffic.js"]},
 ];
+// What lays a piece of such a surface round one landmark in the viewer ("streets" in its landmark.json), with the area's own ground.
+window.HK_STREET_PIECE=["districts/ground/surface.js","districts/ground/piece.js"];
 // The ordinary city from afar, fetched once the opening view stands.
 window.HK_FAR_SCRIPTS=["districts/ground/far-city.js"];

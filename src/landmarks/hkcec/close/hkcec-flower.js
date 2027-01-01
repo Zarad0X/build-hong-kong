@@ -17,7 +17,7 @@
   view.mapping=T.EquirectangularReflectionMapping;
   const leafs=K.hk.canvas(256,256,c=>{const r=K.hk.rng(7);c.fillStyle="#fff";c.fillRect(0,0,256,256);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=r();c.fillStyle=v<.5?`rgba(120,84,30,${.02+v*.16})`:`rgba(255,250,225,${v*.2})`;c.fillRect(x*32+r()*3-1,y*32+r()*3-1,32,32);}c.strokeStyle="rgba(96,62,18,.16)";for(let i=0;i<26;i++){const x=(r()*8|0)*32+r()*2,y=(r()*8|0)*32,w=32;c.beginPath();r()<.5?(c.moveTo(x,y),c.lineTo(x+w,y)):(c.moveTo(x,y),c.lineTo(x,y+w));c.stroke();}});leafs.wrapS=leafs.wrapT=T.RepeatWrapping;
   const gilt="#f4d793",gold=new T.MeshBasicMaterial({color:gilt,envMap:view,map:leafs,vertexColors:true,side:T.DoubleSide}),knob=new T.MeshBasicMaterial({color:gilt,envMap:view});
-  K.nights.push(n=>{for(const k of[gold,knob])k.color.set(gilt).lerp(new T.Color("#7d6236"),n);});
+  K.nights.push(n=>{for(const k of[gold,knob])k.color.set(gilt).lerp(new T.Color("#8f7142"),n);});
   {const part=({pos,col,uv,ix})=>{const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(pos,3));q.setAttribute("color",new T.Float32BufferAttribute(col,3));q.setAttribute("uv",new T.Float32BufferAttribute(uv,2));q.setIndex(ix);q.computeVertexNormals();return q;},set=(q,a)=>{const o=new T.Mesh(q,gold);o.position.set(X,0,Z);o.rotation.y=a;o.castShadow=true;g.add(o);};
     const{petal,bowl}=window.HKCEC_WING.close,one=part(petal());for(let k=0;k<5;k++)set(one,.31+k*pi*.4);set(part(bowl()),.31);}
 

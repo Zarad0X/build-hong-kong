@@ -332,6 +332,11 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     "shui-on"(b,st){level(b,st,{deck:"#1e2c37",under:"#2b3942",deep:.55,side:{glass:"#93aeb0",hand:"#1e2c37",stiles:1.5,stile:"#1e2c37"},pier:{colour:"#1e2c37",r:.2,n:4}});},
     // The terrace along Causeway Centre (2022-05): paved in bands, a screen of glass between grey uprights taller than a man.
     causeway(b,st){level(b,st,{deck:"#c9c4b8",under:"#a8a398",tiles:1,deep:.9,side:{wall:"#b9b4a8",high:.35,glass:"#9fbcae",to:1.75,stiles:1.5,stile:"#8d9496"},pier:{colour:"#8a5f4e",r:.55,n:4}});},
+    // Over Harbour Road at Tonnochy Road (2022-05): a deep flat roof, dark below and edged in turquoise, on dark beams that pairs of slanting
+    // struts carry from a solid parapet of beige grey.
+    tonnochy(b,st){const h=b.half,dark="#1d2030";level(b,st,{deck:"#a39c95",under:"#86807a",floor:"#8f8a82",deep:.6,roof:{colour:"#2f8a88",under:dark,thick:.56,high:2.7,out:.34},side:{wall:"#a8a19a",high:.95},pier:{colour:"#a39c95",r:.5,n:4}});
+      for(const k of [-1,1]){const u=k*(h+.1);sweep(st,PAINT,dark,rect(u-.13,u+.13,2.08,2.72));sweep(st,PAINT,"#3b3735",rect(u-.1,u+.1,.95,1.15));
+        for(const o of along(st,7.2,2.4))for(const d of [-1.25,1.25]){const q=between(st,o.s+d),A=at(o,u,1.13),B=at(q,u,2.1);for(const [x,y] of [[.1,0],[0,.1]])quad(solid,METAL,"#5d5650",[[A[0]-o.tx*x,A[1]-y,A[2]-o.tz*x],[A[0]+o.tx*x,A[1]+y,A[2]+o.tz*x],[B[0]+o.tx*x,B[1]+y,B[2]+o.tz*x],[B[0]-o.tx*x,B[1]-y,B[2]-o.tz*x]]);}}},
     // A plain covered link, where no photograph shows what it looks like: slab, flat roof, bars. Inferred.
     plain(b,st){
       const h=b.half,H=3.1,grey="#b3b0a7";

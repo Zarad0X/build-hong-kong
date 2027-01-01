@@ -190,7 +190,8 @@ async function main(){
       let best=null;for(let d=0;d<=b.every*.45&&!best;d+=.5)for(const u of spread.length>1?[0]:[0,.5,-.5,1,-1,1.5,-1.5])for(const k of [1,-1]){if(!best&&s+d*k>.8&&s+d*k<L-.8&&free(s+d*k,u))best=[round(s+d*k),u];}
       if(best)b.columns.push(best);else notes.push(`${b.name}: no room for a column near ${point(b.line,s).at.map(Math.round).join(", ")}`);
     }
-    b.line=b.line.map(p=>p.map(round));delete b.every;delete b.joins;delete b.shut;delete b.through;delete b.awaits;
+    b.line=b.line.map(p=>p.map(round));delete b.every;delete b.joins;delete b.shut;delete b.through;
+    if(b.awaits&&b.doors){b.doors=b.doors.filter(([end])=>!b.awaits[end]);if(!b.doors.length)delete b.doors;}delete b.awaits; // the landmark draws that door
   }
   // `"ends":"unchecked"` in the list: an area made before these two questions were asked; they are told, not enforced.
   const roads=stranded(stairs,streets),feet=stranded(stairs,streets,tarmac(ctx.HK_GROUND_DATA?.[id])).filter(t=>!roads.includes(t)),late=spec.ends==="unchecked";if(late)notes.unshift(...blind,...feet);

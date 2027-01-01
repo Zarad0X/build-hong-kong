@@ -9,8 +9,6 @@ const BENCH=[175.9,-229.5,180.3,-228.7,185.3,-228.1,189.6,-228.6,212.7,-228.6,22
 const COVERED=[[136.2,-292.8],[133.6,-317],[132.5,-330],[134.2,-337],[146.2,-375]];
 // Lamps on the middle strips: [where, which way the road runs, arms].
 const LAMPS=[[[-410,-160],[-205,-153.5]],[[-395,-139.5],[-205,-135]],[[121,-300],[122,-222]],[[160,-137],[240,-123.5]],[[262,-127],[345,-131]]];
-// Trees of the podium garden west of the Convention Plaza, 3.6 m above the street (crowns in the picture of 2025-04-15).
-const GARDEN=[[-156.8,-14.2,5.6],[-204.2,-37.8,5.6],[-216.2,-4.2,5.6],[-185.8,-44.2,5.6],[-173.8,-21.8,5.6],[-169.8,-56.2,5.6],[-167.8,-42.2,5.6],[-122.2,17.2,5.6],[-203.2,-3.8,5.1],[-210.8,-26.8,5.1],[-184.2,-56.8,5.1],[-195.8,-50.8,4.5],[-163.2,-25.8,4.0],[-193.8,-33.8,4.0],[-168.8,-11.2,4.0],[-126.8,-2.2,3.4],[-203.2,-13.8,3.4],[-217.8,-15.8,3.4],[-213.2,6.2,3.4],[-144.8,-14.8,2.8],[-177.2,-38.8,2.8],[-122.8,-54.8,2.8],[-129.2,6.2,2.8],[-180.2,-14.2,2.8],[-160.2,-59.8,2.8],[-185.8,-34.2,2.8],[-213.8,-35.2,2.2],[-133.8,-2.2,2.2],[-211.2,-14.2,2.2],[-179.8,-28.8,2.2],[-163.3,-45.9,2.6],[-154.3,-46.0,2.6],[-150.0,-49.0,2.6],[-159.4,-48.9,2.6]];
 // The middle of Gloucester Road: a low concrete wall on both sides of a hedge, palms between (2022-12-13, 2024-04-04).
 const MEDIAN=[[-120,172],[-33,169.5],[24,163.5],[100,155.5],[200,145.5],[288,137],[360,127],[400,116]];
 const HEDGE=MEDIAN.slice(1).flatMap((q,i)=>{const p=MEDIAN[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.round(l/2.3);return Array.from({length:n},(_,k)=>[p[0]+(q[0]-p[0])*k/n,.3,p[1]+(q[1]-p[1])*k/n,2.7,1.15,0]);});
@@ -24,7 +22,7 @@ const ROUND=Array.from({length:30},(_,i)=>207+i*4.1).filter(x=>x<330).map(x=>[x,
 const HIGHHEDGE=Array.from({length:22},(_,i)=>[180+i*1.7,0,-214.6+.06*i*1.7,2.2,1.75,0]);   // behind the lawn of the promenade (2022-10-13)
 const LOW=[...BEDS.flatMap(({x,z,a,b,l,w,h})=>{const n=Math.max(1,Math.round(l*2/1.9)),m=Math.max(1,Math.round(w*2/1.9)),o=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++){const u=-l+(i+.5)*2*l/n,t=-w+(j+.5)*2*w/m;o.push([x+a*u-b*t,.12,z+b*u+a*t,Math.min(2.7,Math.max(2*l/n,2*w/m)*1.3),h,0]);}return o;}),
   ...LONG.slice(1).flatMap((q,i)=>{const p=LONG[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.round(l/2);return Array.from({length:n},(_,k)=>[.9,-1.1].filter(d=>i||d<0).map(d=>[p[0]+(q[0]-p[0])*(k+.5)/n,.2,p[1]+(q[1]-p[1])*(k+.5)/n+d*(i?1:.5),2.6,.75,0])).flat();}),...ROUND,...HIGHHEDGE],SIDES=Object.values(window.HK_WC_SIDES??{});
-return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GARDEN.map(([x,z,r])=>[x,3.6,z,r,0,3]),...HEDGE,...LOW,...SIDES.flatMap(s=>s.shrubs??[])],make(kit){
+return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...HEDGE,...LOW,...SIDES.flatMap(s=>s.shrubs??[])],make(kit){
   const {front,street,pipe}=kit;for(const side of SIDES)side.make(kit);
   const at=(p,q,o)=>front(p[0],-p[1],q[0],-q[1],o),far=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),along=(line,f)=>line.slice(1).forEach((q,i)=>{if(far(line[i],q)>.3)f(at(line[i],q),far(line[i],q),line[i],q);});
   const STEEL="9a9d9c",TIMBER="b5875c",BRONZE="5d5a50";
@@ -94,8 +92,6 @@ return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GA
   along(COVERED,(F,L)=>{const R=4.05,arc=Array.from({length:9},(_,i)=>{const a=Math.PI*(i/8);return [3.15+1.5*Math.sin(a),-R*Math.cos(a)];});
     for(let i=1;i<9;i++){const [v0,w0]=arc[i-1],[v1,w1]=arc[i];F.slope(0,L,Math.min(v0,v1),v0<v1?w0:w1,Math.max(v0,v1),v0<v1?w1:w0,{colour:"d9dad5",kind:"metal",dirt:.4});}
     const n=Math.max(1,Math.round(L/5));for(let k=0;k<=n;k++)for(const w of [-3.5,3.5])F.box(Math.min(L-.2,k*L/n),Math.min(L,k*L/n+.2),0,3.5,w-.1,w+.1,{colour:"c9ccca",kind:"paint",skip:"ut",dirt:.4});});
-  // From the footbridge of Shui On Centre down into the garden.
-  {const F=at([-139.9,14.1],[-135.1,14.1]);for(let k=0;k<15;k++)F.box(k*.3,k*.3+.3,3.6,6.1-(k+1)*.167,-1.75,1.75,{colour:"a8a295",kind:"stone",skip:"u",dirt:.5,small:true});for(const w of [-1.6,1.6])pipe([[-139.9,7.1,14.1+w],[-135.4,4.6,14.1+w]],.03,{colour:STEEL,kind:"metal",sides:5});}
   // The foot of the ramp from Fenwick Pier Street, solid until the footbridge takes over (the foot of the ramp: fall inferred).
   {let run=0;const line=[[-244.3,-41.2],[-244.8,-39.7],[-245.7,-38.3],[-246.6,-37.4],[-247.6,-36.6],[-249.0,-36.6],[-250.2,-36.5],[-251.7,-36.7],[-252.7,-37.2]];along(line,(F,L)=>{for(let u=0;u<L;u+=.5)F.box(u,Math.min(L,u+.5),0,.05+(run+u)*0.1055,-1.5,1.5,{colour:"a5a49d",kind:"stone",skip:"u",dirt:.5,small:true});run+=L;});}
   // The floating pier of the cross-harbour ferries and its two gangways: a pontoon under a flat white roof (2025-04-15; heights inferred).

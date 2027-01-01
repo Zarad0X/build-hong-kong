@@ -8,7 +8,7 @@ import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
-import {allowed,beside,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts} from "./blocks.mjs";
+import {allowed,beside,carrier,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts,sortOf} from "./blocks.mjs";
 import {clashes,loose} from "./walkways.mjs";
 import {landmarkViews} from "./street.mjs";
 
@@ -191,6 +191,9 @@ test("what a photograph says about a wall reaches the house",()=>{
   assert.deepEqual(finishes(f,f.parts[1]),{ac:0,ledges:[[30,1,.2]],bays:{every:3,wide:2,deep:1,from:10,to:25},window:{lo:.2}});
   assert.equal(finishes({kind:1},{h:9,base:0,floors:2}),null);
   assert.deepEqual([unread({w1:f}).length,unread({w1:{...f,windows:{}}}).length,unread({w1:{parts:[{h:9,words:{ribs:1}}]}}).length],[0,1,1]);
+  assert.deepEqual([{rim:.9},{rim:"c9962e"},{parts:[{h:9,words:{dirt:"some"}}]},{sides:[{facing:[1,0],ac:null}]}].map(w=>sortOf({w1:w}).length),[0,1,1,0],"a colour where a height belongs");
+  const rows=[[1,0,15],[1,15,88.7],[2,0,90]];
+  assert.deepEqual([[4,6],[20,22],[88.8,95],[99,104]].map(([a,b])=>carrier(rows,1,a,b)?.[2]),[15,88.7,88.7,undefined],"letters on a roof hang on the part under them");
 });
 test("a wall said for the way it looks wears that, and the others stay as they were",async()=>{
   const c=await atlasContext();await c.HK_LOADER.files(["districts/ground/blocks.js"]);

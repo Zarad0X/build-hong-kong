@@ -142,6 +142,12 @@ export function finishes(f,part){
 // A field nobody reads is a finish that silently goes missing: 160 of the 260 houses of Tsim Sha Tsui once lost theirs so.
 export const unread=facts=>Object.entries(facts).flatMap(([k,f])=>[[f,FACT],...(f.parts??[]).map(p=>[p,PART])].flatMap(([o,known])=>[...Object.keys(o).filter(n=>!known.includes(n)&&!FINISH.includes(n)),...Object.keys(o.words??{}).filter(n=>!FINISH.includes(n))].map(n=>`${k} ${f.name??""}: "${n}" is not a field the blocks know`)));
 
+// Words that are a height or a share: a colour written there makes corners that are not numbers, and the whole house is not drawn.
+const NUMBER=["rim","hue","dirt","ac"];
+export const sortOf=facts=>Object.entries(facts).flatMap(([k,f])=>[f,...(f.parts??[])].flatMap(o=>[o,o.words,...(o.sides??[]),...(o.words?.sides??[])].filter(Boolean)).flatMap(o=>NUMBER.filter(n=>o[n]!==undefined&&o[n]!==null&&!Number.isFinite(o[n])).map(n=>`${k} ${f.name??""}: "${n}" is a number, not ${JSON.stringify(o[n])}`)));
+// The part that carries a sign: the one behind it, or the highest one under letters that stand on its roof.
+export const carrier=(rows,key,low,high)=>{const own=rows.filter(r=>r[0]===key),mid=(low+high)/2;return own.find(r=>r[1]<=mid&&r[2]>=mid)??own.filter(r=>low>=r[2]-1&&low<=r[2]+4).sort((a,b)=>b[2]-a[2])[0];};
+
 async function main(){
   const [id,osm,table,planted]=process.argv.slice(2);
   if(!table){console.log("npm run blocks -- <id> <overpass.json> <facts.json>");process.exit(1);}
@@ -167,7 +173,7 @@ async function main(){
   }
   rows.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   const ctx=await atlasContext();await ctx.HK_LOADER.files(["districts/ground/surface.js",`districts/ground/${id}.js`]);
-  const {decks,streets}=ctx.buildStreetGround(id,{box:place.box}).userData,checked=Object.fromEntries(Object.entries(facts).filter(([,f])=>f.checked).map(([k,f])=>[k.slice(1),f.checked])),wrong=[...unread(facts),...doubts(rows,decks,checked),...rows.flatMap(([key,base,h,floors,,,,,rings,w])=>sideDoubts({base,h,floors},rings[0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]),w?.sides).map(t=>`${key} from ${base} m: ${t}`))];
+  const {decks,streets}=ctx.buildStreetGround(id,{box:place.box}).userData,checked=Object.fromEntries(Object.entries(facts).filter(([,f])=>f.checked).map(([k,f])=>[k.slice(1),f.checked])),wrong=[...unread(facts),...sortOf(facts),...doubts(rows,decks,checked),...rows.flatMap(([key,base,h,floors,,,,,rings,w])=>sideDoubts({base,h,floors},rings[0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]),w?.sides).map(t=>`${key} from ${base} m: ${t}`))];
   for(const key of new Set(rows.map(r=>r[0]))){const [k,f]=Object.entries(facts).find(([k])=>k.slice(1)===String(key));if(!f.checked&&(!f.by||f.by==="guess"))wrong.push(`${k} ${f.name??""}: its colours have no source (by)`);}
   if(wrong.length){console.log("Not written. These facts disagree:\n  "+wrong.join("\n  "));process.exit(1);}
   await writeFile(path.join(source,`districts/ground/${id}-blocks.js`),`// Ordinary buildings of ${id}: outlines from OpenStreetMap (© OpenStreetMap contributors, ODbL), heights and colours as\n// explained in docs/blocks.md. [osm id, foot, top, floors, kind, wall, glass, roof, outlines in decimetres]\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_BLOCK_DATA??={})[${JSON.stringify(id)}]=[\n${rows.map(r=>JSON.stringify(r)).join(",\n")}\n];\n`);
@@ -185,8 +191,8 @@ async function main(){
 async function writeSigns(id,rows,facts){
   const list=[],from={},ways={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
   for(const [key,f] of Object.entries(facts))for(const {text,side,along,low,high,wide,ink,board,projecting,date} of f.signs??[]){
-    const part=rows.find(r=>r[0]===Number(key.slice(1))&&r[1]<=(low+high)/2&&r[2]>=(low+high)/2);
-    if(!part)continue;
+    const part=carrier(rows,Number(key.slice(1)),low,high);
+    if(!part){if(rows.some(r=>r[0]===Number(key.slice(1))))console.log(`${key} ${f.name??""}: no wall or roof at ${low} to ${high} m for the sign "${text}"`);continue;}
     if(!text||!date||!ways[side]||!(high>low))throw new Error(`${key}: a sign needs text, side, low, high and the date of its photograph`);
     const ring=part[8][0],n=ring.length/2,at=i=>[ring[(i%n)*2],ring[(i%n)*2+1]],turn=Math.sign(Array.from({length:n},(_,i)=>{const [a,b]=at(i),[c,d]=at(i+1);return a*d-c*b;}).reduce((a,b)=>a+b,0));
     // From the street a wall runs left to right with the building behind it.

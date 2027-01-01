@@ -1614,7 +1614,7 @@
       button.setAttribute("aria-pressed","false");
       button.addEventListener("click",()=>{
         // Until the model has loaded, a chosen view is kept and applied when it opens.
-        if(!window.HK_LOADER.ready(current.id,"close")){requestedView=id;return;}
+        if(!window.HK_LOADER.ready(current.id,"viewer")){requestedView=id;return;}
         studio?.setView(id);
       });
       return button;
@@ -1655,13 +1655,13 @@
         message.textContent="此瀏覽器無法載入 WebGL 模型。";
       }
     };
-    // The viewer needs the landmark's close scripts (src/landmarks/<id>/close/), and a
-    // district needs its members'. They are fetched the first time the model is opened.
+    // The viewer needs the landmark's close scripts (src/landmarks/<id>/close/) and the ground of its
+    // street area, and a district needs its members'. They are fetched the first time the model is opened.
     const loader=window.HK_LOADER;
     modelRequest=current;
-    if(loader.ready(current.id,"close")){show();return;}
+    if(loader.ready(current.id,"viewer")){show();return;}
     hide(true);
-    loader.load(current.id,"close").then(()=>{
+    loader.load(current.id,"viewer").then(()=>{
       if(modelRequest===current&&dialog.open) show();
     },()=>{
       if(modelRequest===current) message.textContent="模型未能載入，請檢查網絡後重新打開。";

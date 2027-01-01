@@ -5,7 +5,8 @@
 // on OpenStreetMap. Everything lies flat and is painted in order, later over earlier, by a shader that
 // works in metres: asphalt with wheel tracks and patches, slabs, brick, grass, water. Road decks above
 // the street are separate solid parts. Nothing here can be clicked.
-window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),deck=6.2}={}){
+// With `clip`, a smaller box, only that much of the ground is seen, without the decks (piece.js).
+window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/7),deck=6.2}={}){
   const T=window.THREE,D=window.HK_GROUND_DATA[id],root=new T.Group();
   const KIND={water:0,paving:1,brick:2,mixed:2.3,grass:3,earth:4,asphalt:5,kerb:6,road:7,island:8,zebra:9,tram:10,bay:11,setts:12};
   const sheet=()=>({pos:[],road:[],kind:[],index:[]});
@@ -150,6 +151,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
   for(const list of D.rails??[]){const r={points:metres(list),lanes:1,oneway:1,layer:0,rank:0};r.trace=trace(r);if(r.trace.length>1)ribbon(flat,r,1.22,"tram");}
   for(const [kind,list] of D.areas)if(kind==="island")area(metres(list),kind);
   for(const [cx,cz,signals] of D.crossings){
+    if(clip&&(cx/10<clip[0]-20||cx/10>clip[2]+20||cz/10<clip[1]-20||cz/10>clip[3]+20))continue;
     // A crossing lies square to the road nearest to its recorded point.
     let best=null;for(const r of streets)if(r.rank)for(const o of r.trace){const d=Math.hypot(o.x-cx/10,o.z-cz/10);if(!best||d<best.d)best={d,o,r};}
     if(!best||best.d>4)continue;const {o,r}=best;if(r.slabs)continue;const w=r.half,l=signals?1.5:2,tx=o.nz,tz=-o.nx,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>vertex(flat,o.x+o.nx*w*u+tx*l*v,0,o.z+o.nz*w*u+tz*l*v,"zebra",u*w,v*l,w,signals,l));
@@ -160,7 +162,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
 
   // ---- One material: colour, roughness and marks by kind, all in metres. ----
   const near=boxes.filter((n,i)=>i!==turn&&n.box[0]<x1&&n.box[2]>x0&&n.box[1]<z1&&n.box[3]>z0).slice(0,4);
-  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade},hkIn:{value:1},hkRoad:{value:new T.Vector3(...all[turn]?.asphalt??[1,1,1])},hkBrick:{value:new T.Vector3(...all[turn]?.brick??[1,1,1])},
+  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...clip??box)},hkFade:{value:fade},hkIn:{value:1},hkRoad:{value:new T.Vector3(...all[turn]?.asphalt??[1,1,1])},hkBrick:{value:new T.Vector3(...all[turn]?.brick??[1,1,1])},
     hkNext:{value:Array.from({length:4},(_,i)=>near[i]?new T.Vector4(...near[i].box):new T.Vector4(1e6,1e6,1e6,1e6))},hkNextFade:{value:Array.from({length:4},(_,i)=>near[i]?.fade??1)}};
   // Decks do not fade towards a neighbour that carries them on.
   const far=solid=>`${solid?"uniform vec4 hkNext[4];uniform float hkNextFade[4];":""}
@@ -273,7 +275,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
   // ---- Decks: a slab, parapets and columns under the recorded line; how the columns stand is estimated. ----
   const up=lines.filter(r=>r.layer&&r.trace.length>1),raisedParts=new T.Group();root.add(raisedParts);
   const stands=root.userData.columns=[];   // where the columns of the decks stand: x, z, radius
-  if(up.length){
+  if(up.length&&!clip){
     for(const r of up)ribbon(raised,r,o=>widthAt(r,o),"road",.02);
     const joined=(r,x,y,z)=>up.some(q=>q!==r&&q.trace.some((o,i)=>{if(!i)return false;const a=q.trace[i-1],vx=o.x-a.x,vz=o.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*vx+(z-a.z)*vz)/(vx*vx+vz*vz||1)));return Math.abs(a.y+(o.y-a.y)*t-y)<1.6&&Math.hypot(x-a.x-vx*t,z-a.z-vz*t)<widthAt(q,o)-.15;}));
     const pos=[],index=[],quad=(a,b,c,d)=>{const i=pos.length/3;pos.push(...a,...b,...c,...d);index.push(i,i+1,i+2,i,i+2,i+3);};

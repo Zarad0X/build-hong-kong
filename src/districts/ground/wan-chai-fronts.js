@@ -24,7 +24,8 @@
 
   // ==== 華潤大廈（2022-01-15 兩張向陽的照片）：銀白鋁直鰭，每三米一條，約佔開間三分之一，中間是整片藍黑反光玻璃；兩米闊的銀灰金屬板轉角柱，有橫縫；二十八米以下每條鰭分成兩片，中間透出玻璃。2024-04-04 一張陰天拍背光面，所以看來深灰；顏色取三張之間。 ====
   for(const [a,b] of [[[227.2,107.2],[284.2,103]],[[284.2,103],[281.5,66.2]],[[281.5,66.2],[224.5,70.5]],[[224.5,70.5],[227.2,107.2]]]){
-    const F=wall(a,b),n=Math.round(F.L/3),low=a[1]>100&&b[1]>100||a[0]<230?.1:12.2;for(const u of [0,F.L]){F.box(u?u-2:-.9,u?u+.9:2,.1,172.6,0,1.3,{colour:"949a9e",kind:"panel",dirt:.2,skip:"bu"});for(let v=3.9;v<172;v+=3.9)F.box(u?u-2:-.9,u?u+.9:2,v-.03,v+.03,1.3,1.32,{colour:"5f6569",kind:"paint",small:true,skip:"b"});}
+    const F=wall(a,b),n=Math.round(F.L/3),west=a[0]<230&&b[0]<230,low=a[1]>100&&b[1]>100?.1:west?12.75:12.2;   // below that the west side is the wall it shares with the St Regis
+    for(const u of [0,F.L]){if(!west)F.box(u?u-2:0,u?u:2,.1,12.75,0,1.3,{colour:"949a9e",kind:"panel",dirt:.2,skip:"bu"});F.box(u?u-2:-.9,u?u+.9:2,12.75,172.6,0,1.3,{colour:"949a9e",kind:"panel",dirt:.2,skip:"bu"});for(let v=3.9;v<172;v+=3.9){const e=v<12.75?0:.9;if(e||!west)F.box(u?u-2:-e,u?u+e:2,v-.03,v+.03,1.3,1.32,{colour:"5f6569",kind:"paint",small:true,skip:"b"});}}
     for(let i=1;i<n;i++){const u=F.L*i/n;F.box(u-.42,u-.05,28.4,171.1,.43,.62,{colour:"a9afb3",kind:"panel",skip:"bu",dirt:.25});F.box(u+.14,u+.42,28.4,171.1,.43,.52,{colour:"8d9498",kind:"panel",skip:"bu",dirt:.25});
       for(const k of [-.62,.34])F.box(u+k,u+k+.28,low,28.4,.02,.72,{colour:k<0?"a9afb3":"8d9498",kind:"panel",skip:"b",dirt:.3});}
     for(const v of low<1?[28.3,20,12.4]:[28.3,20])F.box(2,F.L-2,v,v+.16,.5,.66,{colour:"b9bdbd",...M,skip:"b"});}

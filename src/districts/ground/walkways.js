@@ -478,8 +478,8 @@ window.buildWalkways=function(id,{box,fade=70}={}){
             else if(mark>.5){vec2 q=vec2(p.x+p.y,p.x-p.y)*.7071,cell=floor(q/.9);float t=h1(cell);c=mix(c*mix(.62,1.18,step(.36,t)*.6+step(.7,t)*.4),c*.93,smoothstep(.05,.5,px));c*=1.-.4*joint(q,vec2(.9),.006);}
             else c*=1.-.3*joint(p,vec2(.6),.005);
             c*=.86+.28*broad;}
-          else if(k<2.5&&mark>.01){ // a net of thin cable: rhombs a little wider than high, slack between their clips; the mark is the width of one
-            vec2 q=vec2(p.x,p.y*1.25)/mark,g=vec2(q.x+q.y,q.x-q.y);g+=.05*sin(6.2832*g.yx);vec2 e=max(fwidth(g),vec2(.0001)),d=.5-abs(fract(g)-.5),l=1.-smoothstep(vec2(.03),vec2(.03)+e,d);float n=1.-smoothstep(.075,.075+e.x,length(d));
+          else if(k<2.5&&mark>.01){ // a net of thin cable: rhombs a little wider than high, almost straight between small square clips (2024-04); the mark is the width of one
+            vec2 q=vec2(p.x,p.y*1.25)/mark,g=vec2(q.x+q.y,q.x-q.y);g+=.018*sin(6.2832*g.yx);vec2 e=max(fwidth(g),vec2(.0001)),d=.5-abs(fract(g)-.5),l=1.-smoothstep(vec2(.011),vec2(.011)+e,d);vec2 b=vec2(d.x+d.y,abs(d.x-d.y))*.7071;float n=1.-smoothstep(.046,.046+e.x,max(b.x,b.y));
             cover=mix(max(max(l.x,l.y),n),.13,smoothstep(.12,.45,max(e.x,e.y)));rough=.6;}
           else if(k<2.5){ // bars every 13 cm; from far off, as much cover as they give
             float w=max(fwidth(p.x),.0001),d=abs(fract(p.x/.13)-.5)*.13,line=1.-smoothstep(.016-w*.5,.016+w*.5,d);cover=mix(line,.3,smoothstep(.04,.1,w));rough=.5;}

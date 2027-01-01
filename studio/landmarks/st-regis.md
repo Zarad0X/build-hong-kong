@@ -124,8 +124,8 @@
 | 1 HARBOUR DRIVE | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_14.jpg) |
 | ST REGIS | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
 | HONG KONG | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
-| STREGISHONG | 沒有依據 | 照片沒有這個寫法，是「ST REGIS／HONG KONG」逐行抽字時連在一起；08.jpg 的牌上實際是 ST REGIS 和 HONG KONG，模型的字相符 |
-| KONGSTREGISHONG | 沒有依據 | 同上，是兩塊招牌的字首尾相連，不是另一塊招牌 |
+| STREGISHONG | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
+| KONGSTREGISHONG | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
 
 ### 量色
 

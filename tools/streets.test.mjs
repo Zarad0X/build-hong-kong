@@ -8,16 +8,17 @@ import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
-import {allowed,beside,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts} from "./blocks.mjs";
-import {clashes,loose} from "./walkways.mjs";
+import {allowed,beside,carrier,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts,sortOf} from "./blocks.mjs";
+import {clashes,loose,stranded,tarmac} from "./walkways.mjs";
+import {badEnds,faces,walkEnds} from "./walk-ends.mjs";
 import {landmarkViews} from "./street.mjs";
 
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
 test("every street surface names the scripts that build it",async()=>{
-  const {HK_STREETS,HK_FAR_SCRIPTS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
+  const {HK_STREETS,HK_FAR_SCRIPTS,HK_STREET_PIECE}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
   assert(HK_STREETS.length);
-  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]).concat(HK_FAR_SCRIPTS));
+  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]).concat(HK_FAR_SCRIPTS,HK_STREET_PIECE));
   assert.deepEqual([...named].sort(),files.map(name=>"districts/ground/"+name).sort());
   for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
 });
@@ -108,6 +109,22 @@ test("the ordinary buildings and street trees of each surface build, and leave t
   }
 });
 
+test("a footway leads on over its whole width and has room over its deck",async()=>{
+  // A deck 4 m wide from x 0 to x 20 at 6 m, and what it meets.
+  const ask=(things,spec={})=>{const walks=faces(),solids=faces(),sheet=(to,a,b,c,d)=>{to.add(a,b,c,"thing");to.add(a,c,d,"thing");},floor=(x0,x1,z0,z1,y=6)=>sheet(solids,[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]),wall=x=>sheet(solids,[x,0,-5],[x,12,-5],[x,12,5],[x,0,5]);
+    floor(-9,0,-2,2);things({floor,wall});return badEnds({bridges:[{name:"a",half:2,line:[[0,6,0],[20,6,0]],...spec.b}],stairs:[],landings:[],lifts:[]},{bridges:[spec]},{walks,solids,known:new Set(["here"])}).length;};
+  assert.equal(ask(({floor})=>floor(20,25,-2,2)),0);assert.equal(ask(()=>{}),1,"into the air");assert.equal(ask(({floor})=>floor(20,25,0,2)),1,"half of it joined");
+  assert.equal(ask(({floor})=>floor(20,25,-2,2,7)),1,"a step of a metre");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(20.5);}),1,"a closed wall");
+  assert.equal(ask(({wall})=>wall(20.5),{b:{doors:[[1,1.7]]}}),0);assert.equal(ask(()=>{},{b:{doors:[[1,1.7]]}}),1,"a door with no house");
+  assert.equal(ask(({floor})=>{floor(20,25,-2,2);floor(8,12,-2,2,8);}),1,"2 m of headroom");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(10.2);}),1,"a wall across it");
+  assert.equal(ask(()=>{},{awaits:{1:"not-yet"}}),0);assert.equal(ask(()=>{},{awaits:{1:"here"}}),1);
+  const met={awaits:{1:"here"},doors:[[1,1.7]]};
+  assert.equal(ask(()=>{},{...met,awaits:{1:"not-yet"}}),0);assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(20.5);},met),0,"a door the landmark draws");
+  assert.equal(ask(({floor})=>floor(20,25,-2,2),met),1,"no wall for it");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(20.5);},{...met,doors:[[1,5.6]]}),1,"a door wider than the wall");
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id} of HK_STREETS.filter(s=>s.scripts.some(n=>n.endsWith("-walkways.js"))))if(JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).ends!=="unchecked")assert.deepEqual(await walkEnds(id),[]);
+});
+
 test("raised footways build, keep clear of roads and buildings, and say what each design rests on",async()=>{
   const {HK_STREETS}=await read("districts/streets.js");
   for(const {id,box,scripts,planting} of HK_STREETS.filter(street=>street.scripts.some(name=>name.endsWith("-walkways.js")))){
@@ -120,7 +137,8 @@ test("raised footways build, keep clear of roads and buildings, and say what eac
     for(const b of walks.userData.bridges)for(const [x,z] of b.columns){const at=offRoad([x,z],streets);assert(at&&Math.hypot(at[0]-x,at[1]-z)<.3,`${b.name}: column on a road at ${x.toFixed(1)}, ${z.toFixed(1)}`);}
     assert.deepEqual(loose({bridges,stairs,lifts,landings},decks,columns,ctx.HK_BLOCK_DATA[id]),[]);
     for(const [x,z] of ctx.HK_STREET_TREES[id])assert(bridges.every(b=>beside(b,x/10,z/10)>=b.half),`tree under a bridge at ${x/10}, ${z/10}`);
-    const spec=JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).bridges;
+    const table=JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")),spec=table.bridges;
+    assert.deepEqual(stranded(stairs,streets,table.ends==="unchecked"?[]:tarmac(ctx.HK_GROUND_DATA[id])),[]);
     assert.equal(spec.map(b=>b.name).join(),bridges.map(b=>b.name).join(),"run npm run walkways again");
     for(const kind of new Set(spec.map(b=>b.kind)))if(kind!=="plain")assert(spec.some(b=>b.kind===kind&&b.photos?.length),`${kind} has no photograph`);
   }
@@ -130,6 +148,8 @@ test("raised footways build, keep clear of roads and buildings, and say what eac
   assert.equal(clashes(flat(6),[{half:4,trace:[[30,12,-10],[30,12,0],[30,12,10]]}]).length,0,"under a road deck");
   const stair=(top,foot)=>({name:"s",half:1,style:"plain",top,foot}),alone=(s,{lifts=[],columns=[],bridges=flat(6),landings=[]}={})=>loose({bridges,stairs:s?[s]:[],lifts,landings},[],columns).length;
   assert.equal(alone(stair([20,6,3],[20,0,14])),0);
+  const foot=(x,z,tar)=>stranded([stair([20,6,z-11],[x,0,z])],[{half:4,trace:[[0,0,30],[60,0,30]]}],tar).length,bay=[[[10,14],[30,14],[30,26],[10,26]]];
+  assert.equal(foot(20,14),0);assert.equal(foot(20,28),1,"on a carriageway");assert.equal(foot(20,20,bay),1,"in a bus bay");assert.equal(foot(20,14.4,bay),0,"at its kerb");
   assert(alone(stair([20,6,20],[20,0,9])),"upside down, its top in the air");
   assert(alone(stair([20,6,3],[20,0,6])),"too steep");
   assert(alone(stair([20,6,3],[20,0,14]),{columns:[[20,9,.8]]}),"a road column in the stair");
@@ -158,6 +178,12 @@ test("two surfaces in one plane are found, and hidden contacts are not",async()=
     put("#888888",10,1,10,.5);put("#cc2222",4,1,4,y);g.updateMatrixWorld(true);return g;};
   assert(flickerReport(ctx,scene(.5)).length,"tops at the same height flicker");
   assert.equal(flickerReport(ctx,scene(1.5)).length,0,"a block standing on another does not");
+  // A roofed hall of boxes, 20 m deep, with two panels in one plane on its far wall: seen once one walks in, if it has a door.
+  const hall=door=>{const g=new T.Group(),put=(color,w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));m.position.set(x,y,z);g.add(m);};
+    put("#999999",8,1,20,0,-.5,0);put("#999999",8,1,20,0,4.5,0);put("#999999",1,6,20,-4,2,0);put("#999999",1,6,20,4,2,0);put("#999999",8,6,1,0,2,-10);put("#999999",door?5:8,6,1,door?-1.5:0,2,10);
+    put("#222222",2,2,.2,0,2,-9.4);put("#eeeeee",2,2,.2,1,2,-9.4);g.updateMatrixWorld(true);return g;};
+  assert(flickerReport(ctx,hall(true)).some(f=>/222222/.test(f.pair)),"in a roofed room as well");
+  assert(!flickerReport(ctx,hall(false)).some(f=>/222222/.test(f.pair)),"but not where nobody can come");
 });
 
 test("facts that cannot both be right are found before anything is built",()=>{
@@ -191,6 +217,9 @@ test("what a photograph says about a wall reaches the house",()=>{
   assert.deepEqual(finishes(f,f.parts[1]),{ac:0,ledges:[[30,1,.2]],bays:{every:3,wide:2,deep:1,from:10,to:25},window:{lo:.2}});
   assert.equal(finishes({kind:1},{h:9,base:0,floors:2}),null);
   assert.deepEqual([unread({w1:f}).length,unread({w1:{...f,windows:{}}}).length,unread({w1:{parts:[{h:9,words:{ribs:1}}]}}).length],[0,1,1]);
+  assert.deepEqual([{rim:.9},{rim:"c9962e"},{parts:[{h:9,words:{dirt:"some"}}]},{sides:[{facing:[1,0],ac:null}]}].map(w=>sortOf({w1:w}).length),[0,1,1,0],"a colour where a height belongs");
+  const rows=[[1,0,15],[1,15,88.7],[2,0,90]];
+  assert.deepEqual([[4,6],[20,22],[88.8,95],[99,104]].map(([a,b])=>carrier(rows,1,a,b)?.[2]),[15,88.7,88.7,undefined],"letters on a roof hang on the part under them");
 });
 test("a wall said for the way it looks wears that, and the others stay as they were",async()=>{
   const c=await atlasContext();await c.HK_LOADER.files(["districts/ground/blocks.js"]);

@@ -10,6 +10,7 @@ import {fileURLToPath} from "node:url";
 import {atlasContext} from "./sandbox.mjs";
 import {source} from "./registry.mjs";
 import {beside,inside,landmarkCover,offRoad,street} from "./blocks.mjs";
+import {walkEnds} from "./walk-ends.mjs";
 
 const steepest=1/12,room=4;   // a walking slope; what a covered bridge needs from its floor to the top of its roof
 const length=line=>line.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-line[i][0],p[2]-line[i][2]),0);
@@ -76,6 +77,18 @@ export function loose({bridges,stairs,lifts,landings=[]},decks=[],columns=[],blo
   return out;
 }
 
+export const tarmac=data=>(data?.areas??[]).filter(a=>a[0]==="asphalt").map(a=>a[1].flatMap((v,i)=>i%2?[]:[[v/10,a[1][i+1]/10]]));
+// Where people come off: a stair must end on a pavement, not on a carriageway (`streets`) nor in a bay laid with asphalt
+// (`tar`, rings of [x,z]). `slack` is how far a foot may stand over a kerb.
+export function stranded(stairs,streets,tar=[],slack=.6){
+  return [...stairs].filter(s=>s.foot[1]===0).flatMap(s=>{
+    const [x,,z]=s.foot,to=offRoad([x,z],streets),place=`${x.toFixed(1)}, ${z.toFixed(1)}`;
+    if(!to||Math.hypot(to[0]-x,to[1]-z)>slack)return [`stair ${s.name}: comes down on a carriageway at ${place}`];
+    const bay=tar.find(r=>inside(r,x,z)&&Math.min(...r.map((p,i)=>{const q=r[(i+1)%r.length];return beside({line:[[p[0],0,p[1]],[q[0],0,q[1]]]},x,z);}))>slack);
+    return bay?[`stair ${s.name}: comes down in a bay or yard of asphalt at ${place}`]:[];
+  });
+}
+
 async function main(){
   const [id,osm,table]=process.argv.slice(2);
   if(!table){console.log("npm run walkways -- <id> <overpass.json> <bridges.json>");process.exit(1);}
@@ -98,7 +111,7 @@ async function main(){
   // A bridge that runs into another ends at its edge, a little inside so that a slanting end leaves no hole, and at its
   // level. The later one in the list gives way. Two that meet end to end in one direction are one walk.
   const meets=new Map(bridges.map(b=>[b,[null,null]])),tipOf=(b,end)=>end?b.line.at(-1):b.line[0],out=(b,end)=>{const [p,q]=end?[b.line.at(-2),b.line.at(-1)]:[b.line[1],b.line[0]],l=Math.hypot(q[0]-p[0],q[2]-p[2]);return [(q[0]-p[0])/l,(q[2]-p[2])/l];};
-  const stairs=[];
+  const stairs=[],blind=[];
   bridges.forEach((b,i)=>{for(const end of [0,1]){
     const tip=tipOf(b,end),dir=out(b,end),near=bridges.slice(0,i).filter(c=>onto(c,tip[0],tip[2]).over<1.2);if(!near.length)continue;
     const straight=near.find(c=>[0,1].some(e=>{const q=tipOf(c,e),d=out(c,e);if(Math.hypot(q[0]-tip[0],q[2]-tip[2])<.6&&d[0]*dir[0]+d[1]*dir[1]<-.7){meets.get(c)[e]="bridge";return true;}return false;}));
@@ -141,16 +154,27 @@ async function main(){
       stairs.push({name:String(f.s.ways[0]),top:[f.top[0],hit.y,f.top[1]],foot:[f.top[0]+f.dir[0]*run,0,f.top[1]+f.dir[1]*run],half:f.half,back:back<2.6?back:.5,style:f.s.style??"plain",...(f.s.moving?{moving:true}:{}),...(f.s.cover?{cover:f.s.cover}:{})});
     }
     return {y:hit.y,ring,rails,style:g[0].s.style??"plain"};});
-  const lifts=(spec.lifts??[]).map(l=>{const hit=edge(...l.at),k=(hit.b.half-.06)/hit.d;return {at:[l.at[0],hit.y,l.at[1]],from:[hit.at[0]+(l.at[0]-hit.at[0])*k,hit.at[1]+(l.at[1]-hit.at[1])*k]};});
+  // A floor set out by hand where bridges meet at a corner: [{ring, y, style, open, roof, posts}]. `open` are the edges, counted
+  // from the first corner, where a landmark's own deck goes on; the others get a railing unless a bridge joins there.
+  for(const {open=[],...l} of spec.landings??[]){
+    const rails=[];l.ring.forEach((p,i)=>{if(open.includes(i))return;const q=l.ring[(i+1)%l.ring.length],d=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.ceil(d/.1);let start=null;
+      for(let k=0;k<=n;k++){const x=p[0]+(q[0]-p[0])*k/n,z=p[1]+(q[1]-p[1])*k/n,free=edge(x,z).over>.05;if(free&&start===null)start=[x,z];if(start&&(!free||k===n)){if(Math.hypot(x-start[0],z-start[1])>.3)rails.push([...start,x,z]);start=null;}}});
+    landings.push({...l,rails});
+  }
+  const lifts=(spec.lifts??[]).map(l=>{const hit=edge(...l.at),k=(hit.b.half-.06)/hit.d;return {at:[l.at[0],hit.y,l.at[1]],from:[hit.at[0]+(l.at[0]-hit.at[0])*k,hit.at[1]+(l.at[1]-hit.at[1])*k],...Object.fromEntries(["frame","glass","strips"].filter(n=>l[n]).map(n=>[n,l[n]]))};});
   // Railings open wherever another floor joins; an end that leads nowhere gets a railing across it.
   const floors=[...landings.map(l=>l.ring),...lifts.map(({at,from})=>{const l=Math.hypot(at[0]-from[0],at[2]-from[1]),t=[(at[0]-from[0])/l,(at[2]-from[1])/l],P=(d,u)=>[from[0]+t[0]*d-t[1]*u,from[1]+t[1]*d+t[0]*u];return [P(-1.2,-1.2),P(l,-1.2),P(l,1.2),P(-1.2,1.2)];})];
   const rails=[],meet=(b,x,z)=>bridges.some(c=>c!==b&&onto(c,x,z).over<-.02)||floors.some(r=>within(r,x,z));
   for(const b of bridges){
     const L=length(b.line);
     for(const k of [-1,1]){let start=null;for(let i=0;i<=Math.ceil(L/.1);i++){const s=Math.min(L,i*.1),{at,across}=point(b.line,s),hit=meet(b,at[0]+across[0]*k*(b.half-.1),at[2]+across[1]*k*(b.half-.1));if(hit&&start===null)start=s;if(start!==null&&(!hit||s===L)){b.gaps.push([start-.12,s+.12,k]);start=null;}}}
-    for(const end of [0,1])if(!meets.get(b)[end]&&!b.joins?.includes(end)){
-      const {at,across}=point(b.line,end?L:0),d=out(b,end),built=[.4,1.2,2.4].some(q=>{const x=at[0]+d[0]*q,z=at[2]+d[1]*q;return cover.has(Math.floor(x)+","+Math.floor(z))||blocks.some(r=>r[1]<at[1]+2&&r[2]>at[1]+1&&inside(r[8][0].flatMap((v,i)=>i%2?[]:[[v/10,r[8][0][i+1]/10]]),x,z));});
-      if(built&&!b.shut?.includes(end))continue;notes.push(`${b.name}: ${end?"ends":"starts"} in the open, closed with a railing`);let start=null;const n=Math.ceil(b.half*20-2);
+    for(const end of [0,1])if(!meets.get(b)[end]&&!b.joins?.includes(end)&&!b.awaits?.[end]){
+      const {at,across}=point(b.line,end?L:0),d=out(b,end),steps=[.4,1.2,2.4].map(q=>[at[0]+d[0]*q,at[2]+d[1]*q]),built=steps.some(([x,z])=>cover.has(Math.floor(x)+","+Math.floor(z))),
+        house=!built&&blocks.find(r=>r[1]<at[1]+2&&r[2]>at[1]+1&&steps.some(([x,z])=>inside(r[8][0].flatMap((v,i)=>i%2?[]:[[v/10,r[8][0][i+1]/10]]),x,z))),where=`${b.name}: its ${end?"end":"start"} at ${at[0].toFixed(1)}, ${at[2].toFixed(1)}`;
+      if(house&&!b.shut?.includes(end)&&!b.doors?.some(v=>v[0]===end)&&!b.through?.includes(end))blind.push(`${where} stops at a wall of ${house[0]}; give it \`doors\`, or list it in \`through\` where the building is drawn open`);
+      if((built||house)&&!b.shut?.includes(end))continue;
+      if(!b.shut?.includes(end)&&!floors.some(r=>Math.min(...r.map(([x,z])=>Math.hypot(x-at[0],z-at[2])))<b.half+1.2))blind.push(`${where} leads nowhere; carry it on, or list it in \`shut\` and say why in the notes`);
+      let start=null;const n=Math.ceil(b.half*20-2);
       for(let i=0;i<=n;i++){const u=-b.half+.1+(2*b.half-.2)*i/n,x=at[0]+across[0]*u,z=at[2]+across[1]*u,free=!meet(b,x-d[0]*.1,z-d[1]*.1);if(free&&start===null)start=[x,z];if(start&&(!free||i===n)){if(Math.hypot(x-start[0],z-start[1])>.3)rails.push([b.kind,at[1],...start,x,z]);start=null;}}
     }
     b.gaps=b.gaps.map(g=>g.map(round));
@@ -166,10 +190,14 @@ async function main(){
       let best=null;for(let d=0;d<=b.every*.45&&!best;d+=.5)for(const u of spread.length>1?[0]:[0,.5,-.5,1,-1,1.5,-1.5])for(const k of [1,-1]){if(!best&&s+d*k>.8&&s+d*k<L-.8&&free(s+d*k,u))best=[round(s+d*k),u];}
       if(best)b.columns.push(best);else notes.push(`${b.name}: no room for a column near ${point(b.line,s).at.map(Math.round).join(", ")}`);
     }
-    b.line=b.line.map(p=>p.map(round));delete b.every;delete b.joins;delete b.shut;
+    b.line=b.line.map(p=>p.map(round));delete b.every;delete b.joins;delete b.shut;delete b.through;
+    if(b.awaits&&b.doors){b.doors=b.doors.filter(([end])=>!b.awaits[end]);if(!b.doors.length)delete b.doors;}delete b.awaits; // the landmark draws that door
   }
-  for(const s of stairs)if(s.foot[1]===0){const on=offRoad([s.foot[0],s.foot[2]],streets);if(!on||Math.hypot(on[0]-s.foot[0],on[1]-s.foot[2])>.6)notes.push(`stair ${s.name}: comes down on a carriageway at ${s.foot[0]}, ${s.foot[2]}`);}
-  const wrong=[...clashes(bridges,decks,blocks),...loose({bridges,stairs,lifts,landings},decks,stands,blocks)];
+  // `"ends":"unchecked"` in the list: an area made before these two questions were asked; they are told, not enforced.
+  const roads=stranded(stairs,streets),feet=stranded(stairs,streets,tarmac(ctx.HK_GROUND_DATA?.[id])).filter(t=>!roads.includes(t)),late=spec.ends==="unchecked";if(late)notes.unshift(...blind,...feet);
+  // The same questions put to the finished drawing, with every building, landmark and lamp around it.
+  const drawn=await walkEnds(id,JSON.parse(JSON.stringify({bridges,stairs:tidy(stairs),landings:tidy(landings),rails:tidy(rails),lifts:tidy(lifts)})),spec);if(late)notes.unshift(...drawn);
+  const wrong=[...(late?[]:drawn),...roads,...(late?[]:[...blind,...feet]),...clashes(bridges,decks,blocks),...loose({bridges,stairs,lifts,landings},decks,stands,blocks)];
   if(wrong.length){console.log("Not written. These cannot be right:\n  "+wrong.join("\n  "));process.exit(1);}
   await writeFile(path.join(source,`districts/ground/${id}-walkways.js`),`// Raised footways of ${id}: lines from OpenStreetMap (© OpenStreetMap contributors, ODbL); designs, widths and levels as\n// explained in docs/walkways.md. Metres east, up and south; columns are [metres along, metres across].\n// Written by tools/walkways.mjs.\n(window.HK_WALKWAYS??={})["${id}"]={\nbridges:[\n${bridges.map(b=>JSON.stringify(b)).join(",\n")}],\nstairs:[\n${stairs.map(s=>JSON.stringify(tidy(s))).join(",\n")}],\nlandings:[\n${landings.map(l=>JSON.stringify(tidy(l))).join(",\n")}],\nrails:${JSON.stringify(tidy(rails))},\nlifts:${JSON.stringify(tidy(lifts))}};\n`);
   console.log(`${bridges.length} bridges, ${Math.round(bridges.reduce((s,b)=>s+length(b.line),0))} m, ${stairs.length} stairs, ${lifts.length} lifts written`);

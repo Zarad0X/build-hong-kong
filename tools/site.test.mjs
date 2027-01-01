@@ -44,6 +44,20 @@ test("water and road that only the viewer shows are ground, and nothing else hid
   assert.equal(report(house(),under("pier_water",true)).barefoot.share,0);
 });
 
+test("ground that fades towards its edge counts as far as it is whole, and a hole in it is still one",()=>{
+  // Four walls round a yard, with nothing but the street's ground under them, turned and moved as a piece of an area is.
+  const walls=()=>[slab(20,6,1,0,3,-9.5),slab(20,6,1,0,3,9.5),slab(1,6,20,-9.5,3,0),slab(1,6,20,9.5,3,0)];
+  const street=(solid,hole=0)=>{const g=new T.Group();g.name="studio_only_road_extension";g.rotation.y=.6;g.position.set(300,0,-80).applyAxisAngle(new T.Vector3(0,1,0),.6).negate();
+    for(const [w,d,x,z] of hole?[[200,100-hole/2,0,-50-hole/4],[200,100-hole/2,0,50+hole/4],[100-hole/2,hole,-50-hole/4,0],[100-hole/2,hole,50+hole/4,0]]:[[200,200,0,0]]){
+      const m=new T.Mesh(new T.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(x+300,0,z-80),new T.MeshStandardMaterial({transparent:true}));m.name=g.name;if(solid)m.userData.solid=solid;g.add(m);}
+    return g;};
+  const seen=(...given)=>{const r=report(...walls(),street(...given));return [r.holes.length,r.barefoot.share];};
+  assert.deepEqual(seen([280,-100,320,-60]),[0,0]);
+  assert.deepEqual(seen(null),[1,1],"how far it is whole is not said");
+  const [,share]=seen([300,-100,320,-60]);assert(share>.35&&share<.65,`half of the walls stand where it has faded: ${share}`);
+  assert.equal(seen([280,-100,320,-60],8)[0],1,"a hole in the ground itself");
+});
+
 test("leaves may hang in the air",()=>{
   const spray=slab(3,1,3,10,5,10);spray.material.alphaTest=.5;
   assert.equal(report(slab(30,.2,30,0,-.1,0),house(),spray).floating.length,0);

@@ -26,6 +26,8 @@ import {fileURLToPath} from "node:url";
 import {openPage,serve} from "./browser.mjs";
 import {beside,inside} from "./blocks.mjs";
 import {causes} from "./ledger.mjs";
+import {faces,pour} from "./walk-ends.mjs";
+import {tarmac} from "./walkways.mjs";
 import {readSheet} from "./plan.mjs";
 import {atlasRoutes,root,source} from "./registry.mjs";
 import {atlasContext,coreScripts} from "./sandbox.mjs";
@@ -69,9 +71,10 @@ export function solveCamera(marks,[W,H],eye=1.6){
   return {s,d,yaw,pitch,roll,fov:2*Math.atan(H/2/f)*180/Math.PI,rms:Math.sqrt(sum(misses(q,marks))/marks.length),off,ground,project:p=>project(q,p)};
 }
 // What street furniture is called in a feature sheet.
-const named={lamp:"燈柱",post:"路牌",plate:"路牌",parking:"路牌",oneway:"路牌",name:"街名牌",bin:"垃圾桶",bollard:"護柱",cone:"雪糕筒",rail:"欄杆",crate:"貨箱",trolley:"手推車",board:"餐牌架"};
+const named={light:"交通燈",stop:"巴士站",shelter:"候車亭",bench:"長椅",lamp:"燈柱",post:"路牌",plate:"路牌",parking:"路牌",oneway:"路牌",name:"街名牌",bin:"垃圾桶",bollard:"護柱",cone:"雪糕筒",rail:"欄杆",crate:"貨箱",trolley:"手推車",board:"餐牌架"};
 // `at` turns street metres into [x, z]; `buildings` are outlines at street level, `streets` lines with half their width.
-export function groundProblems({across=[],main}={},{at,streets,buildings,stands},note){
+// `tar` are bays and yards laid with asphalt; what stands in one, or on an island in the road, needs a kerb under it, which `raised` finds.
+export function groundProblems({across=[],main}={},{at,streets,buildings,stands,tar=[],raised=()=>false},note){
   const out=[],m=v=>v.toFixed(1);
   // A street with bus bays is drawn from the kerbs themselves (tools/ground.mjs, "main"): there they are the edge.
   const within=(s,d)=>{const i=Math.max(1,across.findIndex(r=>r[0]>=s));if(!main||s<across[0][0]||s>across.at(-1)[0])return Infinity;const [a,b]=[across[i-1],across[i]],t=(s-a[0])/(b[0]-a[0]),k=n=>a[n]*(1-t)+b[n]*t;return Math.max(d-k(2),k(3)-d);};
@@ -85,7 +88,7 @@ export function groundProblems({across=[],main}={},{at,streets,buildings,stands}
     if(w0!==null||w1!==null)for(const [name,k,side] of [["odd",k0,1],["even",k1,-1]]){let d=k-side*2.5;while(road(s,d)<0&&Math.abs(d-k)<8)d+=side*.05;if(Math.abs(d-k)>.5)out.push(`${here}: the ${name} kerb is at ${m(d)}, measured ${m(k)}.`);}
     for(const [name,w,side] of [["odd",w0,1],["even",w1,-1]])if(w!==null)if(wall(s,w-side*.9)||!wall(s,w+side*.9))out.push(`${here}: the ${name} wall is not at ${m(w)}, as measured.`);
   });
-  for(const [kind,s,d] of stands){const off=road(s,d),place=`${named[kind]??kind} at ${m(s)}, ${m(d)}`;if(off<.25)out.push(off<0?`${place}: ${m(-off)} m into the carriageway.`:`${place}: on the kerb.`);if(wall(s,d))out.push(`${place}: inside a building.`);}
+  for(const [kind,s,d] of stands){const off=road(s,d),place=`${named[kind]??kind} at ${m(s)}, ${m(d)}`;if(off<.25&&!raised(...at(s,d)))out.push(off<0?`${place}: ${m(-off)} m into the carriageway.`:`${place}: on the kerb.`);if(wall(s,d))out.push(`${place}: inside a building.`);const p=at(s,d);if(off>=.25&&tar.some(r=>inside(r,...p))&&!raised(...p))out.push(`${place}: in a bay of asphalt.`);}
   const seen=readSheet(note).filter(r=>r.photos.length).map(r=>r.feature+r.must).join();
   for(const name of new Set(stands.map(([kind])=>named[kind]??kind)))if(!seen.includes(name))out.push(`${name}: no row of the feature sheet has a dated photograph of it.`);
   return [...new Set(out)];
@@ -99,8 +102,9 @@ export async function areaProblems(spec,note){
   if(boxed.length||!scripts.some(f=>f.endsWith("-fronts.js")))return boxed;
   const own=ctx.HK_STREET_FRONTS[id],[tx,tz]=own.along,at=(s,d)=>[own.origin[0]+s*tx+d*tz,own.origin[1]+s*tz-d*tx];
   const buildings=ctx.HK_BLOCK_DATA[id].filter(r=>r[1]===0).map(r=>r[8][0].flatMap((v,i,all)=>i%2?[]:[[v/10,all[i+1]/10]]));let stands;
-  ctx.buildStreetBlocks(id).traverse(o=>{stands??=o.userData.stands;});
-  return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets.filter(r=>!r.slabs),buildings,stands},note);
+  const drawn=ctx.buildStreetBlocks(id);drawn.traverse(o=>{stands??=o.userData.stands;});
+  const low=faces(),tar=tarmac(ctx.HK_GROUND_DATA?.[id]);pour(ctx.THREE,drawn,low,"kerb",[box],.08,.4);
+  return groundProblems(spec.measured,{at,streets:ctx.buildStreetGround(id,{box}).userData.streets.filter(r=>!r.slabs),buildings,stands,tar,raised:(x,z)=>low.hits([x,.45,z],[x,.08,z]).length>0},note);
 }
 
 export function answerProblems(answer){

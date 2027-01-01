@@ -7,13 +7,19 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import test from "node:test";
 import {shardOf, shards} from "./landmark-checks.mjs";
-import {lintRegistry, loadRegistry, propProblems, source, viewerLightProblems} from "./registry.mjs";
+import {lintRegistry, loadRegistry, propProblems, source, streetProblems, viewerLightProblems} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
 test("every landmark folder is a complete, valid register entry",async()=>{
   const {errors,places}=await lintRegistry();
   assert.deepEqual(errors,[]);
   assert(places.length>0);
+});
+
+test("the street area a landmark names exists and reaches all round it",()=>{
+  const areas=[{id:"quay",coordinates:[114.17,22.28],box:[-200,-200,200,200]}],at=(x,streets="quay")=>streetProblems({streets,breadth:60,coordinates:[114.17+x/(111195*Math.cos(22.28*Math.PI/180)),22.28]},areas);
+  assert.deepEqual(at(0),[]);assert.deepEqual(at(169),[]);
+  assert.match(at(184.5)[0],/15 m past the edge/);assert.match(at(0,"pier")[0],/must name a street area .*quay/);
 });
 
 test("index.html loads only shared scripts; landmarks come from their folders",async()=>{

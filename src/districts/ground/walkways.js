@@ -120,7 +120,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     sweep(st,PAINT,deck,body==="hex"?[[-h-.18,-.02],[h+.18,-.02],[h+.18,-.35],[h*.5,-deep],[-h*.5,-deep],[-h-.18,-.35]]:body==="box"?[[-h-.18,-.02],[h+.18,-.02],[h+.18,-.38],[h*.62,-.46],[h*.5,-deep],[-h*.5,-deep],[-h*.62,-.46],[-h-.18,-.38]]:[[-h-.18,-.02],[h+.18,-.02],[h+.18,-deep],[-h-.18,-deep]],{belly:under});
     curbs(st,b.gaps,h-.04,h+.18,.12,deck);
     if(roofed){const e=h+(roof.out??.35),t=roof.thick??.25,lip=roof.lip??0;
-      sweep(st,PAINT,roof.colour,lip?[[-e,H+t],[-e+.12,H+t],[-e+.12,H+t-lip],[e-.12,H+t-lip],[e-.12,H+t],[e,H+t],[e,H],[-e,H]]:roof.round?[[-e,H+t*.5],[-e+.25,H+t],[e-.25,H+t],[e,H+t*.5],[e-.18,H],[-e+.18,H]]:roof.pitch?[[-e,H+.08],[0,H+roof.pitch],[e,H+.08],[e,H],[0,H+roof.pitch-.1],[-e,H]]:rect(-e,e,H,H+t),{belly:roof.under??roof.colour});
+      sweep(st,PAINT,roof.colour,lip?[[-e,H+t],[-e+.12,H+t],[-e+.12,H+t-lip],[e-.12,H+t-lip],[e-.12,H+t],[e,H+t],[e,H],[-e,H]]:roof.round?[[-e,H+t*.5],[-e+.25,H+t],[e-.25,H+t],[e,H+t*.5],[e-.18,H],[-e+.18,H]]:roof.pitch?[[-e,H+.08],[0,H+roof.pitch],[e,H+.08],[e,H],[0,H+roof.pitch-.1],[-e,H]]:rect(-e,e,H,H+t),{belly:roof.under??roof.colour});if(roof.top)sweep(st,PAINT,roof.top,[[-e+.12,H+t+.012],[e-.12,H+t+.012]],{open:true,mark:1});
       if(roof.slats)for(const o of along(st,roof.slats))rib(o,[-h,H-.02],[h,H-.02],.09,.16,.16,roof.slat??"#6d7274",METAL);
       lamps(st,5,[0],H-.03,1.2,.12);}
     if(pole&&roofed)for(const k of [-1,1]){sweep(st,METAL,pole.colour,rect(k*(h+.05)-.07,k*(h+.05)+.07,H-.18,H));for(const o of along(st,pole.every,.3))if(!(b.gaps??[]).some(([p,q,w])=>w===k&&o.s>p-.4&&o.s<q+.4))post(o,k*(h+.05),0,H-.1,pole.r??.08,pole.colour,{n:pole.n??4});}
@@ -131,7 +131,9 @@ window.buildWalkways=function(id,{box,fade=70}={}){
       if(side.glass){sweep(run,GLASS,side.glass,[[u,side.wall?side.high??1.1:.1],[u,side.to??1.08]],{s:glass,open:true,mark:1.5});if(side.stiles)for(const o of along(run,side.stiles,.08))post(o,u,-.1,(side.to??1.08)+.02,.045,side.stile??"#8d9192",{n:4});}
       if(side.bars)sweep(run,BARS,side.bars,[[u,side.wall?side.high??1.1:.1],[u,1.04]],{open:true});
       if(side.hand){const w=side.broad??.06;sweep(run,METAL,side.hand,rect(u-w,u+w,1.06,1.16));}
-      if(side.net&&roofed){const list=along(run,.36,.1),n=4,step=(H-1.36)/n;list.slice(1).forEach((o,i)=>{const a=list[i];for(let j=0;j<n;j++)for(const [v0,v1] of [[1.16+j*step,1.16+(j+1)*step],[1.16+(j+1)*step,1.16+j*step]]){const A=at(a,u,v0),B=at(o,u,v1);for(const [dx,dy] of [[0,.005]])quad(solid,METAL,side.net,[[A[0],A[1]-dy,A[2]-dx],[A[0],A[1]+dy,A[2]+dx],[B[0],B[1]+dy,B[2]+dx],[B[0],B[1]-dy,B[2]-dx]]);}});}
+      if(side.net&&roofed)sweep(run,BARS,side.net,[[u,1.14],[u,H-.1]],{open:true,mark:side.mesh??.12});
+      // Troughs of plants hung outside the railing, their white faces flush with the edge of the deck.
+      if(side.trough){const c=k*(h+.3);sweep(run,PAINT,side.trough,rect(c-.24,c+.24,-.34,.34));shrub(run,c,.33,.26,.34,side.plant);}
     }
     for(const [s,u] of b.columns){const o=between(st,s),r=pier.r??.5;post(o,u,-o.y,-deep,r,pier.colour,{n:pier.n??18,kind:PAINT});if(pier.cap)post(o,u,-deep-.7,-deep+.02,r,pier.colour,{n:pier.n??18,kind:PAINT,top:r*1.5});if(pier.band)post(o,u,-o.y+.1,-o.y+1.3,r+.02,pier.band,{n:18,kind:PAINT});}
     for(let i=first+1;i<solid.pos.length;i+=3)solid.pos[i]=Math.max(0,solid.pos[i]);   // the foot of a ramp ends on the street
@@ -306,10 +308,12 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     "fenwick-street"(b,st){level(b,st,{deck:"#b98f86",under:"#92897c",roof:{colour:"#a09b9c",under:"#92897c",thick:.3},post:{colour:"#2f6b52",every:4,r:.1},side:{bars:"#bdbdb1",hand:"#7a2f3c",broad:.1},pier:{colour:"#a39d92",r:.48,cap:true}});},
     // Revenue Tower (2021-07, 2022-06): open to the sky, greenish grey bars with a red handrail, a smooth body that swells towards the middle.
     revenue(b,st){level(b,st,{deck:"#7d8a80",body:"box",deep:1.05,side:{bars:"#b3bbb8",hand:"#9c2636"},pier:{colour:"#a8a79f",r:.55,cap:true}});},
-    // O'Brien Road (2021-11, 2022-01): a broad bridge with a flat concrete roof, dark bars, green slanting frames along both sides.
-    obrien(b,st){level(b,st,{deck:"#a3a09a",deep:.9,roof:{colour:"#b0aeb3",under:"#a5a29c",thick:.3},post:{colour:"#4f7a5c",every:5,r:.1,brace:5,braceColour:"#5a8a68"},side:{bars:"#6a6d6c",hand:"#3d3935"},pier:{colour:"#aeaaa0",r:.6}});},
-    // Fleming Road at Gloucester Road (2024-04): cream roof, green uprights, yellow handrail, a net of steel cable from there to the roof.
-    fleming(b,st){level(b,st,{deck:"#b9b5a6",floor:"#8f8d86",roof:{colour:"#b9b5a6",under:"#9a968a",thick:.26},post:{colour:"#5f8f7b",every:3.2,r:.06},side:{bars:"#5f8f7b",hand:"#c99a2c",net:"#3a3a38"},pier:{colour:"#b3ae9f",r:.5}});},
+    // O'Brien Road (2020-09, 2021-04, 2022-06, 2023-03; its width from the satellite picture of 2022-05): 8.2 m between the railings, a thin flat cream roof
+    // grown green on top, cream ceiling with single tubes and a red sprinkler pipe, white troughs of plants along both edges, granite floor, one row of round columns.
+    obrien(b,st){level(b,st,{deck:"#dad7cc",under:"#b9b5aa",floor:"#8f8e8a",deep:.62,roof:{colour:"#dedbd0",under:"#cfccc2",top:"#a9b08c",thick:.24,out:.62,high:3.5},post:{colour:"#5d6365",every:7.2,r:.07},side:{bars:"#7f8587",hand:"#8d9395",broad:.04,trough:"#dedbd0",plant:{a:"#7d8f3c",b:"#3c5528",dense:20}},pier:{colour:"#c9c6bb",r:.62}});
+      for(const u of [-.9,1.1])pipe(st,u,3.38,.07,"#a5332c");},
+    // Fleming Road at Gloucester Road (2024-04): cream roof, green uprights, a thin handrail of pale timber, a net of dark cable with clips from there to the roof.
+    fleming(b,st){level(b,st,{deck:"#aab1b0",floor:"#8f8d86",roof:{colour:"#b9b5a6",under:"#9a968a",thick:.26},post:{colour:"#5f8f7b",every:3.2,r:.06},side:{bars:"#6fa287",hand:"#c8a877",broad:.03,net:"#33322f"},pier:{colour:"#b3ae9f",r:.5}});},
     // Across Harbour Road and Fleming Road to the Convention Plaza (2022-10, 2022-11): a thick white roof on blue square posts, a white wall for a parapet.
     "harbour-white"(b,st){level(b,st,{deck:"#d2d1cb",under:"#bab8b0",deep:.9,roof:{colour:"#d2d1cb",under:"#c3c1b9",thick:.5,out:.5},post:{colour:"#2f5f94",every:3,r:.11},side:{wall:"#d2d1cb",high:1.1},pier:{colour:"#c9c7bf",r:.55}});},
     // Stewart Road (2021-08, 2022-01): all green, a low pitched roof of steel sheet, round posts of pale orange, cream piers with a red band.
@@ -345,9 +349,9 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     open:{wall:.16,rail:"#5d5248"},
     // Wan Chai North: every stair wears the roof, posts and rail of the bridge it belongs to (2021-07 to 2024-04).
     "fenwick-street":{wall:.16,post:"#2f6b52",rail:"#bdbdb1",hand:"#7a2f3c",roof:{colour:"#a09b9c",thick:.26}},
-    fleming:{wall:.16,post:"#5f8f7b",rail:"#5f8f7b",hand:"#c99a2c",roof:{colour:"#b9b5a6",thick:.24}},
+    fleming:{wall:.16,post:"#6fa287",rail:"#6fa287",hand:"#c8a877",roof:{colour:"#b9b5a6",thick:.24}},
     stewart:{wall:.16,post:"#c99a86",rail:"#6f9a84",hand:"#c9a23a",roof:{colour:"#588373",thick:.14}},
-    obrien:{wall:.16,post:"#4f7a5c",rail:"#6a6d6c",hand:"#3d3935",roof:{colour:"#a3ab62",thick:.16}},
+    obrien:{wall:.16,post:"#5d6365",rail:"#7f8587",hand:"#8d9395",roof:{colour:"#dedbd0",thick:.2}},
     terminus:{wall:.16,post:"#7d8184",rail:"#9aa0a2",hand:"#b9bdbd",roof:{colour:"#8a9095",thick:.3}},
     causeway:{wall:.5,rail:"#8d9496"},
     // Tung Hing Lane: the bridge's own bars and rail, its roof carried on down as a pale sheet. Morrison Street (2022-11): in flights.
@@ -470,6 +474,9 @@ window.buildWalkways=function(id,{box,fade=70}={}){
             else if(mark>.5){vec2 q=vec2(p.x+p.y,p.x-p.y)*.7071,cell=floor(q/.9);float t=h1(cell);c=mix(c*mix(.62,1.18,step(.36,t)*.6+step(.7,t)*.4),c*.93,smoothstep(.05,.5,px));c*=1.-.4*joint(q,vec2(.9),.006);}
             else c*=1.-.3*joint(p,vec2(.6),.005);
             c*=.86+.28*broad;}
+          else if(k<2.5&&mark>.01){ // a net of thin cable: rhombs a little wider than high, slack between their clips; the mark is the width of one
+            vec2 q=vec2(p.x,p.y*1.25)/mark,g=vec2(q.x+q.y,q.x-q.y);g+=.05*sin(6.2832*g.yx);vec2 e=max(fwidth(g),vec2(.0001)),d=.5-abs(fract(g)-.5),l=1.-smoothstep(vec2(.03),vec2(.03)+e,d);float n=1.-smoothstep(.075,.075+e.x,length(d));
+            cover=mix(max(max(l.x,l.y),n),.13,smoothstep(.12,.45,max(e.x,e.y)));rough=.6;}
           else if(k<2.5){ // bars every 13 cm; from far off, as much cover as they give
             float w=max(fwidth(p.x),.0001),d=abs(fract(p.x/.13)-.5)*.13,line=1.-smoothstep(.016-w*.5,.016+w*.5,d);cover=mix(line,.3,smoothstep(.04,.1,w));rough=.5;}
           else if(k<3.5){c*=.65+.7*n3(vAt.xz*2.3+vAt.y*2.);rough=.6;

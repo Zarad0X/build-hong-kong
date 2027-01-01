@@ -313,7 +313,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     obrien(b,st){level(b,st,{deck:"#dad7cc",under:"#b9b5aa",floor:"#8f8e8a",deep:.62,roof:{colour:"#dedbd0",under:"#cfccc2",top:"#a9b08c",thick:.24,out:.62,high:3.5},post:{colour:"#5d6365",every:7.2,r:.07},side:{bars:"#7f8587",hand:"#8d9395",broad:.04,trough:"#dedbd0",plant:{a:"#7d8f3c",b:"#3c5528",dense:20}},pier:{colour:"#c9c6bb",r:.62}});
       for(const u of [-.9,1.1])pipe(st,u,3.38,.07,"#a5332c");},
     // Fleming Road at Gloucester Road (2024-04): cream roof, green uprights, a thin handrail of pale timber, a net of dark cable with clips from there to the roof.
-    fleming(b,st){level(b,st,{deck:"#aab1b0",floor:"#8f8d86",roof:{colour:"#b9b5a6",under:"#9a968a",thick:.26},post:{colour:"#5f8f7b",every:3.2,r:.06},side:{bars:"#6fa287",hand:"#c8a877",broad:.03,net:"#33322f"},pier:{colour:"#b3ae9f",r:.5}});},
+    fleming(b,st){level(b,st,{deck:"#aab1b0",floor:"#8f8d86",roof:{colour:"#b9b5a6",under:"#9a968a",thick:.26},post:{colour:"#5f8f7b",every:3.2,r:.06},side:{bars:"#6fa287",hand:"#c8a877",broad:.03,net:"#45433f",mesh:.15},pier:{colour:"#b3ae9f",r:.5}});},
     // Across Harbour Road and Fleming Road to the Convention Plaza (2022-10, 2022-11): a thick white roof on blue square posts, a white wall for a parapet.
     "harbour-white"(b,st){level(b,st,{deck:"#d2d1cb",under:"#bab8b0",deep:.9,roof:{colour:"#d2d1cb",under:"#c3c1b9",thick:.5,out:.5},post:{colour:"#2f5f94",every:3,r:.11},side:{wall:"#d2d1cb",high:1.1},pier:{colour:"#c9c7bf",r:.55}});},
     // Stewart Road (2021-08, 2022-01): all green, a low pitched roof of steel sheet, round posts of pale orange, cream piers with a red band.
@@ -482,7 +482,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
             else c*=1.-.3*joint(p,vec2(.6),.005);
             c*=.86+.28*broad;}
           else if(k<2.5&&mark>.01){ // a net of thin cable: rhombs a little wider than high, almost straight between small square clips (2024-04); the mark is the width of one
-            vec2 q=vec2(p.x,p.y*1.25)/mark,g=vec2(q.x+q.y,q.x-q.y);g+=.018*sin(6.2832*g.yx);vec2 e=max(fwidth(g),vec2(.0001)),d=.5-abs(fract(g)-.5),l=1.-smoothstep(vec2(.011),vec2(.011)+e,d);vec2 b=vec2(d.x+d.y,abs(d.x-d.y))*.7071;float n=1.-smoothstep(.046,.046+e.x,max(b.x,b.y));
+            vec2 q=vec2(p.x,p.y*1.35)/mark,g=vec2(q.x+q.y,q.x-q.y);g+=.018*sin(6.2832*g.yx);vec2 e=max(fwidth(g),vec2(.0001)),d=.5-abs(fract(g)-.5),l=1.-smoothstep(vec2(.007),vec2(.007)+e,d);vec2 b=vec2(d.x+d.y,abs(d.x-d.y))*.7071;float n=1.-smoothstep(.034,.034+e.x,max(b.x,b.y));
             cover=mix(max(max(l.x,l.y),n),.13,smoothstep(.12,.45,max(e.x,e.y)));rough=.6;}
           else if(k<2.5){ // bars every 13 cm; from far off, as much cover as they give
             float w=max(fwidth(p.x),.0001),d=abs(fract(p.x/.13)-.5)*.13,line=1.-smoothstep(.016-w*.5,.016+w*.5,d);cover=mix(line,.3,smoothstep(.04,.1,w));rough=.5;}

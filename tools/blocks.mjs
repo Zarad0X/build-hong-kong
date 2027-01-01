@@ -21,10 +21,10 @@ import {readFile,writeFile} from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
 import {fileURLToPath} from "node:url";
-import {loadRegistry,source} from "./registry.mjs";
+import {loadRegistry,source,streetAreas as areas} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
-export async function areas(){const c=vm.createContext({});c.window=c;vm.runInContext(await readFile(path.join(source,"districts/streets.js"),"utf8"),c);return c.HK_STREETS;}
+export {areas};
 export async function street(id){return (await areas()).find(s=>s.id===id);}
 // Whether a point of an area is its own to build on: inside its limits, and not in those of an area before it in the list.
 export function owns(all,id){

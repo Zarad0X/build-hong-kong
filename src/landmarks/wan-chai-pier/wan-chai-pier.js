@@ -65,7 +65,7 @@ window.buildWanChaiPier=detail=>{
     red:mat("#7b3540",.75,0),mural:mat("#17161a",.7,0),pink:mat("#a83a5c",.5,0),grey:mat("#8c9092",.6,.1),dark:mat("#3b3835",.9,0),warm:mat("#8a6f52",.85,0,{emissive:"#5a3b1c",emissiveIntensity:.35}),
     hall:mat("#41595b",.2,.15),tube:mat("#e6e5e0",.5,.05),panel:mat("#e9e8e4",.6,.03),skylight:mat("#3f7d74",.2,.1),
     steel:mat("#7d8783",.6,.06),post:mat("#aaa798",.7,.02),pole:mat("#98a09d",.65,.04),lift:mat("#1d4a34",.6,.08),ramp:mat("#6e4038",.9,0),purple:mat("#5d2260",.38,.04),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
-    rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:mat("#8fdcb2",.3,0,{transparent:true,opacity:.88,side:T.DoubleSide,depthWrite:false,emissive:"#4db384",emissiveIntensity:.5}),seat:mat("#7fb5a8",.25,.05)
+    rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:mat(far?"#63bd8c":"#79cfa0",.3,0,{transparent:true,opacity:.88,side:T.DoubleSide,depthWrite:false,emissive:"#4db384",emissiveIntensity:far||detail==="mapExterior"?.12:.5}),seat:mat("#7fb5a8",.25,.05)
   };
   Object.assign(m,{panelGrey:mat("#868b8c",.55,.03,{emissive:"#6b6456",emissiveIntensity:.22}),clad:mat("#7f8a8f",.45,.04,{emissive:"#6b6456",emissiveIntensity:.75}),dado:mat("#7f7f80",.85,0),shade:mat("#2b2d2c",.95,0),window:mat("#7c8a84",.25,.1),
     pane:clear("#7f9c98",.26),timber:mat("#6f5646",.9,0),granite:mat("#a7a6a2",.95,0),deep:mat("#6f6b63",.95,0)});
@@ -235,7 +235,7 @@ window.buildWanChaiPier=detail=>{
 
   // ======== Planting ========
   const grow=window.HK_PROPS.grove({group:green,seed:"wan-chai-pier"},detail);
-  for(const [poly,y] of S.beds)grow.cover(poly.map(([x,z])=>{const c=poly.reduce((a,p)=>[a[0]+p[0]/poly.length,a[1]+p[1]/poly.length],[0,0]);return [c[0]+(x-c[0])*.8,c[1]+(z-c[1])*.84];}),{y:y+.02,height:.4,tint:[.9,1,.8],seed:Math.round(poly[0][1]+60)});
+  for(const [poly,y] of S.beds)grow.cover(poly.map(([x,z])=>{const c=poly.reduce((a,p)=>[a[0]+p[0]/poly.length,a[1]+p[1]/poly.length],[0,0]);return [c[0]+(x-c[0])*.8,c[1]+(z-c[1])*.84];}),{y:y+(far?.02:.095),height:.4,tint:[.9,1,.8],seed:Math.round(poly[0][1]+60)});
   const hedge=(pts,o)=>grow.shrubs(pts,o);
   if(far)both(s=>{const x=X(s,13.15);hedge([[x,S.eaves-.15,-33.6],[x,S.eaves-.15,36]],{height:.65,width:1,seed:4+s});hedge([[X(s,14.3),S.eaves-.15,37.4],[X(s,15.6),S.eaves-.15,38.7],[X(s,15.2),S.eaves-.15,40.1]],{height:1.1,width:1.1,kind:"purple",seed:8+s});
     hedge([[X(s,13.05),4.1,22.3],[X(s,13.05),4.1,35.8]],{height:.7,width:1,seed:12+s});hedge([[X(s,12.95),4.1,-33.6],[X(s,12.95),4.1,-22.6]],{height:.4,width:.7,seed:16+s});});
@@ -259,15 +259,18 @@ window.buildWanChaiPier=detail=>{
   grow.plant("wan-chai-pier");
 
   // The viewer shows the harbour itself; the map has its own.
+  // At night the strip lamps light the lobby, the gallery and the long sides.
+  const night=part("night");night.visible=false;if(detail===undefined)for(const [x,y,z,w] of [[-2,2.2,40,26],[3.5,2.2,40,20],[0,8.6,40.8,30],[-9.6,8.6,20,26],[-9.6,2.4,14,14],[-9.6,2.4,29,12],[3.3,4.4,55,24],[3,2.2,80,12]]){const q=new T.PointLight("#ffcf94",w,17,1.7);q.position.set(x,y,z);night.add(q);}
   const harbour=detail===undefined?window.WAN_CHAI_PIER_WATER({T,hk,S,sea}):null;
-  root.userData.setPreviewView=view=>{const dark=view==="night";for(const k of glow)k.emissiveIntensity=dark?2.6:1.1;hk.strength.value=dark?.14:1;boat.userData.night(dark);m.glass.emissiveIntensity=dark?.6:.5;if(harbour)harbour.dusk.value=dark?1:0;};
+  root.userData.setPreviewView=view=>{const dark=view==="night";night.visible=dark;for(const k of glow)k.emissiveIntensity=dark?2.6:1.1;hk.strength.value=dark?.14:1;boat.userData.night(dark);if(detail===undefined)m.glass.emissiveIntensity=dark?.6:.5;if(harbour)harbour.dusk.value=dark?1:0;};
 
   return P.done({
-    west:{target:[-13,5.5,4],theta:-1.05,phi:1.5,distance:58,fieldOfView:52},
-    south:{target:[-6,6,42],theta:-.55,phi:1.5,distance:26,fieldOfView:60},
-    hall:{target:[-2.2,1.9,27],theta:0,phi:1.56,distance:8,fieldOfView:66},
-    roof:{target:[0,11,0],theta:-.6,phi:.7,span:60,frameWidth:82},
-    sea:{target:[0,4,-20],theta:-2.5,phi:1.52,distance:80,fieldOfView:48},
-    night:{target:[-3,6,38],theta:-.5,phi:1.45,distance:52,fieldOfView:52,lightScale:[.22,.24,.34],exposure:1.1}
+    orbit:{target:[-2,3,8],theta:-.78,phi:1.12,distance:112,fieldOfView:40},
+    west:{target:[-13,5,2],theta:-1.12,phi:1.5,distance:44,fieldOfView:50},
+    south:{target:[-5,6.3,42],theta:-.5,phi:1.5,distance:27,fieldOfView:45},
+    hall:{target:[-2.2,2.05,27],theta:0,phi:1.585,distance:10.5,fieldOfView:58},
+    roof:{target:[-1,11,-8],theta:-.5,phi:.98,distance:52,fieldOfView:40},
+    sea:{target:[-2,4,-22],theta:-2.5,phi:1.5,distance:46,fieldOfView:45},
+    night:{target:[-1,5.5,40],theta:-.3,phi:1.48,distance:33,fieldOfView:48,lightScale:[.22,.24,.34],exposure:1.15}
   });
 };

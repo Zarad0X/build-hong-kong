@@ -102,11 +102,11 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
     const k=board[colour]??=mat(colour,.5,0,{...over1,emissive:colour,emissiveIntensity:.18});box(base,k,x+nx*.045,y,z+nz*.045,w,h,.012,turn);
     for(const [text,dx,dy,height,col=ink,font=en,width] of rows)letters({text,font,weight:font===zh?600:500,at:[x+ux*dx+nx*.053,y+dy,z+uz*dx+nz*.053],turn,height,...(width?{width}:{}),depth:0,colour:col,light:"face",lightColour:col});};
   const arrow=(x,y,z,h)=>{const k=arrow.k??=mat(ink,.5,0);B(base,k,x-h*.1,x+h*.1,y-h*.5,y+h*.1,z,z+.006);face(base,k,[x-h*.36,y,z+.004],[x+h*.36,y,z+.004],[x,y+h*.5,z+.004],[x,y+h*.5,z+.004]);};
-  const clock=(x,y,z,w=1.05)=>{board(x,y,z,w,.38,[["本班船",w*.24,.07,.1,"#4b5054",zh],["This Sailing",w*.24,-.09,.065,"#4b5054"]],"#dcdedd");B(base,blackM,x-w*.44,x-.02,y-.12,y+.12,z+.05,z+.06);letters({text:"18:32",font:"'Courier New',monospace",weight:700,at:[x-w*.23,y,z+.061],height:.13,depth:0,colour:"#ff3b2a",light:"face"});};
+  const clock=(x,y,z,w=1.05)=>{board(x,y,z,w,.38,[["本班船",w*.24,.07,.1,"#4b5054",zh],["This Sailing",w*.24,-.09,.065,"#4b5054"]],"#dcdedd");B(base,blackM,x-w*.44,x-.02,y-.12,y+.12,z+.05,z+.06);letters({text:"18:32",font:"Arial,Helvetica,sans-serif",weight:700,at:[x-w*.22-.01,y,z+.061],height:w*.105,depth:0,colour:"#ff3b2a",light:"face"});};
   // Over the entrance from the shore (13 October 2022); the star on either side is the company's mark and is left out.
   board(3.9,2.76,43.5,3.8,.37,[["天星小輪往尖沙咀",0,.08,.13,ink,zh],['"Star" Ferry To Tsim Sha Tsui',0,-.1,.09]]);clock(1.45,2.76,43.5,.85);
   // At the gate (6 July 2020).
-  clock(-3.85,2.72,33.75);board(-1.45,2.72,33.75,2.3,.42,[["往 尖沙咀",0,.08,.15,ink,zh],["To  Tsim Sha Tsui",0,-.11,.1]]);for(const x of [-2.32,-.58])arrow(x,2.72,33.806,.24);
+  clock(-3.85,2.72,33.75);board(-1.72,2.72,33.84,2.3,.42,[["往 尖沙咀",0,.08,.15,ink,zh],["To  Tsim Sha Tsui",0,-.11,.1]]);for(const x of [-2.6,-.84])arrow(x,2.72,33.896,.24);
   // The same board again in the passage.
   board(-2.6,2.5,-1.2,2.2,.42,[["往 尖沙咀",0,.08,.15,ink,zh],["To  Tsim Sha Tsui",0,-.11,.1]]);for(const x of [-3.42,-1.78])arrow(x,2.5,-1.144,.24);
   // Over the turnstiles.

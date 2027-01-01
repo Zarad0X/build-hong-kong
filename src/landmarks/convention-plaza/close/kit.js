@@ -36,6 +36,7 @@ finish(K){
   aged(m.stone,"stone",{runs:.6,foot:.4,broad:.17,patch:.07});aged(m.frame,"stone",{runs:.6,foot:.45,broad:.19,patch:.07});aged(m.column,"stone",{runs:.15,foot:.3,broad:.12});aged(m.band,"stone",{runs:.3,foot:.3,broad:.16});
   for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across])aged(k,"paint",{runs:.45,broad:.28});
   aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.2,top:.5});aged(m.terrace,"tile",{broad:.16,top:.35});
+  K.lights.push([m.drum,.34,.14]);aged(m.drum,"paint",{runs:.25,broad:.16,foot:.3});
   for(const k of[m.soffit,m.under,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
   aged.finish(root);
   root.userData.setPreviewView=view=>{const night=view==="night";hk.strength.value=night?.14:1;K.rooms.night.value=night?1:0;for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;};

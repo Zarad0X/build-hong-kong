@@ -11,7 +11,7 @@ street(K){
   const E=-pi/2;say("港灣道入口",hei,700,[26.7,14.3,43.6],E,.95,4.1);say("Harbour",hum,600,[26.7,12.95,43.6],E,1,3.35);say("Road",hum,600,[26.7,11.45,43.6],E,1,2);say("Entrance",hum,600,[26.7,10,43.6],E,1,3.6);
   say("香港會議展覽中心",hei,500,[2.5,9.25,35.6],0,.5,4.5,"#e6e6e2",{spacing:.25,off:.14,side:"#8f8f8c"});say("Hong Kong Convention and Exhibition Centre",hum,500,[2.5,8.45,35.6],0,.5,6.9,"#e6e6e2",{off:.2,side:"#8f8f8c"});
   // Low wall with the hedge on it, east of the porch.
-  B(m.band,34.2,45.5,0,2.55,46.7,48.9);P.shrubs([[34.6,2.5,47.9],[45.2,2.5,47.9]],{height:1.15,width:1.6,kind:"dark",seed:5});P.shrubs([[70.8,2.25,47.75],[77,2.25,47.75]],{height:.9,width:1.1,kind:"green",seed:6});say("Hong Kong Convention and Exhibition Centre",hum,500,[39.9,1.72,48.9],0,.5,7.6,"#3b3a3a");
+  B(m.band,34.2,45.5,0,2.55,46.7,48.9);P.shrubs([[34.6,2.5,47.9],[45.2,2.5,47.9]],{height:1.15,width:1.6,kind:"dark",seed:5});P.shrubs([[70.8,2.25,47.75],[77,2.25,47.75]],{height:.9,width:1.1,kind:"green",seed:6});say("Hong Kong Convention and Exhibition Centre",hum,500,[39.9,1.72,48.9],0,.5,7.6,"#3b3a3a",{depth:.02});
   // Planters step up along the east wall, others stand inside the west wall.
   for(let i=0;i<5;i++){const z1=48.2-2.55*i,z0=z1-2.5,y=slope(z0)+.75+.28*i,x0=24.1-Math.max(0,38.3-z0)*.83*.6;if(z0<35)break;B(m.band,x0,26.69,-.1,y,z0,z1);P.shrubs([[x0+1.1,y-.05,z0+.3],[x0+1.1,y-.05,z1-.3]],{height:.55,width:1.5,kind:"green",seed:20+i});}
   B(m.band,-20.69,-18.9,-.1,1.5,39,47.6);P.shrubs([[-19.8,1.45,39.5],[-19.8,1.45,47.2]],{height:.7,width:1.2,kind:"green",seed:30});

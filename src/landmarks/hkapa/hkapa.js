@@ -16,7 +16,7 @@ window.buildHkapa=detail=>{
   const m={
     concrete:mat("#b3ada1",.93,0),      // narrow upright tiles of 1985, in the sun #cdc4b5 (2015-12), overcast #cecabf (2019-03)
     plain:mat("#b3ada1",.93,0),         // the same tiles on low walls and indoors, without the joints at each floor (2022-11)
-    under:mat("#9a907c",.93,0),         // walls of the drive, in shade but lit by its lamps (2019-03: #7a7a70 to #8d8c84)
+    under:mat("#918d85",.93,0),         // walls of the drive, in shade but lit by its lamps (2019-03: #7a7a70 to #8d8c84)
     fresh:mat("#c2bcb1",.93,0),         // strips below the copings, newly coated: 5 to 12 % paler (2022-12, 2019-03)
     coat:mat("#d0cdc5",.9,0),           // white-painted top floor behind the frame (2022-12)
     annex:mat("#b5b3ad",.9,0),          // painted render of the annex, paler and greyer (2022-11)

@@ -35,6 +35,8 @@
         aged(m.annex,"concrete",{runs:.16,foot:.15,broad:.05,patch:0,top:.4});aged(m.grid,"concrete",{runs:.15,foot:0,broad:.06,patch:0});
         for(const k of[m.pale,m.grey,m.dull])aged(k,"concrete",{runs:0,foot:0,broad:.16,patch:0,top:.3});for(const k of[m.sheet,m.strip])aged(k,"concrete",{runs:0,foot:0,broad:.08,patch:0,top:.2});aged(m.coat,"plaster",{runs:.3,foot:.15,broad:.05,patch:0});aged(m.white,"paint",{runs:.2});aged(m.step,"concrete",{runs:.3,foot:.3});
         for(const k of[m.pave,m.floor,m.wallpaint,m.purple,m.green,m.stage,m.wood])aged(k,"shade",{hold:.9});
+        // The walls of the drive keep clear of the shade cast by its ceiling (a ground far below them): its lamps light them.
+        aged(m.under,"concrete",{hold:.92,ground:-100,runs:.15,foot:0,broad:.06,patch:0,top:0});
         // Small metal and paint: no dirt, only the evened daylight, or they would look blue beside the walls.
         for(const k of[m.steel,m.rail,m.pipe,m.board,m.boardEdge,m.brown,m.black,m.stripe,m.frame,m.soil,m.leaf,m.pot,m.door,m.ink,m.plant])aged(k,"paint",{hold:.92,runs:.05,foot:0,broad:.03,patch:0,top:.1});
         aged.finish(root);rooms.finish(root);

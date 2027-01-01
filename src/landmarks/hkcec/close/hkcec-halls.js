@@ -10,6 +10,8 @@
   const tints=[["#a9c6d6",.42],["#5f93b4",.34],["#2b2620",.44],["#cfd8da",.38],["#16222b",.42]].map(([c,opacity])=>mat(c,.35,.05,{transparent:true,opacity,depthWrite:false,side:T.DoubleSide}));
 
   const sheen=[["#86b1c1",.27],["#79a7b8",.24],["#9dbec8",.31],["#0d1e27",.30],["#123046",.34]].map(([c,opacity])=>mat(c,.35,.05,{transparent:true,opacity,depthWrite:false,side:T.DoubleSide}));
+  // After dark the light of the halls hangs in the glass itself.
+  for(const k of[...sheen,...tints]){k.emissive.set("#d79a45");lights.push([k,0,.62]);}
   const deepBlue=[["#0d3a58",.5],["#6fb0c9",.24],["#154f72",.42],["#0b2c44",.55]].map(([c,opacity])=>mat(c,.35,.05,{transparent:true,opacity,depthWrite:false,side:T.DoubleSide}));
 
   // ---- curtain wall: rails outside, a flat truss at each of them behind, rods from floor to roof, panes of many tones.
@@ -40,14 +42,14 @@
         wall(sheen[bright?(r<.35?1:r<.85?0:2):(r<.75?3:4)],[[a[0]-a[2]*.09,a[1]-a[3]*.09],[b[0]-b[2]*.09,b[1]-b[3]*.09]],y+.05,y+1.84);}}}
   storey(core,11.3,18.1,warm,{w:3.6});storey(core,18.6,25.6,cream,{w:4.2,h:3.4});flat(m.floor,foyer,11.32);
   for(const y of[18.1,25.6]){flat(ceiling,foyer,y,{down:true});spots(foyer,y-.05,3.4);strip(cream,inset,y,.42,-.12,.02);}
-  wall(lit("#20282c",.02,1.3,"#d2a350"),core,26.1,inner);
+  wall(lit("#20282c",.02,1.9,"#d2a350"),core,26.1,inner);
   // Columns in pairs: a thick one at the glass, a thin one behind, plates between them.
   for(const[x,z,r]of[[-12.9,122,.95],[-1,122.7,.95],[4.4,119.8,.7],[11.4,114,.7],[16,109.2,.7],[20.3,104.6,.7],[-17.4,118.6,.7],[-22.9,112.6,.7],[-27.3,107.3,.7],[-31.6,102,.7]]){const h=under.bow(x,z);
     for(let y=11.2;y<h-.3;y+=1.875)tube(body,collar,x,y,z,r+.05,.1);
     const l=Math.hypot(x+6,z-88),dx=(-6-x)/l*3,dz=(88-z)/l*3,t=under.bow(x+dx,z+dz);tube(body,shaft,x+dx,(10+t)/2,z+dz,.42,t-10);for(let y=13;y<Math.min(h,t)-1;y+=3.75)beam(body,collar,[x+dx*.2,y,z+dz*.2],[x+dx,y,z+dz],.28);}
   // The middle bay has seven fine uprights, and tall cloth panels some metres behind it.
   const mid=[[-11.9,123.3],[-7.1,123.7],[-1.9,123.95]];for(const q of walk(mid,1.43,-.16)){const h=under.bow(q[0],q[1]);box(body,rail,q[0],(27+h)/2,q[1],.07,h-27,.26);}
-  ["#5f5b52","#3b3a38","#6d6f6e","#4d4a44","#747a7c","#2d2e2f","#625f57","#3a3a39"].forEach((c,i)=>{const x=-12.6+i*1.5,z=116.5;box(body,mat(c,.9,0),x,(27+52)/2,z,1.35,25,.08);});
+  ["#5f5b52","#3b3a38","#6d6f6e","#4d4a44","#747a7c","#2d2e2f","#625f57","#3a3a39"].forEach((c,i)=>{const x=-12.6+i*1.5,z=116.5;box(body,lit(c,0,.75,"#d2a350"),x,(27+52)/2,z,1.35,25,.08);});
   for(let i=0;i<6;i++)beam(body,rod,[-12.4,34+i*3.6,118.5],[-1.2,29+i*3.1,119.5],.035);
   // Drum lanterns on posts along the edge of the upper foyer.
   for(const q of walk(inset,4.1,-.7,2)){tube(body,rail,q[0],26.95,q[1],.045,1.7);tube(body,lantern,q[0],28.1,q[1],.24,.55);tube(body,rail,q[0],28.42,q[1],.29,.06);}

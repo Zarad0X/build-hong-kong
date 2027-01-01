@@ -63,10 +63,12 @@ const kit=({root,hk,detail,connected=false,lights=null,flat=false,spec})=>{
   const tile=lazy(()=>tileMap());
   const M=(color,roughness=.83,options={})=>new T.MeshStandardMaterial({color,roughness,...options});
   const coat=(paint,bumpScale)=>{const map=paint();return {map,bumpMap:map,bumpScale};};
-  const recipe={
+  const shut=spec.ferry?.closed,recipe={
+    // Of the closed boat only: dark window panes, cream bulkheads, the worn rubbing strake, the blue-grey roof.
+    pane:()=>M("#1e2827",.16,{metalness:.25,emissive:"#ffdf9e",emissiveIntensity:0}),casing:()=>M("#cfc2a3",.8,coat(marine,.02)),strake:()=>M("#66574b",.9,coat(rust,.04)),roofPaint:()=>M("#a7b3ba",.7,coat(marine,.015)),
     pierWhite:()=>M("#edeadd",.87,coat(coastal,.026)),pale:()=>M("#eeeee0",.83,coat(coastal,.020)),
     weather:()=>M("#bec1b5",.92,coat(cement,.058)),edge:()=>M("#9d9f92",.9,coat(cement,.057)),
-    pierGreen:()=>M("#46816d",.83,coat(marine,.027)),darkGreen:()=>M("#385b4b",.79,coat(marine,.032)),
+    pierGreen:()=>M("#46816d",.83,coat(marine,.027)),darkGreen:()=>M(shut?"#3b6f50":"#385b4b",.79,coat(marine,.032)),
     slab:()=>M("#d4d4c8",.94,coat(cement,.066)),plaza:()=>M("#d0ccc0",.94,coat(tile,.033)),
     roof:()=>M("#c5c3b7",.94,coat(cement,.043)),road:()=>M("#848a89",.95,coat(cement,.052)),
     black:()=>M("#333a36",.84),dark:()=>M("#2c3433",.89),net:()=>M("#7d8c84",.68,{metalness:.27}),
@@ -75,11 +77,11 @@ const kit=({root,hk,detail,connected=false,lights=null,flat=false,spec})=>{
     fender:()=>M("#525a54",.93,coat(oldTimber,.100)),fenderWet:()=>M("#4f6254",.95,coat(oldTimber,.071)),
     barnacle:()=>M("#aca38e",.95,coat(cement,.058)),rust:()=>M("#996b48",.91,coat(rust,.052)),
     yellow:()=>M("#d8a948",.88,coat(cement,.013)),zinc:()=>M("#cbc9b7",.63,{metalness:.28}),
-    hullUpper:()=>M("#38705a",.65,coat(marine,.025)),hullLow:()=>M(spec.ferry?.closed?"#2c5f41":"#32473c",.88,coat(marine,.029)),
+    hullUpper:()=>M(shut?"#5d8472":"#38705a",.65,coat(marine,.025)),hullLow:()=>M(shut?"#285a3c":"#32473c",.88,coat(marine,.029)),
     hullWet:()=>M("#343d37",.89,coat(marine,.039)),waterline:()=>M("#674d3e",.89,coat(rust,.038)),
     awning:()=>M("#7e9290",.36,{metalness:.21}),glass:()=>M("#78918d",.26,{metalness:.13,transparent:true,opacity:.39,depthWrite:false,side:T.DoubleSide}),
     glassDark:()=>M("#49665f",.30,{metalness:.20}),glassCool:()=>M("#899c97",.38,{metalness:.26}),
-    blackout:()=>M("#202d29",.83),cream:()=>M(spec.ferry?.closed?"#f4f6f3":"#fff6df",.73,coat(marine,.018)),funnel:()=>M("#f0ead9",.69,coat(marine,.018)),
+    blackout:()=>M("#202d29",.83),cream:()=>M(shut?"#f4f6f3":"#fff6df",.73,coat(marine,.018)),funnel:()=>M("#f0ead9",.69,coat(marine,.018)),
     cleanDeck:()=>M("#8f8e7e",.88,coat(oldTimber,.024)),deckWood:()=>M("#726458",.84,coat(oldTimber,.050)),
     bench:()=>M("#67554a",.79,coat(oldTimber,.028)),upperBench:()=>M("#9a795d",.78,coat(oldTimber,.027)),
     cork:()=>M("#c0b59b",.96,coat(oldTimber,.041)),rope:()=>M("#b0a78d",.92,coat(oldTimber,.046)),
@@ -225,7 +227,7 @@ const vessel=k=>{
   const shell=group("star_ferry_double_ended_hull",shuttle),upper=group("star_ferry_upper_deck",shuttle),
     lower=group("star_ferry_lower_deck",shuttle),cabin=group("star_ferry_wheelhouses",shuttle),
     outfit=group("star_ferry_roof_outfit",shuttle);
-  const rows=[[0,B],[4,4.284],[7.9,4.194],[10.9,3.977],[12.95,3.653],[14.55,3.111],[16.01,2.285],[17.09,1.216],[H,0.026]];
+  const rows=[[0,B],[4,4.284],[7.9,4.194],[10.9,3.977],[12.95,3.653],[14.55,3.111],[16.01,2.285],[17.09,1.216],[H,closed?0:.026]];
   const rnd=random(3061),paint=M("#dfddd0",.74,{metalness:.11}),snag=M("#b16747",.85),white=M("#fbf0dc",.75);
   function breadth(z){
     const p=Math.abs(z);
@@ -236,11 +238,16 @@ const vessel=k=>{
     }
     return rows.at(-1)[1];
   }
-  const sheer=z=>.34*(Math.abs(z)/H)**4;
+  const sheer=z=>closed?.85*(Math.abs(z)/H)**2.5:.34*(Math.abs(z)/H)**4;
+  // The upper deck of the closed boat is blunter than the hull: half its width at each z, and how far the sheer lifts it.
+  const plan=[[0,4.17],[7.9,4.085],[10.9,3.87],[12.95,3.56],[14.55,3.08],[15.6,2.62],[16.4,2.05],[16.95,1.4],[17.25,.72],[17.36,0]];
+  const wide=z=>{const p=Math.min(Math.abs(z),17.36),i=plan.findIndex((q,j)=>j&&p<=q[0]);return mix(plan[i-1][1],plan[i][1],(p-plan[i-1][0])/(plan[i][0]-plan[i-1][0]));},lift=z=>.7*sheer(z);
   const stations=Array.from({length:map?41:103},(_,i)=>mix(-H,H,i/((map?41:103)-1)));
-  function board(out,p,level,scale=1,holes=[]){
+  const hullBreadth=breadth,hullStations=stations;
+  function board(out,p,level,scale=1,holes=[],top=false){
+    const breadth=top?z=>wide(z)*.985/scale:hullBreadth,stations=top?hullStations.filter(z=>Math.abs(z)<17.3):hullStations;
     const ring=stations.map(z=>[breadth(z)*scale,z]).concat(stations.slice().reverse().map(z=>[-breadth(z)*scale,z]));
-    const height=z=>level+sheer(z)*.94;
+    const height=z=>level+(top?lift(z):sheer(z)*.94);
     const cutouts=holes.map(loop=>{
       const X=loop.map(o=>o[0]),Z=loop.map(o=>o[1]);
       return {left:Math.min(...X),right:Math.max(...X),lo:Math.min(...Z),hi:Math.max(...Z)};
@@ -269,8 +276,8 @@ const vessel=k=>{
   }
   const waterSections=[
     [-2.19,.25,.94,m.hullWet],[-1.62,.55,.96,m.hullWet],[-.78,.79,.977,m.hullWet],
-    [-.12,.91,.985,m.hullWet],[.13,.945,.992,m.waterline],[.76,.981,.999,m.hullLow],
-    [1.03,1,1,m.hullUpper],[1.38,.998,1,m.hullUpper]
+    [-.12,.91,.985,m.hullWet],[.13,.945,.992,closed?m.hullWet:m.waterline],...(closed?[[.3,.955,.994,m.hullWet]]:[]),[.76,.981,.999,m.hullLow],
+    [1.03,1,1,closed?m.hullLow:m.hullUpper],[1.38,.998,1,m.hullUpper]
   ];
   // Use shared station vertices so the hull reflects light continuously between the frames.
   for(let j=1;j<waterSections.length;j++){
@@ -278,7 +285,7 @@ const vessel=k=>{
     for(const s of [-1,1]){
       const start=pts.length/3;
       for(const [y,w,l] of [a,b])for(const z of stations){
-        pts.push(s*breadth(z)*w,y+sheer(z)*(y>0?1:.28),z*l);
+        pts.push(s*breadth(z)*w,y+sheer(z)*(closed?(y>.9?1:y>.5?.9:0):y>0?1:.28),z*l);
         uv.push(z*.34,y*.67);
       }
       const n=stations.length;
@@ -294,19 +301,20 @@ const vessel=k=>{
   const companionways=[[[-1.24,-1.81],[-.115,-1.81],[-.115,.20],[-1.24,.20]],
     [[.115,-.21],[1.24,-.21],[1.24,1.81],[.115,1.81]]];
   board(lower,m.deckWood,ferry.lower,.99);
-  board(upper,m.cleanDeck,ferry.upper,.978,companionways);
+  board(upper,m.cleanDeck,ferry.upper,.978,companionways,closed);
   const roof=group("star_ferry_vessel_roof",shuttle);
-  const roofWeight=z=>Math.max(.959*breadth(z),2.13*smooth(Math.abs(z),15.9,16.7)*(1-smooth(Math.abs(z),17.25,H)));
+  const roofWeight=closed?z=>wide(z)+.03:z=>Math.max(.959*breadth(z),2.13*smooth(Math.abs(z),15.9,16.7)*(1-smooth(Math.abs(z),17.25,H)));
   for(let i=1;i<stations.length;i++){
     const z=stations[i-1],Z=stations[i];
-    const y=5.97+sheer(z)*.62,Y=5.97+sheer(Z)*.62;
+    const y=closed?5.72+lift(z):5.97+sheer(z)*.62,Y=closed?5.72+lift(Z):5.97+sheer(Z)*.62;
     for(const s of [-1,1]){
       const a=s*roofWeight(z),b=s*roofWeight(Z);
-      surface(roof,m.cream,[v(0,y+.104,z),v(a,y,z),v(b,Y,Z),v(0,Y+.104,Z)],up);
+      surface(roof,closed?m.roofPaint:m.cream,[v(0,y+.104,z),v(a,y,z),v(b,Y,Z),v(0,Y+.104,Z)],up);
       surface(roof,m.cream,[v(0,y+.027,z),v(a,y-.089,z),v(b,Y-.089,Z),v(0,Y+.026,Z)],v(0,-1,0));
       beam(roof,m.railWhite,v(a,y-.042,z),v(b,Y-.042,Z),.051,.064);
     }
   }
+  if(closed)dress();else{
   for(const s of [-1,1]){
     for(let i=1;i<stations.length;i++){
       const z=stations[i-1],Z=stations[i],y=sheer(z),Y=sheer(Z);
@@ -440,6 +448,7 @@ const vessel=k=>{
       if(j%3===1)box(front,m.cream,a,5.378,b,.075,.79,.065);
     }
   }
+  }
   // Two fully fitted passenger decks, with reversible slat benches and distinct finishes.
   const interior=group("star_ferry_passenger_fittings",shuttle);
   function bench(p,x,y,z,width,finish,facing){
@@ -464,14 +473,15 @@ const vessel=k=>{
     const top=level>2,finish=top?m.upperBench:m.bench;
     for(const s of [-1,1]){
       for(let i=0;i<11;i++)for(const d of [-1,1]){
-        const z=d*(2.22+i*1.00),W=top?2.60:2.49;
-        bench(interior,s*1.98,level+sheer(z)*.94,z,W,finish,d*(i%3===0?1:-1));
+        if(closed&&!top&&(i<5||i>7))continue;
+        const z=d*(2.22+i*1.00),W=top?2.60:closed?1.4:2.49;
+        bench(interior,s*(closed&&!top?2.6:1.98),level+sheer(z)*.94,z,W,finish,d*(i%3===0?1:-1));
       }
       for(let j=0;j<8;j++){
         const z=-10.5+j*3;
         cylinder(interior,m.iron,s*.92,level+2,z,.017,.31);
         beam(interior,m.gold,v(s*.92,level+1.86,z-1.51),v(s*.92,level+1.86,z+1.51),.019,.019,tube);
-        if(j%2===0&&j!==2){
+        if(!closed&&j%2===0&&j!==2){
           const x=s*1.94;
           box(interior,m.darkGreen,x,level+1.935,z,1.52,.277,.041);
           sign(interior,"救生衣  LIFEJACKETS",x,level+1.935,z-.026,1.438,.211,{angle:pi});
@@ -493,7 +503,7 @@ const vessel=k=>{
     }
     beam(interior,m.red,v(-1.30,level+2.15,-13.7),v(-1.30,level+2.15,13.7),.036,.036,tube);
   }
-  for(const s of [-1,1]){
+  if(!closed)for(const s of [-1,1]){
     const frame=local("star_ferry_end_wheelhouse",cabin,0,ferry.lower+sheer(14.3)*.94,14.2*s,s===1?0:pi);
     box(frame,m.cream,0,.77,0,3.92,1.51,2.36);
     box(frame,m.cream,0,1.94,.01,4.16,.17,2.59);
@@ -565,7 +575,7 @@ const vessel=k=>{
       }
       for(let j=0;j<7;j++){
         const z=(j-3)*.258;
-        beam(p,j%3===0?m.cream:m.red,v(-.49,0,z),v(.49,0,z),.143,.143,solid);
+        beam(p,closed||j%3===0?m.cream:m.red,v(-.49,0,z),v(.49,0,z),.143,.143,solid);
       }
       for(const x of [-.27,.27])beam(p,m.rope,v(x,.148,-.91),v(x,.148,.91),.029,.029,tube);
     }
@@ -584,6 +594,75 @@ const vessel=k=>{
     }
   }
   return {shuttle};
+
+  // The closed boat, read from photographs of the Silver Star, Meridian Star and Night Star of 2 January 2023: each half of a side has
+  // nine windows in a solid white wall, then a wide opening with a rounded end, and a folding door amidships. Measured along z.
+  function dress(){
+    const W=[[8.54,9.2],[9.55,10.43],[10.58,11.42],[11.57,12.43],[12.71,13.33],[13.62,14.39],[14.5,15.14],[15.24,15.86],[16.06,16.44]];
+    const foot=3.73,sill=3.97,head=5.33,top=5.69,curve=[[6.3,3.97],[6.75,4.01],[7.2,4.17],[7.55,4.42],[7.76,4.72],[7.9,5.05],[7.96,5.33]];
+    const at=(s,z,y,o=0)=>v(s*(wide(z)+o),y+lift(z),z+(Math.abs(z)>16.5?Math.sign(z)*o:0)),norm=(s,z,Z)=>v(s*Math.abs(Z-z),0,-(wide(Z)-wide(z))*Math.sign(Z-z)).normalize();
+    const wall=(p,k,s,z,Z,a,b,A=a,B=b,o=0)=>{const n=norm(s,z,Z);surface(p,k,[at(s,z,a,o),at(s,Z,A,o),at(s,Z,B,o),at(s,z,b,o)],n);return n;};
+    const both=(s,z,Z,a,b,A,B)=>{const n=wall(upper,m.cream,s,z,Z,a,b,A,B);if(!map)surface(upper,m.cream,[at(s,z,a,-.05),at(s,Z,A??a,-.05),at(s,Z,B??b,-.05),at(s,z,b,-.05)],n.clone().negate());};
+    const run=map?[7.96,10,12,13.5,14.6,15.6,16.4,16.95,17.25,17.36]:[7.96,8.8,9.6,10.4,11.2,12,12.7,13.4,14,14.55,15.1,15.6,16,16.4,16.7,16.95,17.1,17.25,17.36];
+    for(const s of [-1,1]){
+      for(let i=1;i<stations.length;i++){
+        const z=stations[i-1],Z=stations[i],y=sheer(z),Y=sheer(Z),f=s*breadth(z),g=s*breadth(Z),n=v(s,0,Math.sign(z)*.29);
+        beam(shell,m.strake,v(f*1.01,1.03+y,z),v(g*1.01,1.03+Y,Z),.15,.13);
+        surface(lower,m.hullUpper,[v(f*.99,1.36+y,z),v(g*.99,1.36+Y,Z),v(g*.985,1.72+Y,Z),v(f*.985,1.72+y,z)],n);
+        if(!map){surface(lower,m.hullUpper,[v(f*.965,1.36+y,z),v(g*.965,1.36+Y,Z),v(g*.965,1.72+Y,Z),v(f*.965,1.72+y,z)],n.clone().negate());beam(lower,m.darkGreen,v(f*.98,1.73+y,z),v(g*.98,1.73+Y,Z),.09,.05);}
+      }
+      for(const d of [-1,1]){
+        for(let i=1;i<run.length;i++)both(s,d*run[i-1],d*run[i],foot,top);
+        for(const [a,b] of [[1.02,3],[3,4.7],[4.7,6.3]]){both(s,d*a,d*b,foot,sill);both(s,d*a,d*b,head,top);}
+        for(let i=1;i<curve.length;i++){const [a,y]=curve[i-1],[b,Y]=curve[i];both(s,d*a,d*b,foot,y,foot,Y);both(s,d*a,d*b,head,top);if(!map)beam(upper,m.railWhite,at(s,d*a,y,.01),at(s,d*b,Y,.01),.05,.05);}
+        const band=[0,1.02,3,4.7,6.3,...run];for(let i=1;i<band.length;i++){wall(upper,m.hullUpper,s,d*band[i-1],d*band[i],3.31,foot,3.31,foot,.012);if(!map)beam(upper,m.darkGreen,at(s,d*band[i-1],3.31),at(s,d*band[i],3.31),.08,.06);}
+        for(const [a,b] of W){
+          const z=d*a,Z=d*b,l=4.43,h=5.25,cut=[a,...run.filter(q=>q>a&&q<b),b];for(let i=1;i<cut.length;i++)wall(upper,m.pane,s,d*cut[i-1],d*cut[i],l,h,l,h,.014);if(map)continue;
+          for(const y of [l,h])beam(upper,m.blackout,at(s,z,y,.012),at(s,Z,y,.012),.05,.05);for(const q of [z,Z])beam(upper,m.blackout,at(s,q,l,.012),at(s,q,h,.012),.05,.05);
+        }
+        // Green sides of the lower deck: two high panels, a low bay, a middling one; posts between them.
+        for(const [a,b,h] of [[8.35,11,2.28],[11,13.07,2.28],[1.84,5.33,2.05]]){const q=[a,(a+b)/2,b];for(let i=1;i<3;i++){const z=d*q[i-1],Z=d*q[i],e=v(s,0,Math.sign(z)*.2);
+          for(const [o,k] of [[.988,1],[.968,-1]])surface(lower,m.hullUpper,[v(s*breadth(z)*o,1.7+sheer(z),z),v(s*breadth(Z)*o,1.7+sheer(Z),Z),v(s*breadth(Z)*o,h+lift(Z)*1.1,Z),v(s*breadth(z)*o,h+lift(z)*1.1,z)],e.clone().multiplyScalar(k));}}
+        for(const z of [1.84,5.33,8.35,11,13.07,15.75,16.9])beam(lower,m.darkGreen,v(s*breadth(z)*.97,1.6+sheer(z),d*z),v(s*Math.min(breadth(z)*.97,wide(z)),3.34+lift(z),d*z),.11,.12);
+        if(map)continue;
+        beam(lower,m.darkGreen,v(s*breadth(16.8)*.95,1.8+sheer(16.8),d*16.8),v(s*breadth(15.85)*.95,3.25+lift(15.85),d*15.85),.06,.06,tube);
+        for(const z of [3.5,5.05,6.47])beam(upper,m.railWhite,at(s,d*z,sill-.02),at(s,d*z,head+.02),.05,.05);
+        beam(upper,m.railWhite,at(s,d*1.1,4.36,.02),at(s,d*7.5,4.36,.02),.035,.035,tube);
+        for(const z of [7.05,7.3])beam(upper,m.railWhite,at(s,d*z,4.1,-.06),at(s,d*z,5.4,-.06),.025,.025);for(let j=0;j<5;j++)beam(upper,m.railWhite,at(s,d*7.05,4.3+j*.22,-.06),at(s,d*7.3,4.3+j*.22,-.06),.02,.02);
+        // Lifebuoys: eleven under the windows, six along the opening. Four tyres to a side.
+        const ring=new T.TorusGeometry(.30,.062,8,20).rotateY(pi/2),tyre=new T.TorusGeometry(.30,.13,8,17).rotateY(pi/2);
+        for(const z of [...Array.from({length:11},(_,i)=>8.6+i*.79),...Array.from({length:6},(_,i)=>2.24+i*.762)]){const n=norm(s,d*(z-.1),d*(z+.1));inst(upper,white,rings(ring),at(s,d*z,4.0,.07),v(1,1,1),Math.atan2(-n.z,n.x));}
+        for(const z of [2.72,4.68]){const x=s*(breadth(z)+.10);inst(lower,m.blackRubber,rings(tyre),v(x,1.42,d*z),v(1,1,1));beam(lower,m.rope,v(x-s*.12,2.1,d*z),v(x,1.68,d*z),.022,.022,tube);}
+        // Name on the bulwark, draught marks at the stem.
+        const name=Array.from(letters),slope=z=>(breadth(z+.05)-breadth(z-.05))/.1,ink=(t,z,y,o,w,h,c)=>sign(lower,t,s*(breadth(z)*o+.03),y+sheer(z),z,w,h,{angle:Math.atan2(s,-slope(z)),bg:null,ink:c});
+        name.forEach((t,j)=>{if(t!==" ")ink(t,d*15.3-s*(j-(name.length-1)/2)*.15,1.5,.99,.38,.50,"#e0c48c");});
+        [["10",.62],["9",.30],["8",.02]].forEach(([t,y])=>ink(t,d*17.2,y-.35,.97,.34,.36,"#eef0ea"));
+      }
+      // Folding doors, white above and green below, standing proud of the side.
+      box(upper,m.cream,s*4.19,4.58,0,.12,2.1,2.04);box(upper,m.zinc,s*4.2,5.66,0,.2,.07,2.16);box(lower,m.hullUpper,s*4.30,2.05,0,.12,1.98,2.5);box(lower,m.darkGreen,s*4.31,3.06,0,.2,.09,2.9);
+      if(!map){for(const z of [-.98,-.5,0,.5,.98])box(upper,m.zinc,s*4.255,4.55,z,.03,1.98,.03);for(const z of [-1.15,-.7,-.23,.23,.7,1.15])box(lower,m.darkGreen,s*4.375,2.05,z,.05,1.8,.09);}
+    }
+    for(const d of [-1,1]){
+      // Three windows in the rounded end.
+      const end=x=>{const a=Math.abs(x),i=plan.findIndex((q,j)=>j&&q[1]<=a);return d*mix(plan[i-1][0],plan[i][0],(plan[i-1][1]-a)/(plan[i-1][1]-plan[i][1]));},pt=(x,y)=>v(x,y+lift(17.3),end(x)+d*.02);
+      for(const [a,b] of [[-.95,-.38],[-.28,.28],[.38,.95]]){const cut=[a,...[-.72,0,.72].filter(x=>x>a&&x<b),b];for(let i=1;i<cut.length;i++)surface(upper,m.pane,[pt(cut[i-1],4.43),pt(cut[i],4.43),pt(cut[i],5.2),pt(cut[i-1],5.2)],v(0,0,d));if(!map){for(const y of [4.43,5.2])beam(upper,m.blackout,pt(a,y),pt(b,y),.05,.05);for(const x of [a,b])beam(upper,m.blackout,pt(x,4.43),pt(x,5.2),.05,.05);}}
+      // Lower deck: crew house in cream with tall dark windows, stairs, dark stores behind the high panels, engine casing.
+      const z=d*14.15,y=1.38+sheer(14.15);
+      box(lower,m.casing,0,(y+3.3+lift(14.15))/2,z,4.5,3.3+lift(14.15)-y,2.2);
+      for(const s of [-1,1]){for(const [a,w] of [[-.72,.5],[0,.62],[.72,.5]])box(lower,m.pane,s*2.255,y+1.25,z+a,.03,1.05,w);box(lower,m.pane,s*.55,y+1.25,z+d*1.105,.8,1.05,.03);box(lower,m.pane,s*1.6,y+1.25,z+d*1.105,.8,1.05,.03);}
+      box(lower,m.blackout,0,2.5,d*10.9,2.6,1.9,3.6);box(lower,m.casing,0,2.4,d*5.9,3,1.95,2.9);
+      if(map)continue;
+      for(const s of [-1,1]){
+        for(let j=0;j<8;j++)box(lower,m.hullUpper,s*2.35,1.5+j*.23,d*(8.75+j*.25),.9,.05,.26);for(const x of [1.88,2.82])beam(lower,m.hullUpper,v(s*x,1.5,d*8.7),v(s*x,3.2,d*10.6),.05,.14);
+        for(const a of [5,6.2])box(lower,m.pane,s*1.515,2.6,d*a,.02,.8,.6);box(lower,m.zinc,s*1.53,1.95,d*5.6,.04,.06,2.6);
+        cylinder(lower,m.casing,s*3.1,2.0,d*12,.16,1.1);inst(lower,m.casing,solid,v(s*3.22,2.62,d*12),v(.24,.34,.24),new T.Quaternion().setFromAxisAngle(v(0,0,1),s*1.1));
+        inst(lower,m.orange,rings(new T.TorusGeometry(.30,.062,8,20)),v(s*1.08,2.35+sheer(15.3),d*15.33),v(1,1,1));
+      }
+      // Air plant on the roof.
+      box(outfit,m.cream,-.4,5.98+lift(6),d*6.1,1.5,.3,1.9);box(outfit,m.cream,-.3,6.2+lift(6),d*5.4,.8,.5,.8);box(outfit,m.zinc,.5,5.98+lift(9),d*9.2,1.3,.3,1.6);
+    }
+  }
+  function rings(g){const o=g.parameters,key=`${o.radius}:${o.tube}:${g.attributes.position.getX(0).toFixed(3)}`;return (rings.made??={})[key]??=g;}
 };
 // A boat by itself.
 const starferry=({hk,name,letters,star=false,closed=false},detail)=>{
@@ -593,7 +672,7 @@ const starferry=({hk,name,letters,star=false,closed=false},detail)=>{
   vessel(k);k.flush();
   const still=[];root.traverse(o=>{if(o!==root&&o.isGroup&&!o.children.length)still.push(o);});for(const o of still)o.removeFromParent();
   // Night: the saloon lamps.
-  root.userData.night=on=>{k.m.coldLamp.emissiveIntensity=on?1.6:.43;};
+  root.userData.night=on=>{k.m.coldLamp.emissiveIntensity=on?1.6:.43;if(closed)k.m.pane.emissiveIntensity=on?.5:0;};
   return root;
 };
 return Object.assign(starferry,{kit,vessel});

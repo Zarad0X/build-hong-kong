@@ -5,14 +5,12 @@
   S.north=K=>{
     const{G:{annex:a},m,bar,quad,on,pipe,letters}=K,R=m.annex;
     // Name board on the end wall, 3.6 × 1.2 m, its right edge 1 m from the corner (2022-11, worked out from the lens and the joints).
-    // The school's emblem is left off; the stone plaque below carries names of persons and stays blank.
+    // The stone plaque below carries names of persons: its lines are shallow strokes that spell nothing.
     const z=-58.675,X=s=>39.35+s,q=(s0,s1,y0,y1,d)=>quad(a,m.board,[X(s1),y0,z-d],[X(s0),y0,z-d],[X(s0),y1,z-d],[X(s1),y1,z-d]);
     bar(a,m.boardEdge,[X(1.02),2.72,z-.08],[X(4.64),2.72,z-.08],.16,.1);bar(a,m.boardEdge,[X(1.02),3.3,z-.05],[X(4.64),3.3,z-.05],.1,1.18);q(1.02,4.64,2.77,3.89,.105);
-    for(const s of[2.2,3.4])K.beam(a,m.boardEdge,[X(s),2.78,z-.106],[X(s),3.88,z-.106],.008,.004);
+    for(const s of[2.106,3.546])K.beam(a,m.boardEdge,[X(s),2.78,z-.106],[X(s),3.88,z-.106],.008,.004);
     bar(a,m.grey,[X(2.18),1.42,z-.03],[X(3.48),1.42,z-.03],.06,.64);
-    const say=(text,s,y,h,w,font,colour)=>letters({text,font,weight:500,at:[X(s),y,z-.11],height:h,width:w,depth:.025,off:.015,colour,turn:Math.PI}),EN="'Gill Sans','Gill Sans MT',Calibri,'Trebuchet MS',sans-serif",ZH="'Songti TC','PMingLiU','Noto Serif TC',serif",BR="'Kaiti TC',STKaiti,'BiauKai','DFKai-SB',KaiTi,serif";
-    say("演",4.05,3.48,.44,.42,BR,"#23282f");say("藝",3.68,3.14,.46,.44,BR,"#23282f");
-    say("The Hong Kong Academy",2.72,3.58,.17,1.68,EN,"#8a5348");say("for",2.72,3.39,.12,null,EN,"#8a5348");say("Performing Arts",2.72,3.22,.17,1.08,EN,"#8a5348");say("香港演藝學院",2.74,2.99,.17,1.36,ZH,"#8a5348");
+    S.mark(K,a,{a:[X(4.64),z],b:[X(1.02),z],top:3.89,unit:.002,off:.12,ink:m.ink,brown:m.emblem,colour:"#86594f"});
     // Two lagged pipes: out from the roof beside the annex, down its east end, in under the floor.
     for(const[x,u,y,w]of[[97.45,-36.05,11.15,7.05],[97.45,-35.15,10.35,7.05]])pipe(a,m.pipe,[[x,-29.5,y],[x,u+.25,y],[x,u,y-.25],[x,u,w+.3],[x,u-.3,w],[x,-38.6,w],[x-.7,-39.1,w]].map(([x,z,y])=>[x,y,z]),.27,14);
     for(const z_ of[-31.5,-33.8])for(const y of[10.9,10.1])bar(a,m.frame,[96.7,y-.08,z_],[97.6,y-.08,z_],.08,.1);

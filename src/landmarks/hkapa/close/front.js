@@ -36,9 +36,7 @@
     K.picture(g,K.paper(5,"box"),[D(3,0,-6.9)[0],D(3,0,-6.9)[2]],[D(6.4,0,-6.9)[0],D(6.4,0,-6.9)[2]],1.2,2.6,.06);
     for(const u of[4.2,6.6]){K.beam(g,m.steel,D(u,.5,-3),D(u,1.45,-3),.05);}pipe(g,m.steel,[D(4.2,1.4,-3),D(6.6,1.4,-3)],.03);
 
-    // --- names, with no emblem: lettering on the wall right of the court (2022-12, 2.0 to 3.4 m up) ---
-    const say=(text,x,y,h,w,font,colour,z=45,turn=0,o={})=>letters({text,font,weight:600,at:[x,y,z],height:h,width:w,depth:.03,off:.01,colour,side:"#4b3a34",turn,...o}),EN="'Gill Sans','Gill Sans MT',Calibri,'Trebuchet MS',sans-serif",ZH="'Songti TC','PMingLiU','Noto Serif TC',serif",BR="'Kaiti TC',STKaiti,'BiauKai','DFKai-SB',KaiTi,serif";
-    say("演",-6.53,3.13,.56,.48,BR,"#3a3d42",45);say("藝",-6.17,2.79,.52,.46,BR,"#3a3d42",45);
-    say("The Hong Kong Academy",-5.0,3.3,.2,1.95,EN,"#5c5148");say("for",-5.0,3.06,.15,null,EN,"#5c5148");say("Performing Arts",-5.0,2.87,.2,1.25,EN,"#5c5148");say("香港演藝學院",-5.0,2.6,.2,1.55,ZH,"#5c5148");
+    // --- the name on the wall right of the court: the same set of letters as on Harbour Road, near black (2022-12; place from the official model) ---
+    S.mark(K,g,{a:[-6.69,45],b:[-2.5,45],top:3.06,unit:.0023,ink:m.ink,brown:m.ink,colour:"#4a443f",side:"#3a342f",weight:600});
   };
 })();

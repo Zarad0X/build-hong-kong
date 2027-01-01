@@ -11,7 +11,7 @@
     for(const k of[m.atrium]){k.transparent=true;k.opacity=.66;k.depthWrite=false;k.side=T.DoubleSide;}
     Object.assign(m,{
       steel:mat("#b4b0a6",.4,.08),rail:mat("#dad6ca",.6,0),yellow:mat("#c9a437",.6,.1),pipe:mat("#b7b3a9",.42,.06),board:mat("#cbc8c2",.5,.04),boardEdge:mat("#8d8b84",.5,.3),brown:mat("#8a8378",.6,.1),
-      red:mat("#8a5348",.5,.2),ink:mat("#22262e",.5,.2),clear:mat("#1c2326",.08,.1,{transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide}),wallpaint:mat("#cfc9ba",.85,0),
+      red:mat("#8a5348",.5,.2),ink:mat("#22262e",.5,.2),emblem:mat("#86594f",.5,.1),clear:mat("#1c2326",.08,.1,{transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide}),wallpaint:mat("#cfc9ba",.85,0),
       purple:mat("#5a4a80",.95,0),green:mat("#7d8f58",.95,0),leaf:mat("#5a6142",.95,0),pot:mat("#8d4650",.7,0),stage:mat("#4f7a3a",.95,0),wood:mat("#a9702c",.8,0),bloom:mat("#a97f86",.95,0),door:mat("#22262b",.6,.1),seat:mat("#4b4f57",.8,0),
       lamp:glow("#fff3d6","#ffe9c0",1.1,2.6),warm:glow("#d8c9a4","#ffdca0",.28,1.1),box:glow("#ffffff","#ffffff",.55,1),amber:glow("#ffffff","#ffffff",.5,1)
     });
@@ -38,7 +38,7 @@
         // The walls of the drive keep clear of the shade cast by its ceiling (a ground far below them): its lamps light them.
         aged(m.under,"concrete",{hold:.92,ground:-100,runs:.15,foot:0,broad:.06,patch:0,top:0});
         // Small metal and paint: no dirt, only the evened daylight, or they would look blue beside the walls.
-        for(const k of[m.steel,m.rail,m.pipe,m.board,m.boardEdge,m.brown,m.black,m.stripe,m.frame,m.soil,m.leaf,m.pot,m.door,m.ink,m.plant])aged(k,"paint",{hold:.92,runs:.05,foot:0,broad:.03,patch:0,top:.1});
+        for(const k of[m.steel,m.rail,m.pipe,m.board,m.boardEdge,m.brown,m.black,m.stripe,m.frame,m.soil,m.leaf,m.pot,m.door,m.ink,m.emblem,m.plant])aged(k,"paint",{hold:.92,runs:.05,foot:0,broad:.03,patch:0,top:.1});
         aged.finish(root);rooms.finish(root);
         root.userData.setPreviewView=v=>{const dark=v==="night";hk.strength.value=dark?.14:1;rooms.night.value=dark?1:0;for(const[k,a,b]of L)k.emissiveIntensity=dark?b:a;};root.userData.setPreviewView("orbit");
       }};

@@ -24,21 +24,21 @@
     for(let x=-364;x>-382;x-=2.6)sheet([[x,14.2,G+.026],[x+.1,14.2,G+.026],[x+.1,19.2,G+.026],[x,19.2,G+.026]],K.WHITE,"paint",{dirt:.6});}
   // Under the roof a strip for walking, level with the drive; outside it the brick walk with its kerb, and parallel bays.
   strip(1,L-1,.03,2.7,.03,"77736c","stone",{dirt:.8});
-  strip(L-1,END,.03,2.6,.13,"80776d","tile",{dirt:.6});for(let s=L+.6;s<END-.4;s+=2.4)strip(s,s+.4,.03,2.6,.156,"5f574f","tile",{dirt:.6});
+  strip(L-1,END,.03,2.6,.13,"80776d","stone",{dirt:.6});for(let s=L+.6;s<END-.4;s+=2.4)strip(s,s+.4,.03,2.6,.156,"5f574f","tile",{dirt:.6});
   strip(L-1,END,2.6,2.84,.145,"a39468","stone",{dirt:.7});
   {const q=(s0,s1,d)=>{const a=at(s0,d),b=at(s1,d);street.tilt([[a[0],-a[1],a[2]-.02],[b[0],-b[1],b[2]-.02],[b[0],-b[1],b[2]+.145],[a[0],-a[1],a[2]+.145]],{colour:"a39468",kind:"stone",dirt:.8},[n[0],0,-n[1]]);};q(L-1,END,2.84);
     for(const [s,k] of [[L-1,-1],[END,1]]){const a=at(s,.03),b=at(s,2.84);street.tilt([[a[0],-a[1],0],[b[0],-b[1],0],[b[0],-b[1],b[2]+.14],[a[0],-a[1],a[2]+.14]],{colour:"a39468",kind:"stone",dirt:.8},[t[0]*k,0,-t[1]*k]);}}
   for(const s of [L-10.4,L-4.8,L+.8,L+6.4])white(s,s+.1,3,5.2);white(L-10.4,L+6.5,5.2,5.3);
   // The raised walk along the theatre, behind the kerb of the landmark: dark paviours with pale slanting bands.
   {const p=[-350.4,50.9],q=[-306.5,97.5],w=2.05,o=[p[0]+n[0]*w,p[1]+n[1]*w],r=[q[0]+n[0]*w,q[1]+n[1]*w],M=far(p,q),on=(s,d,y)=>[p[0]+t[0]*s+n[0]*d,p[1]+t[1]*s+n[1]*d,y];
-    sheet([on(0,0,UP+.08),on(M,0,UP+.08),on(M,w,UP+.08),on(0,w,UP+.08)],"5a5650","tile",{dirt:.7});side([...o,UP+.08],[...p,UP+.08]);side([...q,UP+.08],[...r,UP+.08]);
+    sheet([on(0,0,UP+.08),on(M,0,UP+.08),on(M,w,UP+.08),on(0,w,UP+.08)],"5a5650","stone",{dirt:.7});side([...o,UP+.08],[...p,UP+.08]);side([...q,UP+.08],[...r,UP+.08]);
     for(let s=3;s<M-3;s+=5)sheet([on(s,.12,UP+.106),on(s+.5,.12,UP+.106),on(s+2.3,w-.05,UP+.106),on(s+1.8,w-.05,UP+.106)],"98938a","stone",{dirt:.7});}
   // ---- Feet of the stairs and the main door: paving that rises to the lowest step. ----
-  slope([-451.9,30.75],[-458.15,37.05],-9,UP+.44,"6e655d","tile",{dirt:.8});
-  slope([-389.8,99.4],[-396,105.6],5,UP+.09,"a3918a","tile");
-  slope([-367.1,110.95],[-379.9,110.55],4.2,G,"a3918a","tile");slope([-357.1,101.45],[-367.1,110.95],4.2,G,"a3918a","tile");
-  sheet([[-367.1,110.95,G],[-367.23,115.15,.04],[-364.2,113.99,.04]],"a3918a","tile");
-  area([[-393.5,121.6],[-392.3,115],[-388.5,108],[-380.1,110.8],[-380.03,114.75],[-372,115],[-382.5,118],[-383,121.9]],"a3918a",{kind:"tile",y:.036,dirt:.5});
+  slope([-451.9,30.75],[-458.15,37.05],-9,UP+.44,"6e655d","stone",{dirt:.8});
+  slope([-389.8,99.4],[-396,105.6],5,UP+.09,"a3918a","stone");
+  slope([-367.1,110.95],[-379.9,110.55],4.2,G,"a3918a","stone");slope([-357.1,101.45],[-367.1,110.95],4.2,G,"a3918a","stone");
+  sheet([[-367.1,110.95,G],[-367.23,115.15,.04],[-364.2,113.99,.04]],"a3918a","stone");
+  area([[-393.5,121.6],[-392.3,115],[-388.5,108],[-380.1,110.8],[-380.03,114.75],[-372,115],[-382.5,118],[-383,121.9]],"a3918a",{kind:"stone",y:.036,dirt:.5});
   // ---- Lower garden: a raised triangle of pale paviours before the two short flights, inside an L of light paving. ----
   {const c=[-447.6,54.5],d=[-447.6,79.2],e=[-423.6,79.2],top=UP+1.7;
     area([[-455.3,44.5],[-454.3,46],[-447.6,54],d,e,[-420.5,80.6],[-421,85.4],[-455.6,85.4]],"c1beb4",{kind:"stone",y:.036,dirt:.35});

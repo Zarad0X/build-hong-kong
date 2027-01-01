@@ -31,7 +31,7 @@ window.buildStRegis=detail=>{
     rooms(foot,"office",{...dim,lit:.16,cell:[5.6,4.9],mirror:.01,wall:"#3a3b33",floor:"#26231e",glass:"#9db5aa",cloth:["#6f7a6e","#7c8477","#656f64","#737a6c"],hang:[.35,.3,.15,0]});rooms(low,"office",{...dim,lit:.04,cell:[5.2,5.3],mirror:.01,wall:"#37403e",cloth,hang:[.2,.25,.1,0]});
   }
   // Panes show sky above and Central Plaza or Gloucester Road below (photographs of August 2021 and January 2022).
-  const glass=(m,o)=>clad.glass(m,{sky:"#a6b8c6",town:"#3c4449",pane:[2.1,3],tilt:.35,bow:.5,...o,mirror:far?.85:o.mirror});
+  const glass=(m,o)=>clad.glass(m,{sky:"#a6b8c6",town:"#3c4449",pane:[2.1,3],tilt:.45,bow:.8,...o,mirror:far?.85:o.mirror});
   glass(room,{mirror:.62});glass(hall,{mirror:.55,pane:[2,5]});glass(foot,{mirror:.42,pane:[2,5],sky:"#9cb0bf",town:"#27332f",roofs:40});glass(low,{mirror:.5,pane:[1.7,5.35],sky:"#bdd0da",town:"#35494a",roofs:36});
   glass(link,{mirror:.5,pane:[1.63,3.5],town:"#3e5450"});glass(rail,{mirror:.3,pane:[1.2,1.1]});
 
@@ -64,7 +64,7 @@ window.buildStRegis=detail=>{
   const P=S,X0=-17.4,X1=13.7,X2=33.7,Z0=-52.6,Z1=-1.75,Z2=36.35;
   // One band along p to q: trim, louvre and stone by height.
   const slats=(p,q,y0,y1)=>{const dx=q[0]-p[0],dz=q[1]-p[1],l=Math.hypot(dx,dz),u=[dx/l,dz/l],n=[-u[1],u[0]],in_=(a,d)=>[a[0]-n[0]*d,a[1]-n[1]*d];
-    P.wall(dark,in_(p,.3),in_(q,.3),y0,y1);if(far)return;const k=Math.round((y1-y0)/.095);
+    P.wall(dark,in_(p,.3),in_(q,.3),y0,y1);{const a=in_(p,.3),b=in_(q,.3);P.quad(dark,[p[0],y1,p[1]],[a[0],y1,a[1]],[b[0],y1,b[1]],[q[0],y1,q[1]]);}if(far)return;const k=Math.round((y1-y0)/.095);
     for(let i=0;i<k;i++){const y=y0+(i+.25)*(y1-y0)/k,a=in_(p,.03),b=in_(q,.03),c=in_(p,.1),d=in_(q,.1);P.wall(louvre,a,b,y,y+.045);P.quad(louvre,[a[0],y+.045,a[1]],[b[0],y+.045,b[1]],[d[0],y+.07,d[1]],[c[0],y+.07,c[1]]);}};
   const band=(p,q,y0,y1,y2,y3)=>{if(y1>y0)P.wall(metal,p,q,y0,y1);if(y2>y1)slats(p,q,y1,y2);P.wall(stone,p,q,y2,y3);};
   const W=[X0,Z0],SW=[X0,Z2],SE=[X2,Z2],NE=[X2,Z1],IN=[X1,Z1],NN=[X1,Z0];
@@ -109,7 +109,7 @@ window.buildStRegis=detail=>{
   // The raised edge of the garden, 1.8 m wide and 2.1 m high, round its north-east corner (official model).
   P.box(stone,-2,8.15,12.3,14.4,-47.7,-45.9,"b");P.box(stone,6.35,8.15,12.3,14.4,-45.9,-37.1,"bn");
   // Square wells in the stone edge and the lawn, each with its rim (official roof, photograph of 5 October 2019).
-  for(const [x,z] of [...[-36.7,-31.3,-25.65,-20.1,-14.45,-8.85].flatMap(z=>[[-16.9,z],[-14.95,z],[13.05,z],[11.1,z]]),...[-3.3,4.2,9.55,14.95,20.25,26.3,30.95].map(z=>[-16.9,z]),...[-13.9,-8.4,-3,2.2,8.2,12.7,17.3].map(x=>[x,34.2]),[-14.85,-49.9],[11,-49.9]]){P.box(metal,x-.36,x+.36,12.3,12.34,z-.36,z+.36,"b");P.up(dark,x-.3,x+.3,z-.3,z+.3,12.347);}
+  for(const [x,z] of [...[-36.7,-31.3,-25.65,-20.1,-14.45,-8.85].flatMap(z=>[[-16.9,z],[-14.95,z],[13.05,z],[11.1,z]]),...[-3.3,4.2,9.55,14.95,20.25,26.3,30.95].map(z=>[-16.9,z]),...[-13.9,-8.4,-3,2.2,8.2,12.7,17.3].map(x=>[x,34.2]),[-14.85,-49.9],[11,-49.9]]){for(const [a,b,c,d] of [[-.36,.36,-.36,-.3],[-.36,.36,.3,.36],[-.36,-.3,-.3,.3],[.3,.36,-.3,.3]])P.box(metal,x+a,x+b,12.3,12.37,z+c,z+d,"b");P.up(dark,x-.3,x+.3,z-.3,z+.3,12.335);}
   P.into(podium);
 
   // ---- long grass on the edge of the podium ------------------------------------------------------

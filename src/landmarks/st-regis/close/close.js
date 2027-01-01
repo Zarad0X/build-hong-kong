@@ -94,7 +94,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
     for(const [a,b] of [[-10.3,-8.72],[-4.72,-3.1]]){for(const x of [a+.02,a+.3,b-.36,b-.08])box(iron,x,x+.06,.1,4.75,n+.1,n+.2,"nb");for(const y of [.12,.55,3.95,4.3])box(iron,a,b,y,y+.05,n+.1,n+.19,"n");}
     S.wall(iron,[-8.2,n+.1],[-5.35,n+.1],3.75,4.75);
     // The hall behind the door: marble floor, timber and a lit end wall, two metres deep only.
-    S.up(pale,-10.3,-3.1,.9,n+.2,.125);S.down(cream,-10.3,-3.1,.9,n,4.75);S.wall(timber,[-10.3,.9],[-8.3,.9],.1,4.5);S.wall(cream,[-8.3,.9],[-5.3,.9],.1,4.5);S.wall(timber,[-5.3,.9],[-3.1,.9],.1,4.5);S.wall(glow,[-10.3,.9],[-3.1,.9],4.5,4.75);S.wall(timber,[-10.3,n],[-10.3,.9],.1,4.75);S.wall(timber,[-3.1,.9],[-3.1,n],.1,4.75);
+    S.up(pale,-10.3,-3.1,.9,n,.125);S.down(cream,-10.3,-3.1,.9,n,4.75);S.wall(timber,[-10.3,.9],[-8.3,.9],.1,4.5);S.wall(cream,[-8.3,.9],[-5.3,.9],.1,4.5);S.wall(timber,[-5.3,.9],[-3.1,.9],.1,4.5);S.wall(glow,[-10.3,.9],[-3.1,.9],4.5,4.75);S.wall(timber,[-10.3,n],[-10.3,.9],.1,4.75);S.wall(timber,[-3.1,.9],[-3.1,n],.1,4.75);
     for(const [a,b] of [[-8.72,-8.3],[-5.3,-4.72]])box(timber,a,b,.1,4.75,n-.5,n-.02,"s");
     for(const x of [-7.7,-6.3])box(timber,x,x+.4,.1,3.75,1,1.2,"nb");
     for(const [x,t] of [[-8.18,-1.2],[-5.38,1.2]]){const leaf=new T.Mesh(new T.BoxGeometry(1.35,3.6,.07),iron),pull=new T.Mesh(new T.BoxGeometry(.05,1.5,.14),bronze),g=new T.Group();leaf.position.set(x<-7?.68:-.68,1.9,0);pull.position.set(x<-7?1.2:-1.2,1.5,0);g.add(leaf,pull);g.position.set(x,0,n+.3);g.rotation.y=t;front.add(g);}

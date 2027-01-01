@@ -12,16 +12,16 @@
   tube(g,m.red,X,2.2,Z,.9,1.7);
   // The reunification monument (close/hkcec-marks.js), as a plain shaft with its wider head.
   tube(g,m.red,41.7,10.5,131.4,.9,21);tube(g,m.red,41.7,21.9,131.4,1.35,1.8);
-  // The lotus foot, the stem and six petals that open and curl at the tip.
+  // The lotus foot, the stem and five petals, plain: the sizes of close/hkcec-petal.js.
   const ring=(pts,n)=>{for(let j=1;j<pts.length;j++)for(let i=0;i<n;i++){const a=i/n*2*pi,b=(i+1)/n*2*pi,p=(q,t)=>[X+Math.sin(t)*q[0],q[1],Z+Math.cos(t)*q[0]];quad(m.gold,p(pts[j-1],a),p(pts[j-1],b),p(pts[j],b),p(pts[j],a),undefined,g);}};
-  ring([[.86,3.05],[.9,3.14],[.74,3.3],[.78,3.38],[.6,3.52],[.42,3.64],[.4,3.9],[.5,4.15],[.3,4.3]],far?14:28);
+  ring([[.74,3.05],[.74,3.17],[.67,3.3],[.64,3.4],[.5,3.53],[.38,3.66],[.4,3.9],[.64,4.24],[.3,4.35]],far?14:28);
   const nu=far?6:14,nt=far?10:24;
   const mix=(C,t)=>K.line(C,t,0,1);
-  for(let k=0;k<5;k++){const a0=.31+k*pi*.4,lift=k%2?-.2:.08;
+  for(let k=0;k<5;k++){const a0=.31+k*pi*.4,top=6.82,foot=4.29;
     // Along a petal: how far out it stands, half its width.
-    const far_=[[0,.26],[.1,.34],[.2,.72],[.32,1.02],[.5,1.16],[.68,1.12],[.82,1.08],[.92,1.18],[1,1.36]],wide=[[0,.16],[.12,.2],[.25,.38],[.45,.54],[.65,.56],[.8,.46],[.9,.36],[.97,.2],[1,.1]];
-    const petal=(u,t,d=0)=>{const w=u*2-1,h=mix(wide,t),q=mix(far_,t)-d+.16*(1-w*w)*Math.min(1,t*4)*(1-t*.5)+.035*Math.cos(w*9)*Math.min(1,t*3);
-      return[X+Math.sin(a0)*q+Math.cos(a0)*w*h,4.05+(3.02+lift)*t-.12*w*w*t,Z+Math.cos(a0)*q-Math.sin(a0)*w*h];};
+    const far_=[[0,.37],[.03,.72],[.08,1],[.15,1.2],[.3,1.44],[.48,1.53],[.7,1.48],[.84,1.43],[.93,1.47],[1,1.585]],wide=[[0,.2],[.08,.24],[.2,.35],[.32,.52],[.48,.65],[.63,.5],[.76,.61],[.86,.33],[.95,.22],[1,.03]];
+    const petal=(u,t,d=0)=>{const w=u*2-1,h=mix(wide,t),q=mix(far_,t)-d-1.05*(w*h)**2;
+      return[X+Math.sin(a0)*q+Math.cos(a0)*w*h,foot+(top-foot)*t+.05*w*w*(1-t),Z+Math.cos(a0)*q-Math.sin(a0)*w*h];};
     for(const d of[0,.07])for(let j=0;j<nt;j++)for(let i=0;i<nu;i++){const p=[petal(i/nu,j/nt,d),petal((i+1)/nu,j/nt,d),petal((i+1)/nu,(j+1)/nt,d),petal(i/nu,(j+1)/nt,d)];quad(m.gold,...(d?[p[1],p[0],p[3],p[2]]:p),undefined,g);}
   }
   K.oval(g,m.gold,X,4.8,Z,.16,1,.16);K.oval(g,m.gold,X+.1,5.7,Z,.2,.2,.2);

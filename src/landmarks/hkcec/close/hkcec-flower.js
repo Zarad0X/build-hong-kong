@@ -12,11 +12,11 @@
     // u 0.5 looks along +x (west), 0.75 along +z (the harbour), 0.25 along -z (the town).
     put(470,300,90,262,"#83868a");put(470,250,140,170,"#b9bab6");put(560,50,60,250,"#3f464a");put(300,46,130,262,"#4c5156");put(215,70,166,262,"#5d6368");put(120,40,150,262,"#484e54");put(20,90,195,270,"#3c4038");
     for(let i=0;i<9;i++)put(620+R()*400,16+R()*26,190+R()*30,268,["#343a2c","#494c42","#5b6164"][i%3]);
-    c.filter="blur(12px)";for(let i=0;i<24;i++)put(R()*1024,10+R()*24,R()*60,255,R()<.55?"rgba(255,255,248,.62)":"rgba(52,48,38,.34)");
-    for(let i=0;i<22;i++)put(R()*1024,12+R()*26,262+R()*40,440,R()<.5?"rgba(34,24,16,.5)":"rgba(206,180,140,.4)");c.filter="none";});
+    c.filter="blur(16px)";for(let i=0;i<17;i++)put(R()*1024,18+R()*34,R()*60,250,R()<.55?"rgba(255,255,248,.5)":"rgba(52,48,38,.3)");
+    for(let i=0;i<15;i++)put(R()*1024,18+R()*34,268+R()*40,450,R()<.5?"rgba(34,24,16,.36)":"rgba(206,180,140,.36)");c.filter="none";});
   view.mapping=T.EquirectangularReflectionMapping;
   const leafs=K.hk.canvas(256,256,c=>{const r=K.hk.rng(7);c.fillStyle="#fff";c.fillRect(0,0,256,256);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=r();c.fillStyle=v<.5?`rgba(120,84,30,${.02+v*.16})`:`rgba(255,250,225,${v*.2})`;c.fillRect(x*32+r()*3-1,y*32+r()*3-1,32,32);}c.strokeStyle="rgba(96,62,18,.16)";for(let i=0;i<26;i++){const x=(r()*8|0)*32+r()*2,y=(r()*8|0)*32,w=32;c.beginPath();r()<.5?(c.moveTo(x,y),c.lineTo(x+w,y)):(c.moveTo(x,y),c.lineTo(x,y+w));c.stroke();}});leafs.wrapS=leafs.wrapT=T.RepeatWrapping;
-  const gilt="#fbd384",gold=new T.MeshBasicMaterial({color:gilt,envMap:view,map:leafs,vertexColors:true,side:T.DoubleSide}),knob=new T.MeshBasicMaterial({color:gilt,envMap:view});
+  const gilt="#f4d793",gold=new T.MeshBasicMaterial({color:gilt,envMap:view,map:leafs,vertexColors:true,side:T.DoubleSide}),knob=new T.MeshBasicMaterial({color:gilt,envMap:view});
   K.nights.push(n=>{for(const k of[gold,knob])k.color.set(gilt).lerp(new T.Color("#7d6236"),n);});
   {const part=({pos,col,uv,ix})=>{const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(pos,3));q.setAttribute("color",new T.Float32BufferAttribute(col,3));q.setAttribute("uv",new T.Float32BufferAttribute(uv,2));q.setIndex(ix);q.computeVertexNormals();return q;},set=(q,a)=>{const o=new T.Mesh(q,gold);o.position.set(X,0,Z);o.rotation.y=a;o.castShadow=true;g.add(o);};
     const{petal,bowl}=window.HKCEC_WING.close,one=part(petal());for(let k=0;k<5;k++)set(one,.31+k*pi*.4);set(part(bowl()),.31);}

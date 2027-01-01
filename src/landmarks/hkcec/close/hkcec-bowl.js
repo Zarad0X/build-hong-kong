@@ -2,7 +2,7 @@
 // lotus leaves, and inside the cup five stamens with round heads and five curls. Out from the axis and up, metres; solved or
 // read at the cameras found for photographs of 2013 to 2026.
 ((window.HKCEC_WING=window.HKCEC_WING||{}).close=window.HKCEC_WING.close||{}).bowl=()=>{
-  const pos=[],col=[],uv=[],ix=[],pi=Math.PI,pale=[1,1,1],deep=[.74,.5,.25],mix=u=>pale.map((v,i)=>v+(deep[i]-v)*u),sm=(a,b,v)=>{const u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u);};
+  const pos=[],col=[],uv=[],ix=[],pi=Math.PI,pale=[1,1,1],deep=[.79,.5,.19],mix=u=>pale.map((v,i)=>v+(deep[i]-v)*u),sm=(a,b,v)=>{const u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u);};
   const line=(C,t)=>{let i=0;while(i<C.length-2&&t>C[i+1][0])i++;const q=k=>C[Math.min(C.length-1,Math.max(0,k))],[a,b,c,d]=[q(i-1)[1],q(i)[1],q(i+1)[1],q(i+2)[1]],f=(t-q(i)[0])/(q(i+1)[0]-q(i)[0]);return b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));};
   const polar=(a,r,y,s=0)=>[Math.sin(a)*r+Math.cos(a)*s,y,Math.cos(a)*r-Math.sin(a)*s];
   const grid=(nu,nv,f,flip=0)=>{const o=pos.length/3;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const[p,c]=f(i/nu,j/nv);pos.push(...p);col.push(...mix(c));uv.push(i/nu*1.5,p[1]*1.2);}for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=o+j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;flip?ix.push(a,c,b,b,c,d):ix.push(a,b,c,b,d,c);}};
@@ -15,7 +15,7 @@
   const core=y=>line([[3.6,.355],[3.9,.36],[4.15,.375],[4.3,.39]],y);
   grid(80,8,(u,v)=>{const y=3.6+v*.68;return[polar(u*2*pi,core(y),y),.75];});
   for(let k=0;k<5;k++)grid(6,10,(u,v)=>{const y=3.6+v*.64,q=(u-.5)*2;return[polar(k*pi*.4,core(y)+.022*Math.sqrt(1-q*q*.99),y,q*.016),.55];});
-  for(let k=0;k<5;k++){const a0=(k+.5)*pi*.4,W=33.2*pi/180,top=q=>{const a=Math.abs(q);return{y:4.24-.13*a**4.5-.012*a,r:.67-.235*a**1.7};},leaf=(q,v)=>{const a=Math.abs(q),T=top(q),y=3.64+(T.y-3.64)*v,c=line([[0,.375],[.2,.383],[.45,.412],[.65,.455],[.82,.53],[1,.67]],v),s=line([[0,.375],[.5,.39],[.8,.41],[1,.435]],v),e=a**1.7;return polar(a0+q*W,c+(s-c)*e-.02*v*(1-v)*a*(1-a),y);};
+  for(let k=0;k<5;k++){const a0=(k+.5)*pi*.4,W=33.2*pi/180,top=q=>{const a=Math.abs(q);return{y:4.235-.1*a**6-.022*a,r:.67-.235*a**1.7};},leaf=(q,v)=>{const a=Math.abs(q),T=top(q),y=3.64+(T.y-3.64)*v,c=line([[0,.375],[.2,.383],[.45,.412],[.65,.455],[.82,.53],[1,.67]],v),s=line([[0,.375],[.5,.39],[.8,.41],[1,.435]],v),e=a**1.7;return polar(a0+q*W,c+(s-c)*e-.02*v*(1-v)*a*(1-a),y);};
     const q=u=>{const t=u*2-1;return Math.sign(t)*(1-(1-Math.abs(t))**1.5);};
     grid(32,24,(u,v)=>[leaf(q(u),v),.25+.3*sm(.8,1,v)*(1-.4*Math.abs(q(u)))]);
     grid(32,1,(u,v)=>{const a=Math.abs(q(u)),T=top(q(u));return[polar(a0+q(u)*W,T.r-.055*v,T.y+.1*v*(1-.55*a**3)),.22];});
@@ -37,11 +37,13 @@
   ring(20,6,(a,v)=>{const y0=pad(a)-.06,y=y0+(scoop(a)-y0)*v;return[.655+(.085)*v**1.3-.02*joint(a),y,.2+.35*(1-v)];});
   ring(20,2,(a,v)=>{const y1=3.07;return[.74+.006*v-.02*joint(a),scoop(a)+(y1-scoop(a))*v,.3];});
   // Five stamens, one in each gap: a ribbed stalk bends out from the floor to the inner side of its round head. Above each, a curl.
-  for(let k=0;k<5;k++){const a=(k+.5)*pi*.4,A=[[.1,4.6],[.17,5.02],[.38,5.27],[.72,5.24]],P=t=>{const u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];return polar(a+(1-t)*.5,A.reduce((s,p,i)=>s+p[0]*w[i],0),A.reduce((s,p,i)=>s+p[1]*w[i],0));};
-    tube(P,20,16,t=>.052-.026*t,.55,.28);ball(a,.822,5.211,.13,.45,0,26);
-    // The curl faces outwards; its end runs in behind the petal beside it. Place (out, sideways, up) and side as seen in each gap in
-    // photographs of 2026, 2013/2019, 2014 and 2017; the second gap was never seen and takes the middle of the others.
-    const[R0,s0,y0,side]=[[.6,.13,6.22,-1],[.58,0,6.22,1],[.6,0,6.22,1],[.48,0,6.28,1],[.6,-.07,6.18,1]][k],S=t=>{const w=Math.max(0,t-.16)/.84,q=.9-w*9.2,R=.094-.066*w,e=Math.max(0,.16-t)/.16;return polar(a,R0-.1*e-.035*w,y0+Math.sin(q)*R+e*.03,s0+side*(Math.cos(q)*R+e*.1));};
-    tube(S,60,12,t=>.054-.014*Math.max(0,t-.3),.5);const e=S(1);ball(Math.atan2(e[0],e[2]),Math.hypot(e[0],e[2]),e[1],.045,.4,0,10);}
+  for(let k=0;k<5;k++){const a=(k+.5)*pi*.4,A=[[.1,4.6],[.17,5.02],[.38,5.27],[.72,5.24]],P=t=>{const u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];return polar(a+(1-t)*.25,A.reduce((s,p,i)=>s+p[0]*w[i],0),A.reduce((s,p,i)=>s+p[1]*w[i],0));};
+    tube(P,20,16,t=>.056-.022*t,.5,.42);ball(a,.822,5.211,.13,.45,0,26);
+    // The curl faces outwards; place (out, sideways, up) as seen in each gap in photographs of 2026, 2013/2019, 2014 and 2017 (the
+    // second gap was never seen and takes the middle of the others). Its arm comes over from the pistil in the middle: inferred.
+    const[R0,s0,y0]=[[.6,.13,6.22],[.58,0,6.22],[.6,0,6.22],[.48,0,6.28],[.6,-.03,6.18]][k],side=k%2?1:-1,coil=w=>{const q=1.5-w*9.6,R=.096-.066*w;return[R0-.035*w,s0+side*Math.cos(q)*R,y0+Math.sin(q)*R];},c0=coil(0),B=[[.03,0,5.5],[.08,0,6.12],[c0[0]-.14,c0[1]-side*.12,c0[2]+.03],c0];
+    const S=t=>{if(t>.4){const[r,x,y]=coil((t-.4)/.6);return polar(a,r,y,x);}const f=t/.4,u=1-f,w=[u*u*u,3*u*u*f,3*u*f*f,f*f*f],[r,x,y]=[0,1,2].map(i=>B.reduce((n,p,j)=>n+p[i]*w[j],0));return polar(a,r,y,x);};
+    tube(S,72,12,t=>.034+.02*sm(.1,.45,t)-.018*sm(.6,1,t),.5);const e=S(1);ball(Math.atan2(e[0],e[2]),Math.hypot(e[0],e[2]),e[1],.045,.4,0,10);}
+  tube(t=>[0,4.6+t*1.05,0],8,24,t=>.1-.04*t,.55,.3);
   return{pos,col,uv,ix};
 };

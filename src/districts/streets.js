@@ -36,7 +36,8 @@ window.HK_STREETS=[
       "districts/ground/fronts.js","districts/ground/old.js","districts/ground/tst-west.js","districts/ground/tst-east.js","districts/ground/tst-north.js","districts/ground/tst-one.js","districts/ground/tst-lanes.js","districts/ground/tst-park.js","districts/ground/tst-salisbury.js","districts/ground/tst-terrace.js","districts/ground/tst-garden.js","districts/ground/tst-museum.js","districts/ground/tst-kimberley.js","districts/ground/tst-signs.js","districts/ground/tst-fronts.js"],
     planting:["districts/ground/trees.js","districts/ground/tst-trees.js","districts/ground/tst-traffic.js"]},
 ];
-// What lays a piece of such a surface round one landmark in the viewer ("streets" in its landmark.json), with the area's own ground.
+// What lays a piece of such a surface round one landmark in the viewer ("streets" in its landmark.json), with the area's own ground. The last
+// of them also sets a landmark beside the one it is joined to ("beside").
 window.HK_STREET_PIECE=["districts/ground/surface.js","districts/ground/piece.js"];
 // The ordinary city from afar, fetched once the opening view stands.
 window.HK_FAR_SCRIPTS=["districts/ground/far-city.js"];

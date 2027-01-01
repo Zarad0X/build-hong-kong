@@ -62,11 +62,11 @@ window.buildWanChaiPier=detail=>{
   const m={
     white:mat("#d6d5d2",.72,.02),fascia:mat("#cfd0c5",.85,0),cream:mat("#c0bcab",.88,0),soffit:mat("#d4d4cf",.9,0,{emissive:"#6d6e6a",emissiveIntensity:.35}),
     deck:mat("#8d8984",.95,0),concrete:mat("#9a968d",.95,0),paving:mat("#8f8680",.95,0),kerb:mat("#8b8e8e",.9,0),soil:mat("#5d5344",1,0),
-    slate:mat("#686866",.55,.04),slateEdge:mat("#73736f",.55,.04),pile:mat("#3a414a",.8,.05),cap:mat("#6a645b",.95,0),step:mat("#5d5751",.92,0),
+    slate:mat("#686866",.55,.04),slateEdge:mat("#73736f",.55,.04),pile:mat("#4b535c",.8,.05),cap:mat("#6a645b",.95,0),post2:mat("#565e5e",.6,.1),step:mat("#5d5751",.92,0),
     red:mat("#7b3540",.75,0),mural:mat("#17161a",.7,0),pink:mat("#a83a5c",.5,0),grey:mat("#8c9092",.6,.1),dark:mat("#3b3835",.9,0),warm:mat("#8a6f52",.85,0,{emissive:"#5a3b1c",emissiveIntensity:.35}),
     hall:mat("#41595b",.2,.15),tube:mat("#e6e5e0",.5,.05),panel:mat("#e9e8e4",.6,.03),skylight:mat("#3f7d74",.2,.1),
-    steel:mat("#7d8783",.6,.06),post:mat("#aaa798",.7,.02),pole:mat("#98a09d",.65,.04),lift:mat("#1f5a38",.5,.08),ramp:mat("#6e4038",.9,0),purple:mat("#471a4c",.38,.04),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
-    rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:mat(far?"#63bd8c":"#79cfa0",.3,0,{transparent:true,opacity:.88,side:T.DoubleSide,depthWrite:false,emissive:"#4db384",emissiveIntensity:far||detail==="mapExterior"?.12:.5}),seat:mat("#7fb5a8",.25,.05)
+    steel:mat("#7d8783",.6,.06),post:mat("#aaa798",.7,.02),pole:mat("#98a09d",.65,.04),lift:mat("#1f5a38",.5,.08),ramp:mat("#6e4038",.9,0),purple:mat("#5a2058",.38,.04),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
+    rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:mat(far?"#63bd8c":"#79cfa0",.3,0,{transparent:true,opacity:.88,side:T.DoubleSide,depthWrite:false,emissive:"#4db384",emissiveIntensity:far||detail==="mapExterior"?.12:.5}),seat:mat("#a3beb1",.3,.03)
   };
   Object.assign(m,{panelGrey:mat("#868b8c",.55,.03,{emissive:"#6b6456",emissiveIntensity:.22}),clad:mat("#737e84",.4,.06,{emissive:"#5f5a4e",emissiveIntensity:.35}),dado:mat("#7f7f80",.85,0),shade:mat("#2b2d2c",.95,0),window:mat("#7c8a84",.25,.1),
     pane:clear("#2f4a4a",.6),timber:mat("#6f5646",.9,0),granite:mat("#a7a6a2",.95,0),deep:mat("#6f6b63",.95,0)});
@@ -90,7 +90,7 @@ window.buildWanChaiPier=detail=>{
     both(s=>{slab(base,m.deck,side(s,[[7.8,-37.75],[12.6,-37.75],[14.55,-35.9],[14.55,-2.7],[7.8,-2.7]]),-.55,.55);
       slab(base,m.deck,side(s,[[10,2.7],[14.55,2.7],[14.55,36.95],[19.05,40.8],[19.05,43.2],[10,43.2]]),-.55,.55);slab(base,m.deck,side(s,[[7.8,S.lowGang[0]],[10,S.lowGang[0]],[10,43.2],[8.6,43.2],[7.8,37.5]]),-.55,.55);});
   }
-  const edge=[[S.axis-14.55,36.9],[S.axis-14.55,-35.9],[S.axis-12.6,-37.75],[S.axis+12.6,-37.75],[S.axis+14.55,-35.9],[S.axis+14.55,36.9]];
+  const edge=[[S.axis-19.05,43.1],[S.axis-19.05,40.8],[S.axis-14.55,36.9],[S.axis-14.55,-35.9],[S.axis-12.6,-37.75],[S.axis+12.6,-37.75],[S.axis+14.55,-35.9],[S.axis+14.55,36.9],[S.axis+19.05,40.8],[S.axis+19.05,43.1]];
   for(let i=1;i<edge.length;i++){
     const [a,b]=[edge[i-1],edge[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(2,Math.round(l/.85)),r=Math.atan2(a[1]-b[1],b[0]-a[0]),long=l>40;
     for(let k=0;k<n;k++){const t=(k+.5)/n,z=a[1]+(b[1]-a[1])*t;if(long&&Math.abs(z)<2.7)continue;box(base,m.pile,a[0]+(b[0]-a[0])*t,-1.75+((k*37)%11-5)*.008,z,.36,3.3,.34,r);}
@@ -198,7 +198,7 @@ window.buildWanChaiPier=detail=>{
     {const q=(d,z,y)=>p([d,z],y),A=q(18.5,40.5,5.24),C=q(16.6,44.1,5.24),F=q(17.1,38.9,4.35),G=q(15.05,41.2,4.35),F2=q(17.1,38.9,5.3),G2=q(15.05,41.2,5.3),c=q(16.8,41.2,5.1);away(base,m.fascia,[A,C,G,F],c);away(base,m.fascia,[F,G,G2,F2],c);away(base,m.fascia,[A,F,F2,A],c);away(base,m.fascia,[C,G,G2,C],c);
       const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rib=(a,b)=>beam(base,m.fascia,a,b,.34,.3);rib(mix(A,C,.04),mix(F,G,.05));rib(mix(C,A,.04),mix(G,F,.05));}
     // Switch cabinet on the west side, beside the post of the low canopy.
-    if(s<0){const r=-.25,w=(k,u,y,v,a,h,b)=>box(base,k,-14.83+u*Math.cos(r)+v*Math.sin(r),y,49.68-u*Math.sin(r)+v*Math.cos(r),a,h,b,r);w(m.slateEdge,0,.05,0,.94,.1,.82);w(m.grey,0,.57,0,.88,.94,.76);w(m.grey,0,1.06,0,.94,.05,.82);if(!far){w(m.black,0,.56,.385,.78,.8,.02);for(let k=-4;k<5;k++)w(m.dark,k*.085,.56,.4,.03,.78,.025);}}
+    if(s<0){const r=-.25,w=(k,u,y,v,a,h,b)=>box(base,k,-14.83+u*Math.cos(r)+v*Math.sin(r),y,49.68-u*Math.sin(r)+v*Math.cos(r),a,h,b,r);w(m.slateEdge,0,.05,0,.94,.1,.82);w(m.post2,0,.57,0,.88,.94,.76);w(m.post2,0,1.06,0,.94,.05,.82);if(!far){w(m.black,0,.56,.385,.78,.8,.02);for(let k=-4;k<5;k++)w(m.dark,k*.085,.56,.4,.03,.78,.025);}}
   });
   band(base,m.band,[[X(-1,8.4),43.92],[X(-1,7.3),43.66],[X(1,7.3),43.66],[X(1,8.4),43.92]],2.9,3.65);band(base,m.rail,[[X(-1,8.4),43.92],[X(-1,7.3),43.66],[X(1,7.3),43.66],[X(1,8.4),43.92]],3.65,4.75);
 
@@ -242,7 +242,7 @@ window.buildWanChaiPier=detail=>{
           for(const e of [-1,1]){const px=x+e*G.wayPost;B(shore,m.steel,px-.1,px+.1,0,y-.2,z-.1,z+.1);if(k||i)shape(shore,m.purple,px+e*.06,z,.16,.27,0,y-.35);}}});}
     both(s=>{const [p,q]=G.low.map(l=>side(s,l)),y=3.2,pick=[[0,0],[1,1],[1,2],[2,3]];
       for(let i=1;i<4;i++){const [u,v]=[pick[i-1],pick[i]],w=[p[u[0]],q[u[1]],q[v[1]],p[v[0]]].map(([x,z])=>[x,y,z]);face(shore,m.glass,...w);}
-      for(const l of [p,q]){line(shore,m.steel,l.map(([x,z])=>[x,y-.12,z]),.1,.16);for(let i=1;i<l.length;i++){const d=Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1]),n=Math.max(1,Math.round(d/2.9));for(let k=i>1?1:0;k<=n;k++){const t=k/n,x=l[i-1][0]+(l[i][0]-l[i-1][0])*t,z=l[i-1][1]+(l[i][1]-l[i-1][1])*t;B(shore,m.pole,x-.09,x+.09,0,y-.1,z-.09,z+.09);}}}
+      for(const l of [p,q]){line(shore,m.steel,l.map(([x,z])=>[x,y-.12,z]),.1,.16);for(let i=1;i<l.length;i++){const d=Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1]),n=i>1?Math.max(1,Math.round(d/2.9)):1;for(let k=i>1?1:0;k<=n;k++){const w=i<2&&!k?.19:.09;const t=k/n,x=l[i-1][0]+(l[i][0]-l[i-1][0])*t,z=l[i-1][1]+(l[i][1]-l[i-1][1])*t;B(shore,m.pole,x-w,x+w,0,y-.1,z-w,z+w);}}}
     });
   }
 
@@ -254,7 +254,7 @@ window.buildWanChaiPier=detail=>{
     hedge([[X(s,13.05),4.1,22.3],[X(s,13.05),4.1,35.8]],{height:.7,width:1,seed:12+s});hedge([[X(s,12.95),4.1,-33.6],[X(s,12.95),4.1,-22.6]],{height:.4,width:.7,seed:16+s});});
   if(far)hedge([[X(-1,11),S.eaves-.15,-36.05],[X(1,11),S.eaves-.15,-36.05]],{height:.6,width:.9,seed:21});
   // Few and thin, their boughs in layers with sky between; the fourth number is the share of leaves already shed (2 January 2023).
-  S.trees.forEach(([x,z,h,shed],i)=>grow.tree(x,S.roof+(z<-11||z>18?.4:1.25),z,h,{kind:"terminalia",spread:h*(z>18?.82:.78),thin:shed??(z>18?.34:.55),tint:z>18?[.52,.5,.56]:[.6,.56,.56],seed:30+i}));
+  if(far)S.trees.forEach(([x,z,h,shed],i)=>grow.tree(x,S.roof+(z<-11||z>18?.4:1.25),z,h,{kind:"slender",spread:h*(z>18?.8:.86),thin:shed??(z>18?.2:.5),tint:z>18?[.5,.5,.6]:[.52,.46,.5],seed:30+i}));
   // A Star Ferry boat lies at the west stage. On the map, whose water is at street level, she rides higher.
   const berth=part("ferry"),boat=window.HK_PROPS.starferry({hk,name:["SILVER STAR","銀星"],letters:"星 SILVER STAR 銀",closed:true},detail);
   boat.position.set(X(-1,S.ferry[0]),detail===undefined?S.sea:-.3,S.ferry[1]);berth.add(boat);

@@ -3,9 +3,9 @@
 window.WAN_CHAI_PIER_SOUTH=(K,detail)=>{
   const {T,hk,S,m,mat,X,both,B,band,line,beam,box,face,slab,emit,base,lamps}=K,pi=Math.PI;
   const steel=mat("#aeb3b4",.32,.75),nosing=mat("#7d6a54",.85,0,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),tactile=mat("#a9a39a",.9,0,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),stud=mat("#b9c0c2",.3,.7),seam=mat("#6f8d86",.4,.2),dome=mat("#737b85",.35,.5),hood=mat("#8d7d66",.6,.2),inner=mat("#77868f",.4,.4);
-  const cyl=new T.CylinderGeometry(1,1,1,8),round=new T.CylinderGeometry(1,1,1,10),up=new T.Vector3(0,1,0),ball=new T.SphereGeometry(1,6,4);
+  const cyl=new T.CylinderGeometry(1,1,1,8),round=new T.CylinderGeometry(1,1,1,8),up=new T.Vector3(0,1,0),ball=new T.SphereGeometry(1,5,3),thin=new T.CylinderGeometry(1,1,1,5,1,true),wire=new T.CylinderGeometry(1,1,1,4,1,true);
   // A round bar from one point to another.
-  const rod=K.rod=(g,k,a,b,r)=>{const p=new T.Vector3(...a),d=new T.Vector3(...b).sub(p),l=d.length();if(l<1e-4)return;emit(g,k,cyl,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,l,r,new T.Quaternion().setFromUnitVectors(up,d.multiplyScalar(1/l)));};
+  const rod=K.rod=(g,k,a,b,r)=>{const p=new T.Vector3(...a),d=new T.Vector3(...b).sub(p),l=d.length();if(l<1e-4)return;emit(g,k,r<.016?wire:r<.035?thin:cyl,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,l,r,new T.Quaternion().setFromUnitVectors(up,d.multiplyScalar(1/l)));};
   const rods=K.rods=(g,k,pts,r)=>{for(let i=1;i<pts.length;i++)rod(g,k,pts[i-1],pts[i],r);};
   // A round button on an upright face; n is the outward direction in plan.
   const button=K.button=(g,k,x,y,z,n,r=.034,t=.04)=>emit(g,k,round,x+n[0]*t/2,y,z+n[1]*t/2,r,t,r,new T.Quaternion().setFromUnitVectors(up,new T.Vector3(n[0],0,n[1])));

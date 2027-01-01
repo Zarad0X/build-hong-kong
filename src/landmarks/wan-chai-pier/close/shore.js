@@ -5,7 +5,7 @@ window.WAN_CHAI_PIER_SHORE=(K,detail)=>{
   const bolt=mat("#9aa5a1",.35,.7),plate=mat("#6c7875",.5,.35),yellow=mat("#d9b52c",.6,0),black=mat("#1d1e20",.6,.1),alu=mat("#d9dcda",.5,.3),drain=mat("#d6d4cc",.5,.05);
   // Scales of purple and violet glass, each row half a scale along; a few blue and silver ones among them.
   hk.shader(m.purple,"wan-chai-scales-purple",`vec3 pn=abs(normalize(cross(dFdx(hkPos),dFdy(hkPos))));vec2 pc=vec2((pn.x>pn.z?hkPos.z:hkPos.x)/.075,hkPos.y/.06),pw=fwidth(pc);float prow=floor(pc.y),pd=1.,pt=0.;for(int i=0;i<2;i++){float rr=prow-float(i);vec2 q=vec2(pc.x+.5*mod(rr,2.),pc.y-rr);float cx=fract(q.x)-.5,d=length(vec2(cx,(q.y-.0)*.55));if(d<.56){pd=d;pt=wpHash(vec2(floor(q.x),rr));break;}}
-    vec3 tint=mix(vec3(.5,.45,.55),vec3(1.5,1.2,1.45),pt*pt);if(pt>.95)tint=vec3(2.3,2.,2.2);float pf=1.-smoothstep(.3,.9,max(pw.x,pw.y));outgoingLight*=mix(vec3(1.05,.84,1.),tint*(1.-.5*smoothstep(.5-pw.x,.52,pd)),pf);`,{},K.noise);
+    vec3 tint=mix(vec3(.5,.45,.55),vec3(1.5,1.2,1.45),pt*pt);if(pt>.95)tint=vec3(2.3,2.,2.2);float pf=1.-smoothstep(.3,.9,max(pw.x,pw.y));outgoingLight*=mix(vec3(1.08,.82,.95),tint*(1.-.5*smoothstep(.5-pw.x,.52,pd)),pf);`,{},K.noise);
   // Glass: a dark line where two sheets meet, every 1.25 m along, dust gathered toward it.
   hk.shader(m.glass,"wan-chai-canopy-glass",`float gz=(hkPos.z-42.9)/1.25,gw=fwidth(gz),ge=abs(fract(gz)-.5);outgoingLight*=.93+.14*wpNoise(hkPos.xz*.8)-.10*smoothstep(.3,.5,ge);outgoingLight*=.94+.12*wpHash(vec2(floor(gz),floor(hkPos.x*.55)));`,{},K.noise);
 
@@ -35,7 +35,7 @@ window.WAN_CHAI_PIER_SHORE=(K,detail)=>{
       const n=Math.round(l/2.6);for(let k=0;k<=n;k++){const [x,z]=at(k/n);for(const e of [-1,1])B(shore,plate,x+e*G.wayPost-.17,x+e*G.wayPost+.17,0,.03,z-.17,z+.17);}});}
   // Under the large canopy, between the purple posts: a wide net hung with clear balls and dark discs (13 October 2022). Count and
   // places are near, not exact; no later photograph of it was found.
-  {const r=hk.rng(343),cord=mat("#55645c",.9,0),ball=mat("#c9d6cd",.15,.1,{transparent:true,opacity:.72}),disc=mat("#2b2033",.55,.05),bulb=new T.SphereGeometry(1,7,5),plateG=new T.CylinderGeometry(1,1,1,20),z0=57.2,z1=72.2,sag=(x,z)=>4.42-.16*Math.sin((x-a)/(b-a)*pi)+.07*Math.sin(z*1.3);
+  {const r=hk.rng(343),cord=mat("#55645c",.9,0),ball=mat("#c9d6cd",.15,.1,{transparent:true,opacity:.72}),disc=mat("#3f2c4c",.55,.05),bulb=new T.SphereGeometry(1,5,3),plateG=new T.CylinderGeometry(1,1,1,16),z0=57.2,z1=72.2,sag=(x,z)=>4.42-.16*Math.sin((x-a)/(b-a)*pi)+.07*Math.sin(z*1.3);
     for(let x=a+.35;x<b-.2;x+=.55)for(let z=z0;z<z1-.1;z+=1.5)beam(shore,cord,[x,sag(x,z),z],[x,sag(x,z+1.5),z+1.5],.012,.012);for(let z=z0;z<=z1;z+=.55)for(let x=a+.35;x<b-.8;x+=.99)beam(shore,cord,[x,sag(x,z),z],[x+.99,sag(x+.99,z),z],.012,.012);
     for(let i=0;i<620;i++){const x=a+.4+r()*(b-a-.8),z=z0+r()*(z1-z0),q=.035+r()*.03;emit(shore,ball,bulb,x,sag(x,z)-.03-r()*.16,z,q,q,q);}
     for(let i=0;i<22;i++){const x=a+.8+r()*(b-a-1.6),z=z0+.6+(i+r()*.6)/22.6*(z1-z0-1),q=.24+r()*.3;emit(shore,disc,plateG,x,sag(x,z)-.12-r()*.12,z,q,.025,q,new T.Quaternion().setFromEuler(new T.Euler((r()-.5)*.14,0,(r()-.5)*.14)));}}

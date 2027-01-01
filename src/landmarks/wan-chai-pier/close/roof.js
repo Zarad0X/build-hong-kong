@@ -7,10 +7,10 @@ window.WAN_CHAI_PIER_ROOF=(K,detail)=>{
 
   // Grey washed aggregate in sheets about three metres square. Black growth lies in blotches, thickest along parapets, beds and joints;
   // lime has left pale streaks. The degree lies between the clean floor of 2016 and the dark one of October 2024.
-  hk.shader(m.paving,"wan-chai-roof-paving",`vec2 rp=hkPos.xz;float rt=1.-smoothstep(.01,.03,max(fwidth(rp.x),fwidth(rp.y)));outgoingLight*=vec3(1.17,1.13,1.10)*(.9+.2*wpNoise(rp*.35)+.36*rt*(wpHash(floor(rp*80.))-.5));
+  hk.shader(m.paving,"wan-chai-roof-paving",`vec2 rp=hkPos.xz;float rt=1.-smoothstep(.01,.03,max(fwidth(rp.x),fwidth(rp.y)));outgoingLight*=vec3(.84,.81,.775)*(.9+.2*wpNoise(rp*.35)+.36*rt*(wpHash(floor(rp*80.))-.5));
     vec2 rc=vec2((rp.x+1.)/3.1,rp.y/3.05),rw=fwidth(rc),re=min(fract(rc),1.-fract(rc));float side=smoothstep(3.2,.2,12.5-abs(rp.x+.15)),near=max(smoothstep(.16,.0,min(re.x,re.y))*.55,side);
-    float rb=wpNoise(rp*.9)*.5+wpNoise(rp*2.7+7.)*.32+wpNoise(rp*8.+3.)*.18;outgoingLight*=1.-.5*smoothstep(.60-.2*near,.84-.16*near,rb);
-    float rs=wpNoise(vec2(rp.x*1.1+2.*wpNoise(rp*.7),rp.y*5.+2.*wpNoise(rp*.9+4.)));outgoingLight=mix(outgoingLight,outgoingLight*1.3+.03,.4*smoothstep(.84,.93,rs));
+    float rb=wpNoise(rp*1.3)*.34+wpNoise(rp*4.1+7.)*.34+wpNoise(rp*13.+3.)*.32;outgoingLight*=1.-.58*smoothstep(.47-.14*near,.76-.14*near,rb);
+    float rs=wpNoise(vec2(rp.x*1.1+2.*wpNoise(rp*.7),rp.y*5.+2.*wpNoise(rp*.9+4.)));outgoingLight=mix(outgoingLight,outgoingLight*1.3+.03,.55*smoothstep(.80,.92,rs));
     float rj=max(1.-smoothstep(.004,.004+rw.x,re.x),1.-smoothstep(.004,.004+rw.y,re.y));outgoingLight*=1.-.6*rj*(1.-smoothstep(.05,.18,max(rw.x,rw.y)));`,{},K.noise);
   // Boards of the seats: each has faded by its own amount, some to grey.
   hk.shader(timber,"wan-chai-boards",`float tb=floor(hkPos.z/.155),th=wpHash(vec2(tb,floor(hkPos.x))),tf=1.-smoothstep(.3,.8,fwidth(hkPos.z/.155));outgoingLight*=mix(1.,.66+.62*th,tf);outgoingLight=mix(outgoingLight,vec3(dot(outgoingLight,vec3(.33)))*1.15,.55*wpHash(vec2(tb,9.))*tf);outgoingLight*=.9+.2*wpNoise(vec2(hkPos.x*14.,hkPos.z*60.));`,{},K.noise);
@@ -58,12 +58,26 @@ window.WAN_CHAI_PIER_ROOF=(K,detail)=>{
   {
     const r=hk.rng(907),kinds=[0,1,2,3].map(k=>{const P=[],C=[],tri=(a,b,c,q)=>{P.push(...a,...b,...c);for(let i=0;i<3;i++)C.push(...q);},bark=[.10,.07,.05];
       for(let s=0;s<5;s++){const a=s*2.4+k+r(),lean=.25+r()*.55,h=.65+r()*.45,at=t=>[Math.cos(a)*lean*t*t*.9,h*(t-.32*t*t*lean*1.6),Math.sin(a)*lean*t*t*.9];
-        for(let i=0;i<3;i++){const u=at(i/3),v=at((i+1)/3),w=.007;tri([u[0]-w,u[1],u[2]],[u[0]+w,u[1],u[2]],v,bark);tri([u[0],u[1],u[2]-w],[u[0],u[1],u[2]+w],v,bark);}
-        for(let i=0;i<7;i++){const t=.25+r()*.75,c=at(t).map(q=>q+(r()-.5)*.14),z=.035+r()*.035,d=new T.Vector3(r()-.5,r()-.5,r()-.5).normalize(),e=new T.Vector3(r()-.5,r()-.5,r()-.5).cross(d).normalize(),f=(x,y)=>c.map((q,j)=>q+(d.getComponent(j)*x+e.getComponent(j)*y)*z),g=r(),col=g>.92-k*.03?[.40,.04,.15]:g>.68?[.15,.085,.045]:[.055+r()*.04,.105+r()*.05,.03];tri(f(-1,0),f(0,-.6),f(1,0),col);tri(f(-1,0),f(1,0),f(0,.6),col);}}
-      const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("color",new T.Float32BufferAttribute(C,3));g.computeVertexNormals();return g;}),leaf=mat("#ffffff",.85,0,{vertexColors:true,side:T.DoubleSide}),turn=new T.Quaternion(),tip=new T.Quaternion(),UP=new T.Vector3(0,1,0);
-    const row=(a,b,each,size,over,w=.5,g=roof)=>{const l=Math.hypot(b[0]-a[0],b[2]-a[2]),n=Math.round(l*each);for(let i=0;i<n;i++){const t=(i+r())/n,q=Math.sin(t*l*.9+a[0])*.5+Math.sin(t*l*.31+2)*.5;if(r()>.62+.38*q)continue;const z=size*(.65+.55*r()+.25*q),x=a[0]+(b[0]-a[0])*t,y=a[1],c=a[2]+(b[2]-a[2])*t,out=r()<.34;
-        turn.setFromAxisAngle(UP,r()*6.3);tip.setFromAxisAngle(new T.Vector3(over[1],0,-over[0]).normalize(),out?1.1+r()*.9:(r()-.3)*.7);emit(g,leaf,kinds[Math.floor(r()*4)],x+over[0]*(out?.3:(r()-.5)*w),y,c+over[1]*(out?.3:(r()-.5)*w),z,z,z,tip.clone().multiply(turn));}};
-    both(s=>{const x=X(s,13.2),y=S.eaves-.14;row([x,y,-34],[x,y,36],11,.9,[s,0],.7);row([X(s,12.9),y,36.5],[X(s,15.4),y,39.6],62,1.4,[s,0],1.5);row([X(s,13.05),4.08,22],[X(s,13.05),4.08,36.1],20,1.05,[s,0],.5,body);row([X(s,12.95),4.08,-33.6],[X(s,12.95),4.08,-22.4],11,.7,[s,0],.5,body);});
-    row([X(-1,11.5),S.eaves-.14,-36.1],[X(1,11.5),S.eaves-.14,-36.1],10,.8,[0,-1],.5);row([X(-1,10.5),4.08,-36],[X(1,10.5),4.08,-36],10,.7,[0,-1],.4,body);
+        for(let i=0;i<2;i++){const u=at(i/2),v=at((i+1)/2),w=.008;tri([u[0]-w,u[1],u[2]],[u[0]+w,u[1],u[2]],v,bark);tri([u[0],u[1],u[2]-w],[u[0],u[1],u[2]+w],v,bark);}
+        for(let i=0;i<5;i++){const t=.25+r()*.75,c=at(t).map(q=>q+(r()-.5)*.14),z=.035+r()*.035,d=new T.Vector3(r()-.5,r()-.5,r()-.5).normalize(),e=new T.Vector3(r()-.5,r()-.5,r()-.5).cross(d).normalize(),f=(x,y)=>c.map((q,j)=>q+(d.getComponent(j)*x+e.getComponent(j)*y)*z),g=r(),col=k>1&&g>1-k*.06?[.44,.07,.16]:g>.74?[.17,.10,.055]:[.085+r()*.05,.15+r()*.06,.045];tri(f(-1,0),f(0,-.6),f(1,0),col);tri(f(-1,0),f(1,0),f(0,.6),col);}}
+      const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("color",new T.Float32BufferAttribute(C,3));g.computeVertexNormals();return g;}),leaf=mat("#ffffff",.85,0,{vertexColors:true,side:T.DoubleSide}),stem=mat("#6b5d4e",.95,0),turn=new T.Quaternion(),tip=new T.Quaternion(),UP=new T.Vector3(0,1,0);
+    const row=(a,b,each,size,over,w=.5,g=roof,sort=[0,4])=>{each*=sort[0]?.95:.68;const l=Math.hypot(b[0]-a[0],b[2]-a[2]),n=Math.round(l*each);for(let i=0;i<n;i++){const t=(i+r())/n,q=Math.sin(t*l*.9+a[0])*.5+Math.sin(t*l*.31+2)*.5;if(r()>.62+.38*q)continue;const z=size*(.65+.55*r()+.25*q),x=a[0]+(b[0]-a[0])*t,y=a[1],c=a[2]+(b[2]-a[2])*t,out=r()<.34;
+        turn.setFromAxisAngle(UP,r()*6.3);tip.setFromAxisAngle(new T.Vector3(over[1],0,-over[0]).normalize(),out?1.1+r()*.9:(r()-.3)*.7);emit(g,leaf,kinds[sort[0]+Math.floor(r()*sort[1])],x+over[0]*(out?.3:(r()-.5)*w),y,c+over[1]*(out?.3:(r()-.5)*w),z,z,z,tip.clone().multiply(turn));}};
+    both(s=>{const x=X(s,13.2),y=S.eaves-.14;row([x,y,-34],[x,y,36],11,.9,[s,0],.7);row([X(s,12.9),y,36.5],[X(s,15.4),y,39.6],62,1.4,[s,0],1.5,roof,[2,2]);row([X(s,13.05),4.08,22],[X(s,13.05),4.08,36.1],20,1.05,[s,0],.5,body,[0,2]);row([X(s,12.95),4.08,-33.6],[X(s,12.95),4.08,-22.4],11,.7,[s,0],.5,body,[0,2]);});
+    row([X(-1,11.5),S.eaves-.14,-36.1],[X(1,11.5),S.eaves-.14,-36.1],10,.8,[0,-1],.5);row([X(-1,10.5),4.08,-36],[X(1,10.5),4.08,-36],10,.7,[0,-1],.4,body,[0,2]);
+
+    // Small trees: a thin leader, boughs in uneven tiers that lift at the tip, twigs with few small leaves and sky between them.
+    // Places and heights from the west photographs of 13 October 2022 and 2 January 2023; the boughs themselves are made up.
+    const P=[],C=[],put=(a,b,c,q)=>{P.push(...a,...b,...c);for(let i=0;i<3;i++)C.push(...q);},bark=[.085,.068,.052],mixed=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),
+      twig=(a,b,w)=>{put([a[0]-w,a[1],a[2]],[a[0]+w,a[1],a[2]],b,bark);put([a[0],a[1],a[2]-w],[a[0],a[1],a[2]+w],b,bark);put([a[0],a[1]-w,a[2]],[a[0],a[1]+w,a[2]],b,bark);};
+    S.trees.forEach(([x,z,h,shed],i)=>{const t=hk.rng(61+i*7),west=z>18,y=R+(z<-11||west?.3:1.2),full=1-(shed??(west?-.5:.4)),L=[[x,y,z]];
+      for(let k=1;k<=6;k++)L.push([L[k-1][0]+(t()-.5)*.045*h,y+h*k/6,L[k-1][2]+(t()-.5)*.045*h]);for(let k=0;k<6;k++)rod(roof,stem,L[k],L[k+1],.02*h*(1-k/6.6)*.55);
+      const n=Math.round(5+h*(west?2.1:1.6));let a=t()*6.3;
+      for(let j=0;j<n;j++){const f=.24+.7*(j+t()*.5)/n,at=f*6,o=mixed(L[Math.floor(at)],L[Math.floor(at)+1],at%1),reach=h*(west?.5:.44)*(1.06-f*.82)*(.55+.6*t())*(f<.34?.8:1);a+=2.1+t()*.9;
+        const up=reach*(.16+.3*t()),bend=[Math.cos(a),Math.sin(a)],p=q=>[o[0]+bend[0]*reach*q,o[1]+up*q*q,o[2]+bend[1]*reach*q];for(let k=0;k<3;k++)rod(roof,stem,p(k/3),p((k+1)/3),.014*(1-k*.27));
+        const m=Math.max(4,Math.round(reach*4.6));for(let k=0;k<m;k++){const q=.28+.72*(k+t()*.6)/m,b=a+(k%2?1:-1)*(.5+t()*.6),l=(.22+t()*.3)*(1.25-q*.5),c=p(Math.min(1,q)),e=[c[0]+Math.cos(b)*l,c[1]+.05+t()*.16,c[2]+Math.sin(b)*l];twig(c,e,.006);
+          for(let u=0;u<Math.round(17*full*(.5+t()));u++){const v=mixed(c,e,.35+t()*.75),d=.05+t()*.035,g=t()*6.3,s=[v[0]+(t()-.5)*.26,v[1]+(t()-.5)*.13,v[2]+(t()-.5)*.26],w=[Math.cos(g)*d,(t()-.5)*d,Math.sin(g)*d],r2=[-w[2]*.55,(t()-.3)*d*.8,w[0]*.55],k2=t(),tone=k2>.9?[.16,.10,.05]:[.045+k2*.035,.085+k2*.045,.032];
+            put(s.map((q2,i2)=>q2-w[i2]),s.map((q2,i2)=>q2+r2[i2]),s.map((q2,i2)=>q2+w[i2]),tone);put(s.map((q2,i2)=>q2-w[i2]),s.map((q2,i2)=>q2+w[i2]),s.map((q2,i2)=>q2-r2[i2]),tone);}}}});
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("color",new T.Float32BufferAttribute(C,3));g.computeVertexNormals();const wood=new T.Mesh(g,leaf);wood.name="wan-chai-pier_small_trees";wood.castShadow=true;K.green.add(wood);
   }
 };

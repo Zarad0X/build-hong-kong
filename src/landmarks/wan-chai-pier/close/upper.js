@@ -7,15 +7,15 @@ window.WAN_CHAI_PIER_UPPER=(K,detail)=>{
   // What a surface mirrors: K.seen gives the normal `sn` and the mirrored ray `mr`. K.sheen is brushed or polished metal indoors, which
   // gives back the warm lamps above and the dark floor below; `line` draws the joints of its sheets, `fold` its upright brushing.
   const eye={hkEye:{value:hk.view.eye},hkAtlas:{value:hk.atlas}},eyeDecl="uniform vec3 hkEye;uniform bool hkAtlas;",seen=`vec3 sn=inverseTransformDirection(normal,viewMatrix),mv=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition)),mr=reflect(mv,sn);`;
-  K.sheen=(k,key,{amount=.6,line="",low="vec3(.07,.065,.058)",high="vec3(.44,.42,.37)"}={})=>hk.shader(k,"wan-chai-metal-"+key,seen+`float mu=hkPos.x+hkPos.z;mr.y+=.10*(wpNoise(vec2(mu*3.,hkPos.y*1.3))-.5);float mbar=pow(.5+.5*cos(mr.x*7.+mr.z*5.+hkPos.y*.5),4.);
-    vec3 mroom=mix(${low},${high},smoothstep(-.25,.45,mr.y))+vec3(.42,.35,.25)*mbar*(.35+.65*smoothstep(-.3,.2,mr.y));float mst=1.-smoothstep(.2,.7,fwidth(mu*90.));mroom*=.9+.2*mix(.5,wpHash(vec2(floor(mu*90.),3.)),mst);outgoingLight=mix(outgoingLight,mroom*(.55+1.1*diffuseColor.rgb),${amount.toFixed(2)});${line}`,eye,noise+eyeDecl);
+  K.sheen=(k,key,{amount=.6,line="",low="vec3(.045,.043,.04)",high="vec3(.21,.205,.19)"}={})=>hk.shader(k,"wan-chai-metal-"+key,seen+`float mu=hkPos.x+hkPos.z;mr.y+=.10*(wpNoise(vec2(mu*3.,hkPos.y*1.3))-.5);float mbar=pow(.5+.5*cos(mr.x*7.+mr.z*5.+hkPos.y*.5),4.);
+    vec3 mroom=mix(${low},${high},smoothstep(-.25,.45,mr.y))+vec3(.26,.225,.17)*mbar*(.35+.65*smoothstep(-.3,.2,mr.y));float mst=1.-smoothstep(.2,.7,fwidth(mu*90.));mroom*=.8+.4*mix(.5,wpHash(vec2(floor(mu*90.),3.)),mst);outgoingLight=mix(outgoingLight,mroom*(.55+1.1*diffuseColor.rgb),${amount.toFixed(2)});${line}`,eye,noise+eyeDecl);
   // Piles: even dark slate grey, straight into the water; only the last hand's breadth is wet and dark.
   if(detail===undefined)hk.shader(m.pile,"wan-chai-piles",`float one=wpHash(floor(vec2(hkPos.x*.9,hkPos.z*1.18))+4.),pn=wpNoise(vec2((hkPos.x+hkPos.z)*7.,hkPos.y*3.));outgoingLight*=.9+.16*one+.10*(wpNoise(vec2((hkPos.x+hkPos.z)*5.,hkPos.y*.6))-.5);
     outgoingLight*=1.-.45*smoothstep(-2.55,-2.85,hkPos.y+.22*(pn-.5));outgoingLight*=.72+.28*smoothstep(-1.9,-.4,hkPos.y);`,{},noise);
   const joint=mat("#8e9193",.9,0),duct=mat("#77736b",.7,.03),louvre=mat("#9fa3a5",.55,.05),slat=mat("#dcdcd8",.6,.1),pipe=mat("#dedcd4",.5,.05),brown=mat("#675c55",.7,.15),frame=mat("#6c746f",.55,.25),void1=mat("#1d2021",1,0),unit=mat("#e3e2dc",.6,.05),grille=mat("#4b4d4e",.7,.05,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4});
 
   // Behind the piles: dark under the deck, a waling beam, pairs of bright bolts (13 October 2022).
-  if(detail===undefined){const under=new T.MeshBasicMaterial({color:"#0d1012"});both(s=>{for(const [a,b] of [[-35.6,-2.9],[2.9,36.8]]){B(base,under,X(s,10.6),X(s,10.7),-3.3,-.56,a,b);B(base,m.slateDark??=mat("#23282d",.85,.05),X(s,14.12),X(s,14.3),-1.28,-.92,a,b);for(let z=a+.42;z<b;z+=.85)for(const y of [-.98,-1.22])B(base,pipe,X(s,14.3),X(s,14.36),y-.03,y+.03,z-.03,z+.03);}});B(base,under,X(-1,10.6),X(1,10.6),-3.3,-.56,-35.7,-35.6);}
+  if(detail===undefined){const under=new T.MeshBasicMaterial({color:"#0d1012"});both(s=>{beam(base,under,[X(s,12.9),-1.93,37.6],[X(s,17.9),-1.93,42.2],.06,2.74);for(const [a,b] of [[-35.6,-2.9],[2.9,36.6]]){B(base,under,X(s,12.9),X(s,13),-3.3,-.56,a,b);B(base,m.slateDark??=mat("#23282d",.85,.05),X(s,14.12),X(s,14.3),-1.28,-.92,a,b);for(let z=a+.42;z<b;z+=.85)for(const y of [-.98,-1.22])B(base,pipe,X(s,14.3),X(s,14.36),y-.03,y+.03,z-.03,z+.03);}});B(base,under,X(-1,10.6),X(1,10.6),-3.3,-.56,-35.7,-35.6);}
 
   // Cladding of the columns: two grooves on the outer face, one on each side, a joint all round at 3.6 and 6.8 m.
   S.columns.forEach((z,i)=>both(s=>{const wide=i===0||i===5||i===6,out=wide?13.15:12.9,w=wide?.38:.33;
@@ -104,7 +104,7 @@ window.WAN_CHAI_PIER_UPPER=(K,detail)=>{
   // closed behind its railing with sheets of crinkled reflecting film in frames (13 October 2022); the last one has a narrow sheet more.
   const shut=mat("#a9acaa",.28,.25),film=mat("#a4a9ab",.3,.1),corridor=mat("#4d4a45",.7,.04,{emissive:"#4b3c28",emissiveIntensity:.22});
   K.sheen(shut,"shutter",{line:"float su=hkPos.z/.16,sw=fwidth(su);outgoingLight*=1.-.3*(1.-smoothstep(.3,.8,sw))*abs(2.*fract(su)-1.);"});
-  hk.shader(film,"wan-chai-film",`vec2 fp=vec2(hkPos.z,hkPos.y);float cell=floor((hkPos.z-27.9)/1.46);vec2 fq=fp*vec2(.9,1.25)+cell*3.7;fq+=1.1*vec2(wpNoise(fq*1.3+2.),wpNoise(fq*1.1+9.));float fv=wpNoise(fq*1.6),fr=abs(fract(fv*3.2)-.5)*2.;vec3 fc=mix(vec3(.10,.11,.115),vec3(.50,.53,.54),smoothstep(.25,.85,fr));fc=mix(fc,vec3(.72,.74,.74),smoothstep(.93,1.,fr));
+  hk.shader(film,"wan-chai-film",`vec2 fp=vec2(hkPos.z,hkPos.y);float cell=floor((hkPos.z-27.9)/1.46);vec2 fq=fp*vec2(.55,1.15)+cell*3.7;fq+=.7*vec2(wpNoise(fq*1.1+2.),wpNoise(fq*.9+9.));float fv=wpNoise(fq*1.35),fr=abs(fract(fv*1.7)-.5)*2.;vec3 fc=mix(vec3(.15,.165,.17),vec3(.33,.355,.365),smoothstep(.1,.9,fr));fc=mix(fc,vec3(.60,.62,.63),smoothstep(.90,1.,fr)*.8);
     fc*=mix(.36,1.,smoothstep(1.15,1.45,hkPos.y+.1*(fv-.5)));outgoingLight=mix(outgoingLight,fc,.82);`,{},noise);
   hk.shader(corridor,"wan-chai-corridor",`float cu=hkPos.z/1.2,cw=fwidth(cu);outgoingLight*=.86+.2*wpHash(vec2(floor(cu),3.));outgoingLight*=(.7+.5*smoothstep(.2,2.9,hkPos.y))*(1.-.4*(1.-smoothstep(.006,.006+cw,min(fract(cu),1.-fract(cu)))));`,{},noise);
   both(s=>{const w=s<0?I.west-.13:I.east+.13;B(base,corridor,w-.02,w+.02,.1,3.1,-15,s<0?37:22);if(s>0){B(base,shut,w-.03,w+.03,.1,2.75,22.2,33.4);B(base,slat,w-.05,w+.05,2.75,2.83,22.2,33.4);}
@@ -120,7 +120,8 @@ window.WAN_CHAI_PIER_UPPER=(K,detail)=>{
   for(const [a,b] of [[-12.2,-7.9],[-6.8,-.8],[.3,6.3],[7.4,11.9]])rail({...bars,path:[[a,S.floor,-34.4],[b,S.floor,-34.4]]});
 
   // Condensers and small grilles hung at the shore end of the ground floor, both sides; the white soil pipe along the last bay.
-  both(s=>{for(const z of [29.25,30.35,34.7]){B(base,z>34?louvre:unit,X(s,12.3),X(s,12.85),2.25,3,z-.45,z+.45);tube(base,grille,X(s,12.86),2.62,z,.001,.001,.001,6);B(base,grille,X(s,12.84),X(s,12.87),2.34,2.9,z-.3,z+.26);}
+  const disc=new T.CylinderGeometry(1,1,1,18),lie=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),pi/2);
+  both(s=>{for(const z of [29.25,30.35,34.7]){B(base,z>34?louvre:unit,X(s,12.3),X(s,12.85),2.25,3,z-.45,z+.45);emit(base,grille,disc,X(s,12.855),2.62,z-.06,.3,.02,.3,lie);emit(base,unit,disc,X(s,12.862),2.62,z-.06,.09,.02,.09,lie);B(base,brown,X(s,12.25),X(s,12.9),2.16,2.22,z-.55,z+.55);}
     for(const z of [22.6,28.6])for(let k=0;k<4;k++)B(base,slat,X(s,12.4),X(s,12.46),2.72+k*.09,2.77+k*.09,z-.25,z+.25);
     beam(base,pipe,[X(s,12.9),2.78,33],[X(s,12.9),2.86,36.6],.12);tube(base,pipe,X(s,12.9),1.35,35.4,.07,2.8,.07,10);});
 };

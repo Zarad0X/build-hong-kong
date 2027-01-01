@@ -38,7 +38,7 @@ window.HK_WC_KIT=({front,street,pipe,letter,rand})=>{
   // Water barriers, red and white by turns.
   const barrier=(pts,{every=2.05,colours=["b8402f","dcd8cf"]}={})=>{let n=0;along(pts,(F,L)=>{for(let u=0;u+1<L;u+=every,n++){F.slab([[u,0],[u+every-.12,0],[u+every-.16,.5],[u+.04,.5]],-.24,.24,{colour:colours[n%2],kind:"paint",dirt:.6});F.box(u+.06,u+every-.18,.5,.95,-.1,.1,{colour:colours[n%2],kind:"paint",skip:"u",dirt:.6});}});};
   // Goods laid down in stacks: [middle, length, width, angle, height, colour].
-  const stack=([at,l,w,a,h,c])=>{const n=Math.max(1,Math.round(h/.35)),F=block(at,l,w,a,0,.02,{colour:c,skip:"u"});for(let i=0;i<n;i++){const k=rand()*.3,m=rand()*.25;F.box(k,l-rand()*.4,i*h/n,(i+.8)*h/n,-w/2+m,w/2-rand()*.2,{colour:c,kind:"metal",skip:"u",dirt:.5+.4*rand()});}};
+  const stack=([at,l,w,a,h,c])=>{const n=Math.max(1,Math.round(h/.35)),F=block(at,l,w,a,0,.02,{colour:c,skip:"fblrtu"});for(let i=0;i<n;i++){const k=rand()*.3,m=rand()*.25;F.box(k,l-rand()*.4,i*h/n,(i+.8)*h/n,-w/2+m,w/2-rand()*.2,{colour:c,kind:"metal",skip:"u",dirt:.5+.4*rand()});}};
   // A heap of earth or rubble: a cone of six uneven sides.
   const heap=([x,z],r,h,c)=>{const n=7,ring=Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2,k=r*(.8+.4*rand());return [x+k*Math.cos(a),-(z+k*Math.sin(a)),0];});ring.forEach((p,i)=>{const q=ring[(i+1)%n];street.tilt([p,q,[x+(q[0]-x)*.12,-z+(q[1]+z)*.12,h],[x+(p[0]-x)*.12,-z+(p[1]+z)*.12,h]],{colour:c,kind:"pebble",dirt:.6},[(p[0]+q[0])/2-x,1,-((p[1]+q[1])/2+z)]);});};
   // A boulder: six uneven faces, half sunk.

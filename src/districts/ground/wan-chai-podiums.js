@@ -3,7 +3,7 @@
 (window.HK_WC_SIDES??={}).podiums=(()=>{
 // 新鴻基中心外挑花槽、瑞安中心花槽、灣景中心露台的灌木：[x, y, z, 闊, 高, 0]
 const row=(a,b,y,every,w,h,kind=0)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/every));return Array.from({length:n},(_,i)=>{const t=(i+.5)/n;return [+(a[0]+(b[0]-a[0])*t).toFixed(1),y,+(a[1]+(b[1]-a[1])*t).toFixed(1),w,h,kind];});};
-return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-560,-214],[-472,-207],0,4.6,2.8,1.2),...row([-122,149.6],[-1,142.3],5.15,2.1,2.5,1),...row([26,180.4],[50,178],0,2.1,2.3,.8),...row([50,178],[146,167.4],0,2.1,2.3,.8),...row([371,4.6],[436,-1.6],6.45,1.5,1.5,.75),...row([367.2,8],[373,62],6.45,1.5,1.5,.75),...row([-172.6,50.9],[-144,48.7],1.25,1.1,1.3,.9),...row([208,126.4],[262,121.6],0,3.3,1.25,1.5),...row([190,128.6],[330,113.6],0,3.1,3.4,.75),...row([312,7.2],[408,-1.2],.1,8.5,1.5,.45,1)],make(kit){
+return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-560,-214],[-472,-207],0,4.6,2.8,1.2),...row([-122,149.6],[-1,142.3],5.15,2.1,2.5,1),...row([26,180.4],[50,178],0,2.1,2.3,.8),...row([50,178],[146,167.4],0,2.1,2.3,.8),...row([371,4.6],[436,-1.6],6.45,1.5,1.5,.75),...row([367.2,8],[373,62],6.45,1.5,1.5,.75),...row([-172.6,50.9],[-144,48.7],1.25,1.1,1.3,.9),...row([208,126.4],[262,121.6],0,3.3,1.25,1.5),...row([190,128.6],[330,113.6],0,3.1,3.4,.75)],make(kit){
   const K=window.HK_WC_KIT(kit),{pipe,street}=kit,{far,mid,wall,along,facing,face,block}=K,METAL={kind:"metal",dirt:.3};
   // A floor of glass between piers: `every` from pier to pier, a door in the middle, a slab over it. Everything stands out from the block's own wall.
   const lobby=(p,{top=4,pier="8d8a84",wide=.7,every=4.5,glass="33403f",frame="6f7375",fascia=null,canopy=0,tone=pier,from=.6,to=.6,door=1,base=.25,deep=.28}={})=>{const F=face(p),a=from,b=F.L-to,n=Math.max(1,Math.round((b-a)/every)),s=(b-a)/n,m=n>>1;
@@ -16,21 +16,22 @@ return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-5
 
   // ==== 港灣道。 ====
   // 新鴻基中心（2021-04、2023-07）：兩層外挑的混凝土樓板，方石柱，樓上玻璃欄，西北角斜面古銅玻璃罩。推斷：玻璃罩的平面。
-  for(const p of [[400,2],[369,40]]){const F=arcade(p,{top:12,every:10.4,wide:1.6,colour:"b3a898",out:1.1,from:1.2,to:1.2});F.box(.5,F.L-.5,5.2,6.5,1.42,1.6,{colour:"bdb3a4",kind:"stone",skip:"b"});F.plane(.6,F.L-.6,7,8.1,.6,{kind:"glass",colour:"9fb3ac",dirt:-.5});
+  for(const p of [[400,2],[369,40]]){const F=arcade(p,{top:12,every:10.4,wide:1.6,colour:"b3a898",out:1.1,from:1.2,to:1.2});F.box(.5,F.L-.5,5.18,6.52,1.47,1.66,{colour:"bdb3a4",kind:"stone",skip:"b"});F.plane(.6,F.L-.6,7,8.1,.6,{kind:"glass",colour:"9fb3ac",dirt:-.5});
     F.window(F.L*.52,F.L*.88,.3,4.9,{deep:0,w:.1,panes:9,frame:"8d8a84",glass:"4b5a56",curtain:null});}
   {const q=[[379,10.6,16.6],[396,9,16.6],[397.6,26,16.6],[380.6,27.6,16.6]],t=[[385.4,14,34],[396.4,13,34],[397.4,26,34],[386.4,27,34]];q.forEach((a,i)=>{const j=(i+1)%4,P=[a,q[j],t[j],t[i]].map(([x,z,y])=>[x,-z,y]),n=[(a[0]+q[j][0])/2-388.4,.2,-((a[1]+q[j][1])/2-18.4)];street.tilt(P,{kind:"glass",colour:"6d5638",dirt:.1},n);
       for(let k=0;k<=7;k++){const s=k/7,c=[mid(a,q[j],s),mid(t[i],t[j],s)];pipe([[c[0][0],16.6,c[0][1]],[c[1][0],34,c[1][1]]],.07,{colour:"3b3129",sides:4});}for(let k=0;k<=8;k++){const s=k/8,l=mid(a,t[i],s),r=mid(q[j],t[j],s),y=16.6+17.4*s;pipe([[l[0],y,l[1]],[r[0],y,r[1]]],.07,{colour:"3b3129",sides:4});}});block([388.6,18.6],18.4,18.4,-5,13.4,16.6,{colour:"b3ada2",kind:"stone"});}
   // 灣景中心（2022-05、2022-11）：灰石方柱撐着露台，綠玻璃樑面，露台邊一排高矮不一的灰色直板夾玻璃，裏面是紅褐石柱。
   {const F=arcade([328,10],{top:4.9,every:6.6,wide:.95,colour:"a9a59c",out:.5});F.box(0,F.L,4.9,5.5,-.2,.7,{colour:"7d8284",kind:"metal",skip:"b"});F.box(0,F.L,5.5,6.55,.3,.6,{colour:"6f9a88",kind:"panel",skip:"b"});
-    const n=Math.round(F.L/1.15);for(let i=0;i<=n;i++){const u=.1+(F.L-.3)*i/n,h=8.1+(i%5===2?.9:i%3===0?.35:0);F.box(u-.13,u+.13,6.5,h,.25,.6,{colour:"a3a9ac",kind:"metal",skip:"u",dirt:.3});}F.plane(0,F.L,6.6,8,.4,{kind:"glass",colour:"9db8ac",dirt:-.45});
-    for(let u=4;u<F.L;u+=8)F.box(u-.9,u+.9,6.5,10.4,-4.4,-2.9,{colour:"8a5f4e",kind:"stone",skip:"u"});}
+    // The edge of the terrace: green glass up to 7.3 m, separate uprights 1.9 m apart that one can look between, every fifth broader and taller.
+    const n=Math.round(F.L/1.9);for(let i=0;i<=n;i++){const u=.15+(F.L-.3)*i/n,big=i%5===2;F.box(u-(big?.2:.11),u+(big?.2:.11),5.6,big?10.1:9.45,.62,.84,{colour:big?"8f9597":"a6acae",kind:"metal",skip:"u",dirt:.3});}F.box(0,F.L,6.55,7.3,.3,.6,{colour:"6f9a88",kind:"panel",skip:"b"});F.box(0,F.L,7.3,7.38,.2,.66,{colour:"c9cac4",kind:"stone",skip:"b"});
+    for(let u=4;u<F.L;u+=8)F.box(u-.9,u+.9,6.5,11.1,-4.4,-2.9,{colour:"8a5f4e",kind:"stone",skip:"u"});}
   // 鷹君中心、海港中心平台南面（2022-10）：黑框大玻璃，深色石柱。
-  for(const p of [[190,-1],[262,-7]])lobby(p,{top:5.2,pier:"3a3634",every:5.2,wide:.8,glass:"4a5557",frame:"2b2a2a",canopy:2.2,tone:"2f2e2f"});
+  for(const p of [[230,-4]])lobby(p,{top:5.2,pier:"3a3634",every:5.2,wide:.8,glass:"4a5557",frame:"2b2a2a",canopy:2.2,tone:"2f2e2f"});
   // 華潤大廈、瑞吉酒店平台北面（2021-04、2023-07）：黑石，兩層深色橫帶。
-  lobby([240,24],{top:4.5,pier:"2f3032",every:6,wide:.9,glass:"59665f",frame:"85888a",canopy:2.6,tone:"b9bcbc"});
+  lobby([262,64],{top:4.5,pier:"2f3032",every:6,wide:.9,glass:"59665f",frame:"85888a",canopy:2.6,tone:"b9bcbc"});
   // 港灣消防局（2022-11）：五道紅色摺門，灰框，二、三樓紅色橫樑，頂有紅欄。
   {const F=face([0,35]),a=Math.max(.8,F.L*.24),w=(F.L-a-.8)/5;for(let i=0;i<5;i++){const u0=a+w*i+.28,u1=a+w*(i+1)-.28;F.box(u0,u1,.02,4.3,.02,.14,{colour:"a51d22",kind:"shutter"});for(let k=1;k<4;k++)F.box(u0+(u1-u0)*k/4-.03,u0+(u1-u0)*k/4+.03,.02,4.3,.14,.19,{colour:"7d1519",kind:"paint"});F.box(u0+.3,u1-.3,2.5,2.66,.14,.16,{colour:"e6d6d2",kind:"paint",small:true});F.box(u1,u1+.56,0,4.6,0,.35,{colour:"646c70",kind:"stone"});}
-    F.box(a-.3,F.L,4.5,5.7,0,.5,{colour:"646c70",kind:"stone"});for(const [t,c,l] of [["KONG WAN FIRE STATION",.36,11],["港灣消防局",.76,6]])F.sign(F.L*c-l/2,F.L*c+l/2,4.7,5.5,{w:.52,deep:.03,ground:null,lines:[[t,.5,.5,.8,"#dcdbd6",{weight:600}]]});for(const v of [7.4,10.6])F.box(a,F.L-.6,v,v+.42,0,.3,{colour:"a32a2b",kind:"paint"});for(let i=0;i<=5;i++)F.box(a+w*i-.16,a+w*i+.16,5.7,11,0,.24,{colour:"a32a2b",kind:"paint"});F.box(0,F.L,14.6,14.72,-.1,0,{colour:"a32a2b",kind:"metal",skip:""});for(let u=.2;u<F.L;u+=1.2)F.box(u-.03,u+.03,13.8,14.7,-.08,-.02,{colour:"a32a2b",kind:"metal",small:true});}
+    F.box(a-.3,F.L,4.5,5.7,0,.5,{colour:"646c70",kind:"stone"});for(const [t,c,l] of [["KONG WAN FIRE STATION",.36,11],["港灣消防局",.76,6]])F.sign(F.L*c-l/2,F.L*c+l/2,4.7,5.5,{w:.52,deep:.03,ground:null,lines:[[t,.5,.5,.8,"#dcdbd6",{weight:600}]]});for(const v of [7.4,10.6])F.box(a,F.L-.6,v,v+.42,0,.3,{colour:"a32a2b",kind:"paint"});for(let i=0;i<=5;i++)F.box(a+w*i-.16,a+w*i+.16,5.7,11,0,.24,{colour:"a32a2b",kind:"paint"});F.box(0,F.L,14.8,14.9,.04,.12,{colour:"a32a2b",kind:"metal",skip:""});for(let u=.2;u<F.L;u+=1.2)F.box(u-.03,u+.03,13.8,14.85,.05,.1,{colour:"a32a2b",kind:"metal",small:true});}
   for(const x of [-7,-3.6,-.2,3.2]){const k=K.kerb([x,31.6],1.1).at;pipe([[k[0],0,k[1]],[k[0],11,k[1]]],[.07,.035],{colour:"c3c7c8",sides:8,cap:true});}
   // 灣仔政府大樓（2022-06、2024-09）：大堂兩層高，黑色玻璃斜頂，兩邊白色實牆。
   {const F=face([-61,51]),a=F.L*.22,b=F.L*.8;F.slope(a,b,6.4,4.6,10.2,.1,{kind:"glass",colour:"39464c",dirt:.1});for(let i=0;i<=8;i++){const u=a+(b-a)*i/8;F.pipe([[u,6.45,4.62],[u,10.25,.12]],.06,{colour:"222628",sides:4});}F.box(a,b,6.1,6.45,.1,4.7,{colour:"2a2e30",...METAL});
@@ -56,19 +57,18 @@ return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-5
   lobby([-108,206],{top:3.2,pier:"c9cbcb",every:4.6,wide:.5,glass:"3c5068",frame:"c9962e",canopy:1.2,tone:"c9cbcb"});      // PICO TOWER 2021-07：白石帶，金黃框
   // 六國中心（2021-07）：灰紫花崗石，兩個半圓大拱。
   {const F=face([-72,203]);for(const c of [.24,.76].map(t=>t*F.L)){F.box(c-3,c+3,.05,4.2,.02,.08,{colour:"2c2f33",kind:"glass"});for(let i=0;i<10;i++){const a=Math.PI*i/10,b=Math.PI*(i+1)/10,P=(r,t)=>[c+r*Math.cos(t),4.2+r*Math.sin(t)];F.slab([P(3.6,a),P(3.6,b),P(3,b),P(3,a)],0,.35,{colour:"a59ba0",kind:"stone"});F.slab([P(3,a),P(3,b),[c,4.2],[c,4.2]],0,.06,{colour:"2c2f33",kind:"glass"});}for(const u of [-3.3,3.3])F.box(c+u-.3,c+u+.3,0,4.2,0,.35,{colour:"a59ba0",kind:"stone"});for(const u of [-1.5,0,1.5])F.box(c+u-.05,c+u+.05,0,6.6,.06,.14,{colour:"a59ba0",...METAL});}
-    F.box(F.L*.42,F.L*.58,4.2,4.6,0,2.4,{colour:"8b8185",...METAL});F.window(F.L*.42,F.L*.58,.05,4.1,{deep:0,w:.08,panes:5,frame:"8b8185",glass:"3b4044",curtain:null});}
+    F.box(F.L*.24+3.7,F.L*.76-3.7,4.2,4.6,.36,2.4,{colour:"8b8185",...METAL});F.window(F.L*.24+3.7,F.L*.76-3.7,.05,4.1,{deep:0,w:.1,panes:3,frame:"8b8185",glass:"3b4044",curtain:null});}
   lobby([-34,199],{top:4.6,pier:"a99e90",every:6.5,wide:.8,glass:"3b2b22",frame:"8d8378",canopy:1.6,tone:"b8a9a2"});      // 富通大廈 2021-07
   lobby([-10,197],{top:5,pier:"2c343a",every:5,wide:.5,glass:"5a7f78",frame:"7f9a94"});                                    // 告士打道 80 號 2021-07
   lobby([30,191],{top:3.6,pier:"78767d",every:4.4,wide:.9,glass:"3a4854",frame:"9a9a9e",canopy:1.5,tone:"3a3836"});        // 告士打道 88 號 2021-07
-  {const F=arcade([84,185],{top:6.4,every:8,wide:1.4,colour:"4b5552",out:.9});F.window(3,F.L-3,.1,5.8,{deep:0,w:.08,panes:22,rows:2,frame:"6a7774",glass:"4c6a66",curtain:null});F.box(F.L*.4,F.L*.6,5,5.4,.2,3.4,{colour:"6b7a76",...METAL});}   // 大新金融中心 2021-07
   lobby([139,183],{top:4,pier:"c7c1bf",every:4.6,wide:.8,glass:"4b4f52",frame:"8d8f90",canopy:1.5,tone:"c7c1bf"});        // 東惠 2024-04
-  // 教會（2024-04）：米灰石底座圓拱窗，北面中央大鐘，灰綠尖塔約高出屋面 20 米（推斷）。
+  // 教會（2024-04）：米灰石底座圓拱窗，上面見 wan-chai-fronts.js。
   {const F=face([194,174]),n=Math.max(3,Math.floor(F.L/4.4));F.box(0,F.L,0,5.6,0,.2,{colour:"b9aa96",kind:"stone"});for(let i=0;i<n;i++){const c=F.L*(i+.5)/n;F.box(c-.95,c+.95,i===n>>1?.05:.9,3.2,.2,.26,{colour:"36423f",kind:"glass"});for(let k=0;k<6;k++){const a=Math.PI*k/6,b=Math.PI*(k+1)/6;F.slab([[c+.95*Math.cos(a),3.2+.95*Math.sin(a)],[c+.95*Math.cos(b),3.2+.95*Math.sin(b)],[c,3.2],[c,3.2]],.2,.26,{colour:"36423f",kind:"glass"});}}
-    const o=F.P(F.L*.5,0,-3.4),s=(r0,r1,y0,y1,c)=>pipe([[o[0],y0,o[2]],[o[0],y1,o[2]]],[r0*1.3,r1*1.3],{colour:c,sides:4,kind:"metal",cap:true});s(2,2,57.6,63,"b5745a");s(2.2,1.4,63,65.4,"7f8f86");s(1.2,.9,65.4,68.4,"8d9d93");s(.9,.04,68.4,77.6,"6f8479");F.pipe([[F.L*.5,50,.1],[F.L*.5,50,.3]],1.7,{colour:"e6e2d6",sides:24,cap:true,kind:"paint"});F.box(F.L*.5-.06,F.L*.5+.06,50,51.3,.3,.36,{colour:"22211f",small:true});F.box(F.L*.5,F.L*.5+.9,49.95,50.07,.3,.36,{colour:"22211f",small:true});}
+}
   arcade([240,164],{top:4.3,every:4.2,wide:.9,colour:"e0d9d5",out:.3});                                                   // 國際調解院 2025-11：騎樓方柱
   lobby([286,163],{top:4.6,pier:"b5aaa0",every:5.4,wide:.7,glass:"5b4c35",frame:"8a7150",canopy:1.8,tone:"8a7150"});      // 和安 2022-01
   {const F=arcade([335,156],{top:9.4,every:7.6,wide:1.1,colour:"8f959a",out:-.2,round:true});F.window(2,F.L-2,.1,4.6,{deep:0,w:.05,panes:16,frame:"6d7377",glass:"46596a",curtain:null});}   // 安鉅大廈 2021-09
-  {const F=face([-308,184]),c=F.L*.5;for(let k=0;k<3;k++)F.box(c-5+k*.9,c+5-k*.9,0,7.6-k*.8,.02,.9-k*.28,{colour:k%2?"c9ccce":"dfe1e2",kind:"stone"});F.window(c-2.9,c+2.9,.05,5,{deep:0,w:.95,panes:4,top:.3,frame:"5a5f63",glass:"2d3438",curtain:null});}   // 夏慤大廈 2020-09：白色梯級形外框
+  {const F=face([-308,184]),c=F.L*.5;for(let k=0;k<3;k++)F.box(c-5+k*.9,c+5-k*.9,0,7.6-k*.8,.02,.9-k*.28,{colour:k%2?"c9ccce":"dfe1e2",kind:"stone",skip:"bu"});F.window(c-2.9,c+2.9,.05,5,{deep:0,w:.95,panes:4,top:.3,frame:"5a5f63",glass:"2d3438",curtain:null});}   // 夏慤大廈 2020-09：白色梯級形外框
   lobby([-372,181],{top:4.6,pier:"c9cccb",every:5.6,wide:.8,glass:"46555c",frame:"9da3a5",canopy:1.8});                   // 萬通保險中心 2023-05
   lobby([-240,199],{top:4.8,pier:"d9dcdd",every:5,wide:.7,glass:"49706f",frame:"b9c0c1",canopy:1.6,tone:"3b3580"});       // 捷利中心 2023-05
   // 城市大廈（2022-05）：地舖上一圈白簷篷，二、三樓整圈黃色外牆。
@@ -89,12 +89,12 @@ return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-5
   for(const [p,half,out] of [[[-8,133.6],7.4,4.4],[[-119,136.6],13.5,4.4],[[28,114],5,5]]){const F=face(p),c=F.at(p),a=Math.max(.3,c-half),b=Math.min(F.L-.3,c+half),v0=p[0]>20?4.8:6.2,v1=p[0]>20?9.6:9.9;F.slope(a,b,v0,out,v1,.12,{kind:"glass",colour:"5f7580",dirt:.1});const n=Math.round((b-a)/1.5);for(let i=0;i<=n;i++){const u=a+(b-a)*i/n;F.pipe([[u,v0+.04,out],[u,v1+.04,.14]],.045,{colour:"a7adb0",sides:4});}for(let k=0;k<=3;k++){const t=k/3;F.box(a,b,v0+(v1-v0)*t,v0+(v1-v0)*t+.08,out-(out-.12)*t-.06,out-(out-.12)*t+.04,{colour:"a7adb0",...METAL});}
     for(const u of [a-.25,b])street.tilt([[u+.12,5,.05],[u+.12,5,out+.3],[u+.12,v0+.1,out+.3],[u+.12,v1+.3,.05]].map(([x,y,w])=>{const o=F.P(x,y,w);return [o[0],-o[2],o[1]];}),{colour:"dcd9d0",kind:"paint",dirt:.3},(()=>{const o=F.P(0,0,0),e=F.P(u>c?1:-1,0,0);return [e[0]-o[0],0,e[2]-o[2]];})());}
   {const F=face([-97,114]),c=F.at([-97,114]),n=6;for(let i=0;i<n;i++){const P=t=>[5+5*Math.sin(t*Math.PI/2),.1+4.2*Math.cos(t*Math.PI/2)],[v0,w0]=P(i/n),[v1,w1]=P((i+1)/n);F.slope(c-5,c+5,v0,w0,v1,w1,{kind:"glass",colour:"5b8796",dirt:.1});F.box(c-5,c+5,v1-.04,v1+.04,w1-.03,w1+.05,{colour:"8d979b",...METAL});}for(let k=0;k<=5;k++)F.pipe(Array.from({length:7},(_,i)=>{const t=i/6*Math.PI/2;return [c-5+2*k,5+5*Math.sin(t),.14+4.2*Math.cos(t)];}),.05,{colour:"8d979b",sides:4});}
-  // 鷹君中心平台頂北面兩塊招牌（2022-10-13）：西面是大廈名，東面的廣告會更換，留空。
-  {const F=wall([236,-53.6],[196,-50.6]);F.box(0,F.L,17,25.6,0,.5,{colour:"2b1f1e",kind:"paint",skip:"b"});F.sign(.6,F.L-.6,17.4,25.2,{w:.52,deep:.05,ground:"2b1f1e",lines:[["Great Eagle 鷹君",.5,.5,.6,"#f3f1ee",{weight:600}]]});}
-  {const F=wall([284,-57.2],[240,-53.9]);F.box(0,F.L,17,29.4,0,.5,{colour:"2f5068",kind:"paint",skip:"b"});}
+  // 鷹君中心平台頂北面兩塊大招牌（2022-10-13、2025-11-19），各闊五、六十米：西面是大廈名，東面的廣告會更換，留空。
+  {const F=wall([220,-51.9],[167,-47.8]);F.box(0,F.L,20.4,32.5,0,.5,{colour:"2b1f1e",kind:"paint",skip:"",dirt:.3});for(let v=20.9;v<32.4;v+=.55)F.box(.1,F.L-.1,v,v+.2,.5,.56,{colour:"3b2b28",kind:"paint",small:true,skip:"blr"});F.sign(1,F.L-1,21,32,{w:.62,deep:.05,ground:null,lines:[["Great Eagle 鷹君",.5,.5,.66,"#f3f1ee",{weight:600}]]});}
+  {const F=wall([285.5,-57.2],[224.5,-52.4]);F.box(0,F.L,18.5,32,0,.5,{colour:"2f5068",kind:"paint",skip:"",dirt:.15});F.box(0,F.L,18.3,18.5,-.3,.7,{colour:"6d7274",...METAL});for(let u=3;u<F.L;u+=7)F.pipe([[u,18.2,-3.5],[u,30,-.1]],.12,{colour:"4b4f52",sides:5});}
 
   // ==== 會議道、龍和道。 ====
-  for(const p of [[220,-57],[275,-50]])lobby(p,{top:5.2,pier:"3a3634",every:5.2,wide:.8,glass:"4a5557",frame:"2b2a2a"});
+  for(const p of [[250,-54]])lobby(p,{top:5.2,pier:"3a3634",every:5.2,wide:.8,glass:"4a5557",frame:"2b2a2a"});
   // 通風大樓（2020-07、2025-04）：白色板牆上一大一小兩個向外飄的淺灰拱頂，屋頂有深色百葉井。推斷：拱高。
   for(const [x0,x1,zn,zs,y,h] of [[-248.4,-229,-134.6,-108,20,2.4],[-226.4,-184,-135.4,-106.4,20.4,4.2]]){const n=10;for(let i=0;i<n;i++){const q=t=>[x0+(x1-x0)*t,y+h*Math.sin(Math.PI*(.12+.76*t))-h*Math.sin(Math.PI*.12)],[a,ya]=q(i/n),[b,yb]=q((i+1)/n);street.tilt([[a,-zn,ya+.5],[b,-zn,yb+.5],[b,-zs,yb+.5],[a,-zs,ya+.5]],{colour:"bfc2c4",kind:"panel",dirt:.2});for(const z of [zn,zs])street.tilt([[a,-z,ya-.1],[b,-z,yb-.1],[b,-z,yb+.5],[a,-z,ya+.5]],{colour:"9ea3a6",kind:"metal"},[0,0,z===zn?1:-1]);}}
   for(const [x,z,w,d] of [[-243,-122,3,12],[-217,-131,3.4,4.6],[-205,-127,5,5.4],[-216,-115.6,7,3]])block([x,z],w,d,0,20.6,x<-240?23:25.2,{colour:"4b5052",kind:"grille"});

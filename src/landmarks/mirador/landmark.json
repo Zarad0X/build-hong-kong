@@ -1,0 +1,112 @@
+{
+  "id": "mirador",
+  "name": "美麗都大廈",
+  "english": "Mirador Mansion",
+  "district": "尖沙咀",
+  "year": 1959,
+  "builder": "buildMirador",
+  "order": 1089,
+  "coordinates": [
+    114.172616,
+    22.297341
+  ],
+  "heading": 86.2,
+  "height": 56,
+  "breadth": 62,
+  "shape": "彌敦道 54–64B 號十七層戰後綜合大廈，佔滿一整個街口。三層平台上，十二個開間的正面整幅挑出行人路三米，兩端窗下牆褐紫紅、中間淺灰；樓心是一個大天井，天台滿佈小天井和機房。",
+  "credit": "彌敦道 54–64B 號 · 1959 年落成 · 建築師未核實",
+  "builtBy": "",
+  "sources": [
+    [
+      "西北角仰望（2017）",
+      "https://commons.wikimedia.org/wiki/File:Mirador_Mansion_%28blue_sky%29.jpg"
+    ],
+    [
+      "正門（2020）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_June_2020_SS2_02.jpg"
+    ],
+    [
+      "加拿分道一面（2020）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E5%BD%8C%E6%95%A6%E9%81%93_Nathan_Road_June_2020_SS2_11.jpg"
+    ],
+    [
+      "正面全貌（2010）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_ISQUARE_mall_glass_wall_window_view_Nathan_Road_Mirador_Mansion.JPG"
+    ],
+    [
+      "天台俯瞰（2013）",
+      "https://commons.wikimedia.org/wiki/File:13-08-08-hongkong-by-RalfR-095.jpg"
+    ],
+    [
+      "北端白牆（2026）",
+      "https://commons.wikimedia.org/wiki/File:HK_YTM_TST_Tsim_Sha_Tsui_Nathan_Road_n_Humphreys_Avenue_facade_Chong_Hing_Building_January_2026_N13P.jpg"
+    ],
+    [
+      "通道、入口和銅牌（2024）",
+      "https://globalphotos.org/hk-tsim5.htm"
+    ],
+    [
+      "地政總署建築物記錄（經 Esri 中國（香港）轉載）",
+      "https://www.arcgis.com/home/item.html?id=2163df5803044dc3a8f6b6054092fc71"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "nathan",
+      "彌敦道正面"
+    ],
+    [
+      "corner",
+      "加拿分道轉角"
+    ],
+    [
+      "entrance",
+      "正門"
+    ],
+    [
+      "mody",
+      "麼地道一面"
+    ],
+    [
+      "back",
+      "內街"
+    ],
+    [
+      "court",
+      "中央天井"
+    ],
+    [
+      "roof",
+      "天台"
+    ]
+  ],
+  "scenery": [
+    "mirador_ground"
+  ],
+  "props": [
+    "cladding",
+    "rooms",
+    "weather",
+    "street",
+    "shopfront",
+    "lettering",
+    "roadside"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": -0.5,
+  "focusZoom": 18,
+  "pinBearing": 150,
+  "occlusion": true,
+  "viewerLight": {
+    "study": true
+  }
+}

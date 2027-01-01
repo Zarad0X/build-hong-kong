@@ -27,6 +27,7 @@
  "lippo": {"triangles": 59488, "drawCalls": 52, "scriptKB": 61},
  "mandarin": {"triangles": 163472, "drawCalls": 81, "scriptKB": 45},
  "mhh": {"triangles": 49594, "drawCalls": 29, "scriptKB": 59},
+ "mirador": {"triangles": 136904, "drawCalls": 40, "scriptKB": 93},
  "mplus": {"triangles": 161632, "drawCalls": 58, "scriptKB": 48},
  "nanlian": {"triangles": 267311, "drawCalls": 104, "scriptKB": 89},
  "oldbank": {"triangles": 14892, "drawCalls": 9, "scriptKB": 10},

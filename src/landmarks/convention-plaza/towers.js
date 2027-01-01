@@ -9,7 +9,7 @@ window.CONVENTION_PLAZA.towers=K=>{
     edges(pts,(a,b)=>{
       const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],low=from(...mid),rows=[];
       if(low>=to)return;
-      if(gap(...mid))return wall(a,b,[[low,to,m.gap]]);
+      if(gap(...mid))return wall(a,b,[[low,to,m.groove]]);
       const h=thin(...mid)?slim:thick,clip=(y0,y1,k,v)=>{const p=Math.max(y0,low),q=Math.min(y1,to);if(q>p)rows.push([p,q,k,v]);};
       let y=start;
       clip(base,start,m.louvre);
@@ -29,9 +29,9 @@ window.CONVENTION_PLAZA.towers=K=>{
   const west=[[-88,13.4],[-99,27.3],[-102.8,23.5],[-102.8,5.7]],tail=[[-82.9,-2.7],[-82.9,15.6],[-85.1,13.4]];
   const shared=(x,z)=>z>13.3&&x>-98.2&&x<-83.5;
   for(const[lo,hi,cut]of[[base,105,[[-102.8,0],[-100.6,-2.7]]],[105,147.5,[[-102.8,-2.7]]]])
-    volume([...west,...cut,...tail],{...flats,rim:[144.6,147.5],floor:145.5,to:hi,from:(x,z)=>shared(x,z)?999:lo,cap:hi>110});
+    volume([...west,...cut,...tail],{...flats,rim:[144.6,147.5],floor:147.3,to:hi,from:(x,z)=>shared(x,z)?999:lo,cap:hi>110});
   // 君悅: tall to the west, lower to the east.
-  const hyatt={glass:m.hotel,first:51.4,pitch:3.029,thin:(x,z)=>x<-71&&(z<-23.7||x<-102&&z<-12.5)};
+  const hyatt={glass:m.hotel,first:51.41,pitch:3.029,thin:(x,z)=>x<-71&&(z<-23.7||x<-102&&z<-12.5)};
   const slot=(x,z)=>x<-100.4&&x>-102.7&&z>-3.9&&z<-2.6||Math.abs(x+100.6)<.05;
   for(const[lo,hi,cut]of[[base,105,[[-102.8,-6],[-100.6,-3.8]]],[105,132.4,[[-102.8,-3.8],[-100.6,-3.8]]]])
     volume([[-100.6,-2.7],...cut,[-102.75,-12.5],[-102.7,-23.7],[-78,-48.5],[-75.9,-48.5],[-69,-41.7],[-69.1,-29.5],[-82.9,-15.6],[-82.9,-2.7]],{...hyatt,rim:[130.5,132.4],floor:127.4,to:hi,cap:hi>110,gap:slot,
@@ -47,6 +47,6 @@ window.CONVENTION_PLAZA.towers=K=>{
   volume([[91,-2.2],[67.5,21.2],[67.5,46.8],[79,46.85],[90.6,46.9],[107.7,29.9],[107.75,9.5],[107.8,-2.1]],{glass:m.office,first:172.1-3.221*38,pitch:3.221,rim:[177.4,181.3],floor:177.6,thin:(x,z)=>z>40?x>79:x>90&&z>9.5&&z<46});
   // Plant rooms, and the small dark boxes where the slots between two towers change.
   K.prism(m.plant,[[77,28],[96.3,8.8],[103.3,14.3],[103.3,18],[85.2,36],[77,36]],177.6,182.3,{cap:m.roofGreen});
-  B(m.roofGreen,-66,-36,162.9,164.9,31,35);B(m.plant,-58,-38,162.9,165.1,39,43);B(m.plant,-93,-88,127.4,131.2,-20,-6);B(m.plant,66,86,146,149,-44,-36);B(m.plant,94,100,146,148.9,-18,-6);
-  B(m.gap,-103.7,-100.7,103,107,-5.2,-1.6);B(m.gap,105.9,108.7,115,119,-4.9,-1);
+  B(m.roofGreen,-66,-36,162.9,164.9,31,35);B(m.plant,-58,-38,162.9,165.1,39,43);B(m.plant,-92.5,-85.5,127.4,132.45,-16,-5);K.prism(m.plant,[[-84.5,-39],[-77,-46],[-71.5,-40.8],[-71.5,-31],[-84.5,-18]],127.4,132.4,{cap:m.roof});B(m.plant,66,84,146,148.9,-44,-36);B(m.plant,94,100,146,148.9,-18,-6);
+  B(m.stone,-103.5,-100.7,103.6,106.3,-4.9,-1.9);B(m.stone,105.9,108.5,115.6,118.3,-4.5,-1.4);
 };

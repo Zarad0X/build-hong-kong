@@ -15,18 +15,18 @@ window.buildConventionPlaza=detail=>{
   const clad=window.HK_PROPS.cladding({hk,across:60,roofs:60,seed:"convention-plaza"});
   const pane=(sky,town,o)=>clad.glass(mat(town,.2,.1),{sky,town,uv:true,mirror:far?.92:.8,...o});
   // Mirror glass: open sky on the harbour side, towers across Harbour Road (Central Plaza, 374 m) and Fleming Road.
-  const mirrors=o=>({n:pane("#9fb4cb","#55677e",{roofs:0,...o}),s:pane("#90b0d4","#40566f",{roofs:95,across:70,...o}),e:pane("#90b0d4","#49628a",{roofs:45,across:70,...o})});
+  const mirrors=o=>({n:pane("#a9b9c8","#5b6a7c",{roofs:0,...o}),s:pane("#9ab2cd","#44566a",{roofs:95,across:70,...o}),e:pane("#9ab2cd","#4c617f",{roofs:45,across:70,...o})});
   const stone=(color,size)=>clad.tile(mat(color,.82,0),{color,grout:"#8d857b",size,joint:14,vary:.05,gloss:.08,uv:true});
   const m={
     hotel:mirrors({pane:[1.14,3.029],joint:45,line:"#5d666e",tilt:.35,bow:.6}),office:mirrors({pane:[1.34,3.221],joint:45,line:"#5d666e",tilt:.35,bow:.6}),
     podium:mirrors({pane:[1.5,4.2],joint:55,line:"#4a545c",tilt:.45,bow:.8}),
-    stone:stone("#b9ad9e",[1200,700]),frame:stone("#b0a598",[1500,1000]),soffit:mat("#a39a90",.9,0),inlay:mat("#2a2a2c",.8,0),
-    louvre:clad.metal(mat("#6b655d",.6,.1),{sky:"#7c766d",town:"#57524b",ribs:{pitch:260,width:90,depth:120,behind:.3},matte:.8}),
+    stone:stone("#a79d92",[1200,700]),frame:stone("#a0988e",[1500,1000]),soffit:mat("#a39a90",.9,0,{emissive:"#6b635a",emissiveIntensity:.3}),inlay:mat("#2a2a2c",.8,0),
+    louvre:clad.metal(mat("#6b655d",.6,.1),{sky:"#8f8678",town:"#6c6459",ribs:{pitch:260,width:90,depth:120,behind:.3},matte:.8}),
     across:clad.metal(mat("#827b72",.6,.1),{sky:"#918a80",town:"#6c665e",ribs:{pitch:240,width:130,depth:80,run:"across",behind:.35},matte:.8}),
-    gap:mat("#23262a",.95,0),dark:pane("#5f6b6e","#22282a",{pane:[1.5,3],joint:50,line:"#4b5354",roofs:60,mirror:.55}),
-    hall:pane("#7f9596","#2f3d3c",{pane:[2.4,5.6],joint:50,line:"#5f6c6a",roofs:0,mirror:.5}),porch:pane("#9fb6b3","#3d5855",{pane:[1.5,5.4],joint:45,line:"#6d827e",roofs:95,mirror:.5}),
-    green:pane("#9db5ae","#3a4c47",{pane:[2.2,3.6],joint:50,line:"#77857f",roofs:0,mirror:.6}),
-    white:mat("#dcdcd6",.6,.1),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
+    gap:mat("#23262a",.95,0),groove:mat("#565a5e",.9,0),dark:pane("#5f6b6e","#22282a",{pane:[1.5,3],joint:50,line:"#4b5354",roofs:60,mirror:.55}),
+    hall:pane("#8fa9a5","#35494a",{pane:[2.4,5.6],joint:50,line:"#5f6c6a",roofs:0,mirror:.5}),porch:pane("#9db3b6","#435a60",{pane:[1.5,5.4],joint:45,line:"#6d827e",roofs:95,mirror:.5}),
+    green:pane("#93b5a8","#35504a",{pane:[3,3.32],joint:50,line:"#77857f",roofs:0,mirror:.6}),
+    white:mat("#dcdcd6",.6,.1),render:mat("#bfc0bb",.85,0),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
     concrete:mat("#9b968d",.92,0),paving:mat("#a69d92",.95,0),road:mat("#5d5b58",.97,0),court:mat("#3f3d3b",.95,0),
     rim:mat("#b7a678",.9,0),roof:mat("#a49b7c",.95,0),roofGreen:mat("#8b9474",.95,0),plant:mat("#a8a79f",.8,.05),
     terrace:mat("#b3a595",.95,0),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat("#51603c",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),

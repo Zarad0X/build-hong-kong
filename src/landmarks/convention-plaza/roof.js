@@ -26,10 +26,12 @@ window.CONVENTION_PLAZA.roof=K=>{
   slats(-14.4,-8.6,-23.4,-4,58.5);slats(3.8,9.5,-23.4,-4,58.5);B(m.plant,-8.6,3.8,56.9,57.4,-18.2,-8.6,g);B(m.dark,-8,3.2,51.6,56.9,-17.6,-9.2,g);slats(9.6,19,-16.4,-7.6,56.2);B(m.gap,19,27.4,51.6,56,-16.3,-7.7,g);B(m.plant,-31,-14.4,55,55.4,-13.3,-6.5,g);B(m.concrete,-30,-15,51.6,55,-12.5,-7.5,g);
   // Skylight over the porch hall, glass lean-to north of the apartments, lift houses, low roofs.
   prism(m.concrete,[[-24.4,23.4],[-10.3,23.4],[-10.3,38.6],[-24.4,38.6]],51.3,57.9,{g,cap:m.dark});for(let i=0;i<=5;i++){const x=-21.5+2.2*i;B(m.concrete,x-.1,x+.1,57.9,58.15,23.6,38.4,g);}for(let z=24;z<39;z+=2.4)B(m.concrete,-21.5,-10.5,57.9,58.15,z-.1,z+.1,g);
-  quad(m.dark,[-71.6,57,26.6],[-71.6,55.6,22.8],[-24.6,55.6,22.8],[-24.6,57,26.6],[[0,0],[0,4],[47,4],[47,0]].reverse(),g);wall([-24.6,22.8],[-71.6,22.8],[[51.3,55.6,m.dark]],{g});
+  quad(m.dark,[-71.6,57,26.6],[-24.6,57,26.6],[-24.6,55.6,22.8],[-71.6,55.6,22.8],[[0,0],[47,0],[47,4],[0,4]],g);B(m.concrete,-29,67.3,51.4,52.3,43.6,46.6,g);wall([-24.6,22.8],[-71.6,22.8],[[51.3,55.6,m.dark]],{g});
   prism(m.concrete,[[-41,-33.6],[-36,-37],[-36,-46],[-24.5,-46],[-24.5,-33],[-28.5,-33]],51.3,55.6,{g,cap:m.plant});prism(m.terrace,[[-41.5,-29.5],[-37,-33.5],[-28.6,-33.5],[-28.6,-27],[-38,-27]],56.7,57.2,{g,under:true});
   prism(m.plant,[[40,-29],[48,-29],[48,-13],[40,-13]],55.2,55.6,{g,under:true});for(const[x,z]of[[40.5,-28.5],[47.5,-28.5],[40.5,-13.5],[47.5,-13.5]])post(m.concrete,x,51.6,55.2,z,.2,g);prism(m.plant,[[39,-46],[45,-46],[45,-36],[39,-36]],51.3,52.7,{g});
   prism(m.concrete,[[-62.5,2],[-56,2],[-56,13.5],[-62.5,13.5]],52.1,56,{g,cap:m.slat});
+  // The long covered walk between the children's pool and the courts (55.8 m in the official model).
+  B(m.plant,-50,66,55.5,55.8,20.6,23.2,g);for(let x=-49;x<66;x+=5.7)for(const z of[20.9,22.9])post(m.concrete,x,51.4,55.5,z,.13,g);
   // Umbrellas and sun beds.
   if(!K.far)for(const[x,z]of[[-4,-41],[0,-41],[11,-41],[-4,-37],[3,-35.4],[6,-35.4],[9,-35.6],[20,-40],[34,-40],[34,-38],[34,-36],[34,-34],[34,-32]])for(const e of[0,.9])B(m.white,x+e-.33,x+e+.33,51.9,52.1,z-1,z+1,g);
   // Trees: thick ones to the east and west, single ones round the pools.
@@ -37,5 +39,5 @@ window.CONVENTION_PLAZA.roof=K=>{
   for(const[x0,x1,z0,z1,n]of[[-74,-44,-24,-3,22],[46,84,-22,16,34],[10,40,-5,-1,7],[-24,2,-3.5,-1,6],[31,44,6,20,8],[-10,0,-46,-38,5],[16,31,-46,-40,5]])for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0);if(x>60&&x-60>24-Math.abs(z+2)*.9)continue;tree(x,z,5+rnd()*3.5);}
   for(const[x,y,h]of[[870,110,8],[690,130,7],[1150,150,7],[540,365,9],[690,260,6],[430,455,7],[470,130,6],[380,330,6],[1030,300,4]]){const[[a,b]]=px(x,y);tree(a,b,h);}
   // The row of tilted dark frames along the edge below the Grand Hyatt's north-west corner (photographs of 2014 and 2019).
-  for(let i=0;i<8;i++){const t=(i+.7)/8.6,x=-101.2+17.6*t,z=-31.2-17.1*t,o=new T.Object3D();o.rotation.set(0,-Math.PI*.75,0);const q=o.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),.42));K.box(g,m.black,x+.6,56.4,z+.6,1.9,.28,2.5,q);K.box(g,m.black,x+1,53.9,z+1,.9,4.6,.5,-Math.PI*.75);}
+  for(let i=0;i<8;i++){const t=(i+.5)/8,x=-100.8+16.8*t,z=-31.8-16.4*t,o=new T.Object3D();o.rotation.set(0,-Math.PI*.75,0);const q=o.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-.5));K.box(g,m.black,x+.6,56.3,z+.6,2.5,.3,2.6,q);K.box(g,m.black,x+1.2,53.8,z+1.2,1.5,4.4,.5,-Math.PI*.75);}
 };

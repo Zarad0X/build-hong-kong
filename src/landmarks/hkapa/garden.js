@@ -24,23 +24,27 @@
     const flight=([ax,az],[bx,bz],[dx,dz],run,y0,y1,n)=>{for(let i=0;i<n;i++){const y=y0+(y1-y0)*(i+1)/n,q=i*run/n,e=run/n,P=(x,z,k)=>[x+dx*k,z+dz*k];const a=P(ax,az,q),b=P(bx,bz,q),c=P(bx,bz,q+e),d=P(ax,az,q+e),y_=y-(y1-y0)/n;
       quad(g,m.step,[a[0],y_,a[1]],[b[0],y_,b[1]],[b[0],y,b[1]],[a[0],y,a[1]]);quad(g,m.step,[a[0],y,a[1]],[b[0],y,b[1]],[c[0],y,c[1]],[d[0],y,d[1]]);}};
     const r2=Math.SQRT1_2;
-    // North-west: 13 risers, a landing, 6 more; 8.8 m wide between solid cheeks (2022-11). The pavement there is 0.7 up.
-    flight([-95.2,-33.7],[-101.5,-27.5],[r2,r2],4.35,.7,2.7,13);sheet(g,m.step,[[-92.1,-30.7],[-98.4,-24.4],[-97.4,-23.4],[-91.2,-29.7]],2.7);flight([-91.2,-29.7],[-97.4,-23.4],[r2,r2],2.5,2.7,Y,6);
+    // North-west, 8.85 m wide between solid flanks: 13 risers, a landing, 7 more, 0.155 m each. Read off the photograph of
+    // 2022-11, which puts the foot 1.4 m nearer the gate than the official model does.
+    const up=([x,z],u)=>[x+u*r2,z+u*r2],N=[-95.2,-33.7],O=[-101.46,-27.44];
+    flight(up(N,1.93),up(O,1.93),[r2,r2],3.67,.45,2.47,13);sheet(g,m.step,[up(N,5.5),up(O,5.5),up(O,6.4),up(N,6.4)],2.47);flight(up(N,6.3),up(O,6.3),[r2,r2],1.95,2.47,Y,7);
     const cheek=(a,b,y0,y1)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*.28,(b[0]-a[0])/l*.28],v=(p,k,y)=>[p[0]+n[0]*k,y,p[1]+n[1]*k];
       for(const k of[1,-1]){const q=[v(a,k,0),v(b,k,0),v(b,k,y1),v(a,k,y0)];quad(g,C,...(k>0?q:q.reverse()));}quad(g,C,v(a,1,y0),v(b,1,y1),v(b,-1,y1),v(a,-1,y0));quad(g,C,v(a,-1,0),v(a,1,0),v(a,1,y0),v(a,-1,y0));quad(g,C,v(b,1,0),v(b,-1,0),v(b,-1,y1),v(b,1,y1));};
-    cheek([-95,-33.9],[-89.2,-28.1],1.9,4.9);cheek([-101.8,-27.3],[-95.8,-21.5],1.9,4.9);
+    cheek(up([-95.4,-33.9],6.3),up([-95.4,-33.9],9.4),3.5,4.75);cheek(up([-101.66,-27.24],1.6),up([-101.66,-27.24],9.5),1.43,4.75);
+    block(g,C,[[-94.25,-32.75],[-92.55,-34.45],[-89.1,-31],[-90.8,-29.3]],0,3.55,{deck:3.55,roof:C,skip:[[-93.4,-33.6]]});   // north flank, with its panel of glass blocks
+    wall(g,C,[-92.55,-34.45],[-94.25,-32.75],0,3.55,[[.3,1.75,1.2,3.2,"n"]]);
     // South: from the corner of Gloucester Road, 14 risers, a landing at 2.2, 9 more.
     flight([-36.1,40.6],[-30,34.5],[-r2,-r2],4.4,.1,2.2,14);sheet(g,m.pave,[[-39.2,37.4],[-33.2,31.3],[-37.8,29.9],[-42.4,34.5]],2.2);flight([-42.4,34.5],[-37.8,29.9],[-r2,-r2],3.3,2.2,Y,9);
     cheek([-36.2,42.2],[-44.9,33.4],1.3,4.8);
     sheet(g,m.pave,[[-33.2,31.3],[-34,30.5],[-19.8,30.5],[-19.8,23.2],[-24,19.3],[-38.6,19.3],[-37.8,29.9]],2.1);block(g,C,[[-30,34.5],[-27.2,31.8],[-19.8,31.5],[-19.8,30.5],[-34,30.5]],0,3.3,{deck:3.3,roof:C});
     // Two short flights down to the lower garden.
     cheek([-82.9,-1.5],[-82.9,-8],2.9,4.9);cheek([-70.3,11.1],[-64.6,11.1],2.9,4.8);flight([-85.5,-3.5],[-83.2,-1.3],[0,-1],5.5,1.7,Y,12);flight([-70.8,11.2],[-68.6,13.5],[1,0],5.4,1.7,Y,12);
-    // Gates at the head of the stairs: four leaves, slats in a V, 2.4 m high.
+    // Gates at the head of the stairs: four leaves, slats in a V, 2 m high (photograph of 2022-11, measured).
     const gate=(a,b,y,n,h)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=[(b[0]-a[0])/L,(b[1]-a[1])/L],at=(u,v)=>[a[0]+r[0]*u,y+v,a[1]+r[1]*u],w=L/n;
       for(let i=0;i<=n;i++)bar(g,m.lattice,at(w*i,0),at(w*i,h),i%n?.08:.2,i%n?.08:.2);for(const v of[.08,h-.04])bar(g,m.lattice,at(0,v),at(L,v),.07,.08);
-      for(let i=0;i<n;i++){const c=w*(i+.5),H=w/2,k=far?.42:.19;bar(g,m.lattice,at(c,0),at(c,h),.05,.05);for(let v=-H;v<h;v+=k)for(const s of[-1,1]){let p=[0,v],q=[H,v+H];if(i===1||i===2)[p,q]=[[0,v+H],[H,v]];
-        const cut=(p,q)=>{const f=(a,b,V)=>[a[0]+(b[0]-a[0])*(V-a[1])/(b[1]-a[1]),V];let A=p,B=q;if(Math.min(A[1],B[1])>h||Math.max(A[1],B[1])<0)return null;if(A[1]<0)A=f(p,q,0);if(B[1]<0)B=f(p,q,0);if(A[1]>h)A=f(p,q,h);if(B[1]>h)B=f(p,q,h);return[A,B];},e=cut(p,q);if(e)bar(g,m.lattice,at(c+s*e[0][0],e[0][1]),at(c+s*e[1][0],e[1][1]),.03,.05);}}};
-    gate([-89.4,-27.9],[-95.6,-21.7],Y,4,2.4);
+      for(let i=0;i<n;i++){const c=w*(i+.5),H=w/2,k=far?.42:.19;bar(g,m.lattice,at(c,0),at(c,h),.05,.05);for(let v=-H;v<h+H;v+=k)for(const s of[-1,1])for(const t of[0,1]){const lo=t*h/2,hi=lo+h/2,p=[0,v],q=[H,t?v-H:v+H];   // the slats make a diamond in every leaf
+        const cut=(p,q)=>{const f=(a,b,V)=>[a[0]+(b[0]-a[0])*(V-a[1])/(b[1]-a[1]),V];let A=p,B=q;if(Math.min(A[1],B[1])>hi||Math.max(A[1],B[1])<lo)return null;if(A[1]<lo)A=f(p,q,lo);if(B[1]<lo)B=f(p,q,lo);if(A[1]>hi)A=f(p,q,hi);if(B[1]>hi)B=f(p,q,hi);return[A,B];},e=cut(p,q);if(e)bar(g,m.lattice,at(c+s*e[0][0],e[0][1]),at(c+s*e[1][0],e[1][1]),.03,.05);}}};
+    gate([-89.4,-27.9],[-95.6,-21.7],Y,4,2);
 
     // Drum and roof.
     rim.slice(1).forEach((b,i)=>{const a=rim[i];quad(g,C,[a[0],1.9,a[1]],[b[0],1.9,b[1]],[b[0],b[2],b[1]],[a[0],a[2],a[1]]);

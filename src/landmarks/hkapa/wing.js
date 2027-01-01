@@ -3,7 +3,7 @@
 (()=>{
   const S=window.HKAPA=window.HKAPA||{};
   S.wing=K=>{
-    const{G:{wing:g,atrium:t},m,wall,sheet,bar,quad,block,far}=K,C=m.concrete,W=(a,b,y0,y1,o)=>wall(g,C,a,b,y0,y1,o);
+    const{G,G:{wing:g,atrium:t},m,wall,sheet,bar,quad,block,far}=K,C=m.concrete,W=(a,b,y0,y1,o)=>wall(g,C,a,b,y0,y1,o);
     // West, from the north pier to the south-west pier.
     W([-19.9,-28.9],[-19.9,-16.2],0,36.2);W([-19.9,-16.2],[-19.8,-12],0,33.5);W([-19.8,-12],[-19.8,29.7],0,28.7);W([-19.8,29.7],[-19.8,32.7],0,24.7);W([-19.8,32.7],[-19.8,45],0,35.6);
     // The notch beside the pier: entrance court, full height, under the frame.
@@ -24,8 +24,9 @@
     pier([[-19.8,45],[-19.8,32.7],[-6.4,19.3],[-.2,25.4]],27.7,35.6,32.9);pier([[-2.4,15.3],[-6.4,19.3],[-.2,25.4],[3.7,21.5],[3.7,20],[-.9,15.5]],33.2,36.3,36.1);
     pier([[43,45],[54,44.9],[31.4,22.4],[31.2,33.4]],28.7,34,32);
     for(const[x,z,w,h,d]of[[-7.8,24.9,3.3,2.1,2.2],[-11,28.2,3.3,2.1,2.2],[-15.9,32.3,2.6,2,2.6],[-9,-9,3.2,1.8,2.2],[-11.8,-14,2.8,1.9,2.2]])K.box(g,m.plant,x,32.9+h/2,z,w,h,d,Math.PI/4);
-    // Posters change with the programme: blank sheets at the places of 2022-12 (notch) and 2019-03 (east pier).
+    // Posters change with the programme: blank sheets at the places of 2022-12 (notch) and 2019-03 (east pier, prow).
     for(const[x0,x1,y0,y1]of[[-6.05,2.45,17,28.4],[44.75,52.9,22.4,33.8]])quad(g,m.poster,[x0,y0,45.07],[x1,y0,45.07],[x1,y1,45.07],[x0,y1,45.07]);
+    {const at=(u,y)=>[45.6+.7051*u-.05,y,18.7+.7091*u+.05];quad(G.theatre,m.poster,at(38.9,13.7),at(48,13.7),at(48,25.9),at(38.9,25.9));}
     // White frame: one beam along each front, on posts at the bay lines, tied across the notch and the terrace.
     bar(g,m.white,[-19.4,32.55,44.57],[43,32.55,44.57],.85,1.3);bar(g,m.white,[-19.4,32.75,-12],[-19.4,32.75,32.5],.8,1.1);
     for(const x of[-3.2,3.2,8.7,14.3,20.1,25.5,31.3,37])bar(g,m.white,[x,28.7,44.5],[x,31.95,44.5],.34,.34);

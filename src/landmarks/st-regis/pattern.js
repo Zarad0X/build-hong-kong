@@ -10,7 +10,7 @@ window.ST_REGIS={
     sides:{
       west:{at:[-37.1,-31.2,-25.55,-19.95,-14.35,-8.75,-2.95],rows:"LLLRLL RLRLLR LLLRRL RRLLRR LLRRLR RRLLRL RLRRLR LRLLRL RLLRLL RLRLLL LLLRRR RRLLRR LLRRLR RRLLRL RLRRLR LRLLRL RLLRLL RLRLLR LLLRRL LRLLRR NNRRLR",
         foot:[[1.15,.5],[.6,1.15],[1.15,.55],[.55,1.15],[1.15,.55],[.55,1.1]]},
-      east:{at:[2.95,8.75,14.35,19.95,25.5,31.2,37.1],rows:"RRLRRN LRRLRL RLLRRR LLRRLR LRLLRR RLRRLL LRLLRL RLRRLR RRLRRL RRRLRL LLLRRR RLRRLR LRLLRR RLRRLL LRLLRL RLRRLR RRLRRL LRRLRL RLLRRR LLRRLR LRLLRL",
+      east:{at:[2.95,8.75,14.35,19.95,25.5,31.2,37.1],rows:"RRLRRR LRRLRL RLLRRR LLRRLR LRLLRR RLRRLL LRLLRL RLRRLR RRLRRL RRRLRL LLLRRR RLRRLR LRLLRR RLRRLL LRLLRL RLRRLR RRLRRL LRRLRL RLLRRR LLRRLR LRLLRL",
         foot:[[1.3,.55],[.55,1.15],[1.15,.55],[.55,1.1],[1.3,.6],[.5,.85]]},
       // Behind the low block the lowest storeys of this side are out of sight: only the posts at its two ends are known.
       south:{at:[-12.35,-7.45,-1.95,3.1,8.4],rows:"LRRR LRRR LRLR RRLL LLRR RRLL LLLL LRLR RLLL RRRL LLLR RRLL LLRR RRLL LLLL LRLR RLLL LRRL RLLR RRLL LLBL",
@@ -24,9 +24,13 @@ window.ST_REGIS={
       // East: outlines only, the picture on the official model is smeared there. North: what shows beside the tower.
       east:{at:[-30.7,-25.5,-20.1,-14.7,-9.4,-4.35],rows:"RLRLR LLRLL LLRLR RRLLN"},
       north:{at:[-17.6,-12.75,-7.45],rows:"LN RL LL BR"}}},
-  // Post, lintel and folds. How far the folds stand out is read off photographs taken from below: no drawing is known.
-  tall:{post:1.15,wide:1.5,drop:1.13,out:.54,knee:.3,glass:-.14},
-  broad:{post:1.15,drop:1.24,out:.76,knee:.42,glass:-.16}
+  // Post, lintel and folds. No drawing is known: the folds were solved from the cameras of photographs of March and August
+  // 2021 and January 2022, height and depth together, so that looking up from the street does not pass for height.
+  // rise: where the lintel comes to its peak, as a share of its own height. knee: how far a post stands out at its fold.
+  tall:{post:1.15,wide:1.5,drop:1.13,out:.27,rise:.53,knee:.33,glass:-.14,peak:.675},
+  broad:{post:1.15,drop:1.24,out:.3,rise:.5,knee:.32,glass:-.16,peak:.72},
+  // Height of the fold of a post between floor and window head: not the same on every side, nor for low and high storeys.
+  fold:{foot:.52,lower:.63,rooms:.59,hall:{west:.69,other:.57},low:{south:.52,other:.57}}
 };
 
 // Collects triangles by material. Every point is [x,y,z]; UVs are metres along the surface.
@@ -70,16 +74,16 @@ window.stRegisSheets=T=>{
 // One bay, W wide, between two storey lines b and t. A lintel of four triangles comes to a peak `out` in front of the
 // wall: the upper one looks at the sky, the lower ones at the street. Each post is folded about one knee; below the knee
 // a triangle looks down. face(u,y,d): a point u along the wall, y up, d in front of it.
-window.stRegisBay=(s,mats,face,{W,b,t,left,right,peak,drop,out,knee,glass,transom,panes,rest,ends=[0,0],blind,far})=>{
-  const g=t-drop,P=(u,y,d=0)=>face(u,y,d),A=P(peak*W,g+.14,out),N0=P(0,t),N1=P(W,t),G0=P(left,g),G1=P(W-right,g),{shell,frame,pane,shade}=mats;
+window.stRegisBay=(s,mats,face,{W,b,t,left,right,peak,drop,out,rise,fold,knee,glass,transom,panes,rest,ends=[0,0],blind,far})=>{
+  const g=t-drop,P=(u,y,d=0)=>face(u,y,d),A=P(peak*W,g+rise*drop,out),N0=P(0,t),N1=P(W,t),G0=P(left,g),G1=P(W-right,g),{shell,frame,pane,shade}=mats;
   const tone=k=>1+.035*Math.sin(k*12.9898+W*78.233+b*37.719);
   s.tri(shell,N0,A,N1,[1,1,1],tone(1));s.tri(shell,N0,G0,A,[1,1,1],tone(2));s.tri(shell,N1,A,G1,[1,1,1],tone(3));s.tri(shell,G0,G1,A,[1,1,1],tone(4));
   const post=(w,turn)=>{                                         // turn: seen in a mirror, for the post on the right
     if(!w)return;const Q=turn?(u,y,d)=>P(W-u,y,d):P,tri=(p,q,r,j,k)=>turn?s.tri(shell,p,r,q,[j[0],j[2],j[1]],tone(k)):s.tri(shell,p,q,r,j,tone(k));
-    const middle=w<.7?0:.45*w,foot=rest??b,M=Q(middle,foot+.43*(g-foot),knee),top=Q(0,t),B0=Q(0,foot),B1=Q(w,foot),G=Q(w,g);
+    const middle=w<.7?0:.45*w,foot=rest??b,M=Q(middle,foot+fold*(g-foot),knee),top=Q(0,t),B0=Q(0,foot),B1=Q(w,foot),G=Q(w,g);
     tri(B0,B1,M,[1,1,1],5);tri(B1,G,M,[0,1,1],6);tri(G,top,M,[1,0,1],6);if(middle)tri(top,B0,M,[1,1,1],7);
     if(rest){                                                    // the lower half of a tall post: a triangle that looks up, and two sides
-      const K=Q(middle,b+.45*(rest-b),knee),E=Q(middle,b,knee*.5),C0=Q(0,b),C1=Q(w,b);
+      const K=Q(middle,b+window.ST_REGIS.fold.lower*(rest-b),knee),E=Q(middle,b,knee*.5),C0=Q(0,b),C1=Q(w,b);
       tri(B0,K,B1,[1,1,1],8);tri(B1,K,C1,[1,1,0],9);tri(K,E,C1,[0,1,1],9);if(middle){tri(B0,C0,K,[1,1,1],10);tri(C0,E,K,[1,0,1],10);}
     }
   };
@@ -117,9 +121,10 @@ window.stRegisSide=(s,mats,{wall,side,levels,size,start,along,kind,far,dice})=>{
   levels.slice(0,-1).forEach((b,k)=>{const t=levels[k+1],foot=tower&&k===0,top=tower&&k===levels.length-2,rooms=tower&&k>3&&!top,row=rows[tower?k-1:k];
     for(let n=0;n<bays;n++){const u=at[n]-at[0],W=at[n+1]-at[n],c=foot?"":row[n],has=q=>c===q||c==="B"||c==="b";
       const left=foot?side.foot[n][0]:has("L")?width(n,0):0,right=foot?side.foot[n][1]:has("R")?width(n,1):0;
-      const peak=foot?(left>right?.6:.4):c==="L"||c==="B"?.67:c==="R"||c==="b"?.33:n?.72:.36,mid=foot?[left+(W-left-right)*(.36+.1*dice(kind,n,at[0]))]:wall==="north"&&n===0&&tower?[left+(W-left-right)*.5]:c==="L"?[left+1.22,W-1.17]:c==="R"?[1.17,W-right-1.22]:c==="N"?[1.2,W-1.17]:[left+(W-left-right)*.42];
+      const peak=foot?(left>right?.6:.4):c==="L"||c==="B"?size.peak:c==="R"||c==="b"?1-size.peak:n?.72:.36,mid=foot?[left+(W-left-right)*(.36+.1*dice(kind,n,at[0]))]:wall==="north"&&n===0&&tower?[left+(W-left-right)*.5]:c==="L"?[left+1.22,W-1.17]:c==="R"?[1.17,W-right-1.22]:c==="N"?[1.2,W-1.17]:[left+(W-left-right)*.42];
+      const F=window.ST_REGIS.fold,fold=foot?F.foot:rooms||top?F.rooms:(tower?F.hall:F.low)[wall]??(tower?F.hall:F.low).other;
       const blinds=foot&&wall==="west"?()=>[17.3,18.25]:!tower&&k<2?i=>dice(kind,k,n,i,at[0])<.68?[t-size.drop-(k?.95:.85),t-size.drop-.03]:[]:null;
-      stRegisBay(s,{...mats,pane:mats[foot?"foot":rooms||top?"room":tower?"hall":"low"]},(x,y,d)=>face(u+x,y,d),{W,b,t,left,right,peak,panes:mid,drop:top?2.05:size.drop,out:size.out,knee:size.knee,glass:size.glass,
+      stRegisBay(s,{...mats,pane:mats[foot?"foot":rooms||top?"room":tower?"hall":"low"]},(x,y,d)=>face(u+x,y,d),{W,b,t,left,right,peak,panes:mid,drop:top?2.05:size.drop,out:size.out,rise:size.rise,fold,knee:size.knee,glass:size.glass,
         transom:tower?stRegisSashes({wall,n,c,k,b,t,bays,rooms,top}):[],rest:foot?17.25:undefined,ends:[n===0?-size.glass:0,n===bays-1?-size.glass:0],blind:blinds,far});
     }});
 };

@@ -10,28 +10,29 @@ window.buildStRegis=detail=>{
   const body=group("body"),podium=group("podium"),roof=group("roof"),garden=group("garden");
   const dice=(...k)=>{let h=2166136261;for(const c of k.join("/"))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1274126177);return ((h^h>>>16)>>>0)/4294967296;};
   // Single sheets that have to keep the sun out of the walks and the forecourt.
-  const solid=["stone","ashlar","slate","deck","paving","lawn","render","ceiling","beige","dark","back","inner"];
+  const solid=["stone","ashlar","slate","deck","paving","lawn","render","ceiling","beige","dark","back","inner","taupe","plain","party"];
   const std=(name,color,roughness=.8,metalness=0,more={})=>{const m=new T.MeshStandardMaterial({color,roughness,metalness,...more});m.name="st-regis_"+name;if(solid.includes(name))m.shadowSide=T.DoubleSide;return m;};
 
   // ---- materials: colours read off the photographs named in the note -------------------------
   const clad=window.HK_PROPS.cladding({hk,across:75,roofs:55,seed:"st-regis"});
-  const shell=std("shell","#d2d4d3",.5,.1,{emissive:"#6c6663",emissiveIntensity:0}),frame=std("frame","#2d3236",.5,.3),stone=std("stone","#4b4e50",.75),ashlar=std("ashlar","#625c53",.8),slate=std("slate","#4b4846",.7),back=std("back","#322e2b",.8),walk=std("inner","#57544e",.8),louvre=std("louvre","#2c2f31",.6,.3);
+  const shell=std("shell","#d2d4d3",.5,.1,{emissive:"#8f8a87",emissiveIntensity:0}),frame=std("frame","#2d3236",.5,.3),stone=std("stone","#4b4e50",.75),ashlar=std("ashlar","#625c53",.8),slate=std("slate","#4b4846",.7),back=std("back","#322e2b",.8),walk=std("inner","#57544e",.8),louvre=std("louvre","#2c2f31",.6,.3);
+  const taupe=std("taupe","#7f756b",.85),plain=std("plain","#4b4541",.85),party=std("party","#4f4f4d",.9);
   const render=std("render","#bdb8aa",.85),deck=std("deck","#8c8b86",.9),paving=std("paving","#77766f",.9),metal=std("metal","#9ea3a5",.4,.6),dark=std("dark","#17191a",.8),white=std("white","#dcdad3",.6),lawn=std("lawn","#5d7a35",1),hedge=std("hedge","#4c6b2b",1);
   const ceiling=std("ceiling","#54514c",.8),beige=std("beige","#6f6454",.8),floor=std("floor","#5c5a57",.6),brass=std("brass","#8a6c45",.35,.7),yellow=std("units","#cdb878",.7),pool=std("pool","#1f7f7c",.12,.1);
   const room=std("room","#3f4b55",.2),hall=std("hall","#333c42",.2),foot=std("foot","#1e2725",.2),low=std("low","#3c4b4c",.2),link=std("link","#33474b",.2,0,{emissive:"#ffcf95",emissiveIntensity:0}),shade=std("blind","#66796f",.5),rail=std("rail","#1d2224",.15,.1);
   const lamp=std("lamp","#fff1d6",.5,0,{emissive:"#ffdfae",emissiveIntensity:.9});
-  clad.metal(shell,{sky:"#d9dbda",town:"#9c9a97",up:"#b9bcbd",panel:[9,9],matte:.8,vary:0,tilt:.1,bow:.2});
-  const near=far?null:window.stRegisClose({T,hk,root,std,materials:{shell,stone,ashlar,slate,paving,deck,floor,lawn,render,pool}});
+  clad.metal(shell,{sky:"#e0e0dc",town:"#8a8782",up:"#bfc1bf",panel:[9,9],matte:1,vary:0,tilt:.1,bow:.2});
+  const near=far?null:window.stRegisClose({T,hk,root,std,materials:{shell,stone,ashlar,slate,paving,deck,floor,lawn,render,pool,taupe,plain}});
   const rooms=near&&window.HK_PROPS.rooms({hk,seed:"st-regis"});
   if(rooms){
     // What shows behind the panes by day is dim: the curtains drawn aside, a dark room (August 2021, January 2022).
     const dim={floor:"#26231f",lamp:"#ffd9a6",slats:0,glass:"#b9c7c4"},cloth=["#8f8d84","#85837b","#6b6356","#6f675b"];
     rooms(room,"hotel",{...dim,lit:.06,cell:[5.6,4.1],mirror:.01,wall:"#4d4a43",cloth,hang:[.5,.2,0,.08]});rooms(hall,"office",{...dim,lit:.05,cell:[5.6,5],mirror:.01,wall:"#3b3e3d",cloth,hang:[.2,.2,.15,0]});
-    rooms(foot,"hall",{...dim,lit:.08,cell:[5.6,4.9],mirror:.01,wall:"#211f1b",floor:"#191714",glass:"#8fa49c"});rooms(low,"office",{...dim,lit:.04,cell:[5.2,5.3],mirror:.01,wall:"#37403e",cloth,hang:[.2,.25,.1,0]});
+    rooms(foot,"office",{...dim,lit:.16,cell:[5.6,4.9],mirror:.01,wall:"#3a3b33",floor:"#26231e",glass:"#9db5aa",cloth:["#6f7a6e","#7c8477","#656f64","#737a6c"],hang:[.35,.3,.15,0]});rooms(low,"office",{...dim,lit:.04,cell:[5.2,5.3],mirror:.01,wall:"#37403e",cloth,hang:[.2,.25,.1,0]});
   }
   // Panes show sky above and Central Plaza or Gloucester Road below (photographs of August 2021 and January 2022).
   const glass=(m,o)=>clad.glass(m,{sky:"#a6b8c6",town:"#3c4449",pane:[2.1,3],tilt:.35,bow:.5,...o,mirror:far?.85:o.mirror});
-  glass(room,{mirror:.62});glass(hall,{mirror:.55,pane:[2,5]});glass(foot,{mirror:.34,pane:[2,5],sky:"#93a6b4",town:"#1f2725"});glass(low,{mirror:.5,pane:[1.7,5.35],sky:"#bdd0da",town:"#35494a",roofs:36});
+  glass(room,{mirror:.62});glass(hall,{mirror:.55,pane:[2,5]});glass(foot,{mirror:.42,pane:[2,5],sky:"#9cb0bf",town:"#27332f",roofs:40});glass(low,{mirror:.5,pane:[1.7,5.35],sky:"#bdd0da",town:"#35494a",roofs:36});
   glass(link,{mirror:.5,pane:[1.63,3.5],town:"#3e5450"});glass(rail,{mirror:.3,pane:[1.2,1.1]});
 
   // ---- the folded walls --------------------------------------------------------------------
@@ -69,8 +70,10 @@ window.buildStRegis=detail=>{
   const W=[X0,Z0],SW=[X0,Z2],SE=[X2,Z2],NE=[X2,Z1],IN=[X1,Z1],NN=[X1,Z0];
   for(const [p,q] of [[W,SW],[SW,SE],[NE,IN],[IN,NN],[NN,W]])band(p,q,9.9,10.1,10.85,12.3);
   band(W,[X0,27.9],4.6,4.75,5.65,7.2);band([X0,27.9],SW,5.4,5.4,5.4,7.2);band(SW,[12.8,Z2],5.4,5.4,5.4,7.2);band([12.8,Z2],SE,4.3,4.5,5.6,7.2);
-  band(NE,IN,4.3,4.5,5.6,7.2);band(IN,[X1,-25.5],4.1,4.3,5.3,7.2);band([X1,-25.5],NN,3.6,3.75,5.65,7.2);band(NN,[-10.1,Z0],3.6,3.75,5.65,7.2);band([-10.1,Z0],W,4.6,4.75,5.65,7.2);
-  P.wall(stone,SE,NE,.1,12.3);
+  band(NE,IN,4.3,4.5,5.6,7.2);band(IN,[X1,-25.5],4.1,4.3,5.3,7.2);band([X1,-25.5],NN,3.6,3.75,5.2,7.2);band(NN,[-10.1,Z0],3.6,3.75,5.65,7.2);band([-10.1,Z0],W,4.6,4.75,5.65,7.2);
+  // The end against China Resources Building: the walks run through at both corners and on both floors; where the two
+  // buildings touch there is only plain wall (official east elevation, photograph of September 2019).
+  for(const [a,b,y0,y1,m] of [[Z2,35.6,.1,12.3,stone],[-1,Z1,.1,12.3,stone],[35.6,-1,9.9,12.3,party],[30.2,4.2,7,9.9,party],[35.6,-1,4.3,7,party],[27.4,6.9,.1,4.3,party]])P.wall(m,[X2,a],[X2,b],y0,y1);
   // Floors, ceilings and roof. The two moving stairs come up through the strip east of the wall.
   const two=(f,m,y,holes)=>{f(m,X0,X1,Z0,Z1,y);f(m,X0,X2,Z1,Z2,y);};
   P.up(deck,X0,9.2,Z0,Z1,7);P.up(deck,10.85,X1,Z0,Z1,7);for(const [a,b] of [[Z0,-47.5],[-34.4,-17.4],[-4.3,Z1]])P.up(deck,9.2,10.85,a,b,7);P.up(deck,X0,X2,Z1,Z2,7);
@@ -90,25 +93,28 @@ window.buildStRegis=detail=>{
   // The lobby side of the office tower, under the lawn.
   wallTo([[X2,6.9],[26.5,6.9],[26.5,27.4],[X2,27.4]].reverse().map(p=>p),4.9,beige);
   // The forecourt: a real room, 24 by 26 m, its ceiling well above the street opening (height worked out from the opening in the photographs of September 2019).
-  const H=7,inner=(p,q,y0,y1,m=beige)=>P.wall(m,p,q,y0,y1);
+  const H=7,inner=(p,q,y0,y1,m=taupe)=>P.wall(m,p,q,y0,y1);
   P.up(floor,-11.2,12.8,4.3,30.4,.12);P.down(white,-11.2,12.8,4.3,30.2,H);
-  inner([-11.2,4.3],[-8.3,4.3],.1,H);inner([-8.3,4.3],[-5.3,4.3],3.75,H);inner([-5.3,4.3],[9.3,4.3],.1,H);inner([9.3,4.3],[12.8,4.3],2.75,H);if(far)inner([-8.3,4.2],[-5.3,4.2],.1,3.75,brass);inner([12.8,4.3],[12.8,15.2],.1,H);inner([12.8,15.2],[12.8,19],3.4,H);inner([12.8,19],[12.8,30.2],.1,H,ashlar);
-  inner([12.8,30.2],[.3,30.2],4.3,H,ashlar);inner([.3,30.2],[-11.2,30.2],.1,H,ashlar);inner([-11.2,30.2],[-11.2,7.1],.1,H);inner([-11.2,7.1],[-11.2,4.3],3.4,H);
+  inner([-11.2,4.3],[-10.3,4.3],.1,H);inner([-10.3,4.3],[-8.72,4.3],4.75,H);inner([-8.72,4.3],[-8.3,4.3],.1,H);inner([-8.3,4.3],[-5.3,4.3],3.75,H);inner([-5.3,4.3],[-4.72,4.3],.1,H);inner([-4.72,4.3],[-3.1,4.3],4.75,H);inner([-3.1,4.3],[9.3,4.3],.1,H);if(far)for(const [a,b] of [[-10.3,-8.72],[-4.72,-3.1]])inner([a,4.2],[b,4.2],.1,4.75,brass);inner([9.3,4.3],[12.8,4.3],2.75,H);if(far)inner([-8.3,4.2],[-5.3,4.2],.1,3.75,brass);inner([12.8,4.3],[12.8,15.2],.1,H);inner([12.8,15.2],[12.8,19],3.4,H);inner([12.8,19],[12.8,30.2],.1,H,ashlar);
+  inner([12.8,30.2],[.3,30.2],4.3,H,plain);inner([.3,30.2],[-11.2,30.2],.1,H,ashlar);inner([-11.2,30.2],[-11.2,7.1],.1,H);inner([-11.2,7.1],[-11.2,4.3],3.4,H);
   P.down(dark,.3,12.8,30.2,30.4,4.3);P.wall(ashlar,[12.8,30.2],[12.8,30.4],.1,4.3);P.wall(ashlar,[.3,30.4],[.3,30.2],.1,4.3);
   for(const [x0,x1,z0,z1] of [[-12.95,-11.2,4.3,7.1],[12.8,17.75,15.2,19]]){P.up(floor,x0,x1,z0,z1,.12);P.down(ceiling,x0,x1,z0,z1,3.4);P.wall(ashlar,[x0,z0],[x1,z0],.1,3.4);P.wall(ashlar,[x1,z1],[x0,z1],.1,3.4);}
   P.up(floor,9.15,13.2,Z1,4.3,.12);P.down(ceiling,9.15,13.2,Z1,4.3,3.4);
   // Columns, street and walk.
   for(const [x0,x1,z0,z1,y] of [[-12.6,-11.4,35.5,36.2,5.4],[13.1,14.3,35.5,36.2,4.3],[21.3,21.8,35.5,36.2,4.3],[13.1,14.2,-1.65,-1,4.3],[21.2,21.7,-1.65,-1.1,4.3],[21.1,21.9,10.6,11.7,4.3],[21.1,21.9,22.8,23.9,4.3]]){P.box(stone,x0,x1,.1,y,z0,z1,"tb");if(y<5)P.box(stone,x0,x1,7,9.9,z0,z1,"tb");}
   // The walk on the first floor: smooth grey stone to the north-west, brown slate to the south.
-  for(const [m,...l] of [[walk,[9.15,-48.05],[-12.95,-48.05],[-12.95,2.9]],[back,[-12.95,2.9],[-11.6,2.9],[-11.6,28.4]],[back,[-11.6,28.4],[-4.3,28.4],[-4.3,30.2],[-3.1,30.2],[-3.1,28.4],[13,28.4],[13,30.2],[17.9,30.2],[17.9,4.6],[13.9,4.6],[13.9,3.7],[9.15,3.7],[9.15,-48.05]]])for(let i=0;i+1<l.length;i++)P.wall(m,l[i],l[i+1],7,9.9);
+  for(const [m,...l] of [[walk,[9.15,-48.05],[-12.95,-48.05],[-12.95,2.9]],[back,[-12.95,2.9],[-11.6,2.9],[-11.6,28.4]],[back,[-11.6,28.4],[-4.3,28.4],[-4.3,30.2],[-3.1,30.2],[-3.1,28.4],[13,28.4],[13,30.2],[17.9,30.2],[17.9,4.6],[13.9,4.6]],[ashlar,[13.9,4.6],[13.9,3.7],[9.15,3.7],[9.15,-48.05]]])for(let i=0;i+1<l.length;i++)P.wall(m,l[i],l[i+1],7,9.9);
   // Podium roof.
   for(const [m,x0,x1,z0,z1] of [[paving,X0,X1,Z0,-50.7],[paving,X0,-15.2,-50.7,Z2],[paving,-15.2,13.8,34.6,Z2],[paving,11.4,X1,-50.7,Z1],[lawn,-15.2,11.4,-50.7,-47.9],[lawn,-15.2,-12.3,-47.9,34.6],[lawn,8.3,11.4,-47.9,Z1],[lawn,-12.3,13.8,30.6,34.6],[lawn,13.8,X2-.5,30.6,Z2],[lawn,17.5,24.4,4.3,30.6],[lawn,26,X2-.5,Z1,30.6],[paving,24.4,26,4.3,30.6],[lawn,X1,26,Z1,4.3],[paving,7.4,X1,Z1,4.3],[paving,7.4,8.4,-3,Z1],[deck,-12.3,8.3,-47.9,-37]])P.up(m,x0,x1,z0,z1,12.3);
-  P.wall(stone,[X2,Z1],[X2,Z2],12.3,12.31);
+  // The raised edge of the garden, 1.8 m wide and 2.1 m high, round its north-east corner (official model).
+  P.box(stone,-2,8.15,12.3,14.4,-47.7,-45.9,"b");P.box(stone,6.35,8.15,12.3,14.4,-45.9,-37.1,"bn");
+  // Square wells in the stone edge and the lawn, each with its rim (official roof, photograph of 5 October 2019).
+  for(const [x,z] of [...[-36.7,-31.3,-25.65,-20.1,-14.45,-8.85].flatMap(z=>[[-16.9,z],[-14.95,z],[13.05,z],[11.1,z]]),...[-3.3,4.2,9.55,14.95,20.25,26.3,30.95].map(z=>[-16.9,z]),...[-13.9,-8.4,-3,2.2,8.2,12.7,17.3].map(x=>[x,34.2]),[-14.85,-49.9],[11,-49.9]]){P.box(metal,x-.36,x+.36,12.3,12.34,z-.36,z+.36,"b");P.up(dark,x-.3,x+.3,z-.3,z+.3,12.347);}
   P.into(podium);
 
-  // ---- hedges on the edge of the podium ------------------------------------------------------
-  const hedges=[[-14.4,-13.5,-49.4,-15,.55],[-15,-13.2,-14.4,-3.4,1.6],[-14.3,-13.9,-3.4,31.5,.45],[-14,17.4,31.6,32.2,.45],[-14,11,-49.9,-48.6,.7],[8.9,10.6,-47.5,-2.5,.5]];
-  if(near)near.hedges(garden,hedges);else{for(const [x0,x1,z0,z1,h] of hedges)S.box(hedge,x0,x1,12.3,12.3+h,z0,z1,"b");S.into(garden);}
+  // ---- long grass on the edge of the podium ------------------------------------------------------
+  const hedges=[[-14.1,-12.7,-49.3,-15,.6],[-14.3,-12.7,-14.4,-3.4,1.6],[-14.3,-13.9,-3.4,31.5,.35],[-13.6,17.4,31.1,32.7,.45],[-12.6,8.4,-49.4,-48.1,.7],[8.8,10.3,-47.5,-2.5,.6]];
+  if(near)near.hedges(garden,hedges);else{for(const [x0,x1,z0,z1,h] of hedges)S.box(hedge,x0,x1,12.3,12.3+h*.8,z0,z1,"b");S.into(garden);}
 
   // ---- the glass link ------------------------------------------------------------------------
   {const L=S,x0=17.65,x1=33.7,z0=5.3,z1=11.4,y0=26.7,y1=33.8;
@@ -153,7 +159,7 @@ window.buildStRegis=detail=>{
   {const pole=new T.CylinderGeometry(.06,.1,9.9,10);for(const x of [22.2,25.7,29.2]){const m=new T.Mesh(pole,metal);m.position.set(x,17.25,34.3);m.castShadow=true;podium.add(m);}}
 
   // ---- close by: signs, doors, lamps, stairs, railings, furniture -----------------------------
-  near?.build({S,group,clad,dice,M:{shell,frame,stone,ashlar,slate,louvre,render,deck,paving,metal,dark,white,ceiling,beige,back,inner:walk,floor,brass,lamp,rail,hedge,yellow},podium,garden,roof});
+  near?.build({S,group,clad,dice,M:{shell,frame,stone,ashlar,slate,louvre,render,deck,paving,metal,dark,white,ceiling,beige,taupe,plain,back,inner:walk,floor,brass,lamp,rail,hedge,yellow},podium,garden,roof});
   if(far){S.box(rail,-17.3,-17.2,7.2,8.3,-52.5,36.3,"b");S.box(rail,-12.2,33.6,7.2,8.3,36.15,36.25,"b");S.box(rail,13.5,13.6,7.2,8.3,-16.8,-1.7,"b");
     S.quad(metal,[9.3,.1,-31.8],[10.7,.1,-31.8],[10.7,7,-45],[9.3,7,-45]);S.quad(metal,[10.7,.1,-20],[9.3,.1,-20],[9.3,7,-6.8],[10.7,7,-6.8]);S.into(podium);}
   near?.age();rooms?.finish(root);
@@ -170,6 +176,6 @@ window.buildStRegis=detail=>{
     back:{target:[2,54,-20],theta:2.7,phi:1.5,distance:205,fieldOfView:38},
     night:{target:[3,54,-4],theta:-.45,phi:1.5,distance:205,fieldOfView:36,exposure:1.25,lightScale:[.16,.18,.24]}
   };
-  root.userData.setPreviewView=id=>{const night=id==="night";hk.strength.value=night?.1:1;if(rooms)rooms.night.value=night?1:0;lamp.emissiveIntensity=night?2.2:.9;link.emissiveIntensity=night?.55:0;shell.emissiveIntensity=night?1:0;near?.night?.(night);};
+  root.userData.setPreviewView=id=>{const night=id==="night";hk.strength.value=night?.1:1;if(rooms)rooms.night.value=night?1:0;lamp.emissiveIntensity=night?2.2:.9;link.emissiveIntensity=night?.55:0;shell.emissiveIntensity=night?1.5:0;near?.night?.(night);};
   hk.finish();return root;
 };

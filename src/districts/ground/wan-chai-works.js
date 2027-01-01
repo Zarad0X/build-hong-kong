@@ -80,7 +80,7 @@
   const stone=pts=>along(pts,(F,L)=>{const n=Math.max(1,Math.round(L/2.6)),o={colour:"c0baab",kind:"stone",skip:"u",dirt:.55};F.box(0,L,0,.22,-.55,.12,{...o,colour:"9d978a"});for(let k=0;k<n;k++)F.box(k*L/n-.17,k*L/n+.17,.2,1.12,-.42,-.08,o);for(const y of [.5,.78])F.box(0,L,y-.045,y+.045,-.3,-.2,{...o,skip:"lr"});F.box(0,L,1.02,1.14,-.38,-.12,{...o,skip:"lr"});});
   stone(north);
   // Armour of pale boulders under the western wing and along the inner side of the quay in the east.
-  const armour=(pts,inner,every)=>along(pts,(F,L,p,q)=>{const n=[-(q[1]-p[1])/L,(q[0]-p[0])/L],side=inner*1;for(let u=.5;u<L;u+=every)for(let k=.3;k<6.2;k+=every*(.85+.3*rand())){const t=u+(rand()-.5)*.9,r=.55+.55*rand(),e=mid(p,q,Math.max(0,Math.min(1,t/L)));rock([e[0]+n[0]*side*k,e[1]+n[1]*side*k],r,.35+k*.12+.45*rand(),pick(["b6a98f","a89b83","c2b69d","968b77","b0a28a"]));}});
+  const armour=(pts,inner,every)=>along(pts,(F,L,p,q)=>{const n=[-(q[1]-p[1])/L,(q[0]-p[0])/L],side=inner*1;for(let u=.5;u<L;u+=every)for(let k=.3;k<6.2;k+=.8*every*(.85+.3*rand())){const t=u+(rand()-.5)*.9,r=.42+.45*rand(),e=mid(p,q,Math.max(0,Math.min(1,t/L)));rock([e[0]+n[0]*side*k,e[1]+n[1]*side*k],r,.3+k*.09+.3*rand(),pick(["8d8475","a19379","7a7268","ab9a7f","938b80"]));}});
   armour(south,inward(south,[-60,-350]),1.5);
   armour([[158,-393.4],[151,-360],[145.4,-331],[140,-331.4],[140.6,-318],[142,-296]],inward([[158,-393.4],[145.4,-331]],[120,-350]),1.6);
   function inward(pts,to){const [p,q]=[pts[0],pts.at(-1)],L=far(p,q),n=[-(q[1]-p[1])/L,(q[0]-p[0])/L];return (to[0]-p[0])*n[0]+(to[1]-p[1])*n[1]>0?1:-1;}

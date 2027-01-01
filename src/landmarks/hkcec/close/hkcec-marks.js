@@ -23,15 +23,15 @@
 
   // ---- the monument. Where it stands: its square head on the satellite picture, within 2 m of rays from three photographs. A round shaft of thin rings of
   // dark stone, a plain foot, a few pale rings, and a wide head of green bronze with leaves.
-  const X=41.7,Z=131.4,dark=mat("#2b2a2b",.55,.05),foot=mat("#242324",.35,.05),light=mat("#8c8a84",.6,.05),green=mat("#7ea394",.6,.25);
+  const X=41.7,Z=131.4,dark=mat("#2b2a2b",.55,.05),foot=mat("#242324",.35,.05),light=mat("#5f5d5a",.6,.05),green=mat("#587f73",.6,.25);
   const lathe=(pts,k,n=40)=>{const o=new T.Mesh(new T.LatheGeometry(pts.map(q=>new T.Vector2(...q)),n),k);o.position.set(X,0,Z);o.castShadow=o.receiveShadow=true;g.add(o);return o;};
   lathe([[0,0],[1.12,0],[1.12,.35],[1.0,.42],[.98,2.5],[0,2.5]],foot);
   {const q=[];for(let i=0;i<150;i++){const y=2.5+i*.1227,r=.95-.11*i/150;q.push([r,y],[r,y+.085],[r-.035,y+.09],[r-.035,y+.12]);}lathe(q,dark,32);}
   for(const y of[14.5,15.3,15.62,15.94])lathe([[.84,y],[.895,y],[.895,y+.07],[.84,y+.07]],light);
-  {const nu=96,nv=18,p=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const v=j/nv,a=i/nu*2*pi,e=.35+.65*Math.min(1,v*1.3),sq=1/(Math.abs(Math.cos(a))**4+Math.abs(Math.sin(a))**4)**.25,r=(v<.7?.84+.5*(v/.7)**1.7:1.34+(v-.7)*.1)*(1+(sq-1)*e*.8)*(1+.035*Math.abs(Math.sin(a*8))*Math.sin(Math.min(1,v/.85)*pi)),c=a+.45;p.push(X+Math.sin(c)*r,20.9+v*1.9,Z+Math.cos(c)*r);}
+  {const nu=128,nv=26,p=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const v=j/nv,a=i/nu*2*pi,w=Math.min(1,v/.34),e=w*w*(3-2*w),sq=1/(Math.abs(Math.cos(a))**9+Math.abs(Math.sin(a))**9)**(1/9),r=(.84+.42*e)*(1+(sq-1)*e)*(1+.05*Math.abs(Math.sin(a*10+v*2))*Math.sin(Math.min(1,v/.9)*pi)),c=a-.32;p.push(X+Math.sin(c)*r,20.9+v*1.9,Z+Math.cos(c)*r);}
     for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i;ix.push(a,a+1,a+nu+2,a,a+nu+2,a+nu+1);}const o=new T.BufferGeometry();o.setAttribute("position",new T.Float32BufferAttribute(p,3));o.setIndex(ix);o.computeVertexNormals();const t=new T.Mesh(o,green);t.castShadow=true;g.add(t);}
-  box(g,green,X,22.76,Z,2.3,.1,2.3,.45);box(g,dark,X,22.95,Z,.8,.28,.5,.4);
-  // The name runs down the side that faces the square (east-north-east). Set in a Kai face; the real one is handwriting.
-  {const a=Math.atan2(-.974,.225),L=window.HK_PROPS.lettering({hk,seed:"hkcec-stele"},K.detail),o=new T.Group();o.position.set(X+Math.sin(a)*.95,8.3,Z+Math.cos(a)*.95);o.rotation.y=a;g.add(o);
+  box(g,green,X,22.76,Z,2.62,.14,2.62,-.32);box(g,dark,X,22.95,Z,.8,.28,.5,-.32);
+  // The name runs down the side that faces the square (north-east). Set in a Kai face; the real one is handwriting.
+  {const a=Math.atan2(-.81,.59),L=window.HK_PROPS.lettering({hk,seed:"hkcec-stele"},K.detail),o=new T.Group();o.position.set(X+Math.sin(a)*.95,8.3,Z+Math.cos(a)*.95);o.rotation.y=a;g.add(o);
     L({text:"香港回歸祖國紀念碑",font:"'Kaiti TC','STKaiti','BiauKai','KaiTi',serif",weight:700,vertical:true,spacing:.1,at:[0,0,0],height:6.6,width:.62,depth:.03,off:.0,colour:"#d9b04a",turn:0});L.finish(o);}
 };

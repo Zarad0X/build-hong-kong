@@ -5,8 +5,8 @@
 // (3.9 mPD). Outlines, roof heights and the feet of the stone bands: official 3D model and the Lands Department
 // building record. Colours, panes, what is glass and what is louvre: photographs of 2014 to 2026.
 //
-// convention-plaza.js (frame, materials, views), towers.js, podium.js, roof.js (the garden), link.js (the atrium
-// link as far as the model of the new wing).
+// convention-plaza.js (frame, materials, views), towers.js, podium.js, roof.js (the garden), link.js (the whole atrium
+// link up to the wall of the new wing).
 window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{};
 window.buildConventionPlaza=detail=>{
   const P=window.makeLandmarkParts("convention-plaza",detail),{T,hk,root,far,pi,mat,box,beam,tube,body}=P,S=window.CONVENTION_PLAZA;
@@ -29,7 +29,7 @@ window.buildConventionPlaza=detail=>{
     white:mat("#dcdcd6",.6,.1),render:mat("#bfc0bb",.85,0),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
     concrete:mat("#9b968d",.92,0),paving:mat("#a69d92",.95,0),road:mat("#5d5b58",.97,0),court:mat("#3f3d3b",.95,0),
     rim:mat("#b7a678",.9,0),roof:mat("#a49b7c",.95,0),roofGreen:mat("#8b9474",.95,0),plant:mat("#a8a79f",.8,.05),
-    terrace:mat("#b3a595",.95,0),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat("#51603c",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),
+    terrace:mat("#b3a595",.95,0),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat("#51603c",1,0),lawn:mat("#4c6626",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),
     lagoon:mat("#4fa6ae",.25,.05),play:mat("#58a8a4",.4,0),blue:mat("#3a72b4",.25,.05),sky:pane("#8b9aa6","#39424a",{pane:[2,2],joint:90,line:"#8a8f90",roofs:0,mirror:.7}),black:mat("#1b1c1e",.7,.1)
   };
   const K={...P,S,m,ground,garden,link,far};

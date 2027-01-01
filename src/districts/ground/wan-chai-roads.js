@@ -7,7 +7,7 @@
   const CROSS=[[[-448.3,-188],[-439,-188],[-448.3,-180],[-439,-180]],[[-439.5,-170.3],[-429.2,-170.3],[-439.5,-161.8],[-429.2,-161.8]],[[-440.3,-154.6],[-430,-154.6],[-440.3,-146],[-430,-146]],[[-459.5,-140],[-460.5,-136],[-446.5,-137],[-447.5,-133]],
     [[115.9,-172.7],[115.9,-168.4],[122.7,-172.7],[122.7,-168.4]],[[127.4,-169.4],[127.4,-165],[141,-169.4],[141,-165]],[[100,-162.6],[106.4,-162.6],[100,-153.6],[106.4,-153.6]],[[99.4,-145.6],[105,-145.6],[99.4,-137.6],[105,-137.6]],[[119,-130],[119,-125.6],[134.4,-129.6],[134.4,-125.4]],[[138.6,-123.4],[138.6,-119],[147.4,-122.6],[147.4,-118.4]],
     [[369,-145.6],[374,-145.6],[369,-135],[374,-135]],[[375,-133.6],[380,-133.6],[375,-125],[380,-125]],[[119.6,12.4],[124,12.4],[119.6,28],[124,28]]];
-  const BOXES=[[[113.6,-162.6],[145.6,-163.4],[146.6,-129.4],[113,-137]],[[172.4,-127.8],[189.4,-124.6],[188.6,-121],[171.8,-124]],[[262,-126.6],[273,-126.6],[273,-122],[262,-122]],[[382.6,-147],[404,-151],[409,-131.4],[386,-126]],[[125.4,13.8],[143.6,12],[143.8,25.5],[126.2,27.4]],[[150.6,11.6],[156,11.2],[156.4,18.4],[151,18.8]],[[361.9,-3.8],[371.4,-4.5],[366.9,2],[363.7,2.2]],
+  const BOXES=[[[113.6,-162.6],[145.6,-163.4],[146.6,-129.4],[113,-137]],[[172.4,-127.8],[189.4,-124.6],[188.6,-121],[171.8,-124]],[[262,-126.6],[273,-126.6],[273,-122],[262,-122]],[[382.6,-147],[404,-151],[409,-131.4],[386,-126]],[[125.4,13.8],[143.6,12],[143.8,25.5],[126.2,27.4]],[[150.6,11.6],[156,11.2],[156.4,18.4],[151,18.8]],[[350,-2.3],[371.2,-4.3],[364.7,3.9],[350.5,3.6]],
     [[-234,-3],[-222,3.5],[-215,13],[-212.4,21],[-220.6,23],[-225,14],[-235,5]],[[94,-335],[104,-343],[116,-343.8],[117,-338],[110,-336],[103,-332],[101,-326],[92,-326]]];
   CROSS.forEach(c=>cross(c));BOXES.forEach((b,i)=>box(b,i===1||i===2||i===5?1.9:2.7));
   const within=(r,[x,z])=>{let s=false;r.forEach(([a,b],i)=>{const [c,d]=r[(i+1)%r.length];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)s=!s;});return s;},still=p=>BOXES.some(b=>within(b,p))||CROSS.some(([a,b,c,d])=>within([a,b,d,c],p)||far(mid(a,d,.5),p)<5);
@@ -17,17 +17,17 @@
     // The stop line before it, across the lanes that run towards it.
     const o=[-v[0]*s*2.4,-v[1]*s*2.4],e=s>0?[a,c]:[b,d];line(...e.map(p=>[p[0]+o[0],p[1]+o[1]]),WHITE,.3);}
   // Double yellow lines at the kerbs north of Harbour Road and along it, where no other road joins.
-  const taken=(p,own)=>ROADS.some(r=>r!==own&&(r.box??=[Math.min(...r.pts.map(q=>q[0]))-9,Math.min(...r.pts.map(q=>q[1]))-9,Math.max(...r.pts.map(q=>q[0]))+9,Math.max(...r.pts.map(q=>q[1]))+9])&&p[0]>r.box[0]&&p[0]<r.box[2]&&p[1]>r.box[1]&&p[1]<r.box[3]&&near(r.pts,p).d<r.half+1.1),BAYS=[[284,-150,318,-132],[300,0,360,14],[368,-20,400,-8],[30,8,52,34],[116,-54,126,-38]];
+  const taken=(p,own)=>ROADS.some(r=>r!==own&&(r.box??=[Math.min(...r.pts.map(q=>q[0]))-9,Math.min(...r.pts.map(q=>q[1]))-9,Math.max(...r.pts.map(q=>q[0]))+9,Math.max(...r.pts.map(q=>q[1]))+9])&&p[0]>r.box[0]&&p[0]<r.box[2]&&p[1]>r.box[1]&&p[1]<r.box[3]&&near(r.pts,p).d<r.half+1.1),lawns=window.HK_GROUND_DATA["wan-chai"].areas.filter(a=>a[0]==="grass").map(a=>a[1]),lawn=([x,z])=>lawns.some(l=>{let c=false;for(let i=0,j=l.length-2;i<l.length;j=i,i+=2)if((l[i+1]>z*10)!==(l[j+1]>z*10)&&x*10<(l[j]-l[i])*(z*10-l[i+1])/(l[j+1]-l[i+1])+l[i])c=!c;return c;}),BAYS=[[284,-150,318,-132],[300,0,360,14],[368,-20,400,-8],[30,8,52,34],[116,-54,126,-38]];
   for(const r of ROADS){if(r.half<2.4)continue;for(const k of [1,-1]){let run=[];const put=()=>{if(run.length>1)for(const off of [0,.2])along(run.map(q=>[q.p[0]-q.n[0]*off,q.p[1]-q.n[1]*off]),(F,L,p,q)=>line(p,q,AMBER,.09));run=[];};
     split(r.pts,7).forEach((p,i,l)=>{const a=l[Math.max(0,i-1)],b=l[Math.min(l.length-1,i+1)],L=far(a,b)||1,n=[-(b[1]-a[1])/L*k,(b[0]-a[0])/L*k],e=[p[0]+n[0]*(r.half-.32),p[1]+n[1]*(r.half-.32)],out=[p[0]+n[0]*(r.half+.9),p[1]+n[1]*(r.half+.9)];
-      if(e[0]<-330||e[0]>438||e[1]>40||e[1]<-400||taken(out,r)||still(e)||BAYS.some(([x,y,X,Y])=>e[0]>x&&e[0]<X&&e[1]>y&&e[1]<Y))put();else run.push({p:e,n});});put();}}
+      if(e[0]<-330||e[0]>438||e[1]>40||e[1]<-400||taken(out,r)||lawn(e)||still(e)||BAYS.some(([x,y,X,Y])=>e[0]>x&&e[0]<X&&e[1]>y&&e[1]<Y))put();else run.push({p:e,n});});put();}}
   // Arrows and words on the lanes (2022-05-06; 2025-04-15).
   for(const [p,to,s] of [[[155,-149.6],[1,.2],0],[[200,-138.8],[1,.13],0],[[326,-136.4],[1,-.06],0],[[326,-139.6],[1,-.06],0],[[196,-124.4],[-1,-.15],0],[[348,-132.6],[-1,.03],0],[[131.4,-186],[0,1],-1],[[135,-186],[0,1],0],[[138.4,-186],[0,1],1],[[-384,-164.8],[-1,0],-1],[[-384,-149],[1,0],0],[[-384,-145.6],[1,0],0],[[-327,-163],[-1,-.02],0],[[108,16.8],[1,-.02],0],[[108,21],[1,-.02],1],[[172,11.8],[-1,.08],0]])arrow(p,to,s);
   for(const p of [[292,-137.4],[310,-139.2]])words(p,[1,-.1],["站","士","巴"],2.6,1.9);
   for(const x of [212,228,244])words([x,159.4-.13*(x-213)],[-1,.13],["STOP","BUS","站","士","巴"],2.5,2.9);   // 2024-04-04
   for(const x of [-62,-38,-14])words([x,153-.097*(x+38)],[1,-.097],["STOP","BUS","站","士","巴"],2.5,2.9);   // 2022-12-13
-  for(const p of [[319,4.2],[339.6,2.4]])words(p,[-1,.087],["STOP","BUS","站","士","巴"],2.5,3.2);
-  words([386,-14],[1,-.087],["STOP","BUS","站","士","巴"],2.5,3.2);for(const p of [[388.4,-.5],[388,-4.3]])words(p,[-1,.087],["SLOW","慢駛"],2.7,2.8);
+  for(const p of [[340.4,3.6],[326.4,5],[312.4,6.5]])words(p,[-1,.09],["STOP","BUS","站","士","巴"],2.3,2.8);
+  words([391.5,-14.3],[1,-.087],["STOP","BUS","站","士","巴"],2.5,3.2);for(const p of [[389.2,-.9],[388.8,-4]])words(p,[-1,.087],["SLOW","慢駛"],2.7,2.8);
   // The double white line down the middle of Harbour Road (2022-05-06).
   for(const k of [-.16,.16]){const pts=[];for(let x=182;x<402;x+=6){const {o,t}=road([x,10-.087*(x-297)]),n=[-t[1],t[0]];pts.push([o[0]+n[0]*k,o[1]+n[1]*k]);}along(pts,(F,L,p,q)=>{if(L<9)line(p,q,WHITE,.12);});}
   // ==== 路燈。 ====
@@ -37,6 +37,15 @@
   // ==== 巴士站、候車亭。 ====
   for(const [x,z,c] of [[298.3,-143.8],[311.3,-144.9,"2f6fb0"],[312.7,7.2],[43.2,28.7],[48.4,12.6],[121.2,-45.3,"2f6fb0"],[-28.8,149.3],[-12.6,147.7,"2f6fb0"],[37.6,187.1],[-57.2,198.8],[127.3,-351.1,"2f6fb0"],[-227.3,190.8]]){const k=kerb([x,z],.7);stop(k.at,k.to,c);}
   {const k=kerb([327,7],2.2);shelter(k.at,k.to,9,{roof:"3a3d3e",posts:"54585a"});}                      // dark, with a bench of reddish timber (2022-05-06)
+  // The bus station before Harbour Centre: eleven islands of concrete, each with a long grey-green roof, a stop post and a route board at its north head, rails along the back; an ochre walk crosses the heads.
+  // Ends of the roofs by the picture of 2022-05-04, lines by OpenStreetMap; posts and boards by 2022-10-13 and 2022-11-26. Inferred: height of the roofs, spacing of their posts.
+  for(const [x0,z0,x1,z1,a,b] of [[219.1,-105.9,221.3,-78.5,-105,-82.5],[225.2,-105.2,227.2,-79.1,-104,-83],[231.2,-104.3,233.2,-79.6,-103.8,-83.5],[237.3,-103.8,239.2,-80,-103.2,-84],[247.2,-102.9,248.9,-80.9,-102.5,-85],[253.3,-102.9,255,-81.3,-102.3,-85.5],[259.3,-102.7,261.1,-81.9,-102,-86],[265.4,-102.3,267,-82.4,-101.8,-86.4],[271.3,-102.5,272.8,-82.8,-101.8,-86.8],[281.1,-102.3,282.5,-83.8,-101.4,-87.7],[287.1,-101.5,288.2,-88.3,-100.3,-92.7],[293.3,-99.5,294.7,-83,-99.2,-90.5]]){
+    const on=z=>[x0+(x1-x0)*(z-z0)/(z1-z0),z],F=K.wall(on(a),on(b)),L=F.L,n=Math.max(2,Math.round(L/4.6)),G={colour:"80908b",kind:"metal",dirt:.4},P={colour:"8d9392",kind:"metal",dirt:.3};
+    const I=K.wall(on(z0+.6),on(z1-.8));I.box(0,I.L,0,.17,-1.25,1.25,{colour:"a8a49a",kind:"stone",dirt:.5});for(const w of [-1.25,1.17])I.box(0,I.L,.17,.19,w,w+.08,{colour:"c9a23e",kind:"paint",skip:"b",small:true});
+    F.box(0,L,2.72,2.84,-1.25,1.25,{...G,skip:""});F.box(0,L,2.84,2.95,-.22,.22,{colour:"6d7c77",kind:"metal",skip:"b"});for(let k=0;k<=n;k++){const u=.5+(L-1)*k/n;F.box(u-.06,u+.06,.17,2.72,-.06,.06,{...P,skip:"bu"});F.box(u-.05,u+.05,2.58,2.72,-1.15,1.15,{...P,skip:"u"});if(k<n){F.box(u+1.3,u+2.9,1.05,2.1,-.03,.03,{colour:k%2?"d8d6cc":"c6cbc8",kind:"paint",skip:"",small:true});F.box(u+.2,u+(L-1)/n-.2,1,1.05,-.12,-.07,{...P,skip:"",small:true});}}
+    F.box(.6,1.9,2.2,2.66,-.05,.05,{colour:"2f5f9a",kind:"paint",skip:"",small:true});stop(on(z0+1.1),[0,-1],"c4483a");}
+  for(let i=1,w=[[213,-109.4],[219,-108.8],[240,-106.8],[262,-104.7],[281,-102.9],[300,-101.1]];i<w.length;i++){const F=K.wall(w[i],w[i-1]);K.area([F.P(0,0,1),F.P(F.L,0,1),F.P(F.L,0,-1),F.P(0,0,-1)].map(q=>[q[0],q[2]]),"b39a68",{y:.03});}
+  {const k=kerb([391,-15],3.4);shelter(k.at,k.to,22,{roof:"34373a",posts:"3d4144",glass:true,deep:1.7});}   // a long dark one under the trees (2023-07-21)
   {const k=kerb([332,-14],2.1);shelter(k.at,k.to,26,{roof:"b7bcbd",curved:true,glass:true,deep:1.9});}   // a long one with a curved silver roof (2022-05-06)
   {const k=kerb([303,-146],2.4);shelter(k.at,k.to,12,{roof:"8a9095"});}{for(const [x,z,l] of [[-58,151.5,9],[-34,149.5,14],[-9,147,12]]){const k=kerb([x,z],3);shelter(k.at,k.to,l,{roof:"8f8c80",posts:"6f6d66",h:2.7,deep:2.1});const F=facing(k.at,k.to);for(let u=-l/2+.8;u<l/2-1.6;u+=2.1)F.box(u,u+1.7,.5,2.2,-.06,.02,{colour:"2f4a4a",kind:"glass",skip:""});}}
   // ==== 鐵欄。 ====

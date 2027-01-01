@@ -5,7 +5,8 @@
 // on OpenStreetMap. Everything lies flat and is painted in order, later over earlier, by a shader that
 // works in metres: asphalt with wheel tracks and patches, slabs, brick, grass, water. Road decks above
 // the street are separate solid parts. Nothing here can be clicked.
-window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),deck=6.2}={}){
+// With `clip`, a smaller box, only that much of the ground is seen, without the decks (piece.js).
+window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/7),deck=6.2}={}){
   const T=window.THREE,D=window.HK_GROUND_DATA[id],root=new T.Group();
   const KIND={water:0,paving:1,brick:2,mixed:2.3,grass:3,earth:4,asphalt:5,kerb:6,road:7,island:8,zebra:9,tram:10,bay:11,setts:12};
   const sheet=()=>({pos:[],road:[],kind:[],index:[]});
@@ -150,6 +151,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
   for(const list of D.rails??[]){const r={points:metres(list),lanes:1,oneway:1,layer:0,rank:0};r.trace=trace(r);if(r.trace.length>1)ribbon(flat,r,1.22,"tram");}
   for(const [kind,list] of D.areas)if(kind==="island")area(metres(list),kind);
   for(const [cx,cz,signals] of D.crossings){
+    if(clip&&(cx/10<clip[0]-20||cx/10>clip[2]+20||cz/10<clip[1]-20||cz/10>clip[3]+20))continue;
     // A crossing lies square to the road nearest to its recorded point.
     let best=null;for(const r of streets)if(r.rank)for(const o of r.trace){const d=Math.hypot(o.x-cx/10,o.z-cz/10);if(!best||d<best.d)best={d,o,r};}
     if(!best||best.d>4)continue;const {o,r}=best;if(r.slabs)continue;const w=r.half,l=signals?1.5:2,tx=o.nz,tz=-o.nx,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>vertex(flat,o.x+o.nx*w*u+tx*l*v,0,o.z+o.nz*w*u+tz*l*v,"zebra",u*w,v*l,w,signals,l));
@@ -160,7 +162,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
 
   // ---- One material: colour, roughness and marks by kind, all in metres. ----
   const near=boxes.filter((n,i)=>i!==turn&&n.box[0]<x1&&n.box[2]>x0&&n.box[1]<z1&&n.box[3]>z0).slice(0,4);
-  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...box)},hkFade:{value:fade},hkIn:{value:1},hkRoad:{value:new T.Vector3(...all[turn]?.asphalt??[1,1,1])},
+  const eye=new T.Vector3(),uniforms={hkEye:{value:eye},hkBox:{value:new T.Vector4(...clip??box)},hkFade:{value:fade},hkIn:{value:1},hkRoad:{value:new T.Vector3(...all[turn]?.asphalt??[1,1,1])},hkBrick:{value:new T.Vector3(...all[turn]?.brick??[1,1,1])},
     hkNext:{value:Array.from({length:4},(_,i)=>near[i]?new T.Vector4(...near[i].box):new T.Vector4(1e6,1e6,1e6,1e6))},hkNextFade:{value:Array.from({length:4},(_,i)=>near[i]?.fade??1)}};
   // Decks do not fade towards a neighbour that carries them on.
   const far=solid=>`${solid?"uniform vec4 hkNext[4];uniform float hkNextFade[4];":""}
@@ -175,7 +177,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
     m.onBeforeCompile=s=>{
       Object.assign(s.uniforms,uniforms);
       s.vertexShader="attribute vec4 road;attribute vec2 kind;varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;\n"+s.vertexShader.replace("#include <project_vertex>","vRoad=road;vKind=kind;vAt=position;vWorld=(modelMatrix*vec4(position,1.)).xyz;\n#include <project_vertex>");
-      s.fragmentShader=`varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;uniform vec3 hkEye;uniform vec4 hkBox;uniform float hkFade,hkIn;uniform vec3 hkRoad;
+      s.fragmentShader=`varying vec4 vRoad;varying vec2 vKind;varying vec3 vAt;varying vec3 vWorld;uniform vec3 hkEye;uniform vec4 hkBox;uniform float hkFade,hkIn;uniform vec3 hkRoad,hkBrick;
         float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
         float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
         float n3(vec2 p){return .5*n1(p)+.3*n1(p*2.7+9.)+.2*n1(p*6.1+31.);}
@@ -198,7 +200,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
             if(k>2.1)c=mix(c*vec3(.95,1.12,1.1),mix(vec3(.13,.115,.098),vec3(.215,.192,.165),t),mix(.5,step(.5,h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1))+7.)),near));   // red and grey bricks laid mixed
             // Trodden pale, with gum, oil and relaid pieces of another firing.
             float again=h1(floor(p/vec2(2.6,1.7))+11.);c*=again>.86?vec3(1.18,.98,.92):again<.10?vec3(.80,.86,.9):vec3(1.);c=mix(c,vec3(.17,.145,.125),.38*smoothstep(.5,.85,n3(p*.8+20.)));c*=1.-.35*smoothstep(.64,.78,n3(p*1.9+7.));
-            c*=1.-.35*slab(p,vec2(.2,.1),.004);return c*(.78+.4*broad);}
+            c*=1.-.35*slab(p,vec2(.2,.1),.004);return c*hkBrick*(.78+.4*broad);}
           if(k<3.5||k>7.5&&k<8.5){ // grass
             float t=n3(p*1.7),b=mix(.5,h1(floor(p*vec2(38.,24.))),near);vec3 c=mix(vec3(.035,.066,.018),vec3(.092,.125,.036),t*.6+.4*broad);
             return c*(.72+.55*b)*mix(vec3(1.),vec3(1.25,1.02,.7),smoothstep(.62,.8,mid)*.7);}
@@ -208,8 +210,8 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
           // asphalt
           float x=vRoad.x,s=vRoad.y,half_=vRoad.z,lanes=abs(vRoad.w),open=vKind.y;
           float patch_=h1(floor(p/vec2(23.,17.))+3.);
-          vec3 c=mix(vec3(.034,.034,.034),vec3(.066,.064,.061),mid*.55+broad*.45);
-          c*=(.80+.44*fine)*1.12*hkRoad;c*=1.+.10*(patch_-.5);
+          vec3 c=mix(vec3(.0425,.0420,.0410),vec3(.0575,.0560,.0540),mid*.55+broad*.45);
+          c*=(.80+.44*fine)*1.12*hkRoad;c*=1.+.05*(patch_-.5);
           float crack=abs(n1(p*.55+n1(p*1.9)*.7)-.5);c*=1.-.16*near*(1.-smoothstep(.002,.007,crack))*smoothstep(.45,.6,n1(p*.13+7.));
           if(k>11.5){ // small setts of three greys, laid in rows without a pattern
             vec2 q=vec2(vRoad.y,vRoad.x)/vec2(.30,.10);q.x+=.37*mod(floor(q.y),3.);float t=h1(floor(q)+3.);vec3 one=t<.34?vec3(.178,.175,.168):t<.7?vec3(.128,.125,.119):vec3(.088,.085,.081);
@@ -229,8 +231,11 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
           // Tyres polish two tracks in every lane, oil darkens the middle, dust gathers at the kerb.
           c*=1.+.13*exp(-pow((m-.82)/.3,2.))*(.5+mid)-.16*exp(-pow(m/.28,2.))*n1(vec2(u*3.,s*.13));
           c=mix(c,vec3(.115,.103,.088),.42*smoothstep(.75,.0,half_-abs(x))*(.4+.8*n1(vec2(s*.4,x))));
-          // Trenches filled with newer, darker asphalt, along the lane.
-          float cell=floor(s/19.),dig=h1(vec2(cell,floor(u)+half_));if(dig>.8&&open>3.){vec2 q=vec2(m,abs(fract(s/19.)-.5)*19.);float e=step(q.x,.9)*step(q.y,3.+6.*fract(dig*17.));c*=1.-.24*e;}
+          // Strips dug up and filled again, along the lane: each of its own length, width and place, most a little darker, some worn paler.
+          // How far asphalt varies is measured in photographs of 2022 to 2024: spread .04 to .07 of its light over pieces of a third of a metre and more.
+          float row=floor(u)+half_,at=s/34.+h1(vec2(row,5.)),dig=h1(vec2(floor(at),row));if(dig>.66&&open>3.){
+            float r1=fract(dig*57.),r2=fract(dig*131.),r3=fract(dig*311.);vec2 size=vec2(mix(.28,lane*.44,r1*r1),mix(1.1,11.,r2*r2)),q=vec2(abs((fract(u)-.5)*lane-(r3-.5)*(lane-2.*size.x)),abs(fract(at)-.5-(r1-.5)*.25)*34.);
+            c*=1.+step(q.x,size.x)*step(q.y,size.y)*mix(-.15,.06,r3);}
           float white=0.,edge=abs(fract(u+.5)-.5)*lane,inside=step(.6,u)*step(u,lanes-.6),show=smoothstep(7.,9.,open);
           float centre=vRoad.w<0.?bar(x,.06)*step(1.5,lanes):0.;
           white=max(bar(edge,.05)*inside*step(fract(s/6.),.34),centre*step(fract(s/6.),.67))*show*step(1.,abs(vRoad.w)-.5);
@@ -270,7 +275,7 @@ window.buildStreetGround=function(id,{box,fade=Math.min(70,(box[3]-box[1])/7),de
   // ---- Decks: a slab, parapets and columns under the recorded line; how the columns stand is estimated. ----
   const up=lines.filter(r=>r.layer&&r.trace.length>1),raisedParts=new T.Group();root.add(raisedParts);
   const stands=root.userData.columns=[];   // where the columns of the decks stand: x, z, radius
-  if(up.length){
+  if(up.length&&!clip){
     for(const r of up)ribbon(raised,r,o=>widthAt(r,o),"road",.02);
     const joined=(r,x,y,z)=>up.some(q=>q!==r&&q.trace.some((o,i)=>{if(!i)return false;const a=q.trace[i-1],vx=o.x-a.x,vz=o.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*vx+(z-a.z)*vz)/(vx*vx+vz*vz||1)));return Math.abs(a.y+(o.y-a.y)*t-y)<1.6&&Math.hypot(x-a.x-vx*t,z-a.z-vz*t)<widthAt(q,o)-.15;}));
     const pos=[],index=[],quad=(a,b,c,d)=>{const i=pos.length/3;pos.push(...a,...b,...c,...d);index.push(i,i+1,i+2,i,i+2,i+3);};

@@ -285,6 +285,8 @@ window.buildStreetFronts=function(id,eye,shown){
   const spans=(window.HK_WALKWAYS?.[id]?.bridges??[]).flatMap(b=>b.line.slice(1).map((q,i)=>[b.line[i],q,b.half+.6]));
   const covered=(x,z,h)=>spans.some(([a,b,r])=>{const vx=b[0]-a[0],vz=b[2]-a[2],t=Math.min(1,Math.max(0,((x-a[0])*vx+(z-a[2])*vz)/(vx*vx+vz*vz||1)));return a[1]+(b[1]-a[1])*t<h+1&&Math.hypot(x-a[0]-vx*t,z-a[2]-vz*t)<r;});
   open.mast=([x,z],[tx,tz],h)=>{for(let k=0;k<40;k++)for(const s of k?[k*.5,-k*.5]:[0])if(!covered(x+tx*s,z+tz*s,h))return [x+tx*s,z+tz*s];throw new Error(`${id}: no place free of footbridges for a mast near ${x}, ${z}`);};
+  // What an area of several streets places by its own coordinates says so here, and is checked the same way.
+  open.stood=(kind,s,d)=>{stands.push([kind,s,d]);};
   open.rail=(side,points,...o)=>S.rail(points.map(([s,k])=>spot("rail",side,s,k)),...o);
   make({front,street:open,odd,even,mid,letter,rand,pipe});
   // Signs of the ordinary buildings, as photographs have them (tools/blocks.mjs); a wall drawn above has its own.

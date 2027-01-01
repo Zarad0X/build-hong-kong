@@ -7,6 +7,7 @@
 //              short of its wall, a stair without its landing
 //   bare foot  walls that end in the air because no ground was modelled beside them
 //   slits      a gap of up to a metre between two walls, through which one sees right through the building
+//   apart      a landmark that the viewer sets beside this one ("beside") does not reach it
 //   no floor   a place under a roof, open to the eye from the street, with nothing to stand on
 //
 //   npm run site -- <id> ...    what was found at these landmarks, with places in model metres
@@ -25,7 +26,7 @@ import {fileURLToPath} from "node:url";
 import {loadRegistry,root} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
-export const siteRule={cell:.3,maxCells:3e7,hole:1.5,floating:1,clear:.9,barefoot:.2,eye:1.6,slit:1,flank:.8,floor:25};
+export const siteRule={cell:.3,maxCells:3e7,hole:1.5,floating:1,clear:.9,barefoot:.2,eye:1.6,slit:1,flank:.8,floor:25,beside:5};
 
 // Leaves are cards in the air by design.
 const leafy=m=>m.alphaTest>0||/leaf|leaves|foliage|葉/i.test(m.name??"");
@@ -33,10 +34,27 @@ const leafy=m=>m.alphaTest>0||/leaf|leaves|foliage|葉/i.test(m.name??"");
 // Surfaces only the viewer shows: the atlas has its own water and roads there.
 const extension=o=>{for(let p=o;p;p=p.parent)if(p.name==="studio_only_road_extension")return true;return false;};
 // One that fades out may be nearly invisible where it lies, so it is no proof of ground, unless it says within which box of
-// its own metres it is whole (districts/ground/piece.js). Water is drawn by a shader.
-const solid=o=>Boolean(o.userData.solid)||[].concat(o.material).every(m=>m&&(!m.transparent||m.isShaderMaterial));
+// its own metres it is whole. A landmark set beside this one (`solid` false) is never ground; both come from
+// districts/ground/piece.js. Water is drawn by a shader.
+const solid=o=>o.userData.solid!==undefined?Boolean(o.userData.solid):[].concat(o.material).every(m=>m&&(!m.transparent||m.isShaderMaterial));
 const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
 const watery=o=>{for(let p=o;p;p=p.parent)if(/(^|[_-])(water|sea|harbour)($|[_-])/i.test(p.name))return true;return false;};
+
+// How far a landmark set beside this one stays from it, in metres: from the corners of each to the boxes of the other's
+// parts, each in the metres of the one that has the boxes, where walls run along the axes. Ground and water do not join buildings.
+function gapTo(ctx,model,holder){
+  const T=ctx.THREE,v=new T.Vector3(),turn=new T.Matrix4();
+  const each=(root,use)=>{const low=ctx.HK_LANDMARKS.find(p=>p.id===root.name)?.scenery??[],lies=o=>{for(let q=o;q!==root;q=q.parent)if(low.includes(q.name))return true;return false;};root.traverseVisible(o=>{
+    if(!o.isMesh||root===model&&extension(o)||[].concat(o.material).every(leafy)||lies(o))return;
+    for(let k=0;k<(o.isInstancedMesh?o.count:1);k++){const m=o.matrixWorld.clone();if(o.isInstancedMesh){o.getMatrixAt(k,turn);m.multiply(turn);}use(o,m);}});};
+  const far=(points,boxes)=>{
+    const into=boxes.matrixWorld.clone().invert(),list=[],all=new T.Box3();let best=Infinity;
+    each(boxes,(o,m)=>{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const b=o.geometry.boundingBox.clone().applyMatrix4(m.premultiply(into));if(!b.isEmpty()){list.push(b);all.union(b);}});
+    each(points,(o,m)=>{const p=o.geometry.attributes.position;m.premultiply(into);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);if(best===0||all.distanceToPoint(v)>=best)continue;for(const b of list)best=Math.min(best,b.distanceToPoint(v));}});
+    return best;
+  };
+  const other=holder.children[0];return Math.min(far(other,model),far(model,other));
+}
 
 export function siteReport(ctx,model){
   const T=ctx.THREE;
@@ -58,7 +76,7 @@ export function siteReport(ctx,model){
     }
   });
   const backdrop=[];
-  model.traverse(o=>{if(o.isMesh&&o.geometry?.attributes?.position?.count&&(extension(o)&&solid(o)||!shown(o)&&watery(o)))backdrop.push(o);});
+  model.traverse(o=>{if(o.isMesh&&o.geometry?.attributes?.position?.count&&(extension(o)&&solid(o)||o.userData.solid!==false&&!shown(o)&&watery(o)))backdrop.push(o);});
   const size=box.getSize(new T.Vector3());
   let c=siteRule.cell;
   while((size.x/c+12)*(size.y/c+4)*(size.z/c+12)>siteRule.maxCells)c*=1.15;
@@ -191,7 +209,8 @@ export function siteReport(ctx,model){
     }
     if(clear>=4)floorless.push({area:used*c*c,at:place(sx/used,sz/used),from});
   }
-  return {cell:c,holes,floating,slits,floorless,barefoot:{share:sides?bare/sides:0,metres:Math.round(sides*c)}};
+  const apart=model.children.filter(o=>o.userData.beside).map(o=>({id:o.userData.beside,gap:gapTo(ctx,model,o)}));
+  return {cell:c,apart,holes,floating,slits,floorless,barefoot:{share:sides?bare/sides:0,metres:Math.round(sides*c)}};
 }
 
 // Slits one sees through from the street. `section` is the walls cut at eye height, as [x,z,x,z]; `roofed` says whether
@@ -248,6 +267,7 @@ export function siteProblems(id,r,baseline={}){
   if(r.floating.length>(old.floating??0))problems.push(`${id}: ${r.floating.length} part(s) touch nothing${before(old.floating)}: `+
     r.floating.slice(0,6).map(f=>`${f.name}, ${f.extent.toFixed(1)} m, at x ${f.at[0]}, y ${f.at[1]}, z ${f.at[2]}`).join("; ")+". Give them their support, or bring them to the wall or ground they stand on.");
   if(r.barefoot.share>Math.max(siteRule.barefoot,(old.barefoot??0)+.03))problems.push(`${id}: ${Math.round(r.barefoot.share*100)}% of the walls (${r.barefoot.metres} m) end in the air, with no ground beside them. Model the pavement, garden or forecourt around the building.`);
+  for(const {id:other,gap} of r.apart??[])if(gap>siteRule.beside)problems.push(`${id}: "beside" names ${other}, but the two stay ${gap.toFixed(1)} m apart. It is for buildings that are joined (within ${siteRule.beside} m).`);
   return problems;
 }
 

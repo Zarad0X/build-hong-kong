@@ -4,7 +4,8 @@
 //   map    what the distant map model needs; fetched when the landmark is about to be built
 //   close  what only the close exterior and the viewer need; fetched on the first approach
 //   viewer  the close scripts and, for a landmark with "streets" in landmark.json, the ground of that street area,
-//          which only the viewer lays round it: on the map the area is there itself
+//          and for one with "beside" the map scripts of the landmarks it is joined to; only the viewer shows them
+//          round it: on the map they are there themselves
 //   props  shared street props a landmark lists in landmark.json ("props": ["tree"]): each kind's
 //          map scripts come with the landmark's map tier, its close scripts with the close tier
 // The page starts with the shared code only, so the first view does not wait for
@@ -59,12 +60,16 @@
     if(!streets) return [];
     return [...window.HK_STREET_PIECE,...window.HK_STREETS.find(area=>area.id===streets).scripts.filter(url=>url.split("/").pop().split(".")[0]===streets)];
   }
-  // What came of it, by landmark. Asked for by the viewer only, so a tool on the map page does not get the ground by chance.
-  const grounds=new Map();
-  function layGround(id){
-    const list=groundUrls(id);
-    // The building is shown all the same when its street cannot be fetched.
-    return list.length?Promise.all(list.map(script)).then(()=>{grounds.set(id,true);},error=>{grounds.set(id,false);console.warn("街面未能載入",error);}):undefined;
+  // What came of it, by landmark: the ground, and which neighbours. Asked for by the viewer only, so a tool on the map page
+  // does not get them by chance.
+  const settings=new Map(),neighbours=id=>places.get(id)?.beside??[];
+  async function surround(id){
+    const ground=groundUrls(id);
+    if(!ground.length&&!neighbours(id).length) return;
+    // The building is shown all the same when its street or a neighbour cannot be fetched.
+    const got=list=>Promise.all(list.map(script)).then(()=>true,error=>{console.warn("四周未能載入",error);return false;});
+    const [street,...sides]=await Promise.all([ground.length>0&&got(ground),...neighbours(id).map(other=>got([window.HK_STREET_PIECE.at(-1),...urls(other,"map")]))]);
+    settings.set(id,{street,beside:neighbours(id).filter((_,i)=>sides[i])});
   }
 
   // Temple boards and shop signs are written with a Kai typeface that many computers and phones do
@@ -92,9 +97,9 @@
     // Resolves once the scripts for `tier` ("map", "close" or "viewer") have run.
     load(id,tier="viewer"){
       const own=tier==="map"?"map":"close";
-      return Promise.all([...urls(id,own).map(script),own==="close"?kaiReady(members(id)):undefined,tier==="viewer"?layGround(id):undefined]).then(()=>undefined);
+      return Promise.all([...urls(id,own).map(script),own==="close"?kaiReady(members(id)):undefined,tier==="viewer"?surround(id):undefined]).then(()=>undefined);
     },
-    ready(id,tier="close"){return urls(id,tier==="map"?"map":"close").every(url=>done.has(url))&&(tier!=="viewer"||!groundUrls(id).length||grounds.has(id));},
+    ready(id,tier="close"){return urls(id,tier==="map"?"map":"close").every(url=>done.has(url))&&(tier!=="viewer"||settings.has(id)||!groundUrls(id).length&&!neighbours(id).length);},
     // Shared props without a landmark, for tools such as npm run props: loadProps(["tree"],"close").
     loadProps(kinds,tier="close"){return Promise.all(propUrls(kinds,tier).map(script)).then(()=>undefined);},
     // Files of the page itself that are only wanted on approach, such as a street surface.
@@ -114,7 +119,15 @@
     const result=build(detail);
     result.name=id;
     if(place.occlusion&&tier!=="map")window.HK_OCCLUSION.apply(result,{street:detail==="mapExterior"});
-    if(detail===undefined&&grounds.get(id)) result.add(window.layStreetPiece(place,result));
+    const around=detail===undefined&&settings.get(id);
+    if(around){
+      const sides=[];
+      for(const other of around.beside){
+        try{const side=window.setBeside(place,result,places.get(other),window.buildHongKongLandmark(other,"map"));result.add(side);sides.push(side);}
+        catch(error){console.warn(`${other} 未能放在旁邊`,error);}
+      }
+      if(around.street) result.add(window.layStreetPiece(place,result,sides));
+    }
     return result;
   };
 })();

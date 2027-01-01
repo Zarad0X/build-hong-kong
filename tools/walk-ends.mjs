@@ -23,8 +23,8 @@ export function faces(){
     return out.sort((a,b)=>a.at-b.at);};
   return {add,hits};
 }
-// `bands` are the heights that matter; the rest of a model is left out.
-function pour(T,object,into,name,near,low,high){
+// The faces of a model between two heights, in the plan boxes of `near`.
+export function pour(T,object,into,name,near,low,high){
   const m=new T.Matrix4(),one=new T.Matrix4(),p=[0,1,2].map(()=>new T.Vector3());object.updateMatrixWorld(true);
   object.traverse(o=>{if(!o.isMesh||/veil|leaf|leaves|water|sea/i.test(o.name))return;const at=o.geometry.attributes.position,ix=o.geometry.index,n=ix?ix.count:at.count;
     for(let k=0;k<(o.isInstancedMesh?o.count:1);k++){m.copy(o.matrixWorld);if(o.isInstancedMesh){o.getMatrixAt(k,one);m.multiply(one);}

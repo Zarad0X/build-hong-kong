@@ -2,13 +2,13 @@
 // with the drive to the Grand Hyatt, the undercut north-east corner with the entrance of the Renaissance.
 window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{};
 window.CONVENTION_PLAZA.podium=K=>{
-  const{m,wall,flat,prism,quad,edges,B,post,far}=K,G=m.podium,S=m.stone,L=m.louvre,X=m.across;
+  const{m,wall,flat,prism,quad,edges,B,post,far}=K,G=m.podium,S=m.stone,L=m.louvre,X=m.across,Y=m.acrossDark;
   // Feet and tops of the stone bands, and what fills the rows between them.
   const fill=(bands,between,y0,y1)=>{const r=[];let y=y0;for(const[p,q]of bands){if(q<=y0||p>=y1)continue;if(p>y){const k=between(y,p);r.push(...(Array.isArray(k[0])?k:[[y,p,k]]));}r.push([Math.max(p,y0),Math.min(q,y1),S]);y=Math.min(q,y1);}if(y<y1)r.push([y,y1,G]);return r.filter(([p,q])=>q>p).map(([p,q,k])=>[Math.max(p,y0),Math.min(q,y1),k]);};
   const E=[[4.2,6.1],[8.1,10.3],[11.8,13.9],[15.6,17.7],[20,22.2],[24,26],[29.7,31.8],[36,38.2],[42.1,44.1],[46.4,48.5],[49.9,52]],W=[[4.2,6.1],[8.1,9.8],[12,14.1],[15.3,17.4],[19.1,20.9],[25.1,27.1],[29.8,32],[35.8,37.6],[40.6,42.6],[46.6,48.2],[51.3,52]];
   const within=(y,...rows)=>rows.some(([p,q])=>y>p&&y<q),split=(p,q,at,low,high)=>[[p,at,low],[at,q,high]];
-  const east=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?X:within(p,[38,39])?split(p,q,40.7,G,X):within(p,[25.5,26.5])?split(p,q,28.5,G,X):p<1?S:G,y0,y1);
-  const corner=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?X:within(p,[38,39])?split(p,q,40.9,G,X):within(p,[31,32])?split(p,q,33.5,G,X):within(p,[25.5,26.5])?split(p,q,27.3,G,X):p<1?m.dark:G,y0,y1);
+  const east=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?Y:within(p,[38,39])?split(p,q,40.7,G,Y):within(p,[25.5,26.5])?split(p,q,28.5,G,Y):p<1?S:G,y0,y1);
+  const corner=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?Y:within(p,[38,39])?split(p,q,40.9,G,Y):within(p,[31,32])?split(p,q,33.5,G,Y):within(p,[25.5,26.5])?split(p,q,27.3,G,Y):p<1?m.dark:G,y0,y1);
   // se21 (June 2021): fine level blades; the top row runs along the whole wall, in one bay every row is blades, and right
   // of it the three rows under the top have them in their upper part only.
   const south=(y0=0,y1=52)=>fill(E,p=>p>48?X:p<1?S:G,y0,y1);
@@ -25,12 +25,14 @@ window.CONVENTION_PLAZA.podium=K=>{
   // South-east corner: the stone stops at 7.6 m over round columns; behind them a glazed strip, a stone band and dark doors (July 2021).
   wall([90.7,46.9],[107.8,29.9],[[7.6,8.1,S],...corner(8.1)]);wall([86.6,43.6],[89.4,43.6],[[0,4.2,m.dark],[4.2,5.9,S],[5.9,7.6,G]]);wall([89.4,43.6],[101.5,31.5],[[0,4.2,m.dark],[4.2,5.9,S],[5.9,7.6,G]]);wall([101.5,31.5],[101.5,29.9],[[0,7.6,S]]);wall([86.6,46.9],[86.6,43.6],[[0,7.6,S]]);flat(m.soffit,[[86.6,46.9],[90.7,46.9],[107.8,29.9],[101.5,29.9],[101.5,31.5],[89.4,43.6],[86.6,43.6]],7.6,{down:true});wall([101.5,29.9],[107.8,29.9],[[4.2,7.6,S]]);
   for(const t of[.14,.5,.86])post(m.column,90.7+17.1*t-.95,0,7.6,46.9-17*t-.95,1);post(m.column,88.2,0,7.6,45.5,1);
-  wall([107.8,29.9],[107.8,-2.1],east(4.2),{cuts:[[5.3,11.2,7.5,10.4]]});door(7.5,10.4,103.2,103.5,18.7,24.6);B(m.concrete,103.4,107.74,7.3,7.5,18.6,24.7);B(S,103.4,107.78,7.5,10.4,18.58,18.7);B(S,103.4,107.78,7.5,10.4,24.6,24.72);
+  wall([107.8,29.9],[107.8,.1],east(4.2),{cuts:[[5.3,11.2,7.5,10.4]]});door(7.5,10.4,103.2,103.5,18.7,24.6);B(m.concrete,103.4,107.74,7.3,7.5,18.6,24.7);B(S,103.4,107.78,7.5,10.4,18.58,18.7);B(S,103.4,107.78,7.5,10.4,24.6,24.72);
   // The joint under the slot between the two east towers. North of it the lobby bar of the Renaissance has one tall glass
   // storey, and the stone beam under it runs on round the corner (July 2021).
   const tall=[[4.2,6.3,S],[6.3,12,m.bar],[12,13.9,S],[13.9,15.6,m.strip]],turn=[107.9,-29.2],far_=[89.5,-48.15];
-  wall([107.8,-2.1],[106.2,-2.1],[[4.2,52,m.slot]]);wall([106.2,-2.1],[106.2,-3.6],[[4.2,52,m.slot]]);wall([106.2,-3.6],[107.8,-3.6],[[4.2,52,m.slot]]);
-  wall([107.8,-3.6],turn,[...tall,...east(15.6)]);wall(turn,[107.9,-30],east(15.7));
+  // The joint is a shallow recess: every band runs through it, only the pane that looks south is dark (se26, September 2026).
+  const shade=rows=>rows.map(([p,q,k,v])=>[p,q,k===G||k===Y?m.slot:k,v]);
+  wall([107.8,.1],[106.7,-.7],east(4.2));wall([106.7,-.7],[106.7,-4.8],[...tall,...east(15.6)]);wall([106.7,-4.8],[107.8,-5.6],shade([...tall,...east(15.6)]));B(S,106.75,107.78,46.42,51.98,-4.8,-.7);
+  wall([107.8,-5.6],turn,[...tall,...east(15.6)]);wall(turn,[107.9,-30],east(15.7));
   // Street level: columns, doors and walls set back.
   flat(m.dusk,[[101.5,29.9],[107.8,29.9],[107.8,-5.6],turn,far_,[90,-48.1],[90,-26],[101.5,-10]],4.2,{down:true});
   for(const z of[25.7,18.3,11,3.7,-3.6,-11,-26])post(m.column,106.7,0,4.2,z,.92);for(const[x,z]of[[102.6,-32.4],[97.4,-37.7],[92.4,-42.8]])post(m.column,x,0,4.2,z,.85);
@@ -67,7 +69,10 @@ window.CONVENTION_PLAZA.podium=K=>{
   wall([21.8,-37],[1.7,-37],[[0,5.4,m.gap]]);wall([21.8,-48.3],[21.8,-37],[[0,5.4,m.concrete]]);wall([1.7,-37],[1.7,-48.3],[[0,5.4,m.concrete]]);flat(m.gap,[[1.7,-48.3],[21.8,-48.3],[21.8,-37],[1.7,-37]],5.4,{down:true});for(const x of[6.7,11.7,16.7])B(m.concrete,x-.3,x+.3,0,5.4,-48.2,-47.4);
 
   // ---- West wall: overhangs the drive ----
-  wall([-102.7,-30.4],[-102.8,-3.8],west(19.1));wall([-102.8,-3.8],[-101.3,-3.8],[[19.1,52,m.slot]]);wall([-101.3,-3.8],[-101.3,-2.7],[[19.1,52,m.slot]]);wall([-101.3,-2.7],[-102.8,-2.7],[[19.1,52,m.slot]]);wall([-102.8,-2.7],[-102.8,23.5],west(19.1));
+  // Under the west slot the podium steps back 1.1 m over three panes; glass and stone run through (gh14, gh15, sw23). A stone
+  // box fills the recess in front of the top row.
+  const plain=west(19.1).map(([p,q,k])=>[p,q,k===L?S:k]);
+  wall([-102.7,-30.4],[-102.8,-5.9],west(19.1));wall([-102.8,-5.9],[-101.7,-5.3],plain);wall([-101.7,-5.3],[-101.7,-1.2],plain);wall([-101.7,-1.2],[-102.8,-.6],plain);wall([-102.8,-.6],[-102.8,23.5],west(19.1));B(S,-102.78,-101.75,46.62,51.98,-5.3,-1.2);
   flat(m.soffit,[[-102.8,23.5],[-102.8,-44],[-98.2,-48.5],[-66,-48.5],[-66,-44],[-88,-44],[-88,23.5]],19.12,{down:true});
   wall([-93.5,-41],[-93.5,23.5],[[12.4,19.1,m.lounge]]);wall([-66.16,-46.2],[-88.5,-46.2],[[12.4,19.1,m.lounge]]);wall([-88.5,-46.2],[-93.5,-41],[[12.4,19.1,m.lounge]]);
   const ledge=[[-66.1,-47.4],[-89,-47.4],[-94.7,-41.6],[-94.7,23.5],[-86,23.5],[-86,-43],[-66.1,-43]];prism(S,ledge,10.6,12.4,{under:true});

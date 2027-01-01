@@ -40,8 +40,12 @@ garden(K){
       const a=Math.max(s[n],t[n]??1e9)+.3,b=Math.min(s[n+1],t[n+1]??-1e9)-.3;if(b-a<3)continue;if(bay%2)flat(m.roofGreen,[[a,z+.3],[b,z+.3],[b,z+5],[a,z+5]],floor+.04);
       for(let x=a+1;x<b-1.5;x+=2.6+r()*3){if(r()<.35)continue;const h=.9+r()*.9,d=1+r()*.7;B(m.plant,x,x+1.5,floor+.25,floor+.25+h,z+1.2,z+1.2+d);B(m.gap,x+.15,x+1.35,floor+.25+h,floor+.3+h,z+1.3,z+1.1+d);}}}
   }
-  // The one hoist a photograph shows (ap15): a grey box with a short jib at the south corner of the flats.
+  // The hoist on the highest roof (ap15): a grey box with a short jib at the south corner of the flats.
   {const[x,y,z]=[-37.5,164.7,44.6];box(K.body,m.plant,x,y+.9,z,2.2,1.8,1.7);beam(K.body,m.steel,[x+.5,y+1.5,z+.6],[x+2.2,y+3,z+2.1],.14);beam(K.body,m.steel,[x+1.7,y+2.55,z+1.65],[x+3.1,y+2.7,z+2.3],.1);beam(K.body,m.steel,[x+2.2,y+3,z+2.1],[x+2.9,y+3.6,z+2.3],.1);}
+  // Two arms with a cross bar behind the parapet of the Grand Hyatt (gh15 and ap15, 17 July 2015: where the two lines of
+  // sight meet), one short arm on the lower roof of the flats (ap15; how far behind the edge is an estimate).
+  const arm=(x,y0,y1,z)=>{beam(K.body,m.steel,[x,y0,z-.5],[x,y1,z],.16);beam(K.body,m.steel,[x,y1+.06,z-.25],[x,y1-.06,z+.75],.2);};
+  arm(-100.2,127.4,135.3,-11.5);arm(-98.9,127.4,134.7,-12.2);arm(-100.2,147.3,148.9,-.4);
   const dish=(x,y,z,R,a)=>{const o=new T.Mesh(new T.SphereGeometry(R,20,6,0,2*pi,0,.75),new T.MeshStandardMaterial({color:"#dfe0dc",roughness:.6,side:T.DoubleSide}));const d=new T.Vector3(Math.sin(a)*.8,.6,Math.cos(a)*.8).normalize();o.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),d);o.position.set(x+d.x*R*.9,y+R*.5+d.y*R*.9,z+d.z*R*.9);K.body.add(o);tube(K.body,m.steel,x,y,z,.09,1.4,.09,8);};
   dish(90,183,16,1.5,2.6);dish(86,183,24,1.2,2.9);dish(80.5,183,31,1.1,-2.6);dish(-50,166,33,1.1,2.8);dish(-88,133.2,-9,.9,-2.5);
   const louvred=(x0,x1,z0,z1,y0,y1)=>{for(const[a,b]of[[[x0,z1+.06],[x1,z1+.06]],[[x1+.06,z1],[x1+.06,z0]],[[x1,z0-.06],[x0,z0-.06]],[[x0-.06,z0],[x0-.06,z1]]]){const l=Math.hypot(a[0]-b[0],a[1]-b[1]),u=[(b[0]-a[0])/l,(b[1]-a[1])/l];K.wall([a[0]+u[0]*.6,a[1]+u[1]*.6],[b[0]-u[0]*.6,b[1]-u[1]*.6],[[y0+.6,y1-.5,m.across]],{flush:true});}};

@@ -42,6 +42,8 @@ window.buildConventionPlaza=detail=>{
     stone:stone("#a8a29c",[1500,700],{bond:0}),frame:stone("#a59f99",[1500,1000]),column:stone("#d3d0cb",[1250,1500],{grout:"#8f8b86"}),band:stone("#9d9791",[1500,1000]),...far?{}:{frameIn:stone("#a59f99",[1500,1000]),bandIn:stone("#a09a94",[1500,1000]),stoneIn:stone("#a8a29c",[1500,700],{bond:0})},belt:stone("#9c9690",[1500,700],{bond:0}),steel:mat("#5d605f",.6,0),soffit:clad.tile(mat("#8f8a84",.9,0,{emissive:"#5d5750",emissiveIntensity:.25}),{color:"#8f8a84",grout:"#6f6a65",size:[1500,1500],joint:12,bond:0,vary:.05,gloss:.05,uv:true}),inlay:mat("#2a2a2c",.8,0),
     louvre:clad.metal(mat("#85827f",.6,.1),{sky:"#a5a29f",town:"#7b7876",ribs:{pitch:280,width:110,depth:130,behind:.3},matte:.8}),
     across:clad.metal(mat("#c3c2c2",.6,.1),{sky:"#a5a4a4",town:"#858485",ribs:{pitch:300,width:150,depth:200,run:"across",behind:.02},matte:.8}),
+    // The same blades in the shade, south-east corner and east wall: far darker than the stone (hr21a, se26).
+    acrossDark:clad.metal(mat("#7b7b7c",.6,.1),{sky:"#6a6a6b",town:"#4d4d4f",ribs:{pitch:300,width:150,depth:200,run:"across",behind:.02},matte:.85}),
     // Rows at the foot of the south-west corner: nearly black behind the blades (ap14, sw23).
     night:clad.metal(mat("#3f4143",.6,.1),{sky:"#54575a",town:"#323436",ribs:{pitch:220,width:80,depth:150,run:"across",behind:.03},matte:.85}),
     slot:pane("#3f4b57","#171c21",{up:"#2c353e",pane:[1.1,3.03],joint:60,line:"#14181b",roofs:60,mirror:far?.7:.6}),
@@ -61,7 +63,7 @@ window.buildConventionPlaza=detail=>{
     terrace:stone("#b0a394",[600,600],{bond:0,vary:.1}),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat(far?"#51603c":"#4a4636",1,0),lawn:mat("#4c6626",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),
     lagoon:stone("#4b9fa8",[600,600],{grout:"#78bcc2",joint:22,bond:0,gloss:.4,vary:.08,relief:0,plain:true}),play:stone("#58a8a4",[400,400],{grout:"#86c2bd",joint:18,bond:0,gloss:.35,relief:0,plain:true}),blue:stone("#3a72b4",[400,400],{grout:"#6c9bcd",joint:18,bond:0,gloss:.4,relief:0,plain:true}),sky:pane("#8b9aa6","#39424a",{pane:[2,2],joint:90,line:"#8a8f90",roofs:0,mirror:.7}),black:mat("#1b1c1e",.7,.1)
   };
-  deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.night,.3);deep.set(m.slot,.12);for(const k of[m.louvre,m.night])wide.set(k,1.5);wide.set(m.across,1.15);
+  deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.acrossDark,.16);deep.set(m.night,.3);deep.set(m.slot,.12);for(const k of[m.louvre,m.night])wide.set(k,1.5);wide.set(m.across,1.15);wide.set(m.acrossDark,1.3);
   const plants=window.HK_PROPS.grove({group:garden,seed:"convention-plaza"},detail);
   const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,porch,high,far};
   const bags=new Map(),bag=(k,g=body)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
@@ -99,7 +101,7 @@ window.buildConventionPlaza=detail=>{
       if(d>below&&!(i===0&&y0<.1))K.quad(L,At(0,y0,below),At(w,y0,below),At(w,y0,d),At(0,y0,d),[[0,0],[w,0],[w,d],[0,d]],g);if(d<below)K.quad(L,At(0,y0,below),At(w,y0,below),At(w,y0,d),At(0,y0,d),[[0,0],[w,0],[w,d],[0,d]],g);
       if(d&&(i===R.length-1||R[i+1][0]-y1>.01))K.quad(L,At(0,y1,d),At(w,y1,d),At(w,y1,0),At(0,y1,0),[[0,0],[w,0],[w,d],[0,d]],g);
       if(!d)return;const J=k===m.porch||k===m.high?m.slim:L;K.quad(J,At(0,y0,0),At(0,y0,d),At(0,y1,d),At(0,y1,0),[[0,0],[d,0],[d,y1-y0],[0,y1-y0]],g);K.quad(J,At(w,y0,d),At(w,y0,0),At(w,y1,0),At(w,y1,d),[[0,0],[d,0],[d,y1-y0],[0,y1-y0]],g);
-      const s=wide.get(k.n??k);if(k===m.across){for(let u=s;u<w-.2;u+=s)box(g??body,m.blade,...At(u,(y0+y1)/2,d-.03),.06,y1-y0,.06,Math.atan2(a[1]-b[1],b[0]-a[0]));return;}
+      const s=wide.get(k.n??k);if(k===m.across||k===m.acrossDark){for(let u=s;u<w-.2;u+=s)box(g??body,m.blade,...At(u,(y0+y1)/2,d-.03),.06,y1-y0,.06,Math.atan2(a[1]-b[1],b[0]-a[0]));return;}
       if(s&&w>1)bars=bars?[bars[0],y1,bars[2],Math.min(d,bars[3])]:[y0,y1,s,d];});
     if(bars){const[p,q,s,d]=bars,r=Math.atan2(a[1]-b[1],b[0]-a[0]);for(let u=s;u<w-.2;u+=s){const open=cuts.filter(c=>u>c[0]&&u<c[1]);if(open.length)continue;const c=At(u,(p+q)/2,d-.02),thin=R.some(e=>e[2]===m.porch||e[2]===m.high);box(g??body,thin?m.slim:m.steel,...c,thin?.025:.04,q-p,.04,r);}}
   };

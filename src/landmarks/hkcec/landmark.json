@@ -7,38 +7,117 @@
   "year": 1997,
   "builder": "buildHKCECWaterfrontWing",
   "order": 30,
-  "coordinates": [114.1730014,22.2833682],
+  "coordinates": [
+    114.1730014,
+    22.2833682
+  ],
   "heading": 172,
-  "height": 49,
-  "breadth": 274,
+  "height": 67.2,
+  "breadth": 258,
   "color": "#a7c7d4",
   "thumbnailVersion": 3,
-  "shape": "起伏的三層鋁屋面伸向維港，下方是弧形玻璃大堂和金紫荊廣場，南面接中庭擴建。",
+  "shape": "三層像翅膀的金屬屋頂由後向前疊起，最前一層拱起 67 米伸向維港；下面是弧形大玻璃牆、長長的白色露台和藍玻璃，東面是金紫荊廣場。",
   "credit": "Skidmore, Owings & Merrill · Wong & Ouyang",
   "sources": [
-    ["SOM 設計與照片","https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/"],
-    ["原新翼平面","https://www.usmodernist.org/WORLD/WA-1998-71.pdf#page=94"],
-    ["中庭擴建","https://www.wongouyang.com/projects/hong-kong-convention-and-exhibition-centre/"],
-    ["海濱實景","https://www.eoc.org.hk/s/thewayweare/en/Photo.asp?ID=20"],
-    ["地圖輪廓","https://www.openstreetmap.org/way/26490011"]
+    [
+      "SOM 設計與照片",
+      "https://www.som.com/projects/hong-kong-convention-and-exhibition-centre/"
+    ],
+    [
+      "原新翼平面",
+      "https://www.usmodernist.org/WORLD/WA-1998-71.pdf#page=94"
+    ],
+    [
+      "海上正面（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg"
+    ],
+    [
+      "海上西北（2026-12）",
+      "https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg"
+    ],
+    [
+      "海上東北（2019-11）",
+      "https://commons.wikimedia.org/wiki/File:HKCEC_North_Side.jpg"
+    ],
+    [
+      "海上西面（2019-11）",
+      "https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg"
+    ],
+    [
+      "東面（2016-06）",
+      "https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg"
+    ],
+    [
+      "金紫荊廣場（2021-02）",
+      "https://commons.wikimedia.org/wiki/File:Golden_Bauhinia_Square_20210211_image.jpg"
+    ],
+    [
+      "金紫荊雕塑（2026-02）",
+      "https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg"
+    ],
+    [
+      "西面入口（2020-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg"
+    ],
+    [
+      "俯瞰（2016-08）",
+      "https://commons.wikimedia.org/wiki/File:HKEC_HongKong_Aug2016.jpg"
+    ]
   ],
   "azimuth": 0.52,
   "focusZoom": 15.95,
   "pinBearing": 17,
   "views": [
-    ["harbour","維港立面"],
-    ["roof","飛翼屋頂"],
-    ["eaves","翼尖與簷口"],
-    ["skylights","天窗與屋脊"],
-    ["promenade","金紫荊廣場"],
-    ["flower","金紫荊雕塑"],
-    ["foyer","弧形玻璃大堂"],
-    ["drive","博覽道雨棚"],
-    ["garden","中庭花園"],
-    ["night","海濱夜景"]
+    [
+      "harbour",
+      "維港一面"
+    ],
+    [
+      "roof",
+      "三層屋頂"
+    ],
+    [
+      "eaves",
+      "拱簷底"
+    ],
+    [
+      "promenade",
+      "金紫荊廣場"
+    ],
+    [
+      "flower",
+      "金紫荊雕塑"
+    ],
+    [
+      "east",
+      "東面"
+    ],
+    [
+      "west",
+      "西面"
+    ],
+    [
+      "entrance",
+      "西面入口"
+    ]
   ],
-  "closeUp": [174,108,215],
-  "scenery": ["expo_promenade"],
-  "mapShot": [0,16,-152,54,17.82],
-  "viewerLight": {"study":true}
+  "closeUp": [
+    -150,
+    70,
+    260
+  ],
+  "scenery": [
+    "hkcec_square"
+  ],
+  "mapShot": [
+    0,
+    16,
+    -152,
+    54,
+    17.82
+  ],
+  "props": [
+    "cladding"
+  ],
+  "shadows": true
 }

@@ -111,6 +111,6 @@ ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
 
   // ---- south: `convention-plaza` closes this line from 8.6 m to the heights below; above them it is ours, x > -55.8.
   const lidS=(x,z)=>x<-20.5?lidE(x,z):x>33.3?lidW(x,z):(x<6.8?under.mainEast:under.mainWest)(x,z);
-  wall(m.stone,far?joint:joint.slice(0,9),SOFFIT,8.7);for(const[a,b,t]of[[0,5,40.3],[4,6,47.8],[5,8,40.3]])wall(m.dark,joint.slice(a,b),t,lidS);
+  wall(m.under,far?joint:joint.slice(0,9),SOFFIT,8.7);for(const[a,b,t]of[[0,5,40.3],[4,6,47.8],[5,8,40.3]])wall(m.dark,joint.slice(a,b),t,lidS);
   const q=K.out(joint,-1.5);wall(m.inside,q.slice(0,8),SOFFIT,lidS);wall(m.inside,[q[7],...K.out(joint,-.4).slice(8)],SOFFIT,37.2);
 };

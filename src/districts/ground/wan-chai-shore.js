@@ -16,7 +16,9 @@ const MEDIAN=[[-120,172],[-33,169.5],[24,163.5],[100,155.5],[200,145.5],[288,137
 const HEDGE=MEDIAN.slice(1).flatMap((q,i)=>{const p=MEDIAN[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.round(l/2.3);return Array.from({length:n},(_,k)=>[p[0]+(q[0]-p[0])*k/n,.3,p[1]+(q[1]-p[1])*k/n,2.7,1.15,0]);});
 // Dark cabins on the promenade of the inlet: [one end, other end, depth], outlines from the map, height from 2022-10-13.
 const CABINS=[[[212.3,-222.6],[217.4,-223.2],4.8],[[221.5,-223.3],[233.8,-224.8],3.7],[[237,-226.1],[242.6,-226.8],3.1],[[211.7,-215.3],[221.5,-216.6],3.4],[[245.3,-221.2],[251.2,-221.8],3],[[289.2,-230.3],[298.8,-231.7],4.2]];
-return {origin:[0,0],along:[1,0],cuts:[],shrubs:[...GARDEN.map(([x,z,r])=>[x,3.6,z,r,0,3]),...HEDGE],make({front,street,pipe}){
+const LOW=(window.HK_STREET_SHRUBS?.["wan-chai"]??[]).map(([x,z,w,h])=>[x/10,0,z/10,w/10,h/10,0]),SIDES=Object.values(window.HK_WC_SIDES??{});
+return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GARDEN.map(([x,z,r])=>[x,3.6,z,r,0,3]),...HEDGE,...LOW,...SIDES.flatMap(s=>s.shrubs??[])],make(kit){
+  const {front,street,pipe}=kit;for(const side of SIDES)side.make(kit);
   const at=(p,q,o)=>front(p[0],-p[1],q[0],-q[1],o),far=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),along=(line,f)=>line.slice(1).forEach((q,i)=>{if(far(line[i],q)>.3)f(at(line[i],q),far(line[i],q),line[i],q);});
   const STEEL="9a9d9c",TIMBER="b5875c",BRONZE="5d5a50";
   // The stone along the edge of the wall, and what keeps people from it.

@@ -7,7 +7,7 @@
     // Name board on the end wall, 3.6 × 1.2 m, its right edge 1 m from the corner (2022-11, worked out from the lens and the joints).
     // The stone plaque below carries names of persons: its lines are shallow strokes that spell nothing.
     const z=-58.675,X=s=>39.35+s,q=(s0,s1,y0,y1,d)=>quad(a,m.board,[X(s1),y0,z-d],[X(s0),y0,z-d],[X(s0),y1,z-d],[X(s1),y1,z-d]);
-    bar(a,m.boardEdge,[X(1.02),2.72,z-.08],[X(4.64),2.72,z-.08],.16,.1);bar(a,m.boardEdge,[X(1.02),3.3,z-.05],[X(4.64),3.3,z-.05],.1,1.18);q(1.02,4.64,2.77,3.89,.105);
+    bar(a,m.boardEdge,[X(1.02),2.72,z-.08],[X(4.64),2.72,z-.08],.16,.1);bar(a,m.boardEdge,[X(1.02),3.3,z-.035],[X(4.64),3.3,z-.035],.07,1.18);q(1.02,4.64,2.77,3.89,.105);
     for(const s of[2.106,3.546])K.beam(a,m.boardEdge,[X(s),2.78,z-.106],[X(s),3.88,z-.106],.008,.004);
     bar(a,m.grey,[X(2.18),1.42,z-.02],[X(3.48),1.42,z-.02],.04,.64);K.picture(a,m.plaque,[X(3.48),z],[X(2.18),z],1.1,1.74,.045);
     S.mark(K,a,{a:[X(4.64),z],b:[X(1.02),z],top:3.89,unit:.002,off:.12,ink:m.ink,brown:m.emblem,colour:"#86594f"});
@@ -32,7 +32,7 @@
     for(const[y,r,d]of[[6.28,.15,.32],[5.86,.15,.3],[6.72,.05,.14],[6.86,.05,.14]]){const q=on([31,-42.8],[19,-54.8]);pipe(a,m.grp,[q(4.3,y,d),q(16.5,y,d),q(16.75+d*.3,y-.15,d),q(16.8+d*.3,y-.4,d),q(16.8+d*.3,0,d)],r,12);if(r>.1)for(let u=5;u<16;u+=1.9)pipe(a,m.ring,[q(u-.04,y,d),q(u+.04,y,d)],r+.02,12);}
     lagged([[40,8.45,-54.4],[34.9,8.45,-56.9],[34.6,8.4,-56.9],[34.5,8.3,-56.6],[34.5,8.05,-52.6]],.15,12);pipe(a,m.grp,[[40,8.75,-53.8],[35.3,8.75,-56.1]],.05);for(const[x,z_]of[[39,-54.9],[36.6,-56.1],[34.5,-56.2],[34.5,-53.4]])for(const o of[-.22,.22])pipe(a,m.frame,[[x+o,8.1,z_],[x+o,9.2,z_]],.03);
     {const q=on([34.7,-46.4],[31,-42.8]),r=on([31,-42.8],[28.3,-45.6]);E(m.purple,q,.05,5.16,.02,6.45,.03);E(m.purple,r,.02,3.9,.02,6.45,.03);
-      const band=(f,k,l,u0,u1,w)=>{const c=(u,y)=>f(Math.min(l,Math.max(.03,u)),y,.045),n=12;for(let i=0;i<n;i++){const y0=.05+6.38*i/n,y1=.05+6.38*(i+1)/n,x0=u0+(u1-u0)*i/n,x1=u0+(u1-u0)*(i+1)/n;if(Math.max(x0,x1)+w<.05||Math.min(x0,x1)>l)continue;quad(a,k,c(x0,y0),c(x0+w,y0),c(x1+w,y1),c(x1,y1));}};
+      const band=(f,k,l,u0,u1,w)=>{const c=(u,y)=>f(Math.min(l,Math.max(.03,u)),y,.06),n=12;for(let i=0;i<n;i++){const y0=.05+6.38*i/n,y1=.05+6.38*(i+1)/n,x0=u0+(u1-u0)*i/n,x1=u0+(u1-u0)*(i+1)/n;if(Math.max(x0,x1)+w<.05||Math.min(x0,x1)>l)continue;quad(a,k,c(x0,y0),c(x0+w,y0),c(x1+w,y1),c(x1,y1));}};
       for(const[u0,u1,w]of[[3.3,.1,.62],[.9,4.2,.16],[5,2.2,.16]])band(q,w>.3?m.lime:w<.17&&u0<1?m.board:m.lime,5.12,u0,u1,w);for(const[u0,u1,w]of[[2.9,.5,.55],[.2,2.6,.14],[1.9,4.3,.14]])band(r,w>.3?m.lime:m.board,3.86,u0,u1,w);
       E(m.steel,r,.5,2.9,.05,2.65,.07);frame(r,.5,2.9,.05,2.65);}
     bar(a,m.board,[20.9,3.05,-51],[34.4,3.05,-51],.1,.1);for(const x of[24,30])pipe(a,m.frame,[[x,3.05,-51],[x,7.1,-51]],.025);

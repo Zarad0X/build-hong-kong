@@ -22,7 +22,7 @@
 
     // A flight from the foot (left end, right end, seen going up) to the top, `n` risers.
     const flight=([ax,az],[bx,bz],[dx,dz],run,y0,y1,n,tread=m.step)=>{for(let i=0;i<n;i++){const y=y0+(y1-y0)*(i+1)/n,q=i*run/n,e=run/n,P=(x,z,k)=>[x+dx*k,z+dz*k];const a=P(ax,az,q),b=P(bx,bz,q),c=P(bx,bz,q+e),d=P(ax,az,q+e),y_=y-(y1-y0)/n;
-      quad(g,m.step,[a[0],y_,a[1]],[b[0],y_,b[1]],[b[0],y,b[1]],[a[0],y,a[1]]);quad(g,tread,[a[0],y,a[1]],[b[0],y,b[1]],[c[0],y,c[1]],[d[0],y,d[1]]);}};
+      quad(g,m.step,[a[0],y_,a[1]],[b[0],y_,b[1]],[b[0],y,b[1]],[a[0],y,a[1]]);const t=i===n-1&&y1===Y?y-.03:y;quad(g,tread,[a[0],t,a[1]],[b[0],t,b[1]],[c[0],t,c[1]],[d[0],t,d[1]]);}};
     const r2=Math.SQRT1_2;
     // North-west, 8.85 m wide between solid flanks: 13 risers, a landing, 7 more, 0.155 m each. Read off the photograph of
     // 2022-11, which puts the foot 1.4 m nearer the gate than the official model does.
@@ -75,7 +75,7 @@
     sheet(g,m.step,[[-42.2,-20.7],[-38,-24.6],[-37.9,-22.4],[-38.7,-32.4],[-43,-28.9]].filter((_,i)=>i!==2),2.6);for(let i=0;i<5;i++)bar(g,C,[-42.3-.13*i,3.1,-23.6-1.55*i],[-38.2-.13*i,3.1,-25.4-1.55*i],.5,.9);
     sheet(g,m.soil,[[-45.3,-41],[-44.6,-41.3],[-41.5,-40.3],[-38.8,-42.3],[-38.3,-44],[-39.3,-45.6],[-41.3,-46.7],[-45.5,-47.4],[-49,-46.9],[-51,-45.4],[-51,-40.5]],.3);
     // North: a short bridge from the terrace to a round stair, and the low wall that winds from it.
-    bar(g,C,[-43.3,3.35,-22],[-45.9,3.35,-41],2.9,.5);for(const d of[-1.35,1.35])bar(g,C,[-41.9+d-.2,4.1,-22.5],[-45.9+d,4.1,-41],.25,1.3);
+    block(g,C,[[-42.2,-20.7],[-41.95,-21],[-44.45,-42.3],[-46.7,-42.3],[-45.35,-30.1]],3.1,3.63,{deck:3.63,roof:C,under:m.grey});for(const[p,q]of[[[-42.05,-21],[-44.5,-42]],[[-45.25,-30.1],[-46.55,-42]]])bar(g,C,[p[0],4.1,p[1]],[q[0],4.1,q[1]],.35,1.3);
     const ring=(x,z,r,a0,a1,y0,y1)=>{const n=far?10:18;for(let i=0;i<n;i++){const A=a0+(a1-a0)*i/n,B=a0+(a1-a0)*(i+1)/n,p=q=>[x+r*Math.cos(q),z+r*Math.sin(q)],[c,d]=[p(A),p(B)];bar(g,C,[c[0],(y0+y1)/2,c[1]],[d[0],(y0+y1)/2,d[1]],.3,y1-y0);}};
     ring(-48.1,-42.2,3.4,-.2,5.4,0,4.9);for(let i=0;i<19;i++){const a=.3+i*.27,y=3.6-i*.19;box(g,m.step,-48.1+2.2*Math.cos(a),y/2,-42.2+2.2*Math.sin(a),1.9,y,.62,-a);}
     const snake=[[-75.6,-42.9],[-71.3,-43.1],[-65,-44.8],[-63.5,-44.6],[-61,-43],[-59.6,-42.9],[-53.5,-45.2],[-49,-46.8],[-45.5,-47.3],[-41.2,-46.6],[-39.2,-45.5],[-38.2,-44],[-38.6,-42.3],[-40.5,-40.6],[-44.3,-41.5]];

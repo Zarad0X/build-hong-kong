@@ -54,7 +54,7 @@
     // Both glass ends: blue space frame behind dark glass.
     const end=(a,b,y0,y1)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=[(b[0]-a[0])/L,(b[1]-a[1])/L],n=[-r[1],r[0]],at=(u,y,d=0)=>[a[0]+r[0]*u-n[0]*d,y,a[1]+r[1]*u-n[1]*d];
       quad(t,m.atrium,at(0,y0),at(L,y0),at(L,y1),at(0,y1));const c=Math.max(1,Math.round(L/2.2)),h=Math.max(1,Math.round((y1-y0)/2.2));
-      for(let i=0;i<=c;i++)bar(t,m.space,at(L*i/c,y0,-.06),at(L*i/c,y1,-.06),.12,.12);for(let j=0;j<=h;j++)bar(t,m.space,at(0,y0+(y1-y0)*j/h,-.06),at(L,y0+(y1-y0)*j/h,-.06),.12,.12);
+      for(let i=0;i<=c;i++)bar(t,m.space,at(L*i/c,y0,-.06),at(L*i/c,y1,-.06),.12,.12);for(let j=0;j<=h;j++){const y=y0+(j?0:.05)+(y1-y0)*j/h;bar(t,m.space,at(0,y,-.06),at(L,y,-.06),.12,.12);}
       if(!far)for(let i=0;i<c;i++)for(let j=0;j<h;j++){const[p,q]=(i+j)%2?[j,j+1]:[j+1,j];bar(t,m.space,at(L*i/c,y0+(y1-y0)*p/h,-.05),at(L*(i+1)/c,y0+(y1-y0)*q/h,-.05),.09,.09);}};
     end([3.4,-23],[-5.1,-14.3],6.3,18.3);end([46,36.9],[50.8,32.3],6.4,18.3);end([50.8,32.3],[54.9,28.2],14.4,18.3);
     wall(t,C,[3.4,-23],[-5.1,-14.3],4.9,6.3,[]);wall(t,C,[46,36.9],[50.8,32.3],4.9,6.4,[]);

@@ -14,7 +14,7 @@
     {const q=on([-4.8,34.3],[2.5,41.7]);for(const u of[3.2,6.6])quad(g,m.louvre,q(u,31.1,.02),q(u+.75,31.1,.02),q(u+.75,31.7,.02),q(u,31.7,.02));for(const u of[.35,9.6])K.beam(g,m.brown,q(u,27.8,.1),q(u,33,.1),.11);}
     // Posters: one on the east pier and one on the prow as in 2019-03, one beside the notch as in 2022-12, the banner on the canopy.
     const frame=(a,b,y0,y1)=>{const q=on(a,b),l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(const y of[y0,y1])bar(g,m.black,q(-.05,y,.05),q(l+.05,y,.05),.1,.07);for(const u of[0,l])K.beam(g,m.black,q(u,y0,.05),q(u,y1,.05),.07,.1);};
-    for(const[i,a,b,y0,y1]of[[0,[-6.05,45],[2.45,45],17,28.4],[1,[44.75,44.98],[52.9,44.92],22.4,33.8],[2,[73.03,46.28],[79.45,52.73],13.7,25.9]]){picture(g,paper(i),a,b,y0,y1,.085);frame(a,b,y0,y1);}
+    for(const[i,a,b,y0,y1]of[[0,[-6.05,45],[2.45,45],17,28.4],[1,[44.75,44.98],[52.9,44.92],22.4,33.8],[2,[73.03,46.28],[79.45,52.73],13.7,25.9]]){picture(g,paper(i),a,b,y0,y1,.055);frame(a,b,y0,y1);}
 
     // --- the court ---
     const F=on([-15.4,40.6],[-8.5,44.1]),fl=Math.hypot(6.9,3.5);                       // white fascia of the canopy

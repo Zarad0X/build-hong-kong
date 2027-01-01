@@ -11,7 +11,12 @@ const COVERED=[[136.2,-292.8],[133.6,-317],[132.5,-330],[134.2,-337],[146.2,-375
 const LAMPS=[[[-410,-160],[-205,-153.5]],[[-395,-139.5],[-205,-135]],[[121,-300],[122,-222]],[[160,-137],[240,-123.5]],[[262,-127],[345,-131]]];
 // Trees of the podium garden west of the Convention Plaza, 3.6 m above the street (crowns in the picture of 2025-04-15).
 const GARDEN=[[-156.8,-14.2,5.6],[-204.2,-37.8,5.6],[-216.2,-4.2,5.6],[-185.8,-44.2,5.6],[-173.8,-21.8,5.6],[-169.8,-56.2,5.6],[-167.8,-42.2,5.6],[-122.2,17.2,5.6],[-203.2,-3.8,5.1],[-210.8,-26.8,5.1],[-184.2,-56.8,5.1],[-195.8,-50.8,4.5],[-163.2,-25.8,4.0],[-193.8,-33.8,4.0],[-168.8,-11.2,4.0],[-126.8,-2.2,3.4],[-203.2,-13.8,3.4],[-217.8,-15.8,3.4],[-213.2,6.2,3.4],[-144.8,-14.8,2.8],[-177.2,-38.8,2.8],[-122.8,-54.8,2.8],[-129.2,6.2,2.8],[-180.2,-14.2,2.8],[-160.2,-59.8,2.8],[-185.8,-34.2,2.8],[-213.8,-35.2,2.2],[-133.8,-2.2,2.2],[-211.2,-14.2,2.2],[-179.8,-28.8,2.2],[-163.3,-45.9,2.6],[-154.3,-46.0,2.6],[-150.0,-49.0,2.6],[-159.4,-48.9,2.6]];
-return {origin:[0,0],along:[1,0],cuts:[],shrubs:GARDEN.map(([x,z,r])=>[x,3.6,z,r,0,3]),make({front,street,pipe}){
+// The middle of Gloucester Road: a low concrete wall on both sides of a hedge, palms between (2022-12-13, 2024-04-04).
+const MEDIAN=[[-120,172],[-33,169.5],[24,163.5],[100,155.5],[200,145.5],[288,137],[360,127],[400,116]];
+const HEDGE=MEDIAN.slice(1).flatMap((q,i)=>{const p=MEDIAN[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.round(l/2.3);return Array.from({length:n},(_,k)=>[p[0]+(q[0]-p[0])*k/n,.3,p[1]+(q[1]-p[1])*k/n,2.7,1.15,0]);});
+// Dark cabins on the promenade of the inlet: [one end, other end, depth], outlines from the map, height from 2022-10-13.
+const CABINS=[[[212.3,-222.6],[217.4,-223.2],4.8],[[221.5,-223.3],[233.8,-224.8],3.7],[[237,-226.1],[242.6,-226.8],3.1],[[211.7,-215.3],[221.5,-216.6],3.4],[[245.3,-221.2],[251.2,-221.8],3],[[289.2,-230.3],[298.8,-231.7],4.2]];
+return {origin:[0,0],along:[1,0],cuts:[],shrubs:[...GARDEN.map(([x,z,r])=>[x,3.6,z,r,0,3]),...HEDGE],make({front,street,pipe}){
   const at=(p,q,o)=>front(p[0],-p[1],q[0],-q[1],o),far=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),along=(line,f)=>line.slice(1).forEach((q,i)=>{if(far(line[i],q)>.3)f(at(line[i],q),far(line[i],q),line[i],q);});
   const STEEL="9a9d9c",TIMBER="b5875c",BRONZE="5d5a50";
   // The stone along the edge of the wall, and what keeps people from it.
@@ -26,6 +31,8 @@ return {origin:[0,0],along:[1,0],cuts:[],shrubs:GARDEN.map(([x,z,r])=>[x,3.6,z,r
   for(const line of [west,inlet,east])coping(line);steel(west);steel(east);timber(inlet);
   // Benches of one balk of timber on two dark legs (2022-10-13).
   for(const [x,z] of BENCH){const F=at([x-.95,z+.12],[x+.95,z-.12]);F.box(0,1.9,.34,.5,-.17,.17,{colour:"c08f5b",kind:"paint",skip:"u",dirt:.3});for(const u of [.25,1.65])F.box(u-.05,u+.05,0,.36,-.1,.1,{colour:"34332f",kind:"metal",small:true,skip:"u"});}
+  for(const [p,q,w] of CABINS){const F=at(p,q),L=far(p,q);F.box(0,L,0,2.9,-w/2,w/2,{colour:"303336",kind:"metal",dirt:.4});}
+  for(const k of [-1.45,1.45])along(MEDIAN,(F,L)=>F.box(0,L,0,.75,k-.12,k+.12,{colour:"a7a49b",kind:"stone",skip:"u",dirt:.9}));
   // The covered way to the ferries: a low vault, white outside, on two rows of pale posts (2022-10-13).
   along(COVERED,(F,L)=>{const R=4.05,arc=Array.from({length:9},(_,i)=>{const a=Math.PI*(i/8);return [3.15+1.5*Math.sin(a),-R*Math.cos(a)];});
     for(let i=1;i<9;i++){const [v0,w0]=arc[i-1],[v1,w1]=arc[i];F.slope(0,L,Math.min(v0,v1),v0<v1?w0:w1,Math.max(v0,v1),v0<v1?w1:w0,{colour:"d9dad5",kind:"metal",dirt:.4});}

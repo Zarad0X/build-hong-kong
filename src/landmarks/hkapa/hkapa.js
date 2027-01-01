@@ -14,7 +14,7 @@ window.buildHkapa=detail=>{
   const G={theatre:group("theatre"),wing:group("wing"),annex:group("annex"),atrium:group("atrium"),garden:group("garden")};
   const m={
     concrete:mat("#b5aea2",.93,0),      // board-marked concrete of 1985, in the sun #cdc4b5 (2015-12), overcast #cecabf (2019-03)
-    annex:mat("#b6b4ad",.9,0),          // painted render of the annex, paler and greyer (2022-11)
+    annex:mat("#bab4a9",.9,0),          // painted render of the annex, paler and greyer (2022-11)
     white:mat("#d3d4d4",.6,.05),        // steel frame on the roof (2022-12: #d0d1d4)
     glass:mat("#1b2026",.2,.12),        // nearly black from outside (2015-12: #0e1115)
     pane:mat("#2c333b",.2,.12),         // windows of the annex (2021-04: #303134)
@@ -24,9 +24,9 @@ window.buildHkapa=detail=>{
     louvre:mat("#57564f",.7,.1),black:mat("#22252a",.5,.2),dark:mat("#1d1d1c",.95,0),grid:mat("#aaa79f",.85,0),
     space:mat("#4f7288",.5,.2),slats:mat("#5d3a33",.7,.05),band:mat("#d2d0c8",.6,.05),
     sheet:mat("#b6ab97",.7,.1),strip:mat("#cbbfa8",.7,.1),pale:mat("#aeb8b8",.9,0),dull:mat("#6d675d",.95,0),grey:mat("#8f8d86",.9,0),
-    plant:mat("#a3a29b",.8,.1),pave:mat("#77746e",.95,0),step:mat("#a8a294",.9,0),lattice:mat("#c9bfae",.5,.15),soil:mat("#55603f",1,0),poster:mat("#4a5b6b",.8,0)
+    plant:mat("#a3a29b",.8,.1),pave:mat("#77746e",.95,0),step:mat("#a8a294",.9,0),lattice:mat("#c9bfae",.5,.15),soil:mat("#55603f",1,0),poster:mat("#625c60",.8,0)
   };
-  hk.glass("hkapa_glass",m.glass,.35,30,4.8);hk.glass("hkapa_curtain",m.curtain,.35,18,1.45);hk.glass("hkapa_pane",m.pane,.4,45,1.1);hk.glass("hkapa_atrium",m.atrium,.35,20,1.5);
+  hk.glass("hkapa_glass",m.glass,.1,30,4.8);hk.glass("hkapa_curtain",m.curtain,.2,18,1.45);hk.glass("hkapa_pane",m.pane,.12,45,1.1);hk.glass("hkapa_atrium",m.atrium,.14,20,1.5);
 
   // Plain triangles are gathered by group and material: one mesh each.
   const bags=new Map(),put=(g,k,...p)=>{let by=bags.get(g);if(!by)bags.set(g,by=new Map());let a=by.get(k);if(!a)by.set(k,a=[]);for(const q of p)a.push(...q);};

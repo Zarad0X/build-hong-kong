@@ -29,7 +29,7 @@ return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GA
     F.box(0,L,0,.05,-1.9,-.3,{colour:"6b5646",kind:"slats",skip:"u",dirt:.5});
     for(let k=0;k<n;k++)F.box(k*L/n-.06,k*L/n+.06,.05,1.05,-.42,-.34,{colour:BRONZE,kind:"metal",skip:"u",small:true});
     F.plane(0,L,.14,.98,-.38,{kind:"glass",colour:"7f9a94",dirt:-.6});F.box(0,L,1.04,1.13,-.52,-.24,{colour:TIMBER,kind:"paint",skip:"lr",dirt:.35});});
-  const west=reach(-116,-480),inlet=reach(317,143.9,-264),east=reach(490,356);
+  const west=reach(-116,-724),inlet=reach(317,143.9,-264),east=reach(490,356);
   for(const line of [west,inlet,east])coping(line);steel(west);steel(east);timber(inlet);
   // Benches of one balk of timber on two dark legs (2022-10-13).
   for(const [x,z] of BENCH){const F=at([x-.95,z+.12],[x+.95,z-.12]);F.box(0,1.9,.34,.5,-.17,.17,{colour:"c08f5b",kind:"paint",skip:"u",dirt:.3});for(const u of [.25,1.65])F.box(u-.05,u+.05,0,.36,-.1,.1,{colour:"34332f",kind:"metal",small:true,skip:"u"});}

@@ -20,9 +20,9 @@
     for(const p of [a,b])street.tilt([p,out(p,1),out(p,7),out(p,7)].map((q,i)=>[q[0],-q[1],[e,e,.03,.03][i]]).slice(0,2).concat([[out(p,7)[0],-out(p,7)[1],.03],[p[0],-p[1],0]]),{colour:"8c857b",kind:"stone",dirt:.8},p===a?[-.69,0,.73]:[.69,0,-.73]);}
   // ---- Lower garden: a raised triangle of pale paviours before the two short flights, inside an L of light paving. ----
   {const c=[-447.6,54.5],d=[-447.6,79.2],e=[-423.6,79.2],top=1.7;
-    area([[-455.3,44.5],[-454.3,46],[-447.6,54],d,e,[-420.5,80.6],[-421,85.4],[-455.6,85.4]],"cbc8be",{kind:"stone",y:.036,dirt:.35});
+    area([[-455.3,44.5],[-454.3,46],[-447.6,54],d,e,[-420.5,80.6],[-421,85.4],[-455.6,85.4]],"c1beb4",{kind:"stone",y:.036,dirt:.35});
     area([c,d,e,[-428.6,74.2],[-432,70.4],[-437.5,64],[-441.9,59.6]],"a89c8e",{kind:"tile",y:top,dirt:.5});
     for(const [p,q] of [[c,d],[d,e]]){const F=wall(p,q);F.box(0,far(p,q),0,top-.05,-.12,.12,{colour:"a9a297",kind:"stone",dirt:.9});F.box(0,far(p,q),top-.1,top+.3,-.17,.17,{colour:"b4ada2",kind:"stone",dirt:.5});}}
   // ---- Before the main door on Gloucester Road. ----
-  area([[-392.5,109.5],[-388,106.8],[-380.3,110.8],[-367,111.3],[-363,121.5],[-377,121.6],[-393,118]],"a3918a",{kind:"tile",y:.036,dirt:.5});
+  area([[-393.5,121.6],[-392.3,115],[-388.5,108],[-380.3,110.8],[-367.5,111.3],[-372,115],[-382.5,118],[-383,121.9]],"a3918a",{kind:"tile",y:.036,dirt:.5});
 }};

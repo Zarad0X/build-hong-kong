@@ -19,12 +19,14 @@ window.buildHkapa=detail=>{
     glass:mat("#1b2026",.2,.12),        // nearly black from outside (2015-12: #0e1115)
     pane:mat("#2c333b",.2,.12),         // windows of the annex (2021-04: #303134)
     atrium:mat("#26364a",.16,.15),      // dark blue glass over the atrium
+    curtain:mat("#4f6f68",.2,.1),       // green-tinted glass of the amphitheatre (official model)
+    frame:mat("#8b918f",.5,.3),
     louvre:mat("#57564f",.7,.1),black:mat("#22252a",.5,.2),dark:mat("#1d1d1c",.95,0),grid:mat("#aaa79f",.85,0),
     space:mat("#4f7288",.5,.2),slats:mat("#5d3a33",.7,.05),band:mat("#d2d0c8",.6,.05),
     sheet:mat("#b6ab97",.7,.1),strip:mat("#cbbfa8",.7,.1),pale:mat("#aeb8b8",.9,0),dull:mat("#6d675d",.95,0),grey:mat("#8f8d86",.9,0),
     plant:mat("#a3a29b",.8,.1),pave:mat("#77746e",.95,0),step:mat("#a8a294",.9,0),lattice:mat("#c9bfae",.5,.15),soil:mat("#55603f",1,0),poster:mat("#4a5b6b",.8,0)
   };
-  hk.glass("hkapa_glass",m.glass,.35,30,4.8);hk.glass("hkapa_pane",m.pane,.4,45,1.1);hk.glass("hkapa_atrium",m.atrium,.35,20,1.5);
+  hk.glass("hkapa_glass",m.glass,.35,30,4.8);hk.glass("hkapa_curtain",m.curtain,.35,18,1.45);hk.glass("hkapa_pane",m.pane,.4,45,1.1);hk.glass("hkapa_atrium",m.atrium,.35,20,1.5);
 
   // Plain triangles are gathered by group and material: one mesh each.
   const bags=new Map(),put=(g,k,...p)=>{let by=bags.get(g);if(!by)bags.set(g,by=new Map());let a=by.get(k);if(!a)by.set(k,a=[]);for(const q of p)a.push(...q);};

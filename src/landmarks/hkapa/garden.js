@@ -10,13 +10,13 @@
   // Its two long edges run from the point at x -59.4 to the corners at x -22.5.
   const edge=(x,s)=>x<-22.5?-.9+(s<0?-28.1:28.1)*(x+59.4)/36.9:s<0?-25.3:23.5;
   const wave=[[-89.2,-28.1],[-86.8,-26.5],[-82.1,-24.7],[-80.3,-23.2],[-78.5,-18.8],[-77,-17.5],[-73.6,-16.1],[-71.9,-14.6],[-70.6,-12],[-68.5,-7],[-65.3,-10.3],[-65,-13],[-63.8,-14.7],[-62,-15.1],[-60.2,-15.8],[-60.2,-18.4],[-59.5,-20.6],[-58,-22.8],[-55.6,-24.3],[-50.8,-24.6],[-45.2,-30.2]];
-  const line=[[-85.6,-11.6],[-80.4,-5.7]],south=[[-65.7,8.8],[-63.1,11]],low=[[-60.4,13.7],[-60.4,16.6],[-44.9,32]];
+  const line=[[-85.6,-11.6],[-80.4,-5.7]],south=[[-65.7,8.8],[-63.1,11]],low=[[-60.4,13.7],[-60.8,16.6],[-60.9,18],[-44.9,33.9]];
   S.garden=K=>{
     const{G:{garden:g},m,wall,sheet,bar,quad,block,box,far}=K,C=m.concrete,Y=3.6;
     // Terrace and its walls.
-    const deck=[[-95.7,-21.6],[-85.6,-11.6],[-85.5,-9],[-83.1,-6.9],[-80.4,-5.7],[-80.4,-1.3],[-77.7,-1.3],[-69.9,6.8],[-69.8,8.8],[-65.7,8.8],[-63.1,11],[-65.4,11.1],[-63.2,13.4],[-60.4,13.7],[-60.4,16.6],[-44.9,32],[-40.4,27.4],[-38.5,29.2],[-38.7,19.3],[-24,19.3],[-24,-21],[-36.1,-22.5],[-38,-24.6],[-42.2,-20.7],[-45.2,-30.2],...[...wave].reverse().slice(1)];
+    const deck=[[-95.7,-21.6],[-85.6,-11.6],[-85.5,-9],[-83.1,-6.9],[-80.4,-5.7],[-80.4,-1.3],[-77.7,-1.3],[-69.9,6.8],[-69.8,8.8],[-65.7,8.8],[-63.1,11],[-65.4,11.1],[-63.2,13.4],[-60.4,13.7],[-60.8,16.6],[-60.9,18],[-44.9,33.9],[-44.7,32.2],[-40.1,27.6],[-38.5,29.2],[-38.7,19.3],[-24,19.3],[-24,-21],[-36.1,-22.5],[-38,-24.6],[-42.2,-20.7],[-45.2,-30.2],...[...wave].reverse().slice(1)];
     sheet(g,m.pave,deck,Y);
-    const p=[...deck].reverse();let s=0;deck.forEach(([x,z],i)=>{const[u,w]=deck[(i+1)%deck.length];s+=x*w-z*u;});const o=s<0?deck:p;o.forEach((a,i)=>wall(g,C,a,o[(i+1)%o.length],0,Y,[]));
+    const p=[...deck].reverse();let s=0;deck.forEach(([x,z],i)=>{const[u,w]=deck[(i+1)%deck.length];s+=x*w-z*u;});const o=s<0?deck:p;o.forEach((a,i)=>wall(g,C,a,o[(i+1)%o.length],0,Y));
     const rail=(pts,h)=>pts.slice(1).forEach((b,i)=>{const a=pts[i];bar(g,C,[a[0],(Y+h)/2,a[1]],[b[0],(Y+h)/2,b[1]],.34,h-Y);});
     rail(wave,4.9);rail([[-95.7,-21.6],[-85.6,-11.6]],4.9);rail([[-80.4,-5.7],[-80.4,-1.3],[-77.7,-1.3],[-69.9,6.8],[-69.8,8.8]],4.5);rail([[-80.4,-5.7],[-65.7,8.8],[-63.1,11]],4.5);rail(low,4.8);
 
@@ -28,14 +28,14 @@
     // 2022-11, which puts the foot 1.4 m nearer the gate than the official model does.
     const up=([x,z],u)=>[x+u*r2,z+u*r2],N=[-95.2,-33.7],O=[-101.46,-27.44];
     flight(up(N,1.93),up(O,1.93),[r2,r2],3.67,.45,2.47,13);sheet(g,m.step,[up(N,5.5),up(O,5.5),up(O,6.4),up(N,6.4)],2.47);flight(up(N,6.3),up(O,6.3),[r2,r2],1.95,2.47,Y,7);
-    const cheek=(a,b,y0,y1)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*.28,(b[0]-a[0])/l*.28],v=(p,k,y)=>[p[0]+n[0]*k,y,p[1]+n[1]*k];
+    const cheek=(a,b,y0,y1,t=.28)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*t,(b[0]-a[0])/l*t],v=(p,k,y)=>[p[0]+n[0]*k,y,p[1]+n[1]*k];
       for(const k of[1,-1]){const q=[v(a,k,0),v(b,k,0),v(b,k,y1),v(a,k,y0)];quad(g,C,...(k>0?q:q.reverse()));}quad(g,C,v(a,1,y0),v(b,1,y1),v(b,-1,y1),v(a,-1,y0));quad(g,C,v(a,-1,0),v(a,1,0),v(a,1,y0),v(a,-1,y0));quad(g,C,v(b,1,0),v(b,-1,0),v(b,-1,y1),v(b,1,y1));};
     cheek(up([-95.4,-33.9],6.3),up([-95.4,-33.9],9.4),3.5,4.75);cheek(up([-101.66,-27.24],1.6),up([-101.66,-27.24],9.5),1.43,4.75);
     block(g,C,[[-94.25,-32.75],[-92.55,-34.45],[-89.1,-31],[-90.8,-29.3]],0,3.55,{deck:3.55,roof:C,skip:[[-93.4,-33.6]]});   // north flank, with its panel of glass blocks
     wall(g,C,[-92.55,-34.45],[-94.25,-32.75],0,3.55,[[.3,1.75,1.2,3.2,"n"]]);
     // South: from the corner of Gloucester Road, 14 risers, a landing at 2.2, 9 more.
     flight([-36.1,40.6],[-30,34.5],[-r2,-r2],4.4,.1,2.2,14);sheet(g,m.pave,[[-39.2,37.4],[-33.2,31.3],[-37.8,29.9],[-42.4,34.5]],2.2);flight([-42.4,34.5],[-37.8,29.9],[-r2,-r2],3.3,2.2,Y,9);
-    cheek([-36.2,42.2],[-44.9,33.4],1.3,4.8);
+    cheek([-36,41.85],[-44.9,32.95],1.3,4.8,.62);
     sheet(g,m.pave,[[-33.2,31.3],[-34,30.5],[-19.8,30.5],[-19.8,23.2],[-24,19.3],[-38.6,19.3],[-37.8,29.9]],2.1);block(g,C,[[-30,34.5],[-27.2,31.8],[-19.8,31.5],[-19.8,30.5],[-34,30.5]],0,3.3,{deck:3.3,roof:C});
     // Two short flights down to the lower garden.
     cheek([-82.9,-1.5],[-82.9,-8],2.9,4.9);cheek([-70.3,11.1],[-64.6,11.1],2.9,4.8);flight([-85.5,-3.5],[-83.2,-1.3],[0,-1],5.5,1.7,Y,12);flight([-70.8,11.2],[-68.6,13.5],[1,0],5.4,1.7,Y,12);
@@ -47,7 +47,14 @@
     gate([-89.4,-27.9],[-95.6,-21.7],Y,4,2);
 
     // Drum and roof.
-    rim.slice(1).forEach((b,i)=>{const a=rim[i];quad(g,C,[a[0],1.9,a[1]],[b[0],1.9,b[1]],[b[0],b[2],b[1]],[a[0],a[2],a[1]]);
+    // Curtain wall of green-tinted glass from the terrace to a concrete band that follows the eave; solid behind the point of
+    // the roof (official model, west and south elevations).
+    const inner=rim.map(([x,z,y])=>{const dx=x+22,dz=z+.9,l=Math.hypot(dx,dz);return[x-dx/l*.45,z-dz/l*.45,y-1.15];});
+    rim.slice(1).forEach((b,i)=>{const a=rim[i],c=inner[i],d=inner[i+1],solid=Math.abs((a[1]+b[1])/2+.9)<8;
+      quad(g,C,[a[0],a[2]-1.15,a[1]],[b[0],b[2]-1.15,b[1]],[b[0],b[2]-.22,b[1]],[a[0],a[2]-.22,a[1]]);quad(g,m.grey,[a[0],c[2],a[1]],[c[0],c[2],c[1]],[d[0],d[2],d[1]],[b[0],d[2],b[1]]);
+      quad(g,m.dark,[c[0],a[2]-.22,c[1]],[d[0],b[2]-.22,d[1]],[d[0],b[2],d[1]],[c[0],a[2],c[1]]);quad(g,C,[a[0],a[2]-.22,a[1]],[b[0],b[2]-.22,b[1]],[d[0],b[2]-.22,d[1]],[c[0],a[2]-.22,c[1]]);
+      quad(g,solid?C:m.curtain,[c[0],1.9,c[1]],[d[0],1.9,d[1]],[d[0],d[2],d[1]],[c[0],c[2],c[1]]);
+      if(!solid){const n=Math.max(1,Math.round(Math.hypot(d[0]-c[0],d[1]-c[1])/1.45));for(let k=0;k<n;k++){const t=k/n,q=j=>c[j]+(d[j]-c[j])*t;bar(g,m.frame,[q(0),1.9,q(1)],[q(0),q(2),q(1)],.07,.07);}bar(g,m.frame,[c[0],6.4,c[1]],[d[0],6.4,d[1]],.06,.06);}
       // The white skirt between the eave and the roof's long edge: up to the nearest point of that edge.
       const top=([x,z])=>{const q=z<-.9?-1:1,k=28.1*q/36.9,t=Math.min(-22.5,Math.max(-59.4,(x+k*(z+.9-k*59.4))/(1+k*k)));return[t,over(t)-.25,-.9+k*(t+59.4)];},u=top(a),v=top(b);
       const out=q=>{const e=Math.abs(q[1])>Math.abs(edge(q[0],q[1]));return e;};if(out(a)||out(b))quad(g,m.band,[a[0],a[2],a[1]],[b[0],b[2],b[1]],v,u);});
@@ -62,6 +69,9 @@
     for(let z=-16;z<15;z+=1.5)for(let i=0;i<10;i++){const x0=sky[0]+1.51*i,x1=x0+1.51;if(Math.abs(z+.9)<half(x0))bar(g,m.white,[x0,over(x0)+.05,z],[x1,over(x1)+.05,z],.12,.12);}
     bar(g,C,[-57.5,1.8,-.7],[-54.5,8,-.7],1.6,1);
 
+    // Beside it a shallow well crossed by concrete fins, and the planting inside the winding wall.
+    sheet(g,m.step,[[-42.2,-20.7],[-38,-24.6],[-37.9,-22.4],[-38.7,-32.4],[-43,-28.9]].filter((_,i)=>i!==2),2.6);for(let i=0;i<5;i++)bar(g,C,[-42.3-.13*i,3.1,-23.6-1.55*i],[-38.2-.13*i,3.1,-25.4-1.55*i],.5,.9);
+    sheet(g,m.soil,[[-45.3,-41],[-44.6,-41.3],[-41.5,-40.3],[-38.8,-42.3],[-38.3,-44],[-39.3,-45.6],[-41.3,-46.7],[-45.5,-47.4],[-49,-46.9],[-51,-45.4],[-51,-40.5]],.3);
     // North: a short bridge from the terrace to a round stair, and the low wall that winds from it.
     bar(g,C,[-43.3,3.35,-22],[-45.9,3.35,-41],2.9,.5);for(const d of[-1.35,1.35])bar(g,C,[-41.9+d-.2,4.1,-22.5],[-45.9+d,4.1,-41],.25,1.3);
     const ring=(x,z,r,a0,a1,y0,y1)=>{const n=far?10:18;for(let i=0;i<n;i++){const A=a0+(a1-a0)*i/n,B=a0+(a1-a0)*(i+1)/n,p=q=>[x+r*Math.cos(q),z+r*Math.sin(q)],[c,d]=[p(A),p(B)];bar(g,C,[c[0],(y0+y1)/2,c[1]],[d[0],(y0+y1)/2,d[1]],.3,y1-y0);}};

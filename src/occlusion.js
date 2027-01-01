@@ -120,7 +120,8 @@ window.HK_OCCLUSION=(()=>{
     const T=window.THREE,back=new T.Matrix4(),one=new T.Matrix4(),copy=new T.Matrix4(),parts=[];
     root.updateWorldMatrix(true,true);back.copy(root.matrixWorld).invert();
     root.traverse(o=>{
-      if(!o.isMesh||![].concat(o.material).some(solid))return;
+      // What the viewer only sets round the model (districts/ground/piece.js) is not weighed: the cells would have to cover it.
+      if(!o.isMesh||o.userData.aside||![].concat(o.material).some(solid))return;
       for(let up=o;up&&up!==root;up=up.parent)if(!up.visible)return;
       const at=o.geometry.attributes.position,many=o.isInstancedMesh?o.count:1,matrices=new Float32Array(many*16);
       if(!at||!many)return;

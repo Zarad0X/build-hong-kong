@@ -11,7 +11,7 @@ kit(K){
   K.walk=(pts,step,d=0,start=0)=>{const o=[];let u=0,next=start;for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]],x=b[0]-a[0],z=b[1]-a[1],l=Math.hypot(x,z),nx=-z/l,nz=x/l;for(;next<=u+l+1e-6;next+=step){const f=(next-u)/l;o.push([a[0]+x*f+nx*d,a[1]+z*f+nz*d,nx,nz,next]);}u+=l;}return o;};
   K.nights=[];
   // A picture on a wall: drawn on a canvas, laid over the whole length and the heights y0 to y1, cut by the roof.
-  K.screen=(pts,y0,y1,lid,w,h,draw,{off=.16,step=1.55,opacity=1,night=.15}={})=>{const q=K.along(K.out(pts,off),step),L=q.at(-1)[2],map=K.hk.canvas(w,h,c=>draw(c,w,h,L));const k=new K.T.MeshStandardMaterial({map,transparent:true,opacity,roughness:.3,metalness:0,depthWrite:false});
+  K.screen=(pts,y0,y1,lid,w,h,draw,{off=.16,step=1.55,opacity=1,night=.15,glow=false}={})=>{const q=K.along(K.out(pts,off),step),L=q.at(-1)[2],map=K.hk.canvas(w,h,c=>draw(c,w,h,L));const k=glow?new K.T.MeshBasicMaterial({map,transparent:true,opacity,depthWrite:false}):new K.T.MeshStandardMaterial({map,transparent:true,opacity,roughness:.3,metalness:0,depthWrite:false});
     K.nights.push(n=>{k.opacity=n?night:opacity;});const top=(a)=>Math.min(y1,lid(a[0],a[1])),v=y=>(y-y0)/(y1-y0);
     for(let i=1;i<q.length;i++){const[a,b]=[q[i-1],q[i]],s=top(a),t=top(b);if(Math.max(s,t)<y0+.1)continue;K.quad(k,[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],Math.max(y0,t),b[1]],[a[0],Math.max(y0,s),a[1]],[[a[2]/L,0],[b[2]/L,0],[b[2]/L,v(Math.max(y0,t))],[a[2]/L,v(Math.max(y0,s))]]);}return k;};
   // Shade that gathers under an eave: clear at the foot, dark at the top.
@@ -35,9 +35,11 @@ const P=[[0,0],[.16,.02],[.27,.13],[.3,.3],[.24,.48],[.1,.62]].map(([a,b])=>[a*h
       },
 finish(K){const{m,hk,root}=K;
   // Old rain on the stone, the parapets and the roof: runs only below real edges.
-  const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.2,foot:.25,broad:.05,grain:.11});aged(m.course,"stone",{runs:.2,foot:.2,broad:.05,grain:.11});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.34,top:.4,patch:.07,grain:.16});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
+  const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.2,foot:.25,broad:.05,grain:.15});aged(m.course,"stone",{runs:.2,foot:.2,broad:.05,grain:.11});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.07,top:.1,patch:0,grain:.16});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
     // After dark the halls are lit, and the underside of the roofs from the glass outwards (K.glow).
-    for(const[k,c,v]of[[m.hall,"#d99a3e",.42],[m.lobby,"#e0b478",.2],[m.west,"#8a6a3a",.3],[m.blue,"#1f6a6c",.35],[m.cream,"#6b5a3c",.3]]){const day=k.emissive.clone(),v0=k.emissiveIntensity;K.nights.push(n=>{n?k.emissive.set(c):k.emissive.copy(day);k.emissiveIntensity=n?v:v0;});}
-    K.lights.push([m.soffit,.5,.32],[m.eave,.3,.35]);const own=new Map([m.soffit,m.eave].map(k=>[k,k.emissive.clone()]));
-    root.userData.setPreviewView=view=>{const night=view==="night";for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;for(const f of K.nights)f(night);for(const[k,c]of own)night?k.emissive.set(k===m.soffit?"#4a4128":"#57482a"):k.emissive.copy(c);hk.strength.value=night?.16:1;};
+    for(const[k,c,v]of[[m.hall,"#d99a3e",.42],[m.lobby,"#e0b478",.03],[m.west,"#4a5a50",.12],[m.blue,"#1f5a5c",.14],[m.cream,"#6b5a3c",.3]]){const day=k.emissive.clone(),v0=k.emissiveIntensity;K.nights.push(n=>{n?k.emissive.set(c):k.emissive.copy(day);k.emissiveIntensity=n?v:v0;});}
+    // The eaves of the main roof: lit at the head of the glass, dark at the rim.
+    {const t=hk.canvas(128,4,c=>{const g=c.createLinearGradient(0,0,128,0);for(let i=0;i<=8;i++){const v=Math.round(255*(.1+.9*(1-i/8)**1.7));g.addColorStop(i/8,`rgb(${v},${v},${v})`);}c.fillStyle=g;c.fillRect(0,0,128,4);});t.repeat.set(1/15,1);m.eave.emissiveMap=t;m.eave.needsUpdate=true;}
+    K.lights.push([m.soffit,.5,.32],[m.eave,.3,.9]);const own=new Map([m.soffit,m.eave].map(k=>[k,k.emissive.clone()]));
+    root.userData.setPreviewView=view=>{const night=view==="night";for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;for(const f of K.nights)f(night);for(const[k,c]of own)night?k.emissive.set(k===m.soffit?"#4a4128":"#dcb878"):k.emissive.copy(c);hk.strength.value=night?.16:1;};
 }});

@@ -3,7 +3,7 @@
 ((window.HKCEC_WING=window.HKCEC_WING||{}).close=window.HKCEC_WING.close||{}).fronts=K=>{
   const{T,hk,mat,m,body,box,beam,tube,wall,flat,strip,walk,out,lights,plan:p,detail}=K,rev=a=>[...a].reverse(),rng=hk.rng(1998);
   const lit=(color,day,night,warm=color)=>{const k=mat(color,.7,0,{emissive:warm,emissiveIntensity:day});lights.push([k,day,night]);return k;};
-  const frame=mat("#e6e7e3",.5,.05),steel=K.clad.metal(mat("#b4b8b8",.35,.5),{sky:"#c3cbce",town:"#6a6f70",finish:"brushed",matte:.5}),bronze=mat("#4b4f50",.45,.35),leaf=mat("#33525f",.2,.15),lamp=lit("#ffe6bd",1.7,2.8),warm=lit("#9a8260",.10,.95,"#c98f4a"),cream=lit("#c9bfab",.12,.9,"#c98f4a"),cove=lit("#ffd699",1.2,2.3),dim=mat("#26292a",.9,0),shutter=mat("#8b9091",.55,.25),duct=mat("#a9acaa",.5,.25);
+  const frame=mat("#e6e7e3",.5,.05),steel=K.clad.metal(mat("#b4b8b8",.35,.5),{sky:"#eef3f4",town:"#4a4f52",finish:"satin",matte:.25}),bronze=mat("#4b4f50",.45,.35),leaf=mat("#33525f",.2,.15),warm2=lit("#ffc27a",1.5,2.6),lamp=lit("#ffe6bd",1.7,2.8),warm=lit("#9a8260",.10,.95,"#c98f4a"),cream=lit("#c9bfab",.12,.9,"#c98f4a"),cove=lit("#ffd699",1.2,2.3),dim=mat("#26292a",.9,0),shutter=mat("#8b9091",.55,.25),duct=mat("#a9acaa",.5,.25);
   const face=(x,z)=>Math.atan2(x,z);
 
   // ---- terraces: panes between slim posts on the parapet, white double doors to the halls.
@@ -42,13 +42,18 @@
   const mullions=(pts,y1,step,rails,ins)=>{for(const q of walk(pts,step,.03))box(body,steel,q[0],y1/2,q[1],.07,y1,.16,face(q[2],q[3]));for(const y of rails)strip(steel,pts,y,.1,-.04,.13);strip(bronze,pts,.02,.22,-.03,.1);for(const u of ins)for(const q of walk(pts,999,.06,u))doors(q[0],.06,q[1],face(q[2],q[3]),{k:steel,w:2.2,h:2.6,bar:.08,pull:true,glass:m.clear});};
   mullions(arcade,5.6,1.5,[2.7],[11,24.2,37.2,50.3,63]);mullions(eastGlass,7.3,1.5,[2.7,5],[8,20,32,44]);mullions([[-72.3,74.2],[-54.8,84.8]],7.7,1.75,[2.7,5.5],[3.5,9,14.5]);
   for(const q of walk([[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.9,69.5]],1.5,.03))box(body,steel,q[0],2.8,q[1],.06,2.2,.12,face(q[2],q[3]));
-  mullions(lobby,4.6,2.1,[2.72,3.7],[24,31,38,45,52,59,66,73]);
+  mullions(lobby,2.9,2.1,[2.72],[24,31,38,45,52,59,66,73]);
   // The thick dark canopy over the lobby doors, its front half-round, warm lamps in the underside (January 2019).
-  {const q=[[91.6,-16.4],[88.2,-36.2],[81.3,-57.4]],hide=mat("#55585b",.38,.3),P=[[0,1.1],[.28,1.02],[.5,.82],[.6,.55],[.5,.28],[.28,.08],[0,0]];for(let i=1;i<P.length;i++)for(let k=1;k<q.length;k++){const a=out(q,P[i-1][0]),b=out(q,P[i][0]),y=v=>4.6+v,A=[a[k-1],a[k],b[k],b[k-1]],Y=[P[i-1][1],P[i-1][1],P[i][1],P[i][1]];K.quad(hide,...[3,2,1,0].map(n=>[A[n][0],y(Y[n]),A[n][1]]));}
-    flat(mat("#3f3d3b",.5,.2),[...q,...rev([[88.4,-15.8],[85.4,-35.4],[78.7,-56.1]])],4.58,{down:true});for(const a of walk(q,2.6,-1.2,1)){tube(body,lamp,a[0],4.55,a[1],.16,.05);}}
+  {const q=[[91.6,-16.4],[88.2,-36.2],[81.3,-57.4]],hide=mat("#55585b",.38,.3),P=[[0,1.1],[.28,1.02],[.5,.82],[.6,.55],[.5,.28],[.28,.08],[0,0]];for(let i=1;i<P.length;i++)for(let k=1;k<q.length;k++){const a=out(q,P[i-1][0]),b=out(q,P[i][0]),y=v=>2.85+v*.73,A=[a[k-1],a[k],b[k],b[k-1]],Y=[P[i-1][1],P[i-1][1],P[i][1],P[i][1]];K.quad(hide,...[3,2,1,0].map(n=>[A[n][0],y(Y[n]),A[n][1]]));}
+    flat(mat("#5a524a",.42,.25,{emissive:"#4a3a2a",emissiveIntensity:.5}),[...q,...rev([[88.4,-15.8],[85.4,-35.4],[78.7,-56.1]])],2.84,{down:true});for(const a of walk(q,2.6,-1.2,1)){tube(body,warm2,a[0],2.82,a[1],.11,.05);}
+    // It runs on inside, over the lobby side of the doors.
+    const r=lobby.slice(1,4);flat(hide,[...r,...rev(out(r,-2.3))],3.5);flat(mat("#4b443d",.5,.2,{emissive:"#3a2c20",emissiveIntensity:.5}),[...r,...rev(out(r,-2.3))],3.02,{down:true});K.strip(hide,out(r,-2.3),3.02,.48,-.06,.05);{const q=out(r,-2.3),v=rev(q);K.wall(hide,v,3.02,3.5);}for(const a of walk(r,3.4,-1.3,2))tube(body,warm2,a[0],3,a[1],.1,.05);}
   {const q=[[66.4,78],[74.3,50.5]].map(v=>v);for(const a of walk(rev(q),4,1.4,1.5))tube(body,lamp,a[0]-0,5.67,a[1],.13,.06);}
   // Mats, queue posts and a directory in the lobby.
   for(const q of walk(lobby,7,-1.7,24))box(body,dim,q[0],.16,q[1],2.4,.04,2,face(q[2],q[3]));
+
+  // ---- the way in for cars at the south-east corner: plain dark walls, a ceiling with strip lamps, a bollard at each side.
+  {const q=[[-85.0,-77.55],[-78.1,-76.1],[-79.1,-71.65],[-86.0,-73.15]];K.wall(mat("#55524d",.88,.02),q,0,3.28);flat(mat("#3c3b38",.9,.02),[...q,q[0]].slice(0,4),3.27,{down:true});for(const u of[1.6,4.4])box(body,lamp,-85.3+u,3.2,-75.2+u*.21,1.3,.07,.16,-.21);box(body,bronze,-85.45,1.65,-77.35,.22,3.3,.22,.2);box(body,bronze,-86.2,1.65,-73.2,.22,3.3,.22,.2);}
 
   // ---- the covered road: strip lamps, pipes and ducts under the halls, shutters and doors of the loading bays.
   const dark=mat("#50504d",.9,0),yellow=mat("#c9a63a",.7,.05);
@@ -68,7 +73,7 @@
     const rock=mat("#dcd8d8",.7,.02);box(body,rock,...at(0,.78,0),8.85,1.6,.34,a);box(body,rock,...at(.1,.84,-.3),7.2,1.66,.26,a);box(body,mat("#4b4a48",.7,.05),...at(.1,1.7,-.3),7.2,.06,.26,a);
     const L=window.HK_PROPS.lettering({hk,seed:"hkcec"},K.detail),say=(text,font,weight,u,v,height,width,colour,depth,spacing)=>L({text,spacing,font,weight,at:[u,v,0],height,width,depth,off:.02,colour,side:"#4a2f22",turn:0});
     say("香港會議展覽中心","'PingFang HK','Noto Sans TC',sans-serif",500,.05,1.17,.47,7.3,"#6b4a3a",.05,.9);
-    say("Hong Kong Convention and Exhibition Centre","'Gill Sans','Trebuchet MS',sans-serif",400,.05,.68,.27,7.3,"#3b2f2b",.04,.12);
+    say("Hong Kong Convention and Exhibition Centre","'Gill Sans','Trebuchet MS',sans-serif",300,.05,.68,.27,7.3,"#3b2f2b",.04,.12);
     say("A Project by Hong Kong Trade Development Council","'Gill Sans','Trebuchet MS',sans-serif",400,1.75,.36,.13,3.6,"#3b2f2b",.02,.03);
     const g=new T.Group();g.position.set(...at(0,0,.171));g.rotation.y=a;body.add(g);L.finish(g);}
   // Boards on the square's side: a green one on the lowest terrace and a row of notices. The green one is lettered in

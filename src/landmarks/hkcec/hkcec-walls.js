@@ -24,7 +24,9 @@
   wall(m.front,arcade,0,SOFFIT);K.plan.arcade=arcade;
   ground([[27.3,103.6],[29.2,105.1],[32.3,102.3],[38.5,99.4],[45.5,91],[48.3,86],[56.2,79.8],[59.2,80.1],[64.5,64.8],[68.9,49.7]],plain);
   ground([[68.9,49.7],[59.9,49.2],[49.8,48.7],[36.8,47],[22.9,47.3],[19.7,49.8],[10.5,56],[3.8,60],[-9.5,59.2],[-16.2,54],[-24.3,47.6],[-27,44.1],[-40.9,42.1],[-52,41.4],[-81.2,39.7],[-93.8,38.9]]);
-  ground([[-85.1,-77.7],[-89.4,-56.3],[-93.2,-56.7]]);ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
+  // The way in for cars at the south-east corner (March 2021).
+  ground([[-86.1,-73],[-89.4,-56.3],[-93.2,-56.7]]);bands([[-85.1,-77.7],[-86.1,-73]],3.3,SOFFIT,[[m.stone,2.2],[m.paleStone,2.3]]);wall(m.dark,[[-85.1,-77.7],[-78,-76.2],[-79,-71.5],[-86.1,-73]],0,3.3);
+ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
   wall(m.front,K.plan.eastGlass=[[-93.2,-56.7],[-95.5,-10.8],[-96.5,-1.2]],0,7.5);flat(m.deck,[[-93.2,-56.7],[-95.5,-10.8],[-96.5,-1.2],[-94.6,-3.1],[-90.4,-50.4],[-89,-56.3]],7.52);
   ground([[-94.9,14.2],[-82.6,14.8],[-67.8,15.8],[-57.4,16.4],[-43.9,17.5],[-32.4,18.1],[-15.7,19.9],[21.1,22.1],[31.5,21.8],[38.2,23],[52.3,23.3],[57,19.7],[66.9,17.8],[76,15.1],[77.3,8.9]]);
   ground([[76.9,-65.9],[57.3,-67],[36.8,-67.6],[26.9,-67.3],[19.3,-62.4],[-7.5,-63.6],[-17.1,-70.1],[-25.5,-77.1],[-70.9,-80],[-77.5,-79.5],[-85.1,-77.7]],[[m.stone,SOFFIT]]);
@@ -76,17 +78,18 @@
   // ---- east: the banded wall, the stone at its ends, the open floor under the roof.
   const TOP=27.6,stoneTop=(x,z)=>z<33.1?TOP:z>40?36.7:TOP+(z-33.1)/6.9*(36.7-TOP);
   // Every seventh course is a darker one (official model: 15.3, 21.5 and 27.7 m; lower at the south end).
-  const courses=n=>[[m.stone,n*.886],[m.course,.886],...Array(4).fill([[m.stone,5.316],[m.course,.886]]).flat()],stoneWall=(pts,y0,y1,n=4)=>bands(pts,y0,y1,courses(n));
+  const courses=n=>[[m.stone,n*.886],[m.course,.443],...Array(4).fill([[m.stone,5.759],[m.course,.443]]).flat()],stoneWall=(pts,y0,y1,n=4)=>bands(pts,y0,y1,courses(n));
   stoneWall(east.slice(0,4).map((p,i)=>i===3?[-87.6,-64.7]:p),BASE,TOP,6);
   bands([[-87.6,-64.7],[-90.4,-50.4],[-94,-17.3],[-94.8,.7],[-94.9,18.7],[-94.2,33.1],[-92.3,54.5]],BASE,TOP,[[m.gap,.72],[m.louvre,1.155]]);
+  {const c=[...east.slice(0,3),[-89.8,-54],[-72,-54],[-71,-79],east[0]];wall(m.stone,c,TOP,31);flat(m.roof,c,31);}
   wall(m.stone,[[-94.2,33.1],[-93.5,41],[-92.3,54.5]],TOP,stoneTop,{step:2});wall(m.stone,rev([[-93.8,33.1],[-93.1,41],[-91.9,54.5],[-90.7,58.8],[-88.9,61.9],[-86.1,64.9],[-80.9,68.4]]),TOP-1.6,stoneTop,{step:2});
   stoneWall(east.slice(8),BASE,36.7);stoneWall([[-80.9,68.9],[-72.3,74.14]],BASE-1,33.9);wall(m.stone,[[-72.3,74.14],[-72.6,74.9]].reverse(),BASE-1,33.9);
   const upE=[[-55.8,-79],[-61.5,-71.1],[-71.1,-55.4],[-76.1,-35.9],[-71.7,-15.6],[-66.4,5.8],[-60.1,24.1],[-55.8,46.8],[-54,53.7],[-59.9,63],[-62.4,65.1],[-58.6,76.8],[-54.8,84.8]];
   flat(m.roof,[...east.slice(0,-1),[-62.4,65.1],...rev(upE).slice(3),[-61.8,-79.3]],25.4);
   wall(m.shade,K.plan.upE=upE,25.4,lidE);
   bands([[-72.3,74.14],[-54.8,84.8]],BASE-1,33.9,stripe);flat(m.roof,[[-86.3,65.3],[-80.9,68.9],[-54.8,84.8],[-58.6,76.8],[-62.4,65.1]],33);
-  for(const[x0,x1,z0,z1,y]of[[-77.6,-65,28,42,39.2],[-90,-66,43,62,33.4],[-82,-72,-74,-60,31]]){wall(m.plant,[[x0,z0],[x0,z1],[x1,z1],[x1,z0],[x0,z0]],25.4,y);flat(m.roof,[[x0,z0],[x0,z1],[x1,z1],[x1,z0]],y);}
-  for(const[x,z]of[[-84,-58],[-87.5,-38],[-87,-20],[-85.5,-2],[-82.5,16],[-77,38]])tube(body,m.post,x,(26+lidE(x,z))/2,z,.45,lidE(x,z)-26);
+  for(const[x0,x1,z0,z1,y]of[[-77.6,-65,28,42,39.2],[-90,-66,43,62,33.4]]){wall(m.plant,[[x0,z0],[x0,z1],[x1,z1],[x1,z0],[x0,z0]],25.4,y);flat(m.roof,[[x0,z0],[x0,z1],[x1,z1],[x1,z0]],y);}
+  for(const[x,z]of[[-81,-49],[-85,-32],[-82,1.5],[-80,15.3]])tube(body,z<-40?m.column:m.shade,x,(26+lidE(x,z))/2,z,.5,lidE(x,z)-26);
 
   // ---- west: the louvred box, its glass bay, and the dark glass above it.
   const back=K.out(west,-.3);wall(m.green,back,BASE,33.8);
@@ -96,17 +99,16 @@
   wall(m.band,west,32.6,33.9);flat(m.roof,[...west,[75.3,12.6],[70.5,22],[61.7,36.2],[56.1,61.5],[52.4,77.4]],33.7);
   const bay=[[69.4,53.4],[70.6,54],[74,40.5],[77.1,25.5],[79.4,10.6],[80.1,4.4],[79.4,3.9]];
   bands(bay,8.4,18.9,[[m.band,2.5],[m.west,6.4],[m.band,1.6]]);flat(m.roof,[...bay,[76.6,10.1],[74.4,25.7],[69.7,47.6]],18.9);flat(m.under,[...bay,[76.6,10.1],[74.4,25.7],[69.7,47.6]],8.4,{down:true});
-  bands([[45.6,91.1],[51.5,76.8],[56.1,61.5],[61.7,36.2],[70.5,22],[76.6,10.1]],33.5,lidW,[[m.west,1.72],[m.pale,.155]]);
+  bands([[45.6,91.1],[51.5,76.8],[56.1,61.5],[61.7,36.2]],33.5,lidW,[[m.west,1.72],[m.pale,.155]]);wall(m.lobby,[[61.7,36.2],[70.5,22],[76.6,10.1]],33.5,lidW);
 
   // ---- west: the corner lobby, clear glass from the ground to the roof, floors set back behind it.
   wall(m.lobby,lobby,0,lidW);
   if(far)bars(m.clip,lobby,7.5,lidW,.1);
-  const wallIn=[[76.6,10.1],[66,2],[69,-22],[66,-48],[69,-84.8]];if(far)wall(m.inside,wallIn,0,lidW);
-  const ledge=[[73.6,4],[81.4,-15.2],[79.2,-33.5],[73.4,-53],[70.4,-84.8]],behind=[[67,2.8],[69,-22],[66,-48],[69,-84.8]];
-  Object.assign(K.plan,{wallIn,ledge,behind});
-  if(far)for(const y of[8.2,11.9,18.9,26.4,33.9]){wall(m.band,ledge,y-1,y+.5);flat(m.floor,[...ledge,...rev(behind)],y);flat(m.inside,[...ledge,...rev(behind)],y-1,{down:true});}
-  if(far)flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);
-  if(far)for(const[x,z]of[[84.3,-16.8],[81.8,-34.8],[76,-54.5]])tube(body,m.column,x,lidW(x,z)/2,z,.7,lidW(x,z));
+  // One hall the full height of the glass, about 12 m deep: twin columns 3 m inside, galleries beyond (photographs of 2020, 2022, 2025).
+  const wallIn=[[76.6,10.1],[62,6],[64,-20],[60.5,-48],[60.5,-85]],behind=wallIn.slice(1),ledge=[[68.5,5],[76,-14],[73.3,-34],[70.2,-49],[70.2,-65],[74.6,-65.2],[72.3,-84.8]],lidH=(x,z)=>lidW(Math.max(x,66),z),pairs=[[80.7,-6.3,.35,-.77],[83.2,-28.9,-.13,-.84],[79.6,-43.1,-.26,-.81]];
+  Object.assign(K.plan,{wallIn,ledge,behind,lidH,pairs});
+  if(far){wall(m.inside,wallIn,0,lidH);for(const y of[8.4,16.6,24.1,31.6]){wall(m.band,ledge,y-1,y+.5);flat(m.floor,[...ledge,...rev(behind)],y);flat(m.inside,[...ledge,...rev(behind)],y-1,{down:true});}
+  flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);for(const[x,z,a,b]of pairs)for(const s of[-1,1])tube(body,m.column,x+a*s,lidW(x,z)/2,z+b*s,.45,lidW(x,z));}
 
   // ---- south: `convention-plaza` closes this line from 8.6 m to the heights below; only what stands above is drawn here.
   // A plain wall 1.5 m behind it keeps the model from looking hollow when it is shown alone.

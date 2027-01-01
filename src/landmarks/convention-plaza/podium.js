@@ -81,22 +81,24 @@ window.CONVENTION_PLAZA.podium=K=>{
   B(m.frame,a-3.8,b+3.8,48.6,51.9,46.4,49.5);B(X,a-1.5,b+1.5,45.2,48.6,46.4,49.1);B(m.frame,a,b,43,45.2,46.4,48.8);flat(m.frame,[[-28.1,46],[34.1,46],[34.1,49.5],[-28.1,49.5]],51.95);
   wall([a,48],[b,48],[[25,43,m.porch,26.8]]);for(const[y0,y1,z]of[[24.3,25.2,49.3],[23.6,24.3,49.1],[hi,23.6,48.9]])B(m.frame,a,b,y0,y1,46.4,z);
   // Side walls splay inwards; the back wall has a bowed window behind a stone balcony.
-  const sl=[-15.8,32.7],sr=[21,32.7];
-  wall([a,48.9],[a,38.1],[[0,hi,m.frame]]);wall([a,38.1],sl,[[0,17.6,m.frame],[17.6,hi,m.porch]]);wall([b,38.3],[b,48.9],[[0,hi,m.frame]]);wall(sr,[b,38.3],[[0,17.6,m.frame],[17.6,hi,m.porch]]);
-  const bow=[[-5.1,32.7],[-3,35.1],[-.2,36.6],[2.9,37.1],[5.9,36.6],[8.7,35.1],[10.9,32.7]];
-  wall(sl,bow[0],[[7.5,17.6,m.frame],[17.6,hi,m.porch]]);wall(bow[6],sr,[[7.5,17.6,m.frame],[17.6,hi,m.porch]]);
-  for(let i=0;i<6;i++)wall(bow[i],bow[i+1],[[7.5,10.9,m.frame],[10.9,hi,m.porch,12.1]]);
-  flat(m.soffit,[[a,48.9],[a,38.1],sl,sr,[b,38.3],[b,48.9]],hi,{down:true});flat(m.soffit,[...bow],7.5,{down:true});
-  for(const[d,w]of[[0,.55],[1.6,.3]]){const x0=-15.5+d,x1=21.5-d,z1=46.5-d;B(m.inlay,x0,x1,hi-.06,hi-.02,z1-w,z1);B(m.inlay,x0,x0+w,hi-.06,hi-.02,39.5,z1-w);B(m.inlay,x1-w,x1,hi-.06,hi-.02,39.5,z1-w);}
+  // Photographs of 2005 and July 2021: the glass bows out across half the porch, the stone beam under it bows with it, and
+  // beside it stands glass on a higher sill. Heights from the photograph with the eye over the street (3.7 mPD).
+  const zb=33,sl=[-16.3,zb],sr=[22.3,zb],sill=15.5,low=10.1,lip=7.5;
+  wall([a,48.9],[a,38.1],[[0,hi,m.frame]]);wall([a,38.1],sl,[[0,sill,m.frame],[sill,hi,m.porch]]);wall([b,38.3],[b,48.9],[[0,hi,m.frame]]);wall(sr,[b,38.3],[[0,sill,m.frame],[sill,hi,m.porch]]);
+  const bow=[...Array(13)].map((_,i)=>{const r=25,t=(i/6-1)*Math.asin(11.1/r);return[2.5+r*Math.sin(t),zb-r+2.6+r*Math.cos(t)];});
+  const side=[[lip,sill,m.frame],[sill,hi,m.porch]];wall(sl,bow[0],side);wall(bow[12],sr,side);
+  for(let i=0;i<12;i++)wall(bow[i],bow[i+1],[[lip,low,m.frame],[low,hi,m.porch,low+2]]);
+  flat(m.soffit,[[a,48.9],[a,38.1],sl,sr,[b,38.3],[b,48.9]],hi,{down:true});flat(m.soffit,[...bow],lip,{down:true});
+  for(const[d,w]of[[0,.55],[1.6,.3]]){const x0=-15+d,x1=20.5-d,z1=43-d;B(m.inlay,x0,x1,hi-.06,hi-.02,z1-w,z1);B(m.inlay,x0,x0+w,hi-.06,hi-.02,36,z1-w);B(m.inlay,x1-w,x1,hi-.06,hi-.02,36,z1-w);}
   // The covered court behind it.
-  wall([-25,33],[-25,-31],[[0,10.5,m.frame]]);wall([29,-31],[29,33],[[0,10.5,m.frame]]);wall([-25,-31],[29,-31],[[0,4.4,m.warm],[4.4,10.5,m.frame]]);flat(m.soffit,[[-25,-31],[29,-31],[29,32.7],[-25,32.7]],10.5,{down:true});
-  wall([-25,32.69],[-15.8,32.69],[[0,7.5,m.frame]]);wall([21,32.69],[29,32.69],[[0,7.5,m.frame]]);B(m.frame,-15.8,21,7.5,10.5,32.1,32.65);
-  for(const[x,z]of[[-4.2,-.6],[-4,-17.7],[-4.4,11.3],[11,11.5],[-4.8,31],[11,31.5]])post(S,x,0,z>30?7.6:10.5,z,1.1);
-  for(let x=-20;x<29;x+=6)for(let z=-26;z<32;z+=6.5)B(m.lamp,x-.4,x+.4,10.4,10.48,z-.4,z+.4);
+  wall([-25,zb],[-25,-31],[[0,lip,m.frame]]);wall([29,-31],[29,zb],[[0,lip,m.frame]]);wall([-25,-31],[29,-31],[[0,4.4,m.warm],[4.4,lip,m.frame]]);flat(m.soffit,[[-25,-31],[29,-31],[29,zb],[-25,zb]],lip,{down:true});
+  wall([-25,zb-.01],[sl[0],zb-.01],[[0,lip,m.frame]]);wall([sr[0],zb-.01],[29,zb-.01],[[0,lip,m.frame]]);
+  for(const[x,z]of[[-10.2,32],[14.7,32],[-10.2,25],[14.7,25],[14.7,16],[-4.4,11.3],[-4.2,-.6],[-4,-17.7]])post(S,x,0,lip,z,1.1);
+  for(let x=-20;x<29;x+=6)for(let z=-26;z<32;z+=6.5)B(m.lamp,x-.4,x+.4,lip-.1,lip-.02,z-.4,z+.4);
 
   // ---- Ground of its own: porch, court and drives ----
   const g=K.ground,F=(k,pts,y)=>flat(k,pts,y,{g});
-  F(m.court,[[-88.4,40],[-80,46.3],[90.5,46.6],[107.5,29.7],[107.5,-30],[94,-30],[94,-41],[86,-48],[21.9,-48.1],[21.9,-31.9],[1.6,-31.9],[1.6,-48.1],[-66,-48],[-88.4,-46]],.01);F(m.court,[[-25,-31],[29,-31],[29,33],[-25,33]],.04);F(m.paving,[[-28.5,33],[33.5,33],[33.5,49.5],[-28.5,49.5]],.05);F(m.road,[[-16,33],[-7,33],[-3,49.5],[-20,49.5]],.07);F(m.road,[[13,33],[21,33],[26,49.5],[12,49.5]],.07);
+  F(m.court,[[-88.4,40],[-80,46.3],[90.5,46.6],[107.5,29.7],[107.5,-30],[94,-30],[94,-41],[86,-48],[21.9,-48.1],[21.9,-31.9],[1.6,-31.9],[1.6,-48.1],[-66,-48],[-88.4,-46]],.01);const slope=d=>(x,z)=>d+1.6*Math.min(1,Math.max(0,(48.9-z)/16.9));F(m.court,[[-25,-31],[29,-31],[29,32],[-25,32]],1.6);F(m.paving,[[-25,32],[29,32],[29,zb],[b,38.3],[b,48.9],[a,48.9],[a,38.1],[-25,zb]],slope(.05));F(m.paving,[[-28.5,48.9],[33.5,48.9],[33.5,49.5],[-28.5,49.5]],.05);F(m.road,[[-16,33],[-7,33],[-3.1,48.9],[-19.9,48.9]],slope(.12));F(m.road,[[13,33],[21,33],[25.8,48.9],[12,48.9]],slope(.12));
   F(m.paving,[[-80,46.4],[-28.5,46.4],[-28.5,49.5],[-80,49.5]],.05);F(m.paving,[[33.5,46.7],[90.7,46.7],[93,49.5],[33.5,49.5]],.05);F(m.paving,[[90.7,46.9],[107.8,29.9],[108.5,30.2],[108.5,36],[95,49.5],[92,49.5]],.05);
   F(m.paving,[[107.3,30],[107.3,-30],[108.5,-30],[108.5,30.2]],.05);F(m.court,[[1.7,-52],[21.8,-52],[21.8,-32],[1.7,-32]],.04);F(m.paving,[[21.8,-52],[86,-52],[86,-48.3],[21.8,-48.3]],.05);F(m.paving,[[-66,-52],[1.7,-52],[1.7,-48.3],[-66,-48.3]],.05);
   F(m.road,[[86,-52],[108.5,-52],[108.5,-30],[94,-30],[94,-41],[86,-48.2]],.05);

@@ -118,6 +118,9 @@ test("a footway leads on over its whole width and has room over its deck",async(
   assert.equal(ask(({wall})=>wall(20.5),{b:{doors:[[1,1.7]]}}),0);assert.equal(ask(()=>{},{b:{doors:[[1,1.7]]}}),1,"a door with no house");
   assert.equal(ask(({floor})=>{floor(20,25,-2,2);floor(8,12,-2,2,8);}),1,"2 m of headroom");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(10.2);}),1,"a wall across it");
   assert.equal(ask(()=>{},{awaits:{1:"not-yet"}}),0);assert.equal(ask(()=>{},{awaits:{1:"here"}}),1);
+  const met={awaits:{1:"here"},doors:[[1,1.7]]};
+  assert.equal(ask(()=>{},{...met,awaits:{1:"not-yet"}}),0);assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(20.5);},met),0,"a door the landmark draws");
+  assert.equal(ask(({floor})=>floor(20,25,-2,2),met),1,"no wall for it");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(20.5);},{...met,doors:[[1,5.6]]}),1,"a door wider than the wall");
   const {HK_STREETS}=await read("districts/streets.js");
   for(const {id} of HK_STREETS.filter(s=>s.scripts.some(n=>n.endsWith("-walkways.js"))))if(JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).ends!=="unchecked")assert.deepEqual(await walkEnds(id),[]);
 });

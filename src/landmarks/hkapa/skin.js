@@ -24,7 +24,7 @@
         // "worn": low walls, where it is open nearly everywhere and every third tile has a black chip at its foot (great stairs, 2022-11).
         float worn=hkMade.w,lost=smoothstep(.48-.34*worn,.8-.1*worn,hkSoft(vec2(u*.9,y*.45))*.6+hkSoft(vec2(u*5.,y*1.6)+9.)*.4),w=.0035+.001*worn*lost,j=max(hkRule(f.x-.0225-.0225*sign(f.x-.0225),w,pu),.8*hkRule(f.y-.12-.12*sign(f.y-.12),w,py));
         tone*=1.+near*.11*(hkNoise(vec2(c,floor(v)))-.5)-j*(.16+(.5-.14*worn)*lost);
-        tone*=1.+worn*.17*(hkNoise(vec2(c,3.))-.55)*(1.-smoothstep(.02,.08,pu));float tick=step(.66,hkNoise(vec2(c,floor(v)+17.)))*(1.-smoothstep(.012,.05,max(pu,py)));tone*=1.-worn*.62*tick*hkRule(f.x-.0225-.0225*sign(f.x-.0225),.011,pu)*(1.-smoothstep(.022,.045,f.y));
+        float tick=step(.66,hkNoise(vec2(c,floor(v)+17.)))*(1.-smoothstep(.012,.05,max(pu,py)));tone*=1.-worn*.62*tick*hkRule(f.x-.0225-.0225*sign(f.x-.0225),.011,pu)*(1.-smoothstep(.022,.045,f.y));
         tone*=1.+.10*(hkSoft(vec2(u*7.,y*.5))-.5)*(1.-smoothstep(.05,.3,pu))+.05*(hkSoft(vec2(u*1.9,y*.16)+31.)-.5);
         tone*=mix(vec3(1.018,.995,.985),vec3(.985,1.,1.008),hkSoft(vec2(u*.35,y*.22)+4.));
       }`+JOINTS,

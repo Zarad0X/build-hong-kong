@@ -21,33 +21,45 @@ window.buildConventionPlaza=detail=>{
   // harbour sky (gh15, nw19a): #bcc3c6, hardly blue. Central Plaza (374 m) stands across Harbour Road.
   const mirrors=({tone=c=>c,...o})=>{const side=(sky,town,up,more)=>pane(tone(sky),tone(town),{up:tone(up),...more,...o});return{
     n:side("#b4bfc8","#56626d","#98a5af",{roofs:0}),s:side("#9fb8d3","#2c3b4b","#57759b",{roofs:95,across:70}),
-    e:side("#86a3c6","#263749","#3b5980",{roofs:50,across:60}),w:side("#bccddd","#3c4c5c","#86a0bb",{roofs:38,across:80})};};
+    e:side("#86a3c6","#22364a","#325681",{roofs:50,across:60}),w:side("#bccddd","#374a5c","#7c9bbd",{roofs:38,across:80})};};
   const shade=(f,warm=0)=>c=>"#"+[1,3,5].map((i,j)=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*f+warm*(1-j)))).toString(16).padStart(2,"0")).join("");
-  // Crystals of the granite, black, grey and pale, 3 to 20 mm (hr21e, on20); gone where a pixel covers more than one.
+  // Crystals of the granite (on20, hr21e): black, grey, white and a little pink, uneven grains of 2 to 12 mm, painted once
+  // on a tile of 1.1 m. Filtered like any picture, so they melt into the plain tone of the stone a few metres away.
+  const grain=far?null:hk.canvas(1024,1024,(c,w,h)=>{const r=hk.rng(4711);c.fillStyle="#828180";c.fillRect(0,0,w,h);
+    const chip=(R,fill)=>{const x=r()*w,y=r()*h,n=5+Math.floor(r()*4),a=r()*6.3,s=.55+r()*.9;c.fillStyle=fill;for(const[u,v]of x<14||y<14?[[0,0],[w,0],[0,h],[w,h]]:[[0,0]]){c.beginPath();for(let i=0;i<n;i++){const t=a+i/n*6.283,q=R*(.5+((i*7+n)%5)/6);c.lineTo(x+u+Math.cos(t)*q*s,y+v+Math.sin(t)*q/s);}c.closePath();c.fill();}};
+    for(let i=0;i<9000;i++)chip(3+r()*6,["#9a9895","#93908c","#a19c95","#8f8783"][i%4]);for(let i=0;i<8200;i++)chip(1.6+r()*r()*7,["#57575a","#66656a","#4c4c50","#737176"][i%4]);for(let i=0;i<5200;i++)chip(1.4+r()*3.4,["#acaaa6","#b2afa9","#a89f98"][i%3]);});
+  if(grain)grain.wrapT=T.RepeatWrapping;
   const crystals=`vec3 gn=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);
-    vec2 gp=abs(gn.y)>.7?hkPos.xz:vec2(abs(gn.x)>abs(gn.z)?hkPos.z:hkPos.x,hkPos.y);float gw=max(fwidth(gp.x),fwidth(gp.y));
-    for(int i=0;i<3;i++){float cell=i==0?.0045:i==1?.010:.021,g=hkNoise(floor(gp/cell+vec2(float(i)*13.7,0.))+.5),k=1.-smoothstep(.45,1.3,gw/cell);outgoingLight*=1.+k*(g<.17?-.30:g>.86?.20:(g-.5)*.10);}`;
-  const stone=(color,size,{plain=false,...o}={})=>{const base=mat(color,.82,0);if(!far&&!plain)hk.shader(base,"convention-plaza-granite",crystals);const k=clad.tile(base,{color,grout:"#c9c5be",size,joint:9,vary:.045,gloss:.08,uv:true,...(far?{}:{relief:3}),...o});metric.add(k);return k;},metric=new Set();
+    vec2 gp=abs(gn.y)>.7?hkPos.xz:vec2(abs(gn.x)>abs(gn.z)?hkPos.z:hkPos.x,hkPos.y);
+    outgoingLight*=mix(vec3(1.),texture2D(cpGrain,gp/1.1).rgb*texture2D(cpGrain,gp.yx/1.73+.37).rgb*4.9,.62);`;
+  const stone=(color,size,{plain=false,...o}={})=>{const base=mat(color,.82,0);if(!far&&!plain)hk.shader(base,"convention-plaza-granite",crystals,{cpGrain:{value:grain}},"uniform sampler2D cpGrain;");const k=clad.tile(base,{color,grout:"#8b867f",size,joint:8,vary:.045,gloss:.08,uv:true,...(far?{}:{relief:3}),...o});metric.add(k);return k;},metric=new Set();
   const m={
     hotel:mirrors({tone:shade(1.03),pane:[1.14,3.029],joint:40,line:"#63696b",tilt:.4,bow:.7,sunk:.12,mirror:far?.92:.82,room:["hotel",{cell:[3.42,3.029],lit:.1,hang:[.5,.3,.02,.1],cloth:["#a8a292","#9a9382","#b0aa9c","#8f887a"],glass:"#7f908d"}]}),
     office:mirrors({tone:shade(.95),pane:[1.34,3.221],joint:40,line:"#63696b",tilt:.4,bow:.7,sunk:.12,mirror:far?.92:.82,room:["office",{cell:[4.02,3.221],lit:.16,glass:"#7c8c8c"}]}),
     podium:mirrors({tone:shade(.84),pane:[1.5,2.15],joint:45,line:"#4f5658",tilt:.55,bow:1,mirror:far?.9:.8,room:["hall",{cell:[9,4.3],depth:9,lit:.3,glass:"#7d8b89"}]}),
-    stone:stone("#a8a29c",[1500,700],{bond:0}),frame:stone("#a59f99",[1500,1000]),column:stone("#c0bdb8",[1250,1500],{grout:"#8f8b86"}),band:stone("#968f89",[1500,1000]),steel:mat("#5d605f",.6,0),soffit:clad.tile(mat("#8f8a84",.9,0,{emissive:"#5d5750",emissiveIntensity:.25}),{color:"#8f8a84",grout:"#6f6a65",size:[1500,1500],joint:12,bond:0,vary:.05,gloss:.05,uv:true}),inlay:mat("#2a2a2c",.8,0),
+    stone:stone("#a8a29c",[1500,700],{bond:0}),frame:stone("#a59f99",[1500,1000]),column:stone("#d3d0cb",[1250,1500],{grout:"#8f8b86"}),band:stone("#9d9791",[1500,1000]),belt:stone("#9c9690",[1500,700],{bond:0}),steel:mat("#5d605f",.6,0),soffit:clad.tile(mat("#8f8a84",.9,0,{emissive:"#5d5750",emissiveIntensity:.25}),{color:"#8f8a84",grout:"#6f6a65",size:[1500,1500],joint:12,bond:0,vary:.05,gloss:.05,uv:true}),inlay:mat("#2a2a2c",.8,0),
     louvre:clad.metal(mat("#85827f",.6,.1),{sky:"#a5a29f",town:"#7b7876",ribs:{pitch:280,width:110,depth:130,behind:.3},matte:.8}),
-    across:clad.metal(mat("#9b9a9a",.6,.1),{sky:"#b2b1b1",town:"#8a898a",ribs:{pitch:150,width:80,depth:80,run:"across",behind:.14},matte:.8}),
+    across:clad.metal(mat("#c3c2c2",.6,.1),{sky:"#a5a4a4",town:"#858485",ribs:{pitch:300,width:150,depth:200,run:"across",behind:.02},matte:.8}),
     // Rows at the foot of the south-west corner: nearly black behind the blades (ap14, sw23).
     night:clad.metal(mat("#3f4143",.6,.1),{sky:"#54575a",town:"#323436",ribs:{pitch:220,width:80,depth:150,run:"across",behind:.03},matte:.85}),
-    slot:pane("#7d8d9b","#343d46",{up:"#4d5b69",pane:[1.1,3.03],joint:60,line:"#2c3135",roofs:60,mirror:far?.8:.7}),
+    slot:pane("#3f4b57","#171c21",{up:"#2c353e",pane:[1.1,3.03],joint:60,line:"#14181b",roofs:60,mirror:far?.7:.6}),
     gap:mat("#23262a",.95,0),groove:mat("#565a5e",.9,0),dark:pane("#6a7372","#262b2b",{room:["hall",{cell:[8,4],depth:8,lit:.35}],pane:[1.5,3],joint:50,line:"#4b5354",roofs:60,mirror:.55}),
-    lounge:pane("#8a9a98","#1e2827",{see:.58,pane:[1.5,6.5],joint:45,line:"#3b4443",roofs:30,across:30,mirror:far?.6:.46}),hall:pane("#8fa09c","#2e3b3a",{see:.2,pane:[2.4,5.6],joint:50,line:"#5f6c6a",roofs:0,mirror:far?.5:.26}),bar:pane("#77889a","#1b2530",{see:.56,pane:[1.45,5.7],joint:45,line:"#565b5b",roofs:40,mirror:far?.6:.52}),porch:pane("#93a9a8","#22302f",{see:.26,pane:[1.5,7.4],joint:45,line:"#5d6c67",roofs:95,across:45,mirror:far?.55:.34}),
+    lounge:pane("#8a9a98","#1e2827",{see:.58,pane:[1.5,6.5],joint:45,line:"#3b4443",roofs:30,across:30,mirror:far?.6:.46}),hall:pane("#8fa09c","#2e3b3a",{see:.2,pane:[2.4,5.6],joint:50,line:"#5f6c6a",roofs:0,mirror:far?.5:.26}),bar:pane("#77889a","#1b2530",{see:.56,pane:[1.45,5.7],joint:45,line:"#565b5b",roofs:40,mirror:far?.6:.52}),porch:pane("#a3bcc0","#35484d",{see:.28,pane:[1.5,7.4],joint:30,line:"#26302e",roofs:70,across:52,tilt:.5,bow:.9,mirror:far?.6:.4}),
+    // The great window over the porch: blue-green and mirroring, only the floors show faintly (se26).
+    high:pane("#9fbdc0","#3f595f",{up:"#6d9095",see:.6,pane:[1.5,6],joint:50,line:"#2f3d3d",roofs:80,across:60,mirror:far?.8:.74}),
+    // The low strip over the lobby bar: dark green glass, pale curtains behind (rf21: #545b5a).
+    strip:pane("#84958d","#46534f",{up:"#5f6e68",pane:[1.45,1.7],joint:45,line:"#3a4341",roofs:40,mirror:far?.8:.6,room:["hotel",{cell:[2.9,1.7],lit:.05,hang:[.9,.05,.02,.02],cloth:["#7d8f84","#869789","#788a7f","#8b9b8e"],glass:"#6c7b74"}]}),
+    clear:pane("#8a9896","#232a29",{see:.16,pane:[2.4,3.4],joint:45,line:"#3c4241",roofs:0,mirror:far?.5:.2}),dusk:mat("#40372f",.95,0),slim:mat("#242b2a",.5,.2),blade:mat("#8f8e8e",.7,.1),
     green:pane("#a3b8af","#50665e",{see:.3,sunk:.1,pane:[3,3.32],joint:50,line:"#7c8883",roofs:0,mirror:far?.6:.24}),
-    white:mat("#dcdcd6",.6,.1),render:stone("#bdbab4",[1500,600],{grout:"#96938d",vary:.05,plain:true}),post:mat("#bfbeb8",.8,0),drum:mat("#d3d2cf",.55,0,{emissive:"#a9a9a8",emissiveIntensity:.72}),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),under:clad.tile(mat("#85837e",.9,0,{emissive:"#4b4a46",emissiveIntensity:.3}),{color:"#85837e",grout:"#63625e",size:[3000,1200],joint:20,bond:0,vary:.05,gloss:.05,uv:true}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
-    concrete:mat("#9b968d",.92,0),paving:stone("#a39b92",[900,450],{bond:.5,vary:.12}),road:mat("#5d5b58",.97,0),court:stone("#67635e",[300,150],{bond:.5,vary:.16,joint:12}),seam:mat("#33373a",.95,0),
-    rim:mat("#a98a55",.9,0),roof:stone("#a39a80",[900,900],{bond:0,vary:.1}),roofGreen:mat("#8b9474",.95,0),plant:mat("#a8a79f",.8,.05),
+    white:mat("#dcdcd6",.6,.1),render:stone("#bdbab4",[1500,600],{grout:"#96938d",vary:.05,plain:true}),post:mat("#bfbeb8",.8,0),drum:mat("#d3d2cf",.55,0,{emissive:"#b4b4b2",emissiveIntensity:1,
+      // Daylight from the road falls on the front of the porch columns and dies away round them.
+      emissiveMap:hk.canvas(128,4,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);for(const[t,v]of[[0,232],[.12,255],[.3,150],[.5,96],[.72,120],[.9,200],[1,232]])g.addColorStop(t,`rgb(${v},${v},${v})`);c.fillStyle=g;c.fillRect(0,0,w,h);})}),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),under:clad.tile(mat("#85837e",.9,0,{emissive:"#4b4a46",emissiveIntensity:.3}),{color:"#85837e",grout:"#63625e",size:[3000,1200],joint:20,bond:0,vary:.05,gloss:.05,uv:true}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
+    concrete:mat("#9b968d",.92,0),paving:stone("#a39b92",[900,450],{bond:.5,vary:.12}),road:mat("#5d5b58",.97,0),court:stone("#7a7168",[300,150],{bond:.5,vary:.12,joint:8,grout:"#655e57"}),seam:mat("#33373a",.95,0),
+    rim:mat("#96866a",.9,0),roof:stone("#a39a80",[900,900],{bond:0,vary:.1}),roofGreen:mat("#8b9474",.95,0),plant:mat("#a8a79f",.8,.05),
     terrace:stone("#b0a394",[600,600],{bond:0,vary:.1}),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat(far?"#51603c":"#4a4636",1,0),lawn:mat("#4c6626",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),
     lagoon:stone("#4b9fa8",[600,600],{grout:"#78bcc2",joint:22,bond:0,gloss:.4,vary:.08,relief:0,plain:true}),play:stone("#58a8a4",[400,400],{grout:"#86c2bd",joint:18,bond:0,gloss:.35,relief:0,plain:true}),blue:stone("#3a72b4",[400,400],{grout:"#6c9bcd",joint:18,bond:0,gloss:.4,relief:0,plain:true}),sky:pane("#8b9aa6","#39424a",{pane:[2,2],joint:90,line:"#8a8f90",roofs:0,mirror:.7}),black:mat("#1b1c1e",.7,.1)
   };
-  deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.night,.3);deep.set(m.slot,.12);for(const k of[m.louvre,m.across,m.night])wide.set(k,1.5);
+  deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.night,.3);deep.set(m.slot,.12);for(const k of[m.louvre,m.night])wide.set(k,1.5);wide.set(m.across,1.15);
   const plants=window.HK_PROPS.grove({group:garden,seed:"convention-plaza"},detail);
   const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,far};
   const bags=new Map(),bag=(k,g=body)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
@@ -85,8 +97,9 @@ window.buildConventionPlaza=detail=>{
       if(d>below&&!(i===0&&y0<.1))K.quad(L,At(0,y0,below),At(w,y0,below),At(w,y0,d),At(0,y0,d),[[0,0],[w,0],[w,d],[0,d]],g);if(d<below)K.quad(L,At(0,y0,below),At(w,y0,below),At(w,y0,d),At(0,y0,d),[[0,0],[w,0],[w,d],[0,d]],g);
       if(d&&(i===R.length-1||R[i+1][0]-y1>.01))K.quad(L,At(0,y1,d),At(w,y1,d),At(w,y1,0),At(0,y1,0),[[0,0],[w,0],[w,d],[0,d]],g);
       if(!d)return;K.quad(L,At(0,y0,0),At(0,y0,d),At(0,y1,d),At(0,y1,0),[[0,0],[d,0],[d,y1-y0],[0,y1-y0]],g);K.quad(L,At(w,y0,d),At(w,y0,0),At(w,y1,0),At(w,y1,d),[[0,0],[d,0],[d,y1-y0],[0,y1-y0]],g);
-      const s=wide.get(k.n??k);if(s&&w>1)bars=bars?[bars[0],y1,bars[2],Math.min(d,bars[3])]:[y0,y1,s,d];});
-    if(bars){const[p,q,s,d]=bars,r=Math.atan2(a[1]-b[1],b[0]-a[0]);for(let u=s;u<w-.2;u+=s){const open=cuts.filter(c=>u>c[0]&&u<c[1]);if(open.length)continue;const c=At(u,(p+q)/2,d-.02);box(g??body,m.steel,...c,.04,q-p,.04,r);}}
+      const s=wide.get(k.n??k);if(k===m.across){for(let u=s;u<w-.2;u+=s)box(g??body,m.blade,...At(u,(y0+y1)/2,d-.03),.06,y1-y0,.06,Math.atan2(a[1]-b[1],b[0]-a[0]));return;}
+      if(s&&w>1)bars=bars?[bars[0],y1,bars[2],Math.min(d,bars[3])]:[y0,y1,s,d];});
+    if(bars){const[p,q,s,d]=bars,r=Math.atan2(a[1]-b[1],b[0]-a[0]);for(let u=s;u<w-.2;u+=s){const open=cuts.filter(c=>u>c[0]&&u<c[1]);if(open.length)continue;const c=At(u,(p+q)/2,d-.02),thin=R.some(e=>e[2]===m.porch||e[2]===m.high);box(g??body,thin?m.slim:m.steel,...c,thin?.025:.04,q-p,.04,r);}}
   };
   // A flat polygon; seen from above, or from below.
   K.flat=(k,pts,y,{g,down=false}={})=>{

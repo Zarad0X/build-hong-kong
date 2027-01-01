@@ -6,10 +6,12 @@ kit(K){
   // [material, light by day, light by night]
   K.lights=[];K.shaded=[];
   const lit=(c,e,day,night,o={})=>{const{roughness=.8,...more}=o,k=mat(c,roughness,0,{emissive:e,emissiveIntensity:day,...more});K.lights.push([k,day,night]);return k;};
+  // Veneer: upright bands of brown with fine grain.
+  const veneer=hk.canvas(256,256,(c,w,h)=>{const r=hk.rng(63);for(let i=0;i<4;i++){const v=r()*16;c.fillStyle=`rgb(${128+v},${90+v},${60+v*.8})`;c.fillRect(i*64,0,63,h);}c.fillStyle="#54371f";for(let i=0;i<4;i++)c.fillRect(i*64+62.5,0,1.5,h);for(let i=0;i<420;i++){c.fillStyle=r()<.5?"#5a3b2230":"#c0936a2c";c.fillRect(r()*w,0,.6+r()*1.6,h);}});veneer.wrapT=T.RepeatWrapping;
   Object.assign(m,{
     inside:lit("#7d7262","#6b5b44",.14,.85),floor:lit("#6c6254","#54493a",.14,.6),ceiling:lit("#8c8578","#77694f",.16,.9),lampR:lit("#ffe2a6","#ffcf7a",1.05,1.7),leafdark:mat("#23292a",.2,.1),shade:lit("#3c3935","#302c26",.2,.6),
-    gold:lit("#c9974a","#c4852f",.5,1.3),glow:lit("#ffd596","#ffb54a",1.05,1.7),wood:lit("#6a4836","#553423",.2,.75),beige:lit("#b9a07c","#9c7c50",.34,.95),brown:lit("#4b4037","#3a2e24",.3,.7),redfloor:lit("#6f3527","#54251a",.16,.5),screen:lit("#1f4a52","#2b7f8c",.5,1.1),spot:lit("#fff3da","#ffe3ae",1.1,1.7),cool:lit("#eef3f0","#dfeee8",.6,1.2),pale:lit("#aeaaa1","#6c675c",.16,.7),
-    marble:mat("#1e1b1a",.14,.15),coffer:lit("#6e4c22","#5a3a14",.35,.8),chrome:lit("#b3b2ae","#8f8e8a",.25,.3,{roughness:.35}),brass:mat("#96783f",.4,.15),rail:mat("#4f5150",.6,0),hedge:mat("#3f5a2c",1,0)
+    gold:lit("#c9974a","#c4852f",.5,1.3),glow:lit("#ffd596","#ffb54a",1.05,1.7),wood:lit("#ffffff","#5e4022",.3,.8,{map:veneer}),beige:lit("#b08a58","#9a6c34",.38,1),gilt:lit("#d3952f","#cc861f",.95,1.4),brown:lit("#4b4037","#3a2e24",.3,.7),redfloor:lit("#6f3527","#54251a",.16,.5),backdrop:lit("#254f7c","#2c6196",.3,.9),screen:lit("#1f4a52","#2b7f8c",.5,1.1),spot:lit("#fff3da","#ffe3ae",1.1,1.7),cool:lit("#eef3f0","#dfeee8",.6,1.2),pale:lit("#aeaaa1","#6c675c",.16,.7),
+    marble:mat("#1e1b1a",.14,.15),coffer:lit("#8d632a","#7a501c",.5,1),chrome:lit("#b3b2ae","#8f8e8a",.25,.3,{roughness:.35}),brass:mat("#96783f",.4,.15),rail:mat("#4f5150",.6,0),hedge:mat("#3f5a2c",1,0)
   });
   // Points of a line moved outwards (to the side a wall along it faces); negative: into the building.
   K.out=(pts,d)=>pts.map((b,i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(pts.length-1,i+1)],u=[b[0]-a[0],b[1]-a[1]],v=[c[0]-b[0],c[1]-b[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;
@@ -36,11 +38,11 @@ kit(K){
 finish(K){
   const{m,hk,root}=K,aged=window.HK_PROPS.weather({hk});
   // The granite is kept clean: faint marks under sills and copings only (hr21e, rf21, ap14).
-  aged(m.stone,"stone",{runs:.09,foot:.14,broad:.045,patch:0});aged(m.frame,"stone",{runs:.1,foot:.16,broad:.05,patch:0});aged(m.column,"stone",{runs:.03,foot:.16,broad:.03});aged(m.band,"stone",{runs:.08,foot:.16,broad:.045});
+  aged(m.stone,"stone",{runs:.09,foot:.14,broad:.045,patch:0});aged(m.frame,"stone",{runs:.1,foot:.16,broad:.05,patch:0});aged(m.column,"stone",{runs:.03,foot:.16,broad:.03});aged(m.band,"stone",{runs:.08,foot:.16,broad:.045});aged(m.belt,"stone",{runs:.07,foot:0,broad:.045});
   for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across,m.night])aged(k,"paint",{runs:.1,broad:.14});
   aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.24,top:.6});aged(m.rim,"paint",{runs:0,broad:.3,top:.6});aged(m.terrace,"tile",{broad:.16,top:.35});
-  K.lights.push([m.drum,.72,.2]);aged(m.drum,"paint",{runs:.02,broad:.025,foot:.14});
-  for(const k of[m.soffit,m.under,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
+  K.lights.push([m.drum,1,.25]);aged(m.drum,"paint",{runs:.02,broad:.025,foot:.14});
+  for(const k of[m.soffit,m.under,m.dusk,m.slim,m.blade,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
   aged.finish(root);
   root.userData.setPreviewView=view=>{const night=view==="night";hk.strength.value=night?.14:1;K.rooms.night.value=night?1:0;for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;};
 }});

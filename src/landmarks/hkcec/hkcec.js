@@ -29,6 +29,8 @@ window.buildHKCECWaterfrontWing=detail=>{
     steel:mat("#d4d8d9",.45,.2),slat:mat("#9aa2a5",.5,.2,{emissive:"#555b5d",emissiveIntensity:.35}),
     red:clad.tile(mat("#5d342b",.4,.02),{color:"#5d342b",grout:"#3c201a",size:[1400,1720],joint:5,vary:.06,gloss:.3,uv:true}),gold:mat("#efae3e",.3,.45,{emissive:"#7a4a08",emissiveIntensity:.35}),white:mat("#e4e4e0",.6,.02),flag:mat("#c8202c",.8,0,{side:T.DoubleSide})
   };
+  // On the map a few neighbours share one material, for fewer draw calls.
+  if(far)Object.assign(m,{course:m.stone,hoodUnder:m.under,hood:m.rim,shade:m.night,front:m.dark,post:m.column,brace:m.soffit,roof:m.deck,plant:m.grey});
   const bags=new Map(),bag=(k,g)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
   const K={...P,W,m,shell,square,far,detail};
   // A quad with its corners anticlockwise; `n` gives each corner its own normal for curved faces.
@@ -54,26 +56,13 @@ window.buildHKCECWaterfrontWing=detail=>{
     const c=q.map(p=>[p[0],at(y,p[0],p[1]),p[1]]);K.quad(k,c[0],c[1],c[2],c[2],[...q,q[2]].map(p=>[p[0],-p[1]]),g);}};
   K.out=(pts,d)=>pts.map((b,i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(pts.length-1,i+1)],x=c[0]-a[0],z=c[1]-a[1],l=Math.hypot(x,z);return[b[0]-z/l*d,b[1]+x/l*d];});
 
-  // A bar with a square section that follows a path: `a` and `b` are its inner and outer distance from it, `lid` cuts it.
-  K.strip=(k,pts,y,h,a,b,{lid,foot,step=99,g}={})=>{const i=K.along(K.out(pts,a),step),o=K.along(K.out(pts,b),step);
-    if(i.length!==o.length)return pts.slice(1).forEach((p,n)=>K.strip(k,[pts[n],p],y,h,a,b,{lid,foot,g,step}));
-    for(let n=1;n<i.length;n++){const[p,q,r,s]=[i[n-1],i[n],o[n],o[n-1]];if(lid&&(lid(p[0],p[1])<y+h||lid(q[0],q[1])<y+h)||foot&&(foot(p[0],p[1])>y||foot(q[0],q[1])>y))continue;
-      const P=(v,w)=>[v[0],w,v[1]],f=[[p[2],0],[q[2],0],[q[2],h],[p[2],h]];
-      K.quad(k,P(s,y),P(r,y),P(r,y+h),P(s,y+h),f,g);K.quad(k,P(q,y),P(p,y),P(p,y+h),P(q,y+h),f,g);K.quad(k,P(s,y+h),P(r,y+h),P(q,y+h),P(p,y+h),f,g);K.quad(k,P(p,y),P(q,y),P(r,y),P(s,y),f,g);}};
-  // Points along a path at a fixed distance: [x, z, outward x, outward z, distance].
-  K.walk=(pts,step,d=0,start=0)=>{const o=[];let u=0,next=start;for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]],x=b[0]-a[0],z=b[1]-a[1],l=Math.hypot(x,z),nx=-z/l,nz=x/l;for(;next<=u+l+1e-6;next+=step){const f=(next-u)/l;o.push([a[0]+x*f+nx*d,a[1]+z*f+nz*d,nx,nz,next]);}u+=l;}return o;};
-  K.inside=(poly,x,z)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[p,q]=poly[j];if(b>z!==q>z&&x<(p-a)*(z-b)/(q-b)+a)c=!c;}return c;};
   K.lights=[];
   W.roof(K);W.walls(K);W.canopies(K);W.square(K);
   // Close by: what stands behind the glass, the open canopies, doors, signs, gutters and the sculpture itself.
-  if(!far)for(const f of Object.values(W.close))f(K);
+  if(!far){const{kit,edge,finish,...parts}=W.close;kit(K);for(const f of Object.values(parts))f(K);K.finish=()=>finish(K);}
   for(const[g,by]of bags)for(const[k,{p,u,n}]of by){const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setAttribute("uv",new T.Float32BufferAttribute(u,2));q.setAttribute("normal",new T.Float32BufferAttribute(n,3));g.add(new T.Mesh(q,k));}
   const from=([x,y,z],[a,b,c],fieldOfView,more)=>{const d=[x-a,y-b,z-c],distance=Math.hypot(...d);return{target:[a,b,c],theta:Math.atan2(d[0],d[2]),phi:Math.acos(d[1]/distance),distance,fieldOfView,...more};};
-  // Old rain on the stone, the parapets and the roof: runs only below real edges.
-  if(!far){const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.3,foot:.3,broad:.08});aged(m.course,"stone",{runs:.3,foot:.2,broad:.08});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.07,top:.14});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
-    // After dark the halls and the underside of the arch are lit in gold.
-    K.lights.push([m.soffit,.5,.5],[m.eave,.3,.5]);const own=new Map([m.soffit,m.eave].map(k=>[k,k.emissive.clone()]));
-    root.userData.setPreviewView=view=>{const night=view==="night";for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;for(const[k,c]of own)night?k.emissive.set(k===m.soffit?"#7d6c3c":"#57482a"):k.emissive.copy(c);hk.strength.value=night?.16:1;};}
+  K.finish?.();
   return P.done({
     harbour:from([-30,6,330],[2,30,60],44),
     roof:from([120,230,260],[0,45,10],40),

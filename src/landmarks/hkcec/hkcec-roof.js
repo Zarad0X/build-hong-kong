@@ -34,13 +34,8 @@
     }};
   // The rounded edge: a light upper lip and a dark lower half, set back a little.
   const edge=(pts,turn,h=thick)=>{const lip=h*.62;
-    // Close by it is a true half-round, in lengths of sheet.
-    if(!far){const P=[[0,0],[.16,.02],[.27,.13],[.3,.3],[.24,.48],[.1,.62]].map(([a,b])=>[a*h*1.25,b*h]),q=turn?[...pts].reverse():pts,o=K.out(q.map(p=>[p[0],p[2]]),1).map((p,i)=>[p[0]-q[i][0],p[1]-q[i][2]]).map(v=>{const l=Math.hypot(...v)||1;return[v[0]/l,v[1]/l];});let u=0;
-      for(let i=1;i<q.length;i++){const l=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1],q[i][2]-q[i-1][2]);if(l<.01)continue;
-        for(let j=1;j<P.length;j++){const at=(n,[a,b])=>[q[n][0]+o[n][0]*a,q[n][1]-b,q[n][2]+o[n][1]*a],N=(n,[a,b])=>{const c=a/h/.38,d=(.3-b/h)/.3,l=Math.hypot(c,d)||1;return[o[n][0]*c/l,d/l,o[n][1]*c/l];};
-          K.quad(m.rim,at(i-1,P[j]),at(i,P[j]),at(i,P[j-1]),at(i-1,P[j-1]),[[u,j*.2],[u+l,j*.2],[u+l,j*.2-.2],[u,j*.2-.2]],g,[N(i-1,P[j]),N(i,P[j]),N(i,P[j-1]),N(i-1,P[j-1])]);}
-        const d=(n,y)=>[q[n][0],q[n][1]-y,q[n][2]];K.quad(m.soffit,d(i-1,h),d(i,h),d(i,lip),d(i-1,lip),undefined,g);u+=l;}
-      return;}for(let i=1;i<pts.length;i++){const[a,b]=turn?[pts[i],pts[i-1]]:[pts[i-1],pts[i]],d=(p,y)=>[p[0],p[1]-y,p[2]];K.quad(m.rim,d(a,lip),d(b,lip),b,a,undefined,g);K.quad(m.soffit,d(a,h),d(b,h),d(b,lip),d(a,lip),undefined,g);}};
+    if(!far)return W.close.edge(K,pts,turn,h,lip);
+    for(let i=1;i<pts.length;i++){const[a,b]=turn?[pts[i],pts[i-1]]:[pts[i-1],pts[i]],d=(p,y)=>[p[0],p[1]-y,p[2]];K.quad(m.rim,d(a,lip),d(b,lip),b,a,undefined,g);K.quad(m.soffit,d(a,h),d(b,h),d(b,lip),d(a,lip),undefined,g);}};
   const normal=(f,s,t)=>{const e=.004,c=v=>Math.min(1,Math.max(0,v)),a=f(c(s-e),t),b=f(c(s+e),t),p=f(s,c(t-e)),q=f(s,c(t+e)),u=[0,1,2].map(i=>b[i]-a[i]),v=[0,1,2].map(i=>q[i]-p[i]);
     let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)*(n[1]<0?-1:1)||1;return n.map(w=>w/l);};
 

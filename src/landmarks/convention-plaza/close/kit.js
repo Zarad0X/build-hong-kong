@@ -33,7 +33,11 @@ kit(K){
   K.escalator=(x,y,z,rise,turn,o={})=>{const e=window.HK_PROPS.escalator({hk,rise,flights:2,gap:.25,directions:["up","down"],balustrade:"glass",light:"skirt",...o});e.position.set(x,y,z);e.rotation.y=turn;body.add(e);return e;};
   const rail=window.HK_PROPS.railing({hk,seed:"convention-plaza"},K.detail);let rails=0;K.railing=o=>{rails++;return rail(o);};
   const letters=window.HK_PROPS.lettering({hk,seed:"convention-plaza"},K.detail);let lines=0;K.letters=o=>{lines++;return letters(o);};
-  K.gather=()=>{if(rails)rail.finish(body);if(lines)letters.finish(body);};
+  K.gather=()=>{if(rails)rail.finish(body);if(!lines)return;letters.finish(body);
+    // The address on the round column: each letter is fixed to the stone, so the lines go round with it.
+    const{a,r,cx,cz}=K.address,s=Math.sin(a),c=Math.cos(a),done=new Set();body.traverse(o=>{const p=o.isMesh&&o.name.startsWith("lettering")&&o.geometry.attributes.position,n=p&&o.geometry.attributes.normal;if(!p||done.has(p))return;done.add(p);
+      for(let i=0;i<p.count;i++){const x=p.getX(i)-cx,z=p.getZ(i)-cz,d=x*s+z*c,u=x*c-z*s,y=p.getY(i);if(d<r-.002||d>r+.08||Math.abs(u)>.75||y<1.4||y>2.7)continue;
+        const t=a+u/r,S=Math.sin(t),C=Math.cos(t);p.setXYZ(i,cx+d*S,y,cz+d*C);if(n){const f=n.getX(i)*s+n.getZ(i)*c,g=n.getX(i)*c-n.getZ(i)*s;n.setXYZ(i,f*S+g*C,n.getY(i),f*C-g*S);}p.needsUpdate=true;}});};
 },
 finish(K){
   const{m,hk,root}=K,aged=window.HK_PROPS.weather({hk});
@@ -42,7 +46,7 @@ finish(K){
   for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across,m.night])aged(k,"paint",{runs:.1,broad:.14});
   aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.24,top:.6});aged(m.rim,"paint",{runs:0,broad:.3,top:.6});aged(m.terrace,"tile",{broad:.16,top:.35});
   K.lights.push([m.drum,1,.25]);aged(m.drum,"paint",{runs:.02,broad:.025,foot:.14});
-  for(const k of[m.soffit,m.under,m.dusk,m.slim,m.blade,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
+  for(const k of[m.soffit,m.under,m.dusk,m.slim,m.blade,m.gap,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
   aged.finish(root);
   // The porch walls are weathered on their own: seen with the low court behind them, they would take on its dusk in spikes.
   const own=window.HK_PROPS.weather({hk});own(m.frameIn,"stone",{runs:.1,foot:.16,broad:.05,patch:0});own(m.bandIn,"stone",{runs:.08,foot:.16,broad:.045});own.finish(K.porch);

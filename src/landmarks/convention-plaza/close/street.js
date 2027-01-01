@@ -53,9 +53,9 @@ street(K){
   for(const[x0,x1,z0,z1,h]of[[-1.5,10.7,38.4,40.3,1],[-.4,9.6,36.4,38.2,1.35]]){const y=slope(z1)+h;B(m.band,x0,x1,-.1,y,z0,z1);P.shrubs([[x0+.5,y-.05,(z0+z1)/2],[x1-.5,y-.05,(z0+z1)/2]],{height:.75,width:1.35,kind:h>1.2?"dark":"green",seed:40+z0});}
   // In front of it (July 2021): crotons with long stiff leaves in green, red and yellow, and a bank of ferns before them.
   {const pos=[],col=[],idx=[],r=hk.rng(717),tones=[[.022,.075,.014],[.035,.11,.018],[.17,.018,.014],[.085,.012,.016],[.26,.17,.025],[.026,.09,.016],[.05,.016,.016]],vein=[.34,.17,.03];
-    for(let i=0;i<96;i++){const x=.1+9.1*((i%48)+r()*.8)/48,z=47.74+.34*Math.floor(i/48)+r()*.14,y=slope(z)+.1,h=.22+.3*r(),n=15+Math.floor(r()*6),t0=Math.floor(r()*7);
+    for(let i=0;i<96;i++){const x=.1+9.1*((i%48)+r()*.8)/48,z=47.74+.34*Math.floor(i/48)+r()*.14,y=slope(z)+.1,h=.3+.36*r(),n=15+Math.floor(r()*6),t0=Math.floor(r()*7);
       // Each leaf: five rows of edge, rib, edge along an arching line.
-      for(let k=0;k<n;k++){const a=k*2.4+r(),rise=1.25-.95*(1-k/n)-.2*r(),l=.27+.12*r(),w=.042+.018*r(),c=Math.cos(a),s=Math.sin(a),q=tones[(t0+(r()<.6?0:Math.floor(r()*7)))%7],f=.75+.5*r(),first=pos.length/3;let out=.02,up=y+h*(.3+.7*k/n),t=rise;
+      for(let k=0;k<n;k++){const a=k*2.4+r(),rise=1.25-.95*(1-k/n)-.2*r(),l=.3+.13*r(),w=.05+.02*r(),c=Math.cos(a),s=Math.sin(a),q=tones[(t0+(r()<.6?0:Math.floor(r()*7)))%7],f=.75+.5*r(),first=pos.length/3;let out=.02,up=y+h*(.3+.7*k/n),t=rise;
         for(const[d,v]of[[0,.25],[.22,.8],[.28,1],[.28,.72],[.22,0]]){out+=Math.cos(t)*d*l;up+=Math.sin(t)*d*l;t-=.42;const e=v*w,lift=.3*e;
           for(const g of[-1,0,1]){pos.push(x+c*out-s*e*g,up+(g?lift:0),z+s*out+c*e*g);col.push(...q.map((b,j)=>(g?b:b*.55+vein[j]*.45)*f));}}
         for(let u=0;u<4;u++)for(let g=0;g<2;g++){const b=first+u*3+g;idx.push(b,b+1,b+3,b+1,b+4,b+3);}}}
@@ -115,8 +115,8 @@ street(K){
   {const box_=mat("#a29c88",.95,0);B(box_,107.5,108.4,.05,1.4,-35.4,-33.6);B(m.rail,108.4,108.42,.1,1.35,-34.52,-34.5);}
   B(mat("#1f5fae",.5,0),107.24,107.3,2.45,2.99,-34.5,-33.6);say("Private Road",hei,600,[107.3,2.83,-34.05],pi/2,.1,.68,"#f2f4f6",{depth:0,off:0});say("私家路",hei,700,[107.3,2.62,-34.05],pi/2,.13,.42,"#f2f4f6",{depth:0,off:0});
   // Office tower: the address on a round granite column beside the dark glass doors (July 2020).
-  {const a=pi*.25,r=1.02,cx=92.14,cz=43.57,at=y=>[cx+r*Math.sin(a),y,cz+r*Math.cos(a)];
-    say("OFFICE TOWER",roman,400,at(2.5),a,.15,1.25,"#3a3d42",{off:.03,depth:.02,spacing:.06});say("CONVENTION PLAZA",roman,400,at(2.27),a,.1,1.1,"#3a3d42",{off:.03,depth:.02,spacing:.06});say("1 HARBOUR ROAD",roman,400,at(2.07),a,.1,1.02,"#3a3d42",{off:.03,depth:.02,spacing:.06});say("會展廣場辦公大樓",ming,500,at(1.82),a,.16,1.25,"#3a3d42",{off:.03,depth:.02,spacing:.06});say("港灣道1號",ming,700,at(1.56),a,.12,.6,"#3a3d42",{off:.03,depth:.02,spacing:.06});}
+  {const a=pi*.25,r=1.02,cx=92.14,cz=43.57;K.address={a,r,cx,cz};const at=y=>[cx+r*Math.sin(a),y,cz+r*Math.cos(a)];
+    say("OFFICE TOWER",roman,400,at(2.5),a,.15,1.25,"#3a3d42",{off:.03,depth:.02,shade:0,spacing:.06});say("CONVENTION PLAZA",roman,400,at(2.27),a,.1,1.1,"#3a3d42",{off:.03,depth:.02,shade:0,spacing:.06});say("1 HARBOUR ROAD",roman,400,at(2.07),a,.1,1.02,"#3a3d42",{off:.03,depth:.02,shade:0,spacing:.06});say("會展廣場辦公大樓",ming,500,at(1.82),a,.16,1.25,"#3a3d42",{off:.03,depth:.02,shade:0,spacing:.06});say("港灣道1號",ming,700,at(1.56),a,.12,.6,"#3a3d42",{off:.03,depth:.02,shade:0,spacing:.06});}
   // ---- Where the footbridges arrive: glass doors under a brown sign (Fleming Road, July 2020 to September 2026), marble hall ----
   const hallway=(x0,x1,z0,z1,y,h)=>{flat(m.floor,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y+.03);flat(m.ceiling,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y+h-.05,{down:true});};
   {const x=[103.6,107.3],z=[18.8,24.5],y=7.5;flat(m.redfloor,[[x[0],z[0]],[x[1],z[0]],[x[1],z[1]],[x[0],z[1]]],y+.03);flat(m.beige,[[x[0],z[0]],[x[1],z[0]],[x[1],z[1]],[x[0],z[1]]],y+2.85,{down:true});

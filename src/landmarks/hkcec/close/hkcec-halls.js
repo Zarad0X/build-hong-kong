@@ -5,13 +5,13 @@
   const glow=(color,day,night)=>{const k=mat(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lit=(color,day,night,warm="#c98f4a")=>{const k=mat(color,.85,0,{emissive:warm,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lamp=glow("#ffe2b0",1.6,5),cove=glow("#ffd699",1.3,5),lantern=glow("#f4f6f2",.45,1.6);
-  const warm=lit("#a8977c",.16,1),cream=lit("#c9c2b2",.20,1),pale=lit("#d9d4c8",.22,1),dusk=lit("#22282b",.02,1.5),timber=lit("#7a5638",.10,1);
-  const rail=mat("#bccfd1",.45,.2),rod=mat("#93a4a8",.4,.3),collar=mat("#8d9a9e",.55,.1),glassRail=m.clear,concrete=mat("#a09f99",.75,.02);
+  const warm=lit("#a8977c",.16,1),cream=lit("#c9c2b2",.20,1),pale=lit("#d9d4c8",.22,1),dusk=lit("#22282b",.02,1.5),timber=lit("#705c4c",.10,1);
+  const rail=mat("#bccfd1",.45,.2),rod=mat("#93a4a8",.4,.3),collar=mat("#8d9a9e",.55,.1),glassRail=m.clear,concrete=mat("#a8a298",.75,.02);
   // Columns of the hall, seen through the pane: close to its own colour, so the cross bars lead.
   const shaft=mat("#9dbcc0",.6,.03,{emissive:"#5d7c80",emissiveIntensity:.3}),girth=mat("#7d999e",.6,.05);
   // Pale lattice ceilings; polished brown marble with light strips (photographs of September 2025).
-  const ceiling=K.clad.tile(lit("#b9b5a9",.16,.9),{color:"#b9b5a9",grout:"#6f6c63",size:[600,600],joint:70,vary:.03,uv:true});
-  const marble=K.clad.tile(mat("#664636",.22,.05,{emissive:"#3a2416",emissiveIntensity:.25}),{color:"#664636",grout:"#4a3328",size:[1200,600],joint:4,vary:.16,gloss:.5,uv:true}),strip2=mat("#c3b6a2",.25,.03);
+  const ceiling=K.clad.tile(lit("#cfcbc0",.30,.9),{color:"#cfcbc0",grout:"#8d897f",size:[600,600],joint:55,vary:.03,uv:true});
+  const marble=K.clad.tile(mat("#664636",.3,.0,{emissive:"#3a2012",emissiveIntensity:.4}),{color:"#664636",grout:"#4a3328",size:[1200,600],joint:4,vary:.16,gloss:.1,uv:true}),strip2=mat("#c3b6a2",.25,.03);
 
   // ---- curtain wall: strong rails across, thin rods behind. What the panes mirror is one picture over the whole front.
   const curtain=(pts,y0,lid,{fine=1.55,truss=1,step=1.875})=>{
@@ -85,7 +85,7 @@
   // October 2020: floor above floor, each a long pale edge with a trough of light; pale walls far behind.
   const G=[8.2,11.9,18.9,26.4,33.9],tops=[11.2,17.9,25.4,32.9],deep=[...ledge,...rev(behind)];
   wall(timber,wallIn,.12,7.2);strip(cove,wallIn,6.5,.18,.02,.24);flat(marble,[...lobby,...rev(wallIn).slice(0,-1)],.14);
-  for(const q of walk(lobby,3.6,-.3,1)){const a=[q[0],q[1]],b=[q[0]-q[2]*13,q[1]-q[3]*13];if(b[0]>68.5&&a[1]<3)beam(body,strip2,[a[0],.13,a[1]],[b[0],.13,b[1]],.06);}for(const d of[3.5,7.5])strip(strip2,out(lobby,-d),.1,.06,0,.34);
+  for(const q of walk(lobby,3.6,-.3,1)){const a=[q[0],q[1]],b=[q[0]-q[2]*13,q[1]-q[3]*13];if(b[0]>68.5&&a[1]<3)beam(body,strip2,[a[0],.14,a[1]],[b[0],.14,b[1]],.09);}for(const d of[3.5,7.5])strip(strip2,out(lobby,-d),.1,.085,0,.34);
   G.forEach((y,i)=>{wall(cream,wallIn,y,i<4?tops[i]:lidW);strip(pale,ledge,y-1,1.45,-.3,.06);strip(cove,ledge,y-1.14,.13,-.5,-.05);strip(collar,ledge,y-1.02,.05,-.02,.1);flat(marble,deep,y+.02);flat(ceiling,deep,y-.95,{down:true});
     wall(glassRail,out(ledge,-.1),y+.46,y+1.1);strip(rail,ledge,y+1.1,.07,-.14,-.06);spots(deep,y-1,3.4,.16);if(i<4)strip(cove,wallIn,tops[i]-.7,.2,.05,.3);});
   // Columns in pairs of warm grey, tied by plates.

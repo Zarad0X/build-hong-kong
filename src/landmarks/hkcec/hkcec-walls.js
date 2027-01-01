@@ -60,7 +60,7 @@
   if(far)wall(m.inside,core,BASE-1,inner);
   const inset=K.out([[-36,101.1],...bow,[28,103.6]],-.8),deep=K.out([[-36,101.1],...bow,[28,103.6]],-4.2);
   Object.assign(K.plan,{core,inner,inset,deep});
-  for(const y of[18.6,26.1])flat(m.floor,[...inset,...rev(core)],y);
+  if(far)for(const y of[18.6,26.1])flat(m.floor,[...inset,...rev(core)],y);
   for(const y of[33.3,40.8,48.3,55.8]){const p=inset.map((q,i)=>[q,deep[i]]).filter(([q])=>under.bow(...q)>y+2&&Math.abs(q[0]+6)<(y>50?14:y>44?21:y>37?27:36));
     wall(m.pale,p.map(q=>q[0]),y-.45,y+.45);flat(m.floor,[...p.map(q=>q[0]),...rev(p.map(q=>q[1]))],y-.45,{down:true});}
   // The glazing bars that run across every pane, and the clips of the lobby glass.
@@ -105,7 +105,7 @@
   const ledge=[[73.6,4],[81.4,-15.2],[79.2,-33.5],[73.4,-53],[70.4,-84.8]],behind=[[67,2.8],[69,-22],[66,-48],[69,-84.8]];
   Object.assign(K.plan,{wallIn,ledge,behind});
   if(far)for(const y of[8.2,11.9,18.9,26.4,33.9]){wall(m.band,ledge,y-1,y+.5);flat(m.floor,[...ledge,...rev(behind)],y);flat(m.inside,[...ledge,...rev(behind)],y-1,{down:true});}
-  flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);
+  if(far)flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);
   if(far)for(const[x,z]of[[84.3,-16.8],[81.8,-34.8],[76,-54.5]])tube(body,m.column,x,lidW(x,z)/2,z,.7,lidW(x,z));
 
   // ---- south: `convention-plaza` closes this line from 8.6 m to the heights below; only what stands above is drawn here.

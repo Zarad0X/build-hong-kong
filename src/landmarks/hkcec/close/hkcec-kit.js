@@ -35,7 +35,7 @@ const P=[[0,0],[.16,.02],[.27,.13],[.3,.3],[.24,.48],[.1,.62]].map(([a,b])=>[a*h
       },
 finish(K){const{m,hk,root}=K;
   // Old rain on the stone, the parapets and the roof: runs only below real edges.
-  const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.2,foot:.25,broad:.05,grain:.11});aged(m.course,"stone",{runs:.2,foot:.2,broad:.05,grain:.11});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.34,top:.4,patch:.14,grain:.16});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
+  const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.2,foot:.25,broad:.05,grain:.11});aged(m.course,"stone",{runs:.2,foot:.2,broad:.05,grain:.11});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.34,top:.4,patch:.07,grain:.16});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
     // After dark the halls are lit, and the underside of the roofs from the glass outwards (K.glow).
     for(const[k,c,v]of[[m.hall,"#d99a3e",.42],[m.lobby,"#e0b478",.2],[m.west,"#8a6a3a",.3],[m.blue,"#1f6a6c",.35],[m.cream,"#6b5a3c",.3]]){const day=k.emissive.clone(),v0=k.emissiveIntensity;K.nights.push(n=>{n?k.emissive.set(c):k.emissive.copy(day);k.emissiveIntensity=n?v:v0;});}
     K.lights.push([m.soffit,.5,.32],[m.eave,.3,.35]);const own=new Map([m.soffit,m.eave].map(k=>[k,k.emissive.clone()]));

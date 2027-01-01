@@ -1,0 +1,3 @@
+## 志蓮淨苑
+
+[志蓮淨苑](https://zarad0x.github.io/build-hong-kong/?building=chi-lin)位於鑽石山志蓮道五號，1998 年以仿唐代檜木榫卯純木構重建，北枕山坡、南以平橋銜接南蓮園池。模型按 OpenStreetMap 平面及 2006 至 2026 年的實景相片製作，自南向北依序重現鳳德道石砌台基、[山門與平橋前庭](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=shanmen)、四方[蓮池院](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=lotus)、鼓樓與鐘樓夾峙的重檐[天王殿](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=tianwang)、中庭草坡置石與銅蓮花寶燈、觀音殿與藥師殿、仿五台山佛光寺東大殿的單檐廡殿頂[大雄殿](https://zarad0x.github.io/build-hong-kong/?building=chi-lin&view=mainhall)，以及第三進藏經樓與兩翼僧舍。鎏金鴟尾、七鋪作斗拱、銅長明燈、白石燈籠、鐘鼓樓鎏金寶頂與中庭銅蓮花寶燈六款構件以 Blender 製作，近景與單體均一致呈現；花崗石鋪地、石階分縫、羅漢松盆景及街面細部以共用街道與植栽系統呈現。藏經樓與僧舍背立面及室內深處屬依對稱規則推定。見[製作筆記](../studio/landmarks/chi-lin.md)。

@@ -42,7 +42,7 @@ window.WAN_CHAI_PIER={
   seats:[[[-6.6,-30.7],[-3.5,-30.7],[-3.7,-29.5],[-5.5,-29.5],[-5.5,-28.5],[-6.6,-28.4]],[[1.8,-30.7],[6.4,-30.7],[6.4,-28.5],[5.3,-28.5],[5.3,-29.5],[2.1,-29.6]],[[-6.7,-19.1],[-4,-21.5],[-2.5,-21.5],[-6.6,-17.8]],[[3.9,-20.4],[4.4,-21.4],[6.3,-20.8],[6.3,-19.7]]],
   benches:[[-11.2,-22.2,-4.1],[10.95,-22.1,-4.1],[-11.2,-.1,18.6],[10.95,-.3,15.5]],
   lights:[[-7.76,-28.7],[7.4,-28.7],[7.43,-23.45],[-7.77,-22.7],[7.36,-15],[-7.75,-13.8],[7.45,-12.3],[-7.87,-10.35],[7.4,-4.1],[-7.8,-2.8]],
-  trees:[[-4.2,-5.6,4.1],[-4.6,-9.6,3.6,.86],[4.6,-8.6,3.2],[5.1,-5,3],[-5,-16.5,5.7],[5.2,-26.3,2.8],[-11.1,25.5,5.1],[-10.8,28.5,5.2],[-11.1,32.4,5.4],[10.6,22,2.6]],
+  trees:[[-4.2,-5.6,4.1],[-4.6,-9.6,3.6,1],[4.6,-8.6,3.2],[5.1,-5,3],[-5,-16.5,5.7],[5.2,-26.3,2.8],[-11.1,25.5,5.1],[-10.8,28.5,5.2],[-11.1,32.4,5.4],[10.6,22,2.6]],
   aerials:[[-7.85,41.6,14.2],[-6.9,42,14.1],[-6.05,42.3,14.1],[-4.3,42.9,13.1],[-3.1,43.1,13.2],[-1.95,43.4,13.7],[-.05,43.5,13.75],[1.7,43.25,13.2],[2.95,43,13.7],[5.05,42.7,13.6],[6.55,42.15,14],[7.7,41.5,13]],
   // Glass canopies on the shore. The large one is cut across at `cut`.
   glass:{x:[-2.3,9],z:[42.8,72.8],cut:47.5,posts:[.6,6],rows:[47.5,50.2,56.8,60.6],masts:[[.6,47.5],[6,47.5],[6,67]],clad:56,edge:5.2,
@@ -135,9 +135,12 @@ window.buildWanChaiPier=detail=>{
       const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(b[1]-a[1])/l,-(b[0]-a[0])/l],k=(c[0]-a[0])*n[0]+(39-a[1])*n[1]<0?-.15:.15,h=(y+S.soffit)/2;beam(roof,m.fascia,[a[0]+n[0]*k,h,a[1]+n[1]*k],[b[0]+n[0]*k,h,b[1]+n[1]*k],.3,S.soffit-y+.02);};
     const rib=(a,b,y)=>beam(roof,m.fascia,[a[0],(y+S.soffit)/2,a[1]],[b[0],(y+S.soffit)/2,b[1]],.52,S.soffit-y+.05);
     both(s=>{const rim=smooth(S.eave.slice(12)),cut=rim.findIndex(p=>p[0]<7),o=q=>side(s,q);
-      lens(o(rim.slice(0,cut+1)),...o([[9.35,40.95],[6.95,42.35]]),9.42);lens(o(rim.slice(cut)),...o([[6.95,42.35],[.05,43.45]]),9.42);
+      lens(o(rim.slice(0,cut+1)),...o([[9.3,40.85],[6.95,42.2]]),9.3);lens(o(rim.slice(cut)),...o([[6.95,42.2],[.05,43.3]]),9.3);
       rib(...o([[7.05,42.2],[7.1,39.7]]),9.36);rib(...o([[9.3,40.8],[7.1,39.4]]),9.5);
-      lens(o(S.eave.slice(5,8)),...o([[13.75,36.5],[15.75,38.95]]),9.75);lens(o(S.eave.slice(8,10)),...o([[15.6,39.75],[14.5,40.95]]),9.75);rib(...o([[15.75,39.35],[12.2,39.1]]),9.72);});
+      // The trough at the head of the stairs: one folded soffit, sloping in from the rim to a flat plate that runs up to the slate wall.
+      const all=smooth(S.eave),near=p=>all.findIndex(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1e-6),f=near(S.eave[5]),e=near(S.eave[9]),foot=[[13.72,36.6],[14.85,37.95],[15.7,38.9],[15.5,39.7],[14.5,40.95]],step=(e-f)/4,inn=q=>{const k=Math.min(3,Math.floor(q/step));return at(foot[k],foot[k+1],q/step-k);};
+      for(let q=0;q<e-f;q++){const a=all[f+q],b=all[f+q+1],c=inn(q),d=inn(q+1);away(roof,m.fascia,[[X(s,a[0]),S.soffit-.02,a[1]],[X(s,b[0]),S.soffit-.02,b[1]],[X(s,d[0]),9.74,d[1]],[X(s,c[0]),9.74,c[1]]],[X(s,14),12,38.7]);}
+      slab(roof,m.fascia,side(s,[...foot,[11.1,38.2],[11.6,36.6]]),9.74,S.soffit-9.74);});
     rib([S.axis,43.35],[S.axis,39.8],9.36);}
 
   // ======== Behind the columns ========
@@ -195,10 +198,10 @@ window.buildWanChaiPier=detail=>{
     slab(base,m.fascia,side(s,[...out,...S.platform.slice(10)]),5.22,1.38);band(base,m.band,grow,5.55,6.65);band(base,m.rail,grow,6.65,7.85);
     line(base,m.steel,ring.map(([x,z])=>[x,7.6,z]),.07);
     // Wedge under the look-out: from the outer edge it slopes down to a foot that lies across the slate wall at 4.35 m, above the white base.
-    {const q=(d,z,y)=>p([d,z],y),A=q(18.5,40.5,5.24),C=q(16.6,44.1,5.24),F=q(17.1,38.9,4.35),G=q(15.05,41.2,4.35),F2=q(17.1,38.9,5.3),G2=q(15.05,41.2,5.3),c=q(16.8,41.2,5.1);away(base,m.fascia,[A,C,G,F],c);away(base,m.fascia,[F,G,G2,F2],c);away(base,m.fascia,[A,F,F2,A],c);away(base,m.fascia,[C,G,G2,C],c);
-      const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rib=(a,b)=>beam(base,m.fascia,a,b,.34,.3);rib(mix(A,C,.04),mix(F,G,.05));rib(mix(C,A,.04),mix(G,F,.05));}
+    {const q=(d,z,y)=>p([d,z],y),A=q(18.5,40.5,5.24),C=q(15.53,43.83,5.24),F=q(17.1,38.9,4.35),G=q(15.05,41.2,4.35),F2=q(17.1,38.9,5.3),G2=q(15.05,41.2,5.3),c=q(16.8,41.2,5.1);away(base,m.fascia,[A,C,G,F],c);away(base,m.fascia,[F,G,G2,F2],c);away(base,m.fascia,[A,F,F2,A],c);away(base,m.fascia,[C,G,G2,C],c);
+      const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rib=(a,b)=>beam(base,m.fascia,a,b,.34,.3);rib(mix(A,C,.04),mix(F,G,.05));beam(base,m.fascia,q(17.2,38.79,4.33),q(14.95,41.31,4.33),.5,.16);}
     // Switch cabinet on the west side, beside the post of the low canopy.
-    if(s<0){const r=-.25,w=(k,u,y,v,a,h,b)=>box(base,k,-14.83+u*Math.cos(r)+v*Math.sin(r),y,49.68-u*Math.sin(r)+v*Math.cos(r),a,h,b,r);w(m.slateEdge,0,.05,0,.94,.1,.82);w(m.post2,0,.57,0,.88,.94,.76);w(m.post2,0,1.06,0,.94,.05,.82);if(!far){w(m.black,0,.56,.385,.78,.8,.02);for(let k=-4;k<5;k++)w(m.dark,k*.085,.56,.4,.03,.78,.025);}}
+    if(s<0){const r=-.12,w=(k,u,y,v,a,h,b)=>box(base,k,-14.13+u*Math.cos(r)+v*Math.sin(r),y,49.2-u*Math.sin(r)+v*Math.cos(r),a,h,b,r);w(m.post2,-.18,.09,-.12,1.15,.18,.6);w(m.post2,0,.565,0,1.1,.77,.76);if(!far){w(m.black,0,.56,.385,1.0,.64,.02);for(let k=-5;k<6;k++)w(m.post2,k*.09,.56,.4,.02,.62,.03);}}
   });
   band(base,m.band,[[X(-1,8.4),43.92],[X(-1,7.3),43.66],[X(1,7.3),43.66],[X(1,8.4),43.92]],2.9,3.65);band(base,m.rail,[[X(-1,8.4),43.92],[X(-1,7.3),43.66],[X(1,7.3),43.66],[X(1,8.4),43.92]],3.65,4.75);
 

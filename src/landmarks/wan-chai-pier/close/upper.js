@@ -8,7 +8,7 @@ window.WAN_CHAI_PIER_UPPER=(K,detail)=>{
   // gives back the warm lamps above and the dark floor below; `line` draws the joints of its sheets, `fold` its upright brushing.
   const eye={hkEye:{value:hk.view.eye},hkAtlas:{value:hk.atlas}},eyeDecl="uniform vec3 hkEye;uniform bool hkAtlas;",seen=`vec3 sn=inverseTransformDirection(normal,viewMatrix),mv=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(hkWorld-(hkAtlas?hkEye:cameraPosition)),mr=reflect(mv,sn);`;
   K.sheen=(k,key,{amount=.6,line="",low="vec3(.045,.043,.04)",high="vec3(.21,.205,.19)"}={})=>hk.shader(k,"wan-chai-metal-"+key,seen+`float mu=hkPos.x+hkPos.z;mr.y+=.10*(wpNoise(vec2(mu*3.,hkPos.y*1.3))-.5);float mbar=pow(.5+.5*cos(mr.x*7.+mr.z*5.+hkPos.y*.5),4.);
-    vec3 mroom=mix(${low},${high},smoothstep(-.25,.45,mr.y))+vec3(.26,.225,.17)*mbar*(.35+.65*smoothstep(-.3,.2,mr.y));float mst=1.-smoothstep(.2,.7,fwidth(mu*90.));mroom*=.8+.4*mix(.5,wpHash(vec2(floor(mu*90.),3.)),mst);outgoingLight=mix(outgoingLight,mroom*(.55+1.1*diffuseColor.rgb),${amount.toFixed(2)});${line}`,eye,noise+eyeDecl);
+    vec3 mroom=mix(${low},${high},smoothstep(-.25,.45,mr.y))+vec3(.26,.225,.17)*mbar*(.35+.65*smoothstep(-.3,.2,mr.y));float mst=1.-smoothstep(.2,.7,fwidth(mu*90.));mroom*=.55+.9*smoothstep(.15,.85,.5+.5*sin(mu*9.+2.2*wpNoise(vec2(mu*1.7,hkPos.y*.35))));mroom*=.8+.4*mix(.5,wpHash(vec2(floor(mu*90.),3.)),mst);outgoingLight=mix(outgoingLight,mroom*(.55+1.1*diffuseColor.rgb),${amount.toFixed(2)});${line}`,eye,noise+eyeDecl);
   // Piles: even dark slate grey, straight into the water; only the last hand's breadth is wet and dark.
   if(detail===undefined)hk.shader(m.pile,"wan-chai-piles",`float one=wpHash(floor(vec2(hkPos.x*.9,hkPos.z*1.18))+4.),pn=wpNoise(vec2((hkPos.x+hkPos.z)*7.,hkPos.y*3.));outgoingLight*=.9+.16*one+.10*(wpNoise(vec2((hkPos.x+hkPos.z)*5.,hkPos.y*.6))-.5);
     outgoingLight*=1.-.45*smoothstep(-2.55,-2.85,hkPos.y+.22*(pn-.5));outgoingLight*=.72+.28*smoothstep(-1.9,-.4,hkPos.y);`,{},noise);
@@ -121,7 +121,7 @@ window.WAN_CHAI_PIER_UPPER=(K,detail)=>{
 
   // Condensers and small grilles hung at the shore end of the ground floor, both sides; the white soil pipe along the last bay.
   const disc=new T.CylinderGeometry(1,1,1,18),lie=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),pi/2);
-  both(s=>{for(const z of [29.25,30.35,34.7]){B(base,z>34?louvre:unit,X(s,12.3),X(s,12.85),2.25,3,z-.45,z+.45);emit(base,grille,disc,X(s,12.855),2.62,z-.06,.3,.02,.3,lie);emit(base,unit,disc,X(s,12.862),2.62,z-.06,.09,.02,.09,lie);B(base,brown,X(s,12.25),X(s,12.9),2.16,2.22,z-.55,z+.55);}
+  both(s=>{for(const z of s<0?[29.25,30.35]:[29.25,30.35,34.7]){B(base,z>34?louvre:unit,X(s,12.3),X(s,12.85),2.25,3,z-.45,z+.45);emit(base,grille,disc,X(s,12.855),2.62,z-.06,.3,.02,.3,lie);emit(base,unit,disc,X(s,12.862),2.62,z-.06,.09,.02,.09,lie);B(base,brown,X(s,12.25),X(s,12.9),2.16,2.22,z-.55,z+.55);}
     for(const z of [22.6,28.6])for(let k=0;k<4;k++)B(base,slat,X(s,12.4),X(s,12.46),2.72+k*.09,2.77+k*.09,z-.25,z+.25);
     beam(base,pipe,[X(s,12.9),2.78,33],[X(s,12.9),2.86,36.6],.12);tube(base,pipe,X(s,12.9),1.35,35.4,.07,2.8,.07,10);});
 };

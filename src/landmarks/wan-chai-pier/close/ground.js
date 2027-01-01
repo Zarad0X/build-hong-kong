@@ -134,7 +134,7 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   const letters=K.letters,zh="'PingFang HK','Noto Sans TC',sans-serif",en="Helvetica,Arial,sans-serif",blue="#1668a8",ink="#f4f6f5";
   const board=(x,y,z,w,h,rows,colour=blue,turn=0)=>{const ux=Math.cos(turn),uz=-Math.sin(turn),nx=Math.sin(turn),nz=Math.cos(turn);B(base,alu,x-Math.abs(ux)*(w/2+.03)-Math.abs(nx)*.04,x+Math.abs(ux)*(w/2+.03)+Math.abs(nx)*.04,y-h/2-.03,y+h/2+.03,z-Math.abs(uz)*(w/2+.03)-Math.abs(nz)*.04,z+Math.abs(uz)*(w/2+.03)+Math.abs(nz)*.04);
     const k=board[colour]??=mat(colour,.5,0,{...over1,emissive:colour,emissiveIntensity:.18});box(base,k,x+nx*.045,y,z+nz*.045,w,h,.012,turn);
-    for(const [text,dx,dy,height,col=ink,font=en,width] of rows)letters({text,font,weight:font===zh?600:500,at:[x+ux*dx+nx*.053,y+dy,z+uz*dx+nz*.053],turn,height,...(width?{width}:{}),depth:0,colour:col,light:"face",lightColour:col});};
+    for(const [text,dx,dy,height,col=ink,font=en,width] of rows)letters({text,font,weight:font===zh?600:500,at:[x+ux*dx+nx*.07,y+dy,z+uz*dx+nz*.07],turn,height,...(width?{width}:{}),depth:0,colour:col,light:"face",lightColour:col});};
   const arrow=(x,y,z,h)=>{const k=arrow.k??=mat(ink,.5,0);B(base,k,x-h*.1,x+h*.1,y-h*.5,y+h*.1,z,z+.006);face(base,k,[x-h*.36,y,z+.004],[x+h*.36,y,z+.004],[x,y+h*.5,z+.004],[x,y+h*.5,z+.004]);};
   const clock=(x,y,z,w=1.05,h=.38)=>{board(x,y,z,w,h,[["本班船",w*.24,.07,.1,"#4b5054",zh],["This Sailing",w*.24,-.09,.065,"#4b5054"]],"#dcdedd");B(base,blackM,x-w*.44,x-.02,y-.12,y+.12,z+.05,z+.06);letters({text:"18:32",font:"Arial,Helvetica,sans-serif",weight:700,at:[x-w*.22-.01,y,z+.061],height:w*.105,depth:0,colour:"#ff3b2a",light:"face"});};
   // Over the entrance from the shore (13 October 2022); the star on either side is the company's mark and is left out.
@@ -155,7 +155,10 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   // Token board beside the machine.
   {const z=-9.23+.535;for(const [t,x,y,h,f] of [["八達通",L-.99,1.72,.06,zh],["Octopus",L-.99,1.6,.04,en],["Card",L-.99,1.54,.035,en],["購買代幣",L-.69,1.7,.055,zh],["Purchase",L-.69,1.35,.045,en],["Token",L-.69,1.28,.045,en]])letters({text:t,font:f,weight:600,at:[x,y,z],height:h,depth:0,colour:ink});}
   // On the long west side, between the columns of the upper floor (13 October 2022).
-  // The cloth has faded. The drawing at its right end, a boat before a clock tower, is our own and plainer than the printed one.
-  board(X(-1,12.62),4.75,18.64,5.4,.82,[["天星小輪往尖沙咀",-.35,.17,.3,ink,zh],['"Star" Ferry To Tsim Sha Tsui',-.35,-.2,.2]],"#6f90b4",-Math.PI/2);
-  {const k=mat("#dfe6ea",.7,0),x=X(-1,12.62)-.055,d=(z0,z1,y0,y1)=>B(base,k,x-.004,x,y0,y1,z0,z1);d(20.0,21.05,4.47,4.56);d(20.12,20.95,4.58,4.68);d(20.22,20.85,4.70,4.78);for(let z=20.3;z<20.8;z+=.12)d(z,z+.07,4.8,4.86);d(20.5,20.58,4.86,4.96);d(21.0,21.14,4.6,5.0);d(20.97,21.17,5.0,5.04);d(21.03,21.11,5.04,5.1);}
+  // The cloth has faded. Words and drawing are painted into one sheet, so that they still show from the promenade 40 m away. The drawing at
+  // its right end, a boat before a clock tower, is our own and plainer than the printed one.
+  board(X(-1,12.62),4.75,18.64,5.4,.82,[],"#5f87b0",-Math.PI/2);
+  {const sheet=hk.canvas(1620,246,(c,w,h)=>{c.fillStyle="#5f87b0";c.fillRect(0,0,w,h);c.fillStyle="#f6f8f7";c.textAlign="center";c.textBaseline="middle";c.font=`600 104px ${zh}`;c.fillText("天星小輪往尖沙咀",w*.45,h*.33);c.font=`600 66px ${en}`;c.fillText('"Star" Ferry To Tsim Sha Tsui',w*.45,h*.76);
+      c.fillStyle="#e6edf0";const d=(x0,x1,y0,y1)=>c.fillRect(x0,y0,x1-x0,y1-y0);d(1215,1530,180,207);d(1250,1500,144,174);d(1280,1470,114,138);for(let x=1305;x<1450;x+=36)d(x,x+20,90,108);d(1365,1388,60,90);d(1515,1557,48,168);d(1506,1566,36,48);d(1524,1548,18,36);});
+    emit(base,mat("#ffffff",.75,0,{map:sheet,emissive:"#ffffff",emissiveMap:sheet,emissiveIntensity:.12,...over1}),new T.PlaneGeometry(1,1),X(-1,12.62)-.08,4.75,18.64,5.4,.82,1,-Math.PI/2);}
 };

@@ -72,8 +72,8 @@ window.WAN_CHAI_PIER_ROOF=(K,detail)=>{
       twig=(a,b,w)=>{put([a[0]-w,a[1],a[2]],[a[0]+w,a[1],a[2]],b,bark);put([a[0],a[1],a[2]-w],[a[0],a[1],a[2]+w],b,bark);put([a[0],a[1]-w,a[2]],[a[0],a[1]+w,a[2]],b,bark);};
     S.trees.forEach(([x,z,h,shed],i)=>{const t=hk.rng(61+i*7),west=z>18,y=R+(z<-11||west?.3:1.2),full=1-(shed??(west?-.5:.4)),L=[[x,y,z]];
       for(let k=1;k<=6;k++)L.push([L[k-1][0]+(t()-.5)*.045*h,y+h*k/6,L[k-1][2]+(t()-.5)*.045*h]);for(let k=0;k<6;k++)rod(roof,stem,L[k],L[k+1],.02*h*(1-k/6.6)*.55);
-      const n=Math.round(5+h*(west?2.1:1.6));let a=t()*6.3;
-      for(let j=0;j<n;j++){const f=.24+.7*(j+t()*.5)/n,at=f*6,o=mixed(L[Math.floor(at)],L[Math.floor(at)+1],at%1),reach=h*(west?.5:.44)*(1.06-f*.82)*(.55+.6*t())*(f<.34?.8:1);a+=2.1+t()*.9;
+      const n=Math.round(5+h*(west?2.1:shed===1?3.4:2.3));let a=t()*6.3;
+      for(let j=0;j<n;j++){const f=.24+.7*(j+t()*.5)/n,at=f*6,o=mixed(L[Math.floor(at)],L[Math.floor(at)+1],at%1),reach=h*(west?.5:.82)*(1.06-f*.82)*(.55+.6*t())*(f<.34?.8:1);a+=2.1+t()*.9;
         const up=reach*(.16+.3*t()),bend=[Math.cos(a),Math.sin(a)],p=q=>[o[0]+bend[0]*reach*q,o[1]+up*q*q,o[2]+bend[1]*reach*q];for(let k=0;k<3;k++)rod(roof,stem,p(k/3),p((k+1)/3),.014*(1-k*.27));
         const m=Math.max(4,Math.round(reach*4.6));for(let k=0;k<m;k++){const q=.28+.72*(k+t()*.6)/m,b=a+(k%2?1:-1)*(.5+t()*.6),l=(.22+t()*.3)*(1.25-q*.5),c=p(Math.min(1,q)),e=[c[0]+Math.cos(b)*l,c[1]+.05+t()*.16,c[2]+Math.sin(b)*l];twig(c,e,.006);
           for(let u=0;u<Math.round(17*full*(.5+t()));u++){const v=mixed(c,e,.35+t()*.75),d=.05+t()*.035,g=t()*6.3,s=[v[0]+(t()-.5)*.26,v[1]+(t()-.5)*.13,v[2]+(t()-.5)*.26],w=[Math.cos(g)*d,(t()-.5)*d,Math.sin(g)*d],r2=[-w[2]*.55,(t()-.3)*d*.8,w[0]*.55],k2=t(),tone=k2>.9?[.16,.10,.05]:[.045+k2*.035,.085+k2*.045,.032];

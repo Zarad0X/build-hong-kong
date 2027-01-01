@@ -58,7 +58,7 @@ window.WAN_CHAI_PIER_SOUTH=(K,detail)=>{
     const inn=q=>mix(centre,q,1-.34/Math.hypot(q[0]-centre[0],q[1]-centre[1])),path=ring.map(inn);for(const [y,r] of [[7.66,.035],[7.48,.016],[6.72,.016]])rods(base,inner,path.map(q=>p(q,y)),r);
     const bars=Math.round(whole/.14);for(let j=0;j<=bars;j++){const q=inn(spot(j*whole/bars)[0]);beam(base,inner,p(q,6.6),p(q,7.66),j%9?.016:.04,j%9?.016:.04);}
     beam(base,m.fascia,p([13.3,44.95],5.5),p([15.2,42.55],5.5),.2,.5);
-    const pipe=mat("#cfcdc4",.5,.05);rods(base,pipe,[p([18.1,41.2],5.12),p([17.5,41.35],5.0),p([16.55,40.35],4.45),p([16.1,40.35],4.25),p([15.7,40.9],4.2)],.03);
+    const pipe=mat("#cfcdc4",.5,.05);rods(base,pipe,[p([17.05,42.1],5.12),p([16.75,41.5],4.96),p([16.4,40.65],4.62),p([16.1,40.98],4.62),p([15.85,40.4],4.36)],.03);
     // Grille and white electrical box in the wall beside the entrance, as on the east side in 2022.
     B(base,m.grey,X(s,8.42),X(s,8.38),.35,1.15,42.3,43.3);
   });
@@ -68,7 +68,7 @@ window.WAN_CHAI_PIER_SOUTH=(K,detail)=>{
   for(let x=-8;x<8;x+=1.6)rod(base,steel,[x,3.6,43.45],[x,4.6,43.45],.02);
   // Pipes, cable trays and two round lamps under the big curved roof.
   const pipe=mat("#c9c7be",.55,.05),tray=mat("#8f9391",.6,.3);
-  for(const [z,y] of [[38.9,9.85],[40.6,9.9]])rods(base,pipe,[[-9,y,z],[9,y,z]],.06);beam(base,tray,[-8,9.7,39.9],[8,9.7,39.9],.3,.07);for(const x of [-4.6,3.4])rods(base,pipe,[[x,9.9,38.6],[x,9.9,42.4]],.05);
+  for(const [z,y] of [[38.9,9.85],[40.6,9.9]])rods(base,pipe,[[-9,y,z],[9,y,z]],.06);beam(base,tray,[-8,9.7,39.9],[8,9.7,39.9],.3,.07);const dark=mat("#3f4443",.7,.2);for(const [z,y,w] of [[38.15,9.5,.34],[38.6,9.62,.26],[39.05,9.48,.3]]){for(const e of [-w/2,w/2])beam(base,dark,[-6.9,y,z+e],[6.6,y,z+e],.03,.09);for(let x=-6.8;x<6.6;x+=.42)beam(base,dark,[x,y-.02,z-w/2],[x,y-.02,z+w/2],.03,.03);for(let x=-6;x<6.6;x+=2.4)rod(base,dark,[x,y,z],[x,10.08,z],.012);}for(const x of [-4.6,3.4])rods(base,pipe,[[x,9.9,38.6],[x,9.9,42.4]],.05);
   for(const x of [-4.1,3.7]){emit(base,m.grey,round,x,9.95,42,.16,.14,.16);emit(base,lamps,round,x,9.87,42,.13,.03,.13);}
   // White strip lamps along the underside of the gallery, over the entrance.
   for(let x=-6;x<7;x+=2.9){B(base,m.panel,x-.72,x+.72,3.02,3.12,43.1,43.24);B(base,lamps,x-.68,x+.68,2.98,3.03,43.12,43.22);}

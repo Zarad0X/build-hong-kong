@@ -13,7 +13,7 @@
   ],
   "heading": 354,
   "height": 16,
-  "breadth": 82,
+  "breadth": 120,
   "shape": "兩層白色碼頭伸進維港，上層一排樹枝形斜柱撐起種滿簕杜鵑的天台；南端兩邊各有大樓梯、深灰斜牆和綠玻璃弧形觀景台。",
   "credit": "2014 年 8 月 30 日啟用",
   "builtBy": "Zarad0X",
@@ -106,11 +106,15 @@
     ],
     [
       "west",
-      "西面斜柱"
+      "西面斜柱與渡輪"
     ],
     [
       "south",
       "大樓梯與觀景台"
+    ],
+    [
+      "hall",
+      "地面通道"
     ],
     [
       "roof",
@@ -119,6 +123,10 @@
     [
       "sea",
       "由海上看"
+    ],
+    [
+      "night",
+      "夜間"
     ]
   ],
   "scenery": [
@@ -126,7 +134,12 @@
     "wan-chai-pier_green"
   ],
   "props": [
-    "grove"
+    "grove",
+    "weather",
+    "railing",
+    "lettering",
+    "street",
+    "starferry"
   ],
   "shadows": true,
   "closeUp": [

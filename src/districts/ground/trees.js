@@ -11,7 +11,7 @@ window.buildStreetTrees=function(id,{reach=420,most=240,low=400}={}){
   // and the two green shrubs are one as well; the third size of tree, the largest acacia and a terminalia are then the second size drawn larger.
   const tufts=window.HK_STREET_OLD?models.push({kind:"tuft",seed:1},{kind:"tuft",seed:2},{kind:"tuft",seed:3,tint:[1.75,1.62,1.15]})-3:0;
   // Terminalias of gardens, in level tiers: only where an area asks for one, by a fourth value below 0, the height in decimetres.
-  const tiers=(window.HK_STREET_FRONTS?.[id]?.shrubs??[]).some(q=>q[5]===3&&q[4]<0)?models.push({kind:"terminalia",r:3,h:8,seed:3})-1:0;
+  const tiers=(window.HK_STREET_FRONTS?.[id]?.shrubs??[]).some(q=>q[5]===3&&q[4]<0)?models.push({kind:"terminalia",r:3,h:8,seed:3,tint:[.62,.7,.95]})-1:0;
   const planted=(x,y,z,r,kind)=>{
     if(kind===.5)return {...planted(x,y,z,r,0),pale:true,early:.4};
     const palm=kind;
@@ -51,7 +51,7 @@ window.buildStreetTrees=function(id,{reach=420,most=240,low=400}={}){
       else if(m.kind==="tuft"&&detail==="map")grow.shrubs([[0,0]],{height:1,width:1,kind:"dark",tint:[.98,.98,.82].map((k,i)=>k*(m.tint?.[i]??1)),seed:m.seed});
       else if(m.kind==="tuft"){const {tuft,TUFT:[w,h]}=window.HK_STREET_OLD;tuft(grow,m.seed,m.tint);group.scale.set(1/w,1/h,1/w);}
       else if(m.kind==="bush")grow.shrubs([[0,0]],{height:1,width:1,kind:"dark",tint:m.tint.map(k=>k*(detail==="map"?1.9:1)),seed:m.seed});
-      else grow.tree(0,0,0,m.h,{kind:m.kind,spread:m.r*2.15,seed:m.seed,tint:[[1.02,1,.95],[.93,.97,.86],[1.1,1.03,.9]][n%3].map((k,i)=>k*bright*leaves[i])});
+      else grow.tree(0,0,0,m.h,{kind:m.kind,spread:m.r*2.15,seed:m.seed,tint:[[1.02,1,.95],[.93,.97,.86],[1.1,1.03,.9]][n%3].map((k,i)=>k*bright*leaves[i]*(m.tint?.[i]??1))});
       grow.plant("street");group.updateMatrixWorld(true);
       const list=[];group.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);{const p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)<0&&m.kind!=="bush")p.setY(i,0);}if(detail==="map"&&m.kind!=="palm"&&m.kind!=="foxtail"&&m.kind!=="bush")rough(g);const copy=new T.InstancedMesh(g,o.material,copies);copy.count=0;copy.boundingSphere=wide;copy.name="street-trees";root.add(copy);list.push(copy);});
       return list;

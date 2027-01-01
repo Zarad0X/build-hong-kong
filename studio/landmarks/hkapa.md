@@ -56,6 +56,82 @@
 | 海報 | 兩處：缺口右牆 8.5 × 11.4 米、劇院角柱 9.1 × 12.2 米 | [2022-12-19](https://commons.wikimedia.org/wiki/File:HK_香港島北_Island_North_Wan_Chai_告士打道_Gloucester_Road_HKAPA_December_2022_Px3_01.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_03.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_02.jpg) | 照片 | 兩款不同的原創圖案，字位只畫短線，不抄原圖。依據說明：量度；內容隨節目更換。教學樓東南角柱 2019-03 有過一幅，官方模型的貼圖（圖中海報是 2023-10）那面牆是空的，以較新的為準，不做 | 符合 |
 | 周邊：街道、樹、鄰樓 | 街道、行人路、街樹和天橋屬街區；這裏只有高 3.6 米的花園平台、4 道梯級、平台下的窗帶（高 1.25 米）和行政樓入口（闊 4.7 米）、旋轉梯和高 2.9 米的矮牆 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/)；[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg) | 量度 | 不鋪地面 | 符合 |
 
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2023-03
+
+建模者 製作代理（Claude Opus 5.6）
+
+草模對照 2027-01-01，7 張照片：大樓梯按照片改為 13＋7 級並移近 1.4 米，閘高改 2.0 米；圓形劇場鼓身由實牆改為玻璃幕牆加簷帶；平台加窗帶和行政樓入口；補東南角柱第三處海報；玻璃反光調低，新翼批盪調暖。
+
+交付版本 3bc01d900c973d288af1：#2 #3 #7 #9 #12 #13 #15 #16 #17 #18
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | 獨立複核子代理（Claude Opus 5.6） | db4c6282f167cae36424 | 街上 8、近牆 8 |
+| 2 | 獨立複核子代理（Claude Opus 5.6），第 2 輪 | df0740452a012788067b | 街上 8、近牆 8 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_02.jpg) 三角形體、高低、主色和南面桁架窗一眼認得；屋頂設備和石板已大致補上，只剩疏密和顏色小處 |
+| 街上看 | 不合格 | 南、北、東三面都認得，東面樓梯已補；但東南尖角高牆的大海報與接近年份的官方圖不符。西面花園一側沒有有日期的街上照片 |
+| 走近看 | 合格 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) 校名牌近看字形和校徽都對；石碑有石紋和刻字行列，只是太淡 |
+| 體量與比例 | 不合格 | 教學大樓南面和北面欠的窗都已補齊，體量相符；但玻璃廳屋頂尖端下有一條官方圖沒有的斜柱 |
+| 金屬 | 合格 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) 幕牆框的粗幼和顏色已接近；喉管有接環，只欠銀亮反光 |
+| 玻璃 | 合格 | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_02.jpg) 桁架窗大多近黑，連接處是深藍灰；玻璃廳已是青綠色，簷口順滑 |
+| 石材磚瓦 | 合格 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg) 坑紋、水痕和梯級污漬都有了，雙橫線已除；附樓和矮牆量色接近，外牆仍偏亮 |
+| 標誌構件 | 合格 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) 三角校徽四件的形狀和位置正確，「演藝」是同一手連筆行草，藝字末筆的大圈也在 |
+| 入口與地面層 | 不合格 | 北面車輛入口已有橋、喉管、窗、門和小校名牌；但玻璃廳兩個門口是純黑平面，平台上一眼看到 |
+| 室內 | 不合格 | 中庭佈局和氣氛已認得是同一處，不再嚴重；廊後純黑、沒有暖黃射燈光、指示牌空白，仍然削弱真實感 |
+| 綠植 | 合格 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) 教學大樓矮頂女兒牆邊的零星小草位置一致；中庭欄邊的垂植也與 10.jpg 相近。街樹和地面花園不計（沿用第 1 輪） |
+| 周邊 | 不適用 | 街道、行人路、周圍地面、街樹、牆外天橋和鄰樓由其他人製作，按委託不計（沿用第 1 輪） |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 校名牌的三角標誌和「演藝」書法字 | 標誌構件 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) | 牌右側有赭紅色三角組成的校徽，約佔字高全部；「演藝」是連筆行草，藝字末筆捲成大圈（07.jpg 同） | 牌右側空白，沒有校徽；「演藝」用了普通楷體字形。南面入口旁的校名同樣沒有校徽 | 嚴重 | 照 12.jpg 描出校徽（四件多邊形）和兩個行草字的輪廓，做成薄浮雕或透明貼圖；南面入口那一組共用同一件 | 1→2 | 複核者確認已修正 |
+| 中庭 | 室內 | [2019-09-21](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_香港演藝學院_HKAPA_wc_Campus_開放日_Open_Day_September_2019_SSG_06.jpg) | 廊底和廊後很暗，一排暖黃射燈；廊後是深色玻璃和門；左邊有兩段折返的紫色梯級樓梯，欄板厚重；玻璃門廊內看得到門、海報和室內 | 佈局已對：折返紫色樓梯、平台射燈、斜玻璃門廊、暗廊都認得出，直幡已刪，不再是嚴重。餘下：兩層廊後是純黑一片，看不到門面和門框；廊底射燈是小白點，沒有照片裏一排暖黃光；指示牌全是空白；海報重複同一圖案；門廊玻璃後仍看不到室內 | 一般 | 廊後換成很暗但看得出門框、門和海報的貼圖；上層廊底射燈改暖黃並在後牆加光暈；指示牌照 10.jpg 寫上看得清的字；海報換不同構圖；門廊內加後牆和燈 | 1 | 建模者稱已處理 |
+| 校名牌下的石碑 | 走近看 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) | 麻點花崗石，左英文右直排中文刻字（13.jpg 近照） | 已有麻點石紋，左橫排、右直排的刻字行列看得出；但字很淡很幼，石面對比也弱，12.jpg 的字是清楚的黑色 | 輕微 | 刻字改近黑並加粗，麻點加強黑白對比 | 1 | 建模者稱已處理 |
+| 混凝土面、分縫和水痕 | 石材磚瓦 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg) | 梯旁矮牆有明顯的直條粗坑紋；每級踢面有黑色滴水痕和污漬。07.jpg、12.jpg 的分縫是細而淺的灰線 | 雙橫線已除，分縫較淡，近看有直坑紋，踢面有滴水痕。餘下：08.jpg 角度下矮牆坑紋仍很淺；黑色水痕成了平均散佈的短黑點，不是由牆頂垂下；量色外牆仍較照片亮（亮度 72 對 59，兩邊受光未必相同） | 輕微 | 坑紋再加深；短黑點改成由牆頂垂下、成組的長水痕；核實受光面後把外牆略為調暗；保留原因：坑紋加深了一級，分縫和水痕照 08.jpg 的黑點做；外牆按日照定色，09.jpg 是陰天，不再調暗 | 1 | 保留 |
+| 教學大樓朝南牆身的窗 | 體量與比例 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | 大樓南面高塊由上至下有四排窗（展示模型）；faces/front.jpg 官方圖在 x 68 至 80 米、高約 40、34、28 米也各有一排，共七扇，旁邊 x 81 至 83 米另有直列小窗 | 只有高 45 米一排三扇，下面整幅是空白牆 | 一般 | 照 faces/front.jpg 的尺寸補三排窗和旁邊的小窗，用現有窗件；順便核對北面 x 43 至 47 米、高 19 和 15 米欠的窗（faces/back.jpg） | 1→2 | 複核者確認已修正 |
+| 東北角的斜樓梯和架空層 | 街上看 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) | 銀色喉管下面有一道斜上的室外樓梯；架空層裏有喉管、機房門和設備，有明有暗。官方東面圖見樓梯由地面升到約 9 米 | 斜樓梯、欄板和梯台已由地面做到約 9 米（自選機位由東面看到），架空層已變暗並有紅色喉管和門。餘下：05.jpg 角度看不到這道樓梯；架空層後牆大部分仍是平塗灰褐色 | 輕微 | 對一對 05.jpg 裏喉管下面梯台和樓梯的位置；後牆再加機房門、設備和燈光明暗；保留原因：樓梯照官方東面圖的位置，05.jpg 角度被喉管和吊箱擋住；後牆被樹遮住，沒有照片可以再加設備 | 1 | 保留 |
+| 外露大喉管和轉角玻璃幕牆的框 | 金屬 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) | 喉管是反光的銀色金屬包層，有接環；轉角幕牆的框幼，深灰藍，與玻璃接近 | 幕牆框已變幼，改成深藍，接近照片。喉管有接環，但仍是啞光灰色，沒有 05.jpg 的銀亮反光 | 輕微 | 喉管提高金屬感、減低粗糙度，令它有明顯的亮邊和暗邊 | 1 | 建模者稱已處理 |
+| 分域碼頭街一邊的車輛入口 | 入口與地面層 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_01.jpg) | 入口上方有橫跨的混凝土橋，橋底掛着成排灰色喉管；裏面有窗、百葉和門；口旁有白底校名牌和花槽 | 兩個空的深色方洞，沒有喉管、門、窗，也沒有口旁的校名牌 | 一般 | 補橋底喉管、門窗和百葉，加口旁的小校名牌，和大牌共用校徽與字 | 1→2 | 複核者確認已修正 |
+| 三幅外牆海報 | 街上看 | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_02.jpg) | 各幅海報內容、構圖都不同；faces/front.jpg 官方圖裏東南高牆（x 45 至 53 米）沒有海報，2015 年 02.jpg 也沒有 | 三幅圖案已各不相同。但東南尖角高牆仍掛着很搶眼的橙色同心圓加琴鍵海報；官方南面圖（圖中海報寫 2023 年 10 月）這幅牆是空的，2015 年 02.jpg 也是空的，只有 2019 年 03.jpg、09.jpg 有。三幅都沒有文字區，像兒童插畫 | 一般 | 除去東南高牆那幅（如保留，須有 2023 年前後的照片）；其餘兩幅改成暗調劇照式構圖，加標題和小字區 | 1 | 建模者稱已處理 |
+| 西面弧頂玻璃廳 | 玻璃 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | 弧形簷口順滑，玻璃通透（展示模型）；faces/left.jpg 官方圖的玻璃是淺青綠色，看到室內，中段是淺色牆 | 簷口已順滑，玻璃改成青綠，中段改成淺色牆板。餘下：玻璃仍不大看得到室內。兩個純黑門洞另列為新差異 | 輕微 | 玻璃再通透一點，室內加後牆、燈和家具輪廓；保留原因：玻璃調亮並加了燈光和後牆；沒有室內照片，不再加家具 | 1 | 保留 |
+| 屋頂設備和面層 | 地圖遠看 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | 展示模型沒有設備；faces/roof.jpg 官方圖（無日期）見西翼兩條斜帶和教學大樓頂滿是冷氣機組、喉管，白色屋面有銹黃裂痕，平台是深淺相間的大石板 | 教學大樓頂有成排風扇和喉管，白屋面有裂痕，平台改成深淺相間的大石板。餘下：西翼兩條斜帶的機組仍疏落；裂痕是灰色，沒有銹黃；平台石板偏褐，官方圖是深灰藍 | 輕微 | 兩條斜帶再加機組、喉管和雜物；裂痕和屋頂邊加銹黃；石板調冷調深；保留原因：裂紋加了銹黃，石板改冷灰；斜帶的細小機件太小又沒有日期，不做 | 1 | 保留 |
+| 東面地面層的門洞 | 入口與地面層 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) | 照片只遠遠拍到東牆；faces/right.jpg 官方圖（無日期）在 z 14 至 18 米有約 2.5 米高的凹入車口，z 負 12 至負 15 米有深色門 | 東牆車口和北端的門洞都已開，位置大致對。但三個洞都是純黑平面，看不到深度和門；車口中間多了一條牆柱，官方圖是一個連續的口 | 輕微 | 洞內做出側牆、天花和暗色門；核對中間的牆柱 | 1 | 建模者稱已處理 |
+| 南面桁架窗和連接處玻璃 | 玻璃 | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_02.jpg) | 窗洞一律很深，近黑；兩翼之間的玻璃和框都是很深的藍灰 | 連接處的框已改深藍灰；桁架窗多數近黑，仍有約五六格偏藍偏亮 | 輕微 | 把餘下的藍色窗格再壓暗 | 1 | 建模者稱已處理 |
+| 東北圍牆頂 | 街上看 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) | 牆頂是順滑的斜線和弧線 | 牆頂一級一級跳高 | 輕微 | 牆頂改為連續斜面，不增加段數 | 1→2 | 複核者確認已修正 |
+| 西面玻璃廳中段的兩個門口 | 入口與地面層 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | 照片太遠看不到門；faces/left.jpg 官方圖中段是淺色牆，北邊有一扇淺褐色的門，沒有黑洞 | 淺色牆板上開了兩個純黑長方形，沒有門扇、門框和深度（行人視角 272°，離牆 8 米和 3 米都看到；上一輪沒有） | 一般 | 照官方圖改成淺褐色門或玻璃門，加門框；如要開口，做出門廊深度和室內 | 2 | 建模者稱已處理 |
+| 西面玻璃廳屋頂尖端下的斜柱 | 體量與比例 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | 展示模型看不到有柱；faces/front.jpg 和 faces/back.jpg 官方圖的屋頂尖端都是懸空伸出，下面沒有柱到地 | 尖端下有一條深灰色粗斜柱落到平台（行人視角 272°；上一輪已有，當時漏報） | 一般 | 除去落地斜柱，改成官方西面圖所見貼着尖端底部的短托架；如有照片證明有柱，寫明出處 | 2 | 建模者稱已處理 |
+| 校名牌的牌面 | 走近看 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) | 銀灰色拉絲金屬面，有淺淺的直條水漬；板縫很幼很淡 | 米白色平塗面；兩條板縫又深又粗，穿過英文字 | 輕微 | 牌面改銀灰拉絲金屬並加淡水漬，板縫收窄減淡 | 2 | 建模者稱已處理 |
+| 中部屋頂的三角形矮牆 | 體量與比例 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | faces/right.jpg 官方圖在 z 負 2 至負 6 米有一幅由約 28 米斜上到約 33 米的尖牆，faces/back.jpg 在 x 20 至 24 米也看到 | 這個位置是平頂，沒有尖牆 | 輕微 | 照官方東面圖補上這幅斜頂矮牆 | 2 | 建模者稱已處理 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| The Hong Kong Academy | 照片讀得到 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) |
+| for | 照片讀得到 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) |
+| Performing Arts | 照片讀得到 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) |
+| 香港演藝學院 | 照片讀得到 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg) |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| wall | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_02.jpg) | #8e8e8a | #b5b1a8 | 太亮：亮度 72，照片 59（先確認兩邊同是受光面或同是陰影） | — |
+| annex | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) | #9d9f9e | #abaca9 | 接近 | — |
+| lowwall | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg) | #ada59e | #b8b4ab | 接近 | — |
+
 ## 空間抽查
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |

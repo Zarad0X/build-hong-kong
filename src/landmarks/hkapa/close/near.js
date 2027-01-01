@@ -5,7 +5,7 @@
   S.near=(P,m)=>{
     const{T,hk,root,mat}=P,R=window.HK_PROPS,rooms=R.rooms({hk,seed:"hkapa"}),L=[],glow=(c,e,day,night,x={})=>{const k=mat(c,.6,0,{emissive:e,emissiveIntensity:day,...x});L.push([k,day,night]);return k;};
     // Practice rooms and studios on Gloucester Road: dull tan curtains, half of them drawn, a few lamps (2022-12); offices in the annex, blinds and lit ceilings (2022-11).
-    rooms(m.glass,"office",{lit:.06,power:.07,lamp:[1,.82,.58],hang:[.22,.1,.12,.3],cloth:["#6d5f43","#5c5140","#4a463d","#7b7059"],slats:.2,depth:5,mirror:.03,cell:[4.8,2.95]});
+    rooms(m.glass,"office",{lit:.02,power:.3,lamp:[1,.82,.58],hang:[.22,.1,.12,.3],cloth:["#6d5f43","#5c5140","#4a463d","#7b7059"],slats:.2,depth:5,mirror:.03,cell:[4.8,2.95]});
     rooms(m.pane,"office",{lit:.3,hang:[.04,.12,.4,.1],cloth:["#b9ab92","#a89c86","#8b8a84","#c7bda9"],slats:.35,depth:4.5,mirror:.05,cell:[2.2,2.4]});
     rooms(m.bay,"hall",{lit:.5,depth:6,mirror:.05,cell:[5.5,5.6]});rooms(m.curtain,"hall",{lit:.35,depth:6,mirror:.05,cell:[2.9,5]});
     for(const k of[m.atrium]){k.transparent=true;k.opacity=.66;k.depthWrite=false;k.side=T.DoubleSide;}

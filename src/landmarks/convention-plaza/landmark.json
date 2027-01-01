@@ -118,5 +118,6 @@
   ],
   "azimuth": 0.65,
   "focusZoom": 17,
-  "pinBearing": 20
+  "pinBearing": 20,
+  "beside": ["hkcec"]
 }

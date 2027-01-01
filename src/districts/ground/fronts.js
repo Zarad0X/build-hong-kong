@@ -418,7 +418,7 @@ window.buildStreetFronts=function(id,eye,shown){
       const g=new T.BufferGeometry(),from=[...c.at.keys()];
       const put=(n,list,size)=>{const a=new Float32Array(from.length*size);from.forEach((v,i)=>{for(let j=0;j<size;j++)a[i*size+j]=list[v*size+j];});g.setAttribute(n,new T.BufferAttribute(a,size));};
       put("position",s.pos,3);put("place",s.uv,2);
-      const info=new Uint16Array(from.length*4);from.forEach((v,i)=>{for(let j=0;j<4;j++)info[i*4+j]=T.DataUtils.toHalfFloat(s.info[v*4+j]);});g.setAttribute("info",new T.Float16BufferAttribute(info,4));
+      const info=new Uint16Array(from.length*4);const last=[],half=[];from.forEach((v,i)=>{for(let j=0;j<4;j++){const k=s.info[v*4+j];if(k!==last[j]){last[j]=k;half[j]=T.DataUtils.toHalfFloat(k);}info[i*4+j]=half[j];}});g.setAttribute("info",new T.Float16BufferAttribute(info,4));
       // Directions and colours need no more than a byte each; the root of a colour keeps the dark ones apart.
       const small=(n,list,Kind,to)=>{const a=new Kind(from.length*4);from.forEach((v,i)=>{for(let j=0;j<3;j++)a[i*4+j]=to(list[v*3+j]);});g.setAttribute(n,new T.BufferAttribute(a,4,true));};
       small("normal",s.nor,Int8Array,v=>Math.round(v*127));small("tint",s.col,Uint8Array,v=>Math.round(Math.sqrt(Math.min(1,Math.max(0,v)))*255));g.setIndex(c.index);g.computeBoundingSphere();

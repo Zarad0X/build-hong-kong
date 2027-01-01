@@ -25,7 +25,7 @@
     for(const[f,u0,u1,y0,y1,k]of[[F,.35,1.5,2.9,5.1,m.door],[F,6.5,7.2,6.5,7.6,m.louvre],[F,7.6,8.5,2.9,5.5,m.wallpaint],[F,10.6,11.9,6.6,7.75,m.louvre],[F,11.2,13.5,2.9,6.2,m.brown],[G,.15,1.2,6.2,7.75,m.louvre],[G,.15,1.3,3.2,4.5,m.louvre],[G,2,3.3,2.9,5.3,m.board]]){E(k,f,u0,u1,y0,y1);frame(f,u0,u1,y0,y1);}
     K.beam(a,m.black,F(12.35,2.9,.06),F(12.35,6.2,.06),.03,.03);for(const u of[12.2,12.5])pipe(a,m.steel,[F(u,4,.1),F(u,4.5,.1)],.02);for(const[u,y]of[[11.5,5],[12.8,5.1],[2.3,4.6]])E(m.board,u<3?G:F,u,u+.5,y,y+.3,.06);
     for(const[u,r,k]of[[2,.12,m.red],[2.5,.17,m.frame],[3.2,.1,m.red],[4.6,.24,m.pipe],[5.15,.12,m.brown],[5.5,.1,m.frame]])pipe(a,k,[F(u,2.5,.35),F(u,8.9,.35)],r,10);
-    pipe(a,m.dark,[F(-.2,7.9,1),F(3.6,7.9,1),F(3.9,7.6,1),F(3.9,6.6,1),F(3.6,6.3,1),F(.2,6.3,1)],.36,12);pipe(a,m.frame,[F(-.2,8.6,1.6),F(13,8.6,1.6)],.16,10);pipe(a,m.red,[F(0,5.6,.55),F(6,5.6,.55)],.06);pipe(a,m.red,[F(6,8.2,.5),F(13.5,8.2,.5)],.05);pipe(a,m.dark,[F(1,7.1,.7),F(5.8,7.1,.7)],.2,10);
+    pipe(a,m.grp,[F(-.2,7.9,.8),F(4.7,7.9,.8)],.24,12);pipe(a,m.frame,[F(-.2,8.6,1.6),F(13,8.6,1.6)],.16,10);pipe(a,m.red,[F(0,5.6,.55),F(6,5.6,.55)],.06);pipe(a,m.red,[F(6,8.2,.5),F(13.5,8.2,.5)],.05);
     for(const u of[5.9,9.6])bar(a,m.warm,F(u,8.3,.25),F(u+.9,8.3,.25),.16,.1);for(const u of[.4,.75,1.1])pipe(a,m.black,[G(u+2.9,2.5,.25),G(u+2.9,5.2,.25)],.07);K.box(a,m.board,...G(1.7,3.6,.5),.9,1.5,.7,pi4);K.box(a,m.red,...G(1.75,3.2,.9),.5,.25,.06,pi4);
     // Vehicle entrance on Harbour Road (2022-11-15): grey pipes under the edge of the theatre and hung below the annex, plant box and the small
     // white board with the name. The mural, its stripes and the steel shutter are on the official model only.

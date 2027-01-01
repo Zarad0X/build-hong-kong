@@ -21,10 +21,10 @@
     tile:`if(abs(ln.y)<.8){
         float c=floor(u/.045),off=hkNoise(vec2(c,7.)),v=y/.24+off,near=1.-smoothstep(.008,.03,max(pu,py));vec2 f=vec2(fract(u/.045)*.045,fract(v)*.24);
         // Grout has gone from the joints in drifts: there they are dark, elsewhere hardly to be seen.
-        // "worn": low walls where most of it has gone, so that they look coarsely ribbed from ten metres (great stairs, 2022-11).
-        float worn=hkMade.w,lost=smoothstep(.48-.2*worn,.8-.16*worn,hkSoft(vec2(u*.9,y*.45))*.6+hkSoft(vec2(u*5.,y*1.6)+9.)*.4),w=.0035+.003*worn*lost,j=max(hkRule(f.x-.0225-.0225*sign(f.x-.0225),w,pu),.8*hkRule(f.y-.12-.12*sign(f.y-.12),w,py));
-        tone*=1.+near*.11*(hkNoise(vec2(c,floor(v)))-.5)-j*(.16+(.5+.24*worn)*lost);
-        float rib=1.-smoothstep(.02,.09,pu);tone*=1.-worn*rib*.30*lost*smoothstep(.45,.75,hkNoise(vec2(floor(u/.09),floor(y/.7+hkNoise(vec2(floor(u/.09),2.))*3.))));
+        // "worn": low walls, where it is open nearly everywhere and every third tile has a black chip at its foot (great stairs, 2022-11).
+        float worn=hkMade.w,lost=smoothstep(.48-.34*worn,.8-.1*worn,hkSoft(vec2(u*.9,y*.45))*.6+hkSoft(vec2(u*5.,y*1.6)+9.)*.4),w=.0035+.001*worn*lost,j=max(hkRule(f.x-.0225-.0225*sign(f.x-.0225),w,pu),.8*hkRule(f.y-.12-.12*sign(f.y-.12),w,py));
+        tone*=1.+near*.11*(hkNoise(vec2(c,floor(v)))-.5)-j*(.16+(.5-.14*worn)*lost);
+        float tick=step(.66,hkNoise(vec2(c,floor(v)+17.)))*(1.-smoothstep(.012,.05,max(pu,py)));tone*=1.-worn*.62*tick*hkRule(f.x-.0225-.0225*sign(f.x-.0225),.011,pu)*(1.-smoothstep(.022,.045,f.y));
         tone*=1.+.10*(hkSoft(vec2(u*7.,y*.5))-.5)*(1.-smoothstep(.05,.3,pu))+.05*(hkSoft(vec2(u*1.9,y*.16)+31.)-.5);
         tone*=mix(vec3(1.018,.995,.985),vec3(.985,1.,1.008),hkSoft(vec2(u*.35,y*.22)+4.));
       }`+JOINTS,

@@ -12,7 +12,7 @@
   Object.assign(K.plan={},{east,bow,blueE,blueW,basis,west,lobby,joint,SOFFIT,BASE});
 
   // ---- ground floor: two stone buildings, Expo Drive runs between them under the halls.
-  flat(m.under,[...east,...basis,...west.slice(1),...lobby.slice(1),...joint.slice(1,-1)],SOFFIT,{down:true});
+  flat(m.under,[...east,...basis,...west.slice(1),[62,6],[64,-20],[60.5,-48],[60.5,-86],...joint.slice(2,-1)],SOFFIT,{down:true});
   const stoneRows=[[m.stone,5.5],[m.paleStone,SOFFIT-5.5]];
   const front=[[m.stone,5.5],[m.paleStone,2],[m.stone,.3]];
   const plain=[[m.foot,5.5],[m.paleStone,SOFFIT-5.5]];
@@ -81,7 +81,7 @@ ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
   const courses=n=>[[m.stone,n*.886],[m.course,.443],...Array(4).fill([[m.stone,5.759],[m.course,.443]]).flat()],stoneWall=(pts,y0,y1,n=4)=>bands(pts,y0,y1,courses(n));
   stoneWall(east.slice(0,4).map((p,i)=>i===3?[-87.6,-64.7]:p),BASE,TOP,6);
   bands([[-87.6,-64.7],[-90.4,-50.4],[-94,-17.3],[-94.8,.7],[-94.9,18.7],[-94.2,33.1],[-92.3,54.5]],BASE,TOP,[[m.gap,.72],[m.louvre,1.155]]);
-  {const c=[...east.slice(0,3),[-89.8,-54],[-72,-54],[-71,-79],east[0]];wall(m.stone,c,TOP,31);flat(m.roof,c,31);}
+  {const c=[...east.slice(0,3),[-89.8,-54],[-74,-54],east[0]];wall(m.stone,c,TOP,31);flat(m.roof,c,31);}
   wall(m.stone,[[-94.2,33.1],[-93.5,41],[-92.3,54.5]],TOP,stoneTop,{step:2});wall(m.stone,rev([[-93.8,33.1],[-93.1,41],[-91.9,54.5],[-90.7,58.8],[-88.9,61.9],[-86.1,64.9],[-80.9,68.4]]),TOP-1.6,stoneTop,{step:2});
   stoneWall(east.slice(8),BASE,36.7);stoneWall([[-80.9,68.9],[-72.3,74.14]],BASE-1,33.9);wall(m.stone,[[-72.3,74.14],[-72.6,74.9]].reverse(),BASE-1,33.9);
   const upE=[[-55.8,-79],[-61.5,-71.1],[-71.1,-55.4],[-76.1,-35.9],[-71.7,-15.6],[-66.4,5.8],[-60.1,24.1],[-55.8,46.8],[-54,53.7],[-59.9,63],[-62.4,65.1],[-58.6,76.8],[-54.8,84.8]];

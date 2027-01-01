@@ -5,17 +5,17 @@
   const glow=(color,day,night)=>{const k=mat(color,.6,0,{emissive:color,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lit=(color,day,night,warm="#c98f4a")=>{const k=mat(color,.85,0,{emissive:warm,emissiveIntensity:day});lights.push([k,day,night]);return k;};
   const lamp=glow("#ffe2b0",1.6,5),cove=glow("#ffd699",1.3,5),lantern=glow("#f4f6f2",.45,1.6);
-  const warm=lit("#a8977c",.16,1),cream=lit("#c9c2b2",.20,1),pale=lit("#d9d4c8",.22,1),dusk=lit("#22282b",.02,1.5),timber=lit("#705c4c",.10,1);
+  const warm=lit("#8d8270",.05,1),cream=lit("#a9a598",.07,1),pale=lit("#d9d4c8",.22,1),dusk=lit("#22282b",.02,1.5),timber=lit("#705c4c",.10,1);
   const rail=mat("#bccfd1",.45,.2),rods=mat("#93a4a8",.4,.3),rod=rods,collar=mat("#8d9a9e",.55,.1),glassRail=m.clear,concrete=mat("#a8a298",.75,.02);
   // Columns of the hall, seen through the pane: close to its own colour, so the cross bars lead.
-  const shaft=mat("#a9c4c8",.6,.03,{emissive:"#6d8c90",emissiveIntensity:.42}),girth=mat("#93b0b5",.6,.05,{emissive:"#5d7c80",emissiveIntensity:.3});
+  const shaft=mat("#93b2b7",.6,.03,{emissive:"#587579",emissiveIntensity:.3}),girth=mat("#7f9ca1",.6,.05,{emissive:"#4c666a",emissiveIntensity:.25});
   // Pale lattice ceilings; polished brown marble with light strips (photographs of September 2025).
   const ceiling=K.clad.tile(lit("#cfcbc0",.30,.9),{color:"#cfcbc0",grout:"#8d897f",size:[600,600],joint:55,vary:.03,uv:true});
-  const marble=K.clad.tile(mat("#714637",.22,.0,{emissive:"#3a1e14",emissiveIntensity:.35}),{color:"#714637",grout:"#4a2f26",size:[1200,600],joint:4,vary:.34,gloss:.16,uv:true}),strip2=mat("#c3b6a2",.25,.03);
+  const marble=K.clad.tile(mat("#47291f",.18,.0,{emissive:"#2c160e",emissiveIntensity:.3}),{color:"#47291f",grout:"#2e1b15",size:[1200,600],joint:4,vary:.34,gloss:.16,uv:true}),strip2=mat("#9d9284",.22,.03);
 
   // ---- curtain wall: strong rails across, thin rods behind. What the panes mirror is one picture over the whole front.
-  const curtain=(pts,y0,lid,{fine=1.55,truss=1,step=1.875,k:rod=rods})=>{
-    for(let y=y0;y<66;y+=step)strip(rail,pts,y,.13,-.06,.16,{lid,step:1.2});
+  const curtain=(pts,y0,lid,{fine=1.55,truss=1,step=1.875,k:rod=rods,bar=rail})=>{
+    for(let y=y0;y<66;y+=step)strip(bar,pts,y,.13,-.06,.16,{lid,step:1.2});
     for(let y=y0,n=0;y<66;y+=step,n++){const o=walk(pts,fine,-.12),i=walk(pts,fine,-truss,fine/2);
       for(let k=1;k<i.length;k++){const[a,b]=[i[k-1],i[k]];if(lid(b[0],b[1])<y+.3||lid(a[0],a[1])<y+.3)continue;if(n%2===0){beam(body,rod,[a[0],y,a[1]],[b[0],y,b[1]],.05);const q=o[k];if(q){beam(body,rod,[a[0],y,a[1]],[q[0],y,q[1]],.03);beam(body,rod,[q[0],y,q[1]],[b[0],y,b[1]],.03);}}}}
     for(const q of walk(pts,fine*2,-.1)){const h=lid(q[0],q[1])-.1;if(h>y0+1)beam(body,rod,[q[0],y0-1.2,q[1]],[q[0],h,q[1]],.025);}};
@@ -61,7 +61,7 @@
     for(const y of floors){const f=[...out(pts,-.35),...rev(b)];if(Math.min(...pts.map(q=>lid(q[0],q[1])))>y+.5||floors.indexOf(y)<2){flat(m.floor,f,y);flat(ceiling,f,y-.5,{down:true});strip(cream,pts,y-.5,.43,-.4,-.3,{lid,step:2});strip(cove,b,y-.9,.14,.02,.2,{lid,step:2});}}
     for(const q of walk(pts,step,-1.3,step*.35)){const h=lid(q[0],q[1]);if(h>y0+2){tube(body,m.glowcol,q[0],(y0+h)/2,q[1],r,h-y0);}}};
   const{blueE,blueW}=p,tier=[18.6,26.1,33.6,41.1],lidE=under.east,lidW=under.west;
-  m.glowcol=lit("#3d88a8",.12,.5,"#3f9dc4");const frame=mat("#c3cccd",.45,.2);
+  m.glowcol=lit("#3d88a8",.12,.5,"#3f9dc4");const frame=mat("#b4bcbd",.45,.2),inside=mat("#626b6e",.5,.3);
   wing(blueE,10.4,lidE,{floors:tier});wing(blueW.slice(0,5),10.4,lidW,{floors:tier});wing(blueW.slice(4),10.4,()=>33.4,{floors:tier.slice(0,2),d:3});wing([[-72.2,74.2],[-54.8,84.8]],10.4,()=>33,{floors:tier.slice(0,2),d:4});
   const upper=[[45.6,91.1],[51.5,76.8],[56.1,61.5],[61.7,36.2]],beyond=[[61.7,36.2],[70.5,22],[76.6,10.1]];
   {const b=out([...upper,...beyond.slice(1)],-7);wall(dusk,b,33.8,lidW);flat(m.floor,[...out([...upper,...beyond.slice(1)],-.3),...rev(b)],33.9);for(const[x,z]of[[49,78.4],[53,65.6],[57.1,48.9],[62.6,32.2],[65.8,26.8],[73.2,13.6]]){const h=lidW(x,z);tube(body,z<36?concrete:m.glowcol,x,(33.8+h)/2,z,.6,h-33.8);}
@@ -89,23 +89,23 @@
   // September 2025, both of which see the columns; heights of the galleries good to about a metre.
   const{lobby,wallIn,ledge,behind,lidH,pairs}=p,lobbyIn=out(lobby,-.14);
   m.lobby.side=T.FrontSide;{const inner=mat("#c9d8db",.2,.1,{transparent:true,opacity:.1,side:T.BackSide,depthWrite:false});wall(inner,lobbyIn,3.7,lidW);}
-  curtain(lobby,5.58,lidW,{fine:2.1,truss:1.35,k:frame});
+  curtain(lobby,5.58,lidW,{fine:2.1,truss:1.35,k:inside,bar:mat("#8f9b9f",.45,.3)});
   // January 2019: one bank of cloud stands in the panes, lower left; above it the glass is clear and deep.
   K.screen(lobby,3.7,44,lidW,512,512,(c,w,h)=>{c.clearRect(0,0,w,h);for(let i=0;i<9;i++){const x=w*(.25+rng()*.6),y=h*(.5+rng()*.3),r=h*(.07+rng()*.13),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(176,196,206,.13)");g.addColorStop(1,"rgba(176,196,206,0)");c.fillStyle=g;c.fillRect(0,0,w,h);}},{off:-.05,step:2.1,night:0});
-  const G=[8.4,16.6,24.1,31.6],deep=[...ledge,...rev(behind)],plaster=lit("#c2b8a4",.06,1),edge=lit("#ddd6c8",.10,1.1),wood=lit("#6b5442",.05,1),pier=mat("#8f8b84",.72,.02);
+  const G=[8.4,16.6,24.1,31.6],deep=[...ledge,...rev(behind)],plaster=lit("#a3998a",.03,1.9),edge=lit("#e2dccf",.22,1.9),wood=lit("#5d4838",.04,1.6),pier=lit("#67645f",.02,.42),single=lit("#9b958a",.03,1);
   wall(wood,wallIn,.12,7.4);strip(cove,wallIn,6.7,.18,.02,.24);wall(lit("#2c789a",.25,.9,"#3f9dc4"),out([[75,9.64],[66,7.1]],.12),12.4,15.9);
   flat(marble,[...lobby,...rev(wallIn).slice(0,-1)],.14);
   // Pale strips of stone run straight into the building, so aslant to the glass.
   for(let z=5;z>-83;z-=2.72){const x1=K.line([[-84.6,73.9],[-56.1,78.5],[-35.4,85.2],[-16.1,88.2],[10.1,76.6]],z,0,1)-.7;K.quad(strip2,[62,.185,z+.13],[x1,.185,z+.13],[x1,.185,z-.13],[62,.185,z-.13]);}
   // What the polished floor mirrors: the daylight of the panes, crossed by their bars, with the dark of the columns in it.
-  {const t=hk.canvas(1024,256,c=>{const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,"rgba(226,236,240,.62)");g.addColorStop(.35,"rgba(214,226,232,.34)");g.addColorStop(1,"rgba(200,214,222,0)");c.fillStyle=g;c.fillRect(0,0,1024,256);c.globalCompositeOperation="destination-out";for(let y=10;y<250;y+=17){c.fillStyle="rgba(0,0,0,.55)";c.fillRect(0,y,1024,3+y*.02);}for(let i=0;i<40;i++){c.fillStyle=`rgba(0,0,0,${.1+rng()*.25})`;c.fillRect(rng()*1024,0,4+rng()*26,256);}const q=K.along(lobby,2),L=q.at(-1)[2];for(const[x,z]of pairs){const n=q.reduce((a,b)=>Math.hypot(a[0]-x,a[1]-z)<Math.hypot(b[0]-x,b[1]-z)?a:b);for(const s of[-.95,.95]){c.fillStyle="rgba(0,0,0,.85)";c.fillRect((n[2]+s-.5)/L*1024,0,1/L*1024,256);}}});
+  {const t=hk.canvas(1024,256,c=>{const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,"rgba(232,240,244,.80)");g.addColorStop(.3,"rgba(216,228,234,.34)");g.addColorStop(.55,"rgba(210,222,228,.12)");g.addColorStop(1,"rgba(200,214,222,0)");c.fillStyle=g;c.fillRect(0,0,1024,256);c.globalCompositeOperation="destination-out";for(let y=10;y<250;y+=17){c.fillStyle="rgba(0,0,0,.55)";c.fillRect(0,y,1024,3+y*.02);}for(let i=0;i<40;i++){c.fillStyle=`rgba(0,0,0,${.1+rng()*.25})`;c.fillRect(rng()*1024,0,4+rng()*26,256);}const q=K.along(lobby,2),L=q.at(-1)[2];for(const[x,z]of pairs){const n=q.reduce((a,b)=>Math.hypot(a[0]-x,a[1]-z)<Math.hypot(b[0]-x,b[1]-z)?a:b);for(const s of[-.95,.95]){c.fillStyle="rgba(0,0,0,.85)";c.fillRect((n[2]+s-.5)/L*1024,0,1/L*1024,256);}}});
     const k=new T.MeshStandardMaterial({map:t,transparent:true,roughness:.25,depthWrite:false,emissive:"#9fb0b8",emissiveMap:t,emissiveIntensity:.35});K.nights.push(n=>{k.opacity=n?.25:1;k.emissiveIntensity=n?.5:.35;});const q=walk(lobby,2,-.3),L=q.at(-1)[4];for(let i=1;i<q.length;i++){const[a,b]=[q[i-1],q[i]],f=(v,d)=>[v[0]-v[2]*d,.21,v[1]-v[3]*d];K.quad(k,f(a,0),f(b,0),f(b,10.5),f(a,10.5),[[a[4]/L,1],[b[4]/L,1],[b[4]/L,0],[a[4]/L,0]]);}}
-  G.forEach((y,i)=>{const top=i<3?G[i+1]-1:lidH;wall(plaster,wallIn.slice(1),y,top);strip(edge,ledge,y-1,1.6,-.3,.06);strip(cove,ledge,y-1.16,.15,-.6,-.06);strip(collar,ledge,y-1.02,.05,-.02,.1);flat(marble,deep,y+.02);flat(ceiling,deep,y-.95,{down:true});
-    wall(glassRail,out(ledge,-.1),y+.6,y+1.1);strip(rail,ledge,y+1.1,.07,-.14,-.06);spots(deep,y-1,3.4,.16);if(i<3)strip(cove,wallIn.slice(1),G[i+1]-1.8,.22,.05,.3);});
+  G.forEach((y,i)=>{const top=i<3?G[i+1]-1:lidH;wall(plaster,wallIn.slice(1),y,top);strip(edge,ledge,y-1.5,1.62,-.3,.06);strip(cove,ledge,y-1.66,.15,-.6,-.06);strip(collar,ledge,y-1.52,.05,-.02,.1);flat(marble,deep,y+.02);flat(ceiling,deep,y-.95,{down:true});
+    wall(glassRail,out(ledge,-.1),y+.12,y+1.1);strip(rail,ledge,y+1.1,.07,-.14,-.06);spots(deep,y-1,3.4,.16);if(i<3)strip(cove,wallIn.slice(1),G[i+1]-1.8,.22,.05,.3);});
   wall(plaster,wallIn.slice(0,2),7.4,lidH);
   for(const[x,z,a,b]of pairs){const turn=Math.atan2(-b,a),h=lidW(x,z);for(const s of[-1,1]){const X=x+a*s,Z=z+b*s,t=lidW(X,Z);tube(body,pier,X,t/2,Z,.45,t);for(let y=5.6;y<t;y+=5.625)tube(body,girth,X,y,Z,.462,.04);}for(let y=3.2;y<h-1;y+=1.875)box(body,pier,x,y,z,1.1,.72,.3,turn);}
   // Single round columns along the front of the galleries.
-  for(const q of walk(ledge,13.5,-.9,9)){const h=lidH(q[0],q[1]);if(q[1]>-60)tube(body,edge,q[0],h/2,q[1],.65,h);}
+  for(const q of walk(ledge,13.5,-.9,9)){const h=lidH(q[0],q[1]);if(q[1]>-60)tube(body,single,q[0],h/2,q[1],.65,h);}
   // By the doors (September 2025): the information stand with its counter, a screen, and a belt on posts.
   {const white=mat("#dfe3e2",.35,.03),black=mat("#22262a",.4,.1),teal=mat("#2f8f96",.5,.05),belt=mat("#a8242c",.7,0),post=mat("#55585a",.3,.6),a0=1.0;
     const f=-2.22,nx=Math.sin(f),nz=Math.cos(f),L=window.HK_PROPS.lettering({hk,seed:"hkcec-hall"},K.detail),o=new T.Group();
@@ -124,7 +124,7 @@
   {const b=out(p.west,-5);wall(dusk,b,11.3,33.6);for(const y of[11.35,18.9,26.4]){flat(m.floor,[...out(p.west,-.5),...rev(b)],y);strip(cream,p.west,y-.5,.43,-.62,-.5);}for(const y of[18.4,25.9,33.3]){flat(ceiling,[...out(p.west,-.5),...rev(b)],y,{down:true});strip(cove,b,y-.5,.14,.02,.2);}
     for(const q of walk(p.west,6,-1.6,2.5))tube(body,m.glowcol,q[0],22.4,q[1],.5,22);}
 
-  for(const[k,o]of[[m.blue,.36],[m.west,.34],[m.green,.3]]){const day=k.opacity;K.nights.push(n=>{k.opacity=n?o:day;});}
+  for(const[k,o]of[[m.blue,.36],[m.west,.34],[m.green,.3],[m.lobby,.16]]){const day=k.opacity;K.nights.push(n=>{k.opacity=n?o:day;});}
   // ---- after dark: the undersides of the arch and of the wings, lit from the glass outwards.
   {const D=K.W.shells,ring=f=>[...f.outer.map(q=>[q[1],q[2]]),...rev(f.inner.map(q=>[q[1],q[2]]))];
     K.glow(bow,[...D.bow.rim,[33.7,86.7],[-42.3,80]],under.bow,(x,z)=>{const l=Math.hypot(x+6,z-88);return[(x+6)/l,(z-88)/l];});

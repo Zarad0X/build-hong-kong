@@ -2,7 +2,7 @@
 // polished red granite. Each petal is one midline
 // with a row of cross sections, read from photographs of 2017 to 2026 (front, side and from below).
 ((window.HKCEC_WING=window.HKCEC_WING||{}).close=window.HKCEC_WING.close||{}).flower=K=>{
-  const{T,m,mat,square:g,box,beam,tube,pi}=K,line=(C,t)=>K.line(C,t,0,1),X=-91.3,Z=90.5,turn=.14,gold=K.clad.metal(mat("#efc04e",.24,.85,{side:T.DoubleSide,emissive:"#6a4a0e",emissiveIntensity:.25}),{sky:"#fff0b4",town:"#b98a34",finish:"satin",bow:0,tilt:0,vary:0,matte:.55,uv:true});
+  const{T,m,mat,square:g,box,beam,tube,pi}=K,line=(C,t)=>K.line(C,t,0,1),X=-91.3,Z=90.5,turn=.14,gold=K.clad.metal(mat("#efc04e",.24,.85,{side:T.DoubleSide,emissive:"#6a4a0e",emissiveIntensity:.25}),{sky:"#fff0b4",town:"#cf9d3e",finish:"satin",bow:0,tilt:0,vary:0,matte:.55,uv:true});
   const surface=(f,nu,nv,k=gold)=>{const p=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)p.push(...f(i/nu,j/nv));for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;ix.push(a,b,d,a,d,c);}
     const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setIndex(ix);q.computeVertexNormals();const o=new T.Mesh(q,k);o.castShadow=true;o.receiveShadow=false;g.add(o);return o;};
   const polar=(a,r,y,s=0)=>[X+Math.sin(a)*r+Math.cos(a)*s,y,Z+Math.cos(a)*r-Math.sin(a)*s];
@@ -11,8 +11,8 @@
   const table=(C,key=1)=>{const n=160,b=Array.from({length:n+1},(_,i)=>K.line(C,i/n,0,key));let a=[...b];for(let r=0;r<5;r++){const g=i=>i<0?2*a[0]-a[-i]:i>n?2*a[n]-a[2*n-i]:a[i];a=a.map((_,i)=>{let v=0;for(let k=-4;k<=4;k++)v+=g(i+k);return v/9;});}
     return t=>{const u=Math.min(1,Math.max(0,t))*n,i=Math.min(n-1,Math.floor(u)),f=u-i,q=k=>a[Math.min(n,Math.max(0,k))],[p0,p1,p2,p3]=[q(i-1),q(i),q(i+1),q(i+2)];return p1+.5*f*(p2-p0+f*(2*p0-5*p1+4*p2-p3+f*(3*(p1-p2)+p3-p0)));};};
   const M=[[0,.30,4.44],[.07,.56,4.46],[.15,.92,4.55],[.25,1.25,4.77],[.37,1.45,5.20],[.49,1.50,5.62],[.61,1.45,5.99],[.71,1.39,6.26],[.80,1.39,6.50],[.89,1.47,6.73],[.95,1.60,6.87],[1,1.74,6.94]],outR=table(M),outY=table(M,2),
-    wide=table([[0,.15],[.1,.155],[.18,.19],[.27,.33],[.37,.56],[.46,.69],[.55,.68],[.64,.57],[.72,.52],[.79,.57],[.85,.49],[.91,.38],[.96,.28],[1,.19]]),cup=table([[0,.03],[.16,.12],[.28,.30],[.4,.48],[.52,.46],[.62,.26],[.7,.02],[.78,-.12],[.88,-.08],[1,0]]),
-    roll=table([[0,0],[.2,.05],[.34,.12],[.5,.17],[.66,.22],[.79,.23],[.9,.17],[1,.08]]),thick=table([[0,.10],[.25,.12],[.5,.10],[.75,.08],[1,.06]]);
+    wide=table([[0,.15],[.1,.155],[.18,.19],[.27,.33],[.37,.56],[.46,.66],[.55,.64],[.64,.52],[.72,.47],[.79,.56],[.85,.50],[.91,.38],[.96,.28],[1,.19]]),cup=table([[0,.03],[.16,.12],[.28,.30],[.4,.48],[.52,.46],[.62,.26],[.7,.05],[.78,-.06],[.88,-.05],[1,0]]),
+    roll=table([[0,0],[.2,.05],[.34,.12],[.5,.17],[.66,.20],[.79,.19],[.9,.13],[1,.07]]),thick=table([[0,.10],[.25,.12],[.5,.10],[.75,.08],[1,.06]]);
   const ease=(a,b,v)=>{const u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u);};
   for(let k=0;k<5;k++){const a0=.31+k*pi*.4,lift=[.05,-.05,.03,-.04,0][k],lean=[0,.04,-.03,.03,-.02][k],sway=[.07,-.06,.06,-.07,.05][k],skew=k%2?.014:-.014;
     const mid=t=>[outR(t)+lean*t*t,outY(t)+lift*t*t],end=t=>t<.955?1:Math.sqrt(Math.max(0,1-((t-.955)/.045)**2));
@@ -20,14 +20,14 @@
     const skin=(e,t)=>{const x=Math.abs(e),s=Math.sign(e)||1;return[wide(t+skew*s)*end(t)*e+sway*Math.sin(t*pi)*t+(k%2?-.11:.11)*ease(.78,1,t),-cup(t)*x**2.3+roll(t)*ease(.5,1,x)*(1+.2*s*Math.sin(k*2.1+1))];};
     const point=(u,t)=>{const h=thick(t)*Math.max(.02,end(t));let e,turnBy=0,outer=1;if(u<.42)e=-1+2*u/.42;else if(u<.5){e=1;turnBy=(u-.42)/.08*pi;}else if(u<.92){e=1-2*(u-.5)/.42;outer=-1;}else{e=-1;outer=-1;turnBy=(u-.92)/.08*pi;}
       const q=skin(e,t),d=.01,a=skin(Math.max(-1,e-d),t),b=skin(Math.min(1,e+d),t),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,tx=(b[0]-a[0])/l,tn=(b[1]-a[1])/l,nx=-tn,nn=tx;
-      const flute=outer>0&&!turnBy?(Math.cos(e*10.5+.5*k)*.046+Math.cos(e*19)*.010)*ease(.03,.25,t)*(1-ease(.6,1,t)*.6)*(1-e**4):0,f=outer*Math.cos(turnBy),o=(e>0?1:-1)*Math.sin(turnBy),rim=1+(.35+1.15*ease(.22,.5,t))*e**10;
+      const flute=outer>0&&!turnBy?(Math.cos(e*10.5+.5*k)*.046+Math.cos(e*19)*.010)*ease(.2,.46,t)*(1-ease(.6,1,t)*.6)*(1-e**4):0,f=outer*Math.cos(turnBy),o=(e>0?1:-1)*Math.sin(turnBy),rim=1+(.35+1.15*ease(.22,.5,t))*e**10;
       const x=q[0]+nx*(f*h*rim+flute)+tx*o*h*rim,n=q[1]+nn*(f*h*rim+flute)+tn*o*h*rim;
       const A=mid(Math.max(0,t-.01)),B=mid(Math.min(1,t+.01)),m2=Math.hypot(B[0]-A[0],B[1]-A[1]),[r,y]=mid(t),nr=(B[1]-A[1])/m2,ny=-(B[0]-A[0])/m2;return polar(a0,r+nr*n,y+ny*n,x);};
     // Stations across: even on the faces, close together round the lips.
     const U=[...Array.from({length:30},(_,i)=>i/30*.42),...Array.from({length:6},(_,i)=>.42+i/6*.08),...Array.from({length:18},(_,i)=>.5+i/18*.42),...Array.from({length:6},(_,i)=>.92+i/6*.08),1],nu=U.length-1;
     surface((u,v)=>point(U[Math.round(u*nu)],v<.94?v/.94*.95:.95+(v-.94)/.06*.05),nu,58);}
   // Inside, in the gaps between the petals: five stamens with round heads on curved stalks, and the taller pistil.
-  const bead=mat("#f3c95c",.26,.6,{emissive:"#7a5812",emissiveIntensity:.45});
+  const bead=mat("#ffc648",.25,.3,{emissive:"#c8740c",emissiveIntensity:.6});
   const stalk=(a,r,y,ball,bow)=>{const C=new T.CubicBezierCurve3(new T.Vector3(X,4.05,Z),new T.Vector3(...polar(a,r*.5,4.25)),new T.Vector3(...polar(a,r+bow,(y+4.1)/2)),new T.Vector3(...polar(a,r,y)));g.add(new T.Mesh(new T.TubeGeometry(C,16,.034,8),gold));const b=new T.Mesh(new T.SphereGeometry(ball,22,16),bead);b.position.set(...polar(a,r,y+ball*.7));b.castShadow=true;g.add(b);};
   for(let i=0;i<5;i++){const a=.31+(i+.5)*pi*.4;stalk(a,.78,[5.0,5.28,4.92,5.36,5.1][i],.15,.34);stalk(a+.5,.42,[5.5,4.8,5.6,4.9,5.4][i],.12,.16);}stalk(1.1,.34,6.15,.13,.22);
   // The stem: five ribs that open into cups, whose points stand between the petals.

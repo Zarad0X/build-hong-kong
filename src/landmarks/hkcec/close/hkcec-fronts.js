@@ -39,10 +39,10 @@
   const{arcade,eastGlass,lobby}=p;
   room(arcade,5.6,7);wall(m.paleStone,out(arcade,.04),5.6,7.8);room(eastGlass,6.9,6);room([[-72.3,74.2],[-54.8,84.8]],7.6,6);room([[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-80,69.5]],4.4,2.6,{bay:4,counter:false,k:mat("#5f8a95",.8,0)});
   // Steel frames in front of those panes, doors with long pulls in some of the bays.
-  const mullions=(pts,y1,step,rails,ins)=>{for(const q of walk(pts,step,.03))box(body,steel,q[0],y1/2,q[1],.07,y1,.16,face(q[2],q[3]));for(const y of rails)strip(steel,pts,y,.1,-.04,.13);strip(bronze,pts,.02,.22,-.03,.1);for(const u of ins)for(const q of walk(pts,999,.06,u))doors(q[0],.06,q[1],face(q[2],q[3]),{k:steel,w:2.2,h:2.6,bar:.08,pull:true,glass:m.clear});};
+  const mullions=(pts,y1,step,rails,ins,pane=m.clear)=>{for(const q of walk(pts,step,.03))box(body,steel,q[0],y1/2,q[1],.07,y1,.16,face(q[2],q[3]));for(const y of rails)strip(steel,pts,y,.1,-.04,.13);strip(bronze,pts,.02,.22,-.03,.1);for(const u of ins)for(const q of walk(pts,999,.06,u))doors(q[0],.06,q[1],face(q[2],q[3]),{k:steel,w:2.2,h:2.6,bar:.08,pull:true,glass:pane});};
   mullions(arcade,5.6,1.5,[2.7],[11,24.2,37.2,50.3,63]);mullions(eastGlass,7.3,1.5,[2.7,5],[8,20,32,44]);mullions([[-72.3,74.2],[-54.8,84.8]],7.7,1.75,[2.7,5.5],[3.5,9,14.5]);
   for(const q of walk([[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.9,69.5]],1.5,.03))box(body,steel,q[0],2.8,q[1],.06,2.2,.12,face(q[2],q[3]));
-  mullions(lobby,2.9,2.1,[2.72],[24,31,38,45,52,59,66,73]);
+  mullions(lobby,2.9,2.1,[2.72],[24,31,38,45,52,59,66,73],m.lobby);
   // The thick dark canopy over the lobby doors, its front half-round, warm lamps in the underside (January 2019).
   {const q=[[91.6,-16.4],[88.2,-36.2],[81.3,-57.4]],hide=mat("#55585b",.38,.3),P=[[0,1.1],[.28,1.02],[.5,.82],[.6,.55],[.5,.28],[.28,.08],[0,0]];for(let i=1;i<P.length;i++)for(let k=1;k<q.length;k++){const a=out(q,P[i-1][0]),b=out(q,P[i][0]),y=v=>2.85+v*.73,A=[a[k-1],a[k],b[k],b[k-1]],Y=[P[i-1][1],P[i-1][1],P[i][1],P[i][1]];K.quad(hide,...[3,2,1,0].map(n=>[A[n][0],y(Y[n]),A[n][1]]));}
     flat(mat("#5a524a",.42,.25,{emissive:"#4a3a2a",emissiveIntensity:.5}),[...q,...rev([[88.4,-15.8],[85.4,-35.4],[78.7,-56.1]])],2.84,{down:true});for(const a of walk(q,2.6,-1.2,1)){tube(body,warm2,a[0],2.82,a[1],.11,.05);}
@@ -53,7 +53,7 @@
   for(const q of walk(lobby,7,-1.7,24))box(body,dim,q[0],.16,q[1],2.4,.04,2,face(q[2],q[3]));
 
   // ---- the way in for cars at the south-east corner: plain dark walls, a ceiling with strip lamps, a bollard at each side.
-  {const q=[[-85.0,-77.55],[-78.1,-76.1],[-79.1,-71.65],[-86.0,-73.15]];K.wall(mat("#55524d",.88,.02),q,0,3.28);flat(mat("#3c3b38",.9,.02),[...q,q[0]].slice(0,4),3.27,{down:true});for(const u of[1.6,4.4])box(body,lamp,-85.3+u,3.2,-75.2+u*.21,1.3,.07,.16,-.21);box(body,bronze,-85.45,1.65,-77.35,.22,3.3,.22,.2);box(body,bronze,-86.2,1.65,-73.2,.22,3.3,.22,.2);}
+  {const q=[[-85.0,-77.55],[-78.1,-76.1],[-79.1,-71.65],[-86.0,-73.15]];K.wall(mat("#55524d",.88,.02),q,0,3.28);flat(mat("#3c3b38",.9,.02),[...q,q[0]].slice(0,4),3.27,{down:true});for(const u of[1.6,4.4])box(body,lamp,-85.3+u,3.2,-75.2+u*.21,1.3,.07,.16,-.21);}
 
   // ---- the covered road: strip lamps, pipes and ducts under the halls, shutters and doors of the loading bays.
   const dark=mat("#50504d",.9,0),yellow=mat("#c9a63a",.7,.05);

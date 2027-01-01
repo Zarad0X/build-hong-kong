@@ -43,10 +43,10 @@ window.CONVENTION_PLAZA.link=K=>{
   }
 
   // ---- East side: stone at the old wing, then bands of louvre, glass and white that swing out to the harbour ----
-  const two=h=>[[h-1.6,h,m.gap],[h-2.6,h-1.6,m.grey],[h-3.1,h-2.6,m.white],[h-4.3,h-3.1,m.green],[h-5.7,h-4.3,m.gap],[h-6.6,h-5.7,m.grey],[h-7.6,h-6.6,m.white]];
-  const bands=[[foot,9.6,m.white],[9.6,10.5,m.grey],[10.5,12,m.gap],...two(19.6),...two(27.2),...two(34.8),[34.8,top,m.render]].map(r=>[...r]).sort((p,q)=>p[0]-q[0]);
+  const two=h=>[[h-1.6,h,m.seam],[h-2.6,h-1.6,m.grey],[h-3.1,h-2.6,m.white],[h-4.3,h-3.1,m.green],[h-5.7,h-4.3,m.seam],[h-6.6,h-5.7,m.grey],[h-7.6,h-6.6,m.white]];
+  const bands=[[foot,9.6,m.white],[9.6,10.5,m.grey],[10.5,12,m.seam],...two(19.6),...two(27.2),...two(34.8),[34.8,top,m.render]].map(r=>[...r]).sort((p,q)=>p[0]-q[0]);
   const at=z=>[on(east,z),z],stone=[[foot,top,m.render]];
-  run([east[0],at(-79.5)],stone);run([at(-79.5),at(-87)],[[foot,33.2,m.render],[33.2,34.8,m.gap],[34.8,top,m.render]]);run([at(-87),east[1]],bands.map(([a,b,k])=>[a,b,k===m.green?m.render:k]));run(east.slice(1),bands);
+  run([east[0],at(-79.5)],stone);run([at(-79.5),at(-87)],[[foot,33.2,m.render],[33.2,34.8,m.seam],[34.8,top,m.render]]);run([at(-87),east[1]],bands.map(([a,b,k])=>[a,b,k===m.green?m.render:k]));run(east.slice(1),bands);
   const darks=[12,15.5-.2,19.6,22.9,27.2,30.5];
   for(const y of darks)beam(g,m.white,[at(-70)[0]+.12,y-.8,-70],[at(-87)[0]+.12,y-.8,-87],.24,1.6);
   // White rods in front of the dark rows.
@@ -57,7 +57,7 @@ window.CONVENTION_PLAZA.link=K=>{
   run(shut.slice(0,2),[[foot,top,m.grey]]);run(shut.slice(1,5),[[foot,40.4,m.grey]]);run(shut.slice(4,6),[[foot,47.9,m.grey]]);run(shut.slice(5,9),[[foot,40.4,m.grey]]);run(shut.slice(8),[[foot,40.4,m.grey]]);run([shut[9],[-41.6,-160.6]],[[top,40.4,m.grey]]);
   const whole=[...west,...east,...shut.slice(1,-1),wing[0]];
   run([west[west.length-1],east[0]],[[foot,top,m.render]]);flat(m.render,whole,top,{g});
-  flat(m.groove,[...west.slice(bend),...east,...shut.slice(1),wing[1],...base],foot,{g,down:true});
+  flat(m.under,[...west.slice(bend),...east,...shut.slice(1),wing[1],...base],foot,{g,down:true});
 
   // ---- Steps back ----
   const second=[[-41.6,-160.6],[-40.2,-95],[-38.8,-86],[-35.6,-84],[-33,-50]],n2=[[76,-134.5],[84,-135.5],[90.5,-148],[95.5,-160],[97,-174]];

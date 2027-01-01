@@ -11,7 +11,7 @@ street(K){
   const E=-pi/2;say("港灣道入口",hei,700,[26.7,14.3,43.6],E,.95,4.1);say("Harbour",hum,600,[26.7,12.95,43.6],E,1,3.35);say("Road",hum,600,[26.7,11.45,43.6],E,1,2);say("Entrance",hum,600,[26.7,10,43.6],E,1,3.6);
   say("香港會議展覽中心",hei,500,[2.5,9.25,35.6],0,.5,4.5,"#e6e6e2",{spacing:.25,off:.14,side:"#8f8f8c"});say("Hong Kong Convention and Exhibition Centre",hum,500,[2.5,8.45,35.6],0,.5,6.9,"#e6e6e2",{off:.2,side:"#8f8f8c"});
   // Low wall with the hedge on it, east of the porch.
-  B(m.band,34.2,45.5,0,2.55,46.8,48.9);P.shrubs([[34.6,2.5,47.9],[45.2,2.5,47.9]],{height:.95,width:1.5,kind:"green",seed:5});say("Hong Kong Convention and Exhibition Centre",hum,500,[39.4,1.95,48.9],0,.36,5.4,"#3b3a3a");
+  B(m.band,34.2,45.5,0,2.55,46.7,48.9);P.shrubs([[34.6,2.5,47.9],[45.2,2.5,47.9]],{height:.95,width:1.5,kind:"green",seed:5});say("Hong Kong Convention and Exhibition Centre",hum,500,[39.4,1.95,48.9],0,.36,5.4,"#3b3a3a");
   // Planters step up along the east wall, others stand inside the west wall.
   for(let i=0;i<5;i++){const z1=48.2-2.55*i,z0=z1-2.5,y=slope(z0)+.75+.28*i,x0=24.1-Math.max(0,38.3-z0)*.83*.6;if(z0<35)break;B(m.band,x0,26.69,-.1,y,z0,z1);P.shrubs([[x0+1.1,y-.05,z0+.3],[x0+1.1,y-.05,z1-.3]],{height:.55,width:1.5,kind:"green",seed:20+i});}
   B(m.band,-20.69,-18.9,-.1,1.5,39,47.6);P.shrubs([[-19.8,1.45,39.5],[-19.8,1.45,47.2]],{height:.7,width:1.2,kind:"green",seed:30});
@@ -39,20 +39,20 @@ street(K){
     for(let i=0;i<n;i++){const u=(i+.5)*width/n-width/2,[a,b]=at(u,0);box(body,leaf,a,y+height/2,b,width/n-.03,height,.03,turn);const h=u+(i%2?-1:1)*(width/n/2-.14);for(const v of[.07,-.07]){const[p,q]=at(h,v);tube(body,pull,p,y+1.15,q,.024,1.25,.024,8);}}
     for(const e of[0,1]){const[a,b]=at(0,0);box(body,m.chrome,a,y+(e?height+.03:.03),b,width,.07,.09,turn);}};
   // Grand Hyatt: cream stone surround with a flat arch in the glass wall of the drive (2007; the arch is still seen from inside in May 2024).
-  const cream=clad.tile(mat("#cfc4ae",.6,0),{color:"#cfc4ae",grout:"#a89e8b",size:[900,700],joint:8,vary:.05,gloss:.12,uv:true});
+  const cream=clad.tile(mat("#cfc4ae",.6,0,{emissive:"#b9a888",emissiveIntensity:.3}),{color:"#cfc4ae",grout:"#a89e8b",size:[900,700],joint:8,vary:.05,gloss:.12,uv:true});
   {const s=new T.Shape(),w=3.55,i=2.75,h=3.1,top=x=>h+.95-(x/w)**2*.95,low=x=>h-.15-(x/i)**2*.75+.35;s.moveTo(-w,0);s.lineTo(-w,top(w));for(let k=-10;k<=10;k++)s.lineTo(w*k/10,top(w*k/10));s.lineTo(w,0);s.lineTo(i,0);for(let k=10;k>=-10;k--)s.lineTo(i*k/10,low(i*k/10));s.lineTo(-i,0);s.closePath();
     const g=new T.ExtrudeGeometry(s,{depth:.75,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2});const o=new T.Mesh(g,cream);o.position.set(-88.2,3.5,-16);o.rotation.y=-pi/2;body.add(o);
     wall([-88.45,-19.55],[-88.45,-12.45],[[6.9,7.25,m.pale]],{flush:true});doors(-88.4,3.54,-16,-pi/2,5.4,2.6,4,m.brass);box(body,leaf,-88.4,6.5,-16,5.4,.75,.03,-pi/2);}
   // Its lobby: black marble, black columns, round carpet, a ring of light, the double stair (April and May 2024).
-  const black=mat("#1e1b1a",.14,.15),carpet=mat("#a98f63",.95,0),blue=mat("#4e6470",.95,0),pink=mat("#c6a48c",.95,0),ivory=mat("#d8ccb5",.75,0,{emissive:"#a8906a",emissiveIntensity:.3}),disc=(k,r,y)=>{const o=new T.Mesh(new T.CircleGeometry(r,40),k);o.rotation.x=-pi/2;o.position.set(-82.6,y,-16);body.add(o);};K.lights.push([ivory,.3,.7]);
-  flat(black,[[-88.2,-40],[-77.6,-40],[-77.6,-6.2],[-88.2,-6.2]],3.6);disc(carpet,3,3.62);disc(blue,2.5,3.625);disc(carpet,2.2,3.63);disc(pink,1.6,3.635);
+  const black=m.marble,carpet=mat("#a98f63",.95,0),blue=mat("#4e6470",.95,0),pink=mat("#c6a48c",.95,0),ivory=mat("#d8ccb5",.75,0,{emissive:"#a8906a",emissiveIntensity:.3}),disc=(k,r,y)=>{const o=new T.Mesh(new T.CircleGeometry(r,40),k);o.rotation.x=-pi/2;o.position.set(-82.6,y,-16);body.add(o);};K.lights.push([ivory,.3,.7]);K.lights.push([cream,.3,.45]);K.shaded.push(black,carpet,blue,pink,plinth,bronze);
+  disc(carpet,3,3.62);disc(blue,2.5,3.625);disc(carpet,2.2,3.63);disc(pink,1.6,3.635);
   tube(body,black,-82.6,3.95,-16,.12,.7,.35,12);tube(body,black,-82.6,4.33,-16,.75,.06,.75,24);P.cover([[-83.1,-16.5],[-82.1,-16.5],[-82.1,-15.5],[-83.1,-15.5]],{y:4.4,height:.9,kind:"striped",tint:[1.9,1,1.5],seed:7});
   {const o=new T.Mesh(new T.TorusGeometry(2.5,.13,8,40),m.gold);o.rotation.x=pi/2;o.position.set(-82.6,9.95,-16);body.add(o);}
   for(const[x,z]of[[-86.2,-22],[-79.4,-22],[-86.2,-10],[-79.4,-10]])tube(body,black,x,7.07,z,.45,7,.45,20);
   wall([-77.7,-6],[-77.7,-40.2],[[3.6,10.5,ivory]],{flush:true});for(let i=0;i<9;i++)B(black,-77.8-.34*(9-i),-77.75,3.6+.17*i,3.6+.17*(i+1),-27.5-.12*(9-i),-23.5+.12*(9-i));B(m.brass,-80.2,-79.5,3.6,4.7,-12.6,-8.6);B(black,-80.3,-79.4,4.7,4.76,-12.7,-8.5);B(m.gold,-77.85,-77.72,5,8.2,-12.8,-8.4);
   // Renaissance: a portal of silver ribs in the lobby glass, name on the stone beam (July 2021).
-  {const x=100.5,z=-35.5;for(let i=0;i<23;i++){const y=.1+.17*i;if(y>3)B(m.chrome,x-.1,x+.42,y,y+.1,z-3.1,z+3.1);else for(const e of[-1,1])B(m.chrome,x-.1,x+.42,y,y+.1,z+e*2.65-.45,z+e*2.65+.45);}B(m.shade,x-.1,x+.3,.1,4,z-3.05,z-2.25);B(m.shade,x-.1,x+.3,.1,4,z+2.25,z+3.05);B(m.shade,x-.1,x+.3,3.05,4,z-3.05,z+3.05);doors(x-.05,.1,z,pi/2,4.4,2.9,4);
-    B(m.brass,92,92.5,.1,1.25,z-3,z+3);B(m.gold,86.9,87.05,1.4,4.6,z-3,z+3);}
+  {const x=100.5,z=-35.5;for(let i=0;i<23;i++){const y=.1+.17*i;if(y>3)B(m.chrome,x-.1,x+.42,y,y+.1,z-3.1,z+3.1);else for(const e of[-1,1])B(m.chrome,x-.1,x+.42,y,y+.1,z+e*2.65-.45,z+e*2.65+.45);}B(m.shade,x-.04,x+.3,.1,4,z-3.05,z-2.25);B(m.shade,x-.04,x+.3,.1,4,z+2.25,z+3.05);B(m.shade,x-.04,x+.3,3.05,4,z-3.05,z+3.05);doors(x-.05,.1,z,pi/2,4.4,2.9,4);
+    B(m.brass,92,92.5,.1,1.25,z-3,z+3);B(m.gold,86.15,86.3,1.4,4.4,z-2.4,z+2.4);}
   say("RENAISSANCE",roman,500,[104.4,6.95,-35.5],pi/2,.36,3.5,"#33322f");say("HARBOUR VIEW HOTEL HONG KONG",roman,500,[104.4,6.42,-35.5],pi/2,.19,3.9,"#33322f");
   for(let x=87.5;x<104;x+=1.9)for(let z=-44;z<-28.5;z+=1.9)if(x>101.2||z<-39.6)K.spot(x,5.88,z,.08);
   for(let z=-30;z>-43;z-=2)K.spot(105.9,15.68,z,.12);for(let x=89;x<105;x+=2)K.spot(x,15.68,-46.4,.12);
@@ -63,11 +63,11 @@ street(K){
   // ---- Where the footbridges arrive: glass doors under a brown sign (Fleming Road, July 2020 to September 2026), marble hall ----
   const hallway=(x0,x1,z0,z1,y,h)=>{flat(m.floor,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y+.03);flat(m.ceiling,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y+h-.05,{down:true});};
   hallway(103.6,107.3,18.8,24.5,7.5,2.9);doors(107.35,7.52,21.65,pi/2,5.3,2.5,6);for(const z of[19.5,21.6,23.7])for(const x of[104.6,106.2])K.spot(x,10.33,z,.1);B(m.cool,103.55,103.62,8.3,9.7,20.2,21);B(m.gold,103.55,103.62,8.3,9.7,22.2,23);
-  const brown=mat("#3c2f29",.5,.1);B(brown,107.72,107.95,10.02,11.12,18.7,24.6);
+  const brown=mat("#5b463b",.5,0,{emissive:"#4a3a31",emissiveIntensity:.35});B(brown,107.72,107.95,10.02,11.12,18.7,24.6);
   {const X=107.95,L=(text,font,y,z,h,w,weight=500)=>say(text,font,weight,[X,y,z],pi/2,h,w,"#f4efe6",{depth:.012,off:.004,light:"face"});
     L("Convention Plaza",hum,10.72,21.65,.17,1.3);L("會展廣場",hei,10.45,21.65,.19,1.02,700);B(m.pale,X,X+.01,10.92,10.935,20.9,22.4);B(m.pale,X,X+.01,10.2,10.215,20.9,22.4);for(const z of[20.55,22.75])B(m.pale,X,X+.01,10.1,11.04,z-.007,z+.007);
     [["HKCEC","香港會議展覽中心",.42,1],["Convention Plaza Apartments","會景閣",1.2,.45],["Grand Hyatt Hong Kong","香港君悅酒店",.98,.72]].forEach(([a,b,w,v],i)=>{const y=10.97-.33*i;L(a,hum,y,24.05-w/2,.075,w);L(b,hei,y-.13,24.05-v/2,.1,v);});
-    [["Office Tower","辦公大樓",.55,.48],["ARTONE","",.38,0],["Renaissance Harbour View Hotel Hong Kong","萬麗海景酒店",1.55,.72]].forEach(([a,b,w,v],i)=>{const y=10.97-.33*i;L(a,hum,y,22.4-w/2,.075,w);if(b)L(b,hei,y-.13,22.4-v/2,.1,v);});}
+    [["Office Tower","辦公大樓",.55,.48],["ARTONE","",.38,0],["Renaissance Harbour View Hotel Hong Kong","萬麗海景酒店",1.55,.72]].forEach(([a,b,w,v],i)=>{const y=10.97-.33*i;L(a,hum,y,20.45-w/2,.075,w);if(b)L(b,hei,y-.13,20.45-v/2,.1,v);});}
   hallway(78.4,86.1,42.3,46.6,6.1,3.2);doors(82.25,6.13,46.5,0,7.3,2.55,6);for(let x=79.5;x<86;x+=2.1)K.spot(x,9.24,44.6,.1);
   // ---- Car park door on Harbour Road, lorry bays, lamps under the link and the western overhang ----
   for(const x of[64,66,68])K.spot(x,3.98,44,.14,m.cool);box(body,m.gold,65.85,3.6,46.4,6.4,.18,.1);B(m.concrete,65.7,66,0,.16,41.2,46.8);

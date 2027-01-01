@@ -4,12 +4,12 @@ Object.assign(window.CONVENTION_PLAZA.close=window.CONVENTION_PLAZA.close||{},{
 kit(K){
   const{T,mat,wall,flat,quad,B,box,hk,body,m}=K;
   // [material, light by day, light by night]
-  K.lights=[];
-  const lit=(c,e,day,night,o={})=>{const k=mat(c,.8,0,{emissive:e,emissiveIntensity:day,...o});K.lights.push([k,day,night]);return k;};
+  K.lights=[];K.shaded=[];
+  const lit=(c,e,day,night,o={})=>{const{roughness=.8,...more}=o,k=mat(c,roughness,0,{emissive:e,emissiveIntensity:day,...more});K.lights.push([k,day,night]);return k;};
   Object.assign(m,{
     inside:lit("#7d7262","#6b5b44",.14,.85),floor:lit("#6c6254","#54493a",.14,.6),ceiling:lit("#8c8578","#77694f",.16,.9),shade:lit("#3c3935","#302c26",.2,.6),
     gold:lit("#d9a653","#cf8f35",.65,1.3),spot:lit("#fff3da","#ffe3ae",1.1,1.7),cool:lit("#eef3f0","#dfeee8",.6,1.2),pale:lit("#aeaaa1","#6c675c",.16,.7),
-    brass:mat("#a98441",.35,.6),chrome:mat("#b9bdbf",.25,.7),rail:mat("#4c5052",.5,.3),hedge:mat("#3f5a2c",1,0)
+    marble:mat("#1e1b1a",.14,.15),coffer:lit("#a87a35","#8a5d22",.5,.9),chrome:lit("#b3b2ae","#8f8e8a",.25,.3,{roughness:.35}),brass:mat("#96783f",.4,.15),rail:mat("#4f5150",.6,0),hedge:mat("#3f5a2c",1,0)
   });
   // Points of a line moved outwards (to the side a wall along it faces); negative: into the building.
   K.out=(pts,d)=>pts.map((b,i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(pts.length-1,i+1)],u=[b[0]-a[0],b[1]-a[1]],v=[c[0]-b[0],c[1]-b[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;
@@ -33,9 +33,10 @@ kit(K){
 },
 finish(K){
   const{m,hk,root}=K,aged=window.HK_PROPS.weather({hk});
-  aged(m.stone,"stone",{runs:.34,foot:.3,broad:.1});aged(m.frame,"stone",{runs:.3,foot:.3,broad:.1});aged(m.column,"stone",{runs:.1,foot:.25,broad:.06});aged(m.band,"stone",{runs:.2,foot:.2,broad:.08});
+  aged(m.stone,"stone",{runs:.5,foot:.35,broad:.13,patch:.04});aged(m.frame,"stone",{runs:.5,foot:.4,broad:.15,patch:.05});aged(m.column,"stone",{runs:.15,foot:.3,broad:.12});aged(m.band,"stone",{runs:.3,foot:.3,broad:.16});
+  for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across])aged(k,"paint",{runs:.3,broad:.14});
   aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.2,top:.5});aged(m.terrace,"tile",{broad:.16,top:.35});
-  for(const k of[m.soffit,m.paving,m.road])aged(k,"shade");
+  for(const k of[m.soffit,m.under,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
   aged.finish(root);
   root.userData.setPreviewView=view=>{const night=view==="night";hk.strength.value=night?.14:1;K.rooms.night.value=night?1:0;for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;};
 }});

@@ -22,7 +22,7 @@ return {cuts:[],shrubs:TREES.map(([x,z,r])=>[x,Y,z,r,0,3]),make(kit){
   {const n=24,z0=12.9,z1=20.68;for(let k=0;k<n-1;k++){const a=z0+(z1-z0)*k/n,F=at([-118.15,(a+(z1-z0)/n/2)],[-115.45,(a+(z1-z0)/n/2)]);F.box(0,2.7,0,(Y+.03)*(1-(k+1)/n),-(z1-z0)/n/2,(z1-z0)/n/2,{colour:"a8a295",kind:"stone",skip:"u",dirt:.5,small:true});}
     for(const x of [-117.95,-115.65])pipe([[x,Y+.93,z0],[x,.95,z1-.3],[x,0,z1-.3]],.03,{colour:STEEL,kind:"metal",sides:6});}
   // The way into the car park.
-  {const F=at([-141.9,21.75],[-136.1,21.56]);F.box(-.3,6.1,2.75,3.05,0,.14,cap);F.plane(0,5.8,0,2.75,.03,{colour:"26272a",kind:"plaster",dirt:.2});}
+  {const F=at([-141.9,21.75],[-136.1,21.56]);F.box(-.3,6.1,2.75,3.05,0,.14,cap);F.plane(0,5.8,0,2.75,.03,{colour:"26272a",kind:"paint",dirt:.2});}
   // From the footbridge of Shui On Centre down into the garden.
   {const F=at([-139.9,14.1],[-135.1,14.1]);for(let k=0;k<15;k++)F.box(k*.3,k*.3+.3,Y,6.1-(k+1)*.167,-1.75,1.75,{colour:"a8a295",kind:"stone",skip:"u",dirt:.5,small:true});for(const w of [-1.6,1.6])pipe([[-139.9,7.1,14.1+w],[-135.4,4.6,14.1+w]],.03,{colour:STEEL,kind:"metal",sides:5});}
 }};

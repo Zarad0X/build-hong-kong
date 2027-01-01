@@ -44,7 +44,8 @@ window.HK_STREETS=[
       "districts/ground/wan-chai-works.js","districts/ground/wan-chai-garden.js","districts/ground/wan-chai-aprons.js","districts/ground/wan-chai-roads.js","districts/ground/wan-chai-podiums.js","districts/ground/wan-chai-fronts.js","districts/ground/wan-chai-shore.js"],
     planting:["districts/ground/trees.js","districts/ground/wan-chai-trees.js"]},
 ];
-// What lays a piece of such a surface round one landmark in the viewer ("streets" in its landmark.json), with the area's own ground.
+// What lays a piece of such a surface round one landmark in the viewer ("streets" in its landmark.json), with the area's own ground. The last
+// of them also sets a landmark beside the one it is joined to ("beside").
 window.HK_STREET_PIECE=["districts/ground/surface.js","districts/ground/piece.js"];
 // The ordinary city from afar, fetched once the opening view stands.
 window.HK_FAR_SCRIPTS=["districts/ground/far-city.js"];

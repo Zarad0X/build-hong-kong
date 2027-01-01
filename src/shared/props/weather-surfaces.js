@@ -239,15 +239,27 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
     for (const m of materials) m.weatherCover = chart.cover.value;
     if (!sides.length) return 0;
     const r = hk.rng(seed * 7919 + 11), low = box.min.y - .2, tall = box.max.y - low + .4;
+    // The undersides at one height by squares of four metres, so that a level face is held against those near it only.
+    const cell = x => Math.floor(x / 4), grids = new Map(); let turn = 0;
+    const grid = n => {
+      let g = grids.get(n); if (g) return g;
+      grids.set(n, g = new Map());
+      for (const d of undersides.get(n)) for (let i = cell(d[0]); i <= cell(d[1]); i++) for (let j = cell(d[2]); j <= cell(d[3]); j++) { const at = i * 65536 + j; if (!g.has(at)) g.set(at, []); g.get(at).push(d); }
+      return g;
+    };
     const covered = f => {
       const k = Math.round(f[6] * 20), x0 = Math.min(f[0], f[2], f[4]), x1 = Math.max(f[0], f[2], f[4]), z0 = Math.min(f[1], f[3], f[5]), z1 = Math.max(f[1], f[3], f[5]);
-      let share = 0;
-      for (const n of [k - 1, k, k + 1]) for (const d of undersides.get(n) ?? []) {
-        if (Math.abs(d[4] - f[6]) > .03) continue;
-        const x = Math.min(x1, d[1]) - Math.max(x0, d[0]), z = Math.min(z1, d[3]) - Math.max(z0, d[2]);
-        if (x > 0 && z > 0) share += x * z / ((x1 - x0) * (z1 - z0) + 1e-6);
+      let share = 0; turn++;
+      for (const n of [k - 1, k, k + 1]) {
+        const g = undersides.has(n) && grid(n);
+        if (g) for (let i = cell(x0); i <= cell(x1); i++) for (let j = cell(z0); j <= cell(z1); j++) for (const d of g.get(i * 65536 + j) ?? []) {
+          if (d[5] === turn) continue; d[5] = turn;
+          if (Math.abs(d[4] - f[6]) > .03) continue;
+          const x = Math.min(x1, d[1]) - Math.max(x0, d[0]), z = Math.min(z1, d[3]) - Math.max(z0, d[2]);
+          if (x > 0 && z > 0 && (share += x * z / ((x1 - x0) * (z1 - z0) + 1e-6)) > .6) return true;
+        }
       }
-      return share > .6;
+      return false;
     };
     const open = tops.filter(f => !covered(f)), drips = [], layout = [];
     sides.forEach(([nx, nz], side) => {

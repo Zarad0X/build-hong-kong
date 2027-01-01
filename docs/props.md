@@ -42,6 +42,7 @@
 | `minibus.js`、`minibus-parts.js` | `HK_PROPS.minibus`：紅頂、綠頂公共小型巴士 | 遠景層是 `minibus.js`（車殼和漆面）；燈、玻璃、車輪、座椅在近景層 |
 | `tram.js`、`tram-parts.js` | `HK_PROPS.tram`：港島雙層電車 | 遠景層是 `tram.js`（車殼、漆面、號碼箱、集電桿）；燈、玻璃、轉向架、兩層車廂在近景層 |
 | `ferry.js`、`ferry-gear.js` | `HK_PROPS.ferry`：四款港內線和離島渡輪，另有港澳線高速船 | 遠景層是 `ferry.js`（船殼、船艙和漆面）；欄杆、輪胎、桅杆、雷達、救生圈在近景層 |
+| `starferry.js` | `HK_PROPS.starferry`：天星小輪雙層兩頭船 | 遠景層，只有一個檔案 |
 | `bus-shell.js`、`bus-parts.js`、`bus-gear.js` | Blender 巴士網格：近景車殼、玻璃、燈、輪、座椅、乘客，由 `studio/tools/hk-bus.py` 生成 | 近景層 |
 
 新地標的扶手電梯、店面、欄杆和招牌字一律用這裏的部件，不要自己畫；只有那間店才有的東西（櫃枱、花籃、海報）另外做，放進店裏。
@@ -466,6 +467,10 @@ const boat=P.ferry({model:"lamma",name:["SEA STAR","海鈴"],seed:1},detail);boa
 **在哪裏用**：只放在照片拍到同一款船停泊的泊位，並在筆記寫明日期。船名是船上真有的；營辦商標誌不畫。地標自己畫水面，把船放在水面的高度。
 
 `HK_PROPS.triangles(object)` 數三角面。`HK_PROPS.species`、`banyanForms`、`busModels`、`liveries` 列出可用的名字。
+
+### `starferry({hk, name, letters, star, closed}, detail)`
+
+綠白兩頭船，按經營方北星號的尺寸（35.63 × 8.57 米）做；y 0 是水面，船身沿 z。`name` 是［英文，中文］，`letters` 是船頭上照片見到的字和次序（例如 `"星 SILVER STAR 銀"`），`star` 是煙囪上的營辦商星形，預設不畫；`closed:true` 是 2022 至 2023 年照片的樣子：連續白壁配獨立深色窗、中段大開口、下層綠柱，近景約 7.3 萬面。遠景 35 次繪製、約 1 萬面；近景有兩層座椅、救生圈和輪胎，預設的一款約 9.5 萬面。`userData.night(true)` 亮船艙的燈。
 
 ## 面數
 

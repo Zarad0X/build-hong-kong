@@ -144,7 +144,7 @@ async function main([id,...args]){
           continue;
         }
         await page.goto(server.url+"?map=overview");assert(await page.waitFor("window.HK_LOADER&&window.THREE",20000),`The atlas did not load its scripts (${name}).`);
-        await page.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"close")`);
+        await page.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)})`);   // all that the viewer needs, in an older version as well
         for(const n of names){const {swatches,marks,at,to,fov,roll,night}=cams[n];shots[n][name]=await page.evaluate(roughScript(id,photos[n],{exact:{at,to,fov,roll,night},swatches,marks,plain:true,height:1800,caption:""}));}
       }finally{await server.close();}
     }

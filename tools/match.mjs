@@ -614,7 +614,7 @@ async function main(args){
       await before?.(viewer);
       await viewer.goto(atlas.url+"?map=overview");
       assert(await viewer.waitFor("window.HK_LOADER&&window.THREE",20000),"The atlas page did not load its scripts.");
-      await viewer.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"close")`);
+      await viewer.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"viewer")`);
       return await work(viewer);
     }finally{
       // A shader that does not compile draws nothing or black, which looks like a fault of the model.

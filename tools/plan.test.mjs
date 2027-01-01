@@ -63,6 +63,9 @@ test("a street agrees with what was measured, and nothing stands in the road",as
   assert.deepEqual(groundProblems({across},site([["bin",10,4]]),note),[]);
   assert.match(groundProblems({across},site([["bin",10,1]]),note).join(),/2\.0 m into the carriageway/);
   assert.match(groundProblems({across},site([["bin",10,7]]),note).join(),/inside a building/);
+  const bay=[[0,-9],[20,-9],[20,9],[0,9]];
+  assert.match(groundProblems({across},{...site([["bin",10,4]]),tar:[bay]},note).join(),/in a bay of asphalt/);
+  for(const d of [1,4])assert.deepEqual(groundProblems({across},{...site([["bin",10,d]]),tar:[bay],raised:()=>true},note),[],"on an island with a kerb");
   assert.match(groundProblems({across},site([["lamp",10,4]]),note).join(),/燈柱: no row/);
   assert.match(groundProblems({across:across.map(r=>r.with(2,2.2))},site([]),note).join(),/odd kerb is at 3\.0, measured 2\.2/);
   assert.match(groundProblems({across:across.map(r=>r.with(1,9))},site([]),note).join(),/odd wall is not at 9\.0/);

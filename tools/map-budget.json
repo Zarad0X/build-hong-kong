@@ -13,7 +13,7 @@
  "exchange": {"triangles": 90704, "drawCalls": 17, "scriptKB": 12},
  "ferry": {"triangles": 51224, "drawCalls": 62, "scriptKB": 63},
  "heritage": {"triangles": 93890, "drawCalls": 32, "scriptKB": 77},
- "hkcec": {"triangles": 107402, "drawCalls": 30, "scriptKB": 32},
+ "hkcec": {"triangles": 25555, "drawCalls": 25, "scriptKB": 45},
  "hkmoa": {"triangles": 31436, "drawCalls": 12, "scriptKB": 12},
  "hku": {"triangles": 127729, "drawCalls": 23, "scriptKB": 45},
  "hopewell": {"triangles": 16004, "drawCalls": 30, "scriptKB": 57},

@@ -33,8 +33,8 @@ kit(K){
 },
 finish(K){
   const{m,hk,root}=K,aged=window.HK_PROPS.weather({hk});
-  aged(m.stone,"stone",{runs:.5,foot:.35,broad:.13,patch:.04});aged(m.frame,"stone",{runs:.5,foot:.4,broad:.15,patch:.05});aged(m.column,"stone",{runs:.15,foot:.3,broad:.12});aged(m.band,"stone",{runs:.3,foot:.3,broad:.16});
-  for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across])aged(k,"paint",{runs:.3,broad:.14});
+  aged(m.stone,"stone",{runs:.6,foot:.4,broad:.17,patch:.07});aged(m.frame,"stone",{runs:.6,foot:.45,broad:.19,patch:.07});aged(m.column,"stone",{runs:.15,foot:.3,broad:.12});aged(m.band,"stone",{runs:.3,foot:.3,broad:.16});
+  for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across])aged(k,"paint",{runs:.45,broad:.28});
   aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.2,top:.5});aged(m.terrace,"tile",{broad:.16,top:.35});
   for(const k of[m.soffit,m.under,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
   aged.finish(root);

@@ -98,7 +98,7 @@ window.CONVENTION_PLAZA.podium=K=>{
   // The covered court behind it.
   wall([-25,zb],[-25,-31],[[0,lip,m.frame]]);wall([29,-31],[29,zb],[[0,lip,m.frame]]);wall([-25,-31],[29,-31],[[0,4.4,m.warm],[4.4,lip,m.frame]]);flat(m.soffit,[[-25,-31],[29,-31],[29,zb],[-25,zb]],lip,{down:true});
   wall([-25,zb-.01],[sl[0],zb-.01],[[0,lip,m.frame]]);wall([sr[0],zb-.01],[29,zb-.01],[[0,lip,m.frame]]);
-  for(const[x,z]of[[-10.2,32],[14.7,32],[-10.2,25],[14.7,25],[14.7,16],[-4.4,11.3],[-4.2,-.6],[-4,-17.7]])post(m.column,x,0,lip,z,1.1);
+  for(const[x,z]of[[-10.2,32],[14.7,32],[-10.2,25],[14.7,25],[14.7,16],[-4.4,11.3],[-4.2,-.6],[-4,-17.7]])post(z>20?m.white:m.column,x,0,lip,z,1.1);
   if(far)for(let x=-20;x<29;x+=6)for(let z=-26;z<32;z+=6.5)B(m.lamp,x-.4,x+.4,lip-.1,lip-.02,z-.4,z+.4);
 
   // ---- Ground of its own: porch, court and drives ----

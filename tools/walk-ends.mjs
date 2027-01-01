@@ -61,6 +61,9 @@ export function badEnds({bridges,stairs,landings,lifts},table,{walks,solids,know
       // `awaits` names the landmark an end will reach once that one is on the map; until then there is nothing to measure.
       if(own.shut?.includes(end)||own.awaits?.[end]&&!known.has(own.awaits[end]))continue;
       const floor=(d,u)=>[walks,solids].some(w=>w.hits(P(d,u,.3),P(d,u,-.3-.45*d)).length),wall=(u,h,far)=>solids.hits(P(-.3,u,h),P(far,u,h))[0];
+      // With `doors` as well, that landmark draws the door: a wall with no gap must stand before the whole width given.
+      const theirs=own.awaits?.[end]&&own.doors?.find(d=>d[0]===end);
+      if(theirs){const bare=[-1,-.5,0,.5,1].filter(k=>!wall(k*theirs[1],1.4,1.6));if(bare.length)out.push(`${where} has a door ${2*theirs[1]} m wide, but ${own.awaits[end]} has no wall within 1.6 m over ${bare.length}/5 of it`);continue;}
       const door=b.doors?.some(d=>d[0]===end)||own.through?.includes(end);
       if(door){if(!wall(0,1.4,1.6)&&!wall(0,2.9,1.6))out.push(`${where} has a door but no wall within 1.6 m`);continue;}
       // A hole may be closed by a railing, as long as a stair, a lift or the rest of the width leads on. Steps down count as a floor.

@@ -161,7 +161,7 @@ async function main(){
       for(let k=0;k<=n;k++){const x=p[0]+(q[0]-p[0])*k/n,z=p[1]+(q[1]-p[1])*k/n,free=edge(x,z).over>.05;if(free&&start===null)start=[x,z];if(start&&(!free||k===n)){if(Math.hypot(x-start[0],z-start[1])>.3)rails.push([...start,x,z]);start=null;}}});
     landings.push({...l,rails});
   }
-  const lifts=(spec.lifts??[]).map(l=>{const hit=edge(...l.at),k=(hit.b.half-.06)/hit.d;return {at:[l.at[0],hit.y,l.at[1]],from:[hit.at[0]+(l.at[0]-hit.at[0])*k,hit.at[1]+(l.at[1]-hit.at[1])*k]};});
+  const lifts=(spec.lifts??[]).map(l=>{const hit=edge(...l.at),k=(hit.b.half-.06)/hit.d;return {at:[l.at[0],hit.y,l.at[1]],from:[hit.at[0]+(l.at[0]-hit.at[0])*k,hit.at[1]+(l.at[1]-hit.at[1])*k],...Object.fromEntries(["frame","glass","strips"].filter(n=>l[n]).map(n=>[n,l[n]]))};});
   // Railings open wherever another floor joins; an end that leads nowhere gets a railing across it.
   const floors=[...landings.map(l=>l.ring),...lifts.map(({at,from})=>{const l=Math.hypot(at[0]-from[0],at[2]-from[1]),t=[(at[0]-from[0])/l,(at[2]-from[1])/l],P=(d,u)=>[from[0]+t[0]*d-t[1]*u,from[1]+t[1]*d+t[0]*u];return [P(-1.2,-1.2),P(l,-1.2),P(l,1.2),P(-1.2,1.2)];})];
   const rails=[],meet=(b,x,z)=>bridges.some(c=>c!==b&&onto(c,x,z).over<-.02)||floors.some(r=>within(r,x,z));

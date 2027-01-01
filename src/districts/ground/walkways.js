@@ -354,6 +354,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     obrien:{wall:.16,post:"#5d6365",rail:"#7f8587",hand:"#8d9395",roof:{colour:"#dedbd0",thick:.2}},
     terminus:{wall:.16,post:"#7d8184",rail:"#9aa0a2",hand:"#b9bdbd",roof:{colour:"#8a9095",thick:.3}},
     causeway:{wall:.5,rail:"#8d9496"},
+    revenue:{wall:.16,rail:"#b3bbb8",hand:"#9c2636"},   // no roof in the pictures of 2022-05-04 (above) and 2022-12-13
     // Tung Hing Lane: the bridge's own bars and rail, its roof carried on down as a pale sheet. Morrison Street (2022-11): in flights.
     "tung-hing":{wall:.14,post:"#6f9fb8",rail:"#a9c9bf",hand:"#2f7a66",roof:{colour:"#a29b8b",thick:.1}},
     // Admiralty Centre to the Government Headquarters: the bridge's thin greenish grey roof carried on down.
@@ -438,11 +439,13 @@ window.buildWalkways=function(id,{box,fade=70}={}){
   function across([kind,y,x0,z0,x1,z1]){const st=stations([[x0,y,z0],[x1,y,z1]]);if(["world-wide","ifc-pier","mall-link","four-seasons"].includes(kind))blades(st,0,{lean:0});else if(kind==="chater")sweep(st,PAINT,"#cfccc3",rect(-.12,.12,-.02,1.05));else bars(st,0,kind==="plain"?"#6d6a65":undefined);}
   // A lift: white frame, green glass front, and a roofed landing on thin posts from the bridge (2022 photographs at the
   // Rumsey Street stair; the one at Exchange Square is known only as a small white tower beside the walkway, 2025).
-  function lift({at:[x,y,z],from}){
+  // `frame`, `glass` and `strips` (two louvred strips up every side) for one that a photograph shows in other colours.
+  function lift({at:[x,y,z],from,frame="#d9d8d2",glass="#5f8a7c",strips}){
     const turn=Math.atan2(z-from[1],x-from[0]);
     const o={x,y:0,z,tx:Math.cos(turn),tz:Math.sin(turn),nx:-Math.sin(turn),nz:Math.cos(turn),s:0},box3=(kind,c,u0,u1,v0,v1,w0,w1)=>{const P=(u,v,w)=>[x+o.nx*u+o.tx*w,v,z+o.nz*u+o.tz*w];for(const w of [w0,w1])quad(solid,kind,c,[P(u0,v0,w),P(u1,v0,w),P(u1,v1,w),P(u0,v1,w)]);for(const u of [u0,u1])quad(solid,kind,c,[P(u,v0,w0),P(u,v0,w1),P(u,v1,w1),P(u,v1,w0)]);quad(solid,kind,c,[P(u0,v1,w0),P(u1,v1,w0),P(u1,v1,w1),P(u0,v1,w1)]);};
-    const top=y+4.1;box3(METAL,"#5f8a7c",-1.05,1.05,0,top-.3,-1.05,1.05);box3(PAINT,"#d9d8d2",-1.3,1.3,top-.3,top,-1.3,1.3);
-    for(const u of [-1.12,1.12])for(const w of [-1.12,1.12])box3(PAINT,"#d9d8d2",u-.14,u+.14,0,top-.3,w-.14,w+.14);box3(PAINT,"#d9d8d2",-1.12,1.12,y-.35,y+.05,-1.12,1.12);for(const v of [0,y+.02])box3(METAL,"#a9acab",-.6,.6,v,v+2.15,-1.13,1.13);
+    const top=y+4.1;box3(METAL,glass,-1.05,1.05,0,top-.3,-1.05,1.05);box3(PAINT,"#d9d8d2",-1.3,1.3,top-.3,top,-1.3,1.3);
+    for(const u of [-1.12,1.12])for(const w of [-1.12,1.12])box3(PAINT,frame,u-.14,u+.14,0,top-.3,w-.14,w+.14);box3(PAINT,frame,-1.12,1.12,y-.35,y+.05,-1.12,1.12);if(strips){for(const u of [-.45,.45])for(let v=.15;v<top-.4;v+=.16){box3(PAINT,strips,u-.1,u+.1,v,v+.09,-1.16,1.16);box3(PAINT,strips,-1.16,1.16,v,v+.09,u-.1,u+.1);}for(let v=1.6;v<top-.6;v+=1.6)box3(PAINT,frame,-1.1,1.1,v,v+.14,-1.1,1.1);}
+    for(const v of [0,y+.02])box3(METAL,"#a9acab",-.6,.6,v,v+2.15,-1.13,1.13);
     const d=Math.hypot(x-from[0],z-from[1])-1.26;if(d<.3)return;const st=stations([[from[0],y,from[1]],[x-o.tx*1.26,y,z-o.tz*1.26]]);
     sweep(st,FLOOR,"#8a8986",[[-1.2,0],[1.2,0]],{open:true,mark:0});sweep(st,PAINT,"#d9d8d2",rect(-1.4,1.4,-.4,-.005));sweep(st,PAINT,"#d9d8d2",rect(-1.7,1.7,2.95,3.12));for(const k of [-1,1]){bars(st,k*1.25,"#8d8f8d");for(const s of [.25,.92])post(between(st,d*s),k*1.35,0,2.95,.06,"#b9bbb8",{n:8});}
   }

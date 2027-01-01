@@ -67,7 +67,7 @@
   const bars=(k,pts,y0,lid,h=.13)=>{const q=K.out(pts,.1);for(let y=y0;y<66;y+=1.875)wall(k,q,(x,z)=>Math.min(y,lid(x,z)),(x,z)=>Math.min(y+h,lid(x,z)),{step:far?6:3});};
   if(far)bars(m.clip,bow,12.4,under.bow);
   // Round columns just inside; the two at the middle bay are the thickest.
-  for(const[x,z,r]of[[-12.9,122,.95],[-1,122.7,.95],[4.4,119.8,.7],[11.4,114,.7],[16,109.2,.7],[20.3,104.6,.7],[-17.4,118.6,.7],[-22.9,112.6,.7],[-27.3,107.3,.7],[-31.6,102,.7]]){const h=under.bow(x,z);tube(body,m.column,x,(h+10)/2,z,r,h-10);}
+  for(const[x,z,r]of K.plan.posts=[[-12.9,122,.95],[-1,122.7,.95],[4.4,119.8,.7],[11.4,114,.7],[16,109.2,.7],[20.3,104.6,.7],[-17.4,118.6,.7],[-22.9,112.6,.7],[-27.3,107.3,.7],[-31.6,102,.7]]){const h=under.bow(x,z);if(far)tube(body,m.column,x,(h+10)/2,z,r,h-10);}
 
   // ---- blue glass in bands on both sides of the arch.
   const stripe=[[m.blue,1.3],[m.pale,.575]];
@@ -75,15 +75,15 @@
 
   // ---- east: the banded wall, the stone at its ends, the open floor under the roof.
   const TOP=27.6,stoneTop=(x,z)=>z<33.1?TOP:z>40?36.7:TOP+(z-33.1)/6.9*(36.7-TOP);
-  // Every fourth course or so is a darker one.
-  const courses=[[m.stone,2.1],[m.course,.6],...Array(7).fill([[m.stone,4.05],[m.course,.6]]).flat()],stoneWall=(pts,y0,y1,o)=>bands(pts,y0,y1,courses,o);
-  stoneWall(east.slice(0,4).map((p,i)=>i===3?[-87.6,-64.7]:p),BASE,TOP);
+  // Every seventh course is a darker one (official model: 15.3, 21.5 and 27.7 m; lower at the south end).
+  const courses=n=>[[m.stone,n*.886],[m.course,.886],...Array(4).fill([[m.stone,5.316],[m.course,.886]]).flat()],stoneWall=(pts,y0,y1,n=4)=>bands(pts,y0,y1,courses(n));
+  stoneWall(east.slice(0,4).map((p,i)=>i===3?[-87.6,-64.7]:p),BASE,TOP,6);
   bands([[-87.6,-64.7],[-90.4,-50.4],[-94,-17.3],[-94.8,.7],[-94.9,18.7],[-94.2,33.1],[-92.3,54.5]],BASE,TOP,[[m.gap,.72],[m.louvre,1.155]]);
   wall(m.stone,[[-94.2,33.1],[-93.5,41],[-92.3,54.5]],TOP,stoneTop,{step:2});wall(m.stone,rev([[-93.8,33.1],[-93.1,41],[-91.9,54.5],[-90.7,58.8],[-88.9,61.9],[-86.1,64.9],[-80.9,68.4]]),TOP-1.6,stoneTop,{step:2});
   stoneWall(east.slice(8),BASE,36.7);stoneWall([[-80.9,68.9],[-72.3,74.14]],BASE-1,33.9);wall(m.stone,[[-72.3,74.14],[-72.6,74.9]].reverse(),BASE-1,33.9);
   const upE=[[-55.8,-79],[-61.5,-71.1],[-71.1,-55.4],[-76.1,-35.9],[-71.7,-15.6],[-66.4,5.8],[-60.1,24.1],[-55.8,46.8],[-54,53.7],[-59.9,63],[-62.4,65.1],[-58.6,76.8],[-54.8,84.8]];
   flat(m.roof,[...east.slice(0,-1),[-62.4,65.1],...rev(upE).slice(3),[-61.8,-79.3]],25.4);
-  wall(m.shade,upE,25.4,lidE);
+  wall(m.shade,K.plan.upE=upE,25.4,lidE);
   bands([[-72.3,74.14],[-54.8,84.8]],BASE-1,33.9,stripe);flat(m.roof,[[-86.3,65.3],[-80.9,68.9],[-54.8,84.8],[-58.6,76.8],[-62.4,65.1]],33);
   for(const[x0,x1,z0,z1,y]of[[-77.6,-65,28,42,39.2],[-90,-66,43,62,33.4],[-82,-72,-74,-60,31]]){wall(m.plant,[[x0,z0],[x0,z1],[x1,z1],[x1,z0],[x0,z0]],25.4,y);flat(m.roof,[[x0,z0],[x0,z1],[x1,z1],[x1,z0]],y);}
   for(const[x,z]of[[-84,-58],[-87.5,-38],[-87,-20],[-85.5,-2],[-82.5,16],[-77,38]])tube(body,m.post,x,(26+lidE(x,z))/2,z,.45,lidE(x,z)-26);
@@ -106,12 +106,10 @@
   Object.assign(K.plan,{wallIn,ledge,behind});
   if(far)for(const y of[8.2,11.9,18.9,26.4,33.9]){wall(m.band,ledge,y-1,y+.5);flat(m.floor,[...ledge,...rev(behind)],y);flat(m.inside,[...ledge,...rev(behind)],y-1,{down:true});}
   flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);
-  for(const[x,z]of[[84.3,-16.8],[81.8,-34.8],[76,-54.5]])tube(body,m.column,x,lidW(x,z)/2,z,.7,lidW(x,z));
-  // A stone box with a ribbon of glass stands out at the south end.
-  const bin=[[81.9,-50.9],[80.9,-80.3]],binBack=[[78.3,-50.8],[77.3,-80.2]],binAll=[binBack[0],...bin,binBack[1]];K.plan.bin=bin;
-  bands(binAll,8.2,19,[[m.paleStone,3.1],[m.west,4.3],[m.paleStone,3.4]]);flat(m.roof,[...bin,...rev(binBack)],19);flat(m.under,[...bin,...rev(binBack)],8.2,{down:true});if(!far)wall(m.inside,K.out(bin,-2.4),8.3,18.9);
+  if(far)for(const[x,z]of[[84.3,-16.8],[81.8,-34.8],[76,-54.5]])tube(body,m.column,x,lidW(x,z)/2,z,.7,lidW(x,z));
 
-  // ---- south: closed on the line shared with the link of the old wing.
+  // ---- south: `convention-plaza` closes this line from 8.6 m to the heights below; only what stands above is drawn here.
+  // A plain wall 1.5 m behind it keeps the model from looking hollow when it is shown alone.
   const lidS=(x,z)=>x<-20.5?lidE(x,z):x>33.3?lidW(x,z):(x<6.8?under.mainEast:under.mainWest)(x,z);
-  wall(m.stone,joint,SOFFIT,36);wall(m.dark,joint,36,lidS);
+  for(const[a,b,t]of[[0,5,40.4],[4,6,47.9],[5,9,40.4],[8,10,37.3]]){const q=joint.slice(a,b);wall(m.stone,q,SOFFIT,8.7);wall(m.dark,q,t-.1,lidS);}wall(m.inside,K.out(joint,-1.5),SOFFIT,lidS);
 };

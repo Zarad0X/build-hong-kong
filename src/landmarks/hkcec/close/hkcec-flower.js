@@ -1,38 +1,47 @@
-// 永遠盛開的紫荊花 close by: six gilt petals, hollow and folded, over a fluted stem and a ring of lotus leaves, on
-// polished red granite. Shaped by hand from photographs of 2017, 2021 and 2026 (front, side and from below).
+// 永遠盛開的紫荊花 close by: five gilt petals, thick and rolled at the lip, over a fluted stem and a ring of lotus leaves, on
+// polished red granite. Each petal is one midline
+// with a row of cross sections, read from photographs of 2017 to 2026 (front, side and from below).
 ((window.HKCEC_WING=window.HKCEC_WING||{}).close=window.HKCEC_WING.close||{}).flower=K=>{
   const{T,m,mat,square:g,box,beam,tube,pi}=K,line=(C,t)=>K.line(C,t,0,1),X=-91.3,Z=90.5,turn=.14,gold=m.gold;
   const surface=(f,nu,nv,k=gold)=>{const p=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)p.push(...f(i/nu,j/nv));for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;ix.push(a,b,d,a,d,c);}
     const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setIndex(ix);q.computeVertexNormals();const o=new T.Mesh(q,k);o.castShadow=true;o.receiveShadow=false;g.add(o);return o;};
   const polar=(a,r,y,s=0)=>[X+Math.sin(a)*r+Math.cos(a)*s,y,Z+Math.cos(a)*r-Math.sin(a)*s];
-  // A petal is a thick closed skin: u goes round its section (outside, edge, inside, edge), t from the stem to the tip.
-  // [t, radius, height] along the middle; [t, half width]; how far the edges lean in (−) or roll out (+).
-  const M=[[0,.36,4.08],[.06,.52,4.22],[.13,.86,4.36],[.21,1.13,4.58],[.31,1.34,4.90],[.42,1.45,5.28],[.54,1.43,5.68],[.66,1.33,6.05],[.76,1.29,6.32],[.85,1.33,6.52],[.93,1.45,6.68],[1,1.62,6.76]],W=[[0,.17],[.07,.20],[.15,.28],[.24,.43],[.34,.59],[.44,.68],[.54,.66],[.62,.57],[.69,.54],[.76,.61],[.82,.58],[.88,.42],[.94,.27],[1,.07]],E=[[0,0],[.1,-.05],[.25,-.18],[.42,-.32],[.55,-.26],[.65,0],[.74,.19],[.82,.24],[.9,.16],[1,.06]];
-  // A smooth curve through those tables.
-  const soft=(C,t,k=1)=>{let i=0;while(i<C.length-2&&C[i+1][0]<t)i++;const a=C[i],b=C[i+1],h=b[0]-a[0],u=(t-a[0])/h,m=n=>{const p=C[Math.max(0,n-1)],q=C[Math.min(C.length-1,n+1)];return(q[k]-p[k])/(q[0]-p[0])*h;};
-    return a[k]*(2*u**3-3*u*u+1)+m(i)*(u**3-2*u*u+u)+b[k]*(3*u*u-2*u**3)+m(i+1)*(u**3-u*u);};
-  for(let k=0;k<6;k++){const a0=turn+k*pi/3,lift=[.10,-.24,.02,-.2,.06,-.16][k],lean=[.03,.06,-.04,.05,0,.04][k],sway=[.10,-.07,.09,-.10,.06,-.09][k];
-    surface((u,t)=>{const q=-u*2*pi,c=Math.cos(q),s=Math.sin(q),front=s<=0?1:-1,e=Math.abs(c),w=soft(W,t),r=soft(M,t)+lean*t,y=soft(M,t,2)+lift*t*t;
-      // Grooves run lengthwise and close up to the stem; the lip is thick and rolls over, more on one side by turns.
-      const grow=Math.min(1,t*6),groove=(Math.cos(c*12+.4)*.06+Math.cos(c*17)*.007)*grow*(1-e**6)*(1-.4*t),edge=soft(E,t)*e**2.6*(1+.18*Math.sign(c)*Math.sin(k*2.1));
-      const lip=Math.sin(Math.min(1,Math.max(0,(t-.1)/.82))*pi)**.6,roll=(Math.exp(-(((e-.94)/.10)**2))*(.13+.09*Math.min(1,Math.max(0,(t-.55)*5)))-Math.exp(-(((e-.74)/.12)**2))*.045)*lip;
-      const thick=(.075+.06*e**5*lip)*Math.sqrt(Math.max(0,1-e**10))*(1-.5*Math.max(0,t-.9)*10*.8);
-      return polar(a0+sway*(t-.5)*t,r+edge+(front>0?roll+groove:roll*.55+groove*.4)+front*thick,y-.16*e*e*Math.max(0,t-.72)/.28+.02*Math.sin(c*3+k)*t,w*c);},96,56);}
-  // Inside: stamens with round heads on curved stalks, and the pistil.
-  for(let i=0;i<9;i++){const a=i*2.4,r=.2+.45*((i*37)%10)/10,h=4.75+((i*53)%10)/10*1.25,C=new T.QuadraticBezierCurve3(new T.Vector3(X,4.1,Z),new T.Vector3(...polar(a,r*1.5,4.5)),new T.Vector3(...polar(a,r,h)));const o=new T.Mesh(new T.TubeGeometry(C,10,.035,6),gold);g.add(o);const b=new T.Mesh(new T.SphereGeometry(.125,16,12),gold);b.position.set(...polar(a,r,h+.08));g.add(b);}
-  // The stem: six ribs that open into cups, whose points stand between the petals.
-  for(const[lag,grow]of[[0,1],[.5,.94]])surface((u,v)=>{const a=-u*2*pi,c=Math.cos((a+lag*pi/3)*6),top=(.14*c+.02)*v**3,y=3.52+v*.80+top,r=K.line([[0,.46],[.15,.4],[.4,.385],[.65,.43],[.85,.52],[1,.66]],v,0,1)*grow*(1+.13*c*(.5+v*.8));return polar(a,r,y);},120,16);
+  // Five petals. Along each: how far out and how high the midline runs, half the width, how deep the section is cupped,
+  // how far the lip rolls out, half the thickness. The tables are sampled and smoothed, so the gilding shows no rings.
+  const table=(C,key=1)=>{const n=160,b=Array.from({length:n+1},(_,i)=>K.line(C,i/n,0,key));let a=[...b];for(let r=0;r<4;r++){const g=i=>i<0?2*a[0]-a[-i]:i>n?2*a[n]-a[2*n-i]:a[i];a=a.map((_,i)=>{let v=0;for(let k=-5;k<=5;k++)v+=g(i+k);return v/11;});}
+    return t=>{const u=Math.min(1,Math.max(0,t))*n,i=Math.min(n-1,Math.floor(u)),f=u-i,q=k=>a[Math.min(n,Math.max(0,k))],[p0,p1,p2,p3]=[q(i-1),q(i),q(i+1),q(i+2)];return p1+.5*f*(p2-p0+f*(2*p0-5*p1+4*p2-p3+f*(3*(p1-p2)+p3-p0)));};};
+  const M=[[0,.30,4.06],[.08,.60,4.17],[.16,.95,4.36],[.26,1.25,4.69],[.38,1.43,5.14],[.5,1.49,5.58],[.62,1.45,5.96],[.72,1.39,6.24],[.82,1.41,6.49],[.91,1.50,6.72],[1,1.66,6.92]],outR=table(M),outY=table(M,2),
+    wide=table([[0,.17],[.1,.18],[.18,.22],[.28,.38],[.385,.59],[.485,.70],[.565,.68],[.645,.53],[.71,.55],[.785,.63],[.85,.50],[.92,.33],[1,.20]]),cup=table([[0,.04],[.16,.10],[.28,.24],[.4,.36],[.52,.36],[.62,.24],[.7,.06],[.78,-.06],[.88,-.05],[1,0]]),
+    roll=table([[0,0],[.2,.03],[.4,.05],[.58,.08],[.7,.17],[.8,.22],[.9,.10],[1,.01]]),thick=table([[0,.13],[.25,.115],[.5,.085],[.75,.07],[1,.055]]);
+  const ease=(a,b,v)=>{const u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u);};
+  for(let k=0;k<5;k++){const a0=.31+k*pi*.4,lift=[.05,-.05,.03,-.04,0][k],lean=[0,.04,-.03,.03,-.02][k],sway=[.07,-.06,.06,-.07,.05][k],skew=k%2?.014:-.014;
+    const mid=t=>[outR(t)+lean*t*t,outY(t)+lift*t*t],end=t=>t<.955?1:Math.sqrt(Math.max(0,1-((t-.955)/.045)**2));
+    // The middle of the skin at e (−1 to 1 across): sideways, and outwards from the midline.
+    const skin=(e,t)=>{const x=Math.abs(e),s=Math.sign(e)||1;return[wide(t+skew*s)*end(t)*e+sway*Math.sin(t*pi)*t,-cup(t)*x**2.3+roll(t)*ease(.66,1,x)*(1+.25*s*Math.sin(k*2.1+1))];};
+    const point=(u,t)=>{const h=thick(t)*Math.max(.02,end(t));let e,turnBy=0,outer=1;if(u<.42)e=-1+2*u/.42;else if(u<.5){e=1;turnBy=(u-.42)/.08*pi;}else if(u<.92){e=1-2*(u-.5)/.42;outer=-1;}else{e=-1;outer=-1;turnBy=(u-.92)/.08*pi;}
+      const q=skin(e,t),d=.01,a=skin(Math.max(-1,e-d),t),b=skin(Math.min(1,e+d),t),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,tx=(b[0]-a[0])/l,tn=(b[1]-a[1])/l,nx=-tn,nn=tx;
+      const flute=outer>0&&!turnBy?(Math.cos(e*10.5+.5*k)*.030+Math.cos(e*19)*.008)*ease(.03,.25,t)*(1-ease(.6,1,t)*.6)*(1-e**4):0,f=outer*Math.cos(turnBy),o=(e>0?1:-1)*Math.sin(turnBy),rim=1+.35*e**6;
+      const x=q[0]+nx*(f*h*rim+flute)+tx*o*h*rim,n=q[1]+nn*(f*h*rim+flute)+tn*o*h*rim;
+      const A=mid(Math.max(0,t-.01)),B=mid(Math.min(1,t+.01)),m2=Math.hypot(B[0]-A[0],B[1]-A[1]),[r,y]=mid(t),nr=(B[1]-A[1])/m2,ny=-(B[0]-A[0])/m2;return polar(a0,r+nr*n,y+ny*n,x);};
+    // Stations across: even on the faces, close together round the lips.
+    const U=[...Array.from({length:30},(_,i)=>i/30*.42),...Array.from({length:6},(_,i)=>.42+i/6*.08),...Array.from({length:18},(_,i)=>.5+i/18*.42),...Array.from({length:6},(_,i)=>.92+i/6*.08),1],nu=U.length-1;
+    surface((u,v)=>point(U[Math.round(u*nu)],v<.94?v/.94*.95:.95+(v-.94)/.06*.05),nu,58);}
+  // Inside, in the gaps between the petals: five stamens with round heads on curved stalks, and the taller pistil.
+  const stalk=(a,r,y,ball,bow)=>{const C=new T.CubicBezierCurve3(new T.Vector3(X,4.05,Z),new T.Vector3(...polar(a,r*.5,4.25)),new T.Vector3(...polar(a,r+bow,(y+4.1)/2)),new T.Vector3(...polar(a,r,y)));g.add(new T.Mesh(new T.TubeGeometry(C,16,.034,8),gold));const b=new T.Mesh(new T.SphereGeometry(ball,22,16),gold);b.position.set(...polar(a,r,y+ball*.7));b.castShadow=true;g.add(b);};
+  for(let i=0;i<5;i++){const a=.31+(i+.5)*pi*.4;stalk(a,.78,[5.0,5.28,4.92,5.36,5.1][i],.15,.34);stalk(a+.5,.42,[5.5,4.8,5.6,4.9,5.4][i],.12,.16);}stalk(1.1,.34,6.15,.13,.22);
+  // The stem: five ribs that open into cups, whose points stand between the petals.
+  for(const[lag,grow]of[[0,1],[.5,.94]])surface((u,v)=>{const a=-u*2*pi,c=Math.cos((a-.31+lag*pi*.4)*5),top=(.14*c+.02)*v**3,y=3.52+v*.80+top,r=K.line([[0,.46],[.15,.4],[.4,.385],[.65,.43],[.85,.52],[1,.66]],v,0,1)*grow*(1+.13*c*(.5+v*.8));return polar(a,r,y);},120,16);
   // The ring: a row of beads, a round moulding and two rows of leaves with turned-up points.
   surface((u,v)=>{const r=line([[0,.74],[.12,.78],[.24,.76],[.34,.67],[.5,.68],[.62,.62],[.72,.58],[.86,.55],[1,.46]],v);return polar(-u*2*pi,r,3.04+v*.54);},64,16);
   for(let i=0;i<30;i++){const b=new T.Mesh(new T.SphereGeometry(.066,10,8),gold);b.position.set(...polar(i/30*2*pi,.57,3.52));g.add(b);}
   for(const[n,r0,y0,l,w,o]of[[16,.69,3.32,.29,.155,0],[16,.62,3.47,.22,.14,.5]])for(let i=0;i<n;i++){const a=(i+o)/n*2*pi;surface((u,v)=>{const c=u*2-1,q=w*Math.sqrt(Math.max(0,1-v**3))*(.75+.5*v*(1-v)*2);return polar(a,r0+.02+v*.07+.06*(1-c*c)*Math.sin(v*pi*.9+.2)+v**4*.05,y0-l*v+.05*v**5,-c*q);},8,10);}
 
   // ---- the granite: bevelled edges on every step, a collar below the bronze, joints of the facing, a worn foot.
-  const pale=mat("#6f4036",.35,.03),dark=mat("#45221c",.6,.02);
-  tube(g,pale,X,3.03,Z,.93,.05);tube(g,dark,X,1.42,Z,.935,.05);
+  // All of it is the same dark red stone with black specks: joints and a polished collar, no paler edges.
+  {const specks=K.hk.canvas(256,256,c=>{c.fillStyle="#fff";c.fillRect(0,0,256,256);const r=K.hk.rng(97);for(let i=0;i<5200;i++){const v=r(),z=.6+r()*1.7;c.fillStyle=v<.42?"rgba(38,24,24,.55)":v<.8?"rgba(190,150,140,.5)":"rgba(255,235,228,.75)";c.fillRect(r()*256,r()*256,z,z);}});specks.wrapS=specks.wrapT=T.RepeatWrapping;specks.repeat.set(1.6,1.6);m.red.map=specks;m.red.needsUpdate=true;}
+  {const o=new T.CylinderGeometry(.9,.9,1.7,56,1),q=o.getAttribute("uv");for(let i=0;i<q.count;i++)q.setXY(i,q.getX(i)*5.65,q.getY(i)*1.7);const c=new T.Mesh(o,m.red);c.position.set(X,2.2,Z);c.castShadow=c.receiveShadow=true;g.add(c);
+    const l=new T.Mesh(new T.CylinderGeometry(.86,.92,.06,56,1),m.red);l.position.set(X,3.06,Z);g.add(l);const joint=mat("#38201c",.7,.02);for(let i=0;i<4;i++)box(g,joint,X+Math.sin(turn+.4+i*pi/2)*.9,2.2,Z+Math.cos(turn+.4+i*pi/2)*.9,.008,1.68,.008,turn+.4+i*pi/2);}
   const at=(x,z)=>{const c=Math.cos(turn),s=Math.sin(turn);return[X+x*c+z*s,Z-x*s+z*c];};
-  const square=(w,y,t,k)=>{for(let i=0;i<4;i++){const h=w/2,[a,b]=[[-h,h],[h,h],[h,-h],[-h,-h]].map(q=>at(...q)).flatMap((q,j,l)=>j===i?[q,l[(j+1)%4]]:[]);beam(g,k,[a[0],y,a[1]],[b[0],y,b[1]],t);}};
-  square(7.02,.35,.05,pale);square(5.12,.47,.05,pale);square(2.72,1.05,.05,pale);square(2.26,1.4,.045,pale);square(7.03,.03,.06,dark);
   // Stainless posts round the base with a slack rope between them.
   const steel=mat("#b8bcbd",.3,.6),rope=mat("#9ba1a3",.4,.5),S=3.86,pts=[];for(let i=0;i<4;i++)for(const u of[-S,-S/3,S/3]){const q=[[u,S],[S,-u],[-u,-S],[-S,u]][i];pts.push(at(...q));}
   pts.forEach(([x,z],i)=>{tube(g,steel,x,.5,z,.062,1);for(let i=0;i<10;i++)box(g,m.cap??=mat("#6d7273",.4,.5),x+Math.sin(i*pi/5)*.063,.48,z+Math.cos(i*pi/5)*.063,.008,.9,.008,i*pi/5);tube(g,m.cap,x,1.01,z,.064,.03);tube(g,steel,x,.91,z,.078,.03);

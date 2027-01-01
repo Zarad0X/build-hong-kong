@@ -44,13 +44,15 @@
   const limit=(side,z)=>side<0?(z<104.3?line(B.left,z):line([B.left.at(-1),...rimE.slice(1)],z)):(z<108.3?line(B.right,z):line([B.right.at(-1),...rimW.slice(1)],z));
   const cream={"-1":[[-3.2,-14.3],[-39.4,66.8],[-38,78.8],[-34,92],[-28,102.8],[-20,112],[-15.4,113.8]],"1":[[3.2,-14.3],[33.8,61.4],[32,74.8],[28,88],[20.7,100],[12,110.8],[5.3,114.8]]};
   const curl={"-1":[[-9,104],[-10.7,106.8],[-12,111.5],[-15.4,113.8]],"1":[[-.5,106],[-1,109.5],[1.3,113.5],[5.3,114.8]]};
-  const holes=side=>{const o=[];for(const s of D.slots[side<0?"east":"west"]){o.push([s[0][1]+.01*side,s[0][0]-.01,1],...s.map(p=>[p[1],p[0],0]),[s.at(-1)[1],s.at(-1)[0]+.01,1]);}return o;};
-  const slotA={},slotB={};for(const side of[-1,1]){const S=D.slots[side<0?"east":"west"];
+  // Five openings on each side, a broad solid rib between two of them (`braces`: the middle of each rib).
+  const slots=K.slots={};for(const k in D.slots){const s=D.slots[k][0],c=[s[0][0],...D.braces[k],s.at(-1)[0]],at=z=>[z,line(s,z,0,1),line(s,z,0,2)],w=z=>1.1/Math.hypot(1,at(z+.5)[1]-at(z-.5)[1]);
+    slots[k]=c.slice(1).map((b,i)=>{const lo=i?c[i]+w(c[i]):c[i],hi=i<4?b-w(b):b;return[at(lo),...s.filter(p=>p[0]>lo+.1&&p[0]<hi-.1),at(hi)];});}
+  const slotA={},slotB={};for(const side of[-1,1]){const S=slots[side<0?"east":"west"];
     // Between two openings both lines run together, so nothing is left out there.
     slotA[side]=[];slotB[side]=[];for(const s of S){const mid=p=>(p[1]+p[2])/2,a=s[0],b=s.at(-1);for(const[L,i]of[[slotA[side],1],[slotB[side],2]])L.push([mid(a),a[0]-.02],...s.map(p=>[p[i],p[0]]),[mid(b),b[0]+.02]);}}
   const ridge=[-4.3,5.6],stepZ=far?3:1.5,zs=new Set([-14.3,tip-.02]);
   for(let z=-12;z<100;z+=stepZ)zs.add(z);for(let z=100;z<tip-.4;z+=far?2:.5)zs.add(z);
-  for(const S of Object.values(D.slots))for(const s of S){for(const p of s)zs.add(p[0]);zs.add(s[0][0]-.02);zs.add(s.at(-1)[0]+.02);}
+  for(const S of Object.values(slots))for(const s of S){for(const p of s)zs.add(p[0]);zs.add(s[0][0]-.02);zs.add(s.at(-1)[0]+.02);}
   const seams=[[18.6,19.3],[45.6,46.3],[72.6,73.3],[95.4,96.1]];for(const s of seams)s.forEach(z=>zs.add(z));
   const rowsZ=[...zs].sort((a,b)=>a-b).filter((z,i,a)=>!i||z-a[i-1]>.015);
   const np=(x,z)=>{const e=.2,a=(bow(x+e,z)-bow(x-e,z))/(2*e),b=(bow(x,z+e)-bow(x,z-e))/(2*e),l=Math.hypot(a,1,b);return[x,bow(x,z),z,-a/l,1/l,-b/l];};
@@ -66,15 +68,12 @@
     const e=part(-1),w=part(1).reverse(),mids=[];for(let k=1;k<(far?2:4);k++)mids.push(rl+(rr-rl)*k/(far?2:4));
     const xs=[...e,...mids,...w];return Object.assign(xs.map(x=>np(x,z)),{z});});
   const half1=[...Array(n1).fill(m.grey),"slot",...Array(n1).fill(m.grey),...Array(n2).fill(m.cream),m.grey],cols=[...half1,...Array(far?2:4).fill(m.grey),...[...half1].reverse()];
-  const open=j=>{const z=(rows[j-1].z+rows[j].z)/2;return side=>D.slots[side<0?"east":"west"].some(s=>z>s[0][0]&&z<s.at(-1)[0]);};
+  const open=j=>{const z=(rows[j-1].z+rows[j].z)/2;return side=>slots[side<0?"east":"west"].some(s=>z>s[0][0]&&z<s.at(-1)[0]);};
   for(let j=1;j<rows.length;j++){const o=open(j),z=(rows[j-1].z+rows[j].z)/2,dark=seams.some(s=>z>s[0]&&z<s[1]);
     sheet([rows[j-1],rows[j]],cols.map((k,i)=>k==="slot"?(o(i<cols.length/2?-1:1)?null:m.grey):dark&&k===m.cream?m.seam:k),false,rows[j].z>103?i=>Math.min(i,cols.length-i)<=n1+1?LIP:thick:undefined);}
   // The sides of the openings.
-  for(const side of[-1,1])for(const s of D.slots[side<0?"east":"west"]){const ring=[...s.map(p=>[p[1],p[0]]),...[...s].reverse().map(p=>[p[2],p[0]])];
+  for(const side of[-1,1])for(const s of slots[side<0?"east":"west"]){const ring=[...s.map(p=>[p[1],p[0]]),...[...s].reverse().map(p=>[p[2],p[0]])];
     ring.forEach((a,i)=>{const b=ring[(i+1)%ring.length],p=[a[0],bow(...a),a[1]],q=[b[0],bow(...b),b[1]];if(side<0)K.quad(m.soffit,low(p,1.25),low(q,1.25),q,p,undefined,g);else K.quad(m.soffit,low(q,1.25),low(p,1.25),p,q,undefined,g);});}
-  // Four slanting struts divide each long opening in five.
-  for(const[side,key]of[[-1,"east"],[1,"west"]])for(const z of D.braces[key]){const s=D.slots[key][0],o=v=>line(s,v,0,1),n=v=>line(s,v,0,2),P=(x,v,y)=>[x,bow(x,v)-y,v],q=[[o(z+.1),z+.1],[o(z+.95),z+.95],[n(z-.25),z-.25],[n(z-1.1),z-1.1]];
-    const[a,b,c,d]=q.map(v=>P(v[0],v[1],.14)),[e,f,h,i]=q.map(v=>P(v[0],v[1],1.2)),F=(...v)=>{if(side<0)v.reverse();K.quad(m.brace,...v,undefined,g);};F(a,d,c,b);F(e,f,h,i);F(f,b,c,h);F(i,d,a,e);}
   edge(rows.filter(r=>r.z>104).map(r=>r[0]),false,LIP);edge(rows.filter(r=>r.z>108).map(r=>r.at(-1)),true,LIP);
   {const r=rows.at(-1);edge(r,false);}
 

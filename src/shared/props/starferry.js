@@ -77,7 +77,7 @@ const kit=({root,hk,detail,connected=false,lights=null,flat=false,spec})=>{
     fender:()=>M("#525a54",.93,coat(oldTimber,.100)),fenderWet:()=>M("#4f6254",.95,coat(oldTimber,.071)),
     barnacle:()=>M("#aca38e",.95,coat(cement,.058)),rust:()=>M("#996b48",.91,coat(rust,.052)),
     yellow:()=>M("#d8a948",.88,coat(cement,.013)),zinc:()=>M("#cbc9b7",.63,{metalness:.28}),
-    hullUpper:()=>M(shut?"#5d8472":"#38705a",.65,coat(marine,.025)),hullLow:()=>M(shut?"#285a3c":"#32473c",.88,coat(marine,.029)),
+    hullUpper:()=>M(shut?"#6c9f87":"#38705a",.65,coat(marine,.025)),hullLow:()=>M(shut?"#285a3c":"#32473c",.88,coat(marine,.029)),
     hullWet:()=>M("#343d37",.89,coat(marine,.039)),waterline:()=>M("#674d3e",.89,coat(rust,.038)),
     awning:()=>M("#7e9290",.36,{metalness:.21}),glass:()=>M("#78918d",.26,{metalness:.13,transparent:true,opacity:.39,depthWrite:false,side:T.DoubleSide}),
     glassDark:()=>M("#49665f",.30,{metalness:.20}),glassCool:()=>M("#899c97",.38,{metalness:.26}),
@@ -598,7 +598,7 @@ const vessel=k=>{
   // The closed boat, read from photographs of the Silver Star, Meridian Star and Night Star of 2 January 2023: each half of a side has
   // nine windows in a solid white wall, then a wide opening with a rounded end, and a folding door amidships. Measured along z.
   function dress(){
-    const W=[[8.54,9.2],[9.55,10.43],[10.58,11.42],[11.57,12.43],[12.71,13.33],[13.62,14.39],[14.5,15.14],[15.24,15.86],[16.06,16.44]];
+    const W=[[8.54,9.2],[9.55,10.43],[10.58,11.42],[11.57,12.43],[12.71,13.33],[13.62,14.39],[14.54,15.26],[15.37,16.1],[16.36,16.84]];
     const foot=3.73,sill=3.97,head=5.33,top=5.69,curve=[[6.3,3.97],[6.75,4.01],[7.2,4.17],[7.55,4.42],[7.76,4.72],[7.9,5.05],[7.96,5.33]];
     const at=(s,z,y,o=0)=>v(s*(wide(z)+o),y+lift(z),z+(Math.abs(z)>16.5?Math.sign(z)*o:0)),norm=(s,z,Z)=>v(s*Math.abs(Z-z),0,-(wide(Z)-wide(z))*Math.sign(Z-z)).normalize();
     const wall=(p,k,s,z,Z,a,b,A=a,B=b,o=0)=>{const n=norm(s,z,Z);surface(p,k,[at(s,z,a,o),at(s,Z,A,o),at(s,Z,B,o),at(s,z,b,o)],n);return n;};
@@ -617,8 +617,10 @@ const vessel=k=>{
         for(let i=1;i<curve.length;i++){const [a,y]=curve[i-1],[b,Y]=curve[i];both(s,d*a,d*b,foot,y,foot,Y);both(s,d*a,d*b,head,top);if(!map)beam(upper,m.railWhite,at(s,d*a,y,.01),at(s,d*b,Y,.01),.05,.05);}
         const band=[0,1.02,3,4.7,6.3,...run];for(let i=1;i<band.length;i++){wall(upper,m.hullUpper,s,d*band[i-1],d*band[i],3.31,foot,3.31,foot,.012);if(!map)beam(upper,m.darkGreen,at(s,d*band[i-1],3.31),at(s,d*band[i],3.31),.08,.06);}
         for(const [a,b] of W){
-          const z=d*a,Z=d*b,l=4.43,h=5.25,cut=[a,...run.filter(q=>q>a&&q<b),b];for(let i=1;i<cut.length;i++)wall(upper,m.pane,s,d*cut[i-1],d*cut[i],l,h,l,h,.032);if(map)continue;
+          const z=d*(a+.03),Z=d*(b-.03),l=4.45,h=5.23,cut=[a,...run.filter(q=>q>a&&q<b),b];for(let i=1;i<cut.length;i++)wall(upper,m.pane,s,d*cut[i-1],d*cut[i],l,h,l,h,.032);if(map)continue;
           for(const y of [l,h])beam(upper,m.blackout,at(s,z,y,.02),at(s,Z,y,.02),.06,.05);for(const q of [z,Z])beam(upper,m.blackout,at(s,q,l,.02),at(s,q,h,.02),.05,.06);
+          // A thin bright frame inside the black one.
+          const o=d*.045;for(const y of [l+.045,h-.045])beam(upper,m.railWhite,at(s,z+o,y,.04),at(s,Z-o,y,.04),.018,.018);for(const q of [z+o,Z-o])beam(upper,m.railWhite,at(s,q,l+.045,.04),at(s,q,h-.045,.04),.018,.018);
         }
         // Green sides of the lower deck: two high panels, a low bay, a middling one; posts between them.
         for(const [a,b,h] of [[8.35,11,2.28],[11,13.07,2.28],[1.84,5.33,2.05]]){const q=[a,(a+b)/2,b];for(let i=1;i<3;i++){const z=d*q[i-1],Z=d*q[i],e=v(s,0,Math.sign(z)*.2);
@@ -643,9 +645,7 @@ const vessel=k=>{
       if(!map){for(const z of [-.98,-.5,0,.5,.98])box(upper,m.zinc,s*4.255,4.55,z,.03,1.98,.03);for(const z of [-1.15,-.7,-.23,.23,.7,1.15])box(lower,m.darkGreen,s*4.375,2.05,z,.05,1.8,.09);}
     }
     for(const d of [-1,1]){
-      // Three windows in the rounded end.
-      const end=x=>{const a=Math.abs(x),i=plan.findIndex((q,j)=>j&&q[1]<=a);return d*mix(plan[i-1][0],plan[i][0],(plan[i-1][1]-a)/(plan[i-1][1]-plan[i][1]));},pt=(x,y)=>v(x,y+lift(17.3),end(x)+d*.036);
-      for(const [a,b] of [[-.95,-.38],[-.28,.28],[.38,.95]]){const cut=[a,...[-.72,0,.72].filter(x=>x>a&&x<b),b];for(let i=1;i<cut.length;i++)surface(upper,m.pane,[pt(cut[i-1],4.43),pt(cut[i],4.43),pt(cut[i],5.2),pt(cut[i-1],5.2)],v(0,0,d));if(!map){for(const y of [4.43,5.2])beam(upper,m.blackout,pt(a,y),pt(b,y),.05,.05);for(const x of [a,b])beam(upper,m.blackout,pt(x,4.43),pt(x,5.2),.05,.05);}}
+      // The rounded ends are solid white in all three photographs: no windows there.
       // Lower deck: crew house in cream with tall dark windows, stairs, dark stores behind the high panels, engine casing.
       const z=d*14.15,y=1.38+sheer(14.15);
       box(lower,m.casing,0,(y+3.3+lift(14.15))/2,z,4.5,3.3+lift(14.15)-y,2.2);
@@ -656,7 +656,7 @@ const vessel=k=>{
         for(let j=0;j<8;j++)box(lower,m.hullUpper,s*2.35,1.5+j*.23,d*(8.75+j*.25),.9,.05,.26);for(const x of [1.88,2.82])beam(lower,m.hullUpper,v(s*x,1.5,d*8.7),v(s*x,3.2,d*10.6),.05,.14);
         for(const a of [5,6.2])box(lower,m.pane,s*1.522,2.6,d*a,.02,.8,.6);box(lower,m.zinc,s*1.53,1.95,d*5.6,.04,.06,2.6);
         cylinder(lower,m.casing,s*3.1,2.0,d*12,.16,1.1);inst(lower,m.casing,solid,v(s*3.22,2.62,d*12),v(.24,.34,.24),new T.Quaternion().setFromAxisAngle(v(0,0,1),s*1.1));
-        inst(lower,m.orange,rings(new T.TorusGeometry(.30,.062,8,20)),v(s*1.08,2.35+sheer(15.3),d*15.33),v(1,1,1));
+        if(s<0)inst(lower,m.orange,rings(new T.TorusGeometry(.30,.062,8,20)),v(s*1.08,2.35+sheer(15.3),d*15.33),v(1,1,1));
       }
       // Air plant on the roof.
       box(outfit,m.cream,-.4,5.98+lift(6),d*6.1,1.5,.3,1.9);box(outfit,m.cream,-.3,6.2+lift(6),d*5.4,.8,.5,.8);box(outfit,m.zinc,.5,5.98+lift(9),d*9.2,1.3,.3,1.6);

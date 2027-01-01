@@ -11,7 +11,7 @@ window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{};
 window.buildConventionPlaza=detail=>{
   const P=window.makeLandmarkParts("convention-plaza",detail),{T,hk,root,far,pi,mat,box,beam,tube,body}=P,S=window.CONVENTION_PLAZA;
   const group=name=>{const g=new T.Group();g.name="convention-plaza_"+name;root.add(g);return g;};
-  const garden=group("garden"),link=group("link"),ground=P.ground;
+  const garden=group("garden"),link=group("link"),porch=far?null:group("porch"),ground=P.ground;
   const clad=window.HK_PROPS.cladding({hk,across:60,roofs:60,seed:"convention-plaza"});
   // Close by there are rooms behind the glass: `room` is [kind, options] of HK_PROPS.rooms.
   const rooms=far?null:window.HK_PROPS.rooms({hk,seed:"convention-plaza"}),wide=new Map(),deep=new Map();
@@ -37,7 +37,7 @@ window.buildConventionPlaza=detail=>{
     hotel:mirrors({tone:shade(1.03),pane:[1.14,3.029],joint:40,line:"#63696b",tilt:.4,bow:.7,sunk:.12,mirror:far?.92:.82,room:["hotel",{cell:[3.42,3.029],lit:.1,hang:[.5,.3,.02,.1],cloth:["#a8a292","#9a9382","#b0aa9c","#8f887a"],glass:"#7f908d"}]}),
     office:mirrors({tone:shade(.95),pane:[1.34,3.221],joint:40,line:"#63696b",tilt:.4,bow:.7,sunk:.12,mirror:far?.92:.82,room:["office",{cell:[4.02,3.221],lit:.16,glass:"#7c8c8c"}]}),
     podium:mirrors({tone:shade(.84),pane:[1.5,2.15],joint:45,line:"#4f5658",tilt:.55,bow:1,mirror:far?.9:.8,room:["hall",{cell:[9,4.3],depth:9,lit:.3,glass:"#7d8b89"}]}),
-    stone:stone("#a8a29c",[1500,700],{bond:0}),frame:stone("#a59f99",[1500,1000]),column:stone("#d3d0cb",[1250,1500],{grout:"#8f8b86"}),band:stone("#9d9791",[1500,1000]),belt:stone("#9c9690",[1500,700],{bond:0}),steel:mat("#5d605f",.6,0),soffit:clad.tile(mat("#8f8a84",.9,0,{emissive:"#5d5750",emissiveIntensity:.25}),{color:"#8f8a84",grout:"#6f6a65",size:[1500,1500],joint:12,bond:0,vary:.05,gloss:.05,uv:true}),inlay:mat("#2a2a2c",.8,0),
+    stone:stone("#a8a29c",[1500,700],{bond:0}),frame:stone("#a59f99",[1500,1000]),column:stone("#d3d0cb",[1250,1500],{grout:"#8f8b86"}),band:stone("#9d9791",[1500,1000]),...far?{}:{frameIn:stone("#a59f99",[1500,1000]),bandIn:stone("#a09a94",[1500,1000])},belt:stone("#9c9690",[1500,700],{bond:0}),steel:mat("#5d605f",.6,0),soffit:clad.tile(mat("#8f8a84",.9,0,{emissive:"#5d5750",emissiveIntensity:.25}),{color:"#8f8a84",grout:"#6f6a65",size:[1500,1500],joint:12,bond:0,vary:.05,gloss:.05,uv:true}),inlay:mat("#2a2a2c",.8,0),
     louvre:clad.metal(mat("#85827f",.6,.1),{sky:"#a5a29f",town:"#7b7876",ribs:{pitch:280,width:110,depth:130,behind:.3},matte:.8}),
     across:clad.metal(mat("#c3c2c2",.6,.1),{sky:"#a5a4a4",town:"#858485",ribs:{pitch:300,width:150,depth:200,run:"across",behind:.02},matte:.8}),
     // Rows at the foot of the south-west corner: nearly black behind the blades (ap14, sw23).
@@ -61,7 +61,7 @@ window.buildConventionPlaza=detail=>{
   };
   deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.night,.3);deep.set(m.slot,.12);for(const k of[m.louvre,m.night])wide.set(k,1.5);wide.set(m.across,1.15);
   const plants=window.HK_PROPS.grove({group:garden,seed:"convention-plaza"},detail);
-  const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,far};
+  const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,porch,far};
   const bags=new Map(),bag=(k,g=body)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
   const push=(o,p,uv,n)=>{const[a,b,c]=p;let q=n;if(!q){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...w)||1;q=p.map(()=>w.map(e=>e/l));}
     p.forEach((e,i)=>{o.p.push(...e);o.u.push(...uv[i]);o.n.push(...q[i]);});};

@@ -90,12 +90,12 @@ window.CONVENTION_PLAZA.podium=K=>{
   // Side walls splay inwards; the back wall has a bowed window behind a stone balcony.
   // Photographs of 2005 and July 2021: the glass bows out across half the porch, the stone beam under it bows with it, and
   // beside it stands glass on a higher sill. Heights from the photograph with the eye over the street (3.7 mPD).
-  const coursed=(y0,y1)=>{const o=[];for(let y=y0;y<y1;){const on=((y+1.05)%3.45+3.45)%3.45<2.35-.001,e=Math.min(y1,y+(on?2.35-((y+1.05)%3.45):3.45-((y+1.05)%3.45)));if(e-y<.01){y+=.01;continue;}o.push([y,e,on?m.frame:m.band]);y=e;}return o;};
+  const FR=far?m.frame:m.frameIn,BD=far?m.band:m.bandIn,g0={g:K.porch??undefined};const coursed=(y0,y1)=>{const o=[];for(let y=y0;y<y1;){const on=((y+1.05)%3.45+3.45)%3.45<2.35-.001,e=Math.min(y1,y+(on?2.35-((y+1.05)%3.45):3.45-((y+1.05)%3.45)));if(e-y<.01){y+=.01;continue;}o.push([y,e,on?FR:BD]);y=e;}return o;};
   const zb=33,sl=[-16.3,zb],sr=[22.3,zb],sill=15.5,low=10.1,lip=7.5;
-  wall([a,48.9],[a,38.1],coursed(0,hi));wall([a,38.1],sl,[...coursed(0,sill),[sill,hi,m.porch]]);wall([b,38.3],[b,48.9],coursed(0,hi));wall(sr,[b,38.3],[...coursed(0,sill),[sill,hi,m.porch]]);
+  wall([a,48.9],[a,38.1],coursed(0,hi),g0);wall([a,38.1],sl,[...coursed(0,sill),[sill,hi,m.porch]],g0);wall([b,38.3],[b,48.9],coursed(0,hi),g0);wall(sr,[b,38.3],[...coursed(0,sill),[sill,hi,m.porch]],g0);
   const bow=[...Array(13)].map((_,i)=>{const r=25,t=(i/6-1)*Math.asin(11.1/r);return[2.5+r*Math.sin(t),zb-r+2.6+r*Math.cos(t)];});
-  K.bow=bow;const side=[...coursed(lip,sill),[sill,hi,m.porch]];wall(sl,bow[0],side);wall(bow[12],sr,side);
-  for(let i=0;i<12;i++)wall(bow[i],bow[i+1],[[lip,low,m.frame],[low,hi,m.porch,low+2]]);
+  K.bow=bow;const side=[...coursed(lip,sill),[sill,hi,m.porch]];wall(sl,bow[0],side,g0);wall(bow[12],sr,side,g0);
+  for(let i=0;i<12;i++)wall(bow[i],bow[i+1],[[lip,low,FR],[low,hi,m.porch,low+2]],g0);
   flat(m.soffit,[[a,48.9],[a,38.1],sl,sr,[b,38.3],[b,48.9]],hi,{down:true});flat(m.soffit,[...bow],lip,{down:true});
   for(const[d,w]of[[0,.55],[1.6,.3]]){const x0=-15+d,x1=20.5-d,z1=43-d;B(m.inlay,x0,x1,hi-.06,hi-.02,z1-w,z1);B(m.inlay,x0,x0+w,hi-.06,hi-.02,36,z1-w);B(m.inlay,x1-w,x1,hi-.06,hi-.02,36,z1-w);}
   // The covered court behind it.

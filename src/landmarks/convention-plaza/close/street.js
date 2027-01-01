@@ -45,18 +45,21 @@ street(K){
     for(const[i,flip]of[[0,0],[n-1,1]]){const c=pos.length/3;pos.push(...at3(i,[0,0]));for(const p of ring(pts[i][2],pts[i][3]))pos.push(...at3(i,p));for(let j=0;j<R;j++){const a=c+1+j,b=c+1+(j+1)%R;idx.push(c,...(flip?[b,a]:[a,b]));}}
     let vol=0;for(let i=0;i<idx.length;i+=3){const[a,b,c]=[0,1,2].map(j=>pos.slice(idx[i+j]*3,idx[i+j]*3+3).map((v,q)=>v-at[q]));vol+=a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]);}if(vol<0)idx.reverse();
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const o=new T.Mesh(g,k);o.castShadow=o.receiveShadow=true;body.add(o);};
-  const at=[5,y0+.3,44.3],patina=mat("#5f8f86",.7,.1);
+  const at=[5,y0+.3,44.3],patina=mat("#3f625b",.85,0);
   loft(bronze,[[-1.78,0,.47,.8],[-1.8,.6,.45,.8],[-1.81,1.15,.43,.82],[-1.66,1.68,.41,.85],[-1.25,2.1,.38,.87],[-.6,2.31,.35,.88],[.1,2.31,.36,.88],[.75,2.14,.4,.86],[1.35,1.8,.46,.82],[1.72,1.36,.5,.74],[1.82,.98,.42,.6],[1.8,.68,.25,.4]],at);
   loft(bronze,[[.5,1.44,.42,.62],[.8,1.25,.42,.63],[1.15,1.05,.43,.66],[1.5,.94,.38,.62],[1.74,.95,.26,.45]],at,{round:true});
   loft(bronze,[[.68,0,.63,.66],[.7,.14,.55,.58],[.74,.4,.47,.52],[.84,.75,.45,.52],[.98,1.02,.4,.5]],at,{round:true});
   loft(patina,[[-1.78,0,.485,.815],[-1.78,.05,.48,.81]],at);loft(patina,[[.68,0,.645,.675],[.68,.05,.62,.65]],at,{round:true});
   for(const[x0,x1,z0,z1,h]of[[-1.5,10.7,38.4,40.3,1],[-.4,9.6,36.4,38.2,1.35]]){const y=slope(z1)+h;B(m.band,x0,x1,-.1,y,z0,z1);P.shrubs([[x0+.5,y-.05,(z0+z1)/2],[x1-.5,y-.05,(z0+z1)/2]],{height:.75,width:1.35,kind:h>1.2?"dark":"green",seed:40+z0});}
   // In front of it (July 2021): crotons with long stiff leaves in green, red and yellow, and a bank of ferns before them.
-  {const pos=[],col=[],r=hk.rng(717),tones=[[.04,.14,.025],[.07,.20,.03],[.26,.03,.025],[.16,.025,.03],[.40,.28,.04],[.05,.16,.03],[.10,.03,.03]];
-    for(let i=0;i<92;i++){const x=.1+9.1*((i%46)+r()*.8)/46,z=47.72+.32*Math.floor(i/46)+r()*.16,y=slope(z)+.1,h=.3+.34*r(),n=16+Math.floor(r()*6),t0=Math.floor(r()*7);
-      for(let k=0;k<n;k++){const a=k*2.4+r(),tilt=.35+.75*r(),l=.3+.16*r(),w=.062+.025*r(),c=Math.cos(a),s=Math.sin(a),b=[x,y+h*(.35+.65*k/n),z],u=[b[0]+c*l*.55*tilt,b[1]+l*.5,b[2]+s*l*.55*tilt],e=[b[0]+c*l*tilt*1.15,b[1]+l*(.72-.35*tilt),b[2]+s*l*tilt*1.15],L=[u[0]-s*w,u[1],u[2]+c*w],R=[u[0]+s*w,u[1],u[2]-c*w],M=[u[0],u[1]-.015,u[2]],q=tones[(t0+(k%3?0:1+Math.floor(r()*3)))%7],v=tones[4];
-        for(const[p,f]of[[b,v],[L,q],[M,v],[b,v],[M,v],[R,q],[L,q],[e,q],[M,v],[M,v],[e,q],[R,q]]){pos.push(...p);col.push(...f.map((g,j)=>f===v?q[j]*.75+g*.25:g*(.8+.4*r())));}}}
-    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("color",new T.Float32BufferAttribute(col,3));g.computeVertexNormals();const o=new T.Mesh(g,mat("#ffffff",.55,0,{vertexColors:true,side:T.DoubleSide}));o.castShadow=o.receiveShadow=true;body.add(o);
+  {const pos=[],col=[],idx=[],r=hk.rng(717),tones=[[.022,.075,.014],[.035,.11,.018],[.17,.018,.014],[.085,.012,.016],[.26,.17,.025],[.026,.09,.016],[.05,.016,.016]],vein=[.34,.17,.03];
+    for(let i=0;i<96;i++){const x=.1+9.1*((i%48)+r()*.8)/48,z=47.74+.34*Math.floor(i/48)+r()*.14,y=slope(z)+.1,h=.22+.3*r(),n=15+Math.floor(r()*6),t0=Math.floor(r()*7);
+      // Each leaf: five rows of edge, rib, edge along an arching line.
+      for(let k=0;k<n;k++){const a=k*2.4+r(),rise=1.25-.95*(1-k/n)-.2*r(),l=.27+.12*r(),w=.042+.018*r(),c=Math.cos(a),s=Math.sin(a),q=tones[(t0+(r()<.6?0:Math.floor(r()*7)))%7],f=.75+.5*r(),first=pos.length/3;let out=.02,up=y+h*(.3+.7*k/n),t=rise;
+        for(const[d,v]of[[0,.25],[.22,.8],[.28,1],[.28,.72],[.22,0]]){out+=Math.cos(t)*d*l;up+=Math.sin(t)*d*l;t-=.42;const e=v*w,lift=.3*e;
+          for(const g of[-1,0,1]){pos.push(x+c*out-s*e*g,up+(g?lift:0),z+s*out+c*e*g);col.push(...q.map((b,j)=>(g?b:b*.55+vein[j]*.45)*f));}}
+        for(let u=0;u<4;u++)for(let g=0;g<2;g++){const b=first+u*3+g;idx.push(b,b+1,b+3,b+1,b+4,b+3);}}}
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("color",new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();const o=new T.Mesh(g,mat("#ffffff",.42,0,{vertexColors:true,side:T.DoubleSide}));o.castShadow=o.receiveShadow=true;body.add(o);
     const G=window.HK_PROPS.garden({group:body,seed:"convention-plaza"});for(let i=0;i<26;i++)G.fern(.1+.36*i,slope(48.5)+.24,48.42+.16*(i%2),.7,{fronds:12,seed:i});G.plant("pool");}
   B(m.band,-.2,9.4,-.1,slope(47.8)+.12,47.6,48.85);
   // Air outlets in the middle of the porch ceiling: sixteen round holes set as a diamond (2005, July 2021).

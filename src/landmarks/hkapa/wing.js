@@ -26,7 +26,7 @@
     pier([[43,45],[54,44.9],[31.4,22.4],[31.2,33.4]],28.7,34,32);
     if(far)for(const[x,z,w,h,d]of[[-7.8,24.9,3.3,2.1,2.2],[-11,28.2,3.3,2.1,2.2],[-15.9,32.3,2.6,2,2.6],[-7,-9,4.6,1.6,1.7],[-12.3,-14.2,4.6,1.6,1.7],[38,32.5,5,1.6,2.4]])K.box(g,m.plant,x,32.9+h/2,z,w,h,d,Math.PI/4);
     // Posters change with the programme: plain colours from afar, drawings of our own close by, at the places of 2022-12 (notch) and 2019-03 (east pier, prow).
-    if(far)for(const[i,x0,x1,y0,y1]of[[0,-6.05,2.45,17,28.4],[2,44.75,52.9,22.4,33.8]])quad(g,m.posters[i],[x0,y0,45.07],[x1,y0,45.07],[x1,y1,45.07],[x0,y1,45.07]);
+    if(far)for(const[i,x0,x1,y0,y1]of[[0,-6.05,2.45,17,28.4]])quad(g,m.posters[i],[x0,y0,45.07],[x1,y0,45.07],[x1,y1,45.07],[x0,y1,45.07]);
     if(far){const at=(u,y)=>[45.6+.7051*u-.05,y,18.7+.7091*u+.05];quad(G.theatre,m.posters[1],at(38.9,13.7),at(48,13.7),at(48,25.9),at(38.9,25.9));}
     // White frame: one beam along each front, on posts at the bay lines, tied across the notch and the terrace.
     bar(g,m.white,[-19.4,32.55,44.57],[43,32.55,44.57],.85,1.3);bar(g,m.white,[-19.4,32.75,-12],[-19.4,32.75,32.5],.8,1.1);

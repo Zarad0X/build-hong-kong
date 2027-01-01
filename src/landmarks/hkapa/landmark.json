@@ -77,6 +77,7 @@
     ]
   ],
   "scenery": [],
+  "streets": "wan-chai",
   "props": ["cladding","grove","lettering","railing","rooms","street","weather"],
   "shadows": true,
   "closeUp": [

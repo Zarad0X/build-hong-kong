@@ -101,7 +101,9 @@ export function checkLandmarks(shard){
       for(const line of warnings) t.diagnostic(line);
       assert.deepEqual(waste,[],waste.join("\n"));
       // No holes in the ground, nothing in the air, ground beside the walls (tools/site.mjs).
-      const misplaced=siteProblems(place.id,siteReport(ctx,viewer),siteBaseline);
+      // The street of its area is not its own, so only this check sees the viewer with it.
+      if(place.streets) await loader.load(place.id,"viewer");
+      const misplaced=siteProblems(place.id,siteReport(ctx,place.streets?ctx.buildHongKongLandmark(place.id):viewer),siteBaseline);
       assert.deepEqual(misplaced,[],misplaced.join("\n"));
       // A current visual review whose spatial checks hold (tools/quality.mjs), and a method plan whose Blender
       // parts are really in both close models (tools/hybrid.mjs).

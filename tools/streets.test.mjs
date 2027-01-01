@@ -16,9 +16,9 @@ import {landmarkViews} from "./street.mjs";
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
 
 test("every street surface names the scripts that build it",async()=>{
-  const {HK_STREETS,HK_FAR_SCRIPTS}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
+  const {HK_STREETS,HK_FAR_SCRIPTS,HK_STREET_PIECE}=await read("districts/streets.js"),files=await readdir(path.join(source,"districts/ground"));
   assert(HK_STREETS.length);
-  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]).concat(HK_FAR_SCRIPTS));
+  const named=new Set(HK_STREETS.flatMap(street=>[...street.scripts,...street.planting??[]]).concat(HK_FAR_SCRIPTS,HK_STREET_PIECE));
   assert.deepEqual([...named].sort(),files.map(name=>"districts/ground/"+name).sort());
   for(const {box,coordinates} of HK_STREETS) assert(box[0]<box[2]&&box[1]<box[3]&&coordinates.length===2);
 });

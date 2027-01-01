@@ -4,7 +4,7 @@
 // inner edge of the thick lip behind it, both from the tip down one side to the foot.
 ((window.HKCEC_WING=window.HKCEC_WING||{}).close=window.HKCEC_WING.close||{}).petal=()=>{
   const RIM=[[1.585,0,6.82],[1.5,.17,6.765],[1.4,.285,6.66],[1.35,.345,6.5],[1.335,.325,6.4],[1.27,.4,6.445],[1.18,.53,6.435],[1.125,.61,6.33],[1.145,.61,6.18],[1.23,.525,6.03],[1.275,.49,5.92],[1.23,.55,5.8],[1.12,.64,5.66],[1.07,.65,5.48],[1.12,.59,5.28],[1.18,.51,5.1],[1.2,.42,4.95],[1.16,.35,4.8],[1,.275,4.64],[.77,.24,4.51],[.57,.29,4.4],[.42,.305,4.33]];
-  const BACK=[[1.48,0,6.865],[1.33,.1,6.87],[1.17,.17,6.775],[1.1,.24,6.67],[1.12,.31,6.61],[1.06,.4,6.575],[.98,.52,6.51],[.915,.575,6.38],[.92,.53,6.23],[.965,.455,6.09],[.99,.45,5.95],[.95,.56,5.82],[.89,.635,5.65],[.91,.63,5.45],[.97,.575,5.27],[1.035,.5,5.11],[1.065,.41,4.98],[1.04,.32,4.89],[.92,.25,4.8],[.76,.27,4.72],[.62,.35,4.665],[.48,.345,4.645]];
+  const BACK=[[1.5,0,6.838],[1.34,.1,6.857],[1.17,.17,6.775],[1.1,.24,6.67],[1.12,.31,6.61],[1.06,.4,6.575],[.98,.52,6.51],[.915,.575,6.38],[.92,.53,6.23],[.965,.455,6.09],[.99,.45,5.95],[.95,.56,5.82],[.89,.635,5.65],[.91,.63,5.45],[.97,.575,5.27],[1.035,.5,5.11],[1.065,.41,4.98],[1.04,.32,4.89],[.92,.25,4.8],[.76,.27,4.72],[.62,.35,4.665],[.48,.345,4.645]];
   const MID=[[1.585,6.82],[1.49,6.69],[1.43,6.5],[1.43,6.3],[1.468,6.09],[1.506,5.89],[1.534,5.69],[1.526,5.5],[1.499,5.27],[1.436,5.085],[1.333,4.873],[1.182,4.668],[.981,4.501],[.739,4.355],[.503,4.3],[.371,4.282]];
   // By rim station (the numbers of RIM): where a line across the petal passes the middle, as a share of the midline; how high the
   // lip stands over the face beside it; how far the thickness swells out; how thick the middle is.
@@ -26,9 +26,9 @@
   const edge=T.map((t,i)=>({s:rim[i][0],v:rim[i][1],h:lip[i]}));
   // Distance to the rim and the height of the lip there, for a point of the face.
   const toRim=(s,v)=>{let w=0,h=0,d=9;const a=Math.abs(s);for(const e of edge){const q=Math.hypot(e.s-a,e.v-v),g=1/(q*q+1e-5)**2.5;w+=g;h+=g*e.h;if(q<d)d=q;}return[d,h/w];};
-  const nu=56,pos=[],col=[],ix=[],put=(p,c)=>{pos.push(...p);col.push(...c);return pos.length/3-1;};
+  const nu=48,pos=[],col=[],uv=[],ix=[],put=(p,c)=>{pos.push(...p);col.push(...c);uv.push(p[0]*1.2+.5,(p[1]-p[2]*.5)*1.2);return pos.length/3-1;};
   const grid=(rows,cols,at)=>{const g=[];for(let j=0;j<rows;j++){const r=[];for(let i=0;i<cols;i++)r.push(put(...at(i,j)));g.push(r);}for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const a=g[j][i],b=g[j][i+1],c=g[j+1][i],d=g[j+1][i+1];ix.push(a,c,b,b,c,d);}};
-  const pale=[1,1,1],deep=[.98,.66,.34],mix=(u)=>pale.map((v,i)=>v+(deep[i]-v)*u);
+  const pale=[1,1,1],deep=[.74,.5,.25],mix=(u)=>pale.map((v,i)=>v+(deep[i]-v)*u);
   // Two long grooves each side, by rim station: where they run across the half width, and how deep. One starts at the corner beside
   // the tip, one at the waist. The lines of the mesh follow them, so they stay clean.
   const AT1=[.5,.52,.58,.7,.86,.8,.62,.54,.55,.62,.65,.57,.47,.41,.37,.34,.32,.3,.3,.3,.3,.3],AT2=[.78,.79,.82,.88,.94,.91,.82,.79,.81,.86,.89,.84,.74,.66,.61,.57,.55,.55,.55,.55,.55,.55],
@@ -36,12 +36,11 @@
   const half=(u,a,b)=>{const P=[[-U1,-a],[0,0],[U1,a],[U2,b],[1,1],[1.34,1+(1-b)*.9]];let i=1;while(i<3&&u>P[i+1][0])i++;const f=(u-P[i][0])/(P[i+1][0]-P[i][0]),h=P[i+1][0]-P[i][0],m=k=>(P[k+1][1]-P[k-1][1])/(P[k+1][0]-P[k-1][0])*h,f2=f*f,f3=f2*f;return i===4?1:(2*f3-3*f2+1)*P[i][1]+(f3-2*f2+f)*m(i)+(3*f2-2*f3)*P[i+1][1]+(f3-f2)*m(i+1);};
   const groove=(u,t)=>-through(DEEP1,t)*Math.exp(-(((u-U1)/.1)**2))-through(DEEP2,t)*Math.exp(-(((u-U2)/.085)**2))-.3*through(DEEP1,t)*Math.exp(-((u/.07)**2));
   grid(T.length,nu+1,(i,j)=>{const w=i/nu*2-1,u=Math.abs(w),t=T[j],a=u===1?1:half(u,through(AT1,t),through(AT2,t)),x=a*Math.sign(w),[s0,v0,n0]=rim[j],h=lip[j],c=-.1*(1-sm(.0,.5,mid[j])),s=s0*x,v=v0+(mid[j]-v0)*(1-a*a),b=c+(n0-h-c)*a*a*(.72+.28*a*a),[d,hh]=a===1?[0,h]:toRim(s,v),f=Math.max(0,1-d/.15);
-    return[solid(s,v,b+hh*f**2.3+groove(u,t)*(1-f*f)),mix(.75*sm(1.75,2.5,v)+.25*f*hh/.12)];});
+    return[solid(s,v,b+hh*f**2.3+groove(u,t)*(1-f*f)),mix(.5*sm(1.6,2.5,v)+.3*f*hh/.12+.14*Math.exp(-(((u-U1)/.07)**2))*through(DEEP1,t)/.05)];});
   // The lip: from the rim round to the inner edge, on both sides; then the inside.
   const nw=8,R=T.map(t=>{const[r,s,y]=through(RIM,t,4);return[s,y,r];}),B=T.map(t=>{const[r,s,y]=through(BACK,t,4);return[s,y,r];}),sub=(a,b)=>a.map((v,i)=>v-b[i]),unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const out=T.map((t,j)=>{const k=Math.max(1,Math.min(T.length-2,j)),e=unit(cross(sub(B[j],R[j]),sub(R[k+1],R[k-1])));return j===0?unit([0,e[1],e[2]]):e;});
-  for(const side of[-1,1])grid(T.length,nw+1,(i,j)=>{const u=i/nw,w=through(SWELL,T[j])*Math.sin(Math.PI*u)**.8,p=R[j].map((v,k)=>v+(B[j][k]-v)*u+out[j][k]*w);return[[p[0]*side,p[1],p[2]],mix(Math.min(1,.15+.5*u+.5*sm(5.4,4.9,p[1])))];});
-  const first=ix.length;
-  grid(T.length,nu/2+1,(i,j)=>{const x=i/(nu/2)*2-1,a=Math.abs(x),[s0,v0,n0]=back[j],n1=back[0][2],c=n1+(-.2-n1)*sm(0,.6,mid[j]),m=back[0][1]+(mid[j]-back[0][1])*(1-.06*j/T.length);return[solid(s0*x,v0+(m-v0)*(1-a*a),c+(n0-c)*a*a*(.72+.28*a*a)),mix(.9)];});
-  return{pos,col,ix,first,rows:T.length,nu};
+  for(const side of[-1,1])grid(T.length,nw+1,(i,j)=>{const u=i/nw,w=through(SWELL,T[j])*Math.sin(Math.PI*u)**.8,p=R[j].map((v,k)=>v+(B[j][k]-v)*u+out[j][k]*w);return[[p[0]*side,p[1],p[2]],mix(Math.min(1,.06+.5*u+.3*sm(5.5,4.9,p[1])))];});
+  grid(T.length,nu/2+1,(i,j)=>{const x=i/(nu/2)*2-1,a=Math.abs(x),[s0,v0,n0]=back[j],n1=back[0][2],c=n1+(-.2-n1)*sm(0,.6,mid[j]),m=back[0][1]+(mid[j]-back[0][1])*(1-.06*j/T.length);return[solid(s0*x,v0+(m-v0)*(1-a*a),c+(n0-c)*a*a*(.72+.28*a*a)),mix(1)];});
+  return{pos,col,uv,ix};
 };

@@ -11,9 +11,9 @@ window.CONVENTION_PLAZA.roof=K=>{
   F(m.concrete,[[-102.7,23.5],[-80,46.4],[-28.2,46.5],[34,46.7],[90.7,46.8],[107.7,29.9],[107.7,-30.2],[89.5,-48.1],[-84,-48.4],[-102.6,-30.5]],51.3);
   F(m.terrace,[[-60,-40],[72,-40],[72,23],[-76,23],[-76,-2]],51.6);F(m.soil,[[-76,-26],[-42,-26],[-42,-2],[-76,-2]],51.68);F(m.soil,[[44,-26],[66,-28],[88,-12],[88,2],[66,22],[44,22]],51.68);F(m.soil,[[6,-6],[44,-6],[44,1],[6,1]],51.68);
   F(m.terrace,[[-54,0],[-13.6,0],[-13.6,19.5],[-54,19.5]],52.1);
-  F(m.lagoon,smooth(px(640,155,700,165,800,185,900,195,980,195,1020,165,1090,140,1130,160,1175,195,1180,240,1130,265,1170,290,1120,298,1080,275,980,280,920,265,840,265,750,278,720,260,700,230,660,215,640,190)),51.72);
-  F(m.play,px(680,575,900,577,1000,585,1060,620,1230,620,1290,650,1300,700,1260,735,1250,770,1130,750,1080,775,990,790,980,815,690,815),52.16);
-  F(m.blue,smooth(px(228,640,250,612,290,620,330,600,365,620,385,655,430,680,447,715,430,757,390,776,350,762,330,730,325,690,290,680,250,682)),52.17);F(m.blue,disc(-47.6,12.3,1.65),52.17);
+  const lagoon=smooth(px(640,155,700,165,800,185,900,195,980,195,1020,165,1090,140,1130,160,1175,195,1180,240,1130,265,1170,290,1120,298,1080,275,980,280,920,265,840,265,750,278,720,260,700,230,660,215,640,190));F(m.lagoon,lagoon,51.72);
+  const wading=px(680,575,900,577,1000,585,1060,620,1230,620,1290,650,1300,700,1260,735,1250,770,1130,750,1080,775,990,790,980,815,690,815);F(m.play,wading,52.16);
+  const kidney=smooth(px(228,640,250,612,290,620,330,600,365,620,385,655,430,680,447,715,430,757,390,776,350,762,330,730,325,690,290,680,250,682));F(m.blue,kidney,52.17);K.pools={lagoon,wading,kidney};F(m.blue,disc(-47.6,12.3,1.65),52.17);
   // Tennis courts with their lines, fences and lamps.
   F(m.tennisOut,[[-9.5,23.6],[65.5,23.6],[65.5,43.6],[-9.5,43.6]],52.3);
   for(const x of[-3,34.7]){const a=27,b=38,e=x+23.8;F(m.tennis,[[x,a],[e,a],[e,b],[x,b]],52.34);const l=(x0,x1,z0,z1)=>B(m.line,x0,x1,52.34,52.37,z0,z1,g);
@@ -32,12 +32,11 @@ window.CONVENTION_PLAZA.roof=K=>{
   prism(m.concrete,[[-62.5,2],[-56,2],[-56,13.5],[-62.5,13.5]],52.1,56,{g,cap:m.slat});
   // The long covered walk between the children's pool and the courts (55.8 m in the official model).
   B(m.plant,-50,66,55.5,55.8,20.6,23.2,g);for(let x=-49;x<66;x+=5.7)for(const z of[20.9,22.9])post(m.concrete,x,51.4,55.5,z,.13,g);
-  // Umbrellas and sun beds.
-  if(!K.far)for(const[x,z]of[[-4,-41],[0,-41],[11,-41],[-4,-37],[3,-35.4],[6,-35.4],[9,-35.6],[20,-40],[34,-40],[34,-38],[34,-36],[34,-34],[34,-32]])for(const e of[0,.9])B(m.white,x+e-.33,x+e+.33,51.9,52.1,z-1,z+1,g);
   // Trees: thick ones to the east and west, single ones round the pools.
-  const rnd=hk.rng(1101),tree=(x,z,h)=>K.tree(g,x,51.6,z,h);
+  const rnd=hk.rng(1101),kinds=["camphor","camphor","acacia","terminalia","flame","paperbark"];let planted=0;const tree=(x,z,h)=>{planted++;if(planted%6===0)K.plants.palm(x,51.6,z,h*.8,{kind:planted%12?"fan":"royal",seed:planted});else K.plants.tree(x,51.6,z,h,{kind:kinds[planted%kinds.length],seed:planted});};
   for(const[x0,x1,z0,z1,n]of[[-74,-44,-24,-3,22],[46,84,-22,16,34],[10,40,-5,-1,7],[-24,2,-3.5,-1,6],[31,44,6,20,8],[-10,0,-46,-38,5],[16,31,-46,-40,5]])for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0);if(x>60&&x-60>24-Math.abs(z+2)*.9)continue;tree(x,z,5+rnd()*3.5);}
   for(const[x,y,h]of[[870,110,8],[690,130,7],[1150,150,7],[540,365,9],[690,260,6],[430,455,7],[470,130,6],[380,330,6],[1030,300,4]]){const[[a,b]]=px(x,y);tree(a,b,h);}
-  // The row of tilted dark frames along the edge below the Grand Hyatt's north-west corner (photographs of 2014 and 2019).
-  for(let i=0;i<8;i++){const t=(i+.5)/8,x=-100.8+16.8*t,z=-31.8-16.4*t,o=new T.Object3D();o.rotation.set(0,-Math.PI*.75,0);const q=o.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-.5));K.box(g,m.black,x+.6,56.3,z+.6,2.5,.3,2.6,q);K.box(g,m.black,x+1.2,53.8,z+1.2,1.5,4.4,.5,-Math.PI*.75);}
+  // The row of tilted dark panels on stands along the edge below the Grand Hyatt's north-west corner (photographs of 2014, 2015, 2019).
+  for(let i=0;i<8;i++){const t=(i+.5)/8,x=-100.8+16.8*t+1,z=-31.8-16.4*t+1,a=-Math.PI*.75,o=new T.Object3D();o.rotation.set(0,a,0);const q=o.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-.45)),at=(u,y,v,w,h,d,r)=>K.box(g,m.black,x+u*Math.cos(a)+v*Math.sin(a),y,z-u*Math.sin(a)+v*Math.cos(a),w,h,d,r);
+    at(0,56.5,0,2.5,.16,2.3,q);for(const u of[-.75,.75]){at(u,54,.1,.2,4.9,.26,a);at(u,55.7,-.35,.14,.14,1.2,a);}at(0,54.9,.1,1.5,.5,.2,a);at(0,52.4,.1,1.5,.16,.16,a);}
 };

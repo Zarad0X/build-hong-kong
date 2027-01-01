@@ -1,0 +1,52 @@
+// Behind the glass: the foyers of the north window with their escalators, the lobby behind the bow on Harbour Road, the
+// lobbies of the two hotels, the floors of the atrium link. What can be seen through the glass in photographs of 2007 to
+// 2021; depths and what lies further in are estimates.
+Object.assign((window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{}).close=window.CONVENTION_PLAZA.close||{},{
+halls(K){
+  const{m,wall,flat,quad,B,post,box,beam,body,T,link:g}=K,inner=(a,b,k,y0,y1)=>wall(a,b,[[y0,y1,k]],{flush:true});
+  // ---- North window: five foyers, open to the glass, escalators running along it (photograph of January 2019) ----
+  const x0=-57.3,x1=-24.2,zf=-47.1,zs=-41,zb=-31,levels=[12.7,19,24,30,35],top=38;
+  inner([x1,zb],[x0,zb],m.inside,12.7,top);inner([x0,zb],[x0,zf],m.pale,12.7,top);inner([x1,zf],[x1,zb],m.pale,12.7,top);flat(m.ceiling,[[x0,zf],[x1,zf],[x1,zb],[x0,zb]],top-.02,{down:true});flat(m.floor,[[x0,zf],[x1,zf],[x1,zb],[x0,zb]],12.72);
+  levels.forEach((y,i)=>{
+    if(i){flat(m.floor,[[x0,zs],[x1,zs],[x1,zb],[x0,zb]],y+.02);flat(m.ceiling,[[x0,zs],[x1,zs],[x1,zb],[x0,zb]],y-.6,{down:true});B(m.pale,x0,x1,y-.6,y+.05,zs-.15,zs);
+      for(const[a,b]of[[-30,x1],[x0,-48.5]]){B(m.pale,a,b,y-.5,y+.02,-45.6,zs-.15);K.railing({path:[[b-.1,y,-45.5],[a+.1,y,-45.5]],height:1.1,infill:"glass",gap:.1,posts:1.8,fixings:"plates"});}
+      K.railing({path:[[-30.2,y,zs-.1],[-48.3,y,zs-.1]],height:1.1,infill:"glass",gap:.1,posts:1.8,fixings:"plates"});}
+    if(i<4){const rise=levels[i+1]-y,L=window.HK_PROPS.escalator.plan({rise,flights:2,gap:.25}).length,west=i%2===0;K.escalator(west?-39.3+L/2:-39.3-L/2,y+.02,-43.4,rise,west?Math.PI:0);}
+    const lid=i<4?levels[i+1]-.66:top-.1;for(let x=x1-2;x>x0;x-=3.1)for(const z of[zs+1.2,zs+4.5])K.spot(x,lid,z,.14);
+    // What hangs on the walls of the halls: doors, posters with light behind them.
+    for(let x=x1-4;x>x0+4;x-=7.4){B(m.shade,x-1.5,x+1.5,y+.02,y+2.7,zb-.12,zb-.02);B(i%2?m.gold:m.cool,x-3.2,x-2.1,y+.8,y+2.4,zb-.1,zb-.02);}
+  });
+  for(const x of[-28.5,-39.3,-50])post(m.column,x,12.7,top,-39.4,.65);
+  // The storey under it, and the low lobby of the Grand Hyatt round the corner to its drive.
+  K.storeys([[-26,-50.3],[-57.8,-50.3]],11.2,[5.8],{d:6,posts:7.5});
+  // ---- Glass set back under the overhangs: two storeys at the north-west, two at the north-east ----
+  K.storeys([[-66.1,-46.2],[-88.5,-46.2],[-93.5,-41],[-93.5,23.5]],19.1,[12.42],{d:6,posts:7.4,wallOf:m.inside,lamp:m.spot});
+  K.storeys([[-66.1,-45.6],[-84,-45.6],[-88.5,-40.5],[-88.5,-6]],10.58,[3.56],{d:11,posts:8.6,postAt:4,step:2.2,rows:[1.2,3.4,5.6],r:.5,wallOf:m.inside});
+  for(let z=-36;z<-8;z+=5.2){B(m.gold,-77.7,-77.55,5,8.6,z-1.1,z+1.1);B(m.brass,-88.2,-88,3.56,10.5,z-.16,z+.16);}
+  K.storeys([[103.6,-28],[103.6,-42],[101.7,-43.9],[86,-43.9]],15.68,[7.62],{d:8,posts:6.6,postAt:3,r:.6,step:2.4});
+  for(const[x,z]of[[100.6,-31.2],[100.6,-37.8],[97,-40.9],[90.4,-40.9]])K.post(m.gold,x,7.7,15.6,z,.95);
+  K.storeys([[94,-30],[94,-41]],5.88,[.1],{d:14,step:2,rows:[1.2,3.2,5.2,7.2]});
+  // ---- Harbour Road: the lobby behind the bow. Dark ceiling with pairs of hanging lamps, a curved trough of gold light ----
+  const[a,b]=[-20.7,26.7],zg=33,sl=[-16.3,zg],sr=[22.3,zg],bow=K.bow,line=[[a,38.1],sl,...bow,sr,[b,38.3]],room=[...K.out(line,-.2),[b,12],[a,12]];
+  flat(m.floor,room,10.12);flat(m.shade,room,22.3,{down:true});inner([a,12],[b,12],m.inside,10.1,22.3);inner([a,38],[a,12],m.inside,10.1,22.3);inner([b,12],[b,38.2],m.inside,10.1,22.3);
+  const r0=K.out(bow,-5),r1=K.out(bow,-7.4);for(let i=1;i<bow.length;i++){const P=(p,y)=>[p[0],y,p[1]];quad(m.gold,P(r1[i-1],20.4),P(r1[i],20.4),P(r0[i],21.3),P(r0[i-1],21.3));inner(r0[i-1],r0[i],m.shade,21.3,22.3);quad(m.pale,P(r1[i-1],20.4),P(r1[i],20.4),P(r1[i],22.3),P(r1[i-1],22.3));}
+  for(let x=a+2;x<b-1;x+=2.9)for(const z of[30.5,27.5,20,17,14])for(const e of[-.35,.35]){box(body,m.rail,x+e,21.6,z,.03,1.4,.03);K.spot(x+e,20.85,z,.1);}
+  flat(m.floor,[[a,12],[b,12],[b,19],[a,19]],15.5);flat(m.ceiling,[[a,12],[b,12],[b,19],[a,19]],14.9,{down:true});B(m.pale,a,b,14.9,15.52,18.9,19.1);K.railing({path:[[a+.2,15.5,18.95],[b-.2,15.5,18.95]],height:1.1,infill:"glass",gap:.1,posts:1.8,fixings:"plates"});
+  for(let x=-16;x<25;x+=6.4){B(m.gold,x-1.6,x+1.6,10.8,13.6,12.05,12.2);B(m.shade,x+2,x+4,10.12,13,12.05,12.2);}
+  for(const x of[-10.2,14.7])post(m.column,x,10.1,22.3,31.4,.95);
+  K.escalator(-14,10.12,23.5,5.4,0);
+  // The foyers behind the great window over the porch.
+  K.storeys([[a,48],[b,48]],43,[25,31,37],{d:12,posts:9.4,postAt:4.5,r:.6,rows:[1.5,3.5,6],step:2.4,wallOf:m.pale});
+  // ---- The covered court: lamps in the ceiling, further in a lit grid ----
+  for(let x=-23.6;x<28.6;x+=1.75)for(let z=12.6;z<33;z+=1.75)if(Math.hypot(x+10.2,z-25)>1.5)K.spot(x,7.46,z,.085);
+  flat(m.gold,[[-24.8,-30.8],[28.8,-30.8],[28.8,11.6],[-24.8,11.6]],7.42,{down:true});for(let x=-24.8;x<29;x+=1.34)box(body,m.brass,x,7.3,-9.6,.09,.26,42.4);for(let z=-30.8;z<11.7;z+=1.34)box(body,m.brass,2,7.3,z,53.6,.26,.09);B(m.soffit,-25,29,7.1,7.5,11.6,12);
+  // ---- Atrium link: floors, lamps and the white bracing behind the green glass ----
+  const L=K.linkLines,south=L.west.slice(2),floors=[18.34,25.9,33.5];
+  const tier=(pts,y0,o)=>K.storeys(pts,36.68,y0,{d:7.5,wallOf:m.pale,ceil:m.ceiling,step:3.4,rows:[1.5,4.5],...o});
+  tier(L.west.slice(0,2),floors,{ends:false});tier(L.west.slice(1),[10.42,...floors],{});
+  // Diagonals, two storeys high, leaning alternately (photograph of July 2015).
+  const line2=K.walk(K.out(L.west.slice(1),-1.6),13.5,1);for(let i=1;i<line2.length;i++)for(const[y0,y1]of[[10.5,25.7],[25.9,36.6]]){const[p,q]=i%2?[line2[i-1],line2[i]]:[line2[i],line2[i-1]];beam(body,m.white,[p[0],y0,p[1]],[q[0],y1,q[1]],.55,.55);}
+  const line3=K.walk(K.out(L.west.slice(0,2),-1.6),13.5,1);for(let i=1;i<line3.length;i++){const[p,q]=i%2?[line3[i-1],line3[i]]:[line3[i],line3[i-1]];beam(body,m.white,[p[0],18.5,p[1]],[q[0],36.5,q[1]],.55,.55);}
+  K.storeys(L.east.slice(1),34.7,[14.9,22.5,30.1],{d:5,step:2.8,rows:[1.2],wallOf:m.inside,ends:false});
+  K.storeys([[-31.4,-137],[-30.3,-58.3]],45,[41.72],{d:6,step:3,rows:[1.4]});
+}});

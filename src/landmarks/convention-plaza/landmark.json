@@ -84,7 +84,14 @@
     "convention-plaza_ground"
   ],
   "props": [
-    "cladding"
+    "cladding",
+    "rooms",
+    "weather",
+    "street",
+    "railing",
+    "lettering",
+    "escalator",
+    "grove"
   ],
   "shadows": true,
   "closeUp": [

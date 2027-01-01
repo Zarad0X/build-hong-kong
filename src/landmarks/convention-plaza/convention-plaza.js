@@ -13,52 +13,76 @@ window.buildConventionPlaza=detail=>{
   const group=name=>{const g=new T.Group();g.name="convention-plaza_"+name;root.add(g);return g;};
   const garden=group("garden"),link=group("link"),ground=P.ground;
   const clad=window.HK_PROPS.cladding({hk,across:60,roofs:60,seed:"convention-plaza"});
-  const pane=(sky,town,o)=>clad.glass(mat(town,.2,.1),{sky,town,uv:true,mirror:far?.92:.8,...o});
-  // Mirror glass: open sky on the harbour side, towers across Harbour Road (Central Plaza, 374 m) and Fleming Road.
-  const mirrors=o=>({n:pane("#a9b9c8","#5b6a7c",{roofs:0,...o}),s:pane("#9ab2cd","#44566a",{roofs:95,across:70,...o}),e:pane("#9ab2cd","#4c617f",{roofs:45,across:70,...o})});
-  const stone=(color,size)=>clad.tile(mat(color,.82,0),{color,grout:"#8d857b",size,joint:14,vary:.05,gloss:.08,uv:true});
+  // Close by there are rooms behind the glass: `room` is [kind, options] of HK_PROPS.rooms.
+  const rooms=far?null:window.HK_PROPS.rooms({hk,seed:"convention-plaza"}),wide=new Map(),deep=new Map();
+  const pane=(sky,town,{room,sunk=.14,see,...o}={})=>{const k=mat(town,.2,.1,see&&!far?{transparent:true,opacity:see,depthWrite:false}:{});if(room&&rooms)rooms(k,...room);clad.glass(k,{sky,town,uv:true,mirror:far?.92:.8,...o});wide.set(k,o.pane[0]);deep.set(k,sunk);return k;};
+  // Mirror glass, silver and a little green under cloud (gh15: #b9bfbe), blue only where it looks up into a clear sky
+  // (se26: #516b8a). Open sky on the harbour side, towers across Harbour Road (Central Plaza, 374 m) and Fleming Road.
+  const mirrors=o=>({n:pane("#bdc4c4","#5f686d",{up:"#93a3ae",roofs:0,...o}),s:pane("#b3bdc2","#4b545a",{up:"#7f95a8",roofs:95,across:70,...o}),e:pane("#b3bdc2","#525c63",{up:"#7f95a8",roofs:45,across:70,...o})});
+  const stone=(color,size,o)=>{const k=clad.tile(mat(color,.82,0),{color,grout:"#7d7872",size,joint:10,vary:.08,gloss:.08,uv:true,...(far?{}:{relief:5}),...o});metric.add(k);return k;},metric=new Set();
   const m={
-    hotel:mirrors({pane:[1.14,3.029],joint:45,line:"#5d666e",tilt:.35,bow:.6}),office:mirrors({pane:[1.34,3.221],joint:45,line:"#5d666e",tilt:.35,bow:.6}),
-    podium:mirrors({pane:[1.5,4.2],joint:55,line:"#4a545c",tilt:.45,bow:.8}),
-    stone:stone("#a79d92",[1200,700]),frame:stone("#a0988e",[1500,1000]),soffit:mat("#a39a90",.9,0,{emissive:"#6b635a",emissiveIntensity:.3}),inlay:mat("#2a2a2c",.8,0),
-    louvre:clad.metal(mat("#6b655d",.6,.1),{sky:"#8f8678",town:"#6c6459",ribs:{pitch:260,width:90,depth:120,behind:.3},matte:.8}),
-    across:clad.metal(mat("#827b72",.6,.1),{sky:"#918a80",town:"#6c665e",ribs:{pitch:240,width:130,depth:80,run:"across",behind:.35},matte:.8}),
-    gap:mat("#23262a",.95,0),groove:mat("#565a5e",.9,0),dark:pane("#5f6b6e","#22282a",{pane:[1.5,3],joint:50,line:"#4b5354",roofs:60,mirror:.55}),
-    hall:pane("#8fa9a5","#35494a",{pane:[2.4,5.6],joint:50,line:"#5f6c6a",roofs:0,mirror:.5}),porch:pane("#9db3b6","#435a60",{pane:[1.5,5.4],joint:45,line:"#6d827e",roofs:95,mirror:.5}),
-    green:pane("#93b5a8","#35504a",{pane:[3,3.32],joint:50,line:"#77857f",roofs:0,mirror:.6}),
-    white:mat("#dcdcd6",.6,.1),render:mat("#bfc0bb",.85,0),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
-    concrete:mat("#9b968d",.92,0),paving:mat("#a69d92",.95,0),road:mat("#5d5b58",.97,0),court:mat("#3f3d3b",.95,0),
-    rim:mat("#b7a678",.9,0),roof:mat("#a49b7c",.95,0),roofGreen:mat("#8b9474",.95,0),plant:mat("#a8a79f",.8,.05),
-    terrace:mat("#b3a595",.95,0),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat("#51603c",1,0),lawn:mat("#4c6626",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),
+    hotel:mirrors({pane:[1.14,3.029],joint:40,line:"#63696b",tilt:.4,bow:.7,sunk:.06,mirror:far?.92:.82,room:["hotel",{cell:[3.42,3.029],lit:.1,hang:[.5,.3,.02,.1],cloth:["#a8a292","#9a9382","#b0aa9c","#8f887a"],glass:"#7f908d"}]}),
+    office:mirrors({pane:[1.34,3.221],joint:40,line:"#63696b",tilt:.4,bow:.7,sunk:.06,mirror:far?.92:.82,room:["office",{cell:[4.02,3.221],lit:.16,glass:"#7c8c8c"}]}),
+    podium:mirrors({pane:[1.5,2.15],joint:45,line:"#4f5658",tilt:.55,bow:1,mirror:far?.9:.74,room:["hall",{cell:[9,4.3],depth:9,lit:.3,glass:"#7d8b89"}]}),
+    stone:stone("#a19b95",[1500,700],{bond:0}),frame:stone("#9e9993",[1500,1000]),column:stone("#aaa6a1",[1250,1500]),band:stone("#918b85",[1500,1000]),steel:mat("#565c5e",.5,.3),soffit:clad.tile(mat("#8f8a84",.9,0,{emissive:"#5d5750",emissiveIntensity:.25}),{color:"#8f8a84",grout:"#6f6a65",size:[1500,1500],joint:12,bond:0,vary:.05,gloss:.05,uv:true}),inlay:mat("#2a2a2c",.8,0),
+    louvre:clad.metal(mat("#6a6866",.6,.1),{sky:"#8a8785",town:"#656361",ribs:{pitch:260,width:90,depth:120,behind:.3},matte:.8}),
+    across:clad.metal(mat("#7f7c79",.6,.1),{sky:"#8e8b88",town:"#6a6764",ribs:{pitch:240,width:130,depth:80,run:"across",behind:.35},matte:.8}),
+    gap:mat("#23262a",.95,0),groove:mat("#565a5e",.9,0),dark:pane("#6a7372","#262b2b",{room:["hall",{cell:[8,4],depth:8,lit:.35}],pane:[1.5,3],joint:50,line:"#4b5354",roofs:60,mirror:.55}),
+    hall:pane("#8fa09c","#2e3b3a",{see:.3,pane:[2.4,5.6],joint:50,line:"#5f6c6a",roofs:0,mirror:far?.5:.34}),porch:pane("#93a29f","#33413f",{see:.3,pane:[1.5,5.4],joint:45,line:"#6d7d77",roofs:95,mirror:far?.5:.34}),
+    green:pane("#93aba1","#3d524b",{see:.36,sunk:.1,pane:[3,3.32],joint:50,line:"#7c8883",roofs:0,mirror:far?.6:.4}),
+    white:mat("#dcdcd6",.6,.1),render:stone("#bdbab4",[1500,600],{grout:"#96938d",vary:.05}),post:mat("#bfbeb8",.8,0),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
+    concrete:mat("#9b968d",.92,0),paving:stone("#a39b92",[900,450],{bond:.5,vary:.12}),road:mat("#5d5b58",.97,0),court:mat("#3f3d3b",.95,0),
+    rim:mat("#b7a678",.9,0),roof:stone("#a39a80",[900,900],{bond:0,vary:.1}),roofGreen:mat("#8b9474",.95,0),plant:mat("#a8a79f",.8,.05),
+    terrace:stone("#b0a394",[600,600],{bond:0,vary:.1}),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat("#51603c",1,0),lawn:mat("#4c6626",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),
     lagoon:mat("#4fa6ae",.25,.05),play:mat("#58a8a4",.4,0),blue:mat("#3a72b4",.25,.05),sky:pane("#8b9aa6","#39424a",{pane:[2,2],joint:90,line:"#8a8f90",roofs:0,mirror:.7}),black:mat("#1b1c1e",.7,.1)
   };
-  const K={...P,S,m,ground,garden,link,far};
-  const bags=new Map(),bag=(k,g=body)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[]});return by.get(k);};
-  K.quad=(k,a,b,c,d,uv=[[0,0],[1,0],[1,1],[0,1]],g)=>{const o=bag(k,g);for(const i of[0,1,2,0,2,3]){o.p.push(...[a,b,c,d][i]);o.u.push(...uv[i]);}};
-  // Boxes from their limits.
-  K.B=(k,x0,x1,y0,y1,z0,z1,g=body)=>box(g,k,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));
-  K.post=(k,x,y0,y1,z,r,g=body)=>tube(g,k,x,(y0+y1)/2,z,r,y1-y0);
+  deep.set(m.louvre,.22);deep.set(m.across,.22);wide.set(m.louvre,1.5);
+  const plants=window.HK_PROPS.grove({group:garden,seed:"convention-plaza"},detail);
+  const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,far};
+  const bags=new Map(),bag=(k,g=body)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
+  const push=(o,p,uv,n)=>{const[a,b,c]=p;let q=n;if(!q){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...w)||1;q=p.map(()=>w.map(e=>e/l));}
+    p.forEach((e,i)=>{o.p.push(...e);o.u.push(...uv[i]);o.n.push(...q[i]);});};
+  K.quad=(k,a,b,c,d,uv=[[0,0],[1,0],[1,1],[0,1]],g,n)=>{const o=bag(k,g),p=[a,b,c,d];for(const t of[[0,1,2],[0,2,3]])push(o,t.map(i=>p[i]),t.map(i=>uv[i]),n&&t.map(i=>n[i]));};
+  // Boxes from their limits; stone keeps its slabs in metres.
+  K.B=(k,x0,x1,y0,y1,z0,z1,g=body)=>{
+    if(!metric.has(k)&&!wide.has(k))return box(g,k,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));
+    if(x0>x1)[x0,x1]=[x1,x0];if(z0>z1)[z0,z1]=[z1,z0];const U=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]];
+    K.quad(k,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],U(x0,x1,y0,y1),g);K.quad(k,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],U(-x1,-x0,y0,y1),g);
+    K.quad(k,[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],U(-z1,-z0,y0,y1),g);K.quad(k,[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],U(z0,z1,y0,y1),g);
+    K.quad(k,[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],U(x0,x1,-z1,-z0),g);K.quad(k,[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],U(x0,x1,z0,z1),g);};
+  K.post=(k,x,y0,y1,z,r,g=body)=>{if(!metric.has(k))return tube(g,k,x,(y0+y1)/2,z,r,y1-y0);
+    const n=far?10:28,s=Math.max(1,Math.round(2*pi*r/1.25))*1.25;for(let i=0;i<n;i++){const[a,b]=[i/n,(i+1)/n],P=(t,y)=>[x+r*Math.sin(2*pi*t),y,z+r*Math.cos(2*pi*t)],N=t=>[Math.sin(2*pi*t),0,Math.cos(2*pi*t)];K.quad(k,P(a,y0),P(b,y0),P(b,y1),P(a,y1),[[a*s,0],[b*s,0],[b*s,y1-y0],[a*s,y1-y0]],g,[N(a),N(b),N(b),N(a)]);}};
   // A wall from a to b, seen from its right-hand side when walking backwards: west to east faces +z. Rows [foot, top,
   // material, where the panes start]. The rows lie side by side, nothing is laid over anything. `cuts`: openings [u0,u1,y0,y1].
   const facing=(a,b)=>{const x=b[1]-a[1],z=b[0]-a[0],l=Math.hypot(x,z);return z/l>.8?"s":z/l<-.35?"n":"e";};
-  K.wall=(a,b,rows,{cuts=[],g}={})=>{
+  K.wall=(a,b,rows,{cuts=[],g,flush=false}={})=>{
     const w=Math.hypot(b[0]-a[0],b[1]-a[1]),at=(u,y)=>[a[0]+(b[0]-a[0])*u/w,y,a[1]+(b[1]-a[1])*u/w],side=facing(a,b);
+    // Close by the glass and the louvres stand back from the stone, with ledge, head and jambs, and upright bars between the panes.
+    const back=far||flush?()=>0:k=>deep.get(k?.n??k)??0,inn=[(b[1]-a[1])/w,-(b[0]-a[0])/w],At=(u,y,d)=>{const p=at(u,y);return[p[0]+inn[0]*d,y,p[2]+inn[1]*d];};
     const us=[...new Set([0,w,...cuts.flatMap(c=>[c[0],c[1]])])].filter(u=>u>=0&&u<=w).sort((p,q)=>p-q);
     for(let i=1;i<us.length;i++){
       const[u0,u1]=[us[i-1],us[i]],cut=cuts.find(c=>c[0]<=u0+.001&&c[1]>=u1-.001);
       for(const[y0,y1,k,v0=y0]of rows){
         if(y1-y0<.01)continue;
-        for(const[p,q]of cut?[[y0,Math.min(y1,cut[2])],[Math.max(y0,cut[3]),y1]]:[[y0,y1]])if(q-p>.01)
-          K.quad(k.n?k[side]:k,at(u0,p),at(u1,p),at(u1,q),at(u0,q),[[u0,p-v0],[u1,p-v0],[u1,q-v0],[u0,q-v0]],g);
+        const d=back(k);for(const[p,q]of cut?[[y0,Math.min(y1,cut[2])],[Math.max(y0,cut[3]),y1]]:[[y0,y1]])if(q-p>.01)
+          K.quad(k.n?k[side]:k,At(u0,p,d),At(u1,p,d),At(u1,q,d),At(u0,q,d),[[u0,p-v0],[u1,p-v0],[u1,q-v0],[u0,q-v0]],g);
       }
     }
+    if(far||flush)return;
+    const R=rows.filter(([p,q])=>q-p>.01),L=m.stone;let bars;
+    R.forEach(([y0,y1,k],i)=>{const d=back(k),below=i&&Math.abs(R[i-1][1]-y0)<.01?back(R[i-1][2]):0;
+      if(d>below)K.quad(L,At(0,y0,below),At(w,y0,below),At(w,y0,d),At(0,y0,d),[[0,0],[w,0],[w,d],[0,d]],g);if(d<below)K.quad(L,At(0,y0,below),At(w,y0,below),At(w,y0,d),At(0,y0,d),[[0,0],[w,0],[w,d],[0,d]],g);
+      if(d&&(i===R.length-1||R[i+1][0]-y1>.01))K.quad(L,At(0,y1,d),At(w,y1,d),At(w,y1,0),At(0,y1,0),[[0,0],[w,0],[w,d],[0,d]],g);
+      if(!d)return;K.quad(L,At(0,y0,0),At(0,y0,d),At(0,y1,d),At(0,y1,0),[[0,0],[d,0],[d,y1-y0],[0,y1-y0]],g);K.quad(L,At(w,y0,d),At(w,y0,0),At(w,y1,0),At(w,y1,d),[[0,0],[d,0],[d,y1-y0],[0,y1-y0]],g);
+      const s=wide.get(k.n??k);if(s&&w>1)bars=bars?[bars[0],y1,bars[2],Math.min(d,bars[3])]:[y0,y1,s,d];});
+    if(bars){const[p,q,s,d]=bars,r=Math.atan2(a[1]-b[1],b[0]-a[0]);for(let u=s;u<w-.2;u+=s){const open=cuts.filter(c=>u>c[0]&&u<c[1]);if(open.length)continue;const c=At(u,(p+q)/2,d-.02);box(g??body,m.steel,...c,.04,q-p,.04,r);}}
   };
   // A flat polygon; seen from above, or from below.
   K.flat=(k,pts,y,{g,down=false}={})=>{
     const f=typeof y==="function"?y:()=>y,o=bag(k,g);
     for(const t of T.ShapeUtils.triangulateShape(pts.map(([x,z])=>new T.Vector2(x,-z)),[])){
       const[a,b,c]=t.map(i=>pts[i]),turn=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0;
-      for(const q of turn!==down?[a,b,c]:[a,c,b]){o.p.push(q[0],f(...q),q[1]);o.u.push(q[0],-q[1]);}
+      const q=turn!==down?[a,b,c]:[a,c,b];push(o,q.map(e=>[e[0],f(...e),e[1]]),q.map(e=>[e[0],-e[1]]));
     }
   };
   // Walls go round so that they face outwards.
@@ -71,9 +95,11 @@ window.buildConventionPlaza=detail=>{
     const nu=[u[1]/lu,-u[0]/lu],nv=[v[1]/lv,-v[0]/lv],k=d/Math.max(.35,1+nu[0]*nv[0]+nu[1]*nv[1]);return[b[0]+(nu[0]+nv[0])*k,b[1]+(nu[1]+nv[1])*k];});};
 
   S.towers(K);S.podium(K);S.roof(K);S.link(K);
-  for(const[g,by]of bags)for(const[k,{p,u}]of by){const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setAttribute("uv",new T.Float32BufferAttribute(u,2));q.computeVertexNormals();g.add(new T.Mesh(q,k));}
+  if(!far){const{kit,finish,...parts}=S.close;K.detail=detail;kit(K);for(const f of Object.values(parts))f(K);K.gather();K.finish=finish;}
+  for(const[g,by]of bags)for(const[k,{p,u,n}]of by){const q=new T.BufferGeometry();q.setAttribute("position",new T.Float32BufferAttribute(p,3));q.setAttribute("uv",new T.Float32BufferAttribute(u,2));q.setAttribute("normal",new T.Float32BufferAttribute(n,3));g.add(new T.Mesh(q,k));}
   const from=([x,y,z],[a,b,c],fieldOfView)=>{const d=[x-a,y-b,z-c],distance=Math.hypot(...d);return{target:[a,b,c],theta:Math.atan2(d[0],d[2]),phi:Math.acos(d[1]/distance),distance,fieldOfView};};
-  return P.done({
+  plants.plant("garden");rooms?.finish(root);
+  const model=P.done({
     orbit:from([250,190,330],[0,62,-5],38),
     harbour:from([-190,40,-250],[-20,62,-20],46),
     entrance:from([24,1.8,92],[2,17,36],62),
@@ -81,4 +107,5 @@ window.buildConventionPlaza=detail=>{
     garden:from([70,150,95],[2,50,-4],42),
     roof:from([-20,330,60],[2,90,-2],40)
   });
+  K.finish?.(K);return model;
 };

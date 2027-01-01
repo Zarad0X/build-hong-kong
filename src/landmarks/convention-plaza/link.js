@@ -13,6 +13,8 @@ window.CONVENTION_PLAZA.link=K=>{
   const base=[[-47.1,-193.5],[-46.3,-164.5],[-44.3,-114]],wing=[[-38.2,-160.7],[-41,-173],[-47.1,-193.5]];
   const shut=[[109.1,-174.1],[97,-174],[91,-174],[77,-159],[54,-160],[7,-160],[4,-160],[-15,-150],[-26,-160],[-38.2,-160.7]];
 
+  K.linkLines={west,east,base,wing};
+
   // ---- West side: glass behind white boards; north of z −114 a foot of stone and dark glass in front ----
   const upper=f=>[[f,36.7,m.green],[36.7,top,m.white]];
   const bend=west.findIndex(p=>p[1]===-114);
@@ -85,11 +87,11 @@ window.CONVENTION_PLAZA.link=K=>{
   const high=z=>arch.find(p=>p[0]===z)[1];
   for(const x of[16.3,43.2]){
     for(let i=1;i<arch.length;i++)beam(g,m.white,[x,arch[i-1][1],arch[i-1][0]],[x,arch[i][1],arch[i][0]],1.3,1.5);
-    posts.forEach((z,i)=>{const f=z<-136?47.9:52;B(m.render,x-.6,x+.6,f,high(z)-.4,z-.9,z+.9,g);if(i<5)beam(g,m.render,[x,high(z)-.6,z-.6],[x,52.2,posts[i+1]+1.2],1,1.1);});
-    beam(g,m.render,[x,55,-53],[x,52.3,-65],1,1.1);
+    posts.forEach((z,i)=>{const f=z<-136?47.9:52;B(m.render,x-.6,x+.6,f,high(z)-.4,z-.9,z+.9,g);if(i<5)beam(g,m.post,[x,high(z)-.6,z-.6],[x,52.2,posts[i+1]+1.2],1,1.1);});
+    beam(g,m.post,[x,55,-53],[x,52.3,-65],1,1.1);
     for(const z of[-52.2,-54.2])B(m.render,x-.5,x+.5,47.9,55.2,z-.3,z+.3,g);B(m.render,x-.9,x+.9,47.9,55.4,-154,-152.2,g);
   }
-  for(const z of posts)beam(g,m.render,[16.3,high(z),z],[43.2,high(z),z],.5,.6);
+  for(const z of posts)beam(g,m.post,[16.3,high(z),z],[43.2,high(z),z],.5,.6);
 
   // ---- What stands on the street under it: stairs and lifts, and the great column below the east truss ----
   const G=K.ground;

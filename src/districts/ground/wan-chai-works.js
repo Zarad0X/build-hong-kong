@@ -70,8 +70,7 @@
   for(const [x,z,r,c] of [[358,-218,7,"4f7a3a"],[385,-223,5,"4c7638"],[398,-221.6,7.5,"54803e"],[362,-203,6,"3f6530"],[356,-191,5,"54803e"],[376,-196,8,"466e35"],[412,-214,6,"3f6530"],[418,-200,6,"4f7a3a"],[402,-196,7,"446b33"],[390,-208,5,"54803e"]])area(Array.from({length:18},(_,i)=>[x+r*Math.cos(i/18*6.283),z+r*Math.sin(i/18*6.283)]),c,{kind:"pebble",dirt:.1});
   {const o={colour:"9a7557",kind:"paint",skip:"u",dirt:.6};block([381.6,-189.4],30,4.6,-4,0,.45,o);block([377.6,-191],12,7,-4,.45,.9,o);block([396.6,-208.6],3,7.4,-8,0,1.2,{...o,colour:"b5793f"});for(const [x,z,a,c] of [[372,-206,20,"e6e5df"],[376,-205,-30,"41608c"],[391,-201,0,"e6e5df"],[411.4,-202,60,"41608c"],[418,-196.6,30,"41608c"],[399,-188,70,"d8b83a"],[401.4,-187.6,70,"d8b83a"]])block([x,z],2.2,.8,a,0,.5,{colour:c,kind:"paint"});}
   hoarding([[400,-231.6],[414,-231.8]],2.4,"d8d8d2");
-  // Roof of the way from Convention Avenue to the pier: green sheets on white posts, wide at the quay, half as wide further in.
-  for(const [p,q,w,h] of [[[340.6,-247.6],[343.6,-218.4],12.4,4.2],[[343.8,-218.4],[348,-168.6],6.2,3.4]]){const F=wall(p,q),L=far(p,q),n=Math.round(L/6);for(const k of [1,-1]){F.slope(0,L,h,k*w/2,h+.9,0,{colour:"5f9a84",kind:"shutter",dirt:.5});F.box(0,L,h-.18,h+.02,k*w/2-.08,k*w/2+.08,{colour:"dfe1dc",kind:"metal",skip:""});}for(let i=0;i<=n;i++)for(const k of [1,-1])F.box(Math.min(L-.25,i*L/n),Math.min(L-.25,i*L/n)+.25,0,h-.1,k*(w/2-.5)-.12,k*(w/2-.5)+.12,{colour:"d9dbd6",kind:"paint",skip:"ut"});}
+  // The roofed way from Convention Avenue to the pier belongs to the landmark wan-chai-pier.
 
   // ==== 會展外圍一圈。 ====
   const SHORE=(window.HK_GROUND_DATA?.["wan-chai"].coast[0]??[]).map(([x,z])=>[x/10,z/10]),from=SHORE.findIndex(p=>Math.abs(p[0]-118)<1.2&&p[1]<-460&&p[1]>-475),part=(f)=>SHORE.filter((p,i)=>i>from-60&&f(p));

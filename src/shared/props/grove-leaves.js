@@ -173,10 +173,12 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
     const trunk = fox ? wood : stem;
     tube(trunk, Array.from({ length: 11 }, (_, i) => at(i / 10).add(V(0, i ? 0 : -.2, 0))), girth, 10, bark, { uRepeat: 2, vScale: fox ? 1.2 : 2.2 });
     if (royal) { const shaft = Math.min(1.5, height * .13); tube(trunk, [0, .2, .6, 1].map(t => top.clone().add(V(0, shaft * t, 0))), t => g * mix(.86, .4, t) * (1 + .2 * Math.sin(Math.PI * clamp(t * 2.2))), 10, () => fox ? [.30, .33, .25] : [.17, .3, .1]); top.y += shaft * .92; }
+    // Four habits of the feathery kinds, by seed: as it grows in shelter; hanging; stiff and upright; swept to one side by the wind.
+    const [lift, hang, wind] = royal ? [[1, 1, 0], [.8, 1.4, .1], [1.12, .72, 0], [.95, 1.1, .75]][s % 4] : [1, 1, 0];
     const hue = .9 + .2 * r(), n = Math.round(K.fronds * (.9 + .2 * r()));
     for (let i = 0; i < n; i++) {
       // The youngest stand up in the middle, the oldest hang.
-      const age = (i + .5) / n, a = i * 2.399963 + r() * .3, out = V(Math.cos(a), 0, Math.sin(a)), side = V(-out.z, 0, out.x), rise = mix(1.35, fox ? .12 : royal ? -.12 : kind === "fan" ? -.95 : -.62, Math.pow(age, .8)), len = L * (.84 + .26 * r()) * (kind === "fan" ? .8 : mix(.8, 1, Math.min(1, age * 2.5)));
+      const age = (i + .5) / n, a0 = i * 2.399963 + r() * .3, a = a0 - wind * Math.sin(a0 - la), out = V(Math.cos(a), 0, Math.sin(a)), side = V(-out.z, 0, out.x), rise = mix(1.35 * lift, fox ? .12 : royal ? -.12 : kind === "fan" ? -.95 : -.62, Math.pow(age, .8)), len = L * (.84 + .26 * r()) * (kind === "fan" ? .8 : mix(.8, 1, Math.min(1, age * 2.5)));
       const tone = K.tone.map(v => v * hue * mix(1.08, .74, age) * (.88 + .24 * r()));
       if (kind === "fan") {
         const d = out.clone().multiplyScalar(Math.cos(rise)).add(V(0, Math.sin(rise), 0)), p0 = top.clone(), p1 = p0.clone().addScaledVector(d, len * .62).add(V(0, -.08 * len, 0));
@@ -185,7 +187,7 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
         card(p1.clone().addScaledVector(up, len * .25), face, up, "fan", CELL.fan.metres * .74 * (.85 + .3 * r()) * clamp(L / 1.7, .5, 1.15), face.clone().add(V(0, .6, 0)).addScaledVector(out, .4).normalize(), tone, r); continue;
       }
       // Two half-blades folded along the stalk, so that a frond has depth from the side and from below.
-      const steps = 7, droop = mix(1, 1.5, r()) * (fox ? 1.2 : royal ? 1 : .72), pts = []; let ang = rise, p = top.clone().addScaledVector(out, g * .3);
+      const steps = 7, droop = mix(1, 1.5, r()) * hang * (fox ? 1.2 : royal ? 1 : .72), pts = []; let ang = rise, p = top.clone().addScaledVector(out, g * .3);
       for (let k = 0; k <= steps; k++) { pts.push(p.clone()); p.addScaledVector(out, Math.cos(ang) * len / steps).add(V(0, Math.sin(ang) * len / steps, 0)); ang -= droop * (.5 + k / steps) / steps * 1.5; ang = Math.max(ang, -1.45); }
       const [u0, v0, du, dv] = uv(fox ? "date" : kind), half = len * U / (6 * U) * (fox ? .85 : royal ? 1.35 : .9), twist = (r() - .5) * .7;
       // The leaflets of a foxtail stand out all round the stalk, like a brush with an uneven edge; its stalk is hidden among them.

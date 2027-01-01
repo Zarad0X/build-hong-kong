@@ -15,7 +15,7 @@
     const{G:{garden:g},m,wall,sheet,bar,quad,block,box,far}=K,C=m.plain,Y=3.6;
     // Terrace and its walls.
     const deck=[[-95.7,-21.6],[-85.6,-11.6],[-85.5,-9],[-83.1,-6.9],[-80.4,-5.7],[-80.4,-1.3],[-77.7,-1.3],[-69.9,6.8],[-69.8,8.8],[-65.7,8.8],[-63.1,11],[-65.4,11.1],[-63.2,13.4],[-60.4,13.7],[-60.8,16.6],[-60.9,18],[-44.9,33.9],[-44.7,32.2],[-40.1,27.6],[-38.5,29.2],[-38.7,19.3],[-24,19.3],[-19.9,23.4],[-19.9,-25.4],[-24,-21],[-36.1,-22.5],[-38,-24.6],[-42.2,-20.7],[-45.2,-30.2],...[...wave].reverse().slice(1)];
-    sheet(g,m.pave,deck,Y);
+    sheet(g,m.terrace,deck,Y);
     const p=[...deck].reverse();let s=0;deck.forEach(([x,z],i)=>{const[u,w]=deck[(i+1)%deck.length];s+=x*w-z*u;});const o=s<0?deck:p;o.forEach((a,i)=>wall(g,C,a,o[(i+1)%o.length],0,Y));
     const rail=(pts,h)=>pts.slice(1).forEach((b,i)=>{const a=pts[i];bar(g,C,[a[0],(Y+h)/2,a[1]],[b[0],(Y+h)/2,b[1]],.34,h-Y);});
     rail(wave,4.9);rail([[-95.7,-21.6],[-85.6,-11.6]],4.9);rail([[-80.4,-5.7],[-80.4,-1.3],[-77.7,-1.3],[-69.9,6.8],[-69.8,8.8]],4.5);rail([[-80.4,-5.7],[-65.7,8.8],[-63.1,11]],4.5);rail(low,4.8);
@@ -53,7 +53,7 @@
     rim.slice(1).forEach((b,i)=>{const a=rim[i],c=inner[i],d=inner[i+1],solid=Math.abs((a[1]+b[1])/2+.9)<8;
       quad(g,C,[a[0],a[2]-1.15,a[1]],[b[0],b[2]-1.15,b[1]],[b[0],b[2]-.22,b[1]],[a[0],a[2]-.22,a[1]]);quad(g,m.grey,[a[0],c[2],a[1]],[c[0],c[2],c[1]],[d[0],d[2],d[1]],[b[0],d[2],b[1]]);
       quad(g,m.dark,[c[0],a[2]-.22,c[1]],[d[0],b[2]-.22,d[1]],[d[0],b[2],d[1]],[c[0],a[2],c[1]]);quad(g,C,[a[0],a[2]-.22,a[1]],[b[0],b[2]-.22,b[1]],[d[0],b[2]-.22,d[1]],[c[0],a[2]-.22,c[1]]);
-      quad(g,solid?C:m.curtain,[c[0],1.9,c[1]],[d[0],1.9,d[1]],[d[0],d[2],d[1]],[c[0],c[2],c[1]]);
+      quad(g,solid?m.coat:m.curtain,[c[0],1.9,c[1]],[d[0],1.9,d[1]],[d[0],d[2],d[1]],[c[0],c[2],c[1]]);
       if(!solid){const n=Math.max(1,Math.round(Math.hypot(d[0]-c[0],d[1]-c[1])/1.45));for(let k=0;k<n;k++){const t=k/n,q=j=>c[j]+(d[j]-c[j])*t;bar(g,m.frame,[q(0),1.9,q(1)],[q(0),q(2),q(1)],.07,.07);}bar(g,m.frame,[c[0],6.4,c[1]],[d[0],6.4,d[1]],.06,.06);}
       // The white skirt between the eave and the roof's long edge: up to the nearest point of that edge.
       const top=([x,z])=>{const q=z<-.9?-1:1,k=28.1*q/36.9,t=Math.min(-22.5,Math.max(-59.4,(x+k*(z+.9-k*59.4))/(1+k*k)));return[t,over(t)-.25,-.9+k*(t+59.4)];},u=top(a),v=top(b);

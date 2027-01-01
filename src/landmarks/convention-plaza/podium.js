@@ -1,0 +1,103 @@
+// The podium: seven storeys of halls (52 m), the porch on Harbour Road, the great north window, the undercut west side
+// with the drive to the Grand Hyatt, the undercut north-east corner with the entrance of the Renaissance.
+window.CONVENTION_PLAZA=window.CONVENTION_PLAZA||{};
+window.CONVENTION_PLAZA.podium=K=>{
+  const{m,wall,flat,prism,quad,edges,B,post,far}=K,G=m.podium,S=m.stone,L=m.louvre,X=m.across;
+  // Feet and tops of the stone bands, and what fills the rows between them.
+  const fill=(bands,between,y0,y1)=>{const r=[];let y=y0;for(const[p,q]of bands){if(q<=y0||p>=y1)continue;if(p>y){const k=between(y,p);r.push(...(Array.isArray(k[0])?k:[[y,p,k]]));}r.push([Math.max(p,y0),Math.min(q,y1),S]);y=Math.min(q,y1);}if(y<y1)r.push([y,y1,G]);return r.filter(([p,q])=>q>p).map(([p,q,k])=>[Math.max(p,y0),Math.min(q,y1),k]);};
+  const E=[[5.9,7.6],[12,13.9],[15.6,17.7],[20,22.2],[24,26],[29.7,31.8],[36,38.2],[42.1,44.1],[46.4,48.5],[49.9,52]],W=[[12,14.1],[15.3,17.4],[19.1,20.9],[25.1,27.1],[29.8,32],[35.8,37.6],[40.6,42.6],[46.6,48.2],[51.3,52]];
+  const within=(y,...rows)=>rows.some(([p,q])=>y>p&&y<q),split=(p,q,at,low,high)=>[[p,at,low],[at,q,high]];
+  const east=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?L:within(p,[38,39])?split(p,q,40.7,G,L):within(p,[25.5,26.5])?split(p,q,28.5,G,L):p<1?m.dark:G,y0,y1);
+  const corner=(y0=0,y1=52)=>fill(E,(p,q)=>p>44?L:within(p,[31,32])?split(p,q,34,G,L):within(p,[25.5,26.5])?split(p,q,27.6,G,L):p<1?m.dark:G,y0,y1);
+  const lined=(y0=0,y1=52)=>fill(E,p=>p>44?L:p<1?m.dark:X,y0,y1);
+  const west=(y0=0,y1=52)=>fill(W,p=>p>48?L:G,y0,y1),southWest=(y0=0,y1=52)=>fill(W,p=>p>48||within(p,[31.9,32.1])?L:p<1?S:G,y0,y1);
+  const door=(y0,y1,a,b,c,d)=>{/* a hall behind an opening: floor, ceiling, warm back wall */B(m.warm,a,b,y0,y1,c,d);};
+
+  // ---- South wall, from the west corner to the east corner ----
+  wall([-102.8,23.5],[-80,46.5],southWest(12));
+  wall([-80,46.5],[-28.5,46.6],southWest());
+  wall([33.5,46.8],[53,46.8],east());wall([53,46.8],[68,46.85],lined());
+  wall([68,46.85],[90.7,46.9],east(),{cuts:[[10.3,18.2,6.1,9.4]]});door(6.1,9.4,78.3,86.2,42,42.3);flat(m.concrete,[[78.3,42],[86.2,42],[86.2,46.9],[78.3,46.9]],6.1);B(S,77.9,78.3,5.9,9.8,42,46.8);B(S,86.2,86.6,5.9,9.8,42,46.8);
+  wall([90.7,46.9],[107.8,29.9],corner());
+  wall([107.8,29.9],[107.8,-.2],east(),{cuts:[[5.3,11.2,7.5,10.4]]});door(7.5,10.4,103.2,103.5,18.7,24.6);flat(m.concrete,[[103.4,18.7],[107.8,18.7],[107.8,24.6],[103.4,24.6]],7.5);B(S,103.4,107.7,7.2,10.8,18.3,18.7);B(S,103.4,107.7,7.2,10.8,24.6,25);
+  // The joint under the slot between the two east towers, and the east wall beyond it.
+  wall([107.8,-.2],[107.4,-.6],[[0,52,m.gap]]);wall([107.4,-.6],[107.4,-5.1],east());wall([107.4,-5.1],[107.8,-5.6],[[0,52,m.gap]]);
+  wall([107.8,-5.6],[107.9,-30],east());
+  // White strip over the planters, both sides of the porch.
+  B(m.white,34,79,4.55,4.8,46.7,47.7);B(m.white,-76,-29,4.55,4.8,46.5,47.5);B(S,34,57,0,1.5,46.8,48.6);B(S,-76,-31,0,1.5,46.6,48.4);B(m.soil,34.3,56.7,1.5,1.9,47,48.3);B(m.soil,-75.7,-31.3,1.5,1.9,46.8,48.1);
+
+  // ---- North-east corner: overhangs the drive from 15.7 m, roof of sloping glass at 44 to 47 m ----
+  const ne=[[107.9,-30],[107.9,-43.7],[103.5,-48.2],[89.5,-48.2]],rise=(x,z,[a,b],[c,d])=>{const n=[b-d,c-a],l=Math.hypot(...n);return Math.abs((x-a)*n[0]+(z-b)*n[1])/l;};
+  const capped=(p,y0)=>{const inner=K.inset(p,1.1),a=p[0],b=p[p.length-1];for(let i=0;i<3;i++){const s=p[i],t=p[i+1],u=inner[i],v=inner[i+1];quad(S,[s[0],44.3,s[1]],[t[0],44.3,t[1]],[v[0],44.3,v[1]],[u[0],44.3,u[1]]);}
+    const h=(x,z)=>47.1-.095*rise(x,z,a,b);flat(m.sky,inner,h);for(let i=0;i<3;i++){const s=inner[i],t=inner[i+1];quad(m.gap,[s[0],44.3,s[1]],[t[0],44.3,t[1]],[t[0],h(...t),t[1]],[s[0],h(...s),s[1]]);}flat(m.soffit,p,y0,{down:true});};
+  const neRows=fill([[15.7,16.6],[17.6,19.3],[23.3,25.4],[30,31.6],[36,37.7],[42.1,44.3]],p=>within(p,[25,26])?split(25.4,30,28.6,G,L):G,15.7,44.3);
+  for(let i=0;i<3;i++)wall(ne[i],ne[i+1],neRows);capped(ne,15.7);
+  wall([107.9,-30],[89.5,-48.2],[[44.3,48.5,L],[48.5,52,S]]);
+  // Under it: a stone band and a glazed storey set back, round columns, the wall at the back of the drive.
+  const lobby=[[104.4,-28],[104.4,-42.3],[102,-44.7],[86,-44.7]];prism(S,[...lobby,[86,-28]],5.9,7.6,{under:true});
+  for(let i=0;i<3;i++)wall(lobby[i].map((v,j)=>v+(j?.8:-.8)),lobby[i+1].map((v,j)=>v+(j?.8:-.8)),[[7.6,15.7,m.hall]]);
+  for(const[x,z]of[[106.5,-31.5],[106.5,-41.5],[101.5,-46.6],[92.5,-46.6]])post(S,x,0,15.7,z,.8);
+  wall([107.9,-30],[94,-30],[[0,5.9,S],[5.9,15.7,m.dark]]);wall([94,-30],[94,-41],[[0,5.9,m.hall]]);wall([94,-41],[86,-48.2],[[0,5.9,m.dark]]);wall([94,-41],[86,-48.2],[[5.9,7.6,S]]);
+
+  // ---- North wall ----
+  wall([89.5,-48.2],[71.4,-48.3],east());
+  const nw=[[-84,-48.5],[-98.2,-48.5],[-102.7,-44.1],[-102.7,-30.4]];
+  for(let i=0;i<3;i++)wall(nw[i],nw[i+1],fill([[19.1,20.7],[25,26.6],[29.9,31.4],[35.9,37.4],[42.7,44.3]],()=>G,19.1,44.3));capped(nw,19.1);
+  wall([-84,-48.5],[-102.7,-30.4],[[44.3,46.6,G],[46.6,48.2,S],[48.2,51.3,L],[51.3,52,S]]);
+  wall([-66.1,-48.4],[-84,-48.5],west(19.1));
+  // The great window: a stone frame stepping inwards three times, glass from 12.7 to 38 m with four pale transoms.
+  const step=[[-66.1,-62.6,49.4,46.4,-51.2],[-62.6,-60,46.4,43.2,-50.4],[-60,-57.5,43.2,38,-49.4]],stop=-36.5;
+  step.forEach(([x0,x1,y1,y0,z],i)=>{const foot=8+i*.9;B(m.frame,x0,x1,foot,y1,z,-46.9);B(i===1?X:m.frame,x1,stop,y0,y1,z,-46.9);});
+  B(m.louvre,-62.8,-62.4,10.5,46.6,-51,-50);
+  for(let i=0;i<4;i++)B(m.frame,-66.1+i*.9,-57.5,8-.85*i-.85,8-.85*i,-51.2+.55*i,-46.9);
+  wall([stop,-47.4],[-57.5,-47.4],[[12.7,38,m.hall,13.3]]);for(const y of[19,24,30,35])B(m.white,-57.5,stop,y-.14,y+.14,-47.7,-47.4);
+  B(S,-58,-26,11.2,12.7,-50.6,-46.9);B(S,-58,-26,4.6,5.8,-50.6,-46.9);wall([-26,-50.3],[-58,-50.3],[[5.8,11.2,m.hall]]);wall([-58,-50.3],[-58,-46.9],[[5.8,11.2,m.hall]]);
+  // Below the link: a stone wall with the lorry bays.
+  wall([71.4,-48.3],[21.8,-48.3],[[0,5,S],[5,8.7,m.dark]]);wall([21.8,-48.3],[1.7,-48.3],[[5.4,8.7,S]]);wall([1.7,-48.3],[-66.1,-48.4],[[0,4.6,S],[4.6,8.7,m.dark]]);wall([-66.1,-48.4],[-88.5,-48.4],[[0,3.6,S]]);
+  wall([21.8,-32],[1.7,-32],[[0,5.4,m.gap]]);wall([21.8,-48.3],[21.8,-32],[[0,5.4,m.concrete]]);wall([1.7,-32],[1.7,-48.3],[[0,5.4,m.concrete]]);flat(m.gap,[[1.7,-48.3],[21.8,-48.3],[21.8,-32],[1.7,-32]],5.4,{down:true});for(const x of[6.7,11.7,16.7])B(m.concrete,x-.3,x+.3,0,5.4,-48.2,-47.4);
+
+  // ---- West wall: overhangs the drive ----
+  wall([-102.7,-30.4],[-102.8,-5.9],west(19.1));wall([-102.8,-5.9],[-102.3,-5.4],[[19.1,52,m.gap]]);wall([-102.3,-5.4],[-102.3,-1.1],west(19.1));wall([-102.3,-1.1],[-102.8,-.6],[[19.1,52,m.gap]]);wall([-102.8,-.6],[-102.8,23.5],west(19.1));
+  flat(m.soffit,[[-102.8,23.5],[-102.8,-44],[-98.2,-48.5],[-66,-48.5],[-66,-44],[-88,-44],[-88,23.5]],19.12,{down:true});
+  wall([-93.5,-41],[-93.5,23.5],[[12.4,19.1,m.hall]]);wall([-66.1,-46.2],[-88.5,-46.2],[[12.4,19.1,m.hall]]);wall([-88.5,-46.2],[-93.5,-41],[[12.4,19.1,m.hall]]);
+  const ledge=[[-66.1,-47.4],[-89,-47.4],[-94.7,-41.6],[-94.7,23.5],[-86,23.5],[-86,-43],[-66.1,-43]];prism(S,ledge,10.6,12.4,{under:true});
+  const back=[[-66.1,-45.6],[-84,-45.6],[-88.5,-40.5]];wall(back[0],back[1],[[3.6,10.6,m.hall]]);wall(back[1],back[2],[[3.6,10.6,m.hall]]);wall(back[2],[-88.5,-6],[[2,10.6,m.hall]]);wall([-88.5,-6],[-88.5,41],[[0,4,S],[4,10.6,m.dark]]);wall([-102.8,23.5],[-102.8,23.5001],[]);
+  flat(m.soffit,[[-102.8,23.5],[-80,46.5],[-80,23.5]],12,{down:true});wall([-94.7,23.5],[-102.8,23.5],[[12,19.1,S]]);
+  wall([-88.5,38],[-80,46.5],[[0,3.4,S],[3.4,12,m.dark]]);
+  for(const z of[-43,-32,-22,-11,0,10,20,30.5])post(S,z<-40?-100.2:-101.6,0,z>23.5?12:19.1,z,.8);for(const z of[-35,-22,-8,6,20])post(S,-92.3,0,10.6,z,.55);post(S,-82,0,10.6,-46.6,.6);post(S,-92,0,19.1,-46.9,.8);
+
+  // ---- The porch on Harbour Road ----
+  const[a,b]=[-20.7,26.7],hi=22.9;
+  // Two piers, stepping towards the glass, with an upright louvre between; they end in stepped corbels above the street.
+  for(const[e,x]of[[-1,a],[1,b]]){
+    const P=(k,u0,u1,y0,y1,z)=>B(k,x+e*u0,x+e*u1,y0,y1,z,46.4);
+    P(m.frame,3.8,7.4,9.5,51.9,49.5);P(m.gap,3.1,3.8,9.5,48.6,49);P(m.frame,1.5,3.1,9.5,46.4,49.3);P(m.frame,0,1.5,9.5,44.6,48.8);
+    for(let i=0;i<4;i++)P(m.frame,.6*i,7.4-.9*i,8.6-.9*i,9.5-.9*i,49.3-.6*i);
+    wall(e<0?[x-7.4,46.8]:[x,46.8],e<0?[x,46.8]:[x+7.4,46.8],[[0,7,S]]);
+  }
+  B(m.frame,a-3.8,b+3.8,48.6,51.9,46.4,49.5);B(X,a-1.5,b+1.5,45.2,48.6,46.4,49.1);B(m.frame,a,b,43,45.2,46.4,48.8);flat(m.frame,[[-28.1,46],[34.1,46],[34.1,49.5],[-28.1,49.5]],51.95);
+  wall([a,48],[b,48],[[25,43,m.porch,26.8]]);for(const[y0,y1,z]of[[24.3,25.2,49.3],[23.6,24.3,49.1],[hi,23.6,48.9]])B(m.frame,a,b,y0,y1,46.4,z);
+  // Side walls splay inwards; the back wall has a bowed window behind a stone balcony.
+  const sl=[-15.8,32.7],sr=[21,32.7];
+  wall([a,48.9],[a,38.1],[[0,hi,m.frame]]);wall([a,38.1],sl,[[0,17.6,m.frame],[17.6,hi,m.porch]]);wall([b,38.3],[b,48.9],[[0,hi,m.frame]]);wall(sr,[b,38.3],[[0,17.6,m.frame],[17.6,hi,m.porch]]);
+  const bow=[[-5.1,32.7],[-3,35.1],[-.2,36.6],[2.9,37.1],[5.9,36.6],[8.7,35.1],[10.9,32.7]];
+  wall(sl,bow[0],[[7.5,17.6,m.frame],[17.6,hi,m.porch]]);wall(bow[6],sr,[[7.5,17.6,m.frame],[17.6,hi,m.porch]]);
+  for(let i=0;i<6;i++)wall(bow[i],bow[i+1],[[7.5,10.9,m.frame],[10.9,hi,m.porch,12.1]]);
+  flat(m.soffit,[[a,48.9],[a,38.1],sl,sr,[b,38.3],[b,48.9]],hi,{down:true});flat(m.soffit,[...bow],7.5,{down:true});
+  for(const[d,w]of[[0,.55],[1.6,.3]]){const x0=-15.5+d,x1=21.5-d,z1=46.5-d;B(m.inlay,x0,x1,hi-.06,hi-.02,z1-w,z1);B(m.inlay,x0,x0+w,hi-.06,hi-.02,39.5,z1-w);B(m.inlay,x1-w,x1,hi-.06,hi-.02,39.5,z1-w);}
+  // The covered court behind it.
+  wall([-25,33],[-25,-31],[[0,10.5,m.frame]]);wall([29,-31],[29,33],[[0,10.5,m.frame]]);wall([-25,-31],[29,-31],[[0,4.4,m.warm],[4.4,10.5,m.frame]]);flat(m.soffit,[[-25,-31],[29,-31],[29,32.7],[-25,32.7]],10.5,{down:true});
+  wall([-25,32.69],[-15.8,32.69],[[0,7.5,m.frame]]);wall([21,32.69],[29,32.69],[[0,7.5,m.frame]]);B(m.frame,-15.8,21,7.5,10.5,32.1,32.65);
+  for(const[x,z]of[[-4.2,-.6],[-4,-17.7],[-4.4,11.3],[11,11.5],[-4.8,31],[11,31.5]])post(S,x,0,z>30?7.6:10.5,z,1.1);
+  for(let x=-20;x<29;x+=6)for(let z=-26;z<32;z+=6.5)B(m.lamp,x-.4,x+.4,10.4,10.48,z-.4,z+.4);
+
+  // ---- Ground of its own: porch, court and drives ----
+  const g=K.ground,F=(k,pts,y)=>flat(k,pts,y,{g});
+  F(m.court,[[-25,-31],[29,-31],[29,33],[-25,33]],.04);F(m.paving,[[-28.5,33],[33.5,33],[33.5,49.5],[-28.5,49.5]],.05);F(m.road,[[-16,33],[-7,33],[-3,49.5],[-20,49.5]],.07);F(m.road,[[13,33],[21,33],[26,49.5],[12,49.5]],.07);
+  F(m.paving,[[-80,46.4],[-28.5,46.4],[-28.5,49.5],[-80,49.5]],.05);F(m.paving,[[33.5,46.7],[90.7,46.7],[93,49.5],[33.5,49.5]],.05);F(m.paving,[[90.7,46.9],[107.8,29.9],[108.5,30.2],[108.5,36],[95,49.5],[92,49.5]],.05);
+  F(m.court,[[1.7,-52],[21.8,-52],[21.8,-32],[1.7,-32]],.04);F(m.paving,[[21.8,-52],[86,-52],[86,-48.3],[21.8,-48.3]],.05);F(m.paving,[[-66,-52],[1.7,-52],[1.7,-48.3],[-66,-48.3]],.05);
+  F(m.road,[[86,-52],[108.5,-52],[108.5,-30],[94,-30],[94,-41],[86,-48.2]],.05);
+  const ramp=(x,z)=>z>18?3.4*Math.max(0,(46.5-z)/28.5):z>-34?3.5:3.5-Math.max(0,(-34-z)/18)*2.4;
+  for(let i=0;i<14;i++){const z0=46.5-7*i,z1=Math.max(-52,z0-7),x1=-88.5,w=-103.2,R=(x,z)=>[x,ramp(x,z),z];if(z0<=-52)break;const x0=z=>z>38?-88.5+(z-38):-88.5;
+    quad(m.road,R(w,z0),R(x0(z0),z0),R(x0(z1),z1),R(w,z1),[[0,0],[14,0],[14,7],[0,7]],g);quad(S,[w,-.1,z1],[w,-.1,z0],R(w,z0),R(w,z1),undefined,g);}
+};

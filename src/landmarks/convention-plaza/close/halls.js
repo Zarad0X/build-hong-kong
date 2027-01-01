@@ -23,13 +23,14 @@ halls(K){
   K.storeys([[-66.4,-46.2],[-88.5,-46.2],[-93.5,-41],[-93.5,23.5]],19.1,[12.42],{d:6,posts:7.4,wallOf:m.inside,lamp:m.spot});
   K.storeys([[-66.4,-45.6],[-84,-45.6],[-88.5,-40.5],[-88.5,-6]],10.58,[3.56],{d:11,ground:m.marble,posts:8.6,postAt:4,step:2.2,rows:[1.2,3.4,5.6],r:.5,wallOf:m.inside});
   for(const z of[-36,-31,-26,-21.5,-10.5]){B(m.brass,-88.2,-88,3.56,10.5,z-.16,z+.16);}
-  K.storeys([[103.6,-28],[103.6,-42],[101.7,-43.9],[86,-43.9]],15.68,[7.62],{d:8,posts:6.6,postAt:3,r:.6,step:2.4});
-  for(const[x,z]of[[100.6,-31.2],[100.6,-37.8],[97,-40.9],[90.4,-40.9]])K.post(m.column,x,7.7,15.6,z,.8);
-  {const q=[[86.1,-38.85],[100.3,-38.85],[100.3,-30.1],[86.1,-30.1]];flat(m.floor,q,.12);flat(m.ceiling,q,5.86,{down:true});inner([86.1,-30.1],[86.1,-38.9],m.inside,.1,5.86);inner([100.4,-30.1],[86.1,-30.1],m.inside,.1,5.86);for(let x=88;x<100;x+=2)for(const z of[-31.5,-33.5,-35.5,-37.5])K.spot(x,5.83,z,.09);}
+  K.storeys([[107.9,-6],[107.9,-29.2],[89.6,-48.1],[71.6,-48.15]],11.98,[6.32],{d:8,posts:7.5,postAt:3,r:.55,step:2.4,ends:true,wallOf:m.shade});
+  for(const[x,z]of[[105.4,-25.4],[103.6,-31],[96.8,-38]])post(m.brass,x,6.35,11.95,z,.5);
+  {const q=[[90.1,-25.7],[105,-25.7],[105,-10.1],[90.1,-10.1]];flat(m.floor,q,.12);flat(m.ceiling,q,4.16,{down:true});inner([90.1,-10.1],[90.1,-25.8],m.inside,.1,4.16);inner([105.1,-10.1],[90.1,-10.1],m.inside,.1,4.16);inner([90.1,-10.2],[105.1,-10.2],m.inside,.1,4.16);for(let x=92;x<105;x+=2.1)for(let z=-24.5;z<-11;z+=2.1)K.spot(x,4.13,z,.09);
+    K.escalator(97,.12,-14,4,Math.PI,{flights:1,directions:["up"]});}
   // ---- Harbour Road: the lobby behind the bow. Dark ceiling with pairs of hanging lamps, a curved trough of gold light ----
   const[a,b]=[-20.7,26.7],zg=33,sl=[-16.3,zg],sr=[22.3,zg],bow=K.bow,line=[[a,38.1],sl,...bow,sr,[b,38.3]],room=[...K.out(line,-.2),[b,12],[a,12]];
   flat(m.floor,room,10.12);flat(m.shade,room,22.3,{down:true});inner([a,12],[b,12],m.inside,10.1,22.3);inner([a,38],[a,12],m.inside,10.1,22.3);inner([b,12],[b,38.2],m.inside,10.1,22.3);
-  const r0=K.out(bow,-5),r1=K.out(bow,-7.4);for(let i=1;i<bow.length;i++){const P=(p,y)=>[p[0],y,p[1]];quad(m.gold,P(r1[i-1],20.4),P(r1[i],20.4),P(r0[i],21.3),P(r0[i-1],21.3));inner(r0[i-1],r0[i],m.shade,21.3,22.3);quad(m.pale,P(r1[i-1],20.4),P(r1[i],20.4),P(r1[i],22.3),P(r1[i-1],22.3));}
+  const r0=K.out(bow,-5),r1=K.out(bow,-9);for(let i=1;i<bow.length;i++){const P=(p,y)=>[p[0],y,p[1]];quad(m.gold,P(r1[i-1],20.4),P(r1[i],20.4),P(r0[i],21.3),P(r0[i-1],21.3));inner(r0[i-1],r0[i],m.shade,21.3,22.3);quad(m.pale,P(r1[i-1],20.4),P(r1[i],20.4),P(r1[i],22.3),P(r1[i-1],22.3));}
   for(let x=a+2;x<b-1;x+=2.9)for(const z of[30.5,27.5,20,17,14])for(const e of[-.35,.35]){box(body,m.rail,x+e,21.6,z,.03,1.4,.03);K.spot(x+e,20.85,z,.1);}
   flat(m.floor,[[a,12],[b,12],[b,19],[a,19]],15.5);flat(m.ceiling,[[a,12],[b,12],[b,19],[a,19]],14.9,{down:true});B(m.pale,a,b,14.9,15.52,18.9,19.1);K.railing({path:[[a+.2,15.5,18.95],[b-.2,15.5,18.95]],height:1.1,infill:"glass",gap:.1,posts:1.8,fixings:"plates"});
   for(let x=-16;x<25;x+=6.4){B(m.gold,x-1.6,x+1.6,10.8,13.6,12.05,12.2);B(m.shade,x+2,x+4,10.12,13,12.05,12.2);}

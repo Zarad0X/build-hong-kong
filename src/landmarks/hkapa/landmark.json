@@ -1,0 +1,82 @@
+{
+  "id": "hkapa",
+  "name": "香港演藝學院",
+  "english": "Hong Kong Academy for Performing Arts",
+  "district": "灣仔",
+  "year": 1985,
+  "builder": "buildHkapa",
+  "order": 1099,
+  "coordinates": [
+    114.1695134,
+    22.2802054
+  ],
+  "heading": 1.8,
+  "height": 55.1,
+  "breadth": 203,
+  "shape": "每道牆不是平行就是成 45°：三角形的教學樓與劇院隔着玻璃中庭相對，實心混凝土角柱之間架起一道白色鋼框。",
+  "credit": "關善明建築師事務所 · 教學樓 1985、劇院 1986；新翼 2018",
+  "builtBy": "",
+  "sources": [
+    [
+      "地政總署三維數碼地圖",
+      "https://3d.map.gov.hk/"
+    ],
+    [
+      "OpenStreetMap 輪廓",
+      "https://www.openstreetmap.org/way/117088641"
+    ],
+    [
+      "Wikipedia：校園與建築師",
+      "https://en.wikipedia.org/wiki/Hong_Kong_Academy_for_Performing_Arts"
+    ],
+    [
+      "告士打道一面（2015-12）",
+      "https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg"
+    ],
+    [
+      "港灣道一面（2022-11）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg"
+    ],
+    [
+      "圖書館內的校園模型（2023-03）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "告士打道"
+    ],
+    [
+      "entrance",
+      "入口"
+    ],
+    [
+      "garden",
+      "花園與圓形劇場"
+    ],
+    [
+      "annex",
+      "新翼"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [],
+  "props": [],
+  "shadows": true,
+  "closeUp": [
+    203,
+    30,
+    78
+  ],
+  "azimuth": -0.55,
+  "focusZoom": 18,
+  "pinBearing": 0
+}

@@ -1,0 +1,65 @@
+# hkapa · 工作筆記
+
+流程見 [AGENTS.md](../../AGENTS.md)。未核實的寫「未核實」，不要填造數字。
+
+## 範圍
+
+香港演藝學院灣仔校園，告士打道 1 號，重現 2018 年新翼落成後的樣子，照片以 2019 至 2023 年為主。包括教學樓、劇院和行政樓、中庭與車道、新翼、賽馬會圓形劇場、花園平台、梯級和入口。不包括街道、行人路、街樹和天橋。
+
+座標：X 沿告士打道向東，Z 向南，y = 0 為街面 4.0 mPD，原點 114.1695134, 22.2802054。
+
+## 證據
+
+| 資料 | 連結 | 它能確立甚麼 | 可靠程度、年代 |
+|---|---|---|---|
+| 官方三維模型 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 各塊輪廓、高度、開洞位置、天台顏色 | 高；貼圖有樹影和遮擋 |
+| 告士打道東南望 | [2015-12-17](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_02.jpg) | 南面、東南角柱、中庭端牆 | 高 |
+| 告士打道西南望 | [2022-12-19](https://commons.wikimedia.org/wiki/File:HK_香港島北_Island_North_Wan_Chai_告士打道_Gloucester_Road_HKAPA_December_2022_Px3_01.jpg) | 缺口入口、鋼框、海報位置 | 高；下半被樹擋 |
+| 告士打道東望 | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_03.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_05.jpg) | 東南角、直列小窗、車道天花 | 高 |
+| 港灣道 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) | 新翼東北面 | 高 |
+| 海濱長廊 | [2021-04-01](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Waterfront_Promenade_evening_April_2021_SS2_06.jpg) | 新翼北面上半 | 中；黃昏、遠距離 |
+| 分域碼頭街 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg)、[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_01.jpg)、[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg)、[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_03.jpg) | 大樓梯、閘、校名牌；牌匾記新翼 2018-11-22 落成 | 高 |
+| 校園模型 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | 被樹擋住的窗牆下半、圓形劇場 | 中；是模型，不是實物 |
+| 建築師和年份 | [Wikipedia](https://en.wikipedia.org/wiki/Hong_Kong_Academy_for_Performing_Arts) | 關善明建築師事務所；教學樓 1985-09-18、劇院 1986-02-03 啟用 | 中；轉引報章 |
+
+還缺甚麼：圓形劇場和花園的近照、天台近照、劇院北面和車道內的正面照片。
+
+## 特徵表
+
+★ 是只有這裏才有的。
+
+| 特徵 | 必須做到 | 出處 | 依據 | 做法 | 結果 |
+|---|---|---|---|---|---|
+| ★ 斜撐窗牆（告士打道、花園兩面） | 每面 6 格，中距 5.67 米，玻璃闊 4.8、高 2.95、行距 3.85 米；南面 6 行，第 1、3、4、6 行有斜撐，左起「＼／＼／＼／」，撐厚約 0.9 米；玻璃近黑 #0e1115 | [2015-12-17](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 照片 | 程式：牆上開洞，斜撐與牆面平。依據說明：量得南牆頂 28.74，官方 28.7。南面最下兩行被樹擋住，行數按校園模型照片 [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg)，屬推斷 | 粗模：符合 |
+| ★ 白色天台鋼框 | 南面一道橫樑 x −19.8 至 43、高 31.95 至 33.2 米，8 支柱；西面一道，7 支柱；跨過缺口兩道斜向接樑；#d0d1d4 | [2022-12-19](https://commons.wikimedia.org/wiki/File:HK_香港島北_Island_North_Wan_Chai_告士打道_Gloucester_Road_HKAPA_December_2022_Px3_01.jpg)、[2015-12-17](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | 程式：矩形鋼條。依據說明：量度（官方）、照片（顏色） | 粗模：符合 |
+| ★ 實心三角角柱 | 教學樓三角：西北頂 36.2、西南 35.6、東南 34.0 米，頂比女兒牆高 5 至 7 米；劇院東南角頂 26.0 米；全部無窗，只有零星通風孔 | [2015-12-17](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_03.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | 程式：三角柱體，天台下凹放機組 | 粗模：符合 |
+| ★ 中庭與車道 | 兩座樓之間闊 12.3 米的斜向車道，紅棕條板天花高 4.9 米；上面中庭：深藍斜玻璃頂 18.4 升至 27.0 米，平頂 18.4 至 19.0 米，東南端白帶 18.4 至 20.8 米，端牆玻璃後是藍色空間桁架 #4d6a80 | [2015-12-17](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_05.jpg)、[2019-09-21](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_香港演藝學院_HKAPA_wc_Campus_開放日_Open_Day_September_2019_SSG_06.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | 程式：斜面、鋼條。依據說明：照片；桁架格距 2.2 米是推斷 | 粗模：符合 |
+| ★ 新翼深色玻璃角與方格頂框 | 東北角兩面折開的玻璃（不是圓柱），高 11.5 至 46.9 米，樓板線相距約 5.5 米；頂上方格框板 46.9 至 55.1 米，向西降為 45.9 至 52.7 米，豎條約 1.1 米一支；板 #85837f、玻璃 #303134 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg)、[2021-04-01](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Waterfront_Promenade_evening_April_2021_SS2_06.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | 程式：牆、鋼條。依據說明：框板真實格子疏密不一，粗模先用均勻格 | 近似：格子均勻 |
+| ★ 新翼疏落小窗 | 闊 1.1、2.2 或 3.3 米，四至六層，每面逐個位置不同；北面 31 個、東北斜面 27 個；下面 9.2 米通高架空 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg)、[2021-04-01](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Waterfront_Promenade_evening_April_2021_SS2_06.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | 程式：逐面窗表。依據說明：逐窗量度，照片核對相差不多於 0.3 米 | 粗模：符合 |
+| ★ 賽馬會圓形劇場 | 混凝土圓鼓半徑約 31 米，簷高 7.7 至 10.7 米；三角弧頂由尖端 6.1 升至 13.2 米，米色壓型板；天窗梯形，格距 1.5 米 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/)；[2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WC_灣仔_Wan_Chai_香港演藝學院_HKAPA_開放日_Open_Day_Library_Sunday_March_2023_Px3_02.jpg) | 量度 | 程式：弧面分片。依據說明：沒有近距離照片 | 粗模：符合 |
+| ★ 大樓梯與通花閘 | 西北大樓梯闊 8.85 米，13 級、平台、6 級，由 0.7 升至 3.6 米；梯頂四扇米色通花閘，高約 2.4 米，V 形斜條 | [2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 照片 | 程式：梯級、斜條。依據說明：級數照片數得，尺寸量度；閘高由人和梯級推斷 | 粗模：符合 |
+| ★ 劇院東南角直列小窗 | 七個 0.8 × 1.35 米窗，窗台 4.8 至 18.95 米，旁有突出混凝土簷片 | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_03.jpg)；[官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | 程式：開洞、簷片 | 粗模：符合 |
+| 位置與朝向 | 主牆方位 91.8°，即模型轉 1.8°；其餘牆全部平行或成 45°；校園東西約 203 米、南北約 115 米 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/)；[OSM](https://www.openstreetmap.org/way/117088641) | 量度 | landmark.json heading 1.8 | 粗模：符合 |
+| 總高、層數、層高 | 街面 4.0 mPD 為 y = 0；教學樓女兒牆 28.7、劇院舞台塔 39.0、觀眾席 28.7、新翼 44.4／50／52.7／55.1 米；教學樓窗行距 3.85 米。層數：新翼獲批時為九層 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/)；[Wikipedia](https://en.wikipedia.org/wiki/Hong_Kong_Academy_for_Performing_Arts) | 量度 | 各塊體高度表。依據說明：教學樓和劇院層數未核實 | 粗模：符合 |
+| 每面的開間和闊度 | 南面長 62.9 米、西面 73.9 米；東南斜面 32 米；新翼北面 16.5 ＋ 3.3 ＋ 14.2 米 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | blocks.js 輪廓表 | 粗模：符合 |
+| 主要牆面：材料、顏色、舊痕 | 1985 年部分清水混凝土，日照 #cdc4b5、陰天 #cecabf、陰面 #726f6a 至 #a9a6a0；新翼批盪較淺較灰 | [2015-12-17](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_03.jpg)、[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_港灣道_Harbour_Road_HKAPA_November_2022_Px3.jpg) | 照片 | 粗模平色。依據說明：取色；木模板紋、接縫和水痕留待精修 | 粗模：符合 |
+| 玻璃與金屬 | 窗牆近黑；新翼窗 #303134；中庭玻璃深藍；金屬框近黑 | [2015-12-17](https://commons.wikimedia.org/wiki/File:The_Hong_Kong_Academy_for_Performing_Arts.jpg)、[2021-04-01](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Waterfront_Promenade_evening_April_2021_SS2_06.jpg) | 照片 | 共用玻璃反光 | 粗模：符合 |
+| 入口與地面層 | 西南缺口內的主入口：矮台 0.5 米，門闊 8.4、高 2.6 米，門上白色橫簷；右牆有銀灰校名牌 | [2022-12-19](https://commons.wikimedia.org/wiki/File:HK_香港島北_Island_North_Wan_Chai_告士打道_Gloucester_Road_HKAPA_December_2022_Px3_01.jpg)、[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_02.jpg)、[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_November_2022_Px3_01.jpg) | 照片 | 程式；牌子未做。依據說明：門扇分格未核實，校名牌留待精修 | 粗模：符合 |
+| 屋頂 | 劇院各頂高 12.2 至 38.2 米，灰白防水層，東面大平台深灰棕；教學樓和中庭米色壓型板；機組放在角柱凹位 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/) | 量度 | 平色，紋理留待精修。依據說明：官方模型貼圖 | 粗模：符合 |
+| 海報 | 兩處：缺口右牆 8.5 × 11.4 米、東南角柱 8.2 × 11.4 米 | [2022-12-19](https://commons.wikimedia.org/wiki/File:HK_香港島北_Island_North_Wan_Chai_告士打道_Gloucester_Road_HKAPA_December_2022_Px3_01.jpg)、[2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_03.jpg) | 照片 | 空白底色佔位，不抄原圖。依據說明：量度；內容隨節目更換 | 粗模：符合 |
+| 周邊：街道、樹、鄰樓 | 街道、行人路、街樹和天橋屬街區；這裏只有高 3.6 米的花園平台、4 道梯級、旋轉梯和高 2.9 米的矮牆 | [官方三維模型 11-SW-9D](https://3d.map.gov.hk/)；[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg) | 量度 | 不鋪地面 | 粗模：符合 |
+
+## 空間抽查
+
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 車道貫通，兩座樓沒有連成一塊 | 49,2.5,41 | -1,0,-1 | 70 | 200 |
+| 車道天花高 4.9 米 | 25,1,7 | 0,1,0 | 3.7 | 4.1 |
+| 窗牆玻璃凹入牆面約半米 | 5.5,19,50 | 0,0,-1 | 5.3 | 5.8 |
+| 新翼底層架空 | 86,1,-44 | 0,1,0 | 7.9 | 8.5 |
+
+## 現況
+
+- 粗模完成：位置、輪廓、高度、開洞和主要顏色。相機由官方模型牆角反算，誤差 2.5 至 7.5 像素。
+- 未做：清水混凝土紋和接縫、屋頂水痕、校名牌、方格頂框的真實疏密、外置梯和喉管、車道內門窗的真實分格、平台拼色鋪地。
+- 沒有做的檢查：真機、晚間、手機。

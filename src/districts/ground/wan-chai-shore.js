@@ -5,7 +5,7 @@
 const SHORE=(window.HK_GROUND_DATA?.["wan-chai"].coast[0]??[]).map(([x,z])=>[x/10,z/10]);   // from east to west, the land on its left
 // Posts and flooring take their sizes from the photographs; what is inferred is said above.
 const reach=(from,to,low=-335)=>{const out=[];for(const p of SHORE){if(p[0]<=from&&p[0]>=to&&p[1]>low)out.push(p);else if(out.length)break;}return out;};
-const BENCH=[212.7,-228.6,222.4,-229.3,250.3,-233.1,252.5,-233.7,254.6,-233.8,303.3,-239.8,305.4,-239.5,307.5,-240.3,364.2,-248.4,376.6,-250.2,383.6,-251,391.2,-252.1,406.5,-254,195.8,-226.7,199.8,-226.1,204.6,-225.8].reduce((o,v,i,l)=>i%2?[...o,[l[i-1],v]]:o,[]);
+const BENCH=[175.9,-229.5,180.3,-228.7,185.3,-228.1,189.6,-228.6,212.7,-228.6,222.4,-229.3,250.3,-233.1,252.5,-233.7,254.6,-233.8,303.3,-239.8,305.4,-239.5,307.5,-240.3,364.2,-248.4,376.6,-250.2,383.6,-251,391.2,-252.1,406.5,-254,195.8,-226.7,199.8,-226.1,204.6,-225.8].reduce((o,v,i,l)=>i%2?[...o,[l[i-1],v]]:o,[]);
 const COVERED=[[136.2,-292.8],[133.6,-317],[132.5,-330],[134.2,-337],[146.2,-375]];
 // Lamps on the middle strips: [where, which way the road runs, arms].
 const LAMPS=[[[-410,-160],[-205,-153.5]],[[-395,-139.5],[-205,-135]],[[121,-300],[122,-222]],[[160,-137],[240,-123.5]],[[262,-127],[345,-131]]];
@@ -14,9 +14,16 @@ const GARDEN=[[-156.8,-14.2,5.6],[-204.2,-37.8,5.6],[-216.2,-4.2,5.6],[-185.8,-4
 // The middle of Gloucester Road: a low concrete wall on both sides of a hedge, palms between (2022-12-13, 2024-04-04).
 const MEDIAN=[[-120,172],[-33,169.5],[24,163.5],[100,155.5],[200,145.5],[288,137],[360,127],[400,116]];
 const HEDGE=MEDIAN.slice(1).flatMap((q,i)=>{const p=MEDIAN[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.round(l/2.3);return Array.from({length:n},(_,k)=>[p[0]+(q[0]-p[0])*k/n,.3,p[1]+(q[1]-p[1])*k/n,2.7,1.15,0]);});
-// Dark cabins on the promenade of the inlet: [one end, other end, depth], outlines from the map, height from 2022-10-13.
-const CABINS=[[[212.3,-222.6],[217.4,-223.2],4.8],[[221.5,-223.3],[233.8,-224.8],3.7],[[237,-226.1],[242.6,-226.8],3.1],[[211.7,-215.3],[221.5,-216.6],3.4],[[245.3,-221.2],[251.2,-221.8],3],[[289.2,-230.3],[298.8,-231.7],4.2]];
-const LOW=(window.HK_STREET_SHRUBS?.["wan-chai"]??[]).map(([x,z,w,h])=>[x/10,0,z/10,w/10,h/10,0]),SIDES=Object.values(window.HK_WC_SIDES??{});
+// Dark cabins on the promenade of the inlet: [west end, east end of the middle line, depth, height, openings towards the sea], outlines from the map and the picture of 2022-05-04, heights from 2022-10-13.
+const CABINS=[[[212.3,-222.6],[217.4,-223.2],5.4,3.7,[[3.3,4.8]]],[[221.5,-223.3],[233.8,-224.8],3.7,4.6,[[.5,3.3],[4.4,7.2],[8.5,11.6]]],[[237,-226.1],[242.6,-226.8],3.4,4.6,[[.5,2.8],[3.3,5.2]]],[[211.7,-215.3],[221.5,-216.6],3.4,4.2,[[.6,4],[5.6,9]]],[[245.3,-221.2],[251.2,-221.8],3,3.6,[[1,4.6]]],[[289.2,-230.3],[298.8,-231.7],4.2,3.6,[[1,4.2],[5.2,8.6]]]];
+// A bed: middle, direction, half length, half width, height of the hedge (wan-chai-shrubs.js). The hedge fills it from edge to edge.
+const BEDS=(window.HK_STREET_SHRUBS?.["wan-chai"]??[]).map(([x,z,a,b,l,w,h])=>({x:x/10,z:z/10,a:a/1000,b:b/1000,l:l/10,w:w/10,h:h/10}));
+// The long planter between Gloucester Road and its service road: stone edge, low hedge, clipped round bushes along the north side, trees behind them (2024-04-04).
+const LONG=[[189,127.3],[197,127.2],[250,121.2],[332,112.3]];
+const ROUND=Array.from({length:30},(_,i)=>207+i*4.1).filter(x=>x<330).map(x=>[x,.35,124-.0985*(x-207),1.75,1.75,0]);
+const HIGHHEDGE=Array.from({length:22},(_,i)=>[180+i*1.7,0,-214.6+.06*i*1.7,2.2,1.75,0]);   // behind the lawn of the promenade (2022-10-13)
+const LOW=[...BEDS.flatMap(({x,z,a,b,l,w,h})=>{const n=Math.max(1,Math.round(l*2/1.9)),m=Math.max(1,Math.round(w*2/1.9)),o=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++){const u=-l+(i+.5)*2*l/n,t=-w+(j+.5)*2*w/m;o.push([x+a*u-b*t,.12,z+b*u+a*t,Math.min(2.7,Math.max(2*l/n,2*w/m)*1.3),h,0]);}return o;}),
+  ...LONG.slice(1).flatMap((q,i)=>{const p=LONG[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.round(l/2);return Array.from({length:n},(_,k)=>[.9,-1.1].filter(d=>i||d<0).map(d=>[p[0]+(q[0]-p[0])*(k+.5)/n,.2,p[1]+(q[1]-p[1])*(k+.5)/n+d*(i?1:.5),2.6,.75,0])).flat();}),...ROUND,...HIGHHEDGE],SIDES=Object.values(window.HK_WC_SIDES??{});
 return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GARDEN.map(([x,z,r])=>[x,3.6,z,r,0,3]),...HEDGE,...LOW,...SIDES.flatMap(s=>s.shrubs??[])],make(kit){
   const {front,street,pipe}=kit;for(const side of SIDES)side.make(kit);
   const at=(p,q,o)=>front(p[0],-p[1],q[0],-q[1],o),far=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),along=(line,f)=>line.slice(1).forEach((q,i)=>{if(far(line[i],q)>.3)f(at(line[i],q),far(line[i],q),line[i],q);});
@@ -25,16 +32,47 @@ return {origin:[0,0],along:[1,0],cuts:SIDES.flatMap(s=>s.cuts??[]),shrubs:[...GA
   const coping=line=>along(line,(F,L)=>F.box(0,L,0,.12,-.5,.1,{colour:"8d8a80",kind:"stone",skip:"u",dirt:.8}));
   const steel=line=>along(line,(F,L)=>{const n=Math.max(1,Math.round(L/2)),o={colour:STEEL,kind:"metal",dirt:.3,small:true};
     for(let k=0;k<n;k++)F.box(k*L/n-.03,k*L/n+.03,.1,1.12,-.75,-.69,{...o,skip:"u"});for(const y of [.35,.6,.85,1.1])F.box(0,L,y-.02,y+.02+(y>1?.03:0),-.75,-.69,{...o,skip:"lr"});});
-  const timber=line=>along(line,(F,L)=>{const n=Math.max(1,Math.round(L/2.4));
-    F.box(0,L,0,.05,-1.9,-.3,{colour:"6b5646",kind:"slats",skip:"u",dirt:.5});
-    for(let k=0;k<n;k++)F.box(k*L/n-.06,k*L/n+.06,.05,1.05,-.42,-.34,{colour:BRONZE,kind:"metal",skip:"u",small:true});
-    F.plane(0,L,.14,.98,-.38,{kind:"glass",colour:"7f9a94",dirt:-.6});F.box(0,L,1.04,1.13,-.52,-.24,{colour:TIMBER,kind:"paint",skip:"lr",dirt:.35});});
+  // A wall of sheets of clear glass between flat posts 3.6 m apart, with a seam halfway, and a broad rail of pale timber; before it boards laid across, a gap of some millimetres between them (2022-10-13).
+  const WOOD=["5d4a40","66524a","57463c","6c574b","614d42"];
+  const timber=line=>{let walked=0;along(line,(F,L,p,q)=>{const n=Math.max(1,Math.round(L/3.6)),x=(p[0]+q[0])/2,deep=x>209&&x<246?4.3:1.5;
+    F.box(-.3,L+.3,0,.045,-deep,.02,{colour:"2b221d",kind:"paint",skip:"u",dirt:.3});F.box(0,L,.045,.06,-deep,-deep+.14,{colour:"5a463b",kind:"paint",skip:"uf",small:true});
+    for(let u=.004;u<L-.02;u+=.145)F.box(u,Math.min(L,u+.139),.045,.055,-deep+.145,.02,{colour:WOOD[Math.floor(Math.abs(Math.sin((walked+u)*91.7))*5)],kind:"paint",skip:"bufrl",small:true,dirt:.35});
+    for(let k=0;k<=n;k++){const u=Math.min(L-.05,Math.max(.05,k*L/n));for(const d of [-.06,.03])F.box(u+d-.012,u+d+.018,.05,1.05,-.08,.06,{colour:"3d3b35",kind:"metal",skip:"u",small:true});}
+    const pane=(a,b)=>{const c=[F.P(a,.12,0),F.P(b,.12,0),F.P(b,1.02,0),F.P(a,1.02,0)],o=F.P(0,0,0),t=F.P(0,0,1);for(const k of [1,-1])street.tilt((k>0?v=>v:v=>[...v].reverse())(c.map(v=>[v[0],-v[2],v[1]])),{kind:"glass",colour:"9fb9b3",dirt:-.8},[(t[0]-o[0])*k,(t[1]-o[1])*k,(t[2]-o[2])*k]);};
+    for(let k=0;k<n;k++){const a=k*L/n+.06,b=(k+1)*L/n-.06,m=(a+b)/2;if(b-a<.2)continue;pane(a,m-.008);pane(m+.008,b);}
+    F.box(0,L,1.05,1.13,-.15,.15,{colour:"b98d6c",kind:"paint",skip:"lr",dirt:.25});walked+=L;});};
   const west=reach(-116,-724),inlet=reach(317,143.9,-264),east=reach(490,356);
-  for(const line of [west,inlet,east])coping(line);steel(west);steel(east);timber(inlet);
-  // Benches of one balk of timber on two dark legs (2022-10-13).
-  for(const [x,z] of BENCH){const F=at([x-.95,z+.12],[x+.95,z-.12]);F.box(0,1.9,.34,.5,-.17,.17,{colour:"c08f5b",kind:"paint",skip:"u",dirt:.3});for(const u of [.25,1.65])F.box(u-.05,u+.05,0,.36,-.1,.1,{colour:"34332f",kind:"metal",small:true,skip:"u"});}
-  for(const [x,z] of [[207.8,-219.8],[228,-220.5]]){const F=at([x-.15,z+.15],[x+.15,z+.15]);F.box(0,.3,0,6.2,-.3,0,{colour:"26282a",kind:"metal",skip:"u"});F.box(.04,.26,5,6,-.02,.01,{colour:"d8d6cc",kind:"paint",small:true});}   // square dark lamp columns
-  for(const [p,q,w] of CABINS){const F=at(p,q),L=far(p,q);F.box(0,L,0,2.9,-w/2,w/2,{colour:"303336",kind:"metal",dirt:.4});}
+  for(const line of [west,east])coping(line);steel(west);steel(east);timber(inlet);
+  // Benches: one balk of pale timber hollowed like a dish, both long edges turned up, on two flat dark legs; they stand on the line between the boards and the stone (2022-10-13).
+  for(const [x,z] of BENCH){const t=[.985,x<184?.17:-.13],F=at([x-t[0],z-t[1]],[x+t[0],z+t[1]]),L=F.L??far([x-t[0],z-t[1]],[x+t[0],z+t[1]]),N=6,top=w=>.47+.1*(w/.25)**2,low=w=>.42+.1*(w/.25)**2,o={colour:"c39a6b",kind:"paint",dirt:.2,small:true};
+    const put=(a,v)=>street.tilt(a.map(p=>{const q=F.P(...p);return [q[0],-q[2],q[1]];}),o,v);
+    for(let i=0;i<N;i++){const a=-.25+.5*i/N,b=-.25+.5*(i+1)/N;put([[0,top(a),a],[L,top(a),a],[L,top(b),b],[0,top(b),b]],[0,1,0]);put([[0,low(a),a],[L,low(a),a],[L,low(b),b],[0,low(b),b]],[0,-1,0]);
+      for(const [u,k] of [[0,-1],[L,1]]){const c=F.P(u,0,0),d=F.P(u+k,0,0);put([[u,low(a),a],[u,low(b),b],[u,top(b),b],[u,top(a),a]],[d[0]-c[0],0,d[2]-c[2]]);}}
+    for(const w of [-.25,.25]){const c=F.P(0,0,0),d=F.P(0,0,w*4);put([[0,low(w),w],[L,low(w),w],[L,top(w),w],[0,top(w),w]],[d[0]-c[0],0,d[2]-c[2]]);}
+    for(const u of [.42,L-.42])F.box(u-.035,u+.035,0,.42,-.11,.11,{colour:"26282c",kind:"metal",small:true,skip:"u"});}
+  // Long grey slabs laid across the walk, one row broken against the next, no two alike (2022-10-13). Near the inlet's west end slab by slab.
+  {const F=at([172,-223.2],[210,-224.6]),L=far([172,-223.2],[210,-224.6]),GREY=["717a82","7c868e","687079","858e95","74797e","7b8288"];const E=[[0,6.6],[11,4.7],[18,4.6],[38,5.2]],edge=u=>{const k=Math.max(1,E.findIndex(e=>e[0]>=u)),[a,b]=[E[k-1],E[k]];return a[1]+(b[1]-a[1])*Math.min(1,(u-a[0])/(b[0]-a[0]));};
+    for(let u=0,r=0;u<L-.3;u+=.3,r++){const end=edge(u);let w=-.9-.6*((r*.37)%1);while(w<end){const l=.75+.45*Math.abs(Math.sin(r*12.9+w*78.2)),w0=Math.max(-.9,w),w1=Math.min(end,w+l);if(w1-w0>.05)F.box(u+.004,u+.296,.008,.014,-w1+.004,-w0-.004,{colour:GREY[Math.floor(Math.abs(Math.sin(r*3.1+w*17.7))*6)],kind:"paint",skip:"bufrl",dirt:.4,small:true});w+=l;}}}
+  // Square dark lamp columns: a plain foot, above it four rods that stand free with the light between them, a cap (2022-10-13).
+  for(const [x,z] of [[187.9,-221.6],[202.4,-223.2],[213,-226.6]]){const F=at([x-.16,z+.16],[x+.16,z+.16]),o={colour:"17181b",kind:"metal",dirt:.1};F.box(-.06,.38,0,.05,-.38,.06,{...o,skip:"u"});F.box(0,.32,.05,1.8,-.32,0,{...o,skip:"u"});F.box(0,.32,4.75,4.95,-.32,0,o);F.box(.13,.19,1.8,4.75,-.19,-.13,{colour:"bdb9ab",kind:"paint",skip:"ut",small:true});for(const u of [0,.23])for(const w of [-.32,-.09])F.box(u,u+.09,1.8,4.75,w,w+.09,{...o,skip:"ut"});}
+  // The lit sign: a dark case lined with timber, open towards the walk (2022-10-13). Only the characters that can be read are written.
+  {const F=at([195.3,-222.9],[193.3,-221.4]),L=far([193.3,-221.4],[195.3,-222.9]),o={colour:"50545d",kind:"paint",dirt:.2};for(const u of [.3,L-.7])F.box(u,u+.4,0,.4,-.75,-.25,{colour:"1e2023",kind:"metal",skip:"u"});F.box(0,L,.4,.5,-1,0,{...o,skip:""});F.box(0,L,2.3,2.42,-1,0,{...o,skip:""});F.box(0,.1,.5,2.3,-1,0,{...o,skip:"ut"});F.box(L-.1,L,.5,2.3,-1,0,{...o,skip:"ut"});F.box(.1,L-.1,.5,2.3,-1,-.6,{colour:"8a5f34",kind:"paint",skip:"blrut"});
+    F.sign(.75,L-.3,.62,2.18,{w:-.58,deep:.05,ground:"#15191a",lines:[["石",.5,.3,.3,"#fff3c4",{weight:700}],["水",.5,.64,.3,"#fff3c4",{weight:700}]]});}
+  // The cabins: dark grey boards outside, a flat roof that reaches out, deep openings lined with brown timber, benches in them (2022-10-13). The sides not seen in a picture are inferred.
+  for(const [p,q,d,h,holes] of CABINS){const L=far(p,q),n=[(q[1]-p[1])/L,-(q[0]-p[0])/L],P=([x,z])=>[x+n[0]*d/2,z+n[1]*d/2],F=at(P(q),P(p)),o={colour:"5b5f69",kind:"paint",dirt:.15},w={colour:"8a6a50",kind:"paint",dirt:.2},deep=Math.min(1.7,d-.7);
+    F.box(-.1,L+.1,0,.22,-d-.1,.35,{colour:"4a4b4e",kind:"paint",skip:"u",dirt:.4});F.box(0,L,.22,h-.28,-d,-deep,{...o,skip:"ut"});F.box(-.25,L+.25,h-.28,h,-d-.2,.5,{colour:"4a4d55",kind:"paint",skip:"",dirt:.3});
+    const cuts=holes.map(([a,b])=>[L-b,L-a]).sort((a,b)=>a[0]-b[0]),top=h-.75;let u=0;F.box(0,L,top,h-.28,-deep,0,{...o,skip:"btu"});
+    for(const [a,b] of [...cuts,[L,L]]){if(a-u>.05)F.box(u,a,.22,top,-deep,0,{...o,skip:"but"});u=b;}
+    for(const [a,b] of cuts){F.plane(a,b,.22,top,-deep+.03,w);F.box(a,a+.07,.22,top,-deep+.03,.03,{...w,skip:"but"});F.box(b-.07,b,.22,top,-deep+.03,.03,{...w,skip:"but"});F.box(a,b,top-.06,top,-deep+.03,.03,{...w,skip:"bt"});
+      if(b-a>2){F.box(a+.3,b-.3,.6,.68,-deep+.1,-deep+.6,{colour:"a87c50",kind:"paint",skip:"b",small:true});for(const v of [a+.5,b-.6])F.box(v,v+.1,.22,.6,-deep+.15,-deep+.55,{colour:"26282c",kind:"metal",skip:"ut",small:true});}}}
+  // The edges of the beds.
+  for(const {x,z,a,b,l,w} of BEDS)for(const [u,t,v,c] of [[-1,-1,1,-1],[1,-1,1,1],[1,1,-1,1],[-1,1,-1,-1]]){const g=(i,j)=>[x+a*(l+.15)*i-b*(w+.15)*j,z+b*(l+.15)*i+a*(w+.15)*j],F=at(g(v,c),g(u,t));F.box(0,far(g(v,c),g(u,t)),0,.38,-.1,.1,{colour:"9b988d",kind:"stone",skip:"u",dirt:.7});}
+  {const g=[[186.6,126.2],[189.5,124.4],[198,122.4],[250,118.3],[332,109.6],[333.4,111.6],[332,114.9],[250,123.8],[197,130.1],[190,129.4]];g.forEach((p,i)=>{const q=g[(i+1)%g.length],F=at(q,p),L=far(p,q);F.box(0,L,0,.5,-.22,.22,{colour:"8f8678",kind:"stone",skip:"u",dirt:.9});});}
+  // By the north point: two white folded screens with three flagpoles between them, and a long low house of red brick before the trees (2026-12-08 from the ferry, 2022-05-04 from above). The plain flags stand for those in the picture, whose emblems it does not show.
+  for(const [x,z] of [[-34,-443.7],[-16,-446.2]]){const t=[.99,-.137],b=[[-2.3,1.1],[2.3,1.1],[1.3,-1.4],[-1.3,-1.4]].map(([u,w])=>[x+t[0]*u-t[1]*w*-1,z+t[1]*u-t[0]*w]),c=b.map(([a,d],i)=>[a+(i===1||i===2?-.7:-.1),d]),o={colour:"dcdcd6",kind:"panel",dirt:.35};
+    b.forEach((p,i)=>{const k=(i+1)%4,q=b[k],m=[(p[0]+q[0])/2-x,(p[1]+q[1])/2-z];street.tilt([[p[0],-p[1],0],[q[0],-q[1],0],[c[k][0],-c[k][1],5.8],[c[i][0],-c[i][1],5.8]],o,[m[0],0,m[1]]);});street.tilt(c.map(p=>[p[0],-p[1],5.8]),o,[0,1,0]);}
+  for(const [x,z,h,c] of [[-29.5,-444.3,10,"d9d9d5"],[-27.2,-444.6,11.6,"b3262b"],[-24.8,-445,10,"b3262b"]]){pipe([[x,0,z],[x,h,z]],.055,{colour:"d5d6d3",kind:"metal",sides:7,dirt:.1});const F=at([x+1.9,z+.5],[x+.06,z]);for(const k of [0])F.plane(0,1.9,h-1.5,h-.2,k,{colour:c,kind:"cloth"});const G=at([x+.06,z],[x+1.9,z+.5]);G.plane(0,1.9,h-1.5,h-.2,.01,{colour:c,kind:"cloth"});}
+  {const F=at([-79.4,-420.2],[-94.3,-405.3]),L=far([-79.4,-420.2],[-94.3,-405.3]);F.box(0,L,0,3.1,-3,0,{colour:"9c6a58",kind:"tile",skip:"u",dirt:.5});F.box(-.15,L+.15,3.1,3.45,-3.15,.15,{colour:"8a5a4b",kind:"tile",skip:"",dirt:.5});for(const u of [L*.34,L*.72])F.box(u,u+1.1,.05,2.2,0,.03,{colour:"7b5a50",kind:"paint",skip:"u"});}
   for(const k of [-1.45,1.45])along(MEDIAN,(F,L)=>F.box(0,L,0,.75,k-.12,k+.12,{colour:"a7a49b",kind:"stone",skip:"u",dirt:.9}));
   // The covered way to the ferries: a low vault, white outside, on two rows of pale posts (2022-10-13).
   along(COVERED,(F,L)=>{const R=4.05,arc=Array.from({length:9},(_,i)=>{const a=Math.PI*(i/8);return [3.15+1.5*Math.sin(a),-R*Math.cos(a)];});

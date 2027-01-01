@@ -3,8 +3,8 @@
 (window.HK_WC_SIDES??={}).podiums=(()=>{
 // 新鴻基中心外挑花槽、瑞安中心花槽、灣景中心露台的灌木：[x, y, z, 闊, 高, 0]
 const row=(a,b,y,every,w,h,kind=0)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/every));return Array.from({length:n},(_,i)=>{const t=(i+.5)/n;return [+(a[0]+(b[0]-a[0])*t).toFixed(1),y,+(a[1]+(b[1]-a[1])*t).toFixed(1),w,h,kind];});};
-return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-560,-214],[-472,-207],0,4.6,2.8,1.2),...row([-122,149.6],[-1,142.3],5.15,2.1,2.5,1),...row([26,180.4],[50,178],0,2.1,2.3,.8),...row([50,178],[146,167.4],0,2.1,2.3,.8),...row([371,4.6],[436,-1.6],6.45,1.5,1.5,.75),...row([367.2,8],[373,62],6.45,1.5,1.5,.75),...row([-172.6,50.9],[-144,48.7],1.25,1.1,1.3,.9),...row([208,126.4],[262,121.6],0,3.3,1.25,1.5),...row([190,128.6],[330,113.6],0,3.1,3.4,.75)],make(kit){
-  const K=window.HK_WC_KIT(kit),{pipe,street}=kit,{far,mid,wall,along,facing,face,block}=K,{rand}=kit,METAL={kind:"metal",dirt:.3};
+return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-560,-214],[-472,-207],0,4.6,2.8,1.2),...row([-122,149.6],[-1,142.3],5.15,2.1,2.5,1),...row([26,180.4],[50,178],0,2.1,2.3,.8),...row([50,178],[146,167.4],0,2.1,2.3,.8),...row([388.4,5.9],[371.4,7.3],6.8,1.15,1.1,.75),...row([370.5,8.6],[376.9,90],6.8,1.15,1.1,.75),...row([396.7,13.6],[390.3,6.9],6.8,1.15,1.1,.75),...row([-172.6,50.9],[-144,48.7],1.25,1.1,1.3,.9),...row([208,126.4],[262,121.6],0,3.3,1.25,1.5),...row([190,128.6],[330,113.6],0,3.1,3.4,.75)],make(kit){
+  const K=window.HK_WC_KIT(kit),{pipe,street}=kit,{far,mid,wall,along,facing,face,block}=K,METAL={kind:"metal",dirt:.3};
   // A floor of glass between piers: `every` from pier to pier, a door in the middle, a slab over it. Everything stands out from the block's own wall.
   const lobby=(p,{top=4,pier="8d8a84",wide=.7,every=4.5,glass="33403f",frame="6f7375",fascia=null,canopy=0,tone=pier,from=.6,to=.6,door=1,base=.25,deep=.28}={})=>{const F=face(p),a=from,b=F.L-to,n=Math.max(1,Math.round((b-a)/every)),s=(b-a)/n,m=n>>1;
     for(let i=0;i<=n;i++){const u=a+s*i;F.box(Math.max(0,u-wide/2),Math.min(F.L,u+wide/2),0,top,0,deep,{colour:pier,kind:"stone"});}
@@ -14,26 +14,50 @@ return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-5
   // A covered way: square or round columns before a dark recess that the block paints.
   const arcade=(p,{top=5,every=7,wide=.9,colour="b5ab98",out=.05,round=false,from=.5,to=.5}={})=>{const F=face(p),n=Math.max(1,Math.round((F.L-from-to-wide)/every));for(let i=0;i<=n;i++){const u=from+wide/2+(F.L-from-to-wide)*i/n;if(round)F.pipe([[u,0,out],[u,top,out]],wide/2,{colour,kind:"stone",sides:14});else F.box(u-wide/2,u+wide/2,0,top,out-wide*.6,out+wide*.4,{colour,kind:"stone",skip:"btu"});}return F;};
 
-  // A lit room behind large panes, drawn before a wall: back wall, floor, ceiling lamps, tables or planters, mullions, and the glass out at `out`.
-  const room=(F,u0,u1,v0,v1,{back=.04,out=1,pane=1.6,frame="6f7375",tone="8d7f6b",floor="7d7468",glass="7f918c",stuff="5b4a3a",tall=1.1,rail=0}={})=>{const n=Math.max(1,Math.round((u1-u0)/pane)),s=(u1-u0)/n;
-    for(let i=0;i<n;i+=2){const a=u0+s*i,b=Math.min(u1,a+s*2),k=.72+.5*rand();F.plane(a,b,v0,v1,back,{kind:"room",colour:tone,light:k});if(rand()<.55)F.box(a+.25,b-.5,v0,v0+tall*(.6+.5*rand()),back,back+.25+.2*rand(),{colour:rand()<.3?"3f5a3a":stuff,kind:"paint",small:true,light:.9});if(rand()<.35)F.box(a+.5,b-.5,v0+1.5,v0+2.5,back,back+.05,{colour:["a8b3ad","b79a6a","5f7f86"][Math.floor(rand()*3)],kind:"paint",small:true});F.box(a+s*.7,a+s*1.3,v1-.1,v1-.04,back+.2,out-.2,{kind:"lamp",colour:"ffe6bf",skip:""});}
-    F.box(u0,u1,v0-.03,v0,back,out-.03,{colour:floor,kind:"stone",skip:"bu",light:.9});F.plane(u0,u1,v0,v1,out-.06,{kind:"glass",colour:glass,dirt:-.5});for(let i=0;i<=n;i++){const u=Math.min(u1-.06,u0+s*i);F.box(u,u+.06,v0,v1,out-.09,out,{colour:frame,...METAL});}for(const v of [v0,v1-.08,...(rail?[v0+rail]:[])])F.box(u0,u1,v,v+.07,out-.085,out+.005,{colour:frame,...METAL});};
+  // Large panes of dark glass in their frames, out at `out`. What is inside is not seen in the photographs and is not drawn.
+  const glazed=(F,u0,u1,v0,v1,{out=1,pane=1.6,frame="6f7375",glass="2f3735",rail=0,wide=.06,rows=[]}={})=>{const n=Math.max(1,Math.round((u1-u0)/pane)),s=(u1-u0)/n,o={colour:frame,...METAL,small:true};
+    for(let i=0;i<=n;i++){const u=Math.min(u1-wide,u0+s*i);if(i<n)F.plane(u0+s*i,u0+s*(i+1),v0,v1,out-.06,{kind:"glass",colour:glass,dirt:.1});F.box(u,u+wide,v0,v1,out-.055,out,o);}for(const v of [v0,v1-.08,...(rail?[v0+rail]:[]),...rows])F.box(u0,u1,v,v+.07,out-.055,out+.005,o);};
 
   // ==== 港灣道。 ====
-  // 新鴻基中心（2021-04、2023-07）：兩層外挑的混凝土樓板，方石柱，樓上玻璃欄，西北角斜面古銅玻璃罩。推斷：玻璃罩的平面。
-  for(const p of [[379,5.3],[393.5,8.5],[402,12.1],[409.5,7],[420,1.9],[372,55]]){const bridge=p[0]===420,F=arcade(p,{top:bridge?5.1:11.95,every:10.4,wide:1.6,colour:"b5a795",out:1.1,from:1.2,to:1.2});F.box(.5,F.L-.5,5.18,6.52,1.47,1.66,{colour:"b9ab99",kind:"stone",skip:"b"});
-    for(const [a,b] of [[.05,1.5],[F.L-1.5,F.L-.05]])F.box(a,b,.05,bridge?5.1:11.95,.02,.5,{colour:"b5a795",kind:"stone",skip:"bu"});
-    // Large panes and lit rooms on both floors, as the picture of 2023-07-21 shows from the bridge; towards the corner the ground floor is an open way, its inner wall glazed (the goods in the rooms are inferred).
-    const n=Math.max(1,Math.round((F.L-2.4-1.6)/10.4)),s=(F.L-4)/n;for(let i=0;i<n;i++){const u0=1.2+1.6+s*i,u1=1.2+s*(i+1);room(F,u0,bridge?Math.min(u1,F.L-6.8):u1,6.56,9.95,{out:1,pane:2.1,frame:"77736a",tone:"71685a",glass:"6f8580",stuff:"2f6b5e",tall:2});if(i<n-1||p[0]>380)room(F,u0,u1,.3,5.1,{out:1,pane:2.1,frame:"a09d94",tone:"8b806e",glass:"7d918b"});else room(F,u0,u1,.05,5.1,{out:.34,pane:1.5,frame:"8d8a84",tone:"a08f76",glass:"82938d"});}}
+  // 新鴻基中心（2022-05-06、2023-07-21 放大看）：頂層一圈外挑的石板實牆，下面是內斜的銅灰色底；二樓後退，深色玻璃，樓邊一圈花槽；地面落地深色玻璃配幼白直框，西北角是看得穿的柱廊，方石柱。
+  // 推斷：南、東兩面照北面做；玻璃後面看不清，不畫；門的位置看不到，只留分格。
+  {const R=[[375.6,94.3],[446.6,73.4],[425.7,1.4],[412.8,2.5],[406.3,11.7],[397.5,12.4],[389.6,4.4],[368.5,6.1]],n=R.length,inset=d=>R.map((c,i)=>{const a=R[(i+n-1)%n],g=R[(i+1)%n],l=far(a,c),m=far(c,g),p=[(c[1]-a[1])/l,(a[0]-c[0])/l],q=[(g[1]-c[1])/m,(c[0]-g[0])/m],k=1+p[0]*q[0]+p[1]*q[1];return [c[0]+(p[0]+q[0])*d/k,c[1]+(p[1]+q[1])*d/k];});
+    const S="b3a79c",stone={colour:S,kind:"stone"},low=inset(1.5),band=inset(.5),deep=inset(2.7),lip=inset(1.5),pier=inset(2),under=(ring,y,c)=>{for(const t of window.THREE.ShapeUtils.triangulateShape(ring.map(([x,z])=>new window.THREE.Vector2(x,z)),[]))street.tilt([...t,t[2]].map(i=>[ring[i][0],-ring[i][1],y]),{colour:c,kind:"stone",dirt:.4},[0,-1,0]);};
+    // The open corner has a ceiling; the outline of its back wall is that of the block (facts of wan-chai-blocks.js).
+    under([band[5],band[6],band[7],[371.3,22.9],[375.4,22.6],[374.6,12.5],[389.4,11.3]],4.6,"7d756b");
+    R.forEach((_,i)=>{const j=(i+1)%n,F=wall(R[i],R[j]),G=wall(low[i],low[j]),D=wall(deep[i],deep[j]),B=wall(band[i],band[j]),north=i===6,west=i===7,mouth=i===2,out=[R[i][1]-R[j][1],R[j][0]-R[i][0]];
+      // The sloping underside of the parapet, then level to the glass; over the mouth of the footbridge it stays up.
+      {const c=far(R[2],[417,2.16])/F.L,w=2.5/F.L,down=(a,b,pts)=>street.tilt([[a,0],[b,0],[b,1],[a,1]].map(([s,k])=>{const [ring,y]=pts[k],p=mid(ring[i],ring[j],s);return [p[0],-p[1],y];}),{colour:"8f7f70",kind:"stone",dirt:.3},[out[0]*.01,-1,out[1]*.01]);
+        for(const [a,b] of mouth?[[0,c-w],[c+w,1]]:[[0,1]]){down(a,b,[[R,10.7],[lip,9.3]]);down(a,b,[[lip,9.3],[deep,9.3]]);}if(mouth)down(c-w,c+w,[[R,10.69],[deep,10.69]]);}
+      for(let u=1.5;u<F.L-.4;u+=1.5)F.box(u-.012,u+.012,10.75,13.85,.002,.012,{colour:"8d8378",kind:"paint",small:true});
+      // Upper floor: dark glass behind, low dark panels at its foot, slender posts.
+      glazed(D,.1,D.L-.1,6.75,9.35,{out:.1,pane:2.1,frame:"5b5f5e",glass:"2c3331",rail:.75});
+      if(!mouth)F.box(.6,F.L-.6,6.7,6.82,-1.9,-.62,{colour:"4a4136",kind:"stone",skip:"b"});
+      // Street level: glass between piers.
+      const a=north?G.L:west?15.4:.1,b=G.L-.1;if(b-a>1){glazed(G,a,b,.32,4.5,{out:.14,pane:2.3,frame:"dcdad2",glass:"343b37",wide:.05});G.box(a,b,0,.32,0,.2,stone);}
+      const k=Math.max(1,Math.round((F.L-5.6)/10.4)),P=wall(pier[i],pier[j]);for(let m=0;m<(north?1:k);m++){const u=m*P.L/k;if(!m&&(i===4||i===5))continue;const q=P.P(u,0,0),H=facing([q[0],q[2]],out);for(const [v0,v1] of [[0,4.62],[6.68,9.5]])H.box(.5-.8,.5+.8,v0,v1,-.8,.8,{...stone,skip:"tu"});}});
+    // The inner walls of the open corner: glass towards the hall, and the red-brown canopy over an entrance on the west (its name cannot be read).
+    for(const [p,q] of [[[389.4,11.3],[374.6,12.5]],[[374.6,12.5],[375.4,22.6]]]){const F=wall(p,q);glazed(F,.1,F.L-.1,.05,4.5,{out:.08,pane:2.3,frame:"8d8a84",glass:"2c3230",rail:2.5});}
+    {const F=wall([374.6,12.5],[375.4,22.6]);F.box(3.2,9.4,2.75,3.55,.1,2.6,{colour:"7a2f24",kind:"paint",skip:"b"});for(const u of [4.6,6.2,7.8])F.box(u,u+.06,.05,2.6,.08,.16,{colour:"c9c6bd",...METAL});}
+    // Two leaves of a door where the footbridge meets the upper glass (推斷：門的樣子).
+    {const F=wall(R[2],R[3]),c=far(R[2],[417,2.16]);for(const u of [-.95,.03])F.box(c+u,c+u+.92,7.02,9.2,-2.58,-2.5,{colour:"20272a",kind:"glass",skip:"b"});for(const u of [-1.02,-.03,.95])F.box(c+u,c+u+.07,7,9.25,-2.58,-2.46,{colour:"a9adae",...METAL});}
+    // Name of the building on the northern parapet (2022-05-06).
+    {const F=wall(R[6],R[7]);F.sign(3,F.L-2.2,11.1,13.5,{w:.06,deep:.03,ground:null,lines:[["SUN HUNG KAI CENTRE",.5,.3,.36,"#4b443e",{weight:600}],["新鴻基中心",.5,.76,.4,"#4b443e",{weight:600}]]});}
+    // The fountain in the notch (2023-07-21): a low marble kerb, dark water, three steps with brown edges.
+    {const [a,b,c,d]=[[391.2,4.9],[397.7,11.4],[406,10.7],[411.6,2.9]];K.area([a,b,c,d],"2f3c3d",{y:.2,kind:"glass",dirt:.1});const F=wall(d,a);F.box(0,F.L,0,.55,-.45,.05,{colour:"cfc9bc",kind:"stone",skip:"b"});F.box(0,F.L,0,.55,-.46,-.45,{colour:"b5ada0",kind:"stone",skip:"ftblr"});
+      for(let i=0;i<3;i++){const e=3.4-i*.9,y=.45+.42*i,q=wall([401.8+e,8.2+.1*i+1.2],[401.8-e,8.9+.1*i+1.2]);q.box(0,q.L,.1,y,-1.1+i*.2,1.9-i*.5,{colour:i%2?"8a7a58":"9b9482",kind:"stone",skip:"b"});}}}
   {const q=[[379,10.6,16.6],[396,9,16.6],[397.6,26,16.6],[380.6,27.6,16.6]],t=[[385.4,14,34],[396.4,13,34],[397.4,26,34],[386.4,27,34]];q.forEach((a,i)=>{const j=(i+1)%4,P=[a,q[j],t[j],t[i]].map(([x,z,y])=>[x,-z,y]),n=[(a[0]+q[j][0])/2-388.4,.2,-((a[1]+q[j][1])/2-18.4)];street.tilt(P,{kind:"glass",colour:"6d5638",dirt:.1},n);
       for(let k=0;k<=7;k++){const s=k/7,c=[mid(a,q[j],s),mid(t[i],t[j],s)];pipe([[c[0][0],16.6,c[0][1]],[c[1][0],34,c[1][1]]],.07,{colour:"3b3129",sides:4});}for(let k=0;k<=8;k++){const s=k/8,l=mid(a,t[i],s),r=mid(q[j],t[j],s),y=16.6+17.4*s;pipe([[l[0],y,l[1]],[r[0],y,r[1]]],.07,{colour:"3b3129",sides:4});}});block([388.6,18.6],18.4,18.4,-5,13.4,16.6,{colour:"b3ada2",kind:"stone"});}
-  // 灣景中心（2022-05、2022-11）：灰石方柱撐着露台，綠玻璃樑面，露台邊一排高矮不一的灰色直板夾玻璃，裏面是紅褐石柱。
-  {const F=arcade([328,10],{top:4.9,every:6.6,wide:.95,colour:"a9a59c",out:.5});{const n=Math.round((F.L-1.95)/6.6),s=(F.L-1.95)/n;for(let i=0;i<n;i++)room(F,1.45+s*i,.5+s*(i+1),.05,4.85,{out:.42,pane:1.5,frame:"4a4d4e",tone:i%3===1?"31567c":"7f7566",glass:"5f706d",rail:2.9});}F.box(0,F.L,4.9,5.5,-.2,.7,{colour:"7d8284",kind:"metal",skip:"b"});F.box(0,F.L,5.5,6.55,.3,.6,{colour:"6f9a88",kind:"panel",skip:"b"});
+  // 灣景中心（2022-05-06 放大看）：成對的米灰石方柱，中間嵌兩支灰鋼；柱後三米多是有蓋通道，深藍色的店面牆和石柱；上面灰色鋼樑、綠玻璃樓邊，露台邊一排高矮不一的灰色直板夾透明玻璃，裏面是紅褐石柱和深色玻璃。
+  {const F=wall([354,7.9],[304.8,11.7]),G=face([330,13.7]),pairs=Math.round(F.L/8.2),s=(F.L-2.6)/pairs;street.tilt([[354,7.9],[304.8,11.7],[305.1,15.6],[354.3,11.8]].map(([x,z])=>[x,-z,4.9]),{colour:"6a6864",kind:"panel",dirt:.4},[0,-1,0]);
+    for(let i=0;i<=pairs;i++){const u=.1+s*i;for(const k of [0,1.5])F.box(u+k,u+k+.9,0,5.6,-.8,.72,{colour:"b5ab9c",kind:"stone",skip:"btu"});for(const k of [1,1.3])F.pipe([[u+k,0,.5],[u+k,10,.5]],.09,{colour:"8f9597",...METAL,sides:8});}
+    const m=Math.round(G.L/4.1);for(let i=0;i<m;i++){const a=G.L*i/m,b=G.L*(i+1)/m;G.box(a,a+.8,.02,4.88,0,.35,{colour:"9a9084",kind:"stone",skip:"b"});if(i%3===1)G.box(a+.8,b,.02,4.88,.02,.08,{colour:"1e2c48",kind:"panel",skip:"b"});else{G.box(a+.8,b,3.5,4.88,.02,.1,{colour:"1e2c48",kind:"panel",skip:"b"});glazed(G,a+.8,b,.05,3.5,{out:.12,pane:1.5,frame:"4a4d4e",glass:"262d30"});}}
+    F.box(0,F.L,4.9,5.5,-.2,.7,{colour:"7d8284",kind:"metal",skip:"b"});F.box(0,F.L,5.5,6.55,.3,.6,{colour:"6f9a88",kind:"panel",skip:"b"});
     // The edge of the terrace: green glass up to 7.3 m, separate uprights 1.9 m apart that one can look between, every fifth broader and taller.
     const n=Math.round(F.L/1.9);for(let i=0;i<=n;i++){const u=.15+(F.L-.3)*i/n,big=i%5===2;F.box(u-(big?.2:.11),u+(big?.2:.11),5.6,big?10.1:9.45,.62,.84,{colour:big?"8f9597":"a6acae",kind:"metal",skip:"u",dirt:.3});}F.box(0,F.L,6.55,7.3,.3,.6,{colour:"6f9a88",kind:"panel",skip:"b"});F.box(0,F.L,7.3,7.38,.2,.66,{colour:"c9cac4",kind:"stone",skip:"b"});
     for(let u=4;u<F.L;u+=8)F.box(u-.9,u+.9,6.5,11.1,-4.4,-2.9,{colour:"8a5f4e",kind:"stone",skip:"u"});}
-  // The restaurants behind the terrace: warm light, dark frames, the red stone piers between (2022-05-06).
-  {const F=wall([348.5,14.4],[311.2,17.2]);for(let i=0;i<5;i++)room(F,.3+7.4*i,7.3+7.4*i,6.65,11.05,{out:.9,pane:1.75,frame:"2e2c2a",tone:"6b4f38",floor:"8d8272",glass:"5b5a52",rail:2.7});}
+  // The restaurants behind the terrace: dark glass and frames, the red stone piers between (2022-05-06).
+  {const F=wall([348.5,14.4],[311.2,17.2]);for(let i=0;i<5;i++)glazed(F,.3+7.4*i,7.3+7.4*i,6.65,11.05,{out:.9,pane:1.75,frame:"2e2c2a",glass:"232a2a",rail:2.7});F.sign(1.2,5.4,9.5,10.5,{w:.98,deep:.03,ground:"1d1f20",lines:[["FRITES",.5,.5,.62,"#d9a441",{weight:700}]]});}
   // 平台東、南兩邊的矮牆，在告士打道天橋和港灣道天橋接上來的地方斷開。
   for(const [p,q] of [[[360.55,92.3],[354.1,8.4]],[[311.8,100.7],[356.4,97.45]]]){const F=wall(p,q);F.box(0,F.L,6.6,7.1,-.3,0,{colour:"b9ab98",kind:"stone",skip:"b"});}
   // 鷹君中心、海港中心平台南面（2022-10）：黑框大玻璃，深色石柱。
@@ -79,7 +103,7 @@ return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-5
 // 國際調解院 2025-11：騎樓方柱；裏面的牆和高窗是推斷。
   {const F=arcade([240,164],{top:4.3,every:4.2,wide:.9,colour:"e0d9d5",out:.3}),n=Math.round((F.L-1.9)/4.2),s=(F.L-1.9)/n;F.plane(.3,F.L-.3,.02,4.3,.03,{colour:"b9b1aa",kind:"plaster",dirt:.1,light:.62});for(let i=0;i<n;i++){const c=.95+s*(i+.5);F.window(c-.85,c+.85,i===n>>1?.05:.7,3.5,{w:.06,deep:0,panes:2,top:.22,frame:"3a302c",glass:"56605f",curtain:null});}}
   lobby([286,163],{top:4.6,pier:"b5aaa0",every:5.4,wide:.7,glass:"5b4c35",frame:"8a7150",canopy:1.8,tone:"8a7150"});      // 和安 2022-01
-  {const F=arcade([335,156],{top:9.4,every:7.6,wide:1.1,colour:"8f959a",out:-.2,round:true});room(F,1.6,F.L-1.6,.1,4.6,{out:.5,pane:2.5,frame:"6d7377",tone:"8b8577",glass:"6d8088"});F.window(1.6,F.L-1.6,4.9,9.9,{deep:0,w:.06,panes:16,rows:2,frame:"59646c",glass:"5d7488",curtain:null});}   // 安鉅大廈 2021-09
+  {const F=arcade([335,156],{top:9.4,every:7.6,wide:1.1,colour:"8f959a",out:-.2,round:true});glazed(F,1.6,F.L-1.6,.1,4.6,{out:.5,pane:2.5,frame:"6d7377",glass:"39464c"});F.window(1.6,F.L-1.6,4.9,9.9,{deep:0,w:.06,panes:16,rows:2,frame:"59646c",glass:"5d7488",curtain:null});}   // 安鉅大廈 2021-09
   {const F=face([-308,184]),c=F.L*.5;for(let k=0;k<3;k++)F.box(c-5+k*.9,c+5-k*.9,0,7.6-k*.8,.02,.9-k*.28,{colour:k%2?"c9ccce":"dfe1e2",kind:"stone",skip:"bu"});F.window(c-2.9,c+2.9,.05,5,{deep:0,w:.95,panes:4,top:.3,frame:"5a5f63",glass:"2d3438",curtain:null});}   // 夏慤大廈 2020-09：白色梯級形外框
   lobby([-372,181],{top:4.6,pier:"c9cccb",every:5.6,wide:.8,glass:"46555c",frame:"9da3a5",canopy:1.8});                   // 萬通保險中心 2023-05
   lobby([-240,199],{top:4.8,pier:"d9dcdd",every:5,wide:.7,glass:"49706f",frame:"b9c0c1",canopy:1.6,tone:"3b3580"});       // 捷利中心 2023-05

@@ -315,7 +315,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     // Stewart Road (2021-08, 2022-01): all green, a low pitched roof of steel sheet, round posts of pale orange, cream piers with a red band.
     stewart(b,st){level(b,st,{deck:"#cfc7b4",under:"#b8b09e",roof:{colour:"#588373",under:"#a9b5a8",pitch:.45,out:.4},post:{colour:"#c99a86",every:4,r:.11,n:8},side:{bars:"#6f9a84",hand:"#c9a23a"},pier:{colour:"#d6ccb8",r:.5,band:"#a8483c"}});},
     // West of Great Eagle Centre and over to China Resources (2022-10, 2025-11): a flat grey metal roof with rounded edges, glass, dark posts far apart.
-    "eagle-west"(b,st){level(b,st,{deck:"#9a9da0",under:"#85888a",deep:.9,roof:{colour:"#8a9095",under:"#aeb1b1",thick:.4,round:true,out:.5},post:{colour:"#3a3d41",every:6,r:.11},side:{glass:"#7f9a90",hand:"#a9adab",stiles:2},pier:{colour:"#a9a8a2",r:.55}});},
+    "eagle-west"(b,st){level(b,st,{deck:"#9a9da0",under:"#85888a",deep:.9,roof:{colour:"#8a9095",under:"#d9d2c2",thick:.4,round:true,out:.5},post:{colour:"#3a3d41",every:6,r:.11},side:{glass:"#7f9a90",hand:"#a9adab",stiles:2},pier:{colour:"#a9a8a2",r:.55}});},
     // From Harbour Centre eastwards and along the bus terminus (2022-10): a dark roof, glass.
     // Harbour Road between Harbour Centre and Causeway Centre (2022-05, 2023-07): concrete above and below, a low wall with a dark round rail over it.
     "harbour-grey"(b,st){level(b,st,{deck:"#c9c7c0",under:"#9b9993",deep:.95,roof:{colour:"#c9c7c0",under:"#8f8d88",thick:.42,out:.35},post:{colour:"#a9a7a0",every:6,r:.14},side:{wall:"#bdb9b0",high:.72,hand:"#3a3531",broad:.04},pier:{colour:"#b3b0a7",r:.55}});},

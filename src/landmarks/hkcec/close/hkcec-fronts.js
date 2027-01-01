@@ -3,7 +3,7 @@
 ((window.HKCEC_WING=window.HKCEC_WING||{}).close=window.HKCEC_WING.close||{}).fronts=K=>{
   const{T,hk,mat,m,body,box,beam,tube,wall,flat,strip,walk,out,lights,plan:p,detail}=K,rev=a=>[...a].reverse(),rng=hk.rng(1998);
   const lit=(color,day,night,warm=color)=>{const k=mat(color,.7,0,{emissive:warm,emissiveIntensity:day});lights.push([k,day,night]);return k;};
-  const frame=mat("#e6e7e3",.5,.05),steel=K.clad.metal(mat("#b4b8b8",.35,.5),{sky:"#eef3f4",town:"#4a4f52",finish:"satin",matte:.25}),bronze=mat("#4b4f50",.45,.35),leaf=mat("#33525f",.2,.15),warm2=lit("#ffc27a",1.5,2.6),lamp=lit("#ffe6bd",1.7,2.8),warm=lit("#9a8260",.10,.95,"#c98f4a"),cream=lit("#c9bfab",.12,.9,"#c98f4a"),cove=lit("#ffd699",1.2,2.3),dim=mat("#26292a",.9,0),shutter=mat("#8b9091",.55,.25),duct=mat("#a9acaa",.5,.25);
+  const frame=mat("#e6e7e3",.5,.05),steel=K.clad.metal(mat("#8d9294",.35,.5),{sky:"#c3cacc",town:"#3c4144",finish:"brushed-up",matte:.35}),bronze=mat("#4b4f50",.45,.35),leaf=mat("#33525f",.2,.15),warm2=lit("#ffc27a",1.5,2.6),lamp=lit("#ffe6bd",1.7,2.8),warm=lit("#9a8260",.10,.95,"#c98f4a"),cream=lit("#c9bfab",.12,.9,"#c98f4a"),cove=lit("#ffd699",1.2,2.3),dim=mat("#26292a",.9,0),shutter=mat("#8b9091",.55,.25),duct=mat("#a9acaa",.5,.25);
   const face=(x,z)=>Math.atan2(x,z);
 
   // ---- terraces: panes between slim posts on the parapet, white double doors to the halls.
@@ -53,7 +53,7 @@
   for(const q of walk(lobby,7,-1.7,24))box(body,dim,q[0],.16,q[1],2.4,.04,2,face(q[2],q[3]));
 
   // ---- the way in for cars at the south-east corner: plain dark walls, a ceiling with strip lamps, a bollard at each side.
-  {const q=[[-85.0,-77.55],[-78.1,-76.1],[-79.1,-71.65],[-86.0,-73.15]];K.wall(mat("#55524d",.88,.02),q,0,3.28);flat(mat("#3c3b38",.9,.02),[...q,q[0]].slice(0,4),3.27,{down:true});for(const u of[1.6,4.4])box(body,lamp,-85.3+u,3.2,-75.2+u*.21,1.3,.07,.16,-.21);}
+  {const q=[[-85.0,-77.55],[-78.1,-76.1],[-79.1,-71.65],[-86.0,-73.15]];K.wall(mat("#55524d",.88,.02),q,0,3.28);box(body,m.stone,-85.97,1.64,-72.98,.42,3.26,.24,-.21);flat(mat("#3c3b38",.9,.02),[...q,q[0]].slice(0,4),3.27,{down:true});for(const u of[1.6,4.4])box(body,lamp,-85.3+u,3.2,-75.2+u*.21,1.3,.07,.16,-.21);}
 
   // ---- the covered road: strip lamps, pipes and ducts under the halls, shutters and doors of the loading bays.
   const dark=mat("#50504d",.9,0),yellow=mat("#c9a63a",.7,.05);

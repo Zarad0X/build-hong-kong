@@ -16,12 +16,12 @@
   // how far the lip rolls out, half the thickness. The tables are sampled and smoothed, so the gilding shows no rings.
   const table=(C,key=1)=>{const n=160,b=Array.from({length:n+1},(_,i)=>K.line(C,i/n,0,key));let a=[...b];for(let r=0;r<5;r++){const g=i=>i<0?2*a[0]-a[-i]:i>n?2*a[n]-a[2*n-i]:a[i];a=a.map((_,i)=>{let v=0;for(let k=-4;k<=4;k++)v+=g(i+k);return v/9;});}
     return t=>{const u=Math.min(1,Math.max(0,t))*n,i=Math.min(n-1,Math.floor(u)),f=u-i,q=k=>a[Math.min(n,Math.max(0,k))],[p0,p1,p2,p3]=[q(i-1),q(i),q(i+1),q(i+2)];return p1+.5*f*(p2-p0+f*(2*p0-5*p1+4*p2-p3+f*(3*(p1-p2)+p3-p0)));};};
-  const M=[[0,.34,4.43],[.06,.52,4.50],[.13,.80,4.64],[.22,1.07,4.88],[.33,1.27,5.22],[.45,1.38,5.62],[.57,1.40,6.02],[.68,1.36,6.37],[.78,1.33,6.66],[.87,1.36,6.89],[.92,1.42,7.02],[.955,1.54,7.11],[.98,1.67,7.10],[1,1.75,6.99]],outR=table(M),outY=table(M,2),
+  const M=[[0,.34,4.43],[.06,.52,4.50],[.13,.80,4.64],[.22,1.07,4.88],[.33,1.27,5.22],[.45,1.38,5.62],[.57,1.40,6.02],[.68,1.36,6.37],[.78,1.33,6.66],[.87,1.36,6.89],[.92,1.42,7.02],[.96,1.51,7.10],[1,1.66,7.07]],outR=table(M),outY=table(M,2),
     wide=table([[0,.17],[.1,.18],[.18,.22],[.26,.33],[.36,.52],[.45,.67],[.52,.69],[.60,.58],[.67,.42],[.73,.42],[.79,.60],[.84,.62],[.88,.46],[.93,.35],[1,.33]]),cup=table([[0,.02],[.16,.08],[.28,.20],[.4,.33],[.52,.34],[.62,.24],[.7,.12],[.78,.05],[.88,.02],[1,0]]),
     roll=table([[0,0],[.16,.02],[.28,.09],[.4,.14],[.6,.16],[.79,.18],[.86,.12],[.92,.02],[1,0]]),thick=table([[0,.10],[.25,.10],[.5,.075],[.75,.07],[1,.06]]);
   const ease=(a,b,v)=>{const u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u);};
   for(let k=0;k<5;k++){const a0=.31+k*pi*.4,lift=[.05,-.05,.03,-.04,0][k],lean=[0,.04,-.03,.03,-.02][k],sway=[.07,-.06,.06,-.07,.05][k],skew=k%2?.014:-.014;
-    const mid=t=>[outR(t)+lean*t*t,outY(t)+lift*t*t],end=t=>t<.93?1:Math.sqrt(Math.max(0,1-.8*((t-.93)/.07)**3));
+    const mid=t=>[outR(t)+lean*t*t,outY(t)+lift*t*t],end=t=>t<.9?1:Math.sqrt(Math.max(0,1-.86*((t-.9)/.1)**2.4));
     // The middle of the skin at e (-1 to 1 across): sideways, and outwards from the midline. The face is cupped; the last
     // 0.17 m each side is a flat band turned outwards, parted from the face by a groove, and it runs on round the tip.
     const skin=(e,t)=>{const x=Math.abs(e),s=Math.sign(e)||1,w=wide(t+skew*s*3)*end(t),fit=Math.min(1,w/.26),x0=1-Math.min(.75,.30/Math.max(.05,w));return[w*e+sway*Math.sin(t*pi)*t+(k%2?-.13:.13)*ease(.84,1,t),-cup(t)*x**2.3+roll(t)*fit*ease(x0,x0+(1-x0)*.9,x)*(1+.15*s*Math.sin(k*2.1+1))];};

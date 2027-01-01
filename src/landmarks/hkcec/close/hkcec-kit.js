@@ -37,7 +37,7 @@ finish(K){const{m,hk,root}=K;
   // Old rain on the stone, the parapets and the roof: runs only below real edges.
   const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.2,foot:.25,broad:.05,grain:.15});aged(m.course,"stone",{runs:.2,foot:.2,broad:.05,grain:.11});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.07,top:.1,patch:0,grain:.16});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
     // After dark the halls are lit, and the underside of the roofs from the glass outwards (K.glow).
-    for(const[k,c,v]of[[m.hall,"#d99a3e",.42],[m.lobby,"#e0b478",.03],[m.west,"#4a5a50",.12],[m.blue,"#1f5a5c",.14],[m.cream,"#6b5a3c",.3]]){const day=k.emissive.clone(),v0=k.emissiveIntensity;K.nights.push(n=>{n?k.emissive.set(c):k.emissive.copy(day);k.emissiveIntensity=n?v:v0;});}
+    for(const[k,c,v]of[[m.hall,"#d99a3e",.36],[m.lobby,"#e0b478",.008],[m.west,"#4a5a50",.12],[m.blue,"#1f5a5c",.14],[m.cream,"#6b5a3c",.3]]){const day=k.emissive.clone(),v0=k.emissiveIntensity;K.nights.push(n=>{n?k.emissive.set(c):k.emissive.copy(day);k.emissiveIntensity=n?v:v0;});}
     // The eaves of the main roof: lit at the head of the glass, dark at the rim.
     {const t=hk.canvas(128,4,c=>{const g=c.createLinearGradient(0,0,128,0);for(let i=0;i<=8;i++){const v=Math.round(255*(.1+.9*(1-i/8)**1.7));g.addColorStop(i/8,`rgb(${v},${v},${v})`);}c.fillStyle=g;c.fillRect(0,0,128,4);});t.repeat.set(1/15,1);m.eave.emissiveMap=t;m.eave.needsUpdate=true;}
     K.lights.push([m.soffit,.5,.32],[m.eave,.3,.9]);const own=new Map([m.soffit,m.eave].map(k=>[k,k.emissive.clone()]));

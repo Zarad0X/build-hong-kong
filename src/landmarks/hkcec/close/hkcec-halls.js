@@ -11,7 +11,7 @@
   const shaft=mat("#93b2b7",.6,.03,{emissive:"#587579",emissiveIntensity:.3}),girth=mat("#7f9ca1",.6,.05,{emissive:"#4c666a",emissiveIntensity:.25});
   // Pale lattice ceilings; polished brown marble with light strips (photographs of September 2025).
   const ceiling=K.clad.tile(lit("#cfcbc0",.30,.9),{color:"#cfcbc0",grout:"#8d897f",size:[600,600],joint:55,vary:.03,uv:true});
-  const marble=K.clad.tile(mat("#47291f",.18,.0,{emissive:"#2c160e",emissiveIntensity:.3}),{color:"#47291f",grout:"#2e1b15",size:[1200,600],joint:4,vary:.34,gloss:.16,uv:true}),strip2=mat("#9d9284",.22,.03);
+  const marble=K.clad.tile(mat("#3d2219",.18,.0,{emissive:"#2c160e",emissiveIntensity:.3}),{color:"#3d2219",grout:"#2e1b15",size:[1200,600],joint:4,vary:.34,gloss:.16,uv:true}),strip2=mat("#9d9284",.22,.03);
 
   // ---- curtain wall: strong rails across, thin rods behind. What the panes mirror is one picture over the whole front.
   const curtain=(pts,y0,lid,{fine=1.55,truss=1,step=1.875,k:rod=rods,bar=rail})=>{
@@ -30,8 +30,9 @@
   curtain(bow,13.08,under.bow,{});
   // January 2023: bright cloud stands in the lower panes, the dark underside of the arch in the upper ones.
   K.screen(bow,11.4,62,under.bow,1024,1024,(c,w,h,L)=>{const Y=y=>h-(y-11.4)/50.6*h;c.clearRect(0,0,w,h);
-    // One bright cloud with a stepped edge, above the long terrace and left of the middle; the rest stays clear.
-    const n=Math.round(L/1.55),P=walk(bow,L/n-1e-4),edge=x=>x<-26?0:x<-14?31+(x+26)*.5:x<3?37:x<17?41.5-(x-3)*.75:0;c.beginPath();c.moveTo(0,Y(26.2));for(let i=0;i<n;i++){const e=edge((P[i]??P.at(-1))[0]),y=e?Y(13.08+Math.round((e-13.08)/1.875)*1.875):Y(26.2);c.lineTo(i/n*w,y);c.lineTo((i+1)/n*w,y);}c.lineTo(w,Y(26.2));c.closePath();c.clip();const g=c.createLinearGradient(0,Y(26),0,Y(42));g.addColorStop(0,"rgba(214,229,232,.34)");g.addColorStop(1,"rgba(190,212,218,.22)");c.fillStyle=g;c.fillRect(0,0,w,h);cloud(c,w,h*.72,7,.12,h*.4);},{off:-.05,night:0});
+    // One bright cloud with ragged edges, above the long terrace and left of the middle; the rest stays clear.
+    const P=walk(bow,1.55),n=P.length,top=x=>x<-26?0:x<-14?31+(x+26)*.5:x<3?37:x<17?41.5-(x-3)*.75:0;for(let i=0;i<150;i++){const a=Math.floor(rng()*n),e=top(P[a][0]);if(!e)continue;const r=(1+rng()*rng()*3.4)/50.6*h,x=(a+rng())/n*w,y=Y(27+(e-27)*Math.sqrt(rng())),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(220,233,236,.13)");g.addColorStop(.6,"rgba(214,228,232,.08)");g.addColorStop(1,"rgba(210,224,230,0)");c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);}
+    cloud(c,w,h*.72,7,.12,h*.4);},{off:-.05,night:0});
   storey(core,11.3,18.1,warm);storey(core,18.6,25.6,cream);flat(marble,foyer,11.32);flat(marble,foyer,26.12);flat(marble,foyer,18.62);
   for(const y of[18.1,25.6]){flat(ceiling,foyer,y,{down:true});spots(foyer,y-.05,4.2,.2);strip(pale,inset,y-.1,.62,-.12,.02);}
   // Long pale curtains hang behind the two lowest rows of glass.
@@ -92,17 +93,41 @@
   curtain(lobby,5.58,lidW,{fine:2.1,truss:1.35,k:inside,bar:mat("#8f9b9f",.45,.3)});
   // January 2019: one bank of cloud stands in the panes, lower left; above it the glass is clear and deep.
   K.screen(lobby,3.7,44,lidW,512,512,(c,w,h)=>{c.clearRect(0,0,w,h);for(let i=0;i<9;i++){const x=w*(.25+rng()*.6),y=h*(.5+rng()*.3),r=h*(.07+rng()*.13),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(176,196,206,.13)");g.addColorStop(1,"rgba(176,196,206,0)");c.fillStyle=g;c.fillRect(0,0,w,h);}},{off:-.05,step:2.1,night:0});
-  const G=[8.4,16.6,24.1,31.6],deep=[...ledge,...rev(behind)],plaster=lit("#a3998a",.03,1.9),edge=lit("#e2dccf",.22,1.9),wood=lit("#5d4838",.04,1.6),pier=lit("#67645f",.02,.42),single=lit("#9b958a",.03,1);
-  wall(wood,wallIn,.12,7.4);strip(cove,wallIn,6.7,.18,.02,.24);wall(lit("#2c789a",.25,.9,"#3f9dc4"),out([[75,9.64],[66,7.1]],.12),12.4,15.9);
+  const G=[8.4,16.6,24.1,31.6],deep=[...ledge,...rev(behind)],slot=glow("#a8906a",.12,4.5),plaster=lit("#a3998a",.03,.10),edge=lit("#c6c0b3",.17,1.7),wood=lit("#5d4838",.04,.12),pier=lit("#67645f",.02,.16,"#a09a90"),single=lit("#9b958a",.03,.3,"#a89c88");
+  wall(wood,wallIn,.12,7.4);strip(cove,wallIn,6.7,.18,.02,.24);
   flat(marble,[...lobby,...rev(wallIn).slice(0,-1)],.14);
   // Pale strips of stone run straight into the building, so aslant to the glass.
   for(let z=5;z>-83;z-=2.72){const x1=K.line([[-84.6,73.9],[-56.1,78.5],[-35.4,85.2],[-16.1,88.2],[10.1,76.6]],z,0,1)-.7;K.quad(strip2,[62,.185,z+.13],[x1,.185,z+.13],[x1,.185,z-.13],[62,.185,z-.13]);}
-  // What the polished floor mirrors: the daylight of the panes, crossed by their bars, with the dark of the columns in it.
-  {const t=hk.canvas(1024,256,c=>{const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,"rgba(232,240,244,.80)");g.addColorStop(.3,"rgba(216,228,234,.34)");g.addColorStop(.55,"rgba(210,222,228,.12)");g.addColorStop(1,"rgba(200,214,222,0)");c.fillStyle=g;c.fillRect(0,0,1024,256);c.globalCompositeOperation="destination-out";for(let y=10;y<250;y+=17){c.fillStyle="rgba(0,0,0,.55)";c.fillRect(0,y,1024,3+y*.02);}for(let i=0;i<40;i++){c.fillStyle=`rgba(0,0,0,${.1+rng()*.25})`;c.fillRect(rng()*1024,0,4+rng()*26,256);}const q=K.along(lobby,2),L=q.at(-1)[2];for(const[x,z]of pairs){const n=q.reduce((a,b)=>Math.hypot(a[0]-x,a[1]-z)<Math.hypot(b[0]-x,b[1]-z)?a:b);for(const s of[-.95,.95]){c.fillStyle="rgba(0,0,0,.85)";c.fillRect((n[2]+s-.5)/L*1024,0,1/L*1024,256);}}});
-    const k=new T.MeshStandardMaterial({map:t,transparent:true,roughness:.25,depthWrite:false,emissive:"#9fb0b8",emissiveMap:t,emissiveIntensity:.35});K.nights.push(n=>{k.opacity=n?.25:1;k.emissiveIntensity=n?.5:.35;});const q=walk(lobby,2,-.3),L=q.at(-1)[4];for(let i=1;i<q.length;i++){const[a,b]=[q[i-1],q[i]],f=(v,d)=>[v[0]-v[2]*d,.21,v[1]-v[3]*d];K.quad(k,f(a,0),f(b,0),f(b,10.5),f(a,10.5),[[a[4]/L,1],[b[4]/L,1],[b[4]/L,0],[a[4]/L,0]]);}}
-  G.forEach((y,i)=>{const top=i<3?G[i+1]-1:lidH;wall(plaster,wallIn.slice(1),y,top);strip(edge,ledge,y-1.5,1.62,-.3,.06);strip(cove,ledge,y-1.66,.15,-.6,-.06);strip(collar,ledge,y-1.52,.05,-.02,.1);flat(marble,deep,y+.02);flat(ceiling,deep,y-.95,{down:true});
+  // What the polished floor mirrors, worked out per pixel: the look is turned up at the floor and followed to the first thing
+  // it meets: the panes with their bars, the edges of the galleries, a column or the hanging lamp. Light veins lie in the stone.
+  {const v2=a=>a.map(q=>new T.Vector2(q[0],q[1])),cols=pairs.flatMap(([x,z,a,b])=>[-1,1].map(s=>new T.Vector3(x+a*s,z+b*s,.45))),uN={value:0},k=new T.MeshBasicMaterial({transparent:true,depthWrite:false});K.nights.push(n=>{uN.value=n?1:0;});
+    k.customProgramCacheKey=()=>"hkcec-floor";k.onBeforeCompile=s=>{Object.assign(s.uniforms,{uN,uG:{value:v2(lobby)},uL:{value:v2(ledge)},uC:{value:cols}});
+      s.vertexShader="varying vec3 vP,vC;\n"+s.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\nvP=position;vC=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;");
+      s.fragmentShader=`varying vec3 vP,vC;uniform float uN;uniform vec2 uG[${lobby.length}],uL[${ledge.length}];uniform vec3 uC[${cols.length}];
+        float bar(float x,float p,float h,float w){x=abs(fract(x/p+.5)-.5)*p;return (1.-smoothstep(h,h+w,x))*min(1.,h*3./w);}
+        float ha(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.5);}
+        float no(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+vec2(1,1)),f.x),f.y);}
+        vec3 pane(float u,float y,float t){float w=.03+.014*t;vec3 c=mix(vec3(.50,.58,.60),vec3(.80,.90,.97),smoothstep(6.,26.,y));
+          if(y<5.5){c=mix(vec3(.07,.10,.08),vec3(.62,.70,.72),smoothstep(1.,2.6,y));c*=1.-.85*bar(u,1.3,.06,w);c=mix(c,vec3(.03),smoothstep(3.7,3.9,y));}else c*=(1.-.8*bar(u,4.2,.07,w))*(1.-.75*bar(y-5.58,1.875,.13,w));
+          c*=1.-.9*smoothstep(33.,40.,y);return mix(c,vec3(.012,.016,.022),uN);}
+        vec3 tier(float y){vec3 c=mix(vec3(.10,.095,.085),vec3(.20,.14,.07),uN);if(y<6.7)return c*.5;float e=min(min(abs(y-7.7),abs(y-15.9)),min(abs(y-23.4),abs(y-30.9)));return mix(mix(vec3(.42,.40,.35),vec3(.95,.72,.40),uN),c,smoothstep(.75,1.1,e));}
+        `+s.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
+        {vec3 D=normalize(vP-vC);float dn=max(-D.y,.001);D.y=dn;float best=900.,u=0.;vec3 c=mix(vec3(.05,.055,.06),vec3(.16,.12,.07),uN);
+        for(int i=0;i<${lobby.length-1};i++){vec2 a=uG[i],e=uG[i+1]-a,n=vec2(-e.y,e.x);float L=length(e),t=dot(a-vP.xz,n)/dot(D.xz,n),q=dot(vP.xz+D.xz*t-a,e)/(L*L);if(t>0.&&t<best&&q>=0.&&q<=1.){best=t;c=pane(u+q*L,vP.y+D.y*t,t);}u+=L;}
+        for(int i=0;i<${ledge.length-1};i++){vec2 a=uL[i],e=uL[i+1]-a,n=vec2(-e.y,e.x);float t=dot(a-vP.xz,n)/dot(D.xz,n),q=dot(vP.xz+D.xz*t-a,e)/dot(e,e);if(t>0.&&t<best&&q>=0.&&q<=1.){float y=vP.y+D.y*t;if(y>6.7){best=t;c=tier(y);}}}
+        float A=dot(D.xz,D.xz);for(int i=0;i<${cols.length};i++){vec2 q=vP.xz-uC[i].xy;float b=dot(q,D.xz),d=b*b-A*(dot(q,q)-uC[i].z*uC[i].z);if(d>0.){float t=(-b-sqrt(d))/A;if(t>0.&&t<best){best=t;c=mix(vec3(.055,.06,.063),vec3(.10,.085,.065),uN)*(1.+.8*(1.-sqrt(d/A)/uC[i].z));}}}
+        {vec2 q=vP.xz-vec2(80.,-18.5);float b=dot(q,D.xz),d=b*b-A*(dot(q,q)-1.96);if(d>0.){float t=(-b-sqrt(d))/A,y=vP.y+D.y*t,m=sqrt(d/A)/1.4;if(t>0.&&t<best&&y>5.2&&y<26.2)c=mix(mix(vec3(.50,.60,.54),vec3(.42,.34,.2),uN),vec3(1.,.66,.26),smoothstep(.985,1.,m));}}
+        vec2 g=vP.xz*.8;float o=no(g)*.5+no(g*2.1)*.3+no(g*4.7)*.2,v=pow(1.-abs(sin(dot(g,vec2(2.3,1.1))+o*13.)),9.)*.3*no(g*1.3)+smoothstep(.45,.85,o)*.4;v*=.5*(1.-smoothstep(9.,30.,distance(vP,vC)));
+        float F=.05+.75*pow(1.-dn,3.6),a=F+v*(1.-F);diffuseColor=vec4((F*c+(1.-F)*v*mix(vec3(.30,.21,.18),vec3(.10,.065,.045),uN))/a,a);}`);};
+    flat(k,[...lobby,...rev(wallIn).slice(0,-1)],.215);}
+  G.forEach((y,i)=>{const top=i<3?G[i+1]-1:lidH;wall(plaster,wallIn.slice(1),y,top);strip(edge,ledge,y-1.5,1.62,-.3,.06);strip(slot,ledge,y-1.66,.15,-.3,-.06);strip(collar,ledge,y-1.52,.05,-.02,.1);flat(marble,deep,y+.02);flat(ceiling,deep,y-.95,{down:true});
     wall(glassRail,out(ledge,-.1),y+.12,y+1.1);strip(rail,ledge,y+1.1,.07,-.14,-.06);spots(deep,y-1,3.4,.16);if(i<3)strip(cove,wallIn.slice(1),G[i+1]-1.8,.22,.05,.3);});
   wall(plaster,wallIn.slice(0,2),7.4,lidH);
+  // After dark each storey is brightest under its ceiling and falls off to the floor; bays and doors break the wall.
+  [.15,...G].forEach((y,i)=>K.screen(wallIn.slice(1),y+.05,i<4?G[i]-1:lidH(66,-30)-.6,lidH,1024,128,(c,w,h)=>{c.clearRect(0,0,w,h);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(255,222,164,.9)");g.addColorStop(.16,"rgba(246,196,126,.55)");g.addColorStop(.6,"rgba(190,132,72,.16)");g.addColorStop(1,"rgba(120,84,50,.03)");c.fillStyle=g;c.fillRect(0,0,w,h);
+    for(let x=rng()*30;x<w;x+=46+rng()*50){const v=rng();c.fillStyle=v<.5?"rgba(20,14,9,.5)":v<.72?"rgba(255,232,188,.45)":"rgba(40,30,20,.28)";c.fillRect(x,h*(.3+rng()*.12),12+rng()*24,h);}},{off:.1,step:4,opacity:0,night:1,glow:true}));
+  // The underside of the roof over the hall is grey and in shade.
+  {const k=lit("#5f686a",.02,.12),q=walk(lobby,3.3,0,.6),at=(a,d)=>{const x=a[0]-a[2]*d,z=a[1]-a[3]*d;return[x,lidH(x,z)-.32,z];};for(let i=1;i<q.length;i++)for(const[d,e]of[[.5,6],[6,12.5]])K.quad(k,at(q[i-1],d),at(q[i],d),at(q[i],e),at(q[i-1],e));k.side=T.DoubleSide;}
   for(const[x,z,a,b]of pairs){const turn=Math.atan2(-b,a),h=lidW(x,z);for(const s of[-1,1]){const X=x+a*s,Z=z+b*s,t=lidW(X,Z);tube(body,pier,X,t/2,Z,.45,t);for(let y=5.6;y<t;y+=5.625)tube(body,girth,X,y,Z,.462,.04);}for(let y=3.2;y<h-1;y+=1.875)box(body,pier,x,y,z,1.1,.72,.3,turn);}
   // Single round columns along the front of the galleries.
   for(const q of walk(ledge,13.5,-.9,9)){const h=lidH(q[0],q[1]);if(q[1]>-60)tube(body,single,q[0],h/2,q[1],.65,h);}
@@ -110,15 +135,19 @@
   {const white=mat("#dfe3e2",.35,.03),black=mat("#22262a",.4,.1),teal=mat("#2f8f96",.5,.05),belt=mat("#a8242c",.7,0),post=mat("#55585a",.3,.6),a0=1.0;
     const f=-2.22,nx=Math.sin(f),nz=Math.cos(f),L=window.HK_PROPS.lettering({hk,seed:"hkcec-hall"},K.detail),o=new T.Group();
     box(body,white,78.3,1.3,-41.9,1,2.3,.5,f);box(body,white,77.1,.68,-41,1.25,1.05,.7,f);box(body,black,77.1,1.23,-41,1.35,.06,.8,f);box(body,teal,77.1+nx*.36,.68,-41+nz*.36,.5,.95,.02,f);box(body,black,78,1.05,-44.1,.62,1.8,.42,f);box(body,lit("#cfe3e8",.5,1.2),78+nx*.22,1.3,-44.1+nz*.22,.5,1,.02,f);
-    o.position.set(78.3+nx*.255,1.35,-41.9+nz*.255);o.rotation.y=f;body.add(o);L({text:"INFORMATION",font:"'Helvetica Neue',Arial,sans-serif",weight:600,vertical:true,at:[0,0,0],height:1.9,width:.15,depth:.01,off:0,colour:"#2f8f96",turn:0});L.finish(o);
+    box(body,teal,78.3+nz*.18+nx*.255,.95,-41.9-nx*.18+nz*.255,.16,1.6,.02,f);o.position.set(78.3-nz*.3+nx*.255,1.35,-41.9+nx*.3+nz*.255);o.rotation.set(0,f,-pi/2);body.add(o);L({text:"INFORMATION",font:"'Helvetica Neue',Arial,sans-serif",weight:500,spacing:.45,at:[0,0,0],height:.13,width:1.85,depth:.01,off:0,colour:"#3a3f42",turn:0});L.finish(o);
     let a;for(const[x,z]of[[70.9,-43],[71.7,-41.3],[71.6,-39],[72.2,-36.5],[72.7,-33.8],[73.2,-31]]){tube(body,post,x,.62,z,.032,.98);tube(body,post,x,.17,z,.17,.04);if(a)box(body,belt,(x+a[0])/2,1.02,(z+a[1])/2,Math.hypot(x-a[0],z-a[1]),.06,.02,Math.atan2(-(z-a[1]),x-a[0]));a=[x,z];}}
-  // The hanging lamp: a tall drum of glass scales in a net of thin bars.
-  {const k=mat("#a9c0b6",.3,.05,{emissive:"#f0c27a",emissiveIntensity:.14}),X=80,Z=-18.5,y0=5.2,hh=21,R=1.4,N=16,M=17;lights.push([k,.14,1.6]);const P=(a,j)=>{const t=a/N*2*pi,y=Math.min(M,Math.max(0,j));return[X+Math.cos(t)*R,y0+hh*y/M,Z+Math.sin(t)*R];},net=mat("#dfe6e2",.4,.3);
-    for(let j=-1;j<M;j++)for(let i=0;i<N;i++){const a=i+(j&1)/2,b=P(a,j),r=P(a-.5,j+1),t=P(a,j+2),l=P(a+.5,j+1);K.quad(k,b,r,t,l);if(j>=0){beam(body,net,b,r,.02);beam(body,net,b,l,.02);}}
-    for(const y of[y0,y0+hh])tube(body,collar,X,y,Z,R+.05,.1);beam(body,net,[X,y0+hh,Z],[X,lidW(X,Z),Z],.05);}
+  // Further in, the long dark counter.
+  {const dark=mat("#1c2022",.3,.1),t=Math.atan2(.36,.93);box(body,dark,77.3,.68,-26.6,6.4,1.08,.8,t);box(body,mat("#4d5355",.25,.2),77.3,1.24,-26.6,6.6,.05,.95,t);}
+  // The hanging lamp: a tall drum of pale clear glass in a net of thin dark bars, with one warm line of light down the middle.
+  {const k=mat("#cfe2d8",.2,.05,{transparent:true,opacity:.7,side:T.DoubleSide,depthWrite:false,emissive:"#c4d8cc",emissiveIntensity:.22}),X=80,Z=-18.5,y0=5.2,hh=21,R=1.4,N=16,M=17;K.nights.push(n=>{k.emissive.set(n?"#e0a860":"#c4d8cc");k.emissiveIntensity=n?.55:.22;});
+    const P=(a,j)=>{const t=a/N*2*pi,y=Math.min(M,Math.max(0,j));return[X+Math.cos(t)*R,y0+hh*y/M,Z+Math.sin(t)*R];},net=mat("#4a5552",.4,.3);
+    for(let j=-1;j<M;j++)for(let i=0;i<N;i++){const a=i+(j&1)/2,b=P(a,j),r=P(a-.5,j+1),t=P(a,j+2),l=P(a+.5,j+1);K.quad(k,b,r,t,l);if(j>=0){beam(body,net,b,r,.012);beam(body,net,b,l,.012);beam(body,net,r,l,.012);}}
+    for(const[q,o,w]of[["#ffd078",1,.08],["#ffa838",.4,.24]])tube(body,new T.MeshBasicMaterial({color:q,transparent:o<1,opacity:o,depthWrite:o===1}),X,y0+hh/2,Z,w,hh-1.4);
+    for(const y of[y0,y0+hh])tube(body,collar,X,y,Z,R+.03,.06);beam(body,net,[X,y0+hh,Z],[X,lidW(X,Z),Z],.05);}
   moving(72.5,.14,-49.2,8.28,Math.PI/2);
-  // Under the roof a white space frame, open to view.
-  {const ds=[.9,4.4,7.9,11.2],q=walk(lobby,3.3,0,.6),at=(a,d,dy)=>{const x=a[0]-a[2]*d,z=a[1]-a[3]*d;return[x,lidH(x,z)-dy,z];};for(let i=0;i<q.length;i++)for(let j=0;j<4;j++){const A=at(q[i],ds[j],.55),B=at(q[i],ds[j]-1.7,2.5);if(j<3){beam(body,frame,A,at(q[i],ds[j+1],.55),.13);if(j)beam(body,frame,B,at(q[i],ds[j+1]-1.7,2.5),.13);beam(body,frame,A,at(q[i],ds[j+1]-1.7,2.5),.08);}if(j)beam(body,frame,A,B,.08);if(i){beam(body,frame,at(q[i-1],ds[j],.55),A,.13);if(j){beam(body,frame,at(q[i-1],ds[j]-1.7,2.5),B,.13);beam(body,frame,at(q[i-1],ds[j],.55),B,.08);}}}}
+  // Under the roof a pale space frame, open to view.
+  {const frame=mat("#8f999c",.45,.2);const ds=[.9,4.4,7.9,11.2],q=walk(lobby,3.3,0,.6),at=(a,d,dy)=>{const x=a[0]-a[2]*d,z=a[1]-a[3]*d;return[x,lidH(x,z)-dy,z];};for(let i=0;i<q.length;i++)for(let j=0;j<4;j++){const A=at(q[i],ds[j],.55),B=at(q[i],ds[j]-1.7,2.5);if(j<3){beam(body,frame,A,at(q[i],ds[j+1],.55),.13);if(j)beam(body,frame,B,at(q[i],ds[j+1]-1.7,2.5),.13);beam(body,frame,A,at(q[i],ds[j+1]-1.7,2.5),.08);}if(j)beam(body,frame,A,B,.08);if(i){beam(body,frame,at(q[i-1],ds[j],.55),A,.13);if(j){beam(body,frame,at(q[i-1],ds[j]-1.7,2.5),B,.13);beam(body,frame,at(q[i-1],ds[j],.55),B,.08);}}}}
 
   // ---- the louvred box: dark halls behind its glass.
   {const b=out(p.west,-5);wall(dusk,b,11.3,33.6);for(const y of[11.35,18.9,26.4]){flat(m.floor,[...out(p.west,-.5),...rev(b)],y);strip(cream,p.west,y-.5,.43,-.62,-.5);}for(const y of[18.4,25.9,33.3]){flat(ceiling,[...out(p.west,-.5),...rev(b)],y,{down:true});strip(cove,b,y-.5,.14,.02,.2);}

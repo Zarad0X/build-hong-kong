@@ -86,7 +86,7 @@ window.stRegisBay=(s,mats,face,{W,b,t,left,right,peak,drop,out,knee,glass,transo
   post(left,false);post(right,true);
   // The opening: a ledge, a soffit and two cheeks back to the glass.
   const a=left||ends[0],c=W-(right||ends[1]),q=(m,...p)=>s.quad(m,...p);
-  q(frame,P(left,b),P(W-right,b),P(W-right,b,glass),P(left,b,glass));
+  q(frame,P(left,b+.06),P(W-right,b+.06),P(W-right,b+.06,glass),P(left,b+.06,glass));
   if(!far){q(frame,P(left,g,glass),P(W-right,g,glass),P(W-right,g),P(left,g));
     if(left)q(frame,P(left,b),P(left,b,glass),P(left,g,glass),P(left,g));if(right)q(frame,P(W-right,b,glass),P(W-right,b),P(W-right,g),P(W-right,g,glass));}
   const cuts=[a,...panes.filter(u=>u>a+.35&&u<c-.35),c];
@@ -94,7 +94,7 @@ window.stRegisBay=(s,mats,face,{W,b,t,left,right,peak,drop,out,knee,glass,transo
     for(let j=0;j+1<bands.length;j++)q(j%2?shade:pane,P(x0,bands[j],glass),P(x1,bands[j],glass),P(x1,bands[j+1],glass),P(x0,bands[j+1],glass));}
   const bar=(x0,x1,y0,y1)=>{const d=glass+.055;q(frame,P(x0,y0,d),P(x1,y0,d),P(x1,y1,d),P(x0,y1,d));if(far)return;
     q(frame,P(x0,y0,glass),P(x0,y0,d),P(x0,y1,d),P(x0,y1,glass));q(frame,P(x1,y0,d),P(x1,y0,glass),P(x1,y1,glass),P(x1,y1,d));q(frame,P(x0,y1,d),P(x1,y1,d),P(x1,y1,glass),P(x0,y1,glass));};
-  cuts.forEach((u,i)=>{if((i===0&&left)||(i===cuts.length-1&&right)){if(!far)bar(i?u-.05:u,i?u:u+.05,b,g);return;}bar(i?u-.035:u,i&&i===cuts.length-1?u:u+.035,b,g);});
+  cuts.forEach((u,i)=>{if((i===0&&left)||(i===cuts.length-1&&right)){if(!far)bar(i?u-.035:u,i?u:u+.035,b,g);return;}bar(i?u-.026:u,i&&i===cuts.length-1?u:u+.026,b,g);});
   if(!far){bar(a,c,b,b+.06);bar(a,c,g-.05,g);}
   if(rest)bar(a,c,rest-.04,rest+.04);
   for(const [i,y] of transom){const n=i<0?cuts.length-1+i:i;if(n>=0&&n+1<cuts.length)bar(cuts[n],cuts[n+1],y-.035,y+.035);}

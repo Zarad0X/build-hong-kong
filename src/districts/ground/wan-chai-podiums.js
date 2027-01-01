@@ -21,8 +21,8 @@ return {cuts:[],shrubs:[...row([-552,-238],[-500,-216],0,4.2,2.6,1.1),...row([-5
 
   // ==== 港灣道。 ====
   // 新鴻基中心（2021-04、2023-07）：兩層外挑的混凝土樓板，方石柱，樓上玻璃欄，西北角斜面古銅玻璃罩。推斷：玻璃罩的平面。
-  for(const p of [[379,5.3],[393.5,8.5],[402,12.1],[409.5,7],[420,1.9],[372,55]]){const bridge=p[0]===420,F=arcade(p,{top:bridge?5.1:12,every:10.4,wide:1.6,colour:"b5a795",out:1.1,from:1.2,to:1.2});F.box(.5,F.L-.5,5.18,6.52,1.47,1.66,{colour:"b9ab99",kind:"stone",skip:"b"});
-    for(const [a,b] of [[.05,1.5],[F.L-1.5,F.L-.05]])F.box(a,b,.05,bridge?5.1:12,.02,.5,{colour:"b5a795",kind:"stone",skip:"bu"});
+  for(const p of [[379,5.3],[393.5,8.5],[402,12.1],[409.5,7],[420,1.9],[372,55]]){const bridge=p[0]===420,F=arcade(p,{top:bridge?5.1:11.95,every:10.4,wide:1.6,colour:"b5a795",out:1.1,from:1.2,to:1.2});F.box(.5,F.L-.5,5.18,6.52,1.47,1.66,{colour:"b9ab99",kind:"stone",skip:"b"});
+    for(const [a,b] of [[.05,1.5],[F.L-1.5,F.L-.05]])F.box(a,b,.05,bridge?5.1:11.95,.02,.5,{colour:"b5a795",kind:"stone",skip:"bu"});
     // Large panes and lit rooms on both floors, as the picture of 2023-07-21 shows from the bridge; towards the corner the ground floor is an open way, its inner wall glazed (the goods in the rooms are inferred).
     const n=Math.max(1,Math.round((F.L-2.4-1.6)/10.4)),s=(F.L-4)/n;for(let i=0;i<n;i++){const u0=1.2+1.6+s*i,u1=1.2+s*(i+1);room(F,u0,bridge?Math.min(u1,F.L-6.8):u1,6.56,9.95,{out:1,pane:2.1,frame:"77736a",tone:"71685a",glass:"6f8580",stuff:"2f6b5e",tall:2});if(i<n-1||p[0]>380)room(F,u0,u1,.3,5.1,{out:1,pane:2.1,frame:"a09d94",tone:"8b806e",glass:"7d918b"});else room(F,u0,u1,.05,5.1,{out:.34,pane:1.5,frame:"8d8a84",tone:"a08f76",glass:"82938d"});}}
   {const q=[[379,10.6,16.6],[396,9,16.6],[397.6,26,16.6],[380.6,27.6,16.6]],t=[[385.4,14,34],[396.4,13,34],[397.4,26,34],[386.4,27,34]];q.forEach((a,i)=>{const j=(i+1)%4,P=[a,q[j],t[j],t[i]].map(([x,z,y])=>[x,-z,y]),n=[(a[0]+q[j][0])/2-388.4,.2,-((a[1]+q[j][1])/2-18.4)];street.tilt(P,{kind:"glass",colour:"6d5638",dirt:.1},n);

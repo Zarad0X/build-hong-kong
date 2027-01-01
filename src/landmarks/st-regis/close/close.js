@@ -23,15 +23,17 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
       c.fillStyle="#24272a";c.fillRect(x,j*b,1.2,.009);c.fillRect(x,j*b,.008,b);}},[0,.517]);
   // Street walls: upright slabs of brown granite, no two alike, flamed (September 2019).
   paint(ashlar,8,6,170,(c,w,h,r)=>{const tones=["#7b6c5f","#6e6257","#645a51","#584f48","#857667","#6a6058","#4f4843"];let x=0;
-    while(x<w-.01){let q=.58+r()*.42;if(w-x-q<.5)q=w-x;let y=-r()*1.2;while(y<h){const d=.9+r()*1.2;c.fillStyle=shade(tones[Math.floor(r()*tones.length)],.93+r()*.16);c.fillRect(x,y,q,d);c.fillStyle="#1d1b1a";c.fillRect(x,y,q,.014);y+=d;}c.fillStyle="#1d1b1a";c.fillRect(x,0,.014,h);x+=q;}});
+    while(x<w-.01){let q=.58+r()*.42;if(w-x-q<.5)q=w-x;let y=-r()*1.2;while(y<h){const d=.9+r()*1.2;c.fillStyle=shade(tones[Math.floor(r()*tones.length)],.93+r()*.16);c.fillRect(x,y,q,d);c.fillStyle="#1d1b1a";c.fillRect(x,y,q,.014);y+=d;}c.fillStyle="#1d1b1a";c.fillRect(x,0,.014,h);x+=q;}
+    // The pale slab that carries the crest and the name, in its own place on the south wall.
+    c.fillStyle="#1d1b1a";c.fillRect(5.74,2.79,.92,1.52);c.fillStyle="#8a7c6e";c.fillRect(5.754,2.804,.892,1.492);});
   paint(slate,6,3.3,110,(c,w,h,r)=>{for(let j=0;j<6;j++)for(let i=-1;i<4;i++){const x=i*1.8+(j%2)*.9;c.fillStyle=shade("#4c4947",.9+r()*.2);c.fillRect(x,j*.55,1.8,.55);c.fillStyle="#2a2827";c.fillRect(x,j*.55,1.8,.008);c.fillRect(x,j*.55,.008,.55);}});
   paint(render,4.8,2.9,100,(c,w,h,r)=>{for(let i=0;i<4;i++)for(let j=0;j<2;j++){c.fillStyle=shade("#a9a396",.94+r()*.11);c.fillRect(i*1.2,j*1.45,1.2,1.45);c.fillStyle="#6b665d";c.fillRect(i*1.2,j*1.45,1.2,.008);c.fillRect(i*1.2,j*1.45,.008,1.45);}});
   paint(deck,3.6,2.4,90,(c,w,h,r)=>{for(let i=0;i<6;i++)for(let j=0;j<4;j++){c.fillStyle=shade("#8b8983",.9+r()*.2);c.fillRect(i*.6,j*.6,.6,.6);c.fillStyle="#55534f";c.fillRect(i*.6,j*.6,.6,.006);c.fillRect(i*.6,j*.6,.006,.6);}});
   paint(paving,4,3,100,(c,w,h,r)=>{for(let j=0;j<10;j++){let x=-r();while(x<w){const q=.5+r()*.7;c.fillStyle=shade(["#8a8880","#737069","#9b988e","#625f5a"][Math.floor(r()*4)],.94+r()*.12);c.fillRect(x,j*.3,q,.3);c.fillStyle="#45423d";c.fillRect(x,j*.3,q,.006);c.fillRect(x,j*.3,.006,.3);x+=q;}}});
-  paint(lawn,5,5,60,(c,w,h,r)=>{c.fillStyle="#5d7735";c.fillRect(0,0,w,h);for(let i=0;i<5000;i++){c.fillStyle=["#6f8b3f88","#4b652b88","#7d964a66","#58702f88"][Math.floor(r()*4)];c.fillRect(r()*w,r()*h,.03+r()*.07,.03+r()*.07);}});
+  paint(lawn,5,5,60,(c,w,h,r)=>{c.fillStyle="#50682f";c.fillRect(0,0,w,h);for(let i=0;i<5000;i++){c.fillStyle=["#5f783688","#41582688","#6b814066","#4c622988"][Math.floor(r()*4)];c.fillRect(r()*w,r()*h,.03+r()*.07,.03+r()*.07);}});
   // Forecourt: small grey setts crossed by paler ones in a large plaid (September 2019).
-  paint(floor,6.6,6.6,150,(c,w,h,r)=>{const n=60,s=w/n,pale=i=>{const k=i%30;return k<3||(k>9&&k<12)||(k>23&&k<26);};
-    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=pale(i),b=pale(j),light=(a&&!(b&&j%30>3))||(b&&i%60>6&&i%60<52);c.fillStyle=shade(light?"#a49c90":"#6b6560",.86+r()*.26);c.fillRect(i*s,j*s,s,s);c.fillStyle="#3d3936";c.fillRect(i*s,j*s,s,.009);c.fillRect(i*s,j*s,.009,s);}});
+  paint(floor,6.6,6.6,150,(c,w,h,r)=>{const n=60,s=w/n,edge=(i,j,a,b,c,d,t)=>i>=a&&i<c&&j>=b&&j<d&&(i<a+t||i>=c-t||j<b+t||j>=d-t),pale=(i,j)=>i<3||j<3||edge(i,j,10,10,41,41,2)||edge(i,j,41,41,55,55,2)||edge(i,j,10,43,24,55,2)||edge(i,j,43,10,55,24,2);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){c.fillStyle=shade(pale(i,j)?"#948b80":"#645d57",.86+r()*.26);c.fillRect(i*s,j*s,s,s);c.fillStyle="#3d3936";c.fillRect(i*s,j*s,s,.009);c.fillRect(i*s,j*s,.009,s);}});
   // White ceiling of the forecourt: bays of 4 by 3.8 m, each divided in sixteen, with doubled ribs between.
   paint(coffer,4,3.8,128,(c,w,h,r)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){c.fillStyle=shade("#c9c2b6",.97+r()*.05);c.fillRect(i,j*.95,1,.95);}c.fillStyle="#8d867c";for(let i=0;i<4;i++){c.fillRect(i,0,.008,h);c.fillRect(0,i*.95,w,.008);}
     for(const x of [0,.34]){c.fillStyle="#6f6960";c.fillRect(x,0,.022,h);c.fillRect(0,x,w,.022);c.fillStyle="#ddd7cb";c.fillRect(x+.022,0,.03,h);c.fillRect(0,x+.022,w,.03);}});
@@ -123,7 +125,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
     for(const [z,t] of [[-30.6,1],[-21.2,-1]]){const e=window.HK_PROPS.escalator({hk,rise:6.88,angle:30,step:1,skirt:"#a9aaa8",panel:"#a9aaa8"});e.position.set(10.03,.12,z);e.rotation.y=t*Math.PI/2;podium.add(e);}
 
     // ---- signs: letters from the photographs of 16 September 2019 -----------------------------------
-    const sans="Arial,sans-serif",L=window.HK_PROPS.lettering({hk}),serif="Georgia,'Times New Roman',serif",cut={depth:.035,off:.03,colour:"#c9ab7c",side:"#7a5d31",finish:"paint",weight:400};
+    const sans="Arial,sans-serif",L=window.HK_PROPS.lettering({hk}),serif="Georgia,'Times New Roman',serif",cut={depth:.035,off:.03,colour:"#d2b190",side:"#7a5d31",finish:"paint",weight:400};
     const sign=(x,z,y,turn,s)=>{L({text:"ST REGIS",font:serif,at:[x,y,z],turn,height:.19*s,width:1.68*s,spacing:.12,...cut});L({text:"HONG KONG",font:sans,at:[x,y-.3*s,z],turn,height:.105*s,width:1*s,...cut,depth:.025,weight:600,spacing:.14});
       const g=new T.Group(),k=.00139*s,pt=([a,b])=>V((a-832)*k,(320-b)*k,0);
       const plate=[[832,140],[790,166],[745,165],[722,230],[715,290],[690,340],[705,420],[752,452],[800,457],[832,472]],sh=new T.Shape(plate.concat(plate.slice(1,-1).reverse().map(([a,b])=>[1664-a,b])).map(q=>{const p=pt(q);return new T.Vector2(p.x,p.y);}));

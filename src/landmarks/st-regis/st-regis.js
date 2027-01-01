@@ -15,7 +15,7 @@ window.buildStRegis=detail=>{
 
   // ---- materials: colours read off the photographs named in the note -------------------------
   const clad=window.HK_PROPS.cladding({hk,across:75,roofs:55,seed:"st-regis"});
-  const shell=std("shell","#d2d4d3",.5,.1,{emissive:"#8a7e77",emissiveIntensity:0}),frame=std("frame","#2d3236",.5,.3),stone=std("stone","#4b4e50",.75),ashlar=std("ashlar","#625c53",.8),slate=std("slate","#4b4846",.7),back=std("back","#322e2b",.8),walk=std("inner","#57544e",.8),louvre=std("louvre","#2c2f31",.6,.3);
+  const shell=std("shell","#d2d4d3",.5,.1,{emissive:"#6c6663",emissiveIntensity:0}),frame=std("frame","#2d3236",.5,.3),stone=std("stone","#4b4e50",.75),ashlar=std("ashlar","#625c53",.8),slate=std("slate","#4b4846",.7),back=std("back","#322e2b",.8),walk=std("inner","#57544e",.8),louvre=std("louvre","#2c2f31",.6,.3);
   const render=std("render","#bdb8aa",.85),deck=std("deck","#8c8b86",.9),paving=std("paving","#77766f",.9),metal=std("metal","#9ea3a5",.4,.6),dark=std("dark","#17191a",.8),white=std("white","#dcdad3",.6),lawn=std("lawn","#5d7a35",1),hedge=std("hedge","#4c6b2b",1);
   const ceiling=std("ceiling","#54514c",.8),beige=std("beige","#6f6454",.8),floor=std("floor","#5c5a57",.6),brass=std("brass","#8a6c45",.35,.7),yellow=std("units","#cdb878",.7),pool=std("pool","#1f7f7c",.12,.1);
   const room=std("room","#3f4b55",.2),hall=std("hall","#333c42",.2),foot=std("foot","#1e2725",.2),low=std("low","#3c4b4c",.2),link=std("link","#33474b",.2,0,{emissive:"#ffcf95",emissiveIntensity:0}),shade=std("blind","#66796f",.5),rail=std("rail","#1d2224",.15,.1);
@@ -159,15 +159,16 @@ window.buildStRegis=detail=>{
   near?.age();rooms?.finish(root);
 
   root.userData.detailViews={
-    orbit:{target:[2,52,-6],theta:-.62,phi:1.42,distance:235,fieldOfView:34},
-    street:{target:[1,22,12],theta:-.28,phi:1.64,distance:78,fieldOfView:58},
+    orbit:{target:[3,54,-4],theta:-.62,phi:1.4,distance:212,fieldOfView:34},
+    street:{target:[3,20,8],theta:-.3,phi:1.62,distance:66,fieldOfView:60},
     fold:{target:[-2,24,30],theta:-.42,phi:1.63,distance:27,fieldOfView:46},
-    entrance:{target:[5,2.6,16],theta:-.13,phi:1.53,distance:26,fieldOfView:58},
-    sign:{target:[-1.8,2,30.4],theta:-.38,phi:1.52,distance:6.2,fieldOfView:42},
-    link:{target:[14,26,2],theta:2.55,phi:1.62,distance:62,fieldOfView:48},
-    roof:{target:[-1,70,0],theta:-.55,phi:.62,distance:150,fieldOfView:44},
-    back:{target:[-2,46,-20],theta:2.7,phi:1.5,distance:170,fieldOfView:44},
-    night:{target:[1,42,0],theta:-.5,phi:1.55,distance:170,fieldOfView:44,exposure:.55,lightScale:.12}
+    entrance:{target:[3,2.9,10],theta:.1,phi:1.55,distance:19,fieldOfView:66},
+    sign:{target:[-1.8,2.1,30.4],theta:-.3,phi:1.53,distance:3.6,fieldOfView:42},
+    link:{target:[16,27,2],theta:2.5,phi:1.6,distance:52,fieldOfView:50},
+    terrace:{target:[-2,13,-43],theta:-2.5,phi:1.12,distance:27,fieldOfView:50},
+    roof:{target:[0,74,-4],theta:-.5,phi:.72,distance:150,fieldOfView:48},
+    back:{target:[2,54,-20],theta:2.7,phi:1.5,distance:205,fieldOfView:38},
+    night:{target:[3,54,-4],theta:-.45,phi:1.5,distance:205,fieldOfView:36,exposure:1.25,lightScale:[.16,.18,.24]}
   };
   root.userData.setPreviewView=id=>{const night=id==="night";hk.strength.value=night?.1:1;if(rooms)rooms.night.value=night?1:0;lamp.emissiveIntensity=night?2.2:.9;link.emissiveIntensity=night?.55:0;shell.emissiveIntensity=night?1:0;near?.night?.(night);};
   hk.finish();return root;

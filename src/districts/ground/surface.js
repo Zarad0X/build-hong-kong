@@ -8,7 +8,7 @@
 // With `clip`, a smaller box, only that much of the ground is seen, without the decks (piece.js).
 window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/7),deck=6.2}={}){
   const T=window.THREE,D=window.HK_GROUND_DATA[id],root=new T.Group();
-  const KIND={water:0,paving:1,brick:2,mixed:2.3,grass:3,earth:4,asphalt:5,kerb:6,road:7,island:8,zebra:9,tram:10,bay:11,setts:12};
+  const KIND={water:0,paving:1,brick:2,mixed:2.3,grey:2.4,grass:3,earth:4,asphalt:5,kerb:6,road:7,island:8,zebra:9,tram:10,bay:11,setts:12};
   const sheet=()=>({pos:[],road:[],kind:[],index:[]});
   const flat=sheet(),raised=sheet();
   // Areas overlap where they meet. The ground of an earlier one in the list is painted over that of a later one and
@@ -99,7 +99,7 @@ window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/
   const {paving="paving",kerb=.32}=window.HK_STREETS?.find(s=>s.id===id)??{};
   for(const c of chains.slice(1))if(c.length>3)area(metres((c[0].join()===c.at(-1).join()?c.slice(1):c).flat()),"paving");
   area(land,paving);
-  for(const want of ["earth","brick","mixed","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
+  for(const want of ["earth","brick","mixed","grey","asphalt","grass"])for(const [kind,list] of D.areas)if(kind===want&&want!=="grass")area(metres(list),kind);
   // The pavements of a measured street: from the kerbs out to the walls, which cover the rest.
   const strip=(kind,out)=>{const {origin:[ox,oz],along:[tx,tz],rows}=D.carriage;let last=null;for(const [s,a,b] of rows){const [p,q]=[a+out,b-out].map(d=>vertex(flat,ox+s*tx+d*tz,0,oz+s*tz-d*tx,kind,d,s,60,1));if(last)flat.index.push(last[0],p,q,last[0],q,last[1]);last=[p,q];}};
   if(D.carriage?.pavement)strip(D.carriage.pavement,9.5);
@@ -195,6 +195,10 @@ window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/
           if(k<1.5){ // concrete slabs
             float t=h1(floor(p/vec2(.6,.6)));vec3 c=mix(vec3(.150,.143,.130),vec3(.225,.214,.195),.35*t*near+.65*mid);
             c*=1.-.3*slab(p,vec2(.6),.006);c*=.8+.32*broad;return c*(.95+.1*fine);}
+          if(k>2.35&&k<2.5){ // dark grey bricks, .2 by .1, in herringbone: every brick covers two squares of .1, flat for two steps of the diagonal and upright for two
+            vec2 q=p/.1,i=floor(q),f=q-i;float d=mod(i.x-i.y,4.);bool up=d>1.5;vec2 one=up?i-vec2(0.,step(d,2.5)):i-vec2(d,0.),at=up?vec2(f.y+step(d,2.5),f.x):vec2(f.x+d,f.y),e=.1*min(at,vec2(2.,1.)-at);
+            float t=mix(.5,h1(one+3.),near);vec3 c=mix(vec3(.058,.051,.047),vec3(.112,.100,.093),.75*t+.25*mid);c=mix(c,vec3(.105,.095,.085),.3*smoothstep(.5,.85,n3(p*.8+20.)));
+            c*=1.-.12*smoothstep(.64,.78,n3(p*1.9+7.));return c*(1.-.6*smoothstep(.05,.01,px)*(1.-smoothstep(.003,.003+max(px,.002),min(e.x,e.y))))*(.8+.36*broad);}
           if(k<2.5){ // brick paving
             float t=h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1)));vec3 c=mix(vec3(.118,.060,.047),vec3(.205,.106,.082),mix(.5,t,near)*.6+.4*mid);
             if(k>2.1)c=mix(c*vec3(.95,1.12,1.1),mix(vec3(.13,.115,.098),vec3(.215,.192,.165),t),mix(.5,step(.5,h1(floor(vec2(p.x+.1*mod(floor(p.y/.1),2.),p.y)/vec2(.2,.1))+7.)),near));   // red and grey bricks laid mixed

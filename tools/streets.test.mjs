@@ -100,6 +100,9 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     const median=(x,z)=>{const c=ctx.HK_GROUND_DATA[id]?.carriage;return c&&Math.abs((x-c.origin[0])*c.along[1]-(z-c.origin[1])*c.along[0])<2;};
     for(const [x,z,,trunk=0] of ctx.HK_STREET_TREES[id]){if(trunk>1&&median(x/10,z/10))continue;const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
     const trees=ctx.HK_STREET_TREES[id];
+    // Nor inside a landmark, such as one built after the trees were planted: the trunk's square metre and the four around it.
+    const built=await landmarkCover(coordinates,box,true);
+    for(const [x,z] of trees)assert(![[0,0],[1,0],[-1,0],[0,1],[0,-1]].every(([a,b])=>built.has(Math.floor(x/10+a)+","+Math.floor(z/10+b))),`tree inside a landmark at ${x/10}, ${z/10}`);
     for(const [x,z,r] of trees) assert(within(box,x/10,z/10)&&r>10&&r<60,`tree at ${x/10}, ${z/10}`);
     const grown=ctx.buildStreetTrees(id),eye=new T.Vector3(0,60,0);
     const count=()=>{let copies=0,triangles=0,calls=0;grown.traverseVisible(o=>{if(!o.isMesh)return;calls++;copies+=o.count;triangles+=o.count*(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});return {copies,triangles,calls};};

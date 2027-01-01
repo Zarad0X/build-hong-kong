@@ -1,6 +1,6 @@
 // 地標四周的地面，由街區鋪：香港演藝學院（hkapa）、灣仔渡輪碼頭（wan-chai-pier）、香港瑞吉酒店（st-regis）。樓、梯級、平台、碼頭甲板和戲院一側的路緣由地標做。
 // 地標在地圖上比街面高 .38 米，所以貼着它們的地鋪在 .37 米，由斜面接到街上。照片頁見 studio/districts/wan-chai.md。
-// 學院：出口旁的灰褐磚行人路、黃褐路緣、泊位白線、戲院一側高起的深色行人路和淺色斜帶照 2019-03-03 的照片；大樓梯前的深灰褐磚地照 2022-11-15 的照片；
+// 學院：出口旁的灰褐磚行人路、黃褐路緣、泊位白線、戲院一側高起的深色行人路和淺色斜帶照 2019-03-03 的照片；大樓梯前的深灰人字磚地和最低一級前的淺色路緣照 2022-11-15 的照片；
 // 前庭、花園下層的三角平台、淺色 L 形地面和入口前的粉色地面由 2022-05-04、2025-04-15 的衛星圖讀出；各梯腳的高度取自地標（官方三維模型）。
 // 碼頭：入口前灰帶粉褐的石板照 2022-10-13 的照片，範圍和以南褐色行人路由 2022-05-04 的衛星圖讀出，黃色引路帶照 2020-07-06 的照片。
 // 瑞吉：南面紅褐磚地和車道口、東北面淺色廣場的深色橫帶由 2022-05-04 的衛星圖和 2019-10-05 的照片讀出，行人廊的淺褐石板照 2019-09-16 的照片。
@@ -13,7 +13,7 @@
     street.tilt([[p[0],-p[1],0],[q[0],-q[1],0],[q[0],-q[1],q[2]],[p[0],-p[1],p[2]]],{colour,kind:"stone",dirt:.8},[w[0]*k,0,w[1]*k]);};
   // A slope from the edge p-q, `long` metres outwards (x by the run of z), from height y down to the street, with closed sides.
   const slope=(p,q,long,y,colour,kind,o)=>{const L=far(p,q),n=[(q[1]-p[1])/L,-(q[0]-p[0])/L],a=[p[0]+n[0]*long,p[1]+n[1]*long,.04],b=[q[0]+n[0]*long,q[1]+n[1]*long,.04];
-    sheet([[...p,y],[...q,y],b,a],colour,kind,o);side([...p,y],a,q);side(b,[...q,y],p);};
+    sheet([[...p,y],[...q,y],b,a],colour,kind,o);if(!o?.open){side([...p,y],a,q);side(b,[...q,y],p);}};
   // ---- The drive: s runs along the wall of the teaching block from the court to Gloucester Road, d across to the theatre. ----
   const A=[-377.8,36.7],B=[-306.1,112.5],L=far(A,B),t=[(B[0]-A[0])/L,(B[1]-A[1])/L],n=[t[1],-t[0]],END=L+8,level=s=>s<L-1?G:G-(G-.03)*(s-L+1)/9;
   const at=(s,d,lift=0)=>[A[0]+t[0]*s+n[0]*d,A[1]+t[1]*s+n[1]*d,level(s)+lift];
@@ -38,7 +38,12 @@
     sheet([on(0,0,UP+.08),on(M,0,UP+.08),on(M,w,UP+.08),on(0,w,UP+.08)],"5a5650","stone",{dirt:.7});side([...o,UP+.08],[...p,UP+.08],q);side([...q,UP+.08],[...r,UP+.08],p);
     for(let s=3;s<M-3;s+=5)sheet([on(s,.12,UP+.106),on(s+.5,.12,UP+.106),on(s+2.3,w-.05,UP+.106),on(s+1.8,w-.05,UP+.106)],"98938a","stone",{dirt:.7});}
   // ---- Feet of the stairs and the main door: paving that rises to the lowest step. ----
-  slope([-451.9,30.75],[-458.15,37.05],-9,UP+.44,"6e655d","stone",{dirt:.8});
+  {const grey="5c595b",o={dirt:.6,open:true},p=[-451.9,30.75],q=[-458.15,37.05],a=[-458.29,24.41],b=[-464.54,30.71],l=[-450,28.6],r=[-463.2,37.2],e=[-459.9,38.9];slope(p,q,-9,UP+.44,grey,"pavers",o);
+    for(const [t,u,v] of [[p,l,a],[q,b,r],[q,r,e]])sheet([[...t,UP+.44],[...u,.04],[...v,.04]],grey,"pavers",o);side([...q,UP+.44],[...e,.04],r,grey);   // it falls away to both sides as well
+    // Round that slope the same bricks lie flat, from the pavement of Fenwick Pier Street to the wall of glass blocks: the ring of the "grey" ground in wan-chai.js, which the next area covers on the map.
+    area([l,a,b,r,[-467.5,32.3],[-467.5,24],[-456.1,21.6],[-452.6,20.4],[-451.9,22.6],[-449.2,28.1]],grey,{...o,kind:"pavers",y:.04});
+    // The pale kerbstones at the lowest step, .4 m wide.
+    sheet([[-451.95,30.8,UP+.465],[-458.15,37.05,UP+.465],[-458.43,36.77,UP+.435],[-452.23,30.52,UP+.435]],"c4c0b6","stone",{dirt:.4});}
   slope([-389.8,99.4],[-396,105.6],5,UP+.09,"a3918a","stone");
   slope([-367.1,110.95],[-379.9,110.55],4.2,G,"a3918a","stone");slope([-357.1,101.45],[-367.1,110.95],4.2,G,"a3918a","stone");
   sheet([[-367.1,110.95,G],[-367.23,115.15,.04],[-364.2,113.99,.04]],"a3918a","stone");

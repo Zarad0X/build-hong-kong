@@ -61,15 +61,23 @@
     ],
     [
       "annex",
-      "新翼"
+      "行政樓"
+    ],
+    [
+      "hall",
+      "中庭"
     ],
     [
       "roof",
       "屋頂"
+    ],
+    [
+      "night",
+      "夜景"
     ]
   ],
   "scenery": [],
-  "props": [],
+  "props": ["cladding","grove","lettering","railing","rooms","street","weather"],
   "shadows": true,
   "closeUp": [
     203,

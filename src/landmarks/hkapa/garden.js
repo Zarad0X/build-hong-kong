@@ -21,18 +21,18 @@
     rail(wave,4.9);rail([[-95.7,-21.6],[-85.6,-11.6]],4.9);rail([[-80.4,-5.7],[-80.4,-1.3],[-77.7,-1.3],[-69.9,6.8],[-69.8,8.8]],4.5);rail([[-80.4,-5.7],[-65.7,8.8],[-63.1,11]],4.5);rail(low,4.8);
 
     // A flight from the foot (left end, right end, seen going up) to the top, `n` risers.
-    const flight=([ax,az],[bx,bz],[dx,dz],run,y0,y1,n)=>{for(let i=0;i<n;i++){const y=y0+(y1-y0)*(i+1)/n,q=i*run/n,e=run/n,P=(x,z,k)=>[x+dx*k,z+dz*k];const a=P(ax,az,q),b=P(bx,bz,q),c=P(bx,bz,q+e),d=P(ax,az,q+e),y_=y-(y1-y0)/n;
-      quad(g,m.step,[a[0],y_,a[1]],[b[0],y_,b[1]],[b[0],y,b[1]],[a[0],y,a[1]]);quad(g,m.step,[a[0],y,a[1]],[b[0],y,b[1]],[c[0],y,c[1]],[d[0],y,d[1]]);}};
+    const flight=([ax,az],[bx,bz],[dx,dz],run,y0,y1,n,tread=m.step)=>{for(let i=0;i<n;i++){const y=y0+(y1-y0)*(i+1)/n,q=i*run/n,e=run/n,P=(x,z,k)=>[x+dx*k,z+dz*k];const a=P(ax,az,q),b=P(bx,bz,q),c=P(bx,bz,q+e),d=P(ax,az,q+e),y_=y-(y1-y0)/n;
+      quad(g,m.step,[a[0],y_,a[1]],[b[0],y_,b[1]],[b[0],y,b[1]],[a[0],y,a[1]]);quad(g,tread,[a[0],y,a[1]],[b[0],y,b[1]],[c[0],y,c[1]],[d[0],y,d[1]]);}};
     const r2=Math.SQRT1_2;
     // North-west, 8.85 m wide between solid flanks: 13 risers, a landing, 7 more, 0.155 m each. Read off the photograph of
     // 2022-11, which puts the foot 1.4 m nearer the gate than the official model does.
     const up=([x,z],u)=>[x+u*r2,z+u*r2],N=[-95.2,-33.7],O=[-101.46,-27.44];
-    flight(up(N,1.93),up(O,1.93),[r2,r2],3.67,.45,2.47,13);sheet(g,m.step,[up(N,5.5),up(O,5.5),up(O,6.4),up(N,6.4)],2.47);flight(up(N,6.3),up(O,6.3),[r2,r2],1.95,2.47,Y,7);
+    flight(up(N,1.93),up(O,1.93),[r2,r2],3.67,.45,2.47,13,m.slate);sheet(g,m.slate,[up(N,5.5),up(O,5.5),up(O,6.4),up(N,6.4)],2.47);flight(up(N,6.3),up(O,6.3),[r2,r2],1.95,2.47,Y,7,m.slate);
     const cheek=(a,b,y0,y1,t=.28)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*t,(b[0]-a[0])/l*t],v=(p,k,y)=>[p[0]+n[0]*k,y,p[1]+n[1]*k];
       for(const k of[1,-1]){const q=[v(a,k,0),v(b,k,0),v(b,k,y1),v(a,k,y0)];quad(g,C,...(k>0?q:q.reverse()));}quad(g,C,v(a,1,y0),v(b,1,y1),v(b,-1,y1),v(a,-1,y0));quad(g,C,v(a,-1,0),v(a,1,0),v(a,1,y0),v(a,-1,y0));quad(g,C,v(b,1,0),v(b,-1,0),v(b,-1,y1),v(b,1,y1));};
     cheek(up([-95.4,-33.9],6.3),up([-95.4,-33.9],9.4),3.5,4.75);cheek(up([-101.66,-27.24],1.6),up([-101.66,-27.24],9.5),1.43,4.75);
     block(g,C,[[-94.25,-32.75],[-92.55,-34.45],[-89.1,-31],[-90.8,-29.3]],0,3.55,{deck:3.55,roof:C,skip:[[-93.4,-33.6]]});   // north flank, with its panel of glass blocks
-    wall(g,C,[-92.55,-34.45],[-94.25,-32.75],0,3.55,[[.3,1.75,1.2,3.2,"n"]]);
+    wall(g,C,[-92.55,-34.45],[-94.25,-32.75],0,3.55,[[.1,1.55,1.15,3.3,"n"]]);
     // South: from the corner of Gloucester Road, 14 risers, a landing at 2.2, 9 more.
     flight([-36.1,40.6],[-30,34.5],[-r2,-r2],4.4,.1,2.2,14);sheet(g,m.pave,[[-39.2,37.4],[-33.2,31.3],[-37.8,29.9],[-42.4,34.5]],2.2);flight([-42.4,34.5],[-37.8,29.9],[-r2,-r2],3.3,2.2,Y,9);
     cheek([-36,41.85],[-44.9,32.95],1.3,4.8,.62);
@@ -62,7 +62,7 @@
     const sky=[-41.2,-26.1],half=x=>Math.min(14.9,4.6+(x+41.2)*.845);   // glazed trapezium, bars 1.5 m apart
     for(let i=1;i<bow.length;i++){const[a,b]=[bow[i-1],bow[i]],n=Math.ceil((b[0]-a[0])/1.5);for(let j=0;j<n;j++){const x0=a[0]+(b[0]-a[0])*j/n,x1=a[0]+(b[0]-a[0])*(j+1)/n,y0=over(x0),y1=over(x1),z=(x,s)=>edge(Math.min(x,x<-22.49?-22.5:x),s),c=(x0+x1)/2,lit=c>sky[0]&&c<sky[1];
       const e0=x0>=-22.5?[-25.3,23.5]:[edge(x0,-1),edge(x0,1)],e1=x1>-22.5?[-25.3,23.5]:[edge(x1,-1),edge(x1,1)],strip=(k,p0,q0,p1,q1)=>{quad(g,k,[x0,y0,q0],[x1,y1,q1],[x1,y1,p1],[x0,y0,p0]);};
-      if(lit){const h0=half(x0),h1=half(x1);strip(m.sheet,e0[0],-h0-.9,e1[0],-h1-.9);strip(m.atrium,-h0-.9,h0-.9,-h1-.9,h1-.9);strip(m.sheet,h0-.9,e0[1],h1-.9,e1[1]);bar(g,m.white,[x0,y0+.05,-h0-.9],[x0,y0+.05,h0-.9],.16,.16);}
+      if(lit){const h0=half(x0),h1=half(x1);strip(m.sheet,e0[0],-h0-.9,e1[0],-h1-.9);strip(m.sky,-h0-.9,h0-.9,-h1-.9,h1-.9);strip(m.sheet,h0-.9,e0[1],h1-.9,e1[1]);bar(g,m.white,[x0,y0+.05,-h0-.9],[x0,y0+.05,h0-.9],.16,.16);}
       else strip(m.sheet,e0[0],e0[1],e1[0],e1[1]);
       quad(g,m.grey,[x0,y0-.25,e0[0]],[x1,y1-.25,e1[0]],[x1,y1-.25,e1[1]],[x0,y0-.25,e0[1]]);
       for(const s of[0,1])bar(g,m.white,[x0,y0-.12,e0[s]],[x1,y1-.12,e1[s]],.3,.4);}}
@@ -84,6 +84,8 @@
     entrance:{target:[-8,6,38],theta:-.5,phi:1.52,distance:34,fieldOfView:55},
     garden:{target:[-48,8,-4],theta:-1.9,phi:1.2,distance:80,fieldOfView:50},
     annex:{target:[72,25,-45],theta:2.55,phi:1.5,distance:95,fieldOfView:50},
-    roof:{target:[10,15,0],theta:-.5,phi:.75,span:150,frameWidth:215}
+    roof:{target:[10,15,0],theta:-.5,phi:.75,span:150,frameWidth:215},
+    hall:{target:[8,7,4],theta:-.95,phi:1.5,distance:13,fieldOfView:78},
+    night:{target:[6,14,34],theta:-.6,phi:1.5,distance:88,fieldOfView:52}
   };
 })();

@@ -1,9 +1,11 @@
-// 香港演藝學院（地標 hkapa）四周的地面：車道和前庭、兩旁行人路、泊位、大樓梯腳、花園下層、告士打道入口前。樓、梯級、花園平台和戲院一側的路緣由地標做。
-// 依據：出口旁的灰褐磚行人路、黃褐路緣、泊位白線、戲院一側高起的深色行人路和淺色斜帶照 2019-03-03 的照片；大樓梯前的深灰褐磚地照 2022-11-15 的照片；
-// 前庭、花園下層的三角平台、淺色 L 形地面和入口前的粉色地面由 2022-05-04、2025-04-15 的衛星圖讀出；各梯腳的高度取自地標（官方三維模型）。照片頁見 studio/districts/wan-chai.md。
-// 推斷：行人路和泊位的長闊、三角平台牆身的材料、各斜面的長度。
-// 地標在地圖上比街面高 .38 米，所以學院的地面鋪在 .37 米，由斜面接到街上。
-(window.HK_WC_SIDES??={}).academy={cuts:[],shrubs:[],make(kit){
+// 地標四周的地面，由街區鋪：香港演藝學院（hkapa）、灣仔渡輪碼頭（wan-chai-pier）、香港瑞吉酒店（st-regis）。樓、梯級、平台、碼頭甲板和戲院一側的路緣由地標做。
+// 地標在地圖上比街面高 .38 米，所以貼着它們的地鋪在 .37 米，由斜面接到街上。照片頁見 studio/districts/wan-chai.md。
+// 學院：出口旁的灰褐磚行人路、黃褐路緣、泊位白線、戲院一側高起的深色行人路和淺色斜帶照 2019-03-03 的照片；大樓梯前的深灰褐磚地照 2022-11-15 的照片；
+// 前庭、花園下層的三角平台、淺色 L 形地面和入口前的粉色地面由 2022-05-04、2025-04-15 的衛星圖讀出；各梯腳的高度取自地標（官方三維模型）。
+// 碼頭：入口前灰帶粉褐的石板照 2022-10-13 的照片，範圍和以南褐色行人路由 2022-05-04 的衛星圖讀出，黃色引路帶照 2020-07-06 的照片。
+// 瑞吉：南面紅褐磚地和車道口、東北面淺色廣場的深色橫帶由 2022-05-04 的衛星圖和 2019-10-05 的照片讀出，行人廊的淺褐石板照 2019-09-16 的照片。
+// 推斷：行人路和泊位的長闊、三角平台牆身的材料、各斜面的長度、引路帶的走線、廣場橫帶的闊度。
+(window.HK_WC_SIDES??={}).aprons={cuts:[],shrubs:[],make(kit){
   const K=window.HK_WC_KIT(kit),{street}=kit,{far,wall,area}=K,UP=.38,G=UP-.01,UPWARD=[0,1,0];
   const sheet=(pts,colour,kind,o={})=>street.tilt(pts.map(([x,z,y])=>[x,-z,y]),{colour,kind,dirt:.5,...o},UPWARD);
   // A closing face under the edge p-q, turned away from the point `from`.
@@ -46,4 +48,27 @@
     area([[-455.3,44.5],[-454.3,46],[-447.6,54],d,e,[-420.5,80.6],[-421,85.4],[-455.6,85.4]],"c1beb4",{kind:"stone",y:.036,dirt:.35});
     area([c,d,e,[-428.6,74.2],[-432,70.4],[-437.5,64],[-441.9,59.6]],"a89c8e",{kind:"tile",y:top,dirt:.5});
     for(const [p,q] of [[c,d],[d,e]]){const F=wall(p,q);F.box(0,far(p,q),0,top-.05,-.12,.12,{colour:"a9a297",kind:"stone",dirt:.9});F.box(0,far(p,q),top-.1,top+.3,-.17,.17,{colour:"b4ada2",kind:"stone",dirt:.5});}}
+
+  // ==== A floor level with a landmark and the slopes round it. `ring` [x, z, width of the slope along the edge that starts here], in metres of the landmark;
+  // width 0 is an upright edge. `put` turns the landmark's metres into those of the area. ====
+  const apron=(ring,put,floor,ramp=floor,y=G)=>{const T=window.THREE,m=ring.length,turn=Math.sign(ring.reduce((n,p,i)=>{const q=ring[(i+1)%m];return n+p[0]*q[1]-q[0]*p[1];},0)),P=(p,h)=>[...put(p[0],p[1]),h];
+    const edge=i=>{const p=ring[i],q=ring[(i+1)%m],l=far(p,q),t=[(q[0]-p[0])/l,(q[1]-p[1])/l],o=[t[1]*turn,-t[0]*turn];return {p,q,t,o,w:p[2],c:p[0]*o[0]+p[1]*o[1]+p[2]};};
+    const E=ring.map((_,i)=>edge(i)),outer=E.map((e,i)=>{const b=E[(i+m-1)%m],k=b.o[0]*e.o[1]-b.o[1]*e.o[0];return Math.abs(k)<.05?[e.p[0]+e.o[0]*Math.max(b.w,e.w),e.p[1]+e.o[1]*Math.max(b.w,e.w)]:[(b.c*e.o[1]-e.c*b.o[1])/k,(b.o[0]*e.c-e.o[0]*b.c)/k];});   // where two slopes meet
+    for(const k of T.ShapeUtils.triangulateShape(ring.map(p=>new T.Vector2(p[0],p[1])),[]))sheet(k.map(i=>P(ring[i],y)),floor,"stone");
+    E.forEach((e,i)=>{const a=outer[i],b=outer[(i+1)%m];if(e.w){sheet([P(e.p,y),P(e.q,y),P(b,.03),P(a,.03)],typeof ramp==="string"?ramp:ramp(i),"stone");return;}
+      const inside=P([(e.p[0]+e.q[0])/2-e.o[0],(e.p[1]+e.q[1])/2-e.o[1]],0);side(P(e.p,y),P(e.q,y),inside);side(P(a,.03),P(e.p,y),inside);side(P(e.q,y),P(b,.03),inside);});};
+  const stand=(x,z,heading)=>{const a=heading*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return (u,v)=>[c*u-s*v+x,s*u+c*v+z];};
+
+  // ==== 灣仔渡輪碼頭：甲板南邊以外的廣場，和有蓋行人路所在的一條。 ====
+  {const put=stand(331.76,-288.33,-6),dot=(a,b,w=.3)=>{const l=far(a,b),n=[-(b[1]-a[1])/l*w/2,(b[0]-a[0])/l*w/2];sheet([[a,1],[b,1],[b,-1],[a,-1]].map(([p,k])=>[...put(p[0]+n[0]*k,p[1]+n[1]*k),G+.026]),"c0963a","stone",{dirt:.4});};
+    apron([[-19.35,43.1,0],[19.05,43.1,6],[19.05,63,5],[9.74,63,0],[7.2,80.9,0],[7.4,110.7,5],[2.06,109.9,0],[-9.9,108.9,0],[-6.5,59.3,0],[-6.5,53,5.5],[-19.35,53,6]],put,"8a8480");
+    for(const l of [[[-1.8,43.4],[-1.8,70],[1.5,77.2],[2.4,109.4]]])for(let i=1;i<l.length;i++)dot(l[i-1],l[i]);}
+
+  // ==== 香港瑞吉酒店：懸挑下面的行人廊和四周的斜面；門廊自己的地高 .12 米，車道在開口前升上去。 ====
+  {const put=stand(190.64,74.11,-4.45),BRICK="9a6a55",PALE="a79a8b",at=(x,z,y)=>[...put(x,z),y];
+    apron([[-17.4,-52.6,4.5],[13.7,-52.6,4.5],[13.7,-1.7,4.5],[33.7,-1.7,0],[33.7,36.4,4.2],[-17.4,36.4,3.8]],put,PALE,i=>i===4?BRICK:"8b8781");
+    sheet([at(.3,30.45,UP+.12),at(12.8,30.45,UP+.12),at(12.8,32,G+.03),at(.3,32,G+.03)],PALE,"stone");
+    sheet([at(.6,32.5,G+.03),at(12.5,32.5,G+.03),at(12.5,36.4,G+.03),at(.6,36.4,G+.03)],"5d5a57","stone");sheet([at(.6,36.4,G+.03),at(12.5,36.4,G+.03),at(14.2,40.6,.06),at(-.9,40.6,.06)],"5d5a57","stone");
+    // The pale square north of the China Resources Building.
+    area([[18.3,-44],[56,-44],[56,-9],[34.4,-9],[34.4,-6.3],[18.3,-6.3]].map(p=>put(...p)),"b9a895",{kind:"stone",y:.036,dirt:.4});for(const z of [-40,-34.5,-29,-23.5,-18,-12.5])area([[18.3,z],[56,z],[56,z+.7],[18.3,z+.7]].map(p=>put(...p)),"5f5b58",{kind:"stone",y:.064,dirt:.4});}
 }};

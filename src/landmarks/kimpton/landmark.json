@@ -1,0 +1,92 @@
+{
+  "id": "kimpton",
+  "name": "金普頓酒店",
+  "english": "Kimpton Tsim Sha Tsui Hong Kong",
+  "district": "尖沙咀",
+  "year": 2025,
+  "builder": "buildKimpton",
+  "order": 1089,
+  "coordinates": [
+    114.173872,
+    22.295941
+  ],
+  "heading": 0,
+  "height": 175,
+  "breadth": 54,
+  "shape": "轉角形的藍玻璃高樓：向南和向東兩面都像梯級一樣逐格向東南角踏出，白色直鰭由左至右逐級升高，天台有一座圓頭玻璃機房。",
+  "credit": "巴馬丹拿 P&T · 2025 年 9 月開業",
+  "builtBy": "",
+  "sources": [
+    [
+      "香港建築師學會 2025 年年獎：An ICON Reimagined",
+      "https://hkia.net/en/awards-gallery/2/hkia-awards/detail/255"
+    ],
+    [
+      "CTBUH：175 米、地上 43 層、495 間客房",
+      "https://www.skyscrapercenter.com/building/kimpton-hong-kong/41036"
+    ],
+    [
+      "維基共享：重建後的海員之家（2026-06）",
+      "https://commons.wikimedia.org/wiki/File:The_Mariners_after_rebuild.jpg"
+    ],
+    [
+      "OpenStreetMap 輪廓",
+      "https://www.openstreetmap.org/way/1430321985"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "harbour",
+      "海港一面"
+    ],
+    [
+      "street",
+      "中間道"
+    ],
+    [
+      "entrance",
+      "酒店入口"
+    ],
+    [
+      "garden",
+      "訊號山一面"
+    ],
+    [
+      "back",
+      "背面"
+    ],
+    [
+      "roof",
+      "天台"
+    ],
+    [
+      "night",
+      "夜景"
+    ]
+  ],
+  "scenery": [
+    "kimpton_ground"
+  ],
+  "props": [
+    "cladding",
+    "grove",
+    "lettering",
+    "railing",
+    "rooms",
+    "street",
+    "weather"
+  ],
+  "shadows": true,
+  "closeUp": [
+    70,
+    90,
+    190
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 17.2,
+  "pinBearing": 20
+}

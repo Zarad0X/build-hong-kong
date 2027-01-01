@@ -81,7 +81,7 @@
   };
   S.views={
     street:{target:[12,15,30],theta:-.55,phi:1.5,distance:95,fieldOfView:52},
-    entrance:{target:[-8,6,38],theta:-.5,phi:1.52,distance:34,fieldOfView:55},
+    entrance:{target:[-7.5,4.2,38.5],theta:-.5,phi:1.67,distance:25,fieldOfView:58},
     garden:{target:[-48,8,-4],theta:-1.9,phi:1.2,distance:80,fieldOfView:50},
     annex:{target:[72,25,-45],theta:2.55,phi:1.5,distance:95,fieldOfView:50},
     roof:{target:[10,15,0],theta:-.5,phi:.75,span:150,frameWidth:215},

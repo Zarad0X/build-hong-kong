@@ -35,6 +35,14 @@ window.HK_STREETS=[
       "districts/ground/blocks.js","districts/ground/tst-blocks.js",
       "districts/ground/fronts.js","districts/ground/old.js","districts/ground/tst-west.js","districts/ground/tst-east.js","districts/ground/tst-north.js","districts/ground/tst-one.js","districts/ground/tst-lanes.js","districts/ground/tst-park.js","districts/ground/tst-salisbury.js","districts/ground/tst-terrace.js","districts/ground/tst-garden.js","districts/ground/tst-museum.js","districts/ground/tst-kimberley.js","districts/ground/tst-signs.js","districts/ground/tst-fronts.js"],
     planting:["districts/ground/trees.js","districts/ground/tst-trees.js","districts/ground/tst-traffic.js"]},
+  {id:"wan-chai",coordinates:[114.1730,22.2808],box:[-480,-640,490,330],blocks:[-463,-600,412,240],
+    within:[[-463,-600],[412,-600],[412,193],[381,196],[346,199],[179,217],[161,219],[60,231],[27,234],[-418,218],[-463,216]],asphalt:[2.2,1.98,1.82],brick:[1.31,1.38,1.33],leaves:[.8,.72,1.5],props:["grove"],
+    scripts:["districts/ground/surface.js","districts/ground/wan-chai.js",
+      "districts/ground/blocks.js","districts/ground/wan-chai-blocks.js",
+      "districts/ground/walkways.js","districts/ground/wan-chai-walkways.js",
+      "districts/ground/fronts.js","districts/ground/wan-chai-signs.js","districts/ground/wan-chai-shrubs.js","districts/ground/wan-chai-kit.js",
+      "districts/ground/wan-chai-works.js","districts/ground/wan-chai-garden.js","districts/ground/wan-chai-aprons.js","districts/ground/wan-chai-roads.js","districts/ground/wan-chai-podiums.js","districts/ground/wan-chai-fronts.js","districts/ground/wan-chai-shore.js"],
+    planting:["districts/ground/trees.js","districts/ground/wan-chai-trees.js"]},
 ];
 // What lays a piece of such a surface round one landmark in the viewer ("streets" in its landmark.json), with the area's own ground. The last
 // of them also sets a landmark beside the one it is joined to ("beside").

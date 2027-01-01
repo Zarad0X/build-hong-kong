@@ -7,7 +7,7 @@ const jobs={
   async site(place){
     const {atlasContext}=await import("./sandbox.mjs"),{siteReport}=await import("./site.mjs");
     const ctx=await atlasContext();
-    await ctx.HK_LOADER.load(place.id,"close");
+    await ctx.HK_LOADER.load(place.id,"viewer");
     return siteReport(ctx,ctx.buildHongKongLandmark(place.id));
   }
 };

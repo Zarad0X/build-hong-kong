@@ -57,6 +57,9 @@ window.buildConventionPlaza=detail=>{
     green:pane("#a3b8af","#50665e",{see:.3,sunk:.1,pane:[3,3.32],joint:50,line:"#7c8883",roofs:0,mirror:far?.6:.24}),
     // Low window strip at the foot of the link: dark blue-green, a bar every 3 m (January 2019, October 2020).
     strip:pane("#7d9096","#1f2a2f",{see:.72,pane:[3,2.1],joint:60,line:"#7f8584",roofs:0,mirror:far?.6:.42}),
+    // East side of the link (m21, e16): fine-ribbed grey-green panels, green glass, the dark behind the rods.
+    ribbed:clad.metal(mat("#a0a9a5",.6,.1),{sky:"#a6afab",town:"#848d89",ribs:{pitch:130,width:60,depth:40,run:"across",behind:.62},matte:.85}),jade:pane("#7c9f8f","#4b6e5f",{sunk:.08,pane:[2.2,.9],joint:40,line:"#3c5148",roofs:0,mirror:far?.3:.24}),well:mat("#3b3e44",.95,0),
+    greenDeep:pane("#7f9198","#2c3639",{see:.22,sunk:.3,pane:[3,3.32],joint:50,line:"#596466",roofs:0,mirror:far?.6:.34}),dim:mat("#4a4a48",.95,0),linkRoof:stone("#aaa79f",[1200,1200],{bond:0,vary:.1,joint:22,grout:"#7d7a73",plain:true}),
     white:mat("#dcdcd6",.6,.1),render:stone("#bdbab4",[1500,600],{grout:"#96938d",vary:.05,plain:true}),post:mat("#bfbeb8",.8,0),drum:mat("#d3d2cf",.55,0,{emissive:"#b4b4b2",emissiveIntensity:1,
       // Daylight from the road falls on the front of the porch columns and dies away round them.
       emissiveMap:hk.canvas(128,4,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);for(const[t,v]of[[0,232],[.12,255],[.3,150],[.5,96],[.72,120],[.9,200],[1,232]])g.addColorStop(t,`rgb(${v},${v},${v})`);c.fillStyle=g;c.fillRect(0,0,w,h);})}),grey:mat("#8c8c8a",.85,0),warm:mat("#e9c990",.7,0,{emissive:"#c8954a",emissiveIntensity:.55}),under:clad.tile(mat("#85837e",.9,0,{emissive:"#4b4a46",emissiveIntensity:.3}),{color:"#85837e",grout:"#63625e",size:[3000,1200],joint:20,bond:0,vary:.05,gloss:.05,uv:true}),lamp:mat("#fff4dc",.5,0,{emissive:"#ffe9bd",emissiveIntensity:1}),
@@ -65,7 +68,7 @@ window.buildConventionPlaza=detail=>{
     terrace:stone("#b0a394",[600,600],{bond:0,vary:.1}),deck:mat("#8f7a5e",.9,0),slat:mat("#9a8158",.8,0),soil:mat(far?"#51603c":"#4a4636",1,0),lawn:mat("#4c6626",1,0),tennis:mat("#5f7d5a",.95,0),tennisOut:mat("#7f9a6c",.95,0),line:mat("#dfe5dc",.9,0),
     lagoon:stone("#4b9fa8",[600,600],{grout:"#78bcc2",joint:22,bond:0,gloss:.4,vary:.08,relief:0,plain:true}),play:stone("#58a8a4",[400,400],{grout:"#86c2bd",joint:18,bond:0,gloss:.35,relief:0,plain:true}),blue:stone("#3a72b4",[400,400],{grout:"#6c9bcd",joint:18,bond:0,gloss:.4,relief:0,plain:true}),sky:pane("#8b9aa6","#39424a",{pane:[2,2],joint:90,line:"#8a8f90",roofs:0,mirror:.7}),black:mat("#1b1c1e",.7,.1)
   };
-  deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.acrossDark,.16);deep.set(m.night,.3);deep.set(m.slot,.12);for(const k of[m.louvre,m.night])wide.set(k,1.5);wide.set(m.across,1.15);wide.set(m.acrossDark,1.3);
+  deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.acrossDark,.16);deep.set(m.night,.3);deep.set(m.slot,.12);deep.set(m.ribbed,.1);deep.set(m.well,.3);for(const k of[m.louvre,m.night])wide.set(k,1.5);wide.set(m.across,1.15);wide.set(m.acrossDark,1.3);
   const plants=window.HK_PROPS.grove({group:garden,seed:"convention-plaza"},detail);
   const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,porch,high,far};
   const bags=new Map(),bag=(k,g=body)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};

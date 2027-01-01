@@ -21,7 +21,7 @@
 | 西北遠景 | [2015-07-17](https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong_%28clear_view%29.JPG)、[2015-07-17](https://commons.wikimedia.org/wiki/File:Convention_Plaza_Apartments_%28clear_view%29.JPG) | 塔頂、石帶粗細 | 高 |
 | 西北、西南角仰望 | [2014-08-22](https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong.JPG)、[2014-08-22](https://commons.wikimedia.org/wiki/File:Convention_Plaza_Apartments.JPG) | 柱廊、黑框、切角 | 中，較舊 |
 | 港灣道入口 | [2005-11-27](https://commons.wikimedia.org/wiki/File:HKCEC,_Harbour_Road_Entrance.jpg)、[2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_July_2021_S64_05.jpg)、[2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_July_2021_S64_04.jpg)、[2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_Hong_Kong_Convention_and_Exhibition_Centre_sculpture_July_2021_S64.jpg) | 弧形玻璃、石樑、柱、斜牆；2021 年與 2005 年格局相同 | 高 |
-| 中庭連接段東面 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_construction_site_March_2021_SS2.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)、[2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_Central_Plaza_HKCEC_Great_Eagle_Centre_Harbour_Centre_Convention_Avenue_July_2021_SS2_01.jpg) | 石牆轉橫百葉、兩層灰牆和窗帶、拱形桁架 | 高 |
+| 中庭連接段東面 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_construction_site_March_2021_SS2.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)、[2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_Central_Plaza_HKCEC_Great_Eagle_Centre_Harbour_Centre_Convention_Avenue_July_2021_SS2_01.jpg) | 石牆轉橫百葉、兩層灰牆和窗帶、拱形桁架 | 高 |
 | 萬麗酒店東北角 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Renaissance_Harbour_View_Hotel_n_red_flagpole_July_2021_SS2.jpg) | 大堂吧一整層高玻璃、石樑、銀色橫條門框、酒店名、三支旗杆 | 高 |
 | 辦公樓東南角 | [2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_July_2021_S64_01.jpg)、[2020-07-14](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_1_Harbour_Road_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_%E6%9C%83%E5%B1%95%E5%BB%A3%E5%A0%B4%E8%BE%A6%E5%85%AC%E5%A4%A7%E6%A8%93_Convention_Plaza_Office_Tower_name_sign_July_2020_SS2.jpg) | 圓柱承托的切角、柱後的玻璃和石帶、柱上的樓名 | 高 |
 | 港灣道入口的花槽、雕塑、牆字 | [2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_Hong_Kong_Convention_and_Exhibition_Centre_sculpture_July_2021_S64.jpg)、[2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_July_2021_S64_03.jpg)、[2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_July_2021_S64_04.jpg)、[2021-07-16](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_July_2021_S64_05.jpg) | 「港灣道入口 Harbour Road Entrance」、弧形石樑上的中英文名、矮牆上的英文名 | 高 |
@@ -32,7 +32,7 @@
 | 擴建工程 | [2008-10](https://commons.wikimedia.org/wiki/File:HKCEC_Expansion_Project_200810.jpg) | 連接段未封前的北面石框 | 中 |
 | 百科 | https://zh.wikipedia.org/wiki/香港會議展覽中心 、https://zh.wikipedia.org/wiki/會展廣場辦公大樓 | 1988 年 11 月 25 日開幕；伍振民建築師事務所設計 | 中 |
 
-還缺甚麼：君悅入口外面的近年照片；連接段底下的柱位；平台花園的近照；北面玻璃牆後面的照片；西面車道的高度。
+還缺甚麼：君悅入口外面的近年照片；連接段底下和天台的近照；平台花園的近照；北面玻璃牆後面的照片；西面車道的高度。
 
 ## 特徵表
 
@@ -53,7 +53,7 @@
 | 基座石帶 | 東、南兩面由下至上 11 條，每條約 2.1 米，腳在 4.2、8.1、11.8、15.6、20.0、24.0、29.7、36.0、42.1、46.4、49.9 米；西面 7 條；頂上一格是深色直百葉；南牆 x 57.8 至 67 米全是橫百葉 | `npm run ruler -- convention-plaza --datum 3.9 --faces`；[2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_bus_stop_n_hotel_facade_March_2023_Px3_02.jpg)、[2021-08-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Harbour_Road_Central_Plaza_flagpoles_HKCEC_Convention_Tower_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_North_August_2021_SS2.jpg) | 量度 | 分條牆工法，東西兩張表 | 符合：西南角三行近黑百葉按 2014 年照片；南牆頂一行和右段三行的上半截百葉按 2021 年照片 |
 | 主色 | 石：灰褐 #a8a29c，有黑、灰、白晶點；圓柱 #d3d0cb；門廊圓柱淺白灰；塔身玻璃：灰中帶米的銀灰，陰天遠看 #babebe；連接段綠玻璃 #75837d；百葉 #676567 | [2015-07-17](https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong_%28clear_view%29.JPG)、[2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_bus_stop_n_hotel_facade_March_2023_Px3_02.jpg)、[2026-09-11](https://commons.wikimedia.org/wiki/File:Convention_Plaza_11-09-2026%281%29.jpg)、[2021-08-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Harbour_Road_Central_Plaza_flagpoles_HKCEC_Convention_Tower_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_North_August_2021_SS2.jpg) | 照片 | 共用幕牆 cladding.glass；石用 cladding.tile，顏色由照片讀取 | 近似：塔身、連接段、石、百葉的平均色與照片接近；石面和百葉比照片乾淨 |
 | 玻璃分格 | 辦公樓東南切角一層 18 格，每格約 1.34 米；會景閣西面約 23 格，每格約 1.14 米；酒店未數 | [2026-09-11](https://commons.wikimedia.org/wiki/File:Convention_Plaza_11-09-2026%281%29.jpg)、[2015-07-17](https://commons.wikimedia.org/wiki/File:Convention_Plaza_Apartments_%28clear_view%29.JPG) | 量度 | cladding.glass 的 pane | 近似：辦公樓、會景閣按照片數格，酒店借用會景閣的格距；玻璃退入 12 厘米，有豎框、窗簾和燈；四個朝向各有天空色和對面樓的深色倒影 |
-| ★ 與新翼之間的中庭連接段 | 由舊翼北牆到新翼外牆全條；離地 8.6 米；西退級 37.3、40.4、47.9、52 米，東面 37.3 米外牆向海弧出至 x 109 米；屋頂花園 52 米，草地圍成兩道弧；兩條拱形桁架相隔 27 米，頂約 67.9 米。西面白板 15 行，行距 1.335 米，缺第 10 行；三片翼形白簷，北端收回連接段的短北牆，離新翼玻璃約 3 米；z −114 以北有石和深色玻璃的基座，中間兩道橫檔，一直收窄到新翼西廳的玻璃，末端闊約 0.7 米。東面每兩層 7.6 米一組：黑縫、灰百葉、白帶、綠玻璃 | [2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_01.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_construction_site_March_2021_SS2.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)、[2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg)；`npm run ruler -- hkcec --faces` | 量度 | 專門做：`link.js` 一個檔做全條，在新翼外牆線自己封口 | 近似：白板、斜撐、玻璃後的樓面和燈、底下車道燈都有；靠舊翼一段疏密、北端封口牆、地面樓梯間外觀為推斷 |
+| ★ 與新翼之間的中庭連接段 | 由舊翼北牆到新翼外牆全條；離地 8.6 米；西退級 37.4、40.4、47.9、52 米，外牆女兒牆頂 38.5 米，東面向海弧出至 x 109 米；屋頂花園 52 米，草地圍成兩道弧；兩條拱形桁架相隔 27 米，頂約 67.9 米。西面白板 15 行，行距 1.335 米，缺第 10 行；三片翼形白簷厚 0.8 米、邊緣圓渾，各由一條白板離牆伸出，板間玻璃綠色貼面和深色退入相間，北端收回連接段的短北牆，離新翼玻璃約 3 米；z −114 以北有石和深色玻璃的基座，中間兩道橫檔，一直收窄到新翼西廳的玻璃，末端闊約 0.7 米。東面每兩層 7.5 米一組：兩條白色薄簷夾一行深綠玻璃（16.5、24.1、31.5 米），其下深色百葉前橫着白圓條、灰綠細條板、白帶，再重複；z −109 以南綠玻璃改為白帶；下緣兩級淺色收邊，下級縮入 0.65 米、底 7.75 米；北端 31 米以上多伸約 1 米，交界一道黑色凹縫。底下：官方模型的柱、牆和房間，東端斜牆淺色，旁邊是暗通道，吊燈六盞（遠近是推斷）；舊翼旁一塊灰色低懸體，底 5.2 米 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_01.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_construction_site_March_2021_SS2.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)、[2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg)；`npm run ruler -- hkcec --faces` | 量度 | 專門做：`link.js` 一個檔做全條，在新翼外牆線自己封口 | 近似：白板、斜撐、玻璃後的樓面和燈、底下車道燈都有；靠舊翼一段疏密、北端封口牆、地面樓梯間外觀為推斷 |
 | 天橋接口 | 南門 x 78.3 至 86.2 米、橋面 6.1 米；東門 z 18.7 至 24.6 米、橋面 7.5 米；西面接花園，3.6 米 | `npm run ruler -- convention-plaza --datum 3.9 --faces`；[2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_bus_stop_n_hotel_facade_March_2023_Px3_02.jpg) | 量度 | 牆上開洞，門後有過廳；橋由灣仔區做 | 符合：三個接口已寫給灣仔區；西面接口闊度是推斷 |
 | 萬麗入口（東北角底） | 東北切角：15.7 米以上挑出，兩支高圓柱承托；6.3 至 12 米一整層高玻璃的大堂吧，下面石樑 4.2 至 6.3 米，樑上有酒店名；入口門框用銀色橫條，向東 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Renaissance_Harbour_View_Hotel_n_red_flagpole_July_2021_SS2.jpg)、[2008-05-18](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_Renaissance_Harbour_View_Hotel_Frontdoor_2.JPG) | 照片 | 專門做：石樑、柱廊、退入的大堂、門框、三支旗杆 | 近似：大堂吧、石樑、門框、酒店名、旗和路牌按 2021 年照片；大堂內的陳設是推斷 |
 | 塔頂 | 四座頂上都有一圈約 2.5 米闊的黃灰色走道，中間較低；辦公樓中央機房頂 181.3 至 182.8 米 | `npm run ruler -- convention-plaza --datum 3.9 --faces` 的屋頂圖 | 量度 | 邊環、低一級的天台面、機房 | 近似：高度符合；邊溝、橫樑、綠色防水面、機組、天線按屋頂圖，位置和數目是推斷；吊船臂只做 2015 年 7 月照片見到的一台 |
@@ -69,7 +69,7 @@
 
 草模對照 2027-01-01，7 張照片：中庭連接段改為全條到新翼外牆：官方退級、屋頂花園、兩條拱形桁架、西面白板和三片翼形白簷、東面弧形百葉牆；港灣道入口弧形玻璃加闊到 22 米，石樑跟弧，柱移到兩旁，地面起坡；nw19a 和 ent 機位重解
 
-交付版本 f48c09e7eee9db016b46：#4 #5 #6 #8 #10 #11 #13 #14 #15 #16 #17 #19 #20 #21 #22 #28 #29 #30 #31 #32 #33
+交付版本 f49c973b537f7b9c6200：#4 #5 #6 #8 #10 #11 #13 #14 #15 #16 #17 #19 #20 #21 #22 #28 #29 #30 #31 #32 #33
 
 ### 複核輪次
 
@@ -187,7 +187,7 @@
 | 塔身玻璃（西南） | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_bus_stop_n_hotel_facade_March_2023_Px3_02.jpg) | #a3a4b0 | #93a2b2 | 大：太乾淨：大片深淺起伏 2.1，照片 13.6，缺污漬、水痕或修補的色差 | 照片受下午直射陽光，框內還有對面樓的倒影和樹枝；模型的天色沒有雲。 |
 | 裙樓石帶 | [2023-03-05](https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_bus_stop_n_hotel_facade_March_2023_Px3_02.jpg) | #aaafb3 | #8a8e91 | 太暗：亮度 59，照片 71（先確認兩邊同是受光面或同是陰影） | 照片受下午直射陽光，亮度因此較高；框只有幾個像素高。 |
 | 君悅正面玻璃 | [2015-07-17](https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong_%28clear_view%29.JPG) | #babebe | #9ba3a8 | 太暗：亮度 66，照片 77（先確認兩邊同是受光面或同是陰影） | 照片是陰天逆着白天空，玻璃映出整片白雲；模型的天色較藍。 |
-| 連接段綠玻璃 | [2015-07-17](https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong_%28clear_view%29.JPG) | #75837d | #636e69 | 接近 | — |
+| 連接段綠玻璃 | [2015-07-17](https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Hong_Kong_%28clear_view%29.JPG) | #75837d | #5e6767 | 太暗：亮度 42，照片 53（先確認兩邊同是受光面或同是陰影） | — |
 | 石材 | [2021-08-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Harbour_Road_Central_Plaza_flagpoles_HKCEC_Convention_Tower_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_North_August_2021_SS2.jpg) | #a2a2a5 | #a8a29b | 大：色相偏黃，照片偏藍紫；太乾淨：大片深淺起伏 0.7，照片 5.9，缺污漬、水痕或修補的色差 | 色調差約三度，亮度相同；起伏主要是照片壓縮後的噪點和對面的反光。 |
 | 百葉 | [2021-08-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Harbour_Road_Central_Plaza_flagpoles_HKCEC_Convention_Tower_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_North_August_2021_SS2.jpg) | #676567 | #747271 | 大：太乾淨：大片深淺起伏 3.2，照片 11.7，缺污漬、水痕或修補的色差；太平滑：細紋理 3.1，照片 20.3 | 照片的細紋理是橫葉片的條紋；模型有葉片明暗，但葉片較疏，這個距離對比仍較弱。 |
 | 區旗紅色 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Renaissance_Harbour_View_Hotel_n_red_flagpole_July_2021_SS2.jpg) | #c50e30 | #bf0028 | 接近 | — |
@@ -195,11 +195,11 @@
 
 ## 空間抽查
 
-測最容易做錯的位置，寫法見[空間抽查](../QUALITY.md#程式先查的錯)。
+測最容易做錯的位置，寫法見[空間抽查](../QUALITY.md#程式先查的錯)。入口那一行：遠景版本在 91 米碰到凹廊盡頭的暗牆；近景版本穿過盡頭的玻璃，在 96.5 米碰到店舖後牆（店深 5.5 米），所以上限是 97 米。
 
 | 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
 |---|---|---|---|---|
-| 港灣道入口的門洞通透，牆不封口 | 3,4,60 | 0,0,-1 | 25 | 95 |
+| 港灣道入口的門洞通透，牆不封口 | 3,4,60 | 0,0,-1 | 25 | 97 |
 | 門廊底面約 22.9 米 | 3,12,45 | 0,1,0 | 9 | 12 |
 | 西面車道上方挑出 19 米 | -98,6,-20 | 0,1,0 | 12 | 14 |
 | 連接段底下可以行車 | 20,2,-90 | 0,1,0 | 6 | 7.5 |
@@ -218,9 +218,9 @@
 - 天台吊臂：按 2015 年 7 月 17 日兩張照片，君悅一組兩支、會景閣低座一支、高座一台連灰箱；低座那一支離邊多遠是估計。照片裏高座外牆掛着的吊籃是臨時的，不做。
 - 平台花園：依據只有官方三維模型的屋頂圖，沒有日期；樹種、滑梯和傢具是推斷。
 - 君悅拱門外觀的最近照片是 2007 年，2024 年 5 月的室內照片仍見到同一個拱門；門外的盆栽和木牆近況未核實。
-- 推斷：北面玻璃牆後的陳設、萬麗大堂、西面車道高度、連接段底下的柱位、天台細件。
+- 推斷：北面玻璃牆後的陳設、萬麗大堂、西面車道高度、天台細件；連接段底下的柱和牆按官方模型，只有東端見於照片，其餘的深色、連接段天台的板縫和污漬都是推斷。
 - 天橋層兩個門口外面由灣仔區做：南門橋面 6.1 米、闊 7.9 米，東門 7.5 米、闊 5.9 米，與交給街區的接口表一致。
-- 欠地面：`inspect` 報告約 27% 的牆（約 1070 米）外面沒有地，由灣仔區的路面接上；這裏不鋪假地面。地盤邊也因此是硬邊。街區進入 `main` 後在 `landmark.json` 加 `"streets"`，單體檢視便會鋪上地面。
-- 中庭連接段和新翼的接口：兩座一起看過，西面 215°、東面 120°、兩邊街上，東面沒有縫，西面基座貼到西廳玻璃。地圖每度緯度比實地長約 0.4%，新翼因此比官方模型偏北約 1 米，連接段伸過去接上；新翼不用再移。屋頂的高低差照官方模型：連接段 37.4、40.4、47.9 米，上面的新翼屋頂約 50 至 62 米。
+- 欠地面：`inspect` 報告約 29% 的牆（約 1520 米，連同連接段底下的牆）外面沒有地，由灣仔區的路面接上；這裏不鋪假地面。地盤邊也因此是硬邊。街區進入 `main` 後在 `landmark.json` 加 `"streets"`，單體檢視便會鋪上地面。
+- 中庭連接段和新翼的接口：兩座一起看過，西面 215°、東面 120°、兩邊街上，東面沒有縫，西面基座貼到西廳玻璃。地圖每度緯度比實地長約 0.4%，新翼因此比官方模型偏北約 1 米，連接段伸過去接上；新翼不用再移。屋頂的高低差照官方模型：連接段 37.4、40.4、47.9 米，上面的新翼屋頂約 50 至 62 米。接口另經獨立複核：已修正，餘下是中等差別；底下通道、東面橫帶、下緣和北端、三片翼簷其後照 2016、2019、2021 年照片改過，只由製作者核對；和新翼未合併的版本（27019c7）一起再看過一次，接合處沒有縫。
 - 建造時間（瀏覽器，同一部電腦）：近景由約 1.0 秒減至約 0.5 秒。最重的一步是共用的水痕圖，5,134 道窗台有八成在塔身，畫出來看不見，現在塔身不參與；14 個機位前後對照，只有東北斜牆的錯位陰影明顯不同，其後已修正。餘下主要是水痕圖約 0.19 秒和立體字約 0.11 秒。
 - 沒有做的檢查：真機、整張地圖、政府航拍圖（伺服器沒有回應）。

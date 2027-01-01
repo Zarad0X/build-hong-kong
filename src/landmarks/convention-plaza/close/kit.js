@@ -44,7 +44,7 @@ finish(K){
   // The granite is kept clean: faint marks under sills and copings only (hr21e, rf21, ap14).
   aged(m.stone,"stone",{runs:.09,foot:.14,broad:.045,patch:0});aged(m.frame,"stone",{runs:.1,foot:.16,broad:.05,patch:0});aged(m.column,"stone",{runs:.03,foot:.16,broad:.03});aged(m.band,"stone",{runs:.08,foot:.16,broad:.045});aged(m.belt,"stone",{runs:.07,foot:0,broad:.045});
   for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across,m.night])aged(k,"paint",{runs:.1,broad:.14});
-  aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.24,top:.6});aged(m.rim,"paint",{runs:0,broad:.3,top:.6});aged(m.terrace,"tile",{broad:.16,top:.35});
+  aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.24,top:.6});aged(m.linkRoof,"tile",{broad:.17,top:.6});aged(m.ribbed,"paint",{runs:.1,broad:.08});aged(m.rim,"paint",{runs:0,broad:.3,top:.6});aged(m.terrace,"tile",{broad:.16,top:.35});
   K.lights.push([m.drum,1,.25]);aged(m.drum,"paint",{runs:.02,broad:.025,foot:.14});
   for(const k of[m.soffit,m.under,m.dusk,m.slim,m.blade,m.gap,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
   // Drawing the marks is the slowest step of the close model. On the towers they came to nothing one could see: four in five of

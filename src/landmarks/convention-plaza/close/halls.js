@@ -60,11 +60,10 @@ halls(K){
   K.storeys([[-24.9,-31],[28.9,-31]],5,[1.62],{d:5.5,wallOf:m.beige,ceil:m.brown,lamp:m.lampR,step:1.6,rows:[1,2.6,4.2]});for(let i=0;i<7;i++){const x=-22+7*i;B(m.brown,x+5.6,x+6,1.64,5,-36.4,-31.3);B(i%2?m.screen:m.wood,x,x+3.4,2.1,4.1,-36.4,-36.3);B(m.glow,x-.2,x+5.2,4.4,4.52,-36.4,-36.25);B(m.pale,x+.4,x+2.8,1.64,2.5,-33.6,-32.9);}
   // ---- Atrium link: floors, lamps and the white bracing behind the green glass ----
   const L=K.linkLines,south=L.west.slice(2),floors=[18.34,25.9,33.5];
-  const tier=(pts,y0,o)=>K.storeys(pts,36.68,y0,{d:7.5,wallOf:m.shade,ceil:m.ceiling,step:3.4,rows:[1.5,4.5],...o});
-  tier(L.west.slice(0,2),floors,{ends:false});tier(L.west.slice(1),[10.42,...floors],{});
+  const tier=(pts,y0,o)=>K.storeys(K.out(pts,-.15),36.68,y0,{d:7.5,wallOf:m.shade,ceil:m.ceiling,step:3.4,rows:[1.5,4.5],...o});
+  tier([[-44.28,-160.3],L.west[1]],floors,{ends:false});tier(L.west.slice(1),[10.42,...floors],{});
   // Diagonals, two storeys high, leaning alternately (photograph of July 2015).
   const line2=K.walk(K.out(L.west.slice(1),-1.6),13.5,1);for(let i=1;i<line2.length;i++)for(const[y0,y1]of[[10.5,25.7],[25.9,36.6]]){const[p,q]=i%2?[line2[i-1],line2[i]]:[line2[i],line2[i-1]];beam(body,m.white,[p[0],y0,p[1]],[q[0],y1,q[1]],.55,.55);}
   const line3=K.walk(K.out(L.west.slice(0,2),-1.6),13.5,1);for(let i=1;i<line3.length;i++){const[p,q]=i%2?[line3[i-1],line3[i]]:[line3[i],line3[i-1]];beam(body,m.white,[p[0],18.5,p[1]],[q[0],36.5,q[1]],.55,.55);}
-  K.storeys(L.east.slice(1),34.7,[14.9,22.5,30.1],{d:5,step:2.8,rows:[1.2],wallOf:m.inside,ends:false});
   K.storeys([[-31.4,-137],[-30.3,-58.3]],45,[41.72],{d:6,step:3,rows:[1.4]});
 }});

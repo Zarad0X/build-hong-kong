@@ -13,7 +13,7 @@ window.CONVENTION_PLAZA.towers=K=>{
       const h=thin(...mid)?slim:thick,pane=glass,clip=(y0,y1,k,v)=>{const p=Math.max(y0,low),q=Math.min(y1,to);if(q>p)rows.push([p,q,k,v]);};
       let y=start;
       clip(base,start,m.louvre);
-      for(;y+thick<rim[0]-.3;y+=pitch){clip(y,y+h,m.belt);clip(y+h,Math.min(y+pitch,rim[0]),pane,y+thick);}
+      for(;y+thick<rim[0]-.3;y+=pitch){clip(y,y+h,y<52?m.stone:m.belt);clip(y+h,Math.min(y+pitch,rim[0]),pane,y+thick);}
       clip(Math.min(y,rim[0]),rim[1],m.belt);
       wall(a,b,rows);
     });

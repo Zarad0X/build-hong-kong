@@ -47,7 +47,9 @@ finish(K){
   aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.24,top:.6});aged(m.rim,"paint",{runs:0,broad:.3,top:.6});aged(m.terrace,"tile",{broad:.16,top:.35});
   K.lights.push([m.drum,1,.25]);aged(m.drum,"paint",{runs:.02,broad:.025,foot:.14});
   for(const k of[m.soffit,m.under,m.dusk,m.slim,m.blade,m.gap,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
-  aged.finish(root);
+  // Drawing the marks is the slowest step of the close model. On the towers they came to nothing one could see: four in five of
+  // all ledges are their sills. So the towers stand aside for it.
+  root.remove(K.high);aged.finish(root);root.add(K.high);
   // The porch walls are weathered on their own: seen with the low court behind them, they would take on its dusk in spikes.
   const own=window.HK_PROPS.weather({hk});own(m.frameIn,"stone",{runs:.1,foot:.16,broad:.05,patch:0});own(m.bandIn,"stone",{runs:.08,foot:.16,broad:.045});own.finish(K.porch);
   root.userData.setPreviewView=view=>{const night=view==="night";hk.strength.value=night?.14:1;K.rooms.night.value=night?1:0;for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;};

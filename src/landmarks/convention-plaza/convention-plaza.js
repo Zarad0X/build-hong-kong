@@ -12,6 +12,8 @@ window.buildConventionPlaza=detail=>{
   const P=window.makeLandmarkParts("convention-plaza",detail),{T,hk,root,far,pi,mat,box,beam,tube,body}=P,S=window.CONVENTION_PLAZA;
   const group=name=>{const g=new T.Group();g.name="convention-plaza_"+name;root.add(g);return g;};
   const garden=group("garden"),link=group("link"),porch=far?null:group("porch"),ground=P.ground;
+  // Close by, what stands above the podium has a group of its own: the rain marks of close/kit.js are drawn for the rest only.
+  const high=far?null:group("high"),where=(g,y)=>high&&g===body&&y>52.05?high:g;
   const clad=window.HK_PROPS.cladding({hk,across:60,roofs:60,seed:"convention-plaza"});
   // Close by there are rooms behind the glass: `room` is [kind, options] of HK_PROPS.rooms.
   const rooms=far?null:window.HK_PROPS.rooms({hk,seed:"convention-plaza"}),wide=new Map(),deep=new Map();
@@ -61,13 +63,13 @@ window.buildConventionPlaza=detail=>{
   };
   deep.set(m.louvre,.22);deep.set(m.across,.16);deep.set(m.night,.3);deep.set(m.slot,.12);for(const k of[m.louvre,m.night])wide.set(k,1.5);wide.set(m.across,1.15);
   const plants=window.HK_PROPS.grove({group:garden,seed:"convention-plaza"},detail);
-  const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,porch,far};
+  const K={...P,plants,S,m,rooms,clad,deep,metric,ground,garden,link,porch,high,far};
   const bags=new Map(),bag=(k,g=body)=>{if(!bags.has(g))bags.set(g,new Map());const by=bags.get(g);if(!by.has(k))by.set(k,{p:[],u:[],n:[]});return by.get(k);};
   const push=(o,p,uv,n)=>{const[a,b,c]=p;let q=n;if(!q){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],w=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...w)||1;q=p.map(()=>w.map(e=>e/l));}
     p.forEach((e,i)=>{o.p.push(...e);o.u.push(...uv[i]);o.n.push(...q[i]);});};
-  K.quad=(k,a,b,c,d,uv=[[0,0],[1,0],[1,1],[0,1]],g,n)=>{const o=bag(k,g),p=[a,b,c,d];for(const t of[[0,1,2],[0,2,3]])push(o,t.map(i=>p[i]),t.map(i=>uv[i]),n&&t.map(i=>n[i]));};
+  K.quad=(k,a,b,c,d,uv=[[0,0],[1,0],[1,1],[0,1]],g,n)=>{const o=bag(k,where(g??body,Math.min(a[1],b[1],c[1],d[1]))),p=[a,b,c,d];for(const t of[[0,1,2],[0,2,3]])push(o,t.map(i=>p[i]),t.map(i=>uv[i]),n&&t.map(i=>n[i]));};
   // Boxes from their limits; stone keeps its slabs in metres.
-  K.B=(k,x0,x1,y0,y1,z0,z1,g=body)=>{
+  K.B=(k,x0,x1,y0,y1,z0,z1,g=body)=>{g=where(g,Math.min(y0,y1));
     if(!metric.has(k)&&!wide.has(k))return box(g,k,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0));
     if(x0>x1)[x0,x1]=[x1,x0];if(z0>z1)[z0,z1]=[z1,z0];const U=(a,b,c,d)=>[[a,c],[b,c],[b,d],[a,d]];
     K.quad(k,[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],U(x0,x1,y0,y1),g);K.quad(k,[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],U(-x1,-x0,y0,y1),g);
@@ -103,7 +105,7 @@ window.buildConventionPlaza=detail=>{
   };
   // A flat polygon; seen from above, or from below.
   K.flat=(k,pts,y,{g,down=false}={})=>{
-    const f=typeof y==="function"?y:()=>y,o=bag(k,g);
+    const f=typeof y==="function"?y:()=>y,o=bag(k,where(g??body,typeof y==="function"?0:y));
     for(const t of T.ShapeUtils.triangulateShape(pts.map(([x,z])=>new T.Vector2(x,-z)),[])){
       const[a,b,c]=t.map(i=>pts[i]),turn=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0;
       const q=turn!==down?[a,b,c]:[a,c,b];push(o,q.map(e=>[e[0],f(...e),e[1]]),q.map(e=>[e[0],-e[1]]));

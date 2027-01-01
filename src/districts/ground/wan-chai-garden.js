@@ -13,7 +13,7 @@ return {cuts:[],shrubs:TREES.map(([x,z,r])=>[x,Y,z,r,0,3]),make(kit){
   floor(RING,[],Y,{colour:"566a42",kind:"pebble",dirt:.9});
   floor(PATH,[LAWN],Y+.03,{colour:"9d8c7f",kind:"stone",dirt:.5});
   // The wall all round, from the street to its coping; open where the path to the hotel leaves and at the head of the two flights of steps; low under the ramp from Fenwick Pier Street.
-  const stone={colour:"a39a8c",kind:"stone",dirt:.8},cap={colour:"b4ac9e",kind:"stone",dirt:.5},run=(p,q,top)=>{const F=at(p,q),L=far(p,q);if(L<.05)return;F.box(0,L,0,top,-.15,.15,top>Y?{...stone,skip:"u"}:stone);if(top>Y)F.box(0,L,top-.14,top,-.2,.2,cap);};
+  const stone={colour:"a39a8c",kind:"stone",dirt:.8},cap={colour:"b4ac9e",kind:"stone",dirt:.5},run=(p,q,top)=>{const F=at(p,q),L=far(p,q);if(L<.05)return;F.box(0,L,0,top>Y?top-.06:top,-.15,.15,stone);if(top>Y)F.box(0,L,top-.14,top,-.2,.2,cap);};
   const OPEN=[[-220.4,-25.6,2.3],[-113.3,-25,2.05]];
   RING.forEach((p,i)=>{const q=RING[(i+1)%RING.length],L=far(p,q);if([[-118.3,12.9],[-134.9,-68.6]].some(c=>far(c,p)<.01))return;
     const o=OPEN.map(([x,z,h])=>{const u=((x-p[0])*(q[0]-p[0])+(z-p[1])*(q[1]-p[1]))/L,m=mid(p,q,u/L);return u>0&&u<L&&far(m,[x,z])<1?[u-h,u+h]:null;}).find(Boolean);
@@ -27,7 +27,7 @@ return {cuts:[],shrubs:TREES.map(([x,z,r])=>[x,Y,z,r,0,3]),make(kit){
     for(const n of [12,11]){for(let k=0;k<n;k++){y-=rise;step(.37,y);}if(n===12)step(1.2,y);}
     for(const z of [-70.85,-68.85])pipe([[-134.9,Y+.93,z],[-130.4,Y*.5+.95,z],[-129.2,Y*.5+.95,z],[-125,.95,z]],.03,{colour:STEEL,kind:"metal",sides:6});}
   // The two ways into the car park.
-  for(const [p,q] of [[[-141.9,21.75],[-136.1,21.56]],[[-139.3,-71.25],[-145.1,-71.1]]]){const F=at(p,q);F.box(-.3,6.1,2.75,3.05,0,.14,cap);F.plane(0,5.8,0,2.75,.03,{colour:"26272a",kind:"paint",dirt:.2});}
+  for(const [p,q] of [[[-141.9,21.75],[-136.1,21.56]],[[-139.3,-71.28],[-145.1,-71.26]]]){const F=at(p,q);F.box(-.3,6.1,2.75,3.05,0,.14,cap);F.plane(0,5.8,0,2.75,.03,{colour:"26272a",kind:"paint",dirt:.2});}
   // From the footbridge of Shui On Centre down into the garden.
   {const F=at([-139.9,14.1],[-135.1,14.1]);for(let k=0;k<15;k++)F.box(k*.3,k*.3+.3,Y,6.1-(k+1)*.167,-1.75,1.75,{colour:"a8a295",kind:"stone",skip:"u",dirt:.5,small:true});for(const w of [-1.6,1.6])pipe([[-139.9,7.1,14.1+w],[-135.4,4.6,14.1+w]],.03,{colour:STEEL,kind:"metal",sides:5});}
 }};

@@ -27,7 +27,7 @@ window.buildHkapa=detail=>{
     atrium:mat("#26364a",.16,.15),      // dark blue glass over the atrium
     curtain:mat("#86a79c",.2,.1),       // green-tinted glass of the amphitheatre (official model)
     frame:mat("#8f8f8a",.6,.05),
-    louvre:mat("#57564f",.7,.1),black:mat("#2b2b2c",.6,0),mull:mat("#3b424d",.55,0),bars:mat("#22252b",.6,0),tan:mat("#a1957c",.95,0),terrace:mat("#63605c",.95,0),dark:mat("#1d1d1c",.95,0),grid:mat("#aaa79f",.85,0),
+    louvre:mat("#57564f",.7,.1),black:mat("#2b2b2c",.6,0),mull:mat("#3b424d",.55,0),bars:mat("#22252b",.6,0),tan:mat("#a1957c",.95,0),terrace:mat("#63605c",.95,0),panel:mat("#b8ae9f",.8,0),seam:mat("#8d8274",.8,0),dark:mat("#2c2b29",.95,0),grid:mat("#aaa79f",.85,0),
     sky:mat("#26364a",.16,.15),         // the glazed part of the amphitheatre roof
     space:mat("#3d5365",.6,.1),slats:mat("#6b4840",.8,0,{emissive:"#5d3f36",emissiveIntensity:.32}),band:mat("#d2d0c8",.6,.05),
     sheet:mat("#b6ab97",.7,.1),strip:mat("#cbbfa8",.7,.1),pale:mat("#aeb8b8",.9,0),dull:mat("#625d52",.95,0),grey:mat("#8f8d86",.9,0),
@@ -36,7 +36,7 @@ window.buildHkapa=detail=>{
   const L=S.levels,U=S.uprights,skin=S.skin;
   skin(hk,m.concrete,"tile",{levels:L.old,at:U.old});skin(hk,m.plain,"tile",{run:[1,1]});skin(hk,m.under,"tile");skin(hk,m.fresh,"tile",{levels:[],at:U.old});skin(hk,m.annex,"render",{levels:L.annex,at:U.annex,joint:.018,gap:"#67675f"});
   skin(hk,m.step,"riser",{pitch:.3,joint:.006,gap:"#57534a",run:[2,.25]});skin(hk,m.coat,"render",{});skin(hk,m.slats,"slats",{gap:"#0b0908"});skin(hk,m.pave,"pave",{joint:.008,pitch:.3});skin(hk,m.terrace,"slab",{joint:.012,pitch:1.25});skin(hk,m.pale,"stain",{run:[1,1]});skin(hk,m.dull,"stain",{run:[0,1]});skin(hk,m.tan,"pave",{joint:.01,pitch:.5});skin(hk,m.sheet,"seam",{pitch:.42,joint:.03,run:[0,1]});skin(hk,m.strip,"seam",{pitch:.42,joint:.03,run:[.7071,.7071]});
-  skin(hk,m.band,"seam",{pitch:.3,joint:.06,run:[.7071,.7071],gap:"#8c8d88"});skin(hk,m.white,"seam",{pitch:1.5,joint:.012,run:[1,0],gap:"#6d7072"});
+  skin(hk,m.band,"seam",{pitch:.3,joint:.03,run:[.7071,.7071],gap:"#b4b4ae"});skin(hk,m.white,"seam",{pitch:1.5,joint:.012,run:[1,0],gap:"#6d7072"});
   // Dark glass: what the panes give back was read on the photographs named in the note.
   const near=far?null:S.near?.(P,m),clad=window.HK_PROPS.cladding({hk,across:60,roofs:80,seed:"hkapa"});
   clad.glass(m.glass,{sky:"#25282a",town:"#0f1011",mirror:.3,pane:[4.8,2.95]});clad.glass(m.pane,{sky:"#434e5b",town:"#26282c",mirror:.45,pane:[1.1,2.4]});

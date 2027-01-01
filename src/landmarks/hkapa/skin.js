@@ -55,7 +55,7 @@
   // Level joints, each with the part of the plan it runs in, [x from, to, z from, to]. The 1985 buildings: photographs of 2015-12, 2019-03 and
   // 2022-12, walls laid flat with the solved cameras (the pair at 17 and 18 m is on the south-east pier alone), north side on the official
   // model. Seen from the street they are hairlines, a third darker than the wall.
-  const wing=[-21,56,-30,46],pier=[42.9,55,21,46],south=[-7,40.4,44,46],north=[-15,50,-56,-22.9];
+  const wing=[-21,56,-30,46],pier=[42.9,55,21,46],north=[-15,50,-56,-22.9];
   S.levels={old:[[31.2,wing],[24.85,wing],[17.95,wing],[17.05,pier],[10.2,pier],[5.2,pier],[12.15,north],[23.3,[71,81,40,54]],[13.15,[71,81,40,54]]],annex:[46.7,43.9,41.1,38.3,35.5,32.7,29.85,27.05,24.2,21.2,17.7,14.05,10.5,7.7,4.2,2.2]};
   S.uprights={old:[[50.05,44.94],[-19.8,44.75],[-19.55,44.75],[-3,45],[2.9,45],[39.7,45],[40.3,44.7],[79.9,45.7],[-19.8,10],[-19.8,-6],[92.5,-19.6],[74.5,38.75],[8.7,-37.6],[62.5,36.2]],
     annex:[[90.76,-45.64],[83.94,-52.46],[58.85,-60.1],[39.4,-57.8],[70.5,-56.6],[67.1,-60.1],[50.6,-60.1],[85.8,-34.35],[30.6,-50.3],[61.2,-43.7]]};

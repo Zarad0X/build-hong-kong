@@ -30,7 +30,7 @@
   // 26 points of the glass lobby, scaled so that the foyer rail stands at 6.9 m. All stairs, cheeks and galleries then fall on the axes
   // of the whole plan, so they are set out along `w` (east) and `s` (south) from the north-west corner of the hall, in metres.
   S.hall=K=>{
-    const{G:{atrium:g},m,bar,quad,sheet,wall,on,pipe,picture,paper}=K,C=m.plain,H=m.shade,F=.2,T3=K.T;
+    const{G:{atrium:g},m,bar,quad,sheet,wall,on,pipe,picture,paper}=K,C=m.indoor,H=m.shade,F=.2;
     const A=[-3.4,-12.6],B=[31.4,22.4],D=[6.2,22.5],E=[-3.5,12.8],tri=[A,B,D,E],within=(x,z,e=0)=>{for(let i=0;i<4;i++){const[a,b]=[tri[i],tri[(i+1)%4]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(((b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]))/l<e)return false;}return true;};
     const T=on(A,B),L=Math.hypot(34.8,35),q=(w,y,s)=>T((w+s)*h,y,(s-w)*h),xz=p=>[p[0],p[2]],ws=(...l)=>l.map(([w,s])=>xz(q(w,0,s))),ud=(...l)=>l.map(([u,d])=>xz(T(u,0,d)));
     const face=(k,...p)=>{quad(g,k,...p);quad(g,k,...[...p].reverse());},rails=(a,b,...o)=>{for(const r of o)pipe(g,m.steel,[[a[0],a[1]+r,a[2]],[b[0],b[1]+r,b[2]]],.028);};

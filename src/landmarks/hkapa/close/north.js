@@ -17,7 +17,7 @@
     for(const[x,z_]of[[97.2,-33.4],[97.2,-35.2]])for(const y of[10.72,9.82])bar(a,m.frame,[96.65,y,z_],[97.55,y,z_],.07,.09);for(const y of[8.6,10.4])bar(a,m.frame,[96.7,y-.9,-36.4],[97.6,y-.9,-36.4],.09,.07);
     for(const z_ of[-36.6,-37.15])lagged([[96.95,2.9,z_],[96.95,6.5,z_],[96.5,6.9,z_],[95,6.9,z_]],.2,12);
     // Steps behind the tiled side of the stair, in three flights.
-    for(const[z0,y0,z1,y1,n]of[[-17.5,.1,-22.7,3.35,20],[-23.6,3.35,-27.8,5.85,15],[-28.6,5.85,-31.6,7.75,11]]){for(let i=0;i<n;i++){const t=(i+.5)/n,y=y0+(y1-y0)*(i+1)/n;K.box(a,m.fresh,93.15,y-.14,z0+(z1-z0)*t,.9,.28,(z0-z1)/n+.02);}bar(a,m.fresh,[93.15,y1-.14,z1],[93.15,y1-.14,z1-(z1>-31?.8:.95)],.9,.28);}
+    for(const[z0,y0,z1,y1,n]of[[-17.5,.1,-22.7,3.35,20],[-23.6,3.35,-27.8,5.85,15],[-28.6,5.85,-31.6,7.75,11]]){for(let i=0;i<n;i++){const t=(i+.5)/n,y=y0+(y1-y0)*(i+1)/n;K.box(a,m.fresh,93.15,y-.14,z0+(z1-z0)*t,.9,.28,(z0-z1)/n+.02);}quad(a,m.fresh,[93.61,y0-.36,z0],[92.7,y0-.36,z0],[92.7,y1-.36,z1],[93.61,y1-.36,z1]);bar(a,m.fresh,[93.15,y1-.14,z1],[93.15,y1-.14,z1-(z1>-31?.8:.95)],.9,.28);}
     for(const[p,q]of[[[-17.5,.1],[-22.7,3.35]],[[-23.6,3.35],[-27.8,5.85]],[[-28.6,5.85],[-31.6,7.75]]])pipe(a,m.steel,[[92.85,p[1]+1,p[0]],[92.85,q[1]+1,q[0]]],.02);
     // Plant rooms under the floor. The ramp climbs to about 2.9 m here. Places from the official model (its pictures undated); louvres, bronze
     // doors, lamp and dark pipes also on the photograph of 2022-11.

@@ -47,17 +47,19 @@
     gate([-89.4,-27.9],[-95.6,-21.7],Y,4,2);
 
     // Drum and roof.
-    // Curtain wall of green-tinted glass from the terrace to a concrete band that follows the eave; solid behind the point of
-    // the roof (official model, west and south elevations).
-    const inner=rim.map(([x,z,y])=>{const dx=x+22,dz=z+.9,l=Math.hypot(dx,dz);return[x-dx/l*.45,z-dz/l*.45,y-1.15];});
-    rim.slice(1).forEach((b,i)=>{const a=rim[i],c=inner[i],d=inner[i+1],solid=Math.abs((a[1]+b[1])/2+.9)<8;
-      quad(g,C,[a[0],a[2]-1.15,a[1]],[b[0],b[2]-1.15,b[1]],[b[0],b[2]-.22,b[1]],[a[0],a[2]-.22,a[1]]);quad(g,m.grey,[a[0],c[2],a[1]],[c[0],c[2],c[1]],[d[0],d[2],d[1]],[b[0],d[2],b[1]]);
-      quad(g,m.dark,[c[0],a[2]-.22,c[1]],[d[0],b[2]-.22,d[1]],[d[0],b[2],d[1]],[c[0],a[2],c[1]]);quad(g,C,[a[0],a[2]-.22,a[1]],[b[0],b[2]-.22,b[1]],[d[0],b[2]-.22,d[1]],[c[0],a[2]-.22,c[1]]);
-      quad(g,solid?m.coat:m.curtain,[c[0],1.9,c[1]],[d[0],1.9,d[1]],[d[0],d[2],d[1]],[c[0],c[2],c[1]]);
-      if(!solid){const n=Math.max(1,Math.round(Math.hypot(d[0]-c[0],d[1]-c[1])/1.45));for(let k=0;k<n;k++){const t=k/n,q=j=>c[j]+(d[j]-c[j])*t;bar(g,m.frame,[q(0),1.9,q(1)],[q(0),q(2),q(1)],.07,.07);}bar(g,m.frame,[c[0],6.4,c[1]],[d[0],6.4,d[1]],.06,.06);}
+    // Curtain wall of green-tinted glass from the terrace to a concrete band that follows the eave, drawn as one even curve through the
+    // points of `rim`; behind the point of the roof pale panels with a dark door at each end (official model, west and south elevations).
+    const F=m.grid,n=far?1:4,eave=[];rim.forEach((b,i)=>{if(!i)return;const a=rim[i-1],o=rim[i-2]??a,d=rim[i+1]??b;for(let k=i>1?1:0;k<=n;k++){const t=k/n;eave.push([0,1,2].map(j=>.5*(2*a[j]+(b[j]-o[j])*t+(2*o[j]-5*a[j]+4*b[j]-d[j])*t*t+(3*a[j]-o[j]-3*b[j]+d[j])*t*t*t)));}});
+    const inner=eave.map(([x,z,y])=>{const dx=x+22,dz=z+.9,l=Math.hypot(dx,dz);return[x-dx/l*.45,z-dz/l*.45,y-1.15];});
+    eave.slice(1).forEach((b,i)=>{const a=eave[i],c=inner[i],d=inner[i+1],mid=Math.abs((a[1]+b[1])/2+.9),solid=mid<8;
+      quad(g,F,[a[0],a[2]-1.15,a[1]],[b[0],b[2]-1.15,b[1]],[b[0],b[2]-.12,b[1]],[a[0],a[2]-.12,a[1]]);quad(g,m.grey,[a[0],c[2],a[1]],[c[0],c[2],c[1]],[d[0],d[2],d[1]],[b[0],d[2],b[1]]);
+      quad(g,m.frame,[c[0],a[2]-.12,c[1]],[d[0],b[2]-.12,d[1]],[d[0],b[2],d[1]],[c[0],a[2],c[1]]);quad(g,F,[a[0],a[2]-.12,a[1]],[b[0],b[2]-.12,b[1]],[d[0],b[2]-.12,d[1]],[c[0],a[2]-.12,c[1]]);
+      quad(g,solid?m.panel:m.curtain,[c[0],1.9,c[1]],[d[0],1.9,d[1]],[d[0],d[2],d[1]],[c[0],c[2],c[1]]);
+      if(!far){const at=(y,o)=>[c,d].map(p=>[p[0]-(p[0]+22)/60*o*-1,y,p[1]-(p[1]+.9)/60*o*-1]),post=(k,w,t)=>{const[p]=at(0,.06);bar(g,k,[p[0],1.9,p[2]],[p[0],c[2],p[2]],w,t);};
+        if(solid){post(m.seam,.025,.05);if(mid>6.6){const[p,q]=at(0,.12);quad(g,m.dark,[p[0],Y,p[2]],[q[0],Y,q[2]],[q[0],5.9,q[2]],[p[0],5.9,p[2]]);}}else{post(m.frame,.07,.07);for(const y of[Y+.15,6.4]){const[p,q]=at(y,.05);bar(g,m.frame,p,q,.06,y<5?.3:.06);}}}
       // The white skirt between the eave and the roof's long edge: up to the nearest point of that edge.
       const top=([x,z])=>{const q=z<-.9?-1:1,k=28.1*q/36.9,t=Math.min(-22.5,Math.max(-59.4,(x+k*(z+.9-k*59.4))/(1+k*k)));return[t,over(t)-.25,-.9+k*(t+59.4)];},u=top(a),v=top(b);
-      const out=q=>{const e=Math.abs(q[1])>Math.abs(edge(q[0],q[1]));return e;};if(out(a)||out(b))quad(g,m.band,[a[0],a[2],a[1]],[b[0],b[2],b[1]],v,u);});
+      const out=q=>Math.abs(q[1])>Math.abs(edge(q[0],q[1]));if(out(a)||out(b))quad(g,m.band,[a[0],a[2],a[1]],[b[0],b[2],b[1]],v,u);});
     wall(g,C,[-19.8,-25.5],[-22.5,-25.9],1.9,10.7,[]);wall(g,C,[-22.5,24],[-19.8,23.5],1.9,10.7,[]);
     const sky=[-41.2,-26.1],half=x=>Math.min(14.9,4.6+(x+41.2)*.845);   // glazed trapezium, bars 1.5 m apart
     for(let i=1;i<bow.length;i++){const[a,b]=[bow[i-1],bow[i]],n=Math.ceil((b[0]-a[0])/1.5);for(let j=0;j<n;j++){const x0=a[0]+(b[0]-a[0])*j/n,x1=a[0]+(b[0]-a[0])*(j+1)/n,y0=over(x0),y1=over(x1),z=(x,s)=>edge(Math.min(x,x<-22.49?-22.5:x),s),c=(x0+x1)/2,lit=c>sky[0]&&c<sky[1];
@@ -67,7 +69,7 @@
       quad(g,m.grey,[x0,y0-.25,e0[0]],[x1,y1-.25,e1[0]],[x1,y1-.25,e1[1]],[x0,y0-.25,e0[1]]);
       for(const s of[0,1])bar(g,m.white,[x0,y0-.12,e0[s]],[x1,y1-.12,e1[s]],.3,.4);}}
     for(let z=-16;z<15;z+=1.5)for(let i=0;i<10;i++){const x0=sky[0]+1.51*i,x1=x0+1.51;if(Math.abs(z+.9)<half(x0))bar(g,m.white,[x0,over(x0)+.05,z],[x1,over(x1)+.05,z],.12,.12);}
-    bar(g,C,[-57.5,1.8,-.7],[-54.5,8,-.7],1.6,1);
+    bar(g,F,[-57.5,1.8,-.7],[-54.5,8,-.7],1.6,1);
 
     // Beside it a shallow well crossed by concrete fins, and the planting inside the winding wall.
     sheet(g,m.step,[[-42.2,-20.7],[-38,-24.6],[-37.9,-22.4],[-38.7,-32.4],[-43,-28.9]].filter((_,i)=>i!==2),2.6);for(let i=0;i<5;i++)bar(g,C,[-42.3-.13*i,3.1,-23.6-1.55*i],[-38.2-.13*i,3.1,-25.4-1.55*i],.5,.9);

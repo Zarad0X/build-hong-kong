@@ -30,7 +30,7 @@
     K.block(g,C,[D(7,0,.05),D(8.9,0,.05),D(8.9,0,1.25),D(7,0,1.25)].map(p=>[p[0],p[2]]),.5,1.45,{deck:1.36,roof:m.soil,rim:.12});
     K.grow.shrubs([D(7.35,1.36,.65),D(8.55,1.36,.65)],{height:.75,width:.9,kind:"light",seed:5});
     // The lobby behind: lay-out not photographed from outside (inferred); tiled walls, a slatted ceiling and lamps as in the hall (2019-09).
-    const room=(u0,u1,d0,d1,y,Y,open=[])=>{const c=[D(u0,0,-d0),D(u1,0,-d0),D(u1,0,-d1),D(u0,0,-d1)].map(p=>[p[0],p[2]]);sheet(g,m.pave,c,y);sheet(g,m.slats,c,Y,true);for(const[i,[a,b]]of[[c[1],c[2]],[c[2],c[3]],[c[3],c[0]]].entries())if(!open.includes(i))wall(g,m.plain,b,a,y,Y,[]);};
+    const room=(u0,u1,d0,d1,y,Y,open=[])=>{const c=[D(u0,0,-d0),D(u1,0,-d0),D(u1,0,-d1),D(u0,0,-d1)].map(p=>[p[0],p[2]]);sheet(g,m.pave,c,y);sheet(g,m.slats,c,Y,true);for(const[i,[a,b]]of[[c[1],c[2]],[c[2],c[3]],[c[3],c[0]]].entries())if(!open.includes(i))wall(g,m.indoor,b,a,y,Y,[]);};
     room(0,9,-.1,7,.5,3.25,[1]);room(-2,2.2,7,18.5,.5,3.25,[1]);{const a=D(2.2,0,-7),b=D(9,0,-7),c=D(0,0,-7),d=D(-2,0,-7);wall(g,m.plain,[a[0],a[2]],[b[0],b[2]],.5,3.25,[]);}
     for(let u=1;u<9;u+=1.9)for(const d of[1.6,3.5,5.4])K.tube(g,m.lamp,...D(u,3.23,-d),.1,.03,.1,10);for(let d=8;d<18;d+=2.2)K.tube(g,m.lamp,...D(.1,3.23,-d),.1,.03,.1,10);
     K.picture(g,K.paper(5,"box"),[D(3,0,-6.9)[0],D(3,0,-6.9)[2]],[D(6.4,0,-6.9)[0],D(6.4,0,-6.9)[2]],1.2,2.6,.06);

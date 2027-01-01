@@ -45,7 +45,7 @@
 | ★ 白色露台 | 正面兩層長弧形露台（16.0–18.9、23.5–26.2 米），下層連續，上層中間斷開 18 米；東西兩側各四層短露台（8.5、16.0、23.5、31.0 米起，高約 2.8 米） | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_North_Side.jpg)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 白色欄板，實心底，玻璃欄 | 符合 |
 | ★ 藍色條紋玻璃 | 正面兩側內凹的牆：深藍和淺色橫帶相間，1.875 米一組；西面 34 米以上是深藍玻璃加白色細橫線 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg) | 照片 | 逐條橫帶，近看透明 | 符合：三種深淺，後面有樓板、柱和深色內牆 |
 | ★ 東面白帶 | z −65 至 54，10 至 27.6 米，白色橫帶夾深色窄窗，1.875 米一組；兩端是石牆，近海一端圓角，頂升到 37 米 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 逐條橫帶 | 符合 |
-| ★ 東面開放層 | 27.6 米以上到屋簷全是深色的空間，有幾支幼圓柱，裏面是深色玻璃和機房 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_March_2021_SS2_01.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 真的退入 16 至 20 米 | 近似：機房只做成方盒 |
+| ★ 東面開放層 | 27.6 米以上到屋簷全是深色的空間，有幾支幼圓柱，裏面是深色玻璃和機房 | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg)、[2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_March_2021_SS2_01.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 真的退入 16 至 20 米 | 近似：圓柱約 13 米一支，位置由 2016-06-18 和 2021-03-23 兩張照片的視線定，橫過玻璃的淺灰長板由 2016-06-18 的視線定，誤差約 1 米；石牆後的圓身機房照官方三維模型。板後的房間看不清，沒有做 |
 | ★ 西面百葉盒 | z 10 至 80，頂 33.8 米；白色橫百葉疊在玻璃外，近海一端只有細線；下面凸出一個藍玻璃箱，9 至 18.8 米 | [2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg)、[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%282%29.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 逐條百葉 | 符合：百葉長短參差，近海一端只有細線；每條的長度是照樣子排，不是逐條量 |
 | ★ 西面尖角大堂和吊索簷 | 平面在 x 88、z −16 成一個尖角，玻璃由地面直上屋頂；簷篷由 43.5 米斜下到 26 米再升回 32.5 米，伸到 x 100.5，三支直柱 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg)、[2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_09.jpg)、[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%282%29.jpg)；[官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 透明深青灰玻璃後是一個通高的廳；高簷篷近看是闊葉片加厚白邊，遠看是實心板；入口雨棚底 2.85 米、厚 0.8 米，深色圓邊，燈用暖色，伸入門內 2.3 米 | 符合：官方模型沒有室內，廳的尺寸見下一行 |
 | ★ 西面通高大廳 | 由地面直上屋底，深約 12 米；成對圓柱徑約 0.9 米、相距 1.7 米，順着玻璃排，在玻璃內約 3 米，中心 (80.7, −6.3)、(83.2, −28.9)、(79.6, −43.1)，每 1.875 米一塊連接板；四層樓面退在後面，約 8.4、16.6、24.1、31.6 米，米白弧形欄板加燈槽；玻璃後是橫向鋼桁架和拉索；屋底有白色空間桁架；懸掛的圓筒玻璃燈；啡紅拋光石地配淺色斜線；自動梯向南升 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg)、[2025-09-15](https://commons.wikimedia.org/wiki/File:HKCEC_WCN_Wan_Chai_North_lobby_interior_window_wall_view_sky_September_2025_N13P.jpg)、[2022-06-23](https://commons.wikimedia.org/wiki/File:HKCEC_Wan_Chai_North_curtain_wall_view_Wan_Chai_June_2022_Px3_06.jpg) | 照片 | 兩張照片的視線交點定柱位、燈和雨棚；樓面高度由 2020 年照片反推 | 近似：官方模型沒有室內；搜尋過一次，沒有找到有尺寸的平面或剖面圖；柱位誤差約 1 米，樓面高度約 1 米，廳深是推算；後牆和層內間隔未核實。地面倒影隨視角計算，映出玻璃格、柱、樓面邊和燈，人和櫃枱不在倒影內；燈是透光玻璃筒，中間一條暖色亮線；深色長櫃枱的位置和長度只是按 2025-09-15 照片估計 |
@@ -61,7 +61,8 @@
 | 入口與地面層 | 正面弧形柱廊，11 個開口；兩側石牆；東面 z −57 至 −1 是車道入口深色玻璃；西面尖角下有雨棚和玻璃門；樓底有兩條車路穿過，淨空約 7.5 米 | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces`；[2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg)、[2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_09.jpg) | 量度 | 底層分成兩座，中間真的通 | 近似：柱廊的柱距按推算 |
 | 背面 | 屋頂伸過連接段上面 10 至 25 米；外牆到與 convention-plaza 共用的折線為止；連接段屋頂之上，x −55.8 以西才有牆接到屋底，以東是空的，只見後面的深色玻璃 | [官方三維模型](https://3d.map.gov.hk/)，`npm run ruler -- hkcec --datum 3.9 --faces` | 量度 | 同一條折線 | 近似：已與連接段一起看過，接口沒有縫；背面沒有近照，板縫照東面 |
 | 周邊 | 地面、路、樹、長廊由街區做；這裏只放雕塑台和旗桿台 | [2021-02-11](https://commons.wikimedia.org/wiki/File:Golden_Bauhinia_Square_20210211_image.jpg) | 照片 | 不畫地面 | 符合：沒有畫地面 |
-| 東南角車輛出入口 | 石牆腳深色開口，入面有燈；石牆頂 31 米，向北越過百葉到 z −54 才落級 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)；[官方三維模型](https://3d.map.gov.hk/) | 照片 | 真的開口，深 7 米，高 3.3 米 | 近似：開口闊 4.8 米是估計，照片被貨車遮住；路牌屬街區 |
+| 東南角車輛出入口 | 石牆腳兩個深色開口：東面一個闊 4.85 米，連接段下面一個闊 8 米，入面有燈；淺色石帶（6.25 至 8.2 米）繞過轉角；上面三條灰帶約在 12.65、20.2、27.75 米，飛鳥標誌在上面兩條之間；石牆頂 31 米，向北越過百葉到 z −54 才落級 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg)；[官方三維模型](https://3d.map.gov.hk/) | 照片 | 真的開口，深 7 米，高 3.3 米 | 近似：開口高 3.3 米照地圖的平地計，官方三維模型是 3.0 至 3.3 米；裏面只做牆、地、頂和燈，後面的車場沒有照片；牌面留空 |
+| 西南角大堂腳 | 連接段下面的外牆是淺灰長板，約一米一行，旁邊有一個突出的柱墩（x 73.3 至 78.9，高 7.9 米） | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg)；[官方三維模型](https://3d.map.gov.hk/) | 量度 | 大堂南端由地面封到樓板 | 近似：板的長度是估計 |
 
 ## 金紫荊花的量度
 
@@ -92,7 +93,7 @@
 
 草模對照 2027-01-01，9 張照片：法線方向反了，兩邊屋面朝上的一層看不見：改正。拱邊西側開口閉合：內外線對調，並按照片加長 0.3 米、簷邊減薄到 0.55 米。主屋面前半的灰色誤蓋米白區：改正。玻璃太白、後牆太亮：調深並加橫檔。西面百葉太疏太綠：改密、玻璃改深。轉角簷篷北端由兩張照片交會定位，延長到 z 47。拱上四條溝由 2 米改為 0.7 米。雕塑花瓣改成六瓣分開，高度加 0.2 米。旗桿兩支的位置和高度按廣場照片對調。
 
-交付版本 3eb5d3e230d9d6eb74ba：#1 #4 #7 #9 #10 #11 #12 #14 #15 #23 #25
+交付版本 e6b343af6c96009d44ed：#1 #4 #7 #9 #10 #11 #12 #14 #15 #23 #25
 
 ### 複核輪次
 
@@ -182,14 +183,29 @@
 | roof-grey | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | #b5b2b7 | #a0a2a9 | 接近 | — |
 | stone | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg) | #92918f | #9f9e9a | 接近 | — |
 
+## 空間抽查
+
+同一條線分別射向官方三維模型和這個模型（2027-01-01）。範圍是官方三維模型的讀數加減 0.5 米，遠景和近看都要在內。
+
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 前拱中線的拱頂，由 110 米高向下（官方 43.07，模型 43.15） | 0,110,70 | 0,-1,0 | 42.57 | 43.57 |
+| 東面開放層上空到簷底沒有東西擋住（官方 17.05，模型 17.14） | -84,27,10 | 0,1,0 | 16.55 | 17.55 |
+| 東面開放層的玻璃真的退在後面（官方 59.69，模型 59.69） | -130,31,-10 | 1,0,0 | 59.19 | 60.19 |
+| 東面弧篷的篷底（官方 11.04，模型 10.76） | -100,2,-30 | 0,1,0 | 10.54 | 11.54 |
+| 東南轉角石牆（官方 53.26，模型 53.42） | -140,15,-70 | 1,0,0 | 52.76 | 53.76 |
+| 大堂下面車路的淨空，由 1 米高向上（官方 6.74，模型 6.80） | 0,1,0 | 0,1,0 | 6.24 | 7.24 |
+
 ## 現況
 
 - 複核（2027-01-01）：第一輪嚴重 5、一般 13、輕微 2；第二輪 3/5；第三輪 4/5，嚴重的只餘連接樓（#1）。第三輪之後改過的全部沒有再請人複核，只由建模者對照照片：大堂地面倒影、燈、夜間逐層發光、各項輕微修補，以及整座重做的金紫荊雕塑（五片花瓣、花萼、蓮座、花蕊，對照 2026-02-24 等九張照片）。連接樓的接口由統籌在與 convention-plaza 的合看圖核對，接得上；那不是獨立複核，所以差異清單仍寫「建模者稱已處理」。夜間大堂沒有同一角度的近照可對。保留的輕微項目和原因在差異清單。之後與第三輪版本（6ff01b2）盲比，改前較像 10、改後較像 4、平手 4，輸在四處，已還原或由源頭改正：海港玻璃的雲影還原；東面弧篷底色還原；大堂圓筒燈以前畫在玻璃之上，改為先畫燈後畫玻璃，日間只隱約可見；夜間簷下的灰白色塊是雲影改動令隨機次序移位，隨還原消失。修正後（da8b1dc）由另一位評判再盲比：改後較像 9、改前較像 1、平手 8，合格；輸的一處是 we19，西面弧形簷篷底的黑條略重，差別很小，沒有改。
-- 與 convention-plaza 的接口（第二次盲比之後）：連接段東端上面，[-55.8,-79] 至 [-73.9,-79.9] 原先有牆一直接到屋底。官方三維模型在這一段只到連接段的欄牆頂，m21 也見到上面是空的，所以刪去；後面的襯牆也移近，不再露出。兩座放在一起由 215°、120°、兩邊街上和 m21、m21b、e16 的角度看過，接得上；`site` 兩座都沒有縫。這是建模者自己看的，不是獨立複核。
+- 與 convention-plaza 的接口（第二次盲比之後）：連接段東端上面，[-55.8,-79] 至 [-73.9,-79.9] 原先有牆一直接到屋底。官方三維模型在這一段只到連接段的欄牆頂，m21 也見到上面是空的，所以刪去；後面的襯牆也移近，不再露出。兩座放在一起由 215°、120°、兩邊街上和 m21、m21b、e16 的角度看過，接得上；`site` 兩座都沒有縫。這一段是建模者自己看的。
+- 接口的獨立確認（2027-01-01，在複核輪次以外）：一位沒有參與的評判（Claude Opus 5.6，獨立複核子代理）把兩座放在一起看，版本是這座的 b4580db 和 convention-plaza 的 145995f，結論是差異 1「已修正」，餘下最重是一般，沒有嚴重的。這不是一輪複核，工具不收，所以差異清單那一行仍是「建模者稱已處理」。
+- 評判在這一邊指出的三項一般差異已改：西南角大堂腳的縫和切口、東南轉角以北的平牆、轉角石牆的石帶、灰帶、開口和標誌。改後只由建模者對照照片，沒有再請人看。
 - 已知偏差：這座在地圖上比官方位置偏北約 1 米。兩座登記座標的南北距離，按官方坐標網是 251.2 米，按地圖換算是 252.5 米（一度緯度在地圖上略長）。convention-plaza 已按現在的位置把連接段延長接上，所以不要移動這座；要改就兩座一起改。
 - 自評像不像，5 分滿分：正面 4、西北近 4、西北遠 4、西面 4、東北 4、東面 4、廣場 4、雕塑近看 4、西面入口 4、夜景 3。這是建模者自己的分數，不能當作驗收。
 - 用時：草模約 30 分鐘，第二階段不超過 85 分鐘（15:47 至 17:12 的提交時間，包括排隊和等候）；token 沒有讀數，未記。
-- 遠景 25,549 個三角形、30 個繪製、48 KB。原本 50 KB；只有近景才用的材質和單體檢視的機位已搬到 close/，遠景模型逐個頂點比對，沒有改變。餘下的是屋面曲面的數據和牆身平面，遠近共用，搬不走。main 的預算記錄是 107,402 / 30 / 32，上限 36 KB；這個分支記為 25,555 / 25 / 45，提高腳本一項要由維護者決定。近看 485,689 個三角形。
+- 遠景 25,566 個三角形、30 個繪製、48 KB。原本 50 KB；只有近景才用的材質和單體檢視的機位已搬到 close/，遠景模型逐個頂點比對，沒有改變。餘下的是屋面曲面的數據和牆身平面，遠近共用，搬不走。main 的預算記錄是 107,402 / 30 / 32，上限 36 KB；這個分支記為 25,555 / 25 / 45，提高腳本一項要由維護者決定。近看 487,290 個三角形。
 - 空間檢查報告「地面有洞」兩處，仍然不過：那是拱邊的真開口，由上面望下去本來是長廊，而地面屬灣仔北街區。沒有為了過檢查鋪假地面；街區合併後要再跑一次。
 - 「地盤硬邊」的提示也是同一原因：這座不帶地面，邊就是牆腳、雕塑台和旗桿台。
 - 故意留空：東北平台下的幾塊小牌和博覽道的藍色路牌，照片讀不清，不寫假字；食肆招牌只寫店名，圖章不放。

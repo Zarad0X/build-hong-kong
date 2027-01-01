@@ -52,9 +52,6 @@
   // Mats, queue posts and a directory in the lobby.
   for(const q of walk(lobby,7,-1.7,24))box(body,dim,q[0],.16,q[1],2.4,.04,2,face(q[2],q[3]));
 
-  // ---- the way in for cars at the south-east corner: plain dark walls, a ceiling with strip lamps, a bollard at each side.
-  {const q=[[-85.0,-77.55],[-78.1,-76.1],[-79.1,-71.65],[-86.0,-73.15]];K.wall(mat("#55524d",.88,.02),q,0,3.28);box(body,m.stone,-85.97,1.64,-72.98,.42,3.26,.24,-.21);box(body,mat("#3c3b38",.9,.02),-85.36,3.32,-75.16,4.4,.14,.8,1.347);flat(mat("#3c3b38",.9,.02),[...q,q[0]].slice(0,4),3.27,{down:true});for(const u of[1.6,4.4])box(body,lamp,-85.3+u,3.2,-75.2+u*.21,1.3,.07,.16,-.21);}
-
   // ---- the covered road: strip lamps, pipes and ducts under the halls, shutters and doors of the loading bays.
   const dark=mat("#50504d",.9,0),yellow=mat("#c9a63a",.7,.05);
   for(let x=-86;x<66;x+=6){const z=x<-40?28:x<20?34:32;box(body,lamp,x,7.62,z,1.5,.08,.16);box(body,lamp,x+3,7.62,z+6,1.5,.08,.16);}

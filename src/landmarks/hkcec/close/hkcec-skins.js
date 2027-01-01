@@ -5,7 +5,7 @@ skins({T,mat,pane,stone,clad}){
   return{
     hoodUnder:mat("#b3aea2",.7,.05,{emissive:"#6a675f",emissiveIntensity:.4}),
     hood:mat("#aaa69c",.5,.1,{emissive:"#55534d",emissiveIntensity:.3}),
-    shade:mat("#414443",.9,0,{emissive:"#2c2f2f",emissiveIntensity:.5}),
+    shade:pane("#1f282c","#39464b","#12181b",{pane:[2.64,1.875],line:"#4a5557",joint:60,mirror:.16},{emissive:"#39424a",emissiveIntensity:.55}),
     front:pane("#2b3f48","#5d717c","#1d272d",{pane:[1.5,2.7],line:"#8d9a9e",joint:30,mirror:.3},see(.5)),
     foot:stone("#a1a09c"),
     course:stone("#747577"),

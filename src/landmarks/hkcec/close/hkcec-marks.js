@@ -14,7 +14,7 @@
     for(const v of[-.085,-.115,-.145]){const o=new T.BoxGeometry(.80,.019,.14,24,1,1);o.translate(.51,v,.22);bend(o,metal);}
     for(const u of[.16,.38,.62,.86]){const o=new T.BoxGeometry(.012,.085,.1);o.translate(u,-.115,.1);bend(o,back);}};
   bird([[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-80.9,68.9]],3.5,10.9,23);
-  bird([[-73.9,-79.9],[-77.5,-79.5],[-85.1,-77.7]],3.3,6.6,22.6);
+  bird([[-73.9,-79.9],[-77.5,-79.5],[-85.1,-77.7]],3.7,6.2,25.3);
 
   // ---- the restaurant, February 2026: white on green. Its seal is left out.
   {const a=Math.atan2(-.53,.85),L=window.HK_PROPS.lettering({hk,seed:"hkcec-marks"},K.detail),o=new T.Group();o.position.set(-73.75+Math.sin(a)*.062,9.7,75.72+Math.cos(a)*.062);o.rotation.y=a;body.add(o);

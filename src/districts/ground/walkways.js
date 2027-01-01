@@ -424,11 +424,15 @@ window.buildWalkways=function(id,{box,fade=70}={}){
       for(const f of style==="post"?[.5,.97]:[.03,.5,.97])for(const u of [u0+.38,u1-.38]){const s=L*f,y=Y(s),hi=s<flat?top[1]+v:line.at(-2)[1]+(line.at(-1)[1]-line.at(-2)[1])*(s-line.at(-2)[0])/(line.at(-1)[0]-line.at(-2)[0]);post({...o,x:o.x+tx*s,z:o.z+tz*s,y},u,cover?-y+foot[1]:0,hi-y,cover?.16:.08,cover?"#d6d4cc":own.post??"#a9aaa6",{n:cover?12:6,kind:cover?PAINT:METAL});}}
   }
   // The floor between a bridge and the heads of its stairs, with a railing along what is left open.
-  function landing({y,ring,rails,style}){
+  // One set out by hand where two bridges meet at a corner has a roof of its own, on posts from the street.
+  function landing({y,ring,rails,style,roof,posts}){
     const pale=style==="world-wide"?"#c6c8c4":style==="post"?"#d6d4cc":"#b8b4aa",own=STAIRS[style],pts=ring.map(p=>new T.Vector2(...p));
     for(const [a,b,c] of T.ShapeUtils.triangulateShape(pts,[]))for(const [v,kind,colour,m] of [[-.016,FLOOR,"#8a8986",0],[-.6,PAINT,pale,2]]){const q=[a,b,c,c].map(k=>[ring[k][0],y+v,ring[k][1]]);quad(solid,kind,colour,q,q.map(e=>[e[0],e[2]]),m);}
     ring.forEach((p,i)=>{const q=ring[(i+1)%ring.length];quad(solid,PAINT,pale,[[p[0],y-.016,p[1]],[q[0],y-.016,q[1]],[q[0],y-.6,q[1]],[p[0],y-.6,p[1]]]);});
-    for(const [x0,z0,x1,z1] of rails){const st=stations([[x0,y,z0],[x1,y,z1]]);if(own.tiles||own.stepped){sweep(st,PAINT,pale,rect(-.09,.09,-.02,.98));sweep(st,PAINT,own.cap,rect(-.11,.11,.98,1.03));}else bars(st,0,own.rail);}
+    for(const [x0,z0,x1,z1] of rails){const st=stations([[x0,y,z0],[x1,y,z1]]);if(own.tiles||own.stepped){sweep(st,PAINT,pale,rect(-.09,.09,-.02,.98));sweep(st,PAINT,own.cap,rect(-.11,.11,.98,1.03));}else bars(st,0,own.rail);if(own.hand)sweep(st,METAL,own.hand,rect(-.03,.03,1.06,1.16));}
+    for(const [x,z,r=.06] of posts??[])post({x,y:0,z,tx:1,tz:0,nx:0,nz:1,s:0},0,r>.15?0:y,r>.15||!roof?y-.6:y+roof.at,r,r>.15?"#b3ae9f":own.post??"#a9aaa6",{n:r>.15?18:4,kind:r>.15?PAINT:METAL});
+    if(roof){const {at:v,thick:t=.26,colour,under}=roof;for(const [a,b,c] of T.ShapeUtils.triangulateShape(pts,[]))for(const [d,tone,m] of [[v+t,colour,1],[v,under??colour,2]]){const q=[a,b,c,c].map(k=>[ring[k][0],y+d,ring[k][1]]);quad(solid,PAINT,tone,q,q.map(e=>[e[0],e[2]]),m);}
+      ring.forEach((p,i)=>{const q=ring[(i+1)%ring.length];quad(solid,PAINT,colour,[[p[0],y+v,p[1]],[q[0],y+v,q[1]],[q[0],y+v+t,q[1]],[p[0],y+v+t,p[1]]]);});}
   }
   // A railing across a bridge that ends in the open.
   function across([kind,y,x0,z0,x1,z1]){const st=stations([[x0,y,z0],[x1,y,z1]]);if(["world-wide","ifc-pier","mall-link","four-seasons"].includes(kind))blades(st,0,{lean:0});else if(kind==="chater")sweep(st,PAINT,"#cfccc3",rect(-.12,.12,-.02,1.05));else bars(st,0,kind==="plain"?"#6d6a65":undefined);}

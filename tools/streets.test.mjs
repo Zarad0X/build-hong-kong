@@ -10,6 +10,7 @@ import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
 import {allowed,beside,carrier,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts,sortOf} from "./blocks.mjs";
 import {clashes,loose,stranded,tarmac} from "./walkways.mjs";
+import {badEnds,faces,walkEnds} from "./walk-ends.mjs";
 import {landmarkViews} from "./street.mjs";
 
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
@@ -106,6 +107,19 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     grown.userData.update(eye,true);const close=count();assert(close.triangles>far.triangles&&close.triangles<900000&&close.calls<70,JSON.stringify(close));
     grown.userData.update(eye,false);assert.deepEqual(count(),far);
   }
+});
+
+test("a footway leads on over its whole width and has room over its deck",async()=>{
+  // A deck 4 m wide from x 0 to x 20 at 6 m, and what it meets.
+  const ask=(things,spec={})=>{const walks=faces(),solids=faces(),sheet=(to,a,b,c,d)=>{to.add(a,b,c,"thing");to.add(a,c,d,"thing");},floor=(x0,x1,z0,z1,y=6)=>sheet(solids,[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]),wall=x=>sheet(solids,[x,0,-5],[x,12,-5],[x,12,5],[x,0,5]);
+    floor(-9,0,-2,2);things({floor,wall});return badEnds({bridges:[{name:"a",half:2,line:[[0,6,0],[20,6,0]],...spec.b}],stairs:[],landings:[],lifts:[]},{bridges:[spec]},{walks,solids,known:new Set(["here"])}).length;};
+  assert.equal(ask(({floor})=>floor(20,25,-2,2)),0);assert.equal(ask(()=>{}),1,"into the air");assert.equal(ask(({floor})=>floor(20,25,0,2)),1,"half of it joined");
+  assert.equal(ask(({floor})=>floor(20,25,-2,2,7)),1,"a step of a metre");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(20.5);}),1,"a closed wall");
+  assert.equal(ask(({wall})=>wall(20.5),{b:{doors:[[1,1.7]]}}),0);assert.equal(ask(()=>{},{b:{doors:[[1,1.7]]}}),1,"a door with no house");
+  assert.equal(ask(({floor})=>{floor(20,25,-2,2);floor(8,12,-2,2,8);}),1,"2 m of headroom");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(10.2);}),1,"a wall across it");
+  assert.equal(ask(()=>{},{awaits:{1:"not-yet"}}),0);assert.equal(ask(()=>{},{awaits:{1:"here"}}),1);
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id} of HK_STREETS.filter(s=>s.scripts.some(n=>n.endsWith("-walkways.js"))))if(JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).ends!=="unchecked")assert.deepEqual(await walkEnds(id),[]);
 });
 
 test("raised footways build, keep clear of roads and buildings, and say what each design rests on",async()=>{

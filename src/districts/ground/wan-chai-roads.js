@@ -2,7 +2,7 @@
 // 標線由 2025-04-15 的衛星圖讀出；巴士站、交通燈和候車亭的位置取自 OpenStreetMap（© OpenStreetMap contributors，ODbL）；款式照 2022-05-06（港灣道）、
 // 2022-11-26、2025-11-19（菲林明道、會議道）、2026（龍景街）、2026-01-30（博覽道東）的照片（studio/districts/wan-chai.md）。推斷：雙黃線沿哪幾條路、路燈的間距、交通燈每枝的朝向。
 (window.HK_WC_SIDES??={}).roads={make(kit){
-  const K=window.HK_WC_KIT(kit),{WHITE,AMBER,far,mid,line,split,cross,box,arrow,words,light,lamp,railing,keep,noEntry,name,stop,shelter,bin,ROADS,near,road,kerb,along,facing}=K;
+  const K=window.HK_WC_KIT(kit),{WHITE,AMBER,far,mid,line,split,cross,box,arrow,words,light,lamp,railing,keep,noEntry,name,stop,shelter,bin,ROADS,near,road,kerb,clear,aside,along,facing}=K;
   // Striped crossings: [ends at one kerb, ends at the other].
   const CROSS=[[[-448.3,-188],[-439,-188],[-448.3,-180],[-439,-180]],[[-439.5,-170.3],[-429.2,-170.3],[-439.5,-161.8],[-429.2,-161.8]],[[-440.3,-154.6],[-430,-154.6],[-440.3,-146],[-430,-146]],[[-459.5,-140],[-460.5,-136],[-446.5,-137],[-447.5,-133]],
     [[115.9,-172.7],[115.9,-168.4],[122.7,-172.7],[122.7,-168.4]],[[127.4,-169.4],[127.4,-165],[141,-169.4],[141,-165]],[[100,-162.6],[106.4,-162.6],[100,-153.6],[106.4,-153.6]],[[99.4,-145.6],[105,-145.6],[99.4,-137.6],[105,-137.6]],[[119,-130],[119,-125.6],[134.4,-129.6],[134.4,-125.4]],[[138.6,-123.4],[138.6,-119],[147.4,-122.6],[147.4,-118.4]],
@@ -13,7 +13,7 @@
   const within=(r,[x,z])=>{let s=false;r.forEach(([a,b],i)=>{const [c,d]=r[(i+1)%r.length];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)s=!s;});return s;},still=p=>BOXES.some(b=>within(b,p))||CROSS.some(([a,b,c,d])=>within([a,b,d,c],p)||far(mid(a,d,.5),p)<5);
   // Lights at both ends of every signal crossing: one head for whoever crosses, one for the traffic that waits.
   for(const [a,b,c,d] of CROSS){const l=far(a,c),u=[(c[0]-a[0])/l,(c[1]-a[1])/l],w=far(a,b),v=[(b[0]-a[0])/w,(b[1]-a[1])/w],{t,r}=road(mid(a,d,.5)),s=t[0]*v[0]+t[1]*v[1]>0?1:-1;
-    for(const [p,k] of [[s>0?a:b,-1],[s>0?c:d,1]]){const q=[p[0]+u[0]*k*.7-v[0]*s*.9,p[1]+u[1]*k*.7-v[1]*s*.9];light(q,[[-u[0]*k,-u[1]*k,1],[-v[0]*s,-v[1]*s]]);}
+    for(const [p,k] of [[s>0?a:b,-1],[s>0?c:d,1]]){const q=[p[0]+u[0]*k*.7-v[0]*s*.9,p[1]+u[1]*k*.7-v[1]*s*.9];const at=aside(q,[[u[0]*k,u[1]*k],[-v[0]*s,-v[1]*s],[v[0]*s,v[1]*s],[u[0]*k-v[0]*s,u[1]*k-v[1]*s]]);if(at)light(at,[[-u[0]*k,-u[1]*k,1],[-v[0]*s,-v[1]*s]]);}
     // The stop line before it, across the lanes that run towards it.
     const o=[-v[0]*s*2.4,-v[1]*s*2.4],e=s>0?[a,c]:[b,d];line(...e.map(p=>[p[0]+o[0],p[1]+o[1]]),WHITE,.3);}
   // Double yellow lines at the kerbs north of Harbour Road and along it, where no other road joins.
@@ -31,11 +31,11 @@
   // The double white line down the middle of Harbour Road (2022-05-06).
   for(const k of [-.16,.16]){const pts=[];for(let x=182;x<402;x+=6){const {o,t}=road([x,10-.087*(x-297)]),n=[-t[1],t[0]];pts.push([o[0]+n[0]*k,o[1]+n[1]*k]);}along(pts,(F,L,p,q)=>{if(L<9)line(p,q,WHITE,.12);});}
   // ==== 路燈。 ====
-  const row=(a,b,every,o)=>{const L=far(a,b),n=Math.max(1,Math.round(L/every));for(let i=0;i<=n;i++){const k=kerb(mid(a,b,i/n),.9);if(!still(k.at))lamp(k.at,k.to,{h:9.5,reach:1.8,...o});}};
+  const row=(a,b,every,o)=>{const L=far(a,b),n=Math.max(1,Math.round(L/every));for(let i=0;i<=n;i++){const k=kerb(mid(a,b,i/n),.9),at=aside(k.at,[k.along,k.along.map(v=>-v)],9);if(at&&!still(at))lamp(at,k.to,{h:9.5,reach:1.8,...o});}};
   row([170,1],[400,-18],33,{colour:"cfd2cf"});row([-190,20],[88,8],34,{colour:"cfd2cf"});row([172,-162],[430,-166],34);row([160,-128],[258,-116],34);row([-300,-22],[-262,-16],30);row([-408,16],[-300,-9],32);
   row([-330,154],[90,140],36);row([180,124],[388,107],36);row([-330,196],[90,178],36);row([180,160],[388,144],36);row([146,-104],[150,-24],30);row([161,40],[166,112],30);
   // ==== 巴士站、候車亭。 ====
-  for(const [x,z,c] of [[298.3,-143.8],[311.3,-144.9,"2f6fb0"],[312.7,7.2],[43.2,28.7],[48.4,12.6],[121.2,-45.3,"2f6fb0"],[-28.8,149.3],[-12.6,147.7,"2f6fb0"],[37.6,187.1],[-57.2,198.8],[127.3,-351.1,"2f6fb0"],[-227.3,190.8]]){const k=kerb([x,z],.7);stop(k.at,k.to,c);}
+  for(const [x,z,c] of [[298.3,-143.8],[311.3,-144.9,"2f6fb0"],[312.7,7.2],[43.2,28.7],[48.4,12.6],[121.2,-45.3,"2f6fb0"],[-28.8,149.3],[-12.6,147.7,"2f6fb0"],[37.6,187.1],[-57.2,198.8],[127.3,-351.1,"2f6fb0"],[-227.3,190.8]]){const k=kerb([x,z],.7),at=aside(k.at,[k.along,k.along.map(v=>-v)],9);if(at)stop(at,k.to,c);}
   {const k=kerb([327,7],2.2);shelter(k.at,k.to,9,{roof:"3a3d3e",posts:"54585a"});}                      // dark, with a bench of reddish timber (2022-05-06)
   // The bus station before Harbour Centre: eleven islands of concrete, each with a long grey-green roof, a stop post and a route board at its north head, rails along the back; an ochre walk crosses the heads.
   // Ends of the roofs by the picture of 2022-05-04, lines by OpenStreetMap; posts and boards by 2022-10-13 and 2022-11-26. Inferred: height of the roofs, spacing of their posts.
@@ -46,16 +46,18 @@
     F.box(.6,1.9,2.2,2.66,-.05,.05,{colour:"2f5f9a",kind:"paint",skip:"",small:true});stop(on(z0+1.1),[0,-1],"c4483a");}
   K.area([[213,-118.4],[250,-115.6],[284,-112.6],[295,-106.5],[299.4,-98],[299.4,-72],[292,-64.5],[216,-59.6],[214.6,-76],[213.6,-94]],"8f8d87",{y:.03,kind:"paint",dirt:.6});
   for(let i=1,w=[[213,-109.4],[219,-108.8],[240,-106.8],[262,-104.7],[281,-102.9],[300,-101.1]];i<w.length;i++){const F=K.wall(w[i],w[i-1]);K.area([F.P(0,0,1),F.P(F.L,0,1),F.P(F.L,0,-1),F.P(0,0,-1)].map(q=>[q[0],q[2]]),"b39a68",{y:.06});}
-  {const k=kerb([391,-15],3.4);shelter(k.at,k.to,22,{roof:"34373a",posts:"3d4144",glass:true,deep:1.7});}   // a long dark one under the trees (2023-07-21)
+  {const k=kerb([391,-15],3.4);shelter(aside([k.at[0],k.at[1]-3],[[0,-1]]),k.to,22,{roof:"34373a",posts:"3d4144",glass:true,deep:1.7});}   // a long dark one under the trees (2023-07-21)
   {const k=kerb([332,-14],2.1);shelter(k.at,k.to,26,{roof:"b7bcbd",curved:true,glass:true,deep:1.9});}   // a long one with a curved silver roof (2022-05-06)
   {const k=kerb([303,-146],2.4);shelter(k.at,k.to,12,{roof:"8a9095"});}{for(const [x,z,l] of [[-58,151.5,9],[-34,149.5,14],[-9,147,12]]){const k=kerb([x,z],3);shelter(k.at,k.to,l,{roof:"8f8c80",posts:"6f6d66",h:2.7,deep:2.1});const F=facing(k.at,k.to);for(let u=-l/2+.8;u<l/2-1.6;u+=2.1)F.box(u,u+1.7,.5,2.2,-.06,.02,{colour:"2f4a4a",kind:"glass",skip:""});}}
   // ==== 鐵欄。 ====
-  const fence=(a,b,o)=>{const L=far(a,b),n=Math.max(1,Math.ceil(L/6)),pts=[];for(let i=0;i<=n;i++){const k=kerb(mid(a,b,i/n),.42).at;if(!pts.length||far(pts.at(-1),k)>.5&&far(pts.at(-1),k)<14)pts.push(k);}railing(pts,o);};
+  const fence=(a,b,o)=>{const L=far(a,b),n=Math.max(1,Math.ceil(L/6)),pts=[];for(let i=0;i<=n;i++){const k=kerb(mid(a,b,i/n),.5).at;if(!pts.length||far(pts.at(-1),k)>.5&&far(pts.at(-1),k)<14)pts.push(k);}
+    // Cut where it would cross a side road or the mouth of a bay.
+    let run=[];const put=()=>{if(run.length>1&&far(run[0],run.at(-1))>1.5)railing(run,o);run=[];};K.split(pts,1).forEach((p,i,all)=>{if(!clear(p))return put();const a=all[i-1],b=all[i+1];if(run.length&&a&&b&&i%6&&Math.abs((p[0]-a[0])*(b[1]-p[1])-(p[1]-a[1])*(b[0]-p[0]))<.01&&clear(b))return;run.push(p);});put();};
   for(const [a,b] of [[[148,-118],[150,-60]],[[152,-119],[216,-112]],[[148.6,-165],[190,-154]],[[100,-120],[104,-60]],[[127,-176],[127.6,-214]],[[112,-176],[112,-214]],[[362,-150],[330,-146]],[[410,-154],[434,-162]],[[172,2],[228,-3]],[[150,2],[146,-16]],[[116,8],[84,10]],[[116,31],[86,33]],[[282,106],[196,118]],[[330,100],[388,96]],[[-120,150],[-70,146]],[[20,142],[86,134]],[[196,160],[280,150]],[[300,148],[384,138]]])fence(a,b);
   for(const [a,b] of [[[-406,-10],[-356,-15]],[[-330,-26],[-318,-46]]])fence(a,b,{bars:true,h:1.2});
   // ==== 路牌。 ====
   for(const [p,to] of [[[109.4,-149.6],[1,0]],[[147.6,-140.6],[-1,0]],[[366.6,-134.4],[1,0]],[[381.4,-137.6],[-1,0]],[[-428,-158],[-1,0]],[[-451,-158],[1,0]],[[124.6,-174.6],[0,1]]])keep(p,to);
   noEntry([159,-117.6],[-.2,-1]);noEntry([-214.6,26.4],[-1,.1]);
   {const k=kerb([150,-118],1.2);name(k.at,[1,0],["Fleming Road","菲林明道"]);}{const k=kerb([174,0],1.3);name(k.at,k.to,["Harbour Road","港灣道"]);}{const k=kerb([-322,-40],1.3);name(k.at,k.to,["Lung King Street","龍景街"]);}{const k=kerb([128,-182],1.2);name(k.at,[1,0],["Expo Drive East","博覽道東"]);}{const k=kerb([160,-164],1.3);name(k.at,k.to,["Convention Avenue","會議道"]);}{const k=kerb([184,119],1.3);name(k.at,k.to,["Gloucester Road","告士打道"]);}
-  for(const p of [[186,1],[264,-5],[372,-15],[262,14],[340,8],[168,-162],[330,-145],[-60,146],[210,118],[60,8]]){const k=kerb(p,.9);bin(k.at,k.to);}
+  for(const p of [[186,1],[264,-5],[372,-15],[262,14],[340,8],[168,-162],[330,-145],[-60,146],[210,118],[60,8]]){const k=kerb(p,.9),at=aside(k.at,[k.along,k.along.map(v=>-v)],12);if(at)bin(at,k.to);}
 }};

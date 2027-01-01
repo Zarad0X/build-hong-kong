@@ -19,9 +19,9 @@ kit(K){
   const veil=new K.T.MeshStandardMaterial({map:fade,transparent:true,roughness:.9,depthWrite:false});K.nights.push(n=>{veil.opacity=n?.25:1;});
   K.veil=(pts,lid,depth,off=.2)=>{const q=K.along(K.out(pts,off),2.5);for(let i=1;i<q.length;i++){const[a,b]=[q[i-1],q[i]],s=lid(a[0],a[1]),t=lid(b[0],b[1]);K.quad(veil,[a[0],s-depth,a[1]],[b[0],t-depth,b[1]],[b[0],t,b[1]],[a[0],s,a[1]]);}};
   // Light on the underside of a roof, strongest at the glass and gone before the edge. Only after dark.
-  const beamed=K.hk.canvas(4,128,c=>{const g=c.createLinearGradient(0,128,0,0);for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgba(255,212,128,${(.78*(1-i/8)**1.5).toFixed(3)})`);c.clearRect(0,0,4,128);c.fillStyle=g;c.fillRect(0,0,4,128);});
+  const beamed=K.hk.canvas(4,128,c=>{const g=c.createLinearGradient(0,128,0,0);for(let i=0;i<=8;i++)g.addColorStop(i/8,`rgba(255,212,128,${(.95*(1-i/8)**1.25).toFixed(3)})`);c.clearRect(0,0,4,128);c.fillStyle=g;c.fillRect(0,0,4,128);});
   const shine=new K.T.MeshBasicMaterial({map:beamed,transparent:true,opacity:0,depthWrite:false,blending:K.T.AdditiveBlending,side:K.T.DoubleSide});K.nights.push(n=>{shine.opacity=n?1:0;});
-  K.glow=(pts,rim,under,dir)=>{const q=K.along(pts,2),n=10,row=q.map(([x,z],i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);let d=dir?dir(x,z):[-(b[1]-a[1])/l,(b[0]-a[0])/l],t=.5;while(t<45&&K.inside(rim,x+d[0]*t,z+d[1]*t))t+=.5;t=Math.max(.5,t-1);return Array.from({length:n+1},(_,j)=>{const u=j/n*t,X=x+d[0]*u,Z=z+d[1]*u;return[X,under(X,Z)-.1,Z];});});
+  K.glow=(pts,rim,under,dir)=>{const q=K.along(pts,2),n=10,row=q.map(([x,z],i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);let d=dir?dir(x,z):[-(b[1]-a[1])/l,(b[0]-a[0])/l],t=.5;while(t<45&&K.inside(rim,x+d[0]*t,z+d[1]*t))t+=.5;t=Math.max(.5,t-1);return Array.from({length:n+1},(_,j)=>{const u=j/n*t,X=x+d[0]*u,Z=z+d[1]*u;return[X,under(X,Z)-.32,Z];});});
     for(let i=1;i<row.length;i++)for(let j=0;j<n;j++)K.quad(shine,row[i-1][j],row[i][j],row[i][j+1],row[i-1][j+1],[[0,j/n],[1,j/n],[1,(j+1)/n],[0,(j+1)/n]]);};
   K.inside=(poly,x,z)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[p,q]=poly[j];if(b>z!==q>z&&x<(p-a)*(z-b)/(q-b)+a)c=!c;}return c;};
 },
@@ -35,8 +35,9 @@ const P=[[0,0],[.16,.02],[.27,.13],[.3,.3],[.24,.48],[.1,.62]].map(([a,b])=>[a*h
       },
 finish(K){const{m,hk,root}=K;
   // Old rain on the stone, the parapets and the roof: runs only below real edges.
-  const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.2,foot:.25,broad:.05,grain:.7});aged(m.course,"stone",{runs:.2,foot:.2,broad:.05,grain:.7});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.3,top:.34,patch:.1});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
+  const aged=window.HK_PROPS.weather({hk});aged(m.stone,"stone",{runs:.2,foot:.25,broad:.05,grain:.11});aged(m.course,"stone",{runs:.2,foot:.2,broad:.05,grain:.11});aged(m.band,"paint",{runs:.75,broad:.08,top:.3});aged(m.louvre,"paint",{runs:.12});aged(m.grey,"tile",{broad:.06,top:.12});aged(m.cream,"tile",{broad:.34,top:.4,patch:.14,grain:.16});aged(m.roof,"tile",{broad:.2,top:.5});aged.finish(root);
     // After dark the halls are lit, and the underside of the roofs from the glass outwards (K.glow).
+    for(const[k,c,v]of[[m.hall,"#d99a3e",.42],[m.lobby,"#e0b478",.2],[m.west,"#8a6a3a",.3],[m.blue,"#1f6a6c",.35],[m.cream,"#6b5a3c",.3]]){const day=k.emissive.clone(),v0=k.emissiveIntensity;K.nights.push(n=>{n?k.emissive.set(c):k.emissive.copy(day);k.emissiveIntensity=n?v:v0;});}
     K.lights.push([m.soffit,.5,.32],[m.eave,.3,.35]);const own=new Map([m.soffit,m.eave].map(k=>[k,k.emissive.clone()]));
     root.userData.setPreviewView=view=>{const night=view==="night";for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;for(const f of K.nights)f(night);for(const[k,c]of own)night?k.emissive.set(k===m.soffit?"#4a4128":"#57482a"):k.emissive.copy(c);hk.strength.value=night?.16:1;};
 }});

@@ -39,7 +39,7 @@
   const{arcade,eastGlass,lobby}=p;
   room(arcade,5.6,7);wall(m.paleStone,out(arcade,.04),5.6,7.8);room(eastGlass,6.9,6);room([[-72.3,74.2],[-54.8,84.8]],7.6,6);room([[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-80,69.5]],4.4,2.6,{bay:4,counter:false,k:mat("#5f8a95",.8,0)});
   // Steel frames in front of those panes, doors with long pulls in some of the bays.
-  const mullions=(pts,y1,step,rails,ins)=>{for(const q of walk(pts,step,.03))box(body,steel,q[0],y1/2,q[1],.07,y1,.16,face(q[2],q[3]));for(const y of rails)strip(steel,pts,y,.1,-.04,.13);strip(bronze,pts,.02,.22,-.03,.1);for(const u of ins)for(const q of walk(pts,999,.06,u))doors(q[0],.06,q[1],face(q[2],q[3]),{k:steel,w:2.2,h:2.6,bar:.08,pull:true,glass:m.front});};
+  const mullions=(pts,y1,step,rails,ins)=>{for(const q of walk(pts,step,.03))box(body,steel,q[0],y1/2,q[1],.07,y1,.16,face(q[2],q[3]));for(const y of rails)strip(steel,pts,y,.1,-.04,.13);strip(bronze,pts,.02,.22,-.03,.1);for(const u of ins)for(const q of walk(pts,999,.06,u))doors(q[0],.06,q[1],face(q[2],q[3]),{k:steel,w:2.2,h:2.6,bar:.08,pull:true,glass:m.clear});};
   mullions(arcade,5.6,1.5,[2.7],[11,24.2,37.2,50.3,63]);mullions(eastGlass,7.3,1.5,[2.7,5],[8,20,32,44]);mullions([[-72.3,74.2],[-54.8,84.8]],7.7,1.75,[2.7,5.5],[3.5,9,14.5]);
   for(const q of walk([[-92.3,54.5],[-91.1,59],[-89.2,62.3],[-86.3,65.3],[-79.9,69.5]],1.5,.03))box(body,steel,q[0],2.8,q[1],.06,2.2,.12,face(q[2],q[3]));
   mullions(lobby,4.6,2.1,[2.72,3.7],[24,31,38,45,52,59,66,73]);

@@ -11,7 +11,7 @@
   if(far){
   tube(g,m.red,X,2.2,Z,.9,1.7);
   // The reunification monument (close/hkcec-marks.js), as a plain shaft with its wider head.
-  tube(g,m.red,42.5,10.5,129.4,.9,21);tube(g,m.red,42.5,21.9,129.4,1.35,1.8);
+  tube(g,m.red,41.7,10.5,131.4,.9,21);tube(g,m.red,41.7,21.9,131.4,1.35,1.8);
   // The lotus foot, the stem and six petals that open and curl at the tip.
   const ring=(pts,n)=>{for(let j=1;j<pts.length;j++)for(let i=0;i<n;i++){const a=i/n*2*pi,b=(i+1)/n*2*pi,p=(q,t)=>[X+Math.sin(t)*q[0],q[1],Z+Math.cos(t)*q[0]];quad(m.gold,p(pts[j-1],a),p(pts[j-1],b),p(pts[j],b),p(pts[j],a),undefined,g);}};
   ring([[.86,3.05],[.9,3.14],[.74,3.3],[.78,3.38],[.6,3.52],[.42,3.64],[.4,3.9],[.5,4.15],[.3,4.3]],far?14:28);

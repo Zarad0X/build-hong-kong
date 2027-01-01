@@ -1,6 +1,6 @@
 # 灣仔北 · 街區筆記
 
-狀態：第二輪獨立複核 3/5；20 條已處理或寫明保留，等第三輪確認。
+狀態：三輪獨立複核完（第三輪 3.5/5，嚴重 0、中等 8、輕微 11）。第三輪之後的改動由製作者自己對照片核對，沒有再請人複核。
 
 ## 範圍
 
@@ -19,8 +19,8 @@
 | ★ 灣仔政府大樓三座 | 稅務大樓和入境事務大樓是 175 米的深色玻璃塔，灣仔政府大樓白色橫窗、上段玻璃盒 | [2022-12-13](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E6%9F%AF%E5%B8%83%E9%80%A3%E9%81%93_O%27brien_Road_footbridge_view_Gloucester_Road_Inland_Revenue_Tower_December_2022_Px3_02.jpg) | 照片 | 街區樓，逐座填 | 近似：南面高架行人平台（混凝土板邊、花槽、圓柱）已做，位置照衛星圖，闊度和西端是推斷；臨時布幅不做 |
 | ★ 告士打道中央花槽 | 兩邊矮石壆，中間綠籬，一列大王椰子，兩邊各四至五條行車線 | [2022-12-13](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E6%9F%AF%E5%B8%83%E9%80%A3%E9%81%93_O%27brien_Road_footbridge_view_Gloucester_Road_Inland_Revenue_Tower_December_2022_Px3_02.jpg)、[2024-04-04](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E5%91%8A%E7%BE%85%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_footbridge_view_April_2024_R12S_102.jpg)、[2024-07-21](https://commons.wikimedia.org/wiki/File:Gloucester_Road_21-07-2024%282%29.jpg) | 照片 | `wan-chai-shore.js`、`npm run blocks` 的樹 | 近似：樹位照 2022-12-13、2024-07-21 讀出五棵，其餘樹距 11 米是估計；東段照 2024-04-04 只有一棵，北面花槽改成一排樹、球形灌木和綠籬 |
 | ★ 光大中心 | 青綠玻璃塔 147 米，底下深灰石平台，平台比塔伸出 | [2024-07-21](https://commons.wikimedia.org/wiki/File:Gloucester_Road_21-07-2024%282%29.jpg)、[2021-04-22](https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_Central_Plaza_view_Gloucester_Road_April_2021_SS2_02.jpg) | 照片 | `wan-chai-fronts.js`：長短石塊、兩層高柱廊、兩端實牆、西北方框入口、旗桿 | 近似：布幅和旗不做；石塊排法是推斷 |
-| ★ 港灣道兩旁 | 北面泳池和體育館是深色玻璃盒，下段橫百葉；南面灣景中心四層豎片平台，二樓有走廊；南邊行人路種棕櫚 | [2022-05-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_May_2022_Px3_03.jpg)、[2023-07-21](https://commons.wikimedia.org/wiki/File:Harbour_Road,_Wan_Chai_near_Tonnochy_Road_in_July_2023.jpg) | 照片 | `wan-chai-fronts.js`、`wan-chai-podiums.js`、`measured` 十一個路斷面 | 近似：泳池白帶、凹窗、立體字，灣景中心三層直片和平台欄板，路邊小圓花槽照照片；外挑花槽、玻璃屏、紅磚、巴士彎、標線、兩座候車亭照照片；店舖和廣告留空，車輛不畫 |
-| ★ 華潤大廈一帶 | 171 米的銀灰鋁直鰭塔，旁邊是 112 米的酒店塔和白色摺面低座 | [2024-04-04](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E5%91%8A%E7%BE%85%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_footbridge_view_April_2024_R12S_102.jpg)、[2022-01-15](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_January_2022_Px3_001.jpg)、[2022-01-15](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_January_2022_Px3_002.jpg)、[2022-01-15](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_January_2022_Px3_005.jpg) | 照片 | `wan-chai-fronts.js` | 近似：直鰭顏色照向陽的照片，見「第一輪複核」第 5 條；酒店塔留待做成地標，低座摺面已做 |
+| ★ 港灣道兩旁 | 北面泳池和體育館是深色玻璃盒，下段橫百葉；南面灣景中心四層豎片平台，二樓有走廊；南邊行人路種棕櫚 | [2022-05-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_May_2022_Px3_03.jpg)、[2023-07-21](https://commons.wikimedia.org/wiki/File:Harbour_Road,_Wan_Chai_near_Tonnochy_Road_in_July_2023.jpg) | 照片 | `wan-chai-fronts.js`、`wan-chai-podiums.js`、`measured` 十一個路斷面 | 近似：泳池白帶、凹窗、立體字，灣景中心三層直片和平台欄板，路邊小圓花槽照照片；新鴻基中心和灣景中心的低層、杜老誌道天橋照 2022-05-06、2023-07-21 的大圖重做，玻璃後面看不清的不畫；玻璃屏、紅磚、巴士彎、標線、兩座候車亭照照片；店舖和廣告留空，車輛不畫 |
+| ★ 華潤大廈一帶 | 171 米的銀灰鋁直鰭塔，旁邊是 112 米的酒店塔和白色摺面低座 | [2024-04-04](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E5%91%8A%E7%BE%85%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_footbridge_view_April_2024_R12S_102.jpg)、[2022-01-15](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_January_2022_Px3_001.jpg)、[2022-01-15](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_January_2022_Px3_002.jpg)、[2022-01-15](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_January_2022_Px3_005.jpg) | 照片 | `wan-chai-fronts.js` | 近似：直鰭顏色取 2022-01 向陽和 2024-04 背光三張之間，見「第三輪複核」第 5 條；酒店塔留待做成地標，低座摺面已做 |
 | 添馬至會展的花園 | 紅磚海堤路，南邊草地上蜿蜒的白色矮牆、木條棚、圓盤頂白燈柱、圓形小徑、三組小屋 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/)、[2021-04-01](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Waterfront_Promenade_evening_April_2021_SS2_11.jpg) | 照片 | `wan-chai-shore.js` | 近似：23 支燈和矮牆的位置照衛星圖，高度是推斷；圖上看不到長椅和指示牌，沒有放 |
 | 菲林明道 41 號酒店 | 白色橫帶和墨綠窗間帶，首層上一道白簷，轉角直身字牌 | [2026-01-30](https://commons.wikimedia.org/wiki/File:The_Fleming_2026.jpg) | 照片 | `wan-chai-fronts.js` | 近似：樓層平分、字牌高低由照片比例讀出 |
 | 平台花園 | 會展廣場西面高出街面 3.6 米的花園，樹木茂密，西南有斜道下到分域碼頭街 | [地政總署](https://portal.csdi.gov.hk/)地形模型；Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/) | 量度 | 街區體塊，樹種在上面，一道斜道、一道梯級 | 近似：擋土牆的材料和小路沒有照片 |
@@ -33,7 +33,7 @@
 | 施工中的地方 | 立法會擴建、龍和道新天橋、灣仔海濱活動空間、北面工地的泥地和瀝青地 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/) | 照片 | 地面種類、`wan-chai-works.js` | 近似：白棚、貨櫃屋、圍板、車位、堆料的長闊照衛星圖，高度由影子估計；圍板顏色和儲物種類是推斷 |
 | 樹和灌木 | 喬木三百多棵、灌木約二千叢，位置和冠幅；地圖有樹而衛星圖是空地的 93 棵不種 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/) | 照片 | `npm run blocks`、`wan-chai-shrubs.js` | 近似：高樓影子裏的樹可能漏了；灌木高度是推斷 |
 | 馬路標線和街具 | 黃格、斑馬線、巴士站字、慢駛、雙白線、雙黃線、燈柱、交通燈、欄杆、站牌、候車亭、路牌、街名牌、垃圾桶 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/)、[2022-12-13](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E6%9F%AF%E5%B8%83%E9%80%A3%E9%81%93_O%27brien_Road_footbridge_view_Gloucester_Road_Inland_Revenue_Tower_December_2022_Px3_02.jpg)、[2024-04-04](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E5%91%8A%E7%BE%85%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_footbridge_view_April_2024_R12S_102.jpg)、[2022-05-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_May_2022_Px3_03.jpg)、[2023-07-21](https://commons.wikimedia.org/wiki/File:Harbour_Road,_Wan_Chai_near_Tonnochy_Road_in_July_2023.jpg) | 照片 | `wan-chai-roads.js`，離路邊的距離由道路資料求 | 近似：燈柱間距、雙黃線的範圍是推斷 |
-| ★ 會展外圍 | 紅磚路、石欄、西北角亂石護坡、東北角直升機坪兩個 H、旅遊巴士停車場 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/)、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg) | 照片 | `wan-chai-works.js` | 近似：海面高低由共用海面決定，石塊只露出水面以上一截；舊 `hkcec` 地台仍蓋住一部分，等新翼合併；香港回歸祖國紀念碑由 `hkcec` 做，在 x −60、z −411 附近（兩張衛星圖交出，誤差約 2 米），這裏留了空地 |
+| ★ 會展外圍 | 紅磚路、石欄、西北角亂石護坡、東北角直升機坪兩個 H、旅遊巴士停車場 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/)、[2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)（石欄、西北角護坡、紅磚小屋）、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg) | 照片 | `wan-chai-works.js` | 近似：`海上望向會展` 對照得到石欄、護坡和紅磚小屋的位置，海堤高度不及照片；紅磚路、直升機坪和停車場只有衛星圖；海面高低由共用海面決定，石塊只露出水面以上一截；舊 `hkcec` 地台仍蓋住一部分，等新翼合併；香港回歸祖國紀念碑由 `hkcec` 做，在 x −60、z −411 附近（兩張衛星圖交出，誤差約 2 米），這裏留了空地 |
 | 街面層 | 門廊、大堂、騎樓、車道口、消防局紅門 | [2024-09](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_Wan_Chai_North_Harbour_Road_Shui_On_Centre_September_2024_R12S_02.jpg)、[2022-05-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_May_2022_Px3_03.jpg) | 照片 | `wan-chai-podiums.js` | 近似：門的位置、柱距多數是推斷；演藝學院、瑞吉酒店、碼頭沒有做 |
 
 ## 機位
@@ -82,6 +82,28 @@
 | 17、18 | 海港中心窗線、內灣長廊 | 改：窗線調淺、玻璃調灰、頂部深灰；木板和石板收窄色差，刪三張照片沒有的長椅，小屋開口加深，草邊加草葉 |
 | 19 | 瀝青雲狀和長方補丁 | 保留：共用路面材質 |
 | 20 | 交匯處 | 改：行車位改淺灰混凝土，五至六米一格分縫，月台有路緣 |
+
+## 第三輪複核
+
+改完由製作者自己對照片核對，沒有再複核。
+
+| 項目 | 內容 | 結果 |
+|---|---|---|
+| 1 | 杜老誌道天橋 | 改：2022-05-06 照片放大確認，補深色厚平頂、湖水綠邊、斜撐和實心矮牆。斜過馬路的一段照片和衛星圖看不到同一種上蓋，維持無頂 |
+| 2 | 港灣道南面低層 | 改：拆掉假室內。新鴻基中心改成外挑石牆、後退二樓和花槽、落地深色玻璃配幼白框、看得穿的西北角柱廊、噴水池；灣景中心改成成對石柱和有蓋通道。東、南兩面照北面推斷 |
+| 3 | 稅務大樓平台 | 改：下面補石矮牆、柱後深色牆、石級；大樓之間的草地改成淺色石地（2022-05-04 衛星圖）；行人路改紅灰雜色磚。平台和天橋不相通，照片和地圖都沒有接口 |
+| 4 | 菲林明道南段白牆 | 改：照片只見一條白邊，做素牆、分縫、水管、鐵門，位置是推斷；這一段沒有照片，車道線不加 |
+| 5 | 華潤大廈 | 改：牆和鰭調深到銀灰，鰭收窄，玻璃調暗，轉角柱改成有橫縫的金屬板 |
+| 6 | 東面灰盒 | 界線：本區東界 x 412，告士打道白樓以東是下一段海岸，這裏不做 |
+| 7 | 瀝青 | 改共用材質：六處照片量得亮度差 .04 至 .09，模型由 .06 至 .15 減到 .04 至 .08；補塊沿車道、大小不一 |
+| 8 | 會議道北 | 照 2025-04-15 衛星圖核對：是瀝青空地；補北行通道的平頂（高度推斷）和路邊灌木 |
+| 9、10 | 中環廣場橋口和接口 | 改：門換深色玻璃，兩道橋頂之間加收口板。橋面旁那塊藍玻璃屬地標 `plaza` 的裙樓，沒有動 |
+| 11 | 菲林明道行車橋 | 波浪紋再拍沒有重現，查過沒有疊面；欄杆照片是淺綠鋼欄，共用高架路只有實心矮牆，保留 |
+| 12 | 海濱淺色三角 | 兩張衛星圖都有，是鋪了地面的小路口；去掉黑點 |
+| 13、14、15 | 光大石色、泳池中文字、分層樹 | 改：石色去藍，字調亮，樹葉調深 |
+| 16、18 | 棕櫚、防墜網 | 保留：上一輪才改過共用件；中央花槽一棵仍偏黑 |
+| 17 | 海上看岸 | 保留：共用海面只比地面低一點，石堤的高度和潮痕做不到 |
+| 19 | 長椅 | 改：腳收幼、色調灰；沒有加長，照片量不準 |
 
 港灣道原來比實地偏北 1.4 至 1.9 米，量了十一個斷面後重畫。柯布連道天橋南端照地圖到 z 231 為止，再南屬灣仔舊區。
 

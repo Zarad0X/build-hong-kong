@@ -101,4 +101,6 @@
   {const isle=[[101,-398],[104.6,-405],[109,-406.4],[113,-401],[113.6,-386],[111.6,-366],[108,-352],[103.6,-351],[103,-366],[103.4,-384]];area(isle,"a39c90",{kind:"stone"});along(split([...isle,isle[0]],4),(F,L)=>F.box(0,L,0,.15,-.14,.14,{colour:"b5b0a5",kind:"stone",skip:"u"}));}
   // West of the wing, the coaches stand aslant between the slip road and the wall (2023-10-05).
   for(let i=0;i<9;i++){const p=[-117+i*3.9,-240+i*6.2],q=[p[0]+7.4,p[1]+3.4];line(p,[p[0]+6.8,p[1]+11.2],WHITE,.12);if(i<8)line(p,[p[0]+3.9,p[1]+6.2],WHITE,.08);}
+  // 會議道北面空地（2025-04-15 衛星圖）：三百四十七米處一條淺色通道向北，上有灰綠平頂。推斷：頂高、柱距。
+  {const F=K.wall([349.4,-170],[346.6,-212]),L=F.L;F.box(0,L,2.9,3.06,-3.2,0,{colour:"64807b",kind:"metal",skip:"",dirt:.3});for(let u=.3;u<L;u+=(L-.6)/10)for(const w of [-3,-.2])F.box(u-.06,u+.06,0,2.9,w-.06,w+.06,{colour:"8d9496",kind:"metal",skip:"bu"});}
 }};

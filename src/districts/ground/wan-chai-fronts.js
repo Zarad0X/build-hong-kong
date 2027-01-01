@@ -32,11 +32,11 @@
   // 低座下的平台：女兒牆頂一排矮植物，兩層深色開口前有欄（2024-04-04）。
   {const F=wall([176.1,111],[227.2,107.2]);F.box(0,F.L,12.1,12.35,-.5,.12,{colour:"5a5c5f",kind:"stone"});F.leaves(.3,34,12.3,-.25,{high:.55,wide:.5,n:900,tones:["5d7a3a","6f8c44","47622e"],size:2.2});for(const y of [7.9,8.4])F.box(0,F.L,y,y+.05,.05,.1,{colour:"8f9496",...M,small:true});for(let u=.5;u<F.L;u+=2)F.box(u,u+.05,7.3,8.45,.05,.1,{colour:"8f9496",...M,small:true});for(let u=4;u<F.L-3;u+=8.2)F.box(u-.6,u+.6,.05,3.6,0,.3,{colour:"55575a",kind:"stone",skip:"bu"});}
 
-  // ==== 華潤大廈（2022-01-15 兩張向陽的照片）：銀白鋁直鰭，每三米一條，約佔開間三分之一，中間是整片藍黑反光玻璃；兩米闊的淺灰轉角柱；二十八米以下每條鰭分成兩片，中間透出玻璃。2024-04-04 一張陰天拍背光面，所以看來深灰。 ====
+  // ==== 華潤大廈（2022-01-15 兩張向陽的照片）：銀白鋁直鰭，每三米一條，約佔開間三分之一，中間是整片藍黑反光玻璃；兩米闊的銀灰金屬板轉角柱，有橫縫；二十八米以下每條鰭分成兩片，中間透出玻璃。2024-04-04 一張陰天拍背光面，所以看來深灰；顏色取三張之間。 ====
   for(const [a,b] of [[[227.2,107.2],[284.2,103]],[[284.2,103],[281.5,66.2]],[[281.5,66.2],[224.5,70.5]],[[224.5,70.5],[227.2,107.2]]]){
-    const F=wall(a,b),n=Math.round(F.L/3),low=a[1]>100&&b[1]>100||a[0]<230?.1:12.2;for(const u of [0,F.L])F.box(u?u-2:-.9,u?u+.9:2,.1,172.6,0,1.3,{colour:"a8b0b6",kind:"tile",dirt:.25,skip:"bu"});
-    for(let i=1;i<n;i++){const u=F.L*i/n;F.box(u-.42,u-.05,28.4,171.1,.43,.62,{colour:"bcc4ca",kind:"panel",skip:"bu",dirt:.25});F.box(u+.14,u+.42,28.4,171.1,.43,.52,{colour:"a4adb4",kind:"panel",skip:"bu",dirt:.25});
-      for(const k of [-.62,.34])F.box(u+k,u+k+.28,low,28.4,.02,.72,{colour:k<0?"bcc4ca":"a4adb4",kind:"panel",skip:"b",dirt:.3});}
+    const F=wall(a,b),n=Math.round(F.L/3),low=a[1]>100&&b[1]>100||a[0]<230?.1:12.2;for(const u of [0,F.L]){F.box(u?u-2:-.9,u?u+.9:2,.1,172.6,0,1.3,{colour:"949a9e",kind:"panel",dirt:.2,skip:"bu"});for(let v=3.9;v<172;v+=3.9)F.box(u?u-2:-.9,u?u+.9:2,v-.03,v+.03,1.3,1.32,{colour:"5f6569",kind:"paint",small:true,skip:"b"});}
+    for(let i=1;i<n;i++){const u=F.L*i/n;F.box(u-.42,u-.05,28.4,171.1,.43,.62,{colour:"a9afb3",kind:"panel",skip:"bu",dirt:.25});F.box(u+.14,u+.42,28.4,171.1,.43,.52,{colour:"8d9498",kind:"panel",skip:"bu",dirt:.25});
+      for(const k of [-.62,.34])F.box(u+k,u+k+.28,low,28.4,.02,.72,{colour:k<0?"a9afb3":"8d9498",kind:"panel",skip:"b",dirt:.3});}
     for(const v of low<1?[28.3,20,12.4]:[28.3,20])F.box(2,F.L-2,v,v+.16,.5,.66,{colour:"b9bdbd",...M,skip:"b"});}
   // The glazed link to the low block of the hotel (2022-01); how far back it stands is inferred.
   {const F=wall([211.2,100.2],[226.6,99.1]),L=F.L;F.box(0,L,18,18.7,-4,0,{colour:"2e3234",kind:"metal",skip:""});F.box(0,L,24.1,24.6,-4,0,{colour:"6f7677",...M,skip:""});for(const w of [0,-4])F.plane(0,L,18.7,24.1,w,{kind:"glass",colour:"6d8a8b",dirt:-.5});for(let i=0;i<=8;i++)F.box(Math.min(L-.1,i*L/8),Math.min(L,i*L/8+.1),18.7,24.1,-.05,.06,{colour:"b9bdbb",...M,small:true});}
@@ -54,7 +54,7 @@
     for(const v of [8.45,10.2,17.6,19.6,21.6,23.6,25.6,27.5])F.box(0,F.L,v-.05,v+.05,0,.07,{...B,skip:"b"});
     F.box(.4,55.3,12.1,14,0,.75,{...P,skip:"b"});let u=.4;for(const [a,b] of [[2.5,9.2],[11.8,24.4],[27.1,38],[39,46],[47,51.5],[55.3,55.3]]){if(a-u>.05)F.box(u,a,14,15.7,0,.75,{...P,skip:"b"});if(b>a){F.box(a,b,14,15.7,0,.04,{colour:"1d2429",kind:"glass",dirt:.1,skip:"b"});for(let m=a+2.2;m<b-.5;m+=2.2)F.box(m-.03,m+.03,14,15.7,.04,.09,{...B,skip:"b"});}u=b;}
     F.box(.2,55.5,11.95,12.1,0,.85,{...B,skip:"b"});F.box(.2,55.5,15.7,15.85,0,.85,{...B,skip:"b"});
-    const ink="#6d6f70";F.sign(21.1,45.8,12.1,13.9,{w:.78,deep:.2,ground:null,lines:[["WAN CHAI SWIMMING POOL",.5,.5,.92,ink,{latin:true,weight:500}]]});F.sign(31,45.8,14.02,15.6,{w:.6,deep:.2,ground:null,lines:[["灣仔游泳池",.5,.5,.95,"#a9abab",{weight:700,gap:.22}]]});
+    const ink="#6d6f70";F.sign(21.1,45.8,12.1,13.9,{w:.78,deep:.2,ground:null,lines:[["WAN CHAI SWIMMING POOL",.5,.5,.92,ink,{latin:true,weight:500}]]});F.sign(31,45.8,14.02,15.6,{w:.6,deep:.2,ground:null,lines:[["灣仔游泳池",.5,.5,.95,"#d3d4d2",{weight:700,gap:.22}]]});
     const E=wall([365.5,-19.3],[365.3,-22.9]);for(let v=5.2;v<29;v+=.42)E.box(0,E.L,v,v+.3,.02,.14,{colour:"17191c",kind:"metal",skip:"b",dirt:.15});}
   {const F=wall([365.2,-23.1],[415.9,-27.1]);for(const v of [8.45,10.2,12.1,14,15.8,17.6,19.6,21.6,23.6,25.6])F.box(.2,F.L,v-.05,v+.05,0,.07,{colour:"23282d",kind:"metal",dirt:.2,skip:"b"});}
 

@@ -128,5 +128,7 @@
     "lettering",
     "weather"
   ],
-  "shadows": true
+  "shadows": true,
+  "streets": "wan-chai",
+  "beside": ["convention-plaza"]
 }

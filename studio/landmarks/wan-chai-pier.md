@@ -61,6 +61,99 @@
 | 主要牆面：顏色和舊痕 | 簷口和柱淺灰白，陰天 #d0cdcd；雨水痕由簷邊花槽垂直流下，南面簷口發黃、長青苔 | [2021-07](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_view_Star_Ferry_Pier_Twinkling_Star_July_2021_SS2.jpg)、[2022-10](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg) | 照片 | `HK_PROPS.weather` | 近似：雨痕、青苔、鏽水已做；位置由程式分佈 |
 | 周邊 | 不鋪地面；海濱長廊的玻璃欄和木扶手在西邊接到白色弧牆，屬於街區 | [2022-10](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) | 照片 | 單體檢視才有簡單鋪地和海面 | 符合：地圖上不鋪地面 |
 
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2023-01
+
+建模者 Claude Opus 5.6
+
+草模對照 2027-01-01，11 張照片：第一輪比對後：柱由 0.8×1.15 改成 0.65×0.65 米；斜撐加粗到 0.6 米並與柱面平；南面斜橋方向改正（由吊台升到二樓）；吊台降到 2023 年照片的高度；平台托臂外移；簷口重疊面、簷底和玻璃頂篷的顏色；加成對繫纜樁。
+
+交付版本 9a9a5391b920a37de39d：#1 #2 #6 #10 #13 #15 #18 #19
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | 獨立複核子代理（claude-opus-5-6） | ee269872323d7ee3b053 | 街上 7、近牆 5 |
+| 2 | 獨立複核子代理（claude-opus-5-6），與第一輪同一位 | d55d37dfddd8729da403 | 街上 7、近牆 5 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_27.jpg) 長身兩層白框架、樹枝形斜撐、屋頂白色長棚和深色樁列都認得出；658.jpg 北端輪廓也接得上。船的上層在遠處已偏疏透，另列（沿用第 1 輪） |
+| 街上看 | 不合格 | 由岸邊最常看的位置，西面橫額是空白板。船廊已敞開變暗，柱和機櫃不再重疊，兩句無出處的字已不見。反光膜：349.jpg 和 392.jpg 都見它在最南兩條柱之間、冷氣機那一格，即模型現在的 z 27.8 至 33.8，建模者對；再南的窄格只見一小塊。東面仍沒有正面近照 |
+| 走近看 | 不合格 | 護舷樁已整齊，圓弧簷底有加腋和樑；但兩邊樓梯頂花槽底部這一輪改成幾塊斷開的斜塊，比上輪差 |
+| 體量與比例 | 合格 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) 長邊開間數、兩層高度、屋頂棚和兩邊樓梯平台與照片及官方正視圖大致相符；平台底座的差別另列（沿用第 1 輪） |
+| 金屬 | 合格 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_06.jpg) 摺閘、門框和柱面已認得出是金屬和灰色飾面，反光仍可再強 |
+| 玻璃 | 合格 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Star_Ferry_Meridian_Star_02-01-2023.jpg) 北端上層玻璃已偏深青，裏面有深色框和內景 |
+| 石材磚瓦 | 合格 | [2024-10-15](https://commons.wikimedia.org/wiki/File:Wan_Chai_Ferry_Pier_Roof_Garden_(Hong_Kong).jpg) 天台地面抽樣照片 #a09c94、模型 #a4a09c，有污漬，木條有色差；大樓梯已變深並有水痕 |
+| 標誌構件 | 合格 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) 船的上層、下層、兩種綠和屋頂都認得出是銀星號，餘下是窗距和船身綠色深淺 |
+| 入口與地面層 | 合格 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg) 兩側已有放射形鐵欄，樓梯、簷篷柱和入口都走得通 |
+| 室內 | 合格 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Wan_Chai_Ferry_Pier_waiting_place_02-01-2023.jpg) 條板上面已見到淺色樓板底和大樑，不再是一片黑 |
+| 綠植 | 合格 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) 南端的樹疏枝分層，葉間見天；北面的樹太瘦，屬輕微 |
+| 周邊 | 合格 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg) 碼頭地台貼着岸邊鋪地，沒有看到縫；岸上欄杆、鋪地、紫柱和鄰樓由別人做，不計（沿用第 1 輪） |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 天星小輪上層船艙 | 標誌構件 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | 兩端是密閉白色艙壁，開一排獨立的深色方窗；只有中段是弧角大開口，中間有一道白色密門 | 白色實心艙壁、每邊近端 9 扇深色窗、弧角大開口、白色密門和救生圈都對；但窗與窗幾乎貼住，讀成兩三條長帶，沒有白窗框 | 輕微 | 窗間白壁加闊到約窗寬三分之一（照 590.jpg、ms.jpg），加細窗框 | 1 | 建模者稱已處理 |
+| 天星小輪下層和船身 | 標誌構件 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | 下層有大片綠色實板、米色機艙壁和少量開口；船身在鏽色護舷木之上是灰綠，之下是深綠，船頭有水尺數字；屋頂是灰藍色，有通風箱 | 綠色實板、米色艙壁、護舷木、水尺、灰藍屋頂和通風箱都有了；護舷木以上仍偏深偏綠（照片 #5b8068，模型 #3d6349），船頭多了一個橙色救生圈 | 輕微 | 上半船身調淺調灰，船頭橙色救生圈只留一個 | 1 | 建模者稱已處理 |
+| 西面地面層船廊 | 街上看 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) | 吊牌以北幾個開間是敞開的，欄杆後面是深的船廊、綠色登船橋和一排排燈 | 欄杆後是一道明亮的淺灰直縫板牆，看不出船廊深度；冷氣機旁的反光皺金屬板也成了啞色藍灰平板 | 一般 | 後牆退到船廊內側並調成深灰，加一排燈；南面一格用起皺的反光金屬板 | 1→2 | 複核者確認已修正 |
+| 碼頭外圍護舷樁 | 走近看 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_view_Star_Ferry_Pier_Twinkling_Star_July_2021_SS2.jpg) | 樁是整齊的深石板灰色，直落水面，樁後有深色橫樑，空隙暗 | 樁近水處有一截像素狀的灰白和黃綠斑，樁身帶鏽紅，空隙透出綠水和淺色混凝土柱 | 一般 | 樁身改均勻深灰，刪去或大幅收窄潮痕並提高貼圖精度；樁後加深色橫樑，混凝土柱調暗 | 1→2 | 複核者確認已修正 |
+| 入口上方圓弧簷底 | 走近看 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg) | 簷邊是摺面，有三角形加腋；底下有厚樑、橫直水管、線槽和燈 | 有了三角加腋、樑和幾條水管；簷邊摺面仍很淺，底下沒有照片裏密集的線槽 | 輕微 | 摺面加深，柱後補一組深色線槽；保留原因：柱後的深色線槽已補；簷邊摺面仍然偏淺，要重做整條簷口，這次沒有改 | 1 | 保留 |
+| 觀景平台下面的托座 | 體量與比例 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) | 斜面托座在白色基座上方收住，中間露出深灰牆，底面有橫級和水管 | 托座已在白色基座上方收住，露出深灰牆；底面明暗起皺，另有一塊短方塊突出，不像照片連續的斜板 | 輕微 | 底面改成一塊連續平整斜板加一道橫級，刪去短方塊，法線改硬邊 | 1 | 建模者稱已處理 |
+| 候船大堂和入口大堂的天花 | 室內 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Wan_Chai_Ferry_Pier_waiting_place_02-01-2023.jpg) | 條板之間看到淺色樓板底、大樑、吊桿、線槽和喉管 | 條板上面是一片近黑色，沒有樑和吊桿 | 一般 | 樓板底改淺米灰，加主樑、吊桿和幾條線槽；條板不用加面 | 1→2 | 複核者確認已修正 |
+| 入口摺閘、牆柱和閘機 | 金屬 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_06.jpg) | 摺閘和門框是拉絲不鏽鋼，柱身是有光澤的灰色飾面；q13.jpg 的閘機也是不鏽鋼，面上有綠色箭嘴屏 | 摺閘是灰色拉絲直坑板，柱有分縫，閘機有黑面和綠箭嘴；但仍偏啞，沒有照片裏亮暗分明的反光 | 輕微 | 提高金屬反光，加直向亮暗條；閘機側面同樣處理；保留原因：摺閘的直向亮暗條已加強；閘機側面仍比照片啞，要加反射環境才做得到，這次沒有改 | 1 | 保留 |
+| 北端上層玻璃 | 玻璃 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Star_Ferry_Meridian_Star_02-01-2023.jpg) | 玻璃偏深青綠，裏面是深色窗框和內景，只有部分格子透到另一邊的淺光 | 玻璃近乎無色，大片直接看穿到另一邊天空 | 一般 | 玻璃加深青色和反光，後面放樓板、隔牆等暗色內景 | 1→2 | 複核者確認已修正 |
+| 天台的樹 | 綠植 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) | 幾棵疏枝小樹，枝葉分層，葉間見到天空；590.jpg 一月時更只剩幼枝 | 南端三棵疏枝樹接近 349.jpg；北面幾棵只剩一條直幹和幾片葉，照片 590.jpg 是闊冠、枝多的小樹 | 輕微 | 北面的樹冠加闊約一倍，增加橫枝，其中一棵做成無葉多枝 | 1 | 建模者稱已處理 |
+| 天台花園地面和長凳 | 石材磚瓦 | [2024-10-15](https://commons.wikimedia.org/wiki/File:Wan_Chai_Ferry_Pier_Roof_Garden_(Hong_Kong).jpg) | 混凝土地面有大片黑斑、白痕和深色接縫；長凳木條深褐、褪色開裂 | 地面平勻粉米色，長凳木條全新同色 | 一般 | 地面疊污漬和水痕，靠女兒牆和花槽邊較重；木條加色差。這張是 2024-10，2016 年照片較乾淨，2023-01 取中間程度 | 1→2 | 複核者確認已修正 |
+| 碼頭與岸邊交界的扇形鐵欄 | 入口與地面層 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg) | 白色基座旁有放射形尖刺鐵欄，封住由岸邊繞到船廊的路；349.jpg 最南一格也看到 | 兩角只有一級裸露的混凝土地台，旁邊就是水，沒有鐵欄 | 一般 | 兩側各補一道放射形鐵欄，接到基座和岸邊欄杆 | 1→2 | 複核者確認已修正 |
+| 左邊簷篷柱與機櫃 | 街上看 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg) | 灰色機櫃放在柱旁，柱子直落地面 | 柱已直落地面，不再插入機櫃；機櫃卻變成近方形的高箱，照片是較矮的長箱 | 輕微 | 機櫃加長、減高，照 337.jpg 的長高比例 | 1 | 建模者稱已處理 |
+| 船上的「救生衣 LIFEJACKETS」和「上落船小心」 | 街上看 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | 在看過的照片裏讀不到這兩句 | 船上寫了這兩句 | 輕微 | 找到有日期的船內照片才保留，否則刪去 | 1→2 | 複核者確認已修正 |
+| 西面橫額和閘口吊牌 | 街上看 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_view_Star_Ferry_Pier_Twinkling_Star_July_2021_SS2.jpg) | 橫額是褪色淺藍，右邊有白色建築圖畫；q13.jpg 的藍牌較闊，有向下箭嘴和卡片圖 | 近看橫額有字和圖畫，閘口牌已補箭嘴和卡片；但由岸邊（349.jpg、392.jpg 機位）看，橫額是一塊空白淺藍板，照片同一位置讀得到字 | 一般 | 橫額的字和圖畫在 40 米內都要顯示，直接畫進板面貼圖；顏色略調深 | 1 | 建模者稱已處理 |
+| 碼頭邊的救生圈 | 街上看 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_view_Star_Ferry_Pier_Twinkling_Star_July_2021_SS2.jpg) | 掛在欄杆上的救生圈是白色 | 橙色，掛在柱上 | 輕微 | 改白色，掛到欄杆 | 1→2 | 複核者確認已修正 |
+| 入口大樓梯 | 石材磚瓦 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg) | 梯級深灰褐色，踏面和立面有污痕 | 梯級是乾淨的暖褐色 | 輕微 | 調深調灰，梯級邊加磨痕，立面加水痕 | 1→2 | 複核者確認已修正 |
+| 樓梯頂花槽的底部 | 走近看 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) | 花槽底是連續的深色摺面，貼着深灰牆收住 | 底下是幾塊大小不一的斜塊，中間有空隙，還有一條斜方柱垂到玻璃欄後面；上一輪是平整底面 | 一般 | 改成一塊連續摺面底板，貼到深灰牆；刪去垂下的斜方柱 | 2 | 建模者稱已處理 |
+| 西面最南窄格的冷氣機 | 街上看 | [2022-10-13](https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg) | 窄格只有深色門、白色粗水管和扇形欄，沒有冷氣機；兩部冷氣機都在北面一格 | 窄格上方多了一部冷氣機 | 輕微 | 刪去這一部 | 2 | 建模者稱已處理 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| 天星小輪往尖沙咀 | 照片讀得到 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_view_Star_Ferry_Pier_Twinkling_Star_July_2021_SS2.jpg) |
+| "Star" Ferry To Tsim Sha Tsui | 照片讀得到 | [2021-07-28](https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_view_Star_Ferry_Pier_Twinkling_Star_July_2021_SS2.jpg) |
+| 本班船 | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_06.jpg) |
+| This Sailing | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_06.jpg) |
+| 上層已滿請往下層 | 照片讀得到 | [2014-09-14](https://commons.wikimedia.org/wiki/File:Entrance_of_New_Wan_Chai_Ferry_Pier.JPG) |
+| UPPER DECK IS FULL | 照片讀得到 | [2014-09-14](https://commons.wikimedia.org/wiki/File:Entrance_of_New_Wan_Chai_Ferry_Pier.JPG) |
+| PLEASE USE LOWER DECK | 照片讀得到 | [2014-09-14](https://commons.wikimedia.org/wiki/File:Entrance_of_New_Wan_Chai_Ferry_Pier.JPG) |
+| 往尖沙咀 | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_06.jpg) |
+| To Tsim Sha Tsui | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_06.jpg) |
+| 旅遊票或月票 | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_13.jpg) |
+| Tourist Ticket or Monthly Ticket | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_13.jpg) |
+| 八達通 | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_13.jpg) |
+| Octopus | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_13.jpg) |
+| 代幣 | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_13.jpg) |
+| Token | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_09.jpg) |
+| Card | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_09.jpg) |
+| 購買代幣 | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_09.jpg) |
+| Purchase | 照片讀得到 | [2020-07-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_09.jpg) |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 白色混凝土柱 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | #dae1de | #c8c8c6 | 接近 | 590 是低角度陽光直射柱面，模型用平均日光，所以照片較亮 |
+| 護舷深灰 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | #1d2c36 | #2d353d | 接近 | — |
+| 二樓內牆米色 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | #91917f | #949285 | 太乾淨：大片深淺起伏 1.3，照片 4.3，缺污漬、水痕或修補的色差 | — |
+| 船身灰綠 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | #518264 | #518260 | 太乾淨：大片深淺起伏 0.9，照片 3.5，缺污漬、水痕或修補的色差 | — |
+| 船艙白壁 | [2023-01-02](https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg) | #c7d1ce | #a8aa9e | 色相偏黃綠，照片偏綠；太暗：亮度 69，照片 83（先確認兩邊同是受光面或同是陰影） | — |
+
 ## 空間抽查
 
 測最容易做錯的位置，寫法見[空間抽查](../QUALITY.md#程式先查的錯)。

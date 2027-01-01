@@ -33,7 +33,7 @@ window.buildConventionPlaza=detail=>{
   if(grain)grain.wrapT=T.RepeatWrapping;
   const crystals=`vec3 gn=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);
     vec2 gp=abs(gn.y)>.7?hkPos.xz:vec2(abs(gn.x)>abs(gn.z)?hkPos.z:hkPos.x,hkPos.y);
-    outgoingLight*=mix(vec3(1.),texture2D(cpGrain,gp/1.1).rgb*texture2D(cpGrain,gp.yx/1.73+.37).rgb*4.9,.62);`;
+    outgoingLight*=mix(vec3(1.),texture2D(cpGrain,gp/1.1).rgb*texture2D(cpGrain,gp.yx/1.73+.37).rgb*12.8,.4);`;
   const stone=(color,size,{plain=false,...o}={})=>{const base=mat(color,.82,0);if(!far&&!plain)hk.shader(base,"convention-plaza-granite",crystals,{cpGrain:{value:grain}},"uniform sampler2D cpGrain;");const k=clad.tile(base,{color,grout:"#8b867f",size,joint:8,vary:.045,gloss:.08,uv:true,...(far?{}:{relief:3}),...o});metric.add(k);return k;},metric=new Set();
   const m={
     hotel:mirrors({tone:shade(1.03),pane:[1.14,3.029],joint:40,line:"#63696b",tilt:.4,bow:.7,sunk:.12,mirror:far?.92:.82,room:["hotel",{cell:[3.42,3.029],lit:.1,hang:[.5,.3,.02,.1],cloth:["#a8a292","#9a9382","#b0aa9c","#8f887a"],glass:"#7f908d"}]}),

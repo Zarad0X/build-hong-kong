@@ -1,0 +1,86 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "維基百科：廟街（香港）",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BB%9F%E8%A1%97_(%E9%A6%99%E6%B8%AF)",
+      "kind": "encyclopedia"
+    },
+    {
+      "label": "佐敦道望入廟街牌樓正景（2025 年 2 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Looking_Towards_Temple_Street_from_Jordan_Road.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "廟街牌樓屋頂花板與斗栱近照（2024 年 4 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "牌樓西柱聯與佐敦道入口（2024 年 4 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(1).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "牌樓東柱聯與紅磚路面（2024 年 4 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_11-04-2024(3).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "食聚廟街夜市食檔與燈籠（2025 年 6 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_food_stalls_June_2025_R12S_01.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "廟街夜市人字紅磚與攤檔夜景（2025 年 4 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_Night_Market_01-04-2025(6).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "廟街夜市北望明生大押與燈籠（2025 年 4 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_Night_Market_01-04-2025(8).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "牌樓背面夜景與帆布燈泡（2025 年 4 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_Street_Night_Market_01-04-2025(12).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "德寶城與韶興大廈全高實景（2021 年 2 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_%E4%B8%8A%E6%B5%B7%E8%A1%97_Shanghai_Street_February_2021_SS2_04.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "佐敦道九巴站與永隆藥房（2025 年 6 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_KMB_bus_stop_n_Wing_Lung_Pharmacy_June_2025_R12S.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "地政總署數碼正射影像",
+      "url": "https://portal.csdi.gov.hk/",
+      "kind": "map"
+    },
+    {
+      "label": "廟街牌樓地圖輪廓（OSM way 880775624）",
+      "url": "https://www.openstreetmap.org/way/880775624",
+      "kind": "map"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_red_gate_June_2025_R12S_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_red_gate_June_2025_R12S_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_%E6%B8%AF%E9%90%B5_MTR_%E4%BD%90%E6%95%A6%E9%81%93_Jordan_Road_n_Temple_Street_red_gate_June_2025_R12S_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Jordan_%E5%BB%9F%E8%A1%97_Temple_Street_%E5%A4%9C%E5%B8%82_market_food_stalls_night_December_2023_R12S_82.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Jordan_%E5%BB%9F%E8%A1%97_Temple_Street_%E5%A4%9C%E5%B8%82_market_food_stalls_night_December_2023_R12S_84.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_09_Jordan_Road_gate_south_exit_and_entrance.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_07.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%BD%90%E6%95%A6_Yau_Ma_Tei_%E5%BB%9F%E8%A1%97_Temple_Street_December_2018_SSG_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_124.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mercado_en_Temple_St.,_Hong_Kong,_2013-08-11,_DD_01.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Yau_Ma_Tei_%E5%BB%9F%E8%A1%99_%E5%A4%9C%E5%B8%82_Temple_Street_night_market_22_gate_Apr-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Yau_Ma_Tei_%E5%BB%9F%E8%A1%99_%E5%A4%9C%E5%B8%82_Temple_Street_night_market_26_gate_Apr-2013.JPG"
+  ]
+}

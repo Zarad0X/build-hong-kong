@@ -6,7 +6,7 @@
 
 東經 114.1685 至 114.1770、北緯 22.2786 至 22.2862：由添馬東端至灣仔碼頭，南至謝斐道。重現 2025 至 2026 年的面貌；海濱長廊的照片是 2022 至 2023 年的。這一片排在 `streets.js` 最後，和 `admiralty` 重疊的西面一條由後者畫。
 
-地標：會展新翼 `hkcec`、中環廣場 `plaza`；會展廣場 `convention-plaza` 另有任務製作，這裏已經留空，合併之前是一片空地。日後會做成地標的有灣仔碼頭、演藝學院和瑞吉酒店，現在是普通體塊；灣仔碼頭已另開 `wan-chai-pier`。
+地標：會展新翼 `hkcec`、中環廣場 `plaza`；會展廣場 `convention-plaza` 和演藝學院 `hkapa` 另有任務製作，這裏已經留空，學院的地面也鋪好，合併之前是一片空地。日後會做成地標的有灣仔碼頭和瑞吉酒店，現在是普通體塊；灣仔碼頭已另開 `wan-chai-pier`。
 
 ## 特徵表
 
@@ -34,7 +34,8 @@
 | 樹和灌木 | 喬木三百多棵、灌木約二千叢，位置和冠幅；地圖有樹而衛星圖是空地的 93 棵不種 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/) | 照片 | `npm run blocks`、`wan-chai-shrubs.js` | 近似：高樓影子裏的樹可能漏了；灌木高度是推斷 |
 | 馬路標線和街具 | 黃格、斑馬線、巴士站字、慢駛、雙白線、雙黃線、燈柱、交通燈、欄杆、站牌、候車亭、路牌、街名牌、垃圾桶 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/)、[2022-12-13](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E6%9F%AF%E5%B8%83%E9%80%A3%E9%81%93_O%27brien_Road_footbridge_view_Gloucester_Road_Inland_Revenue_Tower_December_2022_Px3_02.jpg)、[2024-04-04](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E5%91%8A%E7%BE%85%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_footbridge_view_April_2024_R12S_102.jpg)、[2022-05-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_May_2022_Px3_03.jpg)、[2023-07-21](https://commons.wikimedia.org/wiki/File:Harbour_Road,_Wan_Chai_near_Tonnochy_Road_in_July_2023.jpg) | 照片 | `wan-chai-roads.js`，離路邊的距離由道路資料求 | 近似：燈柱間距、雙黃線的範圍是推斷 |
 | ★ 會展外圍 | 紅磚路、石欄、西北角亂石護坡、東北角直升機坪兩個 H、旅遊巴士停車場 | Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/)、[2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg)（石欄、西北角護坡、紅磚小屋）、[2019-11-23](https://commons.wikimedia.org/wiki/File:HKCEC_West_Side.jpg) | 照片 | `wan-chai-works.js` | 近似：`海上望向會展` 對照得到石欄、護坡和紅磚小屋的位置，海堤高度不及照片；紅磚路、直升機坪和停車場只有衛星圖；海面高低由共用海面決定，石塊只露出水面以上一截；舊 `hkcec` 地台仍蓋住一部分，等新翼合併；香港回歸祖國紀念碑由 `hkcec` 做，在 x −60、z −411 附近（兩張衛星圖交出，誤差約 2 米），這裏留了空地 |
-| 街面層 | 門廊、大堂、騎樓、車道口、消防局紅門 | [2024-09](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_Wan_Chai_North_Harbour_Road_Shui_On_Centre_September_2024_R12S_02.jpg)、[2022-05-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_May_2022_Px3_03.jpg) | 照片 | `wan-chai-podiums.js` | 近似：門的位置、柱距多數是推斷；演藝學院、瑞吉酒店、碼頭沒有做 |
+| 街面層 | 門廊、大堂、騎樓、車道口、消防局紅門 | [2024-09](https://commons.wikimedia.org/wiki/File:HK_WCD_WCN_Wan_Chai_North_Harbour_Road_Shui_On_Centre_September_2024_R12S_02.jpg)、[2022-05-06](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_May_2022_Px3_03.jpg) | 照片 | `wan-chai-podiums.js` | 近似：門的位置、柱距多數是推斷；瑞吉酒店、碼頭沒有做 |
+| 演藝學院的地面 | 落車道和前庭的瀝青、出口旁灰褐磚行人路和黃褐路緣、三格直泊位、戲院一側高起的深色行人路、大樓梯腳的深色磚地、花園下層三角平台和淺色 L 形地面、告士打道入口前的粉色地面 | [2019-03-03](https://commons.wikimedia.org/wiki/File:HK_灣仔_Wan_Chai_告羅士打道_Gloucester_Road_香港演藝學院_HKAPA_March_2019_IX2_05.jpg)、[2022-11-15](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_分域碼頭街_Fenwick_Pier_Street_HKAPA_square_stairs_November_2022_Px3.jpg)、Esri 衛星圖 [2025-04-15](https://livingatlas.arcgis.com/wayback/)；梯腳和路緣的高度取自地標 `hkapa` | 照片 | `wan-chai-academy.js` | 近似：鋪在學院自己的地面高度（比街面高 .38 米），兩端斜面接街；行人路和泊位的長闊、斜面長度、三角平台牆身是推斷；路面的字看不清，沒有寫；收費機和欄杆沒有照片，沒有做 |
 
 ## 機位
 

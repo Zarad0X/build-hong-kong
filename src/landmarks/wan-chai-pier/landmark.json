@@ -1,0 +1,186 @@
+{
+  "id": "wan-chai-pier",
+  "name": "灣仔渡輪碼頭",
+  "short": "灣仔碼頭",
+  "english": "Wan Chai Ferry Pier",
+  "district": "灣仔北",
+  "year": 2014,
+  "builder": "buildWanChaiPier",
+  "order": 1099,
+  "coordinates": [
+    114.1762245,
+    22.283393
+  ],
+  "heading": 354,
+  "height": 16,
+  "breadth": 120,
+  "shape": "兩層白色碼頭伸進維港，上層一排樹枝形斜柱撐起種滿簕杜鵑的天台；南端兩邊各有大樓梯、深灰斜牆和綠玻璃弧形觀景台。",
+  "credit": "2014 年 8 月 30 日啟用",
+  "builtBy": "Zarad0X",
+  "sources": [
+    [
+      "官方三維模型（Open3Dhk）",
+      "https://3d.map.gov.hk"
+    ],
+    [
+      "地圖輪廓",
+      "https://www.openstreetmap.org/relation/14953850"
+    ],
+    [
+      "維基百科：灣仔碼頭",
+      "https://zh.wikipedia.org/wiki/%E7%81%A3%E4%BB%94%E7%A2%BC%E9%A0%AD"
+    ],
+    [
+      "西面與南端平台（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg"
+    ],
+    [
+      "西面（2021-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCD_Wan_Chai_North_Waterfront_Promenade_view_Star_Ferry_Pier_Twinkling_Star_July_2021_SS2.jpg"
+    ],
+    [
+      "西面遠看（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_27.jpg"
+    ],
+    [
+      "西面與天星小輪（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Silver_Star_Star_Ferry_Wan_Chai_to_Tsim_Sha_Tsui_02-01-2023.jpg"
+    ],
+    [
+      "西南角大樓梯（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_Ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg"
+    ],
+    [
+      "東南角大樓梯（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_會議道_Convention_Avenue_evening_October_2022_Px3_41.jpg"
+    ],
+    [
+      "南面入口（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_covered_passageway_會議道_Convention_Avenue_evening_October_2022_Px3_30.jpg"
+    ],
+    [
+      "綠玻璃頂篷和紫色柱（2022-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_WCN_灣仔北_Wan_Chai_North_ferry_piers_at_海濱長廊_Temporary_Waterfront_Promenade_covered_passageway_會議道_Convention_Avenue_evening_October_2022_Px3_01.jpg"
+    ],
+    [
+      "由海上看北面和西面（2014-08）",
+      "https://commons.wikimedia.org/wiki/File:New_Wan_Chai_Pier_201408.jpg"
+    ],
+    [
+      "天台花園（2024-10）",
+      "https://commons.wikimedia.org/wiki/File:Wan_Chai_Ferry_Pier_Roof_Garden_%28Hong_Kong%29.jpg"
+    ],
+    [
+      "天台花園（2016-10）",
+      "https://commons.wikimedia.org/wiki/File:Wan_Chai_Pier_Roof_Garden_201610.jpg"
+    ],
+    [
+      "天台花園（2016-06）",
+      "https://commons.wikimedia.org/wiki/File:Wan_Chai_Pier_Roof_Garden.jpg"
+    ],
+    [
+      "由中環廣場俯瞰（2018-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E4%B8%AD%E7%92%B0%E5%BB%A3%E5%A0%B4_Central_Plaza_46th_floor_Sky_Lobby_view_October_2018_SSG_Ferry_Piers_01.jpg"
+    ],
+    [
+      "由行人天橋看全座（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_01.jpg"
+    ],
+    [
+      "頂篷下（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_05.jpg"
+    ],
+    [
+      "斜橋底和護岸樁（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_14.jpg"
+    ],
+    [
+      "登船斜橋（2014-08）",
+      "https://commons.wikimedia.org/wiki/File:Wan_Chai_Pier_Access_View1_201408.jpg"
+    ],
+    [
+      "東面與夜星號（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Star_Ferry_Night_Star_02-01-2023.jpg"
+    ],
+    [
+      "東面與午星號（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Star_Ferry_Meridian_Star_02-01-2023.jpg"
+    ],
+    [
+      "地面候船處（2023-01）",
+      "https://commons.wikimedia.org/wiki/File:Wan_Chai_Ferry_Pier_waiting_place_02-01-2023.jpg"
+    ],
+    [
+      "地面大堂與閘口（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_06.jpg"
+    ],
+    [
+      "地面通道（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_09.jpg"
+    ],
+    [
+      "地面店舖（2020-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_Piers_near_Convention_Avenue_July_2020_SS2_11.jpg"
+    ],
+    [
+      "入口（2014-09）",
+      "https://commons.wikimedia.org/wiki/File:Entrance_of_New_Wan_Chai_Ferry_Pier.JPG"
+    ],
+    [
+      "正面（2014-09）",
+      "https://commons.wikimedia.org/wiki/File:Front_of_New_Wan_Chai_Ferry_Pier.JPG"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整座碼頭"
+    ],
+    [
+      "west",
+      "西面斜柱與渡輪"
+    ],
+    [
+      "south",
+      "大樓梯與觀景台"
+    ],
+    [
+      "hall",
+      "地面通道"
+    ],
+    [
+      "roof",
+      "天台花園"
+    ],
+    [
+      "sea",
+      "由海上看"
+    ],
+    [
+      "night",
+      "夜間"
+    ]
+  ],
+  "scenery": [
+    "wan-chai-pier_sea",
+    "wan-chai-pier_green"
+  ],
+  "props": [
+    "grove",
+    "weather",
+    "railing",
+    "lettering",
+    "street",
+    "starferry"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": -0.75,
+  "focusZoom": 17.6,
+  "pinBearing": 20,
+  "mapDatum": 0
+}

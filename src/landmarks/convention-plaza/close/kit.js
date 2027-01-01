@@ -39,7 +39,7 @@ finish(K){
   aged(m.stone,"stone",{runs:.09,foot:.14,broad:.045,patch:0});aged(m.frame,"stone",{runs:.1,foot:.16,broad:.05,patch:0});aged(m.column,"stone",{runs:.03,foot:.16,broad:.03});aged(m.band,"stone",{runs:.08,foot:.16,broad:.045});
   for(const k of[m.groove,m.grey,m.plant])aged(k,"paint",{runs:.35,broad:.12,top:.3});for(const k of[m.louvre,m.across,m.night])aged(k,"paint",{runs:.1,broad:.14});
   aged(m.render,"stone",{runs:.34,foot:.1,broad:.08});aged(m.white,"paint",{runs:.3,broad:.06,top:.3});aged(m.concrete,"concrete",{runs:.4});aged(m.roof,"tile",{broad:.24,top:.6});aged(m.rim,"paint",{runs:0,broad:.3,top:.6});aged(m.terrace,"tile",{broad:.16,top:.35});
-  K.lights.push([m.drum,.36,.14]);aged(m.drum,"paint",{runs:.02,broad:.025,foot:.14});
+  K.lights.push([m.drum,.72,.2]);aged(m.drum,"paint",{runs:.02,broad:.025,foot:.14});
   for(const k of[m.soffit,m.under,m.paving,m.road,m.steel,m.chrome,m.rail,m.brass,...K.shaded])aged(k,"shade");
   aged.finish(root);
   root.userData.setPreviewView=view=>{const night=view==="night";hk.strength.value=night?.14:1;K.rooms.night.value=night?1:0;for(const[k,a,b]of K.lights)k.emissiveIntensity=night?b:a;};

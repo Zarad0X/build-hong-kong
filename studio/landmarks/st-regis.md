@@ -60,6 +60,81 @@
 | 夜景 | 只有零星客房亮暖光，外牆沒有輪廓燈；白色摺板比玻璃亮；門廊和行人廊天花亮 | [2025-11](https://commons.wikimedia.org/wiki/File:HK_WCN_Wan_Chai_North_Gloucester_Road_office_building_facade_%E8%8F%AF%E6%BD%A4%E5%A4%A7%E5%BB%88_China_Resources_Building_night_November_2025_N13P_01.jpg) | 照片 | `rooms.night` 和 `hk.strength` | 近似：只有一張遠照，亮燈的窗由種子決定 |
 | 周邊：街道、樹、鄰樓 | 不屬這個地標：街面、樹、天橋和華潤大廈由灣仔北街區畫 | [2021-08](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_North_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_North_Central_Plaza_August_2021_SS2_001.jpg) | 照片 | 不做 | 未做：由灣仔北街區負責 |
 
+## 差異清單
+
+由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
+
+實景狀態 2025-11
+
+建模者 建模子代理（Claude Opus 5.6）
+
+草模對照 2027-01-01，5 張照片：對照五張照片和官方模型後改了：窗扇橫檔按每面照片逐間排（塔樓南面中間兩間沒有、北面第一間在反方向、頂層中間一格在高處）；北面最東一間由三格改兩格；摺板凸出由 0.62 減到 0.54 米（塔樓）、0.80 減到 0.76 米（矮樓），向下的面調亮；綠簾調暗；平台石材、天花和黑縫調暗；門廊天花由 6.3 米改為約 7.3 米。
+
+交付版本 eb2877800b6d30311dd4：#5 #13；另按第 1、3、9 項改了顏色、字重、石板和草色，由製作者自己核對，沒有再請人複核
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | 獨立複核子代理（Claude Opus 5.6） | c54883b1304c1fc20287 | 街上 8、近牆 7 |
+| 2 | 獨立複核子代理（Claude Opus 5.6），第 2 輪 | bac8cb28b580652a2df0 | 街上 8、近牆 7 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2022-01](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_January_2022_Px3_002.jpg) 高塔、前座、兩層深色石平台的輪廓和淺灰摺面配藍窗的主色都一致，遠看認得出（沿用第 1 輪） |
+| 街上看 | 合格 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_14.jpg) 石牆淺色方塊已消失，東端兩層通道口已開，沿街再走一次沒有新的大錯。未能判斷：西面和北面地面層沒有清楚照片。南面二樓廊內後牆近黑，官方正視圖是石面，但照片在陰影裏看不清，只作提醒 |
+| 走近看 | 合格 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) 徽章、石牆和摺板走近都看得下去；門廊石腳和牆柱平塗，計入 entrance，不重複扣 |
+| 體量與比例 | 合格 | [2022-11-07](https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_Fleming_Road_Garden_fountain_St._Regis_Hong_Kong_November_2022_Px3.jpg) 西面逐排數：塔樓由上而下 1 排高窗、17 排客房、3 排較高樓層、1 排兩層高，共 22 排；前座 4 排 5 開間，南面 6 開間，中間深色石縫，都和照片一致。北面及東面對官方正視圖亦一致（沿用第 1 輪） |
+| 金屬 | 合格 | [2021-03-15](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%B7%B9%E5%90%9B%E4%B8%AD%E5%BF%83_Great_Eagle_Centre_view_Harbour_Road_Garden_n_The_St._Regis_Hong_Kong_n_China_Resouces_Building_March_2021_SS2.jpg) 有緞面明暗和細板縫，餘下只是漸變偏弱 |
+| 玻璃 | 合格 | [2019-10-03](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_Central_Plaza_garden_China_Resources_Building_St._Regis_Hong_Kong_hotel_October_2019_SS2_02.jpg) 餐廳層是深綠玻璃並有橫帶和反射，只欠波浪簾形 |
+| 石材磚瓦 | 合格 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_14.jpg) 地面拼石牆接縫連續，深淺接近；平台灰石沒有斜紋和藍調。未量色 |
+| 標誌構件 | 合格 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) 徽章主要形狀已對上。摺板尖點重量：放大原圖加格線讀像素，柱＝（窗台至尖點）÷（窗台至窗頂），窗頂＝（窗頂至尖點）÷（窗頂至橫帶上緣）。柱：05 塔樓 60–63%，20 前座 57–60%，01 前座正面 58–60%。窗頂：05 是 61–64%，20 前座 57–59%，01 是 55–57%。誤差約 ±3%；20 的塔樓部分太斜，誤差 ±6–7%，不採用。三張都由下仰望，尖點又向外凸，讀數會偏高，所以我上輪由 05 直接讀出的 62–63% 和 65% 沒有修正仰角，窗頂一項明顯偏高。建模者的柱 59% 與 01、20 相符；窗頂 53% 合理，但我沒有獨立核算他的仰角修正。結論：建模者較接近實景。同機位的模型圖讀得柱約 62%、窗頂 63–66%，與 05 相差約 2–3 個百分點 |
+| 入口與地面層 | 不合格 | 第 5、6 項主要已改好，但門廊石腳、牆柱、門框和水池邊這一輪變成沒有紋理的平塗色，比上輪差，走近入口就看到 |
+| 室內 | 照片不足 | 16.jpg、17.jpg 是 2019 年宴會廳臨時展覽，並非門後大堂；缺近年大堂照片（沿用第 1 輪） |
+| 綠植 | 合格 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_07.jpg) 花槽已鋪滿密葉矮叢，底面不再是綠色平板；葉片略闊，頂上有幾簇像浮空 |
+| 周邊 | 不適用 | 華潤大廈、街道、行人路、街樹和天橋由其他人製作，本輪不計（沿用第 1 輪） |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 告士打道一面石牆的酒店徽章 | 標誌構件 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) | 深色盾牌緊貼金屬花邊，中間有立體的 R 花體字；ST 和 REGIS 靠近，菱形在 T 的正下方 | R 花體字的筆畫、貼着花邊的盾牌、收窄的 ST 與 REGIS 字距、T 正下方的菱形都已和 08.jpg 對上。餘下：花邊末端是圓珠，不是捲渦；金色偏橙褐，照片是淺香檳銅；字面平塗灰綠，沒有斜邊；HONG KONG 筆畫偏粗；徽章後的石板有一圈細黑框，與牆縫不對齊。門廊小牌有徽章，但 ST REGIS 是普通襯線字，T 沒有升高，也沒有菱形；HONG KONG 用了襯線字，12.jpg 是無襯線；光暈是一圈平的米色邊 | 輕微 | 花邊末端改捲渦，金屬改淺香檳銅，字加細斜邊，HONG KONG 收細，去掉黑框並對齊牆縫；小牌直接縮用大徽章的字形，光暈改成向外漸淡；保留原因：已改：金屬改淺香檳銅，HONG KONG 收細，門廊小牌換成同一組字和菱形。餘下花邊末端的捲渦、字的斜邊、石板細框和漸淡的光暈屬細工，只有貼近對照才看得出 | 1 | 保留 |
+| 全樓摺板的尖點和窗頂 | 標誌構件 | [2021-03-15](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%B7%B9%E5%90%9B%E4%B8%AD%E5%BF%83_Great_Eagle_Centre_view_Harbour_Road_Garden_n_The_St._Regis_Hong_Kong_n_China_Resouces_Building_March_2021_SS2.jpg) | 窗間柱下方的三角尖點約在層窗高的 62% 至 63%；窗頂深色底面是高三角，尖點約到橫帶的 65%，窗形明顯像六角 | 同一機位，柱下三角只到約 46%；窗頂尖點只到約 38%，底面成了薄片，深色主要落在兩側斜面，窗形偏平直；01.jpg、20.jpg 同樣看到 | 一般 | 柱的凸點和窗頂凸點都向上移，按 05.jpg 同一機位對到約 62% 和 65%，再核對轉角側影的尖刺會否收細；面數不變 | 1→2 | 複核者確認已修正 |
+| 全樓淺色摺鋁板 | 金屬 | [2021-03-15](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%B7%B9%E5%90%9B%E4%B8%AD%E5%BF%83_Great_Eagle_Centre_view_Harbour_Road_Garden_n_The_St._Regis_Hong_Kong_n_China_Resouces_Building_March_2021_SS2.jpg) | 緞面金屬，同一塊板由亮到暗漸變，微帶暖灰，板縫幼細清楚；01.jpg 有日光閃亮面 | 各摺面已有明暗和冷暖之分，板縫幼細，不再像石膏；但同一塊板內由亮到暗的漸變仍比 05.jpg 弱，色調比 06.jpg、15.jpg 略偏米色（目測，未量色） | 輕微 | 板內漸變略加強，底色略去黃；保留原因：已改：底色和反光去黃。板內漸變偏弱來自單體的天色，沒有為一張逆光照片再加強 | 1 | 保留 |
+| 地面層拼石牆（南、西、東三面及門廊內） | 石材磚瓦 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_14.jpg) | 灰褐石板深淺接近，接縫連續，沒有獨立的淺色方塊；字嵌在普通石板上 | 深棕和米色反差大；同一塊淺色小石板約每 8 米重複一次，西面數到約 10 塊，切斷原有接縫；1 HARBOUR DRIVE 有一半壓在這塊淺石上 | 一般 | 刪去貼圖裏的獨立淺色方塊，收窄石板明度差距，拉長重複週期；徽章下的石板只做一次並與接縫對齊 | 1→2 | 複核者確認已修正 |
+| 門廊牆面、水牆兩側和大門上方 | 入口與地面層 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_06.jpg) | 牆是灰褐帶粉的石材；水牆兩側是灰綠石面，只有一道窄暗縫；門上方是灰褐石板和灰色細百葉；側窗看得到木牆和燈槽 | 純黑面已換成灰綠石並留窄縫，牆色去了黃，門上有灰百葉，壁燈有光暈。餘下：側窗後幾乎整片是偏紅的木色，10.jpg 是明亮米色牆、燈槽和部分木面；門上方和門框是平塗，沒有石板縫（平塗一事另列新差異） | 輕微 | 側窗後減少木面，加亮米色牆和燈槽；木色去紅 | 1 | 建模者稱已處理 |
+| 門廊近街一端的內牆 | 入口與地面層 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_13.jpg) | 出口上方是整片深色素面牆，淺色石牆由天花落到近地面的石腳 | 出口上方鋪滿拼石；淺色板像掛畫一樣貼在拼石牆上，下端停在半空 | 一般 | 出口上方改深色素面；淺色石板接到石腳，兩者之間補收口 | 1→2 | 複核者確認已修正 |
+| 塔樓最低兩層高的餐廳玻璃 | 玻璃 | [2019-10-03](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_%E6%B8%AF%E7%81%A3%E9%81%93_Harbour_Road_Central_Plaza_garden_China_Resources_Building_St._Regis_Hong_Kong_hotel_October_2019_SS2_02.jpg) | 深綠玻璃後有波浪簾、橫帶和室內深淺；05.jpg 北面同一層反映天空 | 不再是黑色，已有深綠底、橫帶、深淺和反射；但 15.jpg 裏下層窗內一幅幅波浪底邊的簾清楚可見，模型只有直條深淺，看不出簾形 | 輕微 | 下層窗後加底邊呈波浪形的綠簾，簾下留深色；保留原因：波浪簾要新做窗簾構件，共用房間材質沒有這種簾；街上隔着樹和平台看不清 | 1 | 保留 |
+| 平台東端接華潤大廈的一面 | 街上看 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_14.jpg) | 簷下行人通道一直通向華潤一邊，兩端之間是開敞的 | 東面正視圖和 131° 行人視角是一整面約 38 米長、12 米高的灰石牆，沒有通道口；官方正視圖兩端有開口 | 一般 | 按官方東面正視圖在兩層南北兩端開出通道口；其餘貼鄰樓的接合面用素面暗色，不要鋪外牆石 | 1→2 | 複核者確認已修正 |
+| 平台二樓東面窗列和平台邊 | 街上看 | [2019-10-05](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_view_Hong_Kong_October_2019_SSG_01.jpg) | 二樓是一排密密的棕色直板夾玻璃；平台邊是灰色石板，每隔一段有方形凹井，內側是鬆散長草和草地 | 二樓棕色直板、平台邊方井和長草都已加上。餘下：平台邊石板深淺對比太大、像有污漬，18.jpg 是均勻灰色；草色太鮮、太整齊。模型角度與照片不同，間距未能逐條核對 | 輕微 | 收窄平台石板的明度差，草色調暗並令高低疏密不一；保留原因：已改：平台石板明度差收窄，草色調暗，高低拉開。直板間距沒有同角度照片可以逐條核對 | 1 | 保留 |
+| 水牆旁花槽 | 綠植 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_07.jpg) | 花槽長滿貼石邊的細葉矮叢 | 一條平面鮮綠色塊，上面疏落插着幾簇葉片，走近看見底色 | 一般 | 換成共用的密葉矮叢並鋪滿花槽，底面改成泥土色 | 1→2 | 複核者確認已修正 |
+| 兩層平台的深灰石面 | 石材磚瓦 | [2024-04-04](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E5%91%8A%E7%BE%85%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_footbridge_interior_n_view_St.Regis_Hong_Kong_hotel_April_2024_R12S.jpg) | 中灰石板，相鄰石板只有輕微深淺 | 偏藍，石板內有橫過分縫的斜向明暗塊，近看像污染的貼圖 | 輕微 | 明暗只按每塊石板變化，刪去斜紋，色調略去藍 | 1→2 | 複核者確認已修正 |
+| 客房和前座玻璃的樓影 | 玻璃 | [2019-10-06](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94_Wan_Chai_%E8%8F%B2%E6%9E%97%E6%98%8E%E9%81%93_Fleming_Road_%E5%91%8A%E7%BE%85%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_St_Regis_Hotel_October_2019_SS2_08.jpg) | 反映的鄰樓有柔順的直向扭曲和細節 | 樓影是深色大塊，邊緣成階梯鋸齒 | 輕微 | 提高反射圖解像度或柔化邊緣，逐塊玻璃加輕微扭曲；保留原因：樓影由共用的玻璃材質即時計算，不是貼圖，解像度改不了；已加大每塊玻璃的傾斜。這一項交共用部件處理，已寫在報告 | 1 | 保留 |
+| 門廊石腳、牆柱、大門門框和門上方、水池邊、迎賓台旁花盆 | 入口與地面層 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_08.jpg) | 石腳是有雲斑的灰色石板，有直縫，上緣有收口 | 整片平塗灰褐或淺灰，沒有石紋和板縫；上一輪這些面還有淡淡的石紋，屬變差 | 一般 | 套回有雲斑的灰石材質並加直縫，門上方按 10.jpg 加石板縫；不加面數 | 2 | 建模者稱已處理 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| REGIS | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
+| HONG | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
+| KONG | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
+| 1 HARBOUR DRIVE | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_14.jpg) |
+| ST REGIS | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
+| HONG KONG | 照片讀得到 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_04.jpg) |
+| STREGISHONG | 沒有依據 | 照片沒有這個寫法，是「ST REGIS／HONG KONG」逐行抽字時連在一起；08.jpg 的牌上實際是 ST REGIS 和 HONG KONG，模型的字相符 |
+| KONGSTREGISHONG | 沒有依據 | 同上，是兩塊招牌的字首尾相連，不是另一塊招牌 |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| 拼石牆 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_14.jpg) | #766c6d | #504a46 | 太暗：亮度 32，照片 47（先確認兩邊同是受光面或同是陰影） | — |
+| 石腳 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_08.jpg) | #817472 | #837875 | 接近 | — |
+| 門廊牆 | [2019-09-16](https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_%E5%91%8A%E5%A3%AB%E6%89%93%E9%81%93_Gloucester_Road_%E6%B8%AF%E7%81%A3%E9%81%93_No.1_Harbour_Road_CRC_hotel_St._Regis_Hong_Kong_September_2019_SSG_08.jpg) | #867774 | #837773 | 接近 | — |
+
 ## 空間抽查
 
 測最容易做錯的位置，寫法見[空間抽查](../QUALITY.md#程式先查的錯)。
@@ -75,6 +150,7 @@
 ## 現況
 
 - 獨立複核做了兩輪：第一輪 3 分（一項嚴重、九項一般），第二輪 4 分，沒有嚴重項，摺板尖點和徽章確認對上。第二輪指出門廊石腳、牆柱、門框和水池邊變成平塗，之後照 2019-09 的近照換回有雲斑和直縫的灰石，並量過色；這一次改動由製作者自己對照照片核對，沒有再請人複核。
+- 量色：門廊牆和石腳接近照片；南面拼石牆比 2019-09 近照暗（亮度 32 對 47），照片有射燈和自動曝光，沒有再調；摺鋁板找不到受光相同的一塊，沒有量成。
 - 保留的小處：徽章花邊末端沒有捲渦，塔腳窗後沒有波浪簾，客房玻璃裏樓影有鋸齒邊（來自共用玻璃部件）。
 - **估計的**：門廊天花高度、低座東面和塔樓南面最低兩三層的柱位、平台上的枱椅、天台機器的外形、門的樣子。
 - **看不到的**：低座東面、塔樓東面上半截、兩個天台都沒有有日期的近照，只有官方模型。

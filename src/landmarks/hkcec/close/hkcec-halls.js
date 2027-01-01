@@ -134,13 +134,13 @@
   K.screen(lobby,3.7,44,lidW,512,512,(c,w,h)=>{c.clearRect(0,0,w,h);for(let i=0;i<9;i++){const x=w*(.25+rng()*.6),y=h*(.5+rng()*.3),r=h*(.07+rng()*.13),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(176,196,206,.13)");g.addColorStop(1,"rgba(176,196,206,0)");c.fillStyle=g;c.fillRect(0,0,w,h);}},{off:-.05,step:2.1,night:0});
   // Clear things inside the hall are drawn before the glass in front of them, or they would lie on top of it.
   const clear=new T.Group();clear.name="hkcec_clear";clear.renderOrder=-1;body.add(clear);
-  const G=[8.4,16.6,24.1,31.6],deep=[...ledge,...rev(behind)],slot=glow("#8b7a60",.06,4.5),plaster=lit("#a3998a",.03,.42,"#d09a58"),edge=lit("#c6c0b3",.17,1.7),wood=lit("#5d4838",.04,.5),pier=lit("#67645f",.02,.16,"#a09a90"),single=lit("#777773",.02,.3,"#a89c88");
+  const G=[8.4,16.6,24.1,31.6],deep=[...ledge,...rev(behind)],slot=glow("#8b7a60",.06,4.5),plaster=lit("#a3998a",.03,.42,"#d09a58"),edge=lit("#c6c0b3",.17,1.7),wood=lit("#5d4838",.04,.5),pier=lit("#67645f",.02,.16,"#a09a90"),single=lit("#777773",.02,.3,"#a89c88"),round=lit("#d6d2c8",.16,.5,"#c9bda4");
   wall(wood,wallIn,.12,7.4);strip(cove,wallIn,6.7,.18,.02,.24);
   flat(marble,[...lobby,...rev(wallIn).slice(0,-1)],.14);
   // What the polished floor mirrors, worked out per pixel: the look is turned up at the floor and followed to the first thing
   // it meets: the panes with their bars, the edges of the galleries, a column or the hanging lamp. The stone itself is laid out
-  // here too, from rays of the same photograph: veined white strips 1.42 m apart, red-brown slabs crossed by darker ones, grey
-  // granite before the doors, carpet round the counter.
+  // here too, from rays of the same photograph: a dark mat 2.1 m wide along the doors, a belt of polished grey granite, then
+  // red-brown slabs crossed by darker ones and by veined white strips 1.42 m apart, a patch of steel studs, carpet at the counter.
   {const v2=a=>a.map(q=>new T.Vector2(q[0],q[1])),cols=pairs.flatMap(([x,z,a,b])=>[-1,1].map(s=>new T.Vector3(x+a*s,z+b*s,.45))),uN={value:0},k=new T.MeshBasicMaterial({transparent:true,depthWrite:false});K.nights.push(n=>{uN.value=n?1:0;});
     k.customProgramCacheKey=()=>"hkcec-floor";k.onBeforeCompile=s=>{Object.assign(s.uniforms,{uN,uG:{value:v2(lobby)},uL:{value:v2(ledge)},uC:{value:cols}});
       s.vertexShader="varying vec3 vP,vC;\n"+s.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\nvP=position;vC=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;");
@@ -162,9 +162,10 @@
         vec2 g=vP.xz*.8;float o=no(g)*.5+no(g*2.1)*.3+no(g*4.7)*.2,v=0.;for(int i=0;i<2;i++){vec2 d=i==0?vec2(.8,.6):vec2(-.35,.94);float e=dot(vP.xz,d)*(i==0?1.7:1.2)+no(vP.xz*1.3+float(i)*9.)*1.1+no(vP.xz*5.)*.22+no(vP.xz*13.)*.07;e=abs(fract(e)-.5);v=max(v,(1.-smoothstep(.003+.3*w,.012+1.6*w,e))*smoothstep(.42,.75,no(vP.xz*1.1+float(i)*5.)));}v*=near;
         float dark=bar(sx,1.,.17,w),band=bar(sz,1.42,.135,w),cell=ha(floor(vec2(sx+.17,sz/1.42)));
         vec3 s=mix(vec3(.098,.046,.029)*(.74+.5*cell),vec3(.032,.012,.009),dark)*(.7+.6*o);s+=v*vec3(.17,.125,.10);s*=1.-.45*bar(sz-.71,1.42,.006,w)*near;
-        float granite=step(72.+(-45.6-vP.z)*.38,vP.x)*step(-50.,vP.z)*step(vP.z,-41.),rug=step(0.,vP.z+30.6-.37*(vP.x-76.2))*step(vP.z,-13.);
-        s=mix(s,vec3(.205,.20,.182)*(.7+.5*o)*(1.-.75*v),band);s=mix(s,vec3(.052,.060,.064)*(.8+.4*ha(floor(vP.xz*60.))*near),granite);s=mix(s,vec3(.20,.155,.105)*(.9+.2*ha(floor(vP.xz*40.))*near),rug);
-        s*=mix(vec3(1.),vec3(.42,.34,.26),uN);float F=(.03+.72*pow(1.-dn,4.2))*(1.-.9*rug);diffuseColor=vec4(F*c+(1.-F)*s,.93);}`);};
+        float ml=vP.x-76.2-.288*(vP.z+49.23),mt=step(0.,ml)*step(ml,2.15)*step(vP.z,-45.3-.288*ml),granite=step(min(72.57-.33*(vP.z+47.61),73.2),vP.x)*step(vP.z,-46.6+.875*(vP.x-72.)),fine=1.-smoothstep(2.,8.,fd),rug=step(0.,vP.z+30.6-.37*(vP.x-76.2))*step(vP.z,-13.);
+        s=mix(s,vec3(.205,.20,.182)*(.7+.5*o)*(1.-.75*v),band);s=mix(s,vec3(.056,.062,.066)*(.82+.36*o)*(.94+.12*ha(floor(vP.xz*190.))*fine)*(1.-.4*max(bar(ml,.72,.003,w),bar(vP.z+.288*vP.x,.72,.003,w))*near),granite);s=mix(s,vec3(.20,.155,.105)*(.95+.1*ha(floor(vP.xz*130.))*fine),rug);s=mix(s,vec3(.017,.016,.016)*(.9+.2*ha(floor(vP.xz*130.))*fine),mt);
+        {vec2 q=vP.xz-vec2(70.48,-50.32);if(q.x>0.&&q.x<.9&&q.y>0.&&q.y<.5){float e=length(fract(q/.05)-.5);s=mix(s,vec3(.42,.43,.43),(1.-smoothstep(.3,.3+w*20.,e))*.9);}}
+        s*=mix(vec3(1.),vec3(.42,.34,.26),uN);float F=(.03+.72*pow(1.-dn,4.2))*(1.-.9*max(rug,mt));diffuseColor=vec4(F*c+(1.-F)*s,.93);}`);};
     flat(k,[...lobby,...rev(wallIn).slice(0,-1)],.215,{g:clear});}
   G.forEach((y,i)=>{const top=i<3?G[i+1]-1:lidH;wall(plaster,wallIn.slice(1),y,top);strip(edge,ledge,y-1.5,1.62,-.3,.06);strip(slot,ledge,y-1.66,.15,-.3,-.06);strip(collar,ledge,y-1.56,.05,.05,.1);flat(marble,deep,y+.02);flat(soffits,deep,y-.95,{down:true});
     wall(glassRail,out(ledge,-.1),y+.12,y+1.1);strip(rail,ledge,y+1.1,.07,-.14,-.06);spots(deep,y-1,3.4,.16);if(i<3)strip(cove,wallIn.slice(1),G[i+1]-1.8,.22,.05,.3);});
@@ -176,7 +177,9 @@
   {const k=lit("#5f686a",.02,.12),q=walk(lobby,3.3,0,.6),at=(a,d)=>{const x=a[0]-a[2]*d,z=a[1]-a[3]*d;return[x,lidH(x,z)-.32,z];};for(let i=1;i<q.length;i++)for(const[d,e]of[[.5,6],[6,12.5]])K.quad(k,at(q[i-1],d),at(q[i],d),at(q[i],e),at(q[i-1],e));k.side=T.DoubleSide;}
   for(const[x,z,a,b]of pairs){const turn=Math.atan2(-b,a),h=lidW(x,z);for(const s of[-1,1]){const X=x+a*s,Z=z+b*s,t=lidW(X,Z);tube(body,pier,X,t/2,Z,.45,t);for(let y=5.6;y<t;y+=5.625)tube(body,girth,X,y,Z,.462,.04);}for(let y=3.2;y<h-1;y+=1.875)box(body,pier,x,y,z,1.1,.72,.3,turn);}
   // Single round columns along the front of the galleries.
-  for(const[x,z,r]of[[73.05,-.9,.85],[67.4,-20,.65],[67.6,-38,.65]]){const h=lidH(x,z);tube(body,single,x,h/2,z,r,h);}
+  {const h=lidH(73.05,-.9);tube(body,single,73.05,h/2,-.9,.85,h);}
+  // Pale round columns just behind the edge of the galleries, one every 16.4 m (October 2020; the second stands behind a pair).
+  for(const z of[-.7,-17.1,-33.5,-50]){const h=lidH(66.3,z);tube(body,round,66.3,h/2,z,.8,h);}
   // By the doors (September 2025): the information stand with its counter, a screen, and a belt on posts.
   {const white=mat("#dfe3e2",.35,.03),black=mat("#22262a",.4,.1),teal=mat("#2f8f96",.5,.05),belt=mat("#a8242c",.7,0),post=mat("#55585a",.3,.6),a0=1.0;
     const f=-2.22,nx=Math.sin(f),nz=Math.cos(f),L=window.HK_PROPS.lettering({hk,seed:"hkcec-hall"},K.detail),o=new T.Group();

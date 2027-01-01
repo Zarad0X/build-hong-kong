@@ -72,7 +72,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
 
   function build({S,group,clad,dice,M,podium,garden,roof}){
     const front=group("entrance"),{shell,frame,metal,dark,white,brass,lamp,hedge,rail:pane,beige,ashlar,taupe,plain}=M;
-    M.soffit=soffit;const glow=std("lit_room","#d9b98a",.6,0,{emissive:"#ffc98a",emissiveIntensity:.5}),bronze=std("bronze","#c6ab80",.3,.8,{emissive:"#a68f6b",emissiveIntensity:.6}),plaque=std("crest_plate","#45474b",.45,.5,{emissive:"#2c3036",emissiveIntensity:.6}),iron=std("iron","#2b2521",.4,.5),tube=std("lantern","#fff3df",.4,0,{emissive:"#ffe3b6",emissiveIntensity:1.5}),pale=std("pale","#7d7168",.8,0,{emissive:"#7a6c62",emissiveIntensity:.35}),crestStone=std("crest_stone","#857468",.85,0,{emissive:"#6d5c52",emissiveIntensity:.5}),soil=std("soil","#3a2f26",1),fin=std("fin","#6f5848",.7);
+    M.soffit=soffit;const glow=std("lit_room","#d9b98a",.6,0,{emissive:"#ffc98a",emissiveIntensity:.5}),bronze=std("bronze","#c6ab80",.3,.8,{emissive:"#a68f6b",emissiveIntensity:.6}),plaque=std("crest_plate","#45474b",.45,.5,{emissive:"#2c3036",emissiveIntensity:.6}),iron=std("iron","#2b2521",.4,.5),tube=std("lantern","#fff3df",.4,0,{emissive:"#ffe3b6",emissiveIntensity:1.5}),pale=std("pale","#7d7168",.8,0,{emissive:"#7a6c62",emissiveIntensity:.35}),crestStone=std("crest_stone","#857468",.85,0,{emissive:"#665b50",emissiveIntensity:.28}),soil=std("soil","#3a2f26",1),fin=std("fin","#6f5848",.7);
     lights.push([glow,.5,1],[tube,1.5,2.6]);clad.metal(bronze,{sky:"#eedcb8",town:"#8a744f",panel:[3,3],matte:.3});
     const box=(m,x0,x1,y0,y1,z0,z1,not)=>S.box(m,x0,x1,y0,y1,z0,z1,not);
 
@@ -171,9 +171,9 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
     const sign=(x,z,y,turn,s)=>{const c=Math.cos(turn),word=(text,u,v,height,width,more)=>L({text,font:serif,at:[x+u*s*c,y+v*s,z],turn,height:height*s,width:width*s,...cut,...more});
       word("S",-.75,0,.19,.195);word("T",-.506,.022,.138,.205);word("REGIS",.274,0,.181,1.176,{spacing:.08});word("HONG KONG",0,-.287,.1,.98,{font:sans,depth:.025,weight:600,spacing:.14});
       const dot=new T.Mesh(new T.BoxGeometry(.044*s,.044*s,.03),bronze),g=new T.Group();dot.rotation.z=Math.PI/4;dot.position.set(-.506*s,-.1*s,.05);g.add(dot);g.position.set(x,y,z);g.rotation.y=turn;front.add(g);crest(x,y+.55*s,z,turn,s);};
-    mottle(crestStone,"#8a7a6e",3.6,4.8,3.6,4.8);
+    mottle(crestStone,"#7d7268",3.6,4.8,3.6,4.8);
     // The slab behind them: one pale stone, its joints to the left and right of the crest.
-    box(iron,-2.25,-1.39,1.61,2.93,30.4,30.404,"n");box(crestStone,-2.238,-1.402,1.622,2.918,30.4,30.41,"n");
+    box(iron,-2.25,-1.39,1.61,2.93,30.4,30.404,"n");box(crestStone,-2.244,-1.396,1.616,2.924,30.4,30.406,"n");
     sign(-1.8,30.4,2.05,0,1);sign(-12,-48.05,1.9,Math.PI,.8);
     L({text:"1 HARBOUR DRIVE",font:serif,at:[-10.5,1.9,30.4],height:.16,width:2.05,...cut,finish:"steel",colour:"#8f8a80",side:"#4a4641"});
     // The lit black plaque beside the door.

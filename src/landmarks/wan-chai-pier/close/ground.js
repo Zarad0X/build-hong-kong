@@ -5,8 +5,8 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   const {T,hk,S,m,X,both,B,band,line,beam,box,tube,face,slab,emit,base,lamps,glow,rod,rods,I}=K;
   const E=I.east,W=I.west,L=I.line,Q=I.shops;
   // Lit all day by lamps of a warm white: every surface in here gives back a little of it.
-  const warm=new T.Color(1,.84,.6),mat=(c,r=.8,me=0,o={})=>K.mat(c,r,Math.min(me,.08),{emissive:"#"+new T.Color(c).multiply(warm).getHexString(),emissiveIntensity:.42,...o});
-  const over1={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4},floor=mat("#7f7365",.95,0,over1),brass=mat("#c9a766",.5,.4),stud=mat("#d4d2cb",.45,.4),silver=mat("#b4b8ba",.35,.75),alu=mat("#dcdedd",.45,.4),grey=mat("#5f676c",.45,.25),slatL=mat("#a5a7a6",.55,.3),slatD=mat("#34383b",.6,.3),over=mat("#47453f",.95,0),perf=mat("#cdd0d0",.6,.1),
+  const warm=new T.Color(1,.84,.6),mat=(c,r=.8,me=0,o={})=>K.mat(c,r,Math.min(me,.08),{emissive:"#"+new T.Color(c).multiply(warm).getHexString(),emissiveIntensity:.3,...o});
+  const over1={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4},floor=mat("#665c51",.95,0,over1),brass=mat("#c9a766",.5,.4),stud=mat("#d4d2cb",.45,.4),silver=mat("#b4b8ba",.35,.75),alu=mat("#dcdedd",.45,.4),grey=mat("#5f676c",.45,.25),slatL=mat("#a5a7a6",.55,.3),slatD=mat("#34383b",.6,.3),over=mat("#47453f",.95,0),perf=mat("#cdd0d0",.6,.1),
     cream=mat("#c6b892",.85,0),wood=mat("#b98a58",.65,0),counter=mat("#a06f45",.7,0),blackM=mat("#1b1c1f",.5,.2),red=mat("#b31f24",.45,.05),white=mat("#e8e7e2",.55,0),lit=mat("#f2f6fa",.5,0,{emissive:"#dce8f2",emissiveIntensity:.7}),pane=K.clear("#9fb4b4",.22),yellow=mat("#d8b02a",.7,0,over1),bin=mat("#3a3f42",.8,0),paper=mat("#eceae2",.9,0),notice=mat("#e3c92e",.8,0),orange=mat("#c86a2c",.7,0),token=mat("#1f5f45",.7,0),octo=mat("#2374ae",.6,0),bottle=mat("#6b7f5a",.4,0);
   glow.push(lit);
 
@@ -21,11 +21,11 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
 
   // Lobby ceiling of punched sheet on a pale frame.
   hk.shader(perf,"wan-chai-punched",`vec2 hc=hkPos.xz/.055;float hw=max(fwidth(hc.x),fwidth(hc.y));float ho=1.-smoothstep(.26,.26+hw,length(fract(hc)-.5));outgoingLight*=1.-mix(.19,.72*ho,1.-smoothstep(.25,.6,hw));`);
-  slab(base,perf,[[-6.8,34.3],[6.5,34.3],[6.5,42.9],[-6.8,42.9]],2.98,.03);for(const x of [-6.8,-3.5,-.25,3.1,6.5])B(base,alu,x-.05,x+.05,2.9,2.98,34.3,42.9);for(const z of [34.3,37.2,40,42.9])B(base,alu,-6.8,6.5,2.9,2.98,z-.05,z+.05);
+  slab(base,perf,[[-6.8,35.7],[6.5,35.7],[6.5,42.9],[-6.8,42.9]],2.98,.03);for(const x of [-6.8,-3.5,-.25,3.1,6.5])B(base,alu,x-.05,x+.05,2.9,2.98,35.7,42.9);for(const z of [35.7,37.9,40.4,42.9])B(base,alu,-6.8,6.5,2.9,2.98,z-.05,z+.05);
   const strip=(x,z,y,along)=>{const a=along?.1:.72,b=along?.72:.1;B(base,alu,x-a,x+a,y,y+.07,z-b,z+b);B(base,lamps,x-a*.85,x+a*.85,y-.03,y,z-b*.94,z+b*.94);};
-  for(const x of [-2.5,2.9])for(const z of [35.8,38.6,41.4])strip(x,z,2.83);
+  for(const x of [-2.5,2.9])for(const z of [36.6,39.1,41.6])strip(x,z,2.83);
   // From the gate to the harbour: rafts of slats, three metres square, turned this way and that, pale and dark, under black services.
-  B(base,over,W,E,3.16,3.2,-36,34.3);
+  B(base,over,W,E,3.16,3.2,-36,35.7);
   {const r=hk.rng(311),xs=[-5.2,-2.1,1.3,4.7];for(let j=0,z=31.4;z>-34;z-=3.12,j++)xs.forEach((x,i)=>{if(Math.abs(z-I.turn)<.9)return;const k=(i+j)%2,dark=(i*2+j*3)%5<2,y=2.8+((i+j)%3)*.06,mtl=dark?slatD:slatL,a=1.42;
       for(let q=-1.35;q<1.4;q+=.19)k?B(base,mtl,x+q-.035,x+q+.035,y,y+.09,z-a,z+a):B(base,mtl,x-a,x+a,y,y+.09,z+q-.035,z+q+.035);
       for(const e of [-1,1]){k?B(base,over,x-a,x+a,y+.09,y+.13,z+e-.02,z+e+.02):B(base,over,x+e-.02,x+e+.02,y+.09,y+.13,z-a,z+a);}
@@ -36,7 +36,7 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   S.columns.forEach((z,i)=>{if(z<I.turn-1&&z>-33)return;for(const s of [-1,1]){if((i+(s>0))%2)continue;const x=L+s*.7,c=[x,2.4,z];rod(base,blackM,[L+s*.33,2.55,z],[x,2.45,z],.02);for(const o of [-.07,0,.07])emit(base,blackM,ring,x,2.4,z+.12+o,.3-Math.abs(o)*.8,.3-Math.abs(o)*.8,.3);for(let a=0;a<6;a++){const t=a*Math.PI/6;beam(base,blackM,[x-Math.cos(t)*.28,2.4-Math.sin(t)*.28,z+.2],[x+Math.cos(t)*.28,2.4+Math.sin(t)*.28,z+.2],.008);}emit(base,blackM,hub,x,2.4,z+.1,.07,.16,.07,new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2));}});
 
   // ---- Lobby: ticket office on the left, gate across the passage, mesh gates either side.
-  B(base,grey,-6.8,Q,0,2.62,33.5,37.4);B(base,alu,-6.55,-4.95,.98,1.02,37.4,37.5);for(const x of [-6.1,-5.35]){B(base,alu,x-.36,x+.36,1.02,1.86,37.4,37.45);B(base,lit,x-.31,x+.31,1.07,1.81,37.45,37.46);B(base,alu,x-.02,x+.02,1.07,1.81,37.455,37.475);}
+  B(base,grey,-6.8,Q,0,2.42,33.5,37.4);B(base,alu,-6.55,-4.95,.98,1.02,37.4,37.5);for(const x of [-6.1,-5.35]){B(base,alu,x-.36,x+.36,1.02,1.86,37.4,37.45);B(base,lit,x-.31,x+.31,1.07,1.81,37.45,37.46);B(base,alu,x-.02,x+.02,1.07,1.81,37.455,37.475);}
   B(base,white,-4.38,-4.34,0,2.1,35.2,36.1);B(base,m.grey,-4.34,-4.32,1.2,1.9,35.5,35.8);for(let k=0;k<6;k++)B(base,m.grey,-4.34,-4.325,.3+k*.06,.33+k*.06,35.4,35.9);
   // Gate: a steel frame with a folding shutter pushed to the left; the head carries the sailing clock and the blue sign.
   const gz=I.gate;for(const x of [Q,-.62])B(base,silver,x-.05,x+.05,0,2.5,gz-.08,gz+.08);B(base,silver,Q,-.55,2.42,2.54,gz-.09,gz+.09);for(let k=0;k<13;k++)B(base,silver,Q+.08+k*.075,Q+.13+k*.075,.03,2.4,gz-.09+(k%2)*.07,gz-.02+(k%2)*.07);
@@ -69,7 +69,7 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
     for(let z=-14.1;z<-9.7;z+=.75)B(base,paper,Q-.1,Q-.08,1.98,2.4,z,z+.7);for(let y=.4;y<2;y+=.4){B(base,wood,W+.16,W+.45,y,y+.03,-14.2,-9.7);for(let z=-14;z<-9.8;z+=.33)B(base,z%1>-.5?orange:paper,W+.2,W+.4,y+.03,y+.26,z,z+.2);}
     for(const z of [-13,-11]){B(base,wood,-5.75,-5.05,.72,.76,z-.6,z+.6);for(const e of [-.5,.5])B(base,blackM,-5.7,-5.1,0,.72,z+e-.03,z+e+.03);B(base,wood,-4.95,-4.65,.42,.46,z-.6,z+.6);for(const e of [-.5,.5])B(base,blackM,-4.92,-4.68,0,.42,z+e-.03,z+e+.03);}
     for(const z of [-13.6,-11.6,-7.6,-5.6]){B(base,blackM,Q+.06,Q+.1,2.62,2.66,z-.4,z+.4);B(base,lamps,Q+.05,Q+.11,2.56,2.62,z-.05,z+.05);}
-    B(base,alu,Q+.05,Q+.3,.015,.03,-14.6,-2.6);for(let z=-14.5;z<-2.7;z+=.12)B(base,blackM,Q+.07,Q+.28,.03,.034,z,z+.05);
+    B(base,m.grey,Q+.05,Q+.3,.015,.03,-14.6,-2.6);for(let z=-14.5;z<-2.7;z+=.12)B(base,blackM,Q+.07,Q+.28,.03,.034,z,z+.05);
   }
 
   // Token machine against a column, with its board of payment means.
@@ -102,13 +102,14 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
     const k=board[colour]??=mat(colour,.5,0,{...over1,emissive:colour,emissiveIntensity:.18});box(base,k,x+nx*.045,y,z+nz*.045,w,h,.012,turn);
     for(const [text,dx,dy,height,col=ink,font=en,width] of rows)letters({text,font,weight:font===zh?600:500,at:[x+ux*dx+nx*.053,y+dy,z+uz*dx+nz*.053],turn,height,...(width?{width}:{}),depth:0,colour:col,light:"face",lightColour:col});};
   const arrow=(x,y,z,h)=>{const k=arrow.k??=mat(ink,.5,0);B(base,k,x-h*.1,x+h*.1,y-h*.5,y+h*.1,z,z+.006);face(base,k,[x-h*.36,y,z+.004],[x+h*.36,y,z+.004],[x,y+h*.5,z+.004],[x,y+h*.5,z+.004]);};
-  const clock=(x,y,z,w=1.05)=>{board(x,y,z,w,.38,[["本班船",w*.24,.07,.1,"#4b5054",zh],["This Sailing",w*.24,-.09,.065,"#4b5054"]],"#dcdedd");B(base,blackM,x-w*.44,x-.02,y-.12,y+.12,z+.05,z+.06);letters({text:"18:32",font:"Arial,Helvetica,sans-serif",weight:700,at:[x-w*.22-.01,y,z+.061],height:w*.105,depth:0,colour:"#ff3b2a",light:"face"});};
+  const clock=(x,y,z,w=1.05,h=.38)=>{board(x,y,z,w,h,[["本班船",w*.24,.07,.1,"#4b5054",zh],["This Sailing",w*.24,-.09,.065,"#4b5054"]],"#dcdedd");B(base,blackM,x-w*.44,x-.02,y-.12,y+.12,z+.05,z+.06);letters({text:"18:32",font:"Arial,Helvetica,sans-serif",weight:700,at:[x-w*.22-.01,y,z+.061],height:w*.105,depth:0,colour:"#ff3b2a",light:"face"});};
   // Over the entrance from the shore (13 October 2022); the star on either side is the company's mark and is left out.
   board(3.9,2.76,43.5,3.8,.37,[["天星小輪往尖沙咀",0,.08,.13,ink,zh],['"Star" Ferry To Tsim Sha Tsui',0,-.1,.09]]);clock(1.45,2.76,43.5,.85);
   // At the gate (6 July 2020).
-  clock(-3.85,2.72,33.75);board(-1.72,2.72,33.84,2.3,.42,[["往 尖沙咀",0,.08,.15,ink,zh],["To  Tsim Sha Tsui",0,-.11,.1]]);for(const x of [-2.6,-.84])arrow(x,2.72,33.896,.24);
+  clock(-4.13,2.71,35.3,1.08,.42);board(-3,2.71,35.3,1.08,.42,[["上層已滿請往下層",0,.11,.075,"#a8242c",zh],["UPPER DECK IS FULL",0,-.02,.05,"#a8242c"],["PLEASE USE LOWER DECK",0,-.13,.05,"#a8242c"]],"#26282c");
+  const tst=(x,y,z)=>{board(x,y,z,2.2,.36,[["往 尖沙咀",0,.07,.13,ink,zh],["To  Tsim Sha Tsui",0,-.1,.085]]);for(const d of [-.76,.74])arrow(x+d,y,z+.056,.24);};tst(-1.29,2.62,35.3);
   // The same board again in the passage.
-  board(-2.6,2.5,-1.2,2.2,.42,[["往 尖沙咀",0,.08,.15,ink,zh],["To  Tsim Sha Tsui",0,-.11,.1]]);for(const x of [-3.42,-1.78])arrow(x,2.5,-1.144,.24);
+  tst(-2.6,2.5,-1.2);
   // Over the turnstiles.
   board(-4.6,2.42,I.turn+.2,1.5,.34,[["旅遊票或月票",0,.07,.1,"#23262a",zh],["Tourist Ticket or Monthly Ticket",0,-.09,.055,"#23262a"]],"#e3b92e");board(-2.9,2.42,I.turn+.2,1.2,.34,[["八達通",0,.07,.11,ink,zh],["Octopus",0,-.09,.07]]);board(-1.2,2.42,I.turn+.2,1.5,.34,[["八達通或代幣",0,.07,.1,"#23262a",zh],["Octopus or Token",0,-.09,.07,"#23262a"]],"#e3b92e");
   // Token board beside the machine.

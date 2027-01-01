@@ -67,7 +67,7 @@ window.buildWanChaiPier=detail=>{
     steel:mat("#7d8783",.6,.06),post:mat("#aaa798",.7,.02),pole:mat("#98a09d",.65,.04),lift:mat("#1d4a34",.6,.08),ramp:mat("#6e4038",.9,0),purple:mat("#5d2260",.38,.04),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
     rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:mat(far?"#63bd8c":"#79cfa0",.3,0,{transparent:true,opacity:.88,side:T.DoubleSide,depthWrite:false,emissive:"#4db384",emissiveIntensity:far||detail==="mapExterior"?.12:.5}),seat:mat("#7fb5a8",.25,.05)
   };
-  Object.assign(m,{panelGrey:mat("#868b8c",.55,.03,{emissive:"#6b6456",emissiveIntensity:.22}),clad:mat("#7f8a8f",.45,.04,{emissive:"#6b6456",emissiveIntensity:.75}),dado:mat("#7f7f80",.85,0),shade:mat("#2b2d2c",.95,0),window:mat("#7c8a84",.25,.1),
+  Object.assign(m,{panelGrey:mat("#868b8c",.55,.03,{emissive:"#6b6456",emissiveIntensity:.22}),clad:mat("#737e84",.4,.06,{emissive:"#5f5a4e",emissiveIntensity:.35}),dado:mat("#7f7f80",.85,0),shade:mat("#2b2d2c",.95,0),window:mat("#7c8a84",.25,.1),
     pane:clear("#7f9c98",.26),timber:mat("#6f5646",.9,0),granite:mat("#a7a6a2",.95,0),deep:mat("#6f6b63",.95,0)});
   const X=(s,d)=>S.axis+s*d,both=f=>{f(-1);f(1);},mirror=half=>[...half.map(([d,z])=>[X(1,d),z]),...half.slice().reverse().map(([d,z])=>[X(-1,d),z])];
   const side=(s,poly)=>poly.map(([d,z])=>[X(s,d),z]);

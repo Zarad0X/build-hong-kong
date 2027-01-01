@@ -1,0 +1,54 @@
+{
+  "id": "st-regis",
+  "name": "香港瑞吉酒店",
+  "english": "The St. Regis Hong Kong",
+  "district": "待填",
+  "year": 2000,
+  "builder": "buildStRegis",
+  "order": 1099,
+  "coordinates": [
+    114.1748528,
+    22.2801335
+  ],
+  "heading": 355.55,
+  "height": 17,
+  "breadth": 69,
+  "shape": "待填：一句話說出它最容易認出的形狀。",
+  "credit": "待填：建築師或年代",
+  "builtBy": "",
+  "sources": [
+    [
+      "地圖輪廓",
+      "https://www.openstreetmap.org/way/107497685"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "街道立面"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [
+    "st-regis_ground"
+  ],
+  "props": [
+    "weather"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": 0.6,
+  "focusZoom": 18,
+  "pinBearing": 20
+}

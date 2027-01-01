@@ -29,8 +29,8 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
   paint(slate,6,3.3,110,(c,w,h,r)=>{for(let j=0;j<6;j++)for(let i=-1;i<4;i++){const x=i*1.8+(j%2)*.9;c.fillStyle=shade("#4c4947",.9+r()*.2);c.fillRect(x,j*.55,1.8,.55);c.fillStyle="#2a2827";c.fillRect(x,j*.55,1.8,.008);c.fillRect(x,j*.55,.008,.55);}});
   paint(render,4.8,2.9,100,(c,w,h,r)=>{for(let i=0;i<4;i++)for(let j=0;j<2;j++){c.fillStyle=shade("#a9a396",.94+r()*.11);c.fillRect(i*1.2,j*1.45,1.2,1.45);c.fillStyle="#6b665d";c.fillRect(i*1.2,j*1.45,1.2,.008);c.fillRect(i*1.2,j*1.45,.008,1.45);}});
   paint(deck,3.6,2.4,90,(c,w,h,r)=>{for(let i=0;i<6;i++)for(let j=0;j<4;j++){c.fillStyle=shade("#8b8983",.9+r()*.2);c.fillRect(i*.6,j*.6,.6,.6);c.fillStyle="#55534f";c.fillRect(i*.6,j*.6,.6,.006);c.fillRect(i*.6,j*.6,.006,.6);}});
-  paint(paving,4,3,100,(c,w,h,r)=>{for(let j=0;j<10;j++){let x=-r();while(x<w){const q=.5+r()*.7;c.fillStyle=shade(["#858583","#767674","#92918d","#6a6a69"][Math.floor(r()*4)],.94+r()*.12);c.fillRect(x,j*.3,q,.3);c.fillStyle="#45423d";c.fillRect(x,j*.3,q,.006);c.fillRect(x,j*.3,.006,.3);x+=q;}}});
-  paint(lawn,5,5,60,(c,w,h,r)=>{c.fillStyle="#50682f";c.fillRect(0,0,w,h);for(let i=0;i<5000;i++){c.fillStyle=["#5f783688","#41582688","#6b814066","#4c622988"][Math.floor(r()*4)];c.fillRect(r()*w,r()*h,.03+r()*.07,.03+r()*.07);}});
+  paint(paving,4,3,100,(c,w,h,r)=>{for(let j=0;j<10;j++){let x=-r();while(x<w){const q=.5+r()*.7;c.fillStyle=shade(["#7f7f7d","#797977","#848380","#757573"][Math.floor(r()*4)],.97+r()*.06);c.fillRect(x,j*.3,q,.3);c.fillStyle="#45423d";c.fillRect(x,j*.3,q,.006);c.fillRect(x,j*.3,.006,.3);x+=q;}}});
+  paint(lawn,5,5,60,(c,w,h,r)=>{c.fillStyle="#4c5933";c.fillRect(0,0,w,h);for(let i=0;i<5000;i++){c.fillStyle=["#58683688","#3f4e2a88","#66754066","#48582d88"][Math.floor(r()*4)];c.fillRect(r()*w,r()*h,.03+r()*.07,.03+r()*.07);}});
   // Forecourt: small grey setts crossed by paler ones in a large plaid (September 2019).
   paint(floor,6.6,6.6,150,(c,w,h,r)=>{const n=60,s=w/n,edge=(i,j,a,b,c,d,t)=>i>=a&&i<c&&j>=b&&j<d&&(i<a+t||i>=c-t||j<b+t||j>=d-t),pale=(i,j)=>i<3||j<3||edge(i,j,10,10,41,41,2)||edge(i,j,41,41,55,55,2)||edge(i,j,10,43,24,55,2)||edge(i,j,43,10,55,24,2);
     for(let i=0;i<n;i++)for(let j=0;j<n;j++){c.fillStyle=shade(pale(i,j)?"#948b80":"#645d57",.86+r()*.26);c.fillRect(i*s,j*s,s,s);c.fillStyle="#3d3936";c.fillRect(i*s,j*s,s,.009);c.fillRect(i*s,j*s,.009,s);}});
@@ -39,7 +39,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
     for(const x of [0,.34]){c.fillStyle="#6f6960";c.fillRect(x,0,.022,h);c.fillRect(0,x,w,.022);c.fillStyle="#ddd7cb";c.fillRect(x+.022,0,.03,h);c.fillRect(0,x+.022,w,.03);}});
   paint(soffit,3,1.2,120,(c,w,h)=>{c.fillStyle="#b9babb";c.fillRect(0,0,w,h);for(let j=0;j<6;j++){c.fillStyle="#3a3b3c";c.fillRect(0,j*.2,w,.022);c.fillStyle="#cfd0d0";c.fillRect(0,j*.2+.022,w,.012);}c.fillStyle="#7d7e7f";c.fillRect(0,0,.006,h);});
   const across=std("soffit_across","#ffffff",.6);across.map=soffit.map.clone();across.map.rotation=Math.PI/2;across.map.repeat.set(1/1.2,1/3);
-  paint(cream,3.6,2.4,110,(c,w,h,r)=>{for(let j=0;j<4;j++){const x=j%2?1.8:0;for(const k of [x-1.8,x,x+1.8]){c.fillStyle=shade("#85776d",.97+r()*.05);c.fillRect(k,j*.6,1.8,.6);c.fillStyle="#564b44";c.fillRect(k,j*.6,1.8,.01);c.fillRect(k,j*.6,.006,.6);}}});
+  paint(cream,3.6,2.4,110,(c,w,h,r)=>{for(let j=0;j<4;j++){const x=j%2?1.8:0;for(const k of [x-1.8,x,x+1.8]){c.fillStyle=shade("#95857d",.97+r()*.05);c.fillRect(k,j*.6,1.8,.6);c.fillStyle="#564b44";c.fillRect(k,j*.6,1.8,.01);c.fillRect(k,j*.6,.006,.6);}}});
   {const t=hk.canvas(256,384,(c,w,h)=>{const r=hk.rng("st-regis-water");for(let j=0;j<6;j++)for(let i=0;i<4;i++){c.fillStyle=shade("#4c5247",.85+r()*.3);c.fillRect(i*64,j*64,64,64);c.fillStyle="#2c302a";c.fillRect(i*64,j*64,64,1);c.fillRect(i*64,j*64,1,64);}for(let i=0;i<420;i++){c.fillStyle=r()<.55?"#c3c9b10e":"#0000000f";c.beginPath();c.ellipse(r()*w,r()*h,6+r()*22,5+r()*16,r()*3,0,7);c.fill();}});
    const e=hk.canvas(64,256,(c,w,h)=>{const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,"#fbfbe6");g.addColorStop(.07,"#c9cdb0");g.addColorStop(.2,"#6d745c");g.addColorStop(.45,"#31372c");g.addColorStop(1,"#20251d");c.fillStyle=g;c.fillRect(0,0,w,h);});
    green.map=t;green.emissiveMap=e;green.emissive=new T.Color("#ffffff");lights.push([green,.55,.9]);}
@@ -48,7 +48,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
   // Under the podium it is always evening: the lamps, not the sky, light these. By the photographs taken there in September 2019.
   const lit=(m,day,night=day,tone="#ffe9da")=>{m.emissive=new T.Color(tone);m.emissiveMap=m.map;m.emissiveIntensity=day;lights.push([m,day,night]);};
   const timber=std("timber","#ffffff",.6),grey=std("grey_stone","#ffffff",.8),{taupe,plain}=M0;
-  paint(timber,2.4,2.4,110,(c,w,h,r)=>{for(let i=0;i<12;i++){c.fillStyle=shade("#6a4430",.82+r()*.3);c.fillRect(i*.2,0,.2,h);for(let k=0;k<14;k++){c.fillStyle="#3a211418";c.fillRect(i*.2+r()*.2,0,.004+r()*.008,h);}c.fillStyle="#2c1a10";c.fillRect(i*.2,0,.007,h);}});
+  paint(timber,2.4,2.4,110,(c,w,h,r)=>{for(let i=0;i<12;i++){c.fillStyle=shade("#604a39",.82+r()*.3);c.fillRect(i*.2,0,.2,h);for(let k=0;k<14;k++){c.fillStyle="#3a211418";c.fillRect(i*.2+r()*.2,0,.004+r()*.008,h);}c.fillStyle="#2c1a10";c.fillRect(i*.2,0,.007,h);}});
   // Mottled stone slabs of the door case and the piers, the grey-green stone beside the water.
   const mottle=(m,hex,w,h,a,b)=>paint(m,w,h,110,(c,W,H,r)=>{for(let x=0;x<W-.01;x+=a)for(let y=0;y<H-.01;y+=b){c.fillStyle=shade(hex,.95+r()*.09);c.fillRect(x,y,a,b);}
     for(let i=0;i<260;i++){c.fillStyle=r()<.5?"#ffffff07":"#00000009";c.beginPath();c.ellipse(r()*W,r()*H,.05+r()*.2,.04+r()*.14,r()*3,0,7);c.fill();}c.fillStyle="#3b3531";for(let x=0;x<W-.01;x+=a)c.fillRect(x,0,.006,H);for(let y=0;y<H-.01;y+=b)c.fillRect(0,y,W,.006);});
@@ -64,16 +64,20 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
   // Long loose grass along the edge of the podium, not a clipped hedge (photographs of 2019 and 2021).
   const hedges=(group,list)=>{const pos=[],nor=[],col=[],c=new T.Color();
     for(const [x0,x1,z0,z1,h] of list){boxes.push([x0+.12,x1-.12,12.3,12.3+h*.62,z0+.12,z1-.12]);
-      for(let i=0,n=(x1-x0)*(z1-z0)*95;i<n;i++){const x=x0+(x1-x0)*spray(),z=z0+(z1-z0)*spray(),l=h*(.75+.5*spray()),a=spray()*6.283,w=.014+.012*spray(),dx=Math.cos(a),dz=Math.sin(a),lean=l*(.15+.45*spray());
+      for(let i=0,n=(x1-x0)*(z1-z0)*95;i<n;i++){const x=x0+(x1-x0)*spray(),z=z0+(z1-z0)*spray(),l=h*(.45+.9*spray()*spray()+.15*spray()),a=spray()*6.283,w=.014+.012*spray(),dx=Math.cos(a),dz=Math.sin(a),lean=l*(.15+.45*spray());
         pos.push(x-dz*w,12.3,z+dx*w,x+dz*w,12.3,z-dx*w,x+dx*lean,12.3+l,z+dz*lean);for(let k=0;k<3;k++)nor.push(dx*.35,.94,dz*.35);
-        c.set(["#55682f","#62753a","#747f45","#4c602b"][Math.floor(spray()*4)]);for(const k of [.45,.45,1.1])col.push(c.r*k,c.g*k,c.b*k);}}
+        c.set(["#4d5b2e","#586637","#6a7042","#465428"][Math.floor(spray()*4)]);for(const k of [.45,.45,1.1])col.push(c.r*k,c.g*k,c.b*k);}}
     const g=new T.BufferGeometry();for(const [n,v] of [["position",pos],["normal",nor],["color",col]])g.setAttribute(n,new T.Float32BufferAttribute(v,3));
     const m=new T.Mesh(g,std("grass","#ffffff",.9,0,{vertexColors:true,side:T.DoubleSide}));m.name="st-regis_grass";m.receiveShadow=true;plants.add(m);group.add(plants);};
 
   function build({S,group,clad,dice,M,podium,garden,roof}){
     const front=group("entrance"),{shell,frame,metal,dark,white,brass,lamp,hedge,rail:pane,beige,ashlar,taupe,plain}=M;
-    M.soffit=soffit;const glow=std("lit_room","#d9b98a",.6,0,{emissive:"#ffc98a",emissiveIntensity:.5}),bronze=std("bronze","#c6ab80",.3,.8,{emissive:"#a68f6b",emissiveIntensity:.6}),plaque=std("crest_plate","#45474b",.45,.5,{emissive:"#2c3036",emissiveIntensity:.6}),iron=std("iron","#2b2521",.4,.5),tube=std("lantern","#fff3df",.4,0,{emissive:"#ffe3b6",emissiveIntensity:1.5}),pale=std("pale","#7d7168",.8,0,{emissive:"#7a6c62",emissiveIntensity:.35}),crestStone=std("crest_stone","#857468",.85,0,{emissive:"#665b50",emissiveIntensity:.28}),soil=std("soil","#3a2f26",1),fin=std("fin","#6f5848",.7);
-    lights.push([glow,.5,1],[tube,1.5,2.6]);clad.metal(bronze,{sky:"#eedcb8",town:"#8a744f",panel:[3,3],matte:.3});
+    M.soffit=soffit;const glow=std("lit_room","#d9b98a",.6,0,{emissive:"#ffc98a",emissiveIntensity:.5}),bronze=std("bronze","#c8b594",.3,.8,{emissive:"#a09078",emissiveIntensity:.6}),plaque=std("crest_plate","#45474b",.45,.5,{emissive:"#2c3036",emissiveIntensity:.6}),iron=std("iron","#2b2521",.4,.5),tube=std("lantern","#fff3df",.4,0,{emissive:"#ffe3b6",emissiveIntensity:1.5}),pale=std("pale","#ffffff",.8),crestStone=std("crest_stone","#857468",.85,0,{emissive:"#665b50",emissiveIntensity:.28}),soil=std("soil","#3a2f26",1),fin=std("fin","#6f5848",.7);
+    // Clouded grey stone of the wall base, piers, door case and basin: slabs 0.95 m wide, a light edge on top (September 2019).
+    paint(pale,3.8,2.1,150,(c,w,h,r)=>{for(let i=0;i<4;i++){c.fillStyle=shade("#92827c",.96+r()*.08);c.fillRect(i*.95,0,.95,h);}
+      for(let i=0;i<2600;i++){const q=.01+r()*r()*.08;c.fillStyle=r()<.5?"#d8d0c812":"#2a252413";c.beginPath();c.ellipse(r()*w,r()*h,q,q*(.5+r()*.5),r()*3,0,7);c.fill();}
+      c.fillStyle="#3a3430";for(let i=0;i<4;i++)c.fillRect(i*.95,0,.007,h);c.fillRect(0,h-.007,w,.007);c.fillStyle="#aaa097";c.fillRect(0,0,w,.014);},[0,.5]);lit(pale,.24,.32);
+    lights.push([glow,.5,1],[tube,1.5,2.6]);clad.metal(bronze,{sky:"#ece0c8",town:"#85765c",panel:[3,3],matte:.3});
     const box=(m,x0,x1,y0,y1,z0,z1,not)=>S.box(m,x0,x1,y0,y1,z0,z1,not);
 
     // ---- forecourt. Along the north wall, from the photograph of 16 September 2019: door, plaque, water wall, lantern, way out.
@@ -94,7 +98,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
     for(const [a,b] of [[-10.3,-8.72],[-4.72,-3.1]]){for(const x of [a+.02,a+.3,b-.36,b-.08])box(iron,x,x+.06,.1,4.75,n+.1,n+.2,"nb");for(const y of [.12,.55,3.95,4.3])box(iron,a,b,y,y+.05,n+.1,n+.19,"n");}
     S.wall(iron,[-8.2,n+.1],[-5.35,n+.1],3.75,4.75);
     // The hall behind the door: marble floor, timber and a lit end wall, two metres deep only.
-    S.up(pale,-10.3,-3.1,.9,n,.125);S.down(cream,-10.3,-3.1,.9,n,4.75);S.wall(timber,[-10.3,.9],[-8.3,.9],.1,4.5);S.wall(cream,[-8.3,.9],[-5.3,.9],.1,4.5);S.wall(timber,[-5.3,.9],[-3.1,.9],.1,4.5);S.wall(glow,[-10.3,.9],[-3.1,.9],4.5,4.75);S.wall(timber,[-10.3,n],[-10.3,.9],.1,4.75);S.wall(timber,[-3.1,.9],[-3.1,n],.1,4.75);
+    S.up(pale,-10.3,-3.1,.9,n,.125);S.down(cream,-10.3,-3.1,.9,n,4.75);S.wall(timber,[-10.3,.9],[-9.6,.9],.1,4.5);S.wall(cream,[-9.6,.9],[-3.8,.9],.1,4.5);S.wall(timber,[-3.8,.9],[-3.1,.9],.1,4.5);S.wall(glow,[-10.3,.9],[-3.1,.9],4.5,4.75);S.wall(timber,[-10.3,n],[-10.3,.9],.1,4.75);S.wall(timber,[-3.1,.9],[-3.1,n],.1,4.75);
     for(const [a,b] of [[-8.72,-8.3],[-5.3,-4.72]])box(timber,a,b,.1,4.75,n-.5,n-.02,"s");
     for(const x of [-7.7,-6.3])box(timber,x,x+.4,.1,3.75,1,1.2,"nb");
     for(const [x,t] of [[-8.18,-1.2],[-5.38,1.2]]){const leaf=new T.Mesh(new T.BoxGeometry(1.35,3.6,.07),iron),pull=new T.Mesh(new T.BoxGeometry(.05,1.5,.14),bronze),g=new T.Group();leaf.position.set(x<-7?.68:-.68,1.9,0);pull.position.set(x<-7?1.2:-1.2,1.5,0);g.add(leaf,pull);g.position.set(x,0,n+.3);g.rotation.y=t;front.add(g);}
@@ -169,7 +173,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
       for(const l of letters)add(path(l,s,mono),metal_,.036*depth,.012*depth,depth===1?.0022:0);
       g.position.set(x,y,z);g.rotation.y=turn;front.add(g);};
     const sign=(x,z,y,turn,s)=>{const c=Math.cos(turn),word=(text,u,v,height,width,more)=>L({text,font:serif,at:[x+u*s*c,y+v*s,z],turn,height:height*s,width:width*s,...cut,...more});
-      word("S",-.75,0,.19,.195);word("T",-.506,.022,.138,.205);word("REGIS",.274,0,.181,1.176,{spacing:.08});word("HONG KONG",0,-.287,.1,.98,{font:sans,depth:.025,weight:600,spacing:.14});
+      word("S",-.75,0,.19,.195);word("T",-.506,.022,.138,.205);word("REGIS",.274,0,.181,1.176,{spacing:.08});word("HONG KONG",0,-.287,.1,.98,{font:sans,depth:.025,weight:400,spacing:.14});
       const dot=new T.Mesh(new T.BoxGeometry(.044*s,.044*s,.03),bronze),g=new T.Group();dot.rotation.z=Math.PI/4;dot.position.set(-.506*s,-.1*s,.05);g.add(dot);g.position.set(x,y,z);g.rotation.y=turn;front.add(g);crest(x,y+.55*s,z,turn,s);};
     mottle(crestStone,"#7d7268",3.6,4.8,3.6,4.8);
     // The slab behind them: one pale stone, its joints to the left and right of the crest.
@@ -178,7 +182,7 @@ window.stRegisClose=({T,hk,root,std,materials:M0})=>{
     L({text:"1 HARBOUR DRIVE",font:serif,at:[-10.5,1.9,30.4],height:.16,width:2.05,...cut,finish:"steel",colour:"#8f8a80",side:"#4a4641"});
     // The lit black plaque beside the door.
     box(iron,-1.72,-.98,1.62,2.24,n+.1,n+.15);S.wall(glow,[-1.8,n+.085],[-.9,n+.085],1.54,2.32);
-    const cut2=std("plaque_face","#fff3dc",.5,0,{emissive:"#fff0d0",emissiveIntensity:.9});crest(-1.35,2.04,n+.15,0,.42,cut2,.25);L({text:"ST REGIS",font:serif,at:[-1.35,1.825,n+.16],height:.07,width:.5,depth:0,colour:"#fff3dc",light:"face",weight:700});L({text:"HONG KONG",font:serif,at:[-1.35,1.725,n+.16],height:.036,width:.31,depth:0,colour:"#fff3dc",light:"face",weight:700});
+    const cut2=std("plaque_face","#fff3dc",.5,0,{emissive:"#fff0d0",emissiveIntensity:.9});crest(-1.35,2.04,n+.15,0,.42,cut2,.25);{const k=.31,o=new T.Mesh(new T.PlaneGeometry(.044*k,.044*k),cut2);for(const [text,u,v,height,width] of [["S",-.75,0,.19,.195],["T",-.506,.022,.138,.205],["REGIS",.274,0,.181,1.176]])L({text,font:serif,at:[-1.35+u*k,1.825+v*k,n+.16],height:height*k,width:width*k,depth:0,colour:"#fff3dc",light:"face",weight:700});o.rotation.z=Math.PI/4;o.position.set(-1.35-.506*k,1.825-.1*k,n+.161);front.add(o);}L({text:"HONG KONG",font:sans,at:[-1.35,1.725,n+.16],height:.036,width:.31,depth:0,colour:"#fff3dc",light:"face",weight:400});
     L.finish(front);
 
     // ---- garden on the podium: pergola, parasols, fire trough, wall with a planter ------------------

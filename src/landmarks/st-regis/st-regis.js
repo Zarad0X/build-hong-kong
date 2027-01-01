@@ -21,7 +21,7 @@ window.buildStRegis=detail=>{
   const ceiling=std("ceiling","#54514c",.8),beige=std("beige","#6f6454",.8),floor=std("floor","#5c5a57",.6),brass=std("brass","#8a6c45",.35,.7),yellow=std("units","#cdb878",.7),pool=std("pool","#1f7f7c",.12,.1);
   const room=std("room","#3f4b55",.2),hall=std("hall","#333c42",.2),foot=std("foot","#1e2725",.2),low=std("low","#3c4b4c",.2),link=std("link","#33474b",.2,0,{emissive:"#ffcf95",emissiveIntensity:0}),shade=std("blind","#66796f",.5),rail=std("rail","#1d2224",.15,.1);
   const lamp=std("lamp","#fff1d6",.5,0,{emissive:"#ffdfae",emissiveIntensity:.9});
-  clad.metal(shell,{sky:"#e0e0dc",town:"#8a8782",up:"#bfc1bf",panel:[9,9],matte:1,vary:0,tilt:.1,bow:.2});
+  clad.metal(shell,{sky:"#dde0e1",town:"#858686",up:"#bcc0c1",panel:[9,9],matte:1,vary:0,tilt:.1,bow:.2});
   const near=far?null:window.stRegisClose({T,hk,root,std,materials:{shell,stone,ashlar,slate,paving,deck,floor,lawn,render,pool,taupe,plain}});
   const rooms=near&&window.HK_PROPS.rooms({hk,seed:"st-regis"});
   if(rooms){

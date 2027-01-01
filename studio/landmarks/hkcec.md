@@ -27,7 +27,7 @@
 | 俯瞰 | [2016-08-21](https://commons.wikimedia.org/wiki/File:HKEC_HongKong_Aug2016.jpg) | 屋面分色、天窗 | 清楚 |
 | 夜景 | [2026](https://commons.wikimedia.org/wiki/File:Hong_Kong,_Part_1_-_HongKong8673.jpg) | 屋頂泛光 | 清楚 |
 | 夜景正面 | [2026](https://commons.wikimedia.org/wiki/File:Hong_Kong,_Part_12_-_HongKong8487.jpg) | 大廳和檐底的金光、哪些層亮燈 | 清楚；相機位置只是估算 |
-| 石牌 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_sign_evening_October_2020_SS2.jpg) | 中英文字、字體、位置 | 清楚，黃昏 |
+| 石牌 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) | 中英文字、字體、位置（與西面入口同一張） | 清楚，黃昏 |
 | 廳內近照 | [2022-06-23](https://commons.wikimedia.org/wiki/File:HKCEC_Wan_Chai_North_curtain_wall_view_Wan_Chai_June_2022_Px3_01.jpg)、[2022-06-23](https://commons.wikimedia.org/wiki/File:HKCEC_Wan_Chai_North_curtain_wall_view_Wan_Chai_Promenade_Waterfront_June_2022_Px3_01.jpg)、[2022-06-23](https://commons.wikimedia.org/wiki/File:HKCEC_Wan_Chai_North_escalators_June_2022_Px3.jpg) | 玻璃框、圓柱、扶手電梯 | 清楚 |
 
 還缺甚麼：2023 年之後的東面和底層通道；後面屋頂下與連接段交界的近照；大堂平面。

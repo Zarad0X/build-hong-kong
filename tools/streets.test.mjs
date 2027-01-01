@@ -9,7 +9,8 @@ import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
 import {allowed,beside,carrier,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts,sortOf} from "./blocks.mjs";
-import {clashes,loose} from "./walkways.mjs";
+import {clashes,loose,stranded,tarmac} from "./walkways.mjs";
+import {badEnds,faces,walkEnds} from "./walk-ends.mjs";
 import {landmarkViews} from "./street.mjs";
 
 const read=async name=>{const ctx=vm.createContext({});ctx.window=ctx;vm.runInContext(await readFile(path.join(source,name),"utf8"),ctx);return ctx;};
@@ -108,6 +109,19 @@ test("the ordinary buildings and street trees of each surface build, and leave t
   }
 });
 
+test("a footway leads on over its whole width and has room over its deck",async()=>{
+  // A deck 4 m wide from x 0 to x 20 at 6 m, and what it meets.
+  const ask=(things,spec={})=>{const walks=faces(),solids=faces(),sheet=(to,a,b,c,d)=>{to.add(a,b,c,"thing");to.add(a,c,d,"thing");},floor=(x0,x1,z0,z1,y=6)=>sheet(solids,[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]),wall=x=>sheet(solids,[x,0,-5],[x,12,-5],[x,12,5],[x,0,5]);
+    floor(-9,0,-2,2);things({floor,wall});return badEnds({bridges:[{name:"a",half:2,line:[[0,6,0],[20,6,0]],...spec.b}],stairs:[],landings:[],lifts:[]},{bridges:[spec]},{walks,solids,known:new Set(["here"])}).length;};
+  assert.equal(ask(({floor})=>floor(20,25,-2,2)),0);assert.equal(ask(()=>{}),1,"into the air");assert.equal(ask(({floor})=>floor(20,25,0,2)),1,"half of it joined");
+  assert.equal(ask(({floor})=>floor(20,25,-2,2,7)),1,"a step of a metre");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(20.5);}),1,"a closed wall");
+  assert.equal(ask(({wall})=>wall(20.5),{b:{doors:[[1,1.7]]}}),0);assert.equal(ask(()=>{},{b:{doors:[[1,1.7]]}}),1,"a door with no house");
+  assert.equal(ask(({floor})=>{floor(20,25,-2,2);floor(8,12,-2,2,8);}),1,"2 m of headroom");assert.equal(ask(({floor,wall})=>{floor(20,25,-2,2);wall(10.2);}),1,"a wall across it");
+  assert.equal(ask(()=>{},{awaits:{1:"not-yet"}}),0);assert.equal(ask(()=>{},{awaits:{1:"here"}}),1);
+  const {HK_STREETS}=await read("districts/streets.js");
+  for(const {id} of HK_STREETS.filter(s=>s.scripts.some(n=>n.endsWith("-walkways.js"))))if(JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).ends!=="unchecked")assert.deepEqual(await walkEnds(id),[]);
+});
+
 test("raised footways build, keep clear of roads and buildings, and say what each design rests on",async()=>{
   const {HK_STREETS}=await read("districts/streets.js");
   for(const {id,box,scripts,planting} of HK_STREETS.filter(street=>street.scripts.some(name=>name.endsWith("-walkways.js")))){
@@ -120,7 +134,8 @@ test("raised footways build, keep clear of roads and buildings, and say what eac
     for(const b of walks.userData.bridges)for(const [x,z] of b.columns){const at=offRoad([x,z],streets);assert(at&&Math.hypot(at[0]-x,at[1]-z)<.3,`${b.name}: column on a road at ${x.toFixed(1)}, ${z.toFixed(1)}`);}
     assert.deepEqual(loose({bridges,stairs,lifts,landings},decks,columns,ctx.HK_BLOCK_DATA[id]),[]);
     for(const [x,z] of ctx.HK_STREET_TREES[id])assert(bridges.every(b=>beside(b,x/10,z/10)>=b.half),`tree under a bridge at ${x/10}, ${z/10}`);
-    const spec=JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")).bridges;
+    const table=JSON.parse(await readFile(path.join(root,`studio/districts/${id}-walkways.json`),"utf8")),spec=table.bridges;
+    assert.deepEqual(stranded(stairs,streets,table.ends==="unchecked"?[]:tarmac(ctx.HK_GROUND_DATA[id])),[]);
     assert.equal(spec.map(b=>b.name).join(),bridges.map(b=>b.name).join(),"run npm run walkways again");
     for(const kind of new Set(spec.map(b=>b.kind)))if(kind!=="plain")assert(spec.some(b=>b.kind===kind&&b.photos?.length),`${kind} has no photograph`);
   }
@@ -130,6 +145,8 @@ test("raised footways build, keep clear of roads and buildings, and say what eac
   assert.equal(clashes(flat(6),[{half:4,trace:[[30,12,-10],[30,12,0],[30,12,10]]}]).length,0,"under a road deck");
   const stair=(top,foot)=>({name:"s",half:1,style:"plain",top,foot}),alone=(s,{lifts=[],columns=[],bridges=flat(6),landings=[]}={})=>loose({bridges,stairs:s?[s]:[],lifts,landings},[],columns).length;
   assert.equal(alone(stair([20,6,3],[20,0,14])),0);
+  const foot=(x,z,tar)=>stranded([stair([20,6,z-11],[x,0,z])],[{half:4,trace:[[0,0,30],[60,0,30]]}],tar).length,bay=[[[10,14],[30,14],[30,26],[10,26]]];
+  assert.equal(foot(20,14),0);assert.equal(foot(20,28),1,"on a carriageway");assert.equal(foot(20,20,bay),1,"in a bus bay");assert.equal(foot(20,14.4,bay),0,"at its kerb");
   assert(alone(stair([20,6,20],[20,0,9])),"upside down, its top in the air");
   assert(alone(stair([20,6,3],[20,0,6])),"too steep");
   assert(alone(stair([20,6,3],[20,0,14]),{columns:[[20,9,.8]]}),"a road column in the stair");

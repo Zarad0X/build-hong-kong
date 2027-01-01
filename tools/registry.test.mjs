@@ -7,7 +7,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import test from "node:test";
 import {shardOf, shards} from "./landmark-checks.mjs";
-import {lintRegistry, loadRegistry, propProblems, source, streetProblems, viewerLightProblems} from "./registry.mjs";
+import {besideProblems, lintRegistry, loadRegistry, propProblems, source, streetProblems, viewerLightProblems} from "./registry.mjs";
 import {atlasContext} from "./sandbox.mjs";
 
 test("every landmark folder is a complete, valid register entry",async()=>{
@@ -20,6 +20,12 @@ test("the street area a landmark names exists and reaches all round it",()=>{
   const areas=[{id:"quay",coordinates:[114.17,22.28],box:[-200,-200,200,200]}],at=(x,streets="quay")=>streetProblems({streets,breadth:60,coordinates:[114.17+x/(111195*Math.cos(22.28*Math.PI/180)),22.28]},areas);
   assert.deepEqual(at(0),[]);assert.deepEqual(at(169),[]);
   assert.match(at(184.5)[0],/15 m past the edge/);assert.match(at(0,"pier")[0],/must name a street area .*quay/);
+});
+
+test("the landmarks beside one exist, are others, and can touch it",()=>{
+  const list=[["hall",0],["wing",80],["pier",400]].map(([id,x])=>({id,breadth:60,coordinates:[114.17+x/(111195*Math.cos(22.28*Math.PI/180)),22.28]})),say=beside=>besideProblems({...list[0],beside},list);
+  assert.deepEqual(say(["wing"]),[]);
+  for(const [beside,words] of [["wing",/must be a list/],[[],/must be a list/],[["wing","wing"],/each once/],[["hall"],/not another/],[["tower"],/not another/],[["pier"],/316 m away/]])assert.match(say(beside)[0],words);
 });
 
 test("index.html loads only shared scripts; landmarks come from their folders",async()=>{

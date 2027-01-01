@@ -1,13 +1,14 @@
 // A piece of a street area's ground round one landmark, for the viewer that shows it alone. A landmark inside an area
 // lays no ground of its own, because on the map the area does; "streets" in landmark.json names that area, and the
 // loader calls this for the viewer only. Ground alone: bridges, podiums, blocks, trees and sunken ramps have other scripts.
-window.layStreetPiece=function(place,model){
+// It reaches round the `others` as well, the landmarks set beside this one (below).
+window.layStreetPiece=function(place,model,others=[]){
   const T=window.THREE,area=window.HK_STREETS.find(s=>s.id===place.streets),[lng,lat]=area.coordinates,aside="studio_only_road_extension";
   // The landmark where it stands in the area, as on the map.
   const stand=new T.Group(),box=new T.Box3(),size=new T.Vector3(),away=model.parent;
   stand.position.set((place.coordinates[0]-lng)*111195*Math.cos(lat*Math.PI/180),0,(lat-place.coordinates[1])*111195);stand.rotation.y=-T.MathUtils.degToRad(place.heading);
   stand.add(model);stand.updateMatrixWorld(true);
-  model.traverseVisible(o=>{if(o.isMesh&&o.name!==aside)box.expandByObject(o);});
+  model.traverseVisible(o=>{if(o.isMesh&&o.name!==aside)box.expandByObject(o);});for(const other of others)other.traverseVisible(o=>{if(o.isMesh)box.expandByObject(o);});
   stand.remove(model);away?.add(model);model.updateMatrixWorld(true);
   // Solid for ten metres or more past the walls, then out of sight; never past the edge of what the area knows.
   box.getSize(size);const margin=T.MathUtils.clamp(.2*Math.max(size.x,size.z),25,40),fade=margin*.6,[x0,z0,x1,z1]=area.box;
@@ -24,14 +25,35 @@ window.layStreetPiece=function(place,model){
   floor.geometry.setIndex(kept);
   // As on the map it is drawn before all else and leaves no depth, so whatever the landmark has at y 0, or a road of its own
   // a kerb lower, lies over it without flicker. The canvas is clear here: the edge is blended into it, without the grain that
-  // helps the few steps the map fades in. Not quite opaque, in name only: then occlusion.js does not weigh it with the walls.
+  // helps the few steps the map fades in.
   const paint=floor.material,lay=paint.onBeforeCompile;
-  paint.onBeforeCompile=s=>{lay(s);s.fragmentShader=s.fragmentShader.replace("-.5)*.24","-.5)*.008");};paint.customProgramCacheKey=()=>"hk-ground-piece";
-  Object.assign(paint,{opacity:.99,alphaToCoverage:false,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor});
+  // In the shadow of the viewer's sun only its blue lamps are left, and a wide shadow on a grey street looked like a sheet of blue
+  // glass. There the ground keeps how bright it is, less a little, and most of its own colour.
+  paint.onBeforeCompile=s=>{lay(s);s.fragmentShader=s.fragmentShader.replace("-.5)*.24","-.5)*.008").replace("#include <shadowmap_pars_fragment>","#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>")
+    .replace("#include <opaque_fragment>",`if(vKind.x>.5){vec3 own=max(diffuseColor.rgb,vec3(.001)),lit=outgoingLight/own;
+      outgoingLight=mix(own*dot(lit,vec3(.2126,.7152,.0722))*vec3(.69,.77,.84),outgoingLight,getShadowMask());}
+      #include <opaque_fragment>`);};
+  paint.customProgramCacheKey=()=>"hk-ground-piece";
+  Object.assign(paint,{alphaToCoverage:false,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor});
   floor.renderOrder=-100;floor.onBeforeRender=(renderer,scene,camera)=>ground.userData.eye.setFromMatrixPosition(camera.matrixWorld);
   // Not part of the model: no bounds, nothing to click. `solid` is where it has not begun to fade (west, north, east, south), for tools/site.mjs.
-  floor.name=aside;floor.raycast=()=>{};floor.userData.solid=[clip[0]+fade,clip[1]+fade,clip[2]-fade,clip[3]-fade];
+  floor.name=aside;floor.raycast=()=>{};floor.userData.aside=true;floor.userData.solid=[clip[0]+fade,clip[1]+fade,clip[2]-fade,clip[3]-fade];
   const piece=new T.Group();piece.name=aside;piece.add(floor);
   stand.position.y=(model.userData.mapDatum??place.mapDatum??0)+.05;stand.updateMatrix();piece.applyMatrix4(stand.matrix.invert());
   return piece;
+};
+
+// A landmark this one is joined to ("beside" in landmark.json), as the map has it from afar, set where it stands: without it
+// the viewer shows a wall that nobody can see in the street. Like the ground it is no part of the model: no bounds, nothing
+// to click, nothing to count, and no ground to stand on for tools/site.mjs.
+window.setBeside=function(place,model,near,other){
+  const T=window.THREE,turn=a=>-T.MathUtils.degToRad(a),datum=(p,m)=>m.userData.mapDatum??p.mapDatum??0;
+  const at=new T.Vector3((near.coordinates[0]-place.coordinates[0])*111195*Math.cos(place.coordinates[1]*Math.PI/180),datum(near,other)-datum(place,model),(place.coordinates[1]-near.coordinates[1])*111195);
+  const holder=new T.Group();holder.name="studio_only_road_extension";holder.userData.beside=near.id;holder.add(other);
+  holder.position.copy(at.applyAxisAngle(new T.Vector3(0,1,0),-turn(place.heading)));holder.rotation.y=turn(near.heading)-turn(place.heading);
+  other.traverse(o=>{if(o.geometry){o.name=holder.name;o.raycast=()=>{};Object.assign(o.userData,{aside:true,solid:false});}});
+  // Its glass has the sky painted on and would stay in daylight in the night views.
+  const sky=other.userData.facade?.view?.strength,day=sky?.value,own=model.userData.setPreviewView;
+  if(sky)model.userData.setPreviewView=view=>{own?.(view);sky.value=day*(["media","night","show"].includes(view)?.14:1);};
+  return holder;
 };

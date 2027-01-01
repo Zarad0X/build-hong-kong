@@ -17,6 +17,7 @@
 import {access, readFile, readdir} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
+import vm from "node:vm";
 
 export const root=fileURLToPath(new URL("../",import.meta.url));
 export const source=path.join(root,"src");
@@ -119,6 +120,19 @@ export function viewerLightProblems(light){
   return problems;
 }
 
+// The street areas of src/districts/streets.js.
+export async function streetAreas(){const c=vm.createContext({});c.window=c;vm.runInContext(await readFile(path.join(source,"districts","streets.js"),"utf8"),c);return c.HK_STREETS;}
+
+// Problems with "streets", the area whose ground the viewer lays round a landmark (src/districts/ground/piece.js).
+export function streetProblems(place,areas){
+  const area=areas.find(one=>one.id===place.streets);
+  if(!area) return [`"streets" must name a street area of src/districts/streets.js (${areas.map(one=>one.id).join(", ")}).`];
+  const [lng,lat]=area.coordinates,[x0,z0,x1,z1]=area.box,x=(place.coordinates?.[0]-lng)*111195*Math.cos(lat*Math.PI/180),z=(lat-place.coordinates?.[1])*111195;
+  // Turned any way, it reaches half its breadth from its middle.
+  const room=Math.min(x-x0,z-z0,x1-x,z1-z)-place.breadth/2;
+  return room>=0?[]:[`"streets": it reaches ${Number.isFinite(room)?Math.ceil(-room)+" m ":""}past the edge of "${area.id}", where that area has no ground. Name an area whose box holds all of it, or lay its own ground.`];
+}
+
 // Problems with a landmark's "props" list, given the text of its scripts and the known kinds. A kind
 // the scripts call but the list leaves out would never be fetched, and fail only on the page.
 export function propProblems(props,code,kinds){
@@ -134,7 +148,7 @@ export function propProblems(props,code,kinds){
 // Returns {errors, warnings} as lists of sentences. `only` limits the per-landmark checks to one id.
 export async function lintRegistry(only){
   const errors=[],warnings=[];
-  const places=await loadRegistry();
+  const places=await loadRegistry(),areas=await streetAreas();
   const ids=new Set(places.map(place=>place.id));
   for(const folder of places.incomplete) errors.push(`src/landmarks/${folder}/ has no landmark.json. Run npm run new, or delete the folder.`);
   const seen=new Set();
@@ -188,6 +202,7 @@ export async function lintRegistry(only){
           if(!known.includes(key)||(key==="target"?!triple(value):!number(value))) fail(`"viewAngles.${view}.${key}" is not a known setting (${known.join(", ")}; target is three numbers).`);
       }
     }
+    if(place.streets!==undefined) for(const problem of streetProblems(place,areas)) fail(problem);
     if(place.mapDatum!==undefined&&!number(place.mapDatum)) fail(`"mapDatum" must be a number of metres.`);
     if(place.viewerNote!==undefined&&!text(place.viewerNote)) fail(`"viewerNote" must be text.`);
     if(place.separationControl!==undefined&&typeof place.separationControl!=="boolean") fail(`"separationControl" must be true or false.`);

@@ -3,6 +3,8 @@
 // registry.js lists every landmark with two groups of scripts (see tools/registry.mjs):
 //   map    what the distant map model needs; fetched when the landmark is about to be built
 //   close  what only the close exterior and the viewer need; fetched on the first approach
+//   viewer  the close scripts and, for a landmark with "streets" in landmark.json, the ground of that street area,
+//          which only the viewer lays round it: on the map the area is there itself
 //   props  shared street props a landmark lists in landmark.json ("props": ["tree"]): each kind's
 //          map scripts come with the landmark's map tier, its close scripts with the close tier
 // The page starts with the shared code only, so the first view does not wait for
@@ -51,6 +53,19 @@
     });
   }
   const tierFor=detail=>detail==="map"?"map":"close";
+  // The ground of a street area for one landmark: the scripts that lay it and, of the area's own, the one named after it.
+  function groundUrls(id){
+    const {streets}=places.get(id)??{};
+    if(!streets) return [];
+    return [...window.HK_STREET_PIECE,...window.HK_STREETS.find(area=>area.id===streets).scripts.filter(url=>url.split("/").pop().split(".")[0]===streets)];
+  }
+  // What came of it, by landmark. Asked for by the viewer only, so a tool on the map page does not get the ground by chance.
+  const grounds=new Map();
+  function layGround(id){
+    const list=groundUrls(id);
+    // The building is shown all the same when its street cannot be fetched.
+    return list.length?Promise.all(list.map(script)).then(()=>{grounds.set(id,true);},error=>{grounds.set(id,false);console.warn("街面未能載入",error);}):undefined;
+  }
 
   // Temple boards and shop signs are written with a Kai typeface that many computers and phones do
   // not have. When this one has none, a small font with the characters in use (tools/fonts.mjs)
@@ -74,9 +89,12 @@
   const members=id=>districts.get(id)?.site?.members??[id,...(places.get(id)?.uses??[])];
 
   const loader={
-    // Resolves once the scripts for `tier` ("map" or "close") have run.
-    load(id,tier="close"){return Promise.all([...urls(id,tier).map(script),tier==="close"?kaiReady(members(id)):undefined]).then(()=>undefined);},
-    ready(id,tier="close"){return urls(id,tier).every(url=>done.has(url));},
+    // Resolves once the scripts for `tier` ("map", "close" or "viewer") have run.
+    load(id,tier="viewer"){
+      const own=tier==="map"?"map":"close";
+      return Promise.all([...urls(id,own).map(script),own==="close"?kaiReady(members(id)):undefined,tier==="viewer"?layGround(id):undefined]).then(()=>undefined);
+    },
+    ready(id,tier="close"){return urls(id,tier==="map"?"map":"close").every(url=>done.has(url))&&(tier!=="viewer"||!groundUrls(id).length||grounds.has(id));},
     // Shared props without a landmark, for tools such as npm run props: loadProps(["tree"],"close").
     loadProps(kinds,tier="close"){return Promise.all(propUrls(kinds,tier).map(script)).then(()=>undefined);},
     // Files of the page itself that are only wanted on approach, such as a street surface.
@@ -96,6 +114,7 @@
     const result=build(detail);
     result.name=id;
     if(place.occlusion&&tier!=="map")window.HK_OCCLUSION.apply(result,{street:detail==="mapExterior"});
+    if(detail===undefined&&grounds.get(id)) result.add(window.layStreetPiece(place,result));
     return result;
   };
 })();

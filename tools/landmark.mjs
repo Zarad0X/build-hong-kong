@@ -192,10 +192,10 @@ async function withAtlas(work){
 }
 // The shared scripts are ready once loader.js has run. A landmark's own scripts are fetched on
 // demand (src/landmarks/<id>/), so each one a tool builds is loaded in full first.
-async function openAtlas(page,url,ids=[]){
+async function openAtlas(page,url,ids=[],tier="close"){
   await page.goto(url);
   assert(await page.waitFor("window.HK_LOADER&&window.THREE",20000),"The atlas page did not load its scripts.");
-  if(ids.length) await page.evaluate(`Promise.all(${JSON.stringify(ids)}.map(id=>window.HK_LOADER.load(id,"close")))`);
+  if(ids.length) await page.evaluate(`Promise.all(${JSON.stringify(ids)}.map(id=>window.HK_LOADER.load(id,${JSON.stringify(tier)})))`);
 }
 async function placeFor(id){
   assert(id&&slug.test(id),"Give a landmark id, for example: npm run inspect -- boc");
@@ -249,6 +249,8 @@ async function inspect(id,quick=false){
     try{stats=await page.evaluate(measure(id));}
     catch(error){errors.push(`${id}: the generator threw. ${error.message.split("\n")[0]}`);return;}
     measured();
+    // Measured without the street of its area; looked at with it, as in the viewer.
+    await page.evaluate(`window.HK_LOADER.load(${JSON.stringify(id)},"viewer")`);
     const edge=await page.evaluate(groundEdge(id));
     notes.push(`edge    ${Math.round(edge.share*100)}% of the ground's outer edge (${Math.round(edge.metres)} m) is cut off rather than faded (−Z ${edge.sides.north} m, +X ${edge.sides.east} m, +Z ${edge.sides.south} m, −X ${edge.sides.west} m)`);
     if(edge.share>.5&&edge.metres>40) warnings.push(`${id}: ${Math.round(edge.share*100)}% of the site ends in a hard edge. Past the far pavement let the ground fade out (PLAYBOOK「地盤邊緣」), or end it at a real edge such as a quay or a wall and say so in the note.`);
@@ -639,7 +641,7 @@ Adjust the numbers and run again until the outline of the model sits on the outl
   await mkdir(path.join(root,folder),{recursive:true});
   const file=path.join(folder,`compare-${(opts.name??`${Math.round(Math.hypot(east,south))}m-${Math.round((Math.atan2(east,-south)*180/Math.PI+360)%360)}deg`).replace(/[^a-z0-9-]+/gi,"-")}.jpg`);
   await withAtlas(async(page,url)=>{
-    await openAtlas(page,url+"?map=overview",[id]);
+    await openAtlas(page,url+"?map=overview",[id],"viewer");
     await writeFile(path.join(root,file),png(await page.evaluate(sideBySide(id,`data:${type};base64,${bytes.toString("base64")}`,shot))));
   });
   // Keep only camera settings and a model version beside the local comparison.

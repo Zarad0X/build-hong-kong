@@ -15,7 +15,8 @@
 //
 // The viewer model is put on a grid of `cell` metres (coarser for very large sites), so gaps smaller
 // than a cell are not seen. Water and road that only the viewer shows (a water group switched on by
-// its views, an opaque studio_only_road_extension) count as ground, but not as part of the site. Landmarks older than this check may keep what they have in the baseline,
+// its views, an opaque studio_only_road_extension, a street area's ground laid round it as far as it has not begun to
+// fade) count as ground, but not as part of the site. Landmarks older than this check may keep what they have in the baseline,
 // and may not get worse.
 import {spawn} from "node:child_process";
 import {readFile,writeFile} from "node:fs/promises";
@@ -31,8 +32,9 @@ const leafy=m=>m.alphaTest>0||/leaf|leaves|foliage|葉/i.test(m.name??"");
 
 // Surfaces only the viewer shows: the atlas has its own water and roads there.
 const extension=o=>{for(let p=o;p;p=p.parent)if(p.name==="studio_only_road_extension")return true;return false;};
-// One that fades out may be nearly invisible where it lies, so it is no proof of ground. Water is drawn by a shader.
-const solid=o=>[].concat(o.material).every(m=>m&&(!m.transparent||m.isShaderMaterial));
+// One that fades out may be nearly invisible where it lies, so it is no proof of ground, unless it says within which box of
+// its own metres it is whole (districts/ground/piece.js). Water is drawn by a shader.
+const solid=o=>Boolean(o.userData.solid)||[].concat(o.material).every(m=>m&&(!m.transparent||m.isShaderMaterial));
 const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
 const watery=o=>{for(let p=o;p;p=p.parent)if(/(^|[_-])(water|sea|harbour)($|[_-])/i.test(p.name))return true;return false;};
 
@@ -101,8 +103,9 @@ export function siteReport(ctx,model){
   // From straight above: which columns hold anything, and how high it stands.
   const top=new Int32Array(layer).fill(-1),foot=new Int32Array(layer).fill(-1);
   for(let y=0;y<ny;y++)for(let a=0;a<layer;a++)if(grid[y*layer+a]){top[a]=y;if(foot[a]<0)foot[a]=y;}
-  const covered=new Uint8Array(layer);
+  const covered=new Uint8Array(layer),whole=new T.Matrix4();
   for(const o of backdrop){
+    const within=o.userData.solid,e=within&&whole.copy(o.matrixWorld).invert().elements;
     const p=o.geometry.attributes.position,index=o.geometry.index,at=n=>index?index.getX(n):n,count=index?index.count:p.count,q=[];
     for(let t=0;t+2<count;t+=3){
       for(let n=0;n<3;n++){v.fromBufferAttribute(p,at(t+n)).applyMatrix4(o.matrixWorld);q[n*2]=(v.x-x0)/c-.5;q[n*2+1]=(v.z-z0)/c-.5;}
@@ -111,7 +114,9 @@ export function siteReport(ctx,model){
       const i0=Math.max(0,Math.ceil(Math.min(ax,bx,dx))),i1=Math.min(nx-1,Math.floor(Math.max(ax,bx,dx))),k0=Math.max(0,Math.ceil(Math.min(az,bz,dz))),k1=Math.min(nz-1,Math.floor(Math.max(az,bz,dz)));
       for(let k=k0;k<=k1;k++)for(let i=i0;i<=i1;i++){
         const s=((bx-ax)*(k-az)-(bz-az)*(i-ax))/turned,u=((dx-bx)*(k-bz)-(dz-bz)*(i-bx))/turned;
-        if(s>=-1e-6&&u>=-1e-6&&1-s-u>=-1e-6)covered[k*nx+i]=1;
+        if(s<-1e-6||u<-1e-6||1-s-u<-1e-6)continue;
+        if(within){const x=x0+(i+.5)*c,z=z0+(k+.5)*c,a=e[0]*x+e[8]*z+e[12],b=e[2]*x+e[10]*z+e[14];if(a<within[0]||b<within[1]||a>within[2]||b>within[3])continue;}
+        covered[k*nx+i]=1;
       }
     }
   }
@@ -273,7 +278,7 @@ async function main(){
   const places=(await loadRegistry()).filter(p=>!ids.length||ids.includes(p.id)),baseline=await readSiteBaseline(),next={};
   if(!places.length)throw new Error("No such landmark.");
   for(const place of places){
-    const ctx=await atlasContext();await ctx.HK_LOADER.load(place.id,"close");
+    const ctx=await atlasContext();await ctx.HK_LOADER.load(place.id,"viewer");
     const report=siteReport(ctx,ctx.buildHongKongLandmark(place.id)),problems=siteProblems(place.id,report,record?{}:baseline),s=summary(report);
     if(problems.length)next[place.id]=s;
     console.log(`${place.id.padEnd(22)} holes ${String(s.holes).padStart(3)}  floating ${String(s.floating).padStart(3)}  slits ${String(report.slits.length).padStart(2)}  no floor ${String(report.floorless.length).padStart(2)}  bare foot ${String(Math.round(s.barefoot*100)).padStart(3)}%${problems.length?record?"  recorded":"  FAIL":""}`);

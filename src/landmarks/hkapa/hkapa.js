@@ -27,11 +27,11 @@ window.buildHkapa=detail=>{
     atrium:mat("#26364a",.16,.15),      // dark blue glass over the atrium
     curtain:mat("#86a79c",.2,.1),       // green-tinted glass of the amphitheatre (official model)
     frame:mat("#8f8f8a",.6,.05),
-    louvre:mat("#57564f",.7,.1),black:mat("#2b2b2c",.6,0),mull:mat("#3b424d",.55,0),bars:mat("#22252b",.6,0),tan:mat("#a1957c",.95,0),terrace:mat("#63605c",.95,0),panel:mat("#b8ae9f",.8,0),seam:mat("#8d8274",.8,0),dark:mat("#2c2b29",.95,0),grid:mat("#aaa79f",.85,0),
+    louvre:mat("#57564f",.7,.1),black:mat("#2b2b2c",.6,0),mull:mat("#3b424d",.55,0),bars:mat("#22252b",.6,0),tan:mat("#a1957c",.95,0),terrace:mat("#5a5b5d",.95,0),panel:mat("#b8ae9f",.8,0),seam:mat("#8d8274",.8,0),dark:mat("#2c2b29",.95,0),grid:mat("#aaa79f",.85,0),
     sky:mat("#26364a",.16,.15),         // the glazed part of the amphitheatre roof
     space:mat("#3d5365",.6,.1),slats:mat("#6b4840",.8,0,{emissive:"#5d3f36",emissiveIntensity:.32}),band:mat("#d2d0c8",.6,.05),
     sheet:mat("#b6ab97",.7,.1),strip:mat("#cbbfa8",.7,.1),pale:mat("#aeb8b8",.9,0),dull:mat("#625d52",.95,0),grey:mat("#8f8d86",.9,0),
-    plant:mat("#a3a29b",.8,.1),pave:mat("#77746e",.95,0),step:mat("#cbc4b2",.9,0),slate:mat("#5a5855",.9,0),lattice:mat("#d5c4ae",.6,0),soil:mat("#48463a",1,0),posters:["#7d2b3e","#8a5232","#1d205c"].map(c=>mat(c,.8,0)),stripe:mat("#7f7b72",.9,0)
+    plant:mat("#a3a29b",.8,.1),pave:mat("#77746e",.95,0),step:mat("#cbc4b2",.9,0),slate:mat("#5a5855",.9,0),lattice:mat("#d5c4ae",.6,0),soil:mat("#48463a",1,0),posters:["#5b2230","#25275a"].map(c=>mat(c,.8,0)),stripe:mat("#7f7b72",.9,0)
   };
   const L=S.levels,U=S.uprights,skin=S.skin;
   skin(hk,m.concrete,"tile",{levels:L.old,at:U.old});skin(hk,m.plain,"tile",{run:[1,1]});skin(hk,m.under,"tile");skin(hk,m.fresh,"tile",{levels:[],at:U.old});skin(hk,m.annex,"render",{levels:L.annex,at:U.annex,joint:.018,gap:"#67675f"});

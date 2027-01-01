@@ -7,8 +7,8 @@
     // Name board on the end wall, 3.6 × 1.2 m, its right edge 1 m from the corner (2022-11, worked out from the lens and the joints).
     // The stone plaque below carries names of persons: its lines are shallow strokes that spell nothing.
     const z=-58.675,X=s=>39.35+s,q=(s0,s1,y0,y1,d)=>quad(a,m.board,[X(s1),y0,z-d],[X(s0),y0,z-d],[X(s0),y1,z-d],[X(s1),y1,z-d]);
-    bar(a,m.boardEdge,[X(1.02),2.72,z-.08],[X(4.64),2.72,z-.08],.16,.1);bar(a,m.boardEdge,[X(1.02),3.3,z-.035],[X(4.64),3.3,z-.035],.07,1.18);q(1.02,4.64,2.77,3.89,.105);
-    for(const s of[2.106,3.546])K.beam(a,m.boardEdge,[X(s),2.78,z-.106],[X(s),3.88,z-.106],.008,.004);
+    bar(a,m.boardEdge,[X(1.02),2.72,z-.08],[X(4.64),2.72,z-.08],.16,.1);bar(a,m.boardEdge,[X(1.02),3.3,z-.035],[X(4.64),3.3,z-.035],.07,1.18);
+    K.picture(a,m.brushed,[X(4.64),z],[X(1.02),z],2.77,3.89,.112);
     bar(a,m.grey,[X(2.18),1.42,z-.02],[X(3.48),1.42,z-.02],.04,.64);K.picture(a,m.plaque,[X(3.48),z],[X(2.18),z],1.1,1.74,.045);
     S.mark(K,a,{a:[X(4.64),z],b:[X(1.02),z],top:3.89,unit:.002,off:.12,ink:m.ink,brown:m.emblem,colour:"#86594f"});
     // Two lagged pipes round the south-east corner: along the south face, round it, down and in under the floor. Bright sheet with a ring at every joint.
@@ -40,6 +40,10 @@
     K.block(a,m.cheek,[[23.9,-56.9],[28.1,-57.1],[28.1,-56],[23.9,-55.8]],0,.95,{deck:.82,roof:m.soil,rim:.14});K.grow.shrubs([[24.4,.82,-56.3],[27.7,.82,-56.5]],{height:.75,width:.9,kind:"purple",seed:41});
     {const p=[24.35,-55.55],q=[23.5,-53.72];for(const[x,z_]of[p,q])K.beam(a,m.frame,[x,0,z_],[x,2.32,z_],.07);for(const y of[.98,2.32])bar(a,m.frame,[p[0],y,p[1]],[q[0],y,q[1]],.06,.06);const e=[[p[0],1,p[1]],[q[0],1,q[1]],[q[0],2.3,q[1]],[p[0],2.3,p[1]]];quad(a,m.signboard,...e);quad(a,m.signboard,...[...e].reverse());
       S.mark(K,a,{a:q,b:p,top:2.27,unit:.0011,off:.015,deep:.006,ink:m.ink,brown:m.ink,colour:"#22262e"});}
+    // East side: the set-back vehicle doorway round its corner and the door by the stair (official model alone).
+    {const t=K.G.theatre,two=(k,...p)=>{quad(t,k,...p);quad(t,k,...[...p].reverse());},P=[[89.1,17.7],[86.6,17.7],[86.6,13.75],[90.75,13.75]];for(let i=1;i<4;i++)two(m.shade,[P[i-1][0],.05,P[i-1][1]],[P[i][0],.05,P[i][1]],[P[i][0],2.5,P[i][1]],[P[i-1][0],2.5,P[i-1][1]]);two(m.shade,...[[89.1,17.7],[86.6,17.7],[86.6,13.75],[90.75,13.75]].map(p=>[p[0],2.5,p[1]]));K.put(t,m.shade,[89.1,2.5,15.5],[89.1,2.5,17.7],[90.75,2.5,13.75]);K.put(t,m.shade,[89.1,2.5,15.5],[90.75,2.5,13.75],[89.1,2.5,17.7]);
+      K.sheet(t,m.pave,[[89.1,17.7],[86.6,17.7],[86.6,13.75],[90.75,13.75],[89.1,15.5]],.06);const f=on([86.6,17.5],[86.6,14]);E(m.steel,f,.3,3.2,.05,2.3,.05);for(let y=.2;y<2.3;y+=.14)bar(t,m.grp,f(.3,y,.07),f(3.2,y,.07),.03,.03);for(const u of[.3,3.2])K.beam(t,m.frame,f(u,.05,.06),f(u,2.35,.06),.09,.1);K.tube(t,m.lamp,88,2.47,15.7,.12,.05,.12,12);
+      K.nook(t,on([92.5,-11.4],[92.5,-27.9]),.95,3.25,.05,2.45,.9,{side:m.shade,leaf:m.brown});}
     // Roofs: low rail of planting along the east block, tanks and cooling units behind the screens (from the official model's roof; kinds inferred).
     K.grow.shrubs([[96.1,43.9,-39.9],[82.3,43.9,-53.7]],{height:.42,width:.5,kind:"green",seed:8});
     // Cooling plant: one bank of 28 fans in two rows north of the lift tower, its pipes and a row of small tanks; low upstands on the top roof.

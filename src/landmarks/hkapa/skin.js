@@ -24,7 +24,7 @@
         // "worn": low walls, where it is open nearly everywhere and every third tile has a black chip at its foot (great stairs, 2022-11).
         float worn=hkMade.w,lost=smoothstep(.48-.34*worn,.8-.1*worn,hkSoft(vec2(u*.9,y*.45))*.6+hkSoft(vec2(u*5.,y*1.6)+9.)*.4),w=.0035+.001*worn*lost,j=max(hkRule(f.x-.0225-.0225*sign(f.x-.0225),w,pu),.8*hkRule(f.y-.12-.12*sign(f.y-.12),w,py));
         tone*=1.+near*.11*(hkNoise(vec2(c,floor(v)))-.5)-j*(.16+(.5-.14*worn)*lost);
-        float tick=step(.66,hkNoise(vec2(c,floor(v)+17.)))*(1.-smoothstep(.012,.05,max(pu,py)));tone*=1.-worn*.62*tick*hkRule(f.x-.0225-.0225*sign(f.x-.0225),.011,pu)*(1.-smoothstep(.022,.045,f.y));
+        tone*=1.+worn*.17*(hkNoise(vec2(c,3.))-.55)*(1.-smoothstep(.02,.08,pu));float tick=step(.66,hkNoise(vec2(c,floor(v)+17.)))*(1.-smoothstep(.012,.05,max(pu,py)));tone*=1.-worn*.62*tick*hkRule(f.x-.0225-.0225*sign(f.x-.0225),.011,pu)*(1.-smoothstep(.022,.045,f.y));
         tone*=1.+.10*(hkSoft(vec2(u*7.,y*.5))-.5)*(1.-smoothstep(.05,.3,pu))+.05*(hkSoft(vec2(u*1.9,y*.16)+31.)-.5);
         tone*=mix(vec3(1.018,.995,.985),vec3(.985,1.,1.008),hkSoft(vec2(u*.35,y*.22)+4.));
       }`+JOINTS,
@@ -40,10 +40,10 @@
       float wave=hkSoft(vec2(u*16.+hkNoise(i)*9.,y*11.+u*9.));tone=mix(vec3(.10,.12,.12),vec3(.34,.40,.45),hkNoise(i+3.)*.6+.35*wave)*(1.-.5*smoothstep(.34,.5,max(abs(b.x),abs(b.y))))+.30*smoothstep(.82,.95,wave);tone=mix(tone,vec3(.85),line);line=0.;}`,
     // Terrace, official roof picture: slabs of 1.25 m laid to the 45° lines, each row shifted, grey, brown and blue-grey, one in seven near black.
     slab:`vec2 r=vec2(dot(hkPos.xz,vec2(.7071)),dot(hkPos.xz,vec2(.7071,-.7071)))/hkMade.y;r.x=r.x/1.3+hkNoise(vec2(floor(r.y),5.))*3.;vec2 b=fract(r)-.5,i=floor(r),w=max(fwidth(r),vec2(1e-4));float n=hkNoise(i),fade=1.-smoothstep(.4,1.4,max(w.x,w.y));line=.55*max(hkRule(abs(b.x)-.5,hkMade.x/hkMade.y,w.x),hkRule(abs(b.y)-.5,hkMade.x/hkMade.y,w.y));
-      tone*=mix(vec3(1.),n<.15?vec3(.56,.55,.60):n<.4?vec3(.86,.88,.97):n<.7?vec3(1.02,1.,.97):vec3(1.24,1.15,1.03),fade)*(1.+.14*(hkSoft(hkPos.xz*.9)-.5));`,
+      tone*=mix(vec3(1.),n<.15?vec3(.56,.55,.60):n<.4?vec3(.86,.88,.94):n<.7?vec3(1.02,1.,.98):vec3(1.22,1.18,1.12),fade)*(1.+.14*(hkSoft(hkPos.xz*.9)-.5));`,
     // Flat roofs: brown growth in patches, fine cracks (pale, run x 1) or pale dried-out veins (dark, run x 0); official roof picture.
     stain:`vec2 p=hkPos.xz;float a=hkSoft(p*.22+3.)*.55+hkSoft(p*.9)*.3+hkSoft(p*3.7)*.15,c=abs(hkSoft(p*.31+11.)+.35*hkSoft(p*1.7)-.67),f=max(fwidth(p.x),fwidth(p.y)),k=(1.-smoothstep(.012,.03+.03*f,c))*(1.-smoothstep(.3,1.2,f));
-      if(hkMade.z>.5)tone*=mix(vec3(1.02),vec3(.74,.66,.55),smoothstep(.56,.72,a))*mix(vec3(1.),vec3(.72,.60,.48),.75*k);else tone*=mix(vec3(.90),vec3(1.16,1.17,1.10),smoothstep(.42,.72,a))*(1.-.18*k);`,
+      if(hkMade.z>.5)tone*=mix(vec3(1.02),vec3(.74,.66,.55),smoothstep(.56,.72,a))*mix(vec3(1.),vec3(.80,.60,.38),.8*k);else tone*=mix(vec3(.90),vec3(1.16,1.17,1.10),smoothstep(.42,.72,a))*(1.-.18*k);`,
     pave:`vec2 q=hkPos.xz/hkMade.y,b=fract(q)-.5,w=max(fwidth(q),vec2(1e-4));float n=hkNoise(floor(q)),fade=1.-smoothstep(.3,1.,max(w.x,w.y));line=.6*max(hkRule(abs(b.x)-.5,hkMade.x/hkMade.y,w.x),hkRule(abs(b.y)-.5,hkMade.x/hkMade.y,w.y));
       tone*=mix(vec3(1.),n<.34?vec3(.90,.895,.89):n<.72?vec3(1.02,1.,.97):vec3(1.11,1.08,1.03),fade)*(1.+.12*(hkSoft(hkPos.xz*.6)-.5));`
   };

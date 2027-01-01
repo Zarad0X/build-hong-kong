@@ -19,8 +19,11 @@
     for(let i=0;i<15;i++){const x=-79.5+1.0*i,z=-5.2+1.0*i;if(x>-66.5)break;K.tube(g,m.pot,x+.9,Y+.3,z+.1,.36,.6,.46,16);K.grow.shrubs([[x+.7,Y+.56,z],[x+1.1,Y+.56,z+.2]],{height:.6,width:.7,kind:i%4?"purple":"light",seed:20+i});}
     for(const[x,z]of[[-83.7,-23.4],[-81.9,-21.7],[-78.1,-16.4],[-76.5,-14.6]]){K.box(g,m.tub,x,Y+.22,z,1.25,.44,1.25,.785);K.box(g,m.soil,x,Y+.45,z,.95,.03,.95,.785);K.grow.shrubs([[x-.15,Y+.45,z],[x+.15,Y+.45,z]],{height:.9,width:.8,kind:"green",seed:(60-x)|0});}
     for(const[x0,z0,x1,z1,b]of[[-73.4,-14.2,-71.8,-12.5,-.3],[-71.5,-8.8,-70.1,-6.9,-.3],[-66.2,-6.9,-64.3,-8.5,.3],[-63.8,-12.1,-62.2,-13.9,.3],[-58,-17.8,-56.6,-19.7,.3],[-55.6,-21.1,-54.4,-23,.3]]){const l=Math.hypot(x1-x0,z1-z0),p=t=>{const k=b*4*t*(1-t);return[x0+(x1-x0)*t-(z1-z0)/l*k,Y+.24,z0+(z1-z0)*t+(x1-x0)/l*k];};for(let i=0;i<5;i++)bar(g,m.cheek,p(i/5),p((i+1)/5+.01),.6,.46);}
+    // Its two doors towards the point of the roof, set back in the panels (official model).
+    for(const side of[-1,1]){const l=(S.gates??[]).filter(([c])=>(c[1]+.9)*side>0);if(!l.length)continue;const a=l[0][0],b=l[l.length-1][1],f=on(a,b),L=Math.hypot(b[0]-a[0],b[1]-a[1]),s=(f(0,0,1)[0]<a[0])?1:-1,q=(u,y,d)=>f(u,y,d*s);K.nook(g,q,0,L,Y,6.5,1.25,{side:m.panel});}
     // Inside the drum: raked seats and a lit stage wall, seen through the glass.
     for(let i=0;i<7;i++){const d=6+2.3*i,y=2+.42*i;for(const s of[-1,1])K.box(g,m.seat,-30-d*.5,y,-.9+s*(3+d*.55),.9,.8,4.5,s*.5);}
+    K.box(g,m.panel,-26,5,-.9,.3,6,34);
     // Theatre roofs, official roof picture: no plant on the pale ones, only hatches, two dark fans and a barred opening 5.6 m square.
     for(const[x,z,y,w,h_,k,a=0]of[[87.2,3.5,18.5,1.5,.8,m.cheek],[87.1,.4,18.5,.9,.5,m.cheek],[89.5,-28.4,18.5,0,0,m.cheek],[89.6,-26,14.5,1.4,.7,m.cheek],[89.3,-24.2,14.5,1,.5,m.cheek],[72,-13.5,22.3,1.1,.6,m.cheek],[73.4,36.5,24.9,1,.5,m.red],[74.7,39.6,24.9,1.7,.7,m.cheek],[54.6,-5.8,26.2,1,.35,m.cheek,.785],[62.6,7.2,22.3,1.5,.4,m.grey,.785],[90.6,-13.6,14.5,1.4,.8,m.cheek],[43.3,20.6,18.9,1.6,.5,m.plant,-.785]])if(w)K.box(t,k,x,y+h_/2,z,w,h_,w,a);
     for(const z of[-22.6,-17.4]){K.box(t,m.plant,84.9,14.8,z,2,.6,2);K.tube(t,m.black,84.9,15.13,z,.85,.08,.85,20);}

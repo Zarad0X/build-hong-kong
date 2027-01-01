@@ -103,8 +103,8 @@ ground([[-96.5,-1.2],[-94.6,-3.1],[-94.9,14.2]]);
   // ---- west: the corner lobby, clear glass from the ground to the roof, floors set back behind it.
   wall(m.lobby,lobby,0,lidW);
   if(far)bars(m.clip,lobby,7.5,lidW,.1);
-  // One hall, about 12 m deep: twin columns 3 m inside, galleries beyond (photographs of 2020 to 2025).
-  const wallIn=[[76.6,10.1],[62,6],[64,-20],[60.5,-48],[60.5,-85]],behind=wallIn.slice(1),ledge=[[68.5,5],[76,-14],[73.3,-34],[70.2,-49],[70.2,-65],[74.6,-65.2],[72.3,-84.8]],lidH=(x,z)=>lidW(Math.max(x,66),z),pairs=[[80.7,-6.3,.35,-.77],[83.2,-28.9,-.13,-.84],[79.6,-43.1,-.26,-.81]];
+  // One hall, 12 m deep: twin columns 3 m inside, galleries beyond (photographs).
+  const wallIn=[[76.6,10.1],[62,6],[64,-20],[60.5,-48],[60.5,-85]],behind=wallIn.slice(1),ledge=[[73.9,9.3],[73.5,-1.6],[68,-1],[67.5,-52],[70.2,-58],[70.2,-68],[74.4,-68],[72.3,-84.8]],lidH=(x,z)=>lidW(Math.max(x,66),z),pairs=[[80.7,-6.3,.35,-.77],[83.2,-28.9,-.13,-.84],[79.6,-43.1,-.26,-.81]];
   Object.assign(K.plan,{wallIn,ledge,behind,lidH,pairs});
   if(far){wall(m.inside,wallIn,0,lidH);for(const y of[8.4,16.6,24.1,31.6]){wall(m.band,ledge,y-1,y+.5);flat(m.floor,[...ledge,...rev(behind)],y);flat(m.inside,[...ledge,...rev(behind)],y-1,{down:true});}
   flat(m.floor,[...lobby,...rev(wallIn).slice(0,-1)],.12);for(const[x,z,a,b]of pairs)for(const s of[-1,1])tube(body,m.column,x+a*s,lidW(x,z)/2,z+b*s,.45,lidW(x,z));}

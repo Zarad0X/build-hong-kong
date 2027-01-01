@@ -26,7 +26,6 @@
   const e0=part(east,.9,5.75);way([e0[0],[-78.4,-75.6],[-79.3,-70.7],e0.at(-1)],[[-83.6,-74.6,-.21],[-80.7,-74,-.21]]);
   way([under[0],[-65.2,-73.9],[-73.2,-74.2],under[2]],[[-70.9,-77.6,0],[-67.4,-77.6,0],[-69.2,-75.4,0]]);
   box(body,bare,-69.4,door/2,-78.6,.5,door,.5);for(const y of[.25,.75,1.25])box(body,yellow,-69.4,y,-78.6,.54,.25,.54);
-  box(body,mat("#24508c",.5,.05),-79.05,1.7,-72.2,.08,1.5,.9,-.2);
 
   // ---- the recess: the glass stands back in the shade, with a pale fascia across it, and round columns along it.
   const upE=p.upE,fascia=mat("#85878a",.8,.05),shaft=mat("#8c8d8f",.6,.05),at=z=>{let i=1;while(i<upE.length-1&&upE[i][1]<z)i++;const[a,b]=[upE[i-1],upE[i]];return[a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]),z];};

@@ -44,7 +44,9 @@
     const I=K.wall(on(z0+.6),on(z1-.8));I.box(0,I.L,0,.17,-1.25,1.25,{colour:"a8a49a",kind:"stone",dirt:.5});for(const w of [-1.25,1.17])I.box(0,I.L,.17,.19,w,w+.08,{colour:"c9a23e",kind:"paint",skip:"b",small:true});
     F.box(0,L,2.72,2.84,-1.25,1.25,{...G,skip:""});F.box(0,L,2.84,2.95,-.22,.22,{colour:"6d7c77",kind:"metal",skip:"b"});for(let k=0;k<=n;k++){const u=.5+(L-1)*k/n;F.box(u-.06,u+.06,.17,2.72,-.06,.06,{...P,skip:"bu"});F.box(u-.05,u+.05,2.58,2.72,-1.15,1.15,{...P,skip:"u"});if(k<n){F.box(u+1.3,u+2.9,1.05,2.1,-.03,.03,{colour:k%2?"d8d6cc":"c6cbc8",kind:"paint",skip:"",small:true});F.box(u+.2,u+(L-1)/n-.2,1,1.05,-.12,-.07,{...P,skip:"",small:true});}}
     F.box(.6,1.9,2.2,2.66,-.05,.05,{colour:"2f5f9a",kind:"paint",skip:"",small:true});stop(on(z0+1.1),[0,-1],"c4483a");}
-  K.area([[213,-118.4],[250,-115.6],[284,-112.6],[295,-106.5],[299.4,-98],[299.4,-72],[292,-64.5],[216,-59.6],[214.6,-76],[213.6,-94]],"8f8d87",{y:.03,kind:"paint",dirt:.6});
+// Carriageway of pale concrete laid in bays five metres wide, dark joints between, oil where the buses stand (2022-10-13); the platforms have kerbs of their own above.
+  K.area([[213,-118.4],[250,-115.6],[284,-112.6],[295,-106.5],[299.4,-98],[299.4,-72],[292,-64.5],[216,-59.6],[214.6,-76],[213.6,-94]],"8c8e8e",{y:.03,kind:"plaster",dirt:.25});
+  {const J={colour:"55585a",kind:"paint",skip:"bufrl",small:true};for(let z=-112;z<-63;z+=5.6){const F=K.wall([214.6,z+.6],[z>-100?298.5:284,z-3.6+(z>-100?0:.6)]);F.box(0,F.L,.03,.056,-.03,.03,J);}for(let x=218.1;x<298;x+=6.05){const F=K.wall([x+1.9,-62.5],[x-.6,-97]);F.box(0,F.L,.03,.056,-.03,.03,J);}}
   for(let i=1,w=[[213,-109.4],[219,-108.8],[240,-106.8],[262,-104.7],[281,-102.9],[300,-101.1]];i<w.length;i++){const F=K.wall(w[i],w[i-1]);K.area([F.P(0,0,1),F.P(F.L,0,1),F.P(F.L,0,-1),F.P(0,0,-1)].map(q=>[q[0],q[2]]),"b39a68",{y:.06});}
   {const k=kerb([391,-15],3.4);shelter(aside([k.at[0],k.at[1]-3],[[0,-1]]),k.to,22,{roof:"34373a",posts:"3d4144",glass:true,deep:1.7});}   // a long dark one under the trees (2023-07-21)
   {const k=kerb([332,-14],2.1);shelter(k.at,k.to,26,{roof:"b7bcbd",curved:true,glass:true,deep:1.9});}   // a long one with a curved silver roof (2022-05-06)
@@ -55,6 +57,8 @@
     let run=[];const put=()=>{if(run.length>1&&far(run[0],run.at(-1))>1.5)railing(run,o);run=[];};K.split(pts,1).forEach((p,i,all)=>{if(!clear(p))return put();const a=all[i-1],b=all[i+1];if(run.length&&a&&b&&i%6&&Math.abs((p[0]-a[0])*(b[1]-p[1])-(p[1]-a[1])*(b[0]-p[0]))<.01&&clear(b))return;run.push(p);});put();};
   for(const [a,b] of [[[148,-118],[150,-60]],[[152,-119],[216,-112]],[[148.6,-165],[190,-154]],[[100,-120],[104,-60]],[[127,-176],[127.6,-214]],[[112,-176],[112,-214]],[[362,-150],[330,-146]],[[410,-154],[434,-162]],[[172,2],[228,-3]],[[150,2],[146,-16]],[[116,8],[84,10]],[[116,31],[86,33]],[[282,106],[196,118]],[[330,100],[388,96]],[[-120,150],[-70,146]],[[20,142],[86,134]],[[196,160],[280,150]],[[300,148],[384,138]]])fence(a,b);
   for(const [a,b] of [[[-406,-10],[-356,-15]],[[-330,-26],[-318,-46]]])fence(a,b,{bars:true,h:1.2});
+  // 菲林明道南段：路旁矮欄和路燈（2026-01-30）；燈柱的確實位置是推斷。
+  fence([155.5,194],[161.5,222],{});for(const p of [[153.5,196],[158.5,218]])lamp(p,[1,0],{h:9,reach:1.8});
   // ==== 路牌。 ====
   for(const [p,to] of [[[109.4,-149.6],[1,0]],[[147.6,-140.6],[-1,0]],[[366.6,-134.4],[1,0]],[[381.4,-137.6],[-1,0]],[[-428,-158],[-1,0]],[[-451,-158],[1,0]],[[124.6,-174.6],[0,1]]])keep(p,to);
   noEntry([159,-117.6],[-.2,-1]);noEntry([-214.6,26.4],[-1,.1]);

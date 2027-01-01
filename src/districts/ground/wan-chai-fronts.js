@@ -1,6 +1,6 @@
 // 灣仔北第一眼看到的四座：海港中心和鷹君中心、華潤大廈、瑞吉酒店的低座、光大中心。各自照自己的照片量出來（2021-04-22、2022-10-13、2023-07-21、2024-04-04、2024-07-21、2025-11-19）。
 // 高低和間距由對準的鏡頭讀出，誤差約半米；柱的位置取自地圖輪廓。推斷：撐腳向外伸的長度、石塊的排法、凹入部分和門框的深度、照片沒拍到的南面和東面。
-(window.HK_WC_SIDES??={}).fronts={shrubs:[...[[191.9,-136.3],[200.8,-134.9],[209.5,-133.4],[218.9,-132.3],[228.4,-131.2],[237.8,-130.1],[260.7,-128.9],[272.2,-129],[283.6,-129.1],[300.2,-130.2],[308.5,-130.7]].map(([x,z])=>[x,0,z,2.3,1,3]),...[[61,180,3.1],[66.5,179.3,3],[71.5,178.6,3.2],[79,177.6,3],[88,176.4,2.9]].map(([x,z,r])=>[x,0,z,r,0,3]),[-15.7,0,167.7,1.7,80,3],[40.2,0,161.8,1.7,58,3],[48,0,161,1.7,60,3],[-80,0,143,4.2,-235,3],[-41,0,141,4.8,-250,3],...[[313.1,9.8],[320.3,9.2],[326.9,8.7],[333.4,8.2],[339.9,7.6]].map(([x,z])=>[x,0,z,2.3,72,3]),...[[376.5,2.8],[380.5,2.7],[385.6,2.1],[390.1,1.6],[394.3,1.4],[399,.9],[404,.5]].map(([x,z])=>[x,0,z,2.3,1,3]),...[376.5,2.8,380.5,2.7,385.6,2.1,390.1,1.6,394.3,1.4,399,.9,404,.5].reduce((o,v,i,a)=>i%2?[...o,[a[i-1],.18,v,1.5,.5,1]]:o,[])],make(kit){
+(window.HK_WC_SIDES??={}).fronts={shrubs:[...[[191.9,-136.3],[200.8,-134.9],[209.5,-133.4],[218.9,-132.3],[228.4,-131.2],[237.8,-130.1],[260.7,-128.9],[272.2,-129],[283.6,-129.1],[300.2,-130.2],[308.5,-130.7]].map(([x,z])=>[x,0,z,2.3,1,3]),...[[61,180,3.1],[66.5,179.3,3],[71.5,178.6,3.2],[79,177.6,3],[88,176.4,2.9]].map(([x,z,r])=>[x,0,z,r,0,3]),[-15.7,0,167.7,1.7,80,3],[40.2,0,161.8,1.7,58,3],[48,0,161,1.7,60,3],[-80,0,143,4.2,-235,3],[-80.03,0,143.02,4.7,-212,3],[-79.98,0,143.03,5,-188,3],[-41,0,141,4.8,-250,3],[-41.03,0,141.02,5.2,-226,3],[-40.98,0,141.03,5.5,-200,3],...[[313.1,9.8],[320.3,9.2],[326.9,8.7],[333.4,8.2],[339.9,7.6]].map(([x,z])=>[x,0,z,2.3,72,3]),...[[376.5,2.8],[380.5,2.7],[385.6,2.1],[390.1,1.6],[394.3,1.4],[399,.9],[404,.5]].map(([x,z])=>[x,0,z,2.3,1,3]),...[376.5,2.8,380.5,2.7,385.6,2.1,390.1,1.6,394.3,1.4,399,.9,404,.5].reduce((o,v,i,a)=>i%2?[...o,[a[i-1],.18,v,1.5,.5,1]]:o,[])],make(kit){
   const K=window.HK_WC_KIT(kit),{street,rand}=kit,{wall}=K,M={kind:"metal",dirt:.3};
   // A face of free corners [u, v, w] in the frame F, turned towards `n`, as a piece of folded sheet.
   const fold=(F,pts,n,o)=>{const q=pts.map(p=>F.P(...p)),a=F.P(0,0,0),b=F.P(...n);if(q.length===3)q.push(q[2]);street.tilt(q.map(p=>[p[0],-p[2],p[1]]),{kind:"paint",dirt:.25,...o},[b[0]-a[0],b[1]-a[1],b[2]-a[2]]);};
@@ -32,24 +32,29 @@
   // 低座下的平台：女兒牆頂一排矮植物，兩層深色開口前有欄（2024-04-04）。
   {const F=wall([176.1,111],[227.2,107.2]);F.box(0,F.L,12.1,12.35,-.5,.12,{colour:"5a5c5f",kind:"stone"});F.leaves(.3,34,12.3,-.25,{high:.55,wide:.5,n:900,tones:["5d7a3a","6f8c44","47622e"],size:2.2});for(const y of [7.9,8.4])F.box(0,F.L,y,y+.05,.05,.1,{colour:"8f9496",...M,small:true});for(let u=.5;u<F.L;u+=2)F.box(u,u+.05,7.3,8.45,.05,.1,{colour:"8f9496",...M,small:true});for(let u=4;u<F.L-3;u+=8.2)F.box(u-.6,u+.6,.05,3.6,0,.3,{colour:"55575a",kind:"stone",skip:"bu"});}
 
-  // ==== 華潤大廈：銀灰鋁直鰭、兩米闊的淺灰轉角柱，二十八米以下每條鰭分成兩片（2022-01 三張向陽的照片；2024-04-04 一張陰天拍背光面，所以看來深灰，不照它上色）。 ====
+  // ==== 華潤大廈（2022-01-15 兩張向陽的照片）：銀白鋁直鰭，每三米一條，約佔開間三分之一，中間是整片藍黑反光玻璃；兩米闊的淺灰轉角柱；二十八米以下每條鰭分成兩片，中間透出玻璃。2024-04-04 一張陰天拍背光面，所以看來深灰。 ====
   for(const [a,b] of [[[227.2,107.2],[284.2,103]],[[284.2,103],[281.5,66.2]],[[281.5,66.2],[224.5,70.5]],[[224.5,70.5],[227.2,107.2]]]){
-    const F=wall(a,b),n=Math.round(F.L/3);for(const u of [0,F.L])F.box(u?u-2:-.9,u?u+.9:2,.1,172.6,0,1.3,{colour:"aeb3b5",kind:"tile",dirt:.25,skip:"bu"});
-    for(let i=1;i<n;i++){const u=F.L*i/n;F.box(u-.5,u-.12,12.2,171.1,1,1.22,{colour:"b4babd",kind:"panel",skip:"bu",dirt:.3});F.box(u+.2,u+.5,12.2,171.1,1,1.12,{colour:"a3aaae",kind:"panel",skip:"bu",dirt:.3});
-      if(a[1]>100&&b[1]>100||a[0]<230){const x=F.L*(i+.5)/n;F.box(x-.06,x+.06,.1,28.4,1.9,2.2,{colour:"b9bfc1",...M,skip:"b"});}}
-    if(a[1]>100&&b[1]>100||a[0]<230)for(const v of [27.6,20,12.4])F.box(2,F.L-2,v,v+.16,1.3,2,{colour:"b0b6b8",...M,skip:"b"});}
+    const F=wall(a,b),n=Math.round(F.L/3),low=a[1]>100&&b[1]>100||a[0]<230?.1:12.2;for(const u of [0,F.L])F.box(u?u-2:-.9,u?u+.9:2,.1,172.6,0,1.3,{colour:"c3c6c5",kind:"tile",dirt:.25,skip:"bu"});
+    for(let i=1;i<n;i++){const u=F.L*i/n;F.box(u-.5,u-.06,28.4,171.1,1.03,1.24,{colour:"d6d8d5",kind:"panel",skip:"bu",dirt:.25});F.box(u+.18,u+.5,28.4,171.1,1.03,1.12,{colour:"bfc4c5",kind:"panel",skip:"bu",dirt:.25});
+      for(const k of [-.62,.34])F.box(u+k,u+k+.28,low,28.4,.02,1.24,{colour:k<0?"d2d4d2":"c2c6c6",kind:"panel",skip:"b",dirt:.3});}
+    for(const v of low<1?[28.3,20,12.4]:[28.3,20])F.box(2,F.L-2,v,v+.16,.9,1.06,{colour:"b9bdbd",...M,skip:"b"});}
   // The glazed link to the low block of the hotel (2022-01); how far back it stands is inferred.
   {const F=wall([211.2,100.2],[226.6,99.1]),L=F.L;F.box(0,L,18,18.7,-4,0,{colour:"2e3234",kind:"metal",skip:""});F.box(0,L,24.1,24.6,-4,0,{colour:"6f7677",...M,skip:""});for(const w of [0,-4])F.plane(0,L,18.7,24.1,w,{kind:"glass",colour:"6d8a8b",dirt:-.5});for(let i=0;i<=8;i++)F.box(Math.min(L-.1,i*L/8),Math.min(L,i*L/8+.1),18.7,24.1,-.05,.06,{colour:"b9bdbb",...M,small:true});}
+
+  // ==== 菲林明道 41 號酒店（2026-01-30）：白色橫帶、墨綠窗間帶，首層上有一道伸出的白簷，轉角直身墨綠字牌。層高照十二層平分；字牌的確實高低由照片比例讀出，是推斷。 ====
+  for(const [a,b] of [[[176.2,195.6],[177.2,203.9]],[[178.7,203.7],[179.8,212.7]],[[179.8,212.7],[190.1,211.5]]]){const F=wall(a,b),h=44.7/12;for(let i=2;i<12;i++)F.box(0,F.L,h*i+.02,h*i+1.02,0,.06,{colour:"26332f",kind:"panel",dirt:.1,skip:"b"});
+    F.box(-.2,F.L+.2,5.3,5.75,-.1,1.7,{colour:"dcdcd7",kind:"paint",dirt:.25,skip:"b"});F.box(0,F.L,5.75,7.5,0,.08,{colour:"26332f",kind:"panel",dirt:.1,skip:"b"});const n=Math.max(2,Math.round(F.L/2.6)),s=F.L/n;for(let i=0;i<n;i++){F.window(s*i+.2,s*(i+1)-.2,.25,4.9,{w:.05,deep:0,panes:2,top:.25,frame:"1f2624",glass:"5a5f58",curtain:null});}for(let i=0;i<=n;i++)F.box(Math.max(0,s*i-.2),Math.min(F.L,s*i+.2),0,5.3,0,.16,{colour:"d4d4ce",kind:"paint",dirt:.3});}
+  {const F=wall([175.2,204.4],[177.6,204.1]);F.box(0,F.L,12,32.5,-.25,0,{colour:"2b3a35",kind:"panel",skip:"",dirt:.1});F.sign(.1,F.L-.1,12.3,32.2,{w:.03,deep:.04,ground:null,lines:[..."THE FLEMING"].map((c,i)=>[c,.5,.045+.091*i,.058,"#e9ebe6",{latin:true,weight:700}]).filter(l=>l[0]!==" ")});}
 
   // Small round beds at the feet of the tall palms: a low rim, red flowers (2023-07-21).
   for(const [x,z] of [[376.5,2.8],[380.5,2.7],[385.6,2.1],[390.1,1.6],[394.3,1.4],[399,.9],[404,.5]]){kit.pipe([[x,0,z],[x,.24,z]],.82,{colour:"8b8378",kind:"stone",sides:12});for(let i=0;i<26;i++){const a=i*2.4,r=.2+.55*Math.sqrt(rand()),F=wall([x+r*Math.cos(a)-.05,z+r*Math.sin(a)],[x+r*Math.cos(a)+.05,z+r*Math.sin(a)]);const v=.42+.25*rand();F.box(0,.1,v,v+.09,-.1,0,{colour:i%3?"b5301f":"d9652a",kind:"paint",small:true,skip:"u"});}}
 
   // ==== 灣仔游泳池（2022-05-06、2023-07-21）：深色橫向大玻璃，十二米高處一條白帶，帶上凹窗；英文字在帶上，中文字站在帶頂、凹窗之前；東端凸出部分的側面是通高黑色橫片。標誌不畫。 ====
-  {const F=wall([303.5,-14.5],[365.5,-19.3]),B={colour:"23282d",kind:"metal",dirt:.2},P={colour:"b3b0ab",kind:"paint",dirt:.35};
+  {const F=wall([303.5,-14.5],[365.5,-19.3]),B={colour:"23282d",kind:"metal",dirt:.2},P={colour:"dfdfdd",kind:"paint",dirt:.06};
     for(const v of [8.45,10.2,17.6,19.6,21.6,23.6,25.6,27.5])F.box(0,F.L,v-.05,v+.05,0,.07,{...B,skip:"b"});
-    F.box(.4,55.3,12.1,14,0,.3,{...P,skip:"b"});let u=.4;for(const [a,b] of [[2.5,9.2],[11.8,24.4],[27.1,38],[39,46],[47,51.5],[55.3,55.3]]){if(a-u>.05)F.box(u,a,14,15.7,0,.3,{...P,skip:"b"});if(b>a){F.box(a,b,14,15.7,0,.04,{colour:"1d2429",kind:"glass",dirt:.1,skip:"b"});for(let m=a+2.2;m<b-.5;m+=2.2)F.box(m-.03,m+.03,14,15.7,.04,.09,{...B,skip:"b"});}u=b;}
-    F.box(.2,55.5,11.95,12.1,0,.5,{...B,skip:"b"});F.box(.2,55.5,15.7,15.85,0,.4,{...B,skip:"b"});
-    const ink="#ffffff";F.sign(21.1,45.8,12.35,14.05,{w:.34,deep:.08,ground:null,lines:[["WAN CHAI SWIMMING POOL",.5,.5,.92,ink,{latin:true,weight:500}]]});F.sign(31,45.8,14.02,15.5,{w:.34,deep:.08,ground:null,lines:[["灣仔游泳池",.5,.5,.95,ink,{weight:700,gap:.22}]]});
+    F.box(.4,55.3,12.1,14,0,.75,{...P,skip:"b"});let u=.4;for(const [a,b] of [[2.5,9.2],[11.8,24.4],[27.1,38],[39,46],[47,51.5],[55.3,55.3]]){if(a-u>.05)F.box(u,a,14,15.7,0,.75,{...P,skip:"b"});if(b>a){F.box(a,b,14,15.7,0,.04,{colour:"1d2429",kind:"glass",dirt:.1,skip:"b"});for(let m=a+2.2;m<b-.5;m+=2.2)F.box(m-.03,m+.03,14,15.7,.04,.09,{...B,skip:"b"});}u=b;}
+    F.box(.2,55.5,11.95,12.1,0,.85,{...B,skip:"b"});F.box(.2,55.5,15.7,15.85,0,.85,{...B,skip:"b"});
+    const ink="#6d6f70";F.sign(21.1,45.8,12.1,13.9,{w:.78,deep:.2,ground:null,lines:[["WAN CHAI SWIMMING POOL",.5,.5,.92,ink,{latin:true,weight:500}]]});F.sign(31,45.8,14.02,15.6,{w:.6,deep:.2,ground:null,lines:[["灣仔游泳池",.5,.5,.95,"#a9abab",{weight:700,gap:.22}]]});
     const E=wall([365.5,-19.3],[365.3,-22.9]);for(let v=5.2;v<29;v+=.42)E.box(0,E.L,v,v+.3,.02,.14,{colour:"17191c",kind:"metal",skip:"b",dirt:.15});}
   {const F=wall([365.2,-23.1],[415.9,-27.1]);for(const v of [8.45,10.2,12.1,14,15.8,17.6,19.6,21.6,23.6,25.6])F.box(.2,F.L,v-.05,v+.05,0,.07,{colour:"23282d",kind:"metal",dirt:.2,skip:"b"});}
 
@@ -87,20 +92,24 @@
   {const F=wall([23.1,191.8],[25.6,214.7]);F.box(5.2,8.2,17,77,0,.05,{colour:"3f6da0",kind:"glass",dirt:.1,skip:"b"});for(let v=17;v<77;v+=3.35)F.box(5.2,8.2,v,v+.1,.05,.1,{colour:"5c6570",kind:"metal",skip:"b",small:true});for(let v=19;v<76;v+=3.35)F.box(13.4,14,v,v+1.1,0,.04,{colour:"2f353c",kind:"glass",skip:"b",small:true});for(let u=2;u<F.L;u+=1.9)if(u<5||u>8.4)F.box(u,u+.03,15,81,0,.02,{colour:"5e5d63",kind:"paint",skip:"b",small:true});}
 
   // ==== 光大中心（2021-04-22、2024-07-21）：深灰黑石，石塊長短不一；中間兩層高的凹入柱廊，兩端實牆；西北角凸出方框入口。 ====
-  const TONES=["4b4c47","545550","41423e","5b5a53","383a37","4f4d47"];
+  const TONES=["73746f","777873","6e6f6b","7a7a74","6b6d69","757370"];
   const blocks=(F,u0,u1,v0,v1,w)=>{const n=Math.round((v1-v0)/.75),h=(v1-v0)/n;for(let j=0;j<n;j++)for(let u=u0;u<u1-.05;){const l=Math.min(u1-u,1+1.6*rand());F.plane(u+.012,u1-u-l<.5?(u=u1,u1):(u+=l)-.012,v0+h*j+.012,v0+h*(j+1)-.012,w,{colour:TONES[Math.floor(rand()*6)],kind:"stone",dirt:.35});}};
   {const F=wall([123.5,181.4],[41,190.8]),at=a=>F.L-a;
     blocks(F,at(25.6),at(9.8),11.3,22,.05);blocks(F,at(71),at(60),11.3,22,.05);blocks(F,at(71),at(9.8),9.6,11.3,.05);blocks(F,at(27.8),at(12.6),3.4,9.6,.05);blocks(F,at(71),at(61),3.4,9.6,.05);
     for(const a of [71,60,25.6,9.8])F.box(at(a)-.03,at(a)+.03,9.6,22,0,.07,{colour:"2b2c2a",kind:"stone"});F.box(at(71),at(9.8),21.9,22.3,-.6,.16,{colour:"5d5d57",kind:"stone"});
     // Polished dark wall under the parapet with the name; an open way with round columns beneath.
     F.box(at(61),at(27.8),3.2,9.6,0,.03,{colour:"262b29",kind:"panel",dirt:.05});F.sign(at(46.4),at(36.3),4.8,8.3,{w:.05,deep:.05,ground:null,lines:[["光大中心",.5,.3,.5,"#c9ccca",{gap:.235,weight:700}],["Everbright Centre",.5,.8,.27,"#c9ccca",{latin:true,weight:600}]]});
-    F.box(at(61),at(27.8),.02,3.2,0,.03,{colour:"14171a",kind:"glass"});for(const a of [30.5,38,45.5,53,60])F.pipe([[at(a),0,.75],[at(a),3.3,.75]],.75,{colour:"5b5b55",kind:"stone",sides:16});F.box(at(61),at(27.8),3.2,3.55,0,1.6,{colour:"4b4c47",kind:"stone",skip:"b"});
+    F.box(at(61),at(27.8),.02,3.2,0,.03,{colour:"6e6454",kind:"paint",dirt:0});for(let a=29.5;a<61;a+=3.9)F.box(at(a)-1.6,at(a)+.2,.1,2.9,.05,.08,{colour:"39474a",kind:"glass",dirt:.05});for(let a=30;a<61;a+=3.9)F.box(at(a)-.05,at(a)+.05,.02,3.2,.05,.14,{colour:"24282a",...M});for(let a=32;a<60;a+=7)F.box(at(a)-.6,at(a)+.6,3.12,3.18,.4,.9,{kind:"lamp",colour:"ffe9c4",skip:""});for(const a of [30.5,38,45.5,53,60])F.pipe([[at(a),0,.75],[at(a),3.3,.75]],.75,{colour:"5b5b55",kind:"stone",sides:16});F.box(at(61),at(27.8),3.2,3.55,0,1.6,{colour:"4b4c47",kind:"stone",skip:"b"});
     F.window(at(25.4),at(16.3),.35,3.4,{deep:0,w:.07,panes:5,frame:"2b2e2e",glass:"54605f",curtain:null});
     for(const a of [48.7,36.3,23.9].filter(a=>a>26))F.pipe([[at(a),11.3,-1.7],[at(a),24,-1.7]],1.35,{colour:"6a655e",kind:"stone",sides:20});F.box(at(60),at(25.6),11.3,21.9,-5.9,-5.84,{colour:"26241f",kind:"panel",dirt:.05});
     for(let u=at(69);u<at(13);u+=1.3)F.box(u-.05,u+.05,22.2,24,-2.96,-2.84,{colour:"5f6562",...M});F.box(at(69),at(13),23,23.1,-2.96,-2.84,{colour:"5f6562",...M});
     for(const a of [44.1,41.2,38.3])F.pipe([[at(a),11.3,-.5],[at(a),18.6,-.5]],[.07,.04],{colour:"c9cccb",sides:8,cap:true});
     // The square frame: 11.4 m wide, its underside at 7.3 m, its top at 12.8 m, with slats and glass set back in the opening.
-    const p=at(9.7),q=at(-1.7),d=3.2,o={colour:"4b4c47",kind:"stone",dirt:.35};F.box(p,q,7.3,12.8,-1,d,{...o,skip:"b"});blocks(F,p,q,7.35,12.75,d+.04);for(const [x,y] of [[p,p+1.9],[q-1.5,q]]){F.box(x,y,0,7.3,-1,d,{...o,skip:"bt"});blocks(F,x,y,.1,7.3,d+.04);}
-    F.box(p+1.9,q-1.5,.02,7.3,.3,.4,{colour:"232b2b",kind:"metal",dirt:.1});for(let u=p+2.1;u<q-1.5;u+=.32)F.box(u,u+.07,3.9,7.3,.5,.7,{colour:"3a352e",...M,small:true});F.box(p+1.9,q-1.5,3.7,3.95,.3,.8,{colour:"8d9493",...M});
+    const p=at(9.7),q=at(-1.7),d=3.2,o={colour:"70716c",kind:"stone",dirt:.35};F.box(p,q,7.3,12.8,-1,d,{...o,skip:"b"});blocks(F,p,q,7.35,12.75,d+.04);for(const [x,y] of [[p,p+2.1],[q-3.4,q]]){F.box(x,y,0,7.3,-1,d,{...o,skip:"bt"});blocks(F,x,y,.1,7.3,d+.04);}
+// In the opening (2024-07-21): a lit hall behind glass, dark slats over the upper two thirds with the white word on them, a low canopy of bronze plate over the doors.
+    const g0=p+2.1,g1=q-3.4,gl=g1-g0;F.box(g0,g1,.02,7.3,-.98,-.92,{colour:"8a7d68",kind:"paint",dirt:0});F.box(g0,g1,.9,1,-.9,-.3,{colour:"4a4136",kind:"stone",skip:"b"});for(const t of [.2,.5,.8])for(const v of [2.5,7.1])F.box(g0+gl*t-.5,g0+gl*t+.5,v,v+.08,-.8,-.4,{kind:"lamp",colour:"ffe9c4",skip:""});
+    F.plane(g0,g1,.05,7.3,.5,{kind:"glass",colour:"5d6e6b",dirt:-.5});for(let k=0;k<=4;k++)F.box(g0+gl*k/4-.04,g0+gl*k/4+.04,.05,7.3,.46,.58,{colour:"24282a",...M});
+    for(let u=g0+.1;u<g1;u+=.17)F.box(u,u+.06,3.2,7.3,.72,.86,{colour:"2d2f2d",...M,small:true});F.sign(g0+.5,g1-.1,4.3,6.5,{w:.9,deep:.03,ground:null,lines:[["Bank",.5,.52,.95,"#eef0ec",{latin:true,weight:700}]]});
+    F.box(g0-.1,g1+.1,2.55,3.1,.5,2.5,{colour:"6a6154",...M,skip:""});F.plane(g0+.3,g1-.3,2.545,2.549,1.5,{kind:"lamp",colour:"ffe9c4",small:true});for(const k of [-.14,.1])F.pipe([[g0+gl/2+k,.9,.7],[g0+gl/2+k,1.7,.7]],.022,{colour:"c9ccca",sides:6});
     for(let i=0;i<7;i++){const u=p+1+i*1.55;F.pipe([[u,12.8,2.2],[u,16.6,2.2]],[.05,.03],{colour:"c9cccb",sides:6,cap:true});}}
 }};

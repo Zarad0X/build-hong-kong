@@ -51,6 +51,7 @@ window.WAN_CHAI_PIER={
     way:[[2.5,62],[2.7,77.2],[3.6,110.1]],wayWidth:4.6,wayTop:2.85,wayPost:1.9},
   // Ground floor: inner walls, the passage gate, the line of columns in the passage, shopfronts, turnstiles.
   inside:{west:-6.9,east:6.6,gate:33.3,line:-.25,shops:-4.4,stall:3.7,turn:-15.3},
+  gangs(){const [z,y,w]=this.lowGang;return [[-18,.06,-2.2,this.stage],[2,this.stage,14.6,this.floor],[w,y,z,.03]];},   // gangways: z and height of both ends
   lowGang:[18.2,-1.15,2.2],   // lower gangway: where it leaves the deck, the lower stage and where that begins
   ferry:[19.65,-2.5]};
 window.buildWanChaiPier=detail=>{
@@ -64,7 +65,7 @@ window.buildWanChaiPier=detail=>{
     slate:mat("#686866",.55,.04),slateEdge:mat("#73736f",.55,.04),pile:mat("#353b43",.8,.05),step:mat("#6d645b",.92,0),
     red:mat("#7b3540",.75,0),mural:mat("#17161a",.7,0),pink:mat("#a83a5c",.5,0),grey:mat("#8c9092",.6,.1),dark:mat("#3b3835",.9,0),warm:mat("#8a6f52",.85,0,{emissive:"#5a3b1c",emissiveIntensity:.35}),
     hall:mat("#41595b",.2,.15),tube:mat("#e6e5e0",.5,.05),panel:mat("#e9e8e4",.6,.03),skylight:mat("#3f7d74",.2,.1),
-    steel:mat("#7d8783",.6,.06),post:mat("#aaa798",.7,.02),pole:mat("#98a09d",.65,.04),lift:mat("#1d4a34",.6,.08),ramp:mat("#6e4038",.9,0),purple:mat("#5d2260",.38,.04),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
+    steel:mat("#7d8783",.6,.06),post:mat("#aaa798",.7,.02),pole:mat("#98a09d",.65,.04),lift:mat("#1f5a38",.5,.08),ramp:mat("#6e4038",.9,0),purple:mat("#5d2260",.38,.04),wood:mat("#5d463c",.85,0),black:mat("#23262a",.6,.2),aerial:mat("#cfd0c6",.6,.05),
     rail:clear("#a9cfc4",.34),band:mat("#a9bfb0",.5,.02),glass:mat(far?"#63bd8c":"#79cfa0",.3,0,{transparent:true,opacity:.88,side:T.DoubleSide,depthWrite:false,emissive:"#4db384",emissiveIntensity:far||detail==="mapExterior"?.12:.5}),seat:mat("#7fb5a8",.25,.05)
   };
   Object.assign(m,{panelGrey:mat("#868b8c",.55,.03,{emissive:"#6b6456",emissiveIntensity:.22}),clad:mat("#737e84",.4,.06,{emissive:"#5f5a4e",emissiveIntensity:.35}),dado:mat("#7f7f80",.85,0),shade:mat("#2b2d2c",.95,0),window:mat("#7c8a84",.25,.1),
@@ -156,7 +157,7 @@ window.buildWanChaiPier=detail=>{
     const y=S.stage;for(const z of [-2.5,2.3])B(base,m.lift,X(s,11.2),X(s,11.45),-.6,7.5,z-.12,z+.12);for(const z of [-2.2,2])B(base,m.lift,X(s,13.6),X(s,13.8),-.6,1.9,z-.1,z+.1);
     B(base,m.lift,X(s,7.9),X(s,13.9),y-.3,y,-2.2,2);B(base,m.lift,X(s,7.9),X(s,13.9),S.lowGang[1]-.3,S.lowGang[1],-2.4,2.2);
     B(base,m.concrete,X(s,11.8),X(s,13.6),-3.2,-1.5,-2.2,2);
-    for(const [z0,y0,z1,y1] of [[-18,.06,-2.2,y],[2,y,14.6,S.floor],[S.lowGang[2],S.lowGang[1],S.lowGang[0],.03]]){const run=Math.hypot(z1-z0,y1-y0),n=Math.round(run/1.6);
+    if(far)for(const [z0,y0,z1,y1] of S.gangs()){const run=Math.hypot(z1-z0,y1-y0),n=Math.round(run/1.6);
       for(const d of [7.95,9.85]){const q=(t,h)=>[X(s,d),y0+(y1-y0)*t+h,z0+(z1-z0)*t];beam(base,m.lift,q(0,-.12),q(1,-.12),.14,.26);beam(base,m.lift,q(.02,1.15),q(1,1.15),.12,.12);
         for(let k=0;k<n;k++){beam(base,m.lift,q(k/n,0),q((k+.5)/n,1.15),.07);beam(base,m.lift,q((k+.5)/n,1.15),q((k+1)/n,0),.07);}}
       face(base,m.ramp,[X(s,7.95),y0,z0],[X(s,9.85),y0,z0],[X(s,9.85),y1,z1],[X(s,7.95),y1,z1]);}

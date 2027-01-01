@@ -77,7 +77,7 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
     B(base,octo,L-1.14,L-.84,1.38,1.86,z+.5,z+.53);B(base,notice,L-1.14,L-.84,.98,1.38,z+.5,z+.53);B(base,token,L-.84,L-.54,.98,1.86,z+.5,z+.53);B(base,silver,L-.87,L-.81,0,.98,z+.48,z+.52);}
 
   // Turnstiles: six steel cabinets with red flaps, a control desk at the right, glass above bars on both flanks.
-  {const z=I.turn;for(let k=0;k<6;k++){const x=-5.7+k*.98;B(base,silver,x-.13,x+.13,0,1,z-.7,z+.7);B(base,blackM,x-.1,x+.1,1,1.03,z-.5,z+.5);B(base,lit,x-.05,x+.05,.8,.86,z+.7,z+.71);if(k<5)for(const e of [0,1])face(base,red,[x+.14+e*.7,.45,z],[x+.44-e*.0+e*.1,.52,z],[x+.44+e*.1,.9,z],[x+.14+e*.7,.95,z]);}
+  {const steel=mat("#8f8b83",.4,.08);const z=I.turn;for(let k=0;k<6;k++){const x=-5.7+k*.98;B(base,steel,x-.13,x+.13,0,1,z-.7,z+.7);B(base,blackM,x-.1,x+.1,1,1.03,z-.5,z+.5);B(base,lit,x-.05,x+.05,.8,.86,z+.7,z+.71);if(k<5)for(const e of [0,1])face(base,red,[x+.14+e*.7,.45,z],[x+.44-e*.0+e*.1,.52,z],[x+.44+e*.1,.9,z],[x+.14+e*.7,.95,z]);}
     B(base,grey,-.02,2.6,0,1.1,z-.5,z+.5);B(base,white,-.06,2.64,1.1,1.14,z-.55,z+.55);B(base,pane,0,2.6,1.14,2.2,z+.46,z+.48);B(base,silver,3.2,3.45,0,1,z-.7,z+.7);B(base,silver,4.35,4.6,0,1,z-.7,z+.7);
     for(const [a,b] of [[W,-5.9],[4.65,E]]){B(base,pane,a,b,1,2.4,z-.02,z+.02);for(let x=a;x<b;x+=.12)B(base,silver,x-.01,x+.01,0,1,z-.01,z+.01);}}
 
@@ -95,6 +95,29 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   both(s=>{for(const [a,b] of [[-35.4,-2.9],[2.9,36.6]])B(base,yellow,X(s,14.2),X(s,14.35),0,.008,a,b);
     for(const z of [-31.1,-25,-12.8,12.4,18.6,24.8,30.8]){tube(base,blackM,X(s,13.9),.22,z,.13,.44,.11,10);tube(base,blackM,X(s,13.9),.47,z,.19,.09,.16,10);}
     for(const z of [15.46,-22.06])emit(base,buoy,ringY,X(s,12.96),1.35,z,.27,.27,.27,Math.PI/2);});
+
+  // Gangways (29 August 2014): a decking of boards, yellow on the side of the building and red on the other, with battens across;
+  // tube rails that slope down at the ends, posts, diagonals and wire mesh; wheels of the hoist on a beam over the stage.
+  {
+    const o={emissive:"#1c1a14",emissiveIntensity:.25},gold=K.mat("#94701a",.75,.02,o),crimson=K.mat("#7c1a26",.7,.02,o),metal=K.mat("#a5a49c",.5,.4),lip=K.mat("#5c1320",.7,.05),net=new T.MeshStandardMaterial({color:"#1d5636",roughness:.7,transparent:true,side:T.DoubleSide,depthWrite:false});
+    const boards=`vec2 gp=vec2(hkPos.x/.24,hkPos.z/.45),gw=fwidth(gp),ge=min(fract(gp),1.-fract(gp));outgoingLight*=(.84+.3*wpNoise(hkPos.xz*2.1))*(1.-.45*max(1.-smoothstep(.02,.02+gw.x,ge.x),1.-smoothstep(.01,.01+gw.y,ge.y))*(1.-smoothstep(.2,.6,max(gw.x,gw.y))));`;
+    hk.shader(gold,"wan-chai-gang-yellow",boards,{},K.noise);hk.shader(crimson,"wan-chai-gang-red",boards,{},K.noise);
+    hk.shader(net,"wan-chai-gang-mesh",`vec2 nq=vec2(hkPos.z,hkPos.y)/.045,nw=fwidth(nq),ne=min(fract(nq),1.-fract(nq));float nl=max(1.-smoothstep(.07,.07+nw.x,ne.x),1.-smoothstep(.07,.07+nw.y,ne.y));diffuseColor.a*=mix(nl,.28,smoothstep(.25,.7,max(nw.x,nw.y)));`);
+    both(s=>{
+      for(const [z0,y0,z1,y1] of S.gangs()){
+        const l=Math.hypot(z1-z0,y1-y0),q=(d,t,h)=>[X(s,d),y0+(y1-y0)*t+h,z0+(z1-z0)*t],n=Math.round(l/1.25),e=.75/l,i=7.95,m0=8.78,u=9.85;
+        const deck=(k,a,b)=>{const p=[q(a,0,0),q(b,0,0),q(b,1,0),q(a,1,0)];face(base,k,...((s*(z1-z0)>0)?[p[0],p[3],p[2],p[1]]:p));};
+        deck(gold,i,m0);deck(crimson,m0,u);
+        for(let k=1;k<l/.45;k++){const t=k*.45/l;beam(base,metal,q(i+.06,t,.012),q(m0-.02,t,.012),.03,.02);beam(base,lip,q(m0+.02,t,.015),q(u-.06,t,.015),.045,.03);}
+        for(const d of [i,u]){beam(base,m.lift,q(d,0,-.12),q(d,1,-.12),.14,.26);rods(base,m.lift,[q(d,.005,.02),q(d,e,1.12),q(d,1-e,1.12),q(d,.995,.02)],.065);
+          for(let k=0;k<=n;k++){const t=e+(1-2*e)*k/n;rod(base,m.lift,q(d,t,0),q(d,t,1.1),.028);if(k<n)rod(base,m.lift,q(d,t,1.08),q(d,e+(1-2*e)*(k+1)/n,.03),.028);}
+          face(base,net,q(d,e,.02),q(d,1-e,.02),q(d,1-e,1.08),q(d,e,1.08));}
+      }
+      // Beam, two sheaves and falls over the sea end of the stage.
+      B(base,m.lift,X(s,7.7),X(s,11.3),2.72,3.0,-2.62,-2.38);
+      for(const [d,f] of [[8.75,8.2],[9.85,10.4]]){rod(base,m.lift,[X(s,f),2.95,-2.5],[X(s,d),3.0+.14,-2.5],.045);emit(base,m.lift,ring,X(s,d),3.06,-2.5,.15,.15,1);emit(base,m.lift,hub,X(s,d),3.06,-2.5,.05,.12,.05,new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2));for(const v of [-.04,.04])rod(base,metal,[X(s,d)+v,S.stage,-2.5],[X(s,d)+v,3.15,-2.5],.01);}
+    });
+  }
 
   // ---- Words. Blue boards and the red-figured clock, read from the 2020 and 2022 photographs.
   const letters=K.letters,zh="'PingFang HK','Noto Sans TC',sans-serif",en="Helvetica,Arial,sans-serif",blue="#1668a8",ink="#f4f6f5";

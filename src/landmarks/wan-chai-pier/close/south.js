@@ -2,7 +2,7 @@
 // Counted and cut from the photographs of 13 October 2022, taken from both sides at 17:45 to 17:47.
 window.WAN_CHAI_PIER_SOUTH=(K,detail)=>{
   const {T,hk,S,m,mat,X,both,B,band,line,beam,box,face,slab,emit,base,lamps}=K,pi=Math.PI;
-  const steel=mat("#aeb3b4",.32,.75),nosing=mat("#9c8467",.85,0,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),tactile=mat("#a9a39a",.9,0,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),stud=mat("#b9c0c2",.3,.7),seam=mat("#6f8d86",.4,.2),dome=mat("#737b85",.35,.5),hood=mat("#8d7d66",.6,.2),inner=mat("#77868f",.4,.4);
+  const steel=mat("#aeb3b4",.32,.75),nosing=mat("#7d6a54",.85,0,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),tactile=mat("#a9a39a",.9,0,{polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),stud=mat("#b9c0c2",.3,.7),seam=mat("#6f8d86",.4,.2),dome=mat("#737b85",.35,.5),hood=mat("#8d7d66",.6,.2),inner=mat("#77868f",.4,.4);
   const cyl=new T.CylinderGeometry(1,1,1,8),round=new T.CylinderGeometry(1,1,1,10),up=new T.Vector3(0,1,0),ball=new T.SphereGeometry(1,6,4);
   // A round bar from one point to another.
   const rod=K.rod=(g,k,a,b,r)=>{const p=new T.Vector3(...a),d=new T.Vector3(...b).sub(p),l=d.length();if(l<1e-4)return;emit(g,k,cyl,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,l,r,new T.Quaternion().setFromUnitVectors(up,d.multiplyScalar(1/l)));};
@@ -15,6 +15,9 @@ window.WAN_CHAI_PIER_SOUTH=(K,detail)=>{
   hk.shader(m.slate,"wan-chai-slate",`vec2 wu=vec2(abs(hkPos.x+.15)*.781+hkPos.z*.625,hkPos.y);vec2 wc=vec2(wu.x/.6,(wu.y+.35)/2.4),ww=fwidth(wc);float wf=1.-smoothstep(.25,.7,max(ww.x,ww.y*4.));
     vec2 we=min(fract(wc),1.-fract(wc));float wj=max(1.-smoothstep(.012,.012+ww.x,we.x),1.-smoothstep(.004,.004+ww.y,we.y));outgoingLight*=.9+.18*wpHash(floor(wc)+3.)+.08*wpNoise(wu*3.);outgoingLight*=1.-.55*wj*wf;
     outgoingLight=mix(outgoingLight,vec3(.20,.19,.165),.10*smoothstep(.62,.8,wpNoise(vec2(wu.x*5.,wu.y*.5))));`,{},K.noise);
+
+  // Steps: water has run down the risers and the middle of every tread is trodden darker.
+  hk.shader(m.step,"wan-chai-steps",`vec3 tn=abs(normalize(cross(dFdx(hkPos),dFdy(hkPos))));float tu=hkPos.x*.78+abs(hkPos.z)*.62,tq=wpNoise(vec2(tu*6.,hkPos.y*1.2)),tw=wpNoise(vec2(tu*1.1,hkPos.y*.9+4.));if(tn.y<.6){outgoingLight*=.74+.2*tw;outgoingLight*=1.-.4*smoothstep(.55,.8,tq);outgoingLight=mix(outgoingLight,vec3(.27,.26,.24),.35*smoothstep(.78,.9,wpNoise(vec2(tu*9.,hkPos.y*1.6+7.))));}else outgoingLight*=.8+.3*wpNoise(hkPos.xz*2.2);`,{},K.noise);
 
   both(s=>{
     const p=([d,z],y)=>[X(s,d),y,z],at=(a,b,c,d,t,f)=>mix(mix(a,b,t),mix(c,d,t),f);
@@ -55,7 +58,7 @@ window.WAN_CHAI_PIER_SOUTH=(K,detail)=>{
     const inn=q=>mix(centre,q,1-.34/Math.hypot(q[0]-centre[0],q[1]-centre[1])),path=ring.map(inn);for(const [y,r] of [[7.66,.035],[7.48,.016],[6.72,.016]])rods(base,inner,path.map(q=>p(q,y)),r);
     const bars=Math.round(whole/.14);for(let j=0;j<=bars;j++){const q=inn(spot(j*whole/bars)[0]);beam(base,inner,p(q,6.6),p(q,7.66),j%9?.016:.04,j%9?.016:.04);}
     beam(base,m.fascia,p([13.3,44.95],5.5),p([15.2,42.55],5.5),.2,.5);
-    const pipe=mat("#cfcdc4",.5,.05);rods(base,pipe,[p([17.6,43],5.16),p([16.6,44.1],5.16),p([16.9,43.2],4.5)],.03);
+    const pipe=mat("#cfcdc4",.5,.05);rods(base,pipe,[p([18.1,41.2],5.12),p([17.5,41.35],5.0),p([16.55,40.35],4.45),p([16.1,40.35],4.25),p([15.7,40.9],4.2)],.03);
     // Grille and white electrical box in the wall beside the entrance, as on the east side in 2022.
     B(base,m.grey,X(s,8.42),X(s,8.38),.35,1.15,42.3,43.3);
   });

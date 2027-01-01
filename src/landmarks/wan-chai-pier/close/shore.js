@@ -33,4 +33,10 @@ window.WAN_CHAI_PIER_SHORE=(K,detail)=>{
       for(let d=.65;d<l;d+=1.3){const [x,z]=at(d/l);B(shore,m.steel,x-W,x+W,y-.05,y-.01,z-.025,z+.025);}for(const e of [-.95,.95]){const u=at(0),v=at(1);beam(shore,m.steel,[u[0]+e,y-.05,u[1]],[v[0]+e,y-.05,v[1]],.04,.05);}
       for(let d=1.4;d<l;d+=2.6){const [x,z]=at(d/l);B(shore,alu,x-.06,x+.06,y-.34,y-.25,z-.62,z+.62);B(shore,lamps,x-.045,x+.045,y-.37,y-.34,z-.58,z+.58);}
       const n=Math.round(l/2.6);for(let k=0;k<=n;k++){const [x,z]=at(k/n);for(const e of [-1,1])B(shore,plate,x+e*G.wayPost-.17,x+e*G.wayPost+.17,0,.03,z-.17,z+.17);}});}
+  // Under the large canopy, between the purple posts: a wide net hung with clear balls and dark discs (13 October 2022). Count and
+  // places are near, not exact; no later photograph of it was found.
+  {const r=hk.rng(343),cord=mat("#55645c",.9,0),ball=mat("#c9d6cd",.15,.1,{transparent:true,opacity:.72}),disc=mat("#2b2033",.55,.05),bulb=new T.SphereGeometry(1,7,5),plateG=new T.CylinderGeometry(1,1,1,20),z0=57.2,z1=72.2,sag=(x,z)=>4.42-.16*Math.sin((x-a)/(b-a)*pi)+.07*Math.sin(z*1.3);
+    for(let x=a+.35;x<b-.2;x+=.55)for(let z=z0;z<z1-.1;z+=1.5)beam(shore,cord,[x,sag(x,z),z],[x,sag(x,z+1.5),z+1.5],.012,.012);for(let z=z0;z<=z1;z+=.55)for(let x=a+.35;x<b-.8;x+=.99)beam(shore,cord,[x,sag(x,z),z],[x+.99,sag(x+.99,z),z],.012,.012);
+    for(let i=0;i<620;i++){const x=a+.4+r()*(b-a-.8),z=z0+r()*(z1-z0),q=.035+r()*.03;emit(shore,ball,bulb,x,sag(x,z)-.03-r()*.16,z,q,q,q);}
+    for(let i=0;i<22;i++){const x=a+.8+r()*(b-a-1.6),z=z0+.6+(i+r()*.6)/22.6*(z1-z0-1),q=.24+r()*.3;emit(shore,disc,plateG,x,sag(x,z)-.12-r()*.12,z,q,.025,q,new T.Quaternion().setFromEuler(new T.Euler((r()-.5)*.14,0,(r()-.5)*.14)));}}
 };

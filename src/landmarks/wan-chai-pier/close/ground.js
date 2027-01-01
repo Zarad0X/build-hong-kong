@@ -6,13 +6,15 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   const E=I.east,W=I.west,L=I.line,Q=I.shops;
   // Lit all day by lamps of a warm white: every surface in here gives back a little of it.
   const warm=new T.Color(1,.84,.6),mat=(c,r=.8,me=0,o={})=>K.mat(c,r,Math.min(me,.08),{emissive:"#"+new T.Color(c).multiply(warm).getHexString(),emissiveIntensity:.3,...o});
-  const over1={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4},floor=mat("#665c51",.95,0,over1),brass=mat("#c9a766",.5,.4),stud=mat("#d4d2cb",.45,.4),silver=mat("#b4b8ba",.35,.75),alu=mat("#dcdedd",.45,.4),grey=mat("#5f676c",.45,.25),slatL=mat("#a5a7a6",.55,.3),slatD=mat("#34383b",.6,.3),over=mat("#47453f",.95,0),perf=mat("#cdd0d0",.6,.1),
+  const over1={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4},floor=mat("#665c51",.95,0,over1),brass=mat("#c9a766",.5,.4),stud=mat("#d4d2cb",.45,.4),silver=mat("#b4b8ba",.35,.75),alu=mat("#dcdedd",.45,.4),grey=mat("#5f676c",.45,.25),slatL=mat("#a5a7a6",.55,.3),slatD=mat("#34383b",.6,.3),over=mat("#a59e90",.95,0),tray=mat("#9a9c9a",.5,.3),glowPanel=mat("#d9c08a",.8,0),perf=mat("#cdd0d0",.6,.1),
     cream=mat("#c6b892",.85,0),wood=mat("#b98a58",.65,0),counter=mat("#a06f45",.7,0),blackM=mat("#1b1c1f",.5,.2),red=mat("#b31f24",.45,.05),white=mat("#e8e7e2",.55,0),lit=mat("#f2f6fa",.5,0,{emissive:"#dce8f2",emissiveIntensity:.7}),pane=K.clear("#9fb4b4",.22),yellow=mat("#d8b02a",.7,0,over1),bin=mat("#3a3f42",.8,0),paper=mat("#eceae2",.9,0),notice=mat("#e3c92e",.8,0),orange=mat("#c86a2c",.7,0),token=mat("#1f5f45",.7,0),octo=mat("#2374ae",.6,0),bottle=mat("#6b7f5a",.4,0);
   glow.push(lit);
 
   // Floor of exposed aggregate with wide joints, from the kerb of the shore to the harbour.
   hk.shader(floor,"wan-chai-floor",`vec2 fp=hkPos.xz;float ft=1.-smoothstep(.01,.03,max(fwidth(fp.x),fwidth(fp.y)));outgoingLight*=.9+.14*wpNoise(fp*.5)+.10*(wpNoise(fp*4.)-.5)+.34*ft*(wpHash(floor(fp*85.))-.5);
     vec2 fc=vec2((fp.x+.25)/3.55,(fp.y+3.2)/3.05),fw=fwidth(fc),fe=min(fract(fc),1.-fract(fc));float fj=max(1.-smoothstep(.003,.003+fw.x,fe.x),1.-smoothstep(.003,.003+fw.y,fe.y));outgoingLight*=1.-.5*fj*(1.-smoothstep(.04,.14,max(fw.x,fw.y)));`,{},K.noise);
+  // Brushed stainless steel of shutters and frames; glossy grey sheets round the columns with joints at 0.75, 1.5 and 2.25 m; dark panels.
+  K.sheen(silver,"steel",{amount:.66,high:"vec3(.60,.60,.58)"});const sheets="float cj=hkPos.y/.75,cjw=fwidth(cj);outgoingLight*=1.-.5*(1.-smoothstep(.01,.01+cjw,min(fract(cj),1.-fract(cj))));";K.sheen(m.clad,"columns",{amount:.5,line:sheets,high:"vec3(.34,.38,.41)"});K.sheen(grey,"panels",{amount:.36,high:"vec3(.28,.30,.32)"});
   slab(base,floor,[[W,-37.4],[E,-37.4],[E,37.6],[8.2,38.2],[8.2,43.15],[-8.5,43.15],[-8.5,38.2],[W,37.6]],0,.015);
   // Guiding strips: four brass bars side by side, studs where they turn.
   const way=[[-1.8,43],[-1.8,33],[1.2,24],[1.5,-3.9],[-2.2,-10.9],[-3.2,-34.2]];
@@ -24,13 +26,14 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   slab(base,perf,[[-6.8,35.7],[6.5,35.7],[6.5,42.9],[-6.8,42.9]],2.98,.03);for(const x of [-6.8,-3.5,-.25,3.1,6.5])B(base,alu,x-.05,x+.05,2.9,2.98,35.7,42.9);for(const z of [35.7,37.9,40.4,42.9])B(base,alu,-6.8,6.5,2.9,2.98,z-.05,z+.05);
   const strip=(x,z,y,along)=>{const a=along?.1:.72,b=along?.72:.1;B(base,alu,x-a,x+a,y,y+.07,z-b,z+b);B(base,lamps,x-a*.85,x+a*.85,y-.03,y,z-b*.94,z+b*.94);};
   for(const x of [-2.5,2.9])for(const z of [36.6,39.1,41.6])strip(x,z,2.83);
-  // From the gate to the harbour: rafts of slats, three metres square, turned this way and that, pale and dark, under black services.
+  // From the gate to the harbour: rafts of slats, three metres square, turned this way and that, pale and dark, hung on rods under a pale slab with its
+  // beams, pipes and cable trays.
   B(base,over,W,E,3.16,3.2,-36,35.7);
   {const r=hk.rng(311),xs=[-5.2,-2.1,1.3,4.7];for(let j=0,z=31.4;z>-34;z-=3.12,j++)xs.forEach((x,i)=>{if(Math.abs(z-I.turn)<.9)return;const k=(i+j)%2,dark=(i*2+j*3)%5<2,y=2.8+((i+j)%3)*.06,mtl=dark?slatD:slatL,a=1.42;
       for(let q=-1.35;q<1.4;q+=.19)k?B(base,mtl,x+q-.035,x+q+.035,y,y+.09,z-a,z+a):B(base,mtl,x-a,x+a,y,y+.09,z+q-.035,z+q+.035);
-      for(const e of [-1,1]){k?B(base,over,x-a,x+a,y+.09,y+.13,z+e-.02,z+e+.02):B(base,over,x+e-.02,x+e+.02,y+.09,y+.13,z-a,z+a);}
+      for(const e of [-1,1]){k?B(base,tray,x-a,x+a,y+.09,y+.13,z+e-.02,z+e+.02):B(base,tray,x+e-.02,x+e+.02,y+.09,y+.13,z-a,z+a);for(const f of [-1,1])B(base,blackM,x+e-.008,x+e+.008,y+.13,3.16,z+f-.008,z+f+.008);}
       if((i+j)%2===0)strip(x,z+1.56,2.74);});
-    for(const x of [-3.7,2.9])rods(base,m.grey,[[x,3.02,33],[x,3.02,-34]],.06);B(base,m.grey,-.9,-.5,3,3.08,-34,33);}
+    for(const x of [-3.7,2.9])rods(base,m.grey,[[x,3.02,33],[x,3.02,-34]],.06);B(base,tray,-.9,-.5,3,3.08,-34,33);B(base,tray,2,2.25,3.02,3.1,-34,33);rods(base,m.grey,[[-5.9,3.08,33],[-5.9,3.08,-34]],.035);for(const z of S.columns)if(z<35&&z>-35)B(base,over,W,E,2.99,3.17,z-.2,z+.2);for(let z=29.9,j=0;z>-33;z-=6.24,j++)B(base,glowPanel,j%2?-2.9:.5,j%2?-1.3:2.1,3.1,3.15,z-.8,z+.8);}
   // Caged fans on brackets, high on the columns of the passage.
   const ring=new T.TorusGeometry(1,.035,4,12),hub=new T.CylinderGeometry(1,1,1,8);
   S.columns.forEach((z,i)=>{if(z<I.turn-1&&z>-33)return;for(const s of [-1,1]){if((i+(s>0))%2)continue;const x=L+s*.7,c=[x,2.4,z];rod(base,blackM,[L+s*.33,2.55,z],[x,2.45,z],.02);for(const o of [-.07,0,.07])emit(base,blackM,ring,x,2.4,z+.12+o,.3-Math.abs(o)*.8,.3-Math.abs(o)*.8,.3);for(let a=0;a<6;a++){const t=a*Math.PI/6;beam(base,blackM,[x-Math.cos(t)*.28,2.4-Math.sin(t)*.28,z+.2],[x+Math.cos(t)*.28,2.4+Math.sin(t)*.28,z+.2],.008);}emit(base,blackM,hub,x,2.4,z+.1,.07,.16,.07,new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2));}});
@@ -77,8 +80,8 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
     B(base,octo,L-1.14,L-.84,1.38,1.86,z+.5,z+.53);B(base,notice,L-1.14,L-.84,.98,1.38,z+.5,z+.53);B(base,token,L-.84,L-.54,.98,1.86,z+.5,z+.53);B(base,silver,L-.87,L-.81,0,.98,z+.48,z+.52);}
 
   // Turnstiles: six steel cabinets with red flaps, a control desk at the right, glass above bars on both flanks.
-  {const steel=mat("#8f8b83",.4,.08);const z=I.turn;for(let k=0;k<6;k++){const x=-5.7+k*.98;B(base,steel,x-.13,x+.13,0,1,z-.7,z+.7);B(base,blackM,x-.1,x+.1,1,1.03,z-.5,z+.5);B(base,lit,x-.05,x+.05,.8,.86,z+.7,z+.71);if(k<5)for(const e of [0,1])face(base,red,[x+.14+e*.7,.45,z],[x+.44-e*.0+e*.1,.52,z],[x+.44+e*.1,.9,z],[x+.14+e*.7,.95,z]);}
-    B(base,grey,-.02,2.6,0,1.1,z-.5,z+.5);B(base,white,-.06,2.64,1.1,1.14,z-.55,z+.55);B(base,pane,0,2.6,1.14,2.2,z+.46,z+.48);B(base,silver,3.2,3.45,0,1,z-.7,z+.7);B(base,silver,4.35,4.6,0,1,z-.7,z+.7);
+  {const steel=mat("#8f8b83",.4,.08),sign=mat("#0e1712",.5,0),green=mat("#4fe08a",.5,0,{emissive:"#3ddc7c",emissiveIntensity:.9});K.sheen(steel,"turnstile",{amount:.62});const z=I.turn;for(let k=0;k<6;k++){const x=-5.7+k*.98;B(base,steel,x-.13,x+.13,0,1,z-.7,z+.7);B(base,blackM,x-.1,x+.1,1,1.03,z-.5,z+.5);B(base,steel,x-.15,x+.15,.955,1,z-.72,z+.72);B(base,sign,x-.075,x+.075,.68,.83,z+.7,z+.708);beam(base,green,[x+.035,.795,z+.712],[x-.03,.725,z+.712],.014,.006);B(base,green,x-.04,x+.012,.712,.724,z+.709,z+.715);B(base,green,x-.04,x-.028,.712,.768,z+.709,z+.715);B(base,notice,x-.08,x+.08,.88,.93,z+.7,z+.706);B(base,sign,x-.045,x+.045,.47,.57,z+.7,z+.706);if(k<5)for(const e of [0,1])face(base,red,[x+.14+e*.7,.45,z],[x+.44-e*.0+e*.1,.52,z],[x+.44+e*.1,.9,z],[x+.14+e*.7,.95,z]);}
+    B(base,grey,-.02,2.6,0,1.1,z-.5,z+.5);B(base,white,-.06,2.64,1.1,1.14,z-.55,z+.55);B(base,pane,0,2.6,1.14,2.2,z+.46,z+.48);B(base,steel,3.2,3.45,0,1,z-.7,z+.7);B(base,steel,4.35,4.6,0,1,z-.7,z+.7);
     for(const [a,b] of [[W,-5.9],[4.65,E]]){B(base,pane,a,b,1,2.4,z-.02,z+.02);for(let x=a;x<b;x+=.12)B(base,silver,x-.01,x+.01,0,1,z-.01,z+.01);}}
 
   // Waiting hall: open on three sides over a glass screen on steel posts; benches, lit drinks machines, tall bar fence by the gangways.
@@ -90,11 +93,19 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
     for(const z of [-26,-29.5])for(const s of [-1,1])B(base,silver,X(s,6)-.2,X(s,6)+.2,.42,.46,z-.9,z+.9),B(base,silver,X(s,6)-.18,X(s,6)+.18,0,.42,z-.8,z-.72),B(base,silver,X(s,6)-.18,X(s,6)+.18,0,.42,z+.72,z+.8);
     for(const z of [-17.2,-18.2]){B(base,blackM,W+.1,W+.85,0,1.9,z-.45,z+.45);B(base,lit,W+.85,W+.86,.75,1.75,z-.38,z+.38);for(let y=.8;y<1.7;y+=.3)for(let q=-.32;q<.35;q+=.1)B(base,(Math.round(q*10)+Math.round(y*10))%3?octo:orange,W+.86,W+.88,y,y+.2,z+q-.03,z+q+.03);}}
 
-  // Deck edge: yellow line, short dark bollards by the columns, a life-ring on either side.
-  const ringY=new T.TorusGeometry(1,.17,6,14),buoy=mat("#cf4a28",.7,0);
+  // Deck edge: yellow line, short dark bollards by the columns, a white life-ring on the western railing.
+  const ringY=new T.TorusGeometry(1,.17,6,14),buoy=mat("#e6e5df",.7,0);
   both(s=>{for(const [a,b] of [[-35.4,-2.9],[2.9,36.6]])B(base,yellow,X(s,14.2),X(s,14.35),0,.008,a,b);
     for(const z of [-31.1,-25,-12.8,12.4,18.6,24.8,30.8]){tube(base,blackM,X(s,13.9),.22,z,.13,.44,.11,10);tube(base,blackM,X(s,13.9),.47,z,.19,.09,.16,10);}
-    for(const z of [15.46,-22.06])emit(base,buoy,ringY,X(s,12.96),1.35,z,.27,.27,.27,Math.PI/2);});
+    if(s<0)emit(base,buoy,ringY,X(s,12.5),.78,13.9,.3,.3,.3,Math.PI/2);});
+
+  // Iron at the shore corners (13 October 2022): a gate of bars with a fan of spikes in the last bay of the ground floor, the same fan over
+  // the end of the gallery, and a fence with spikes between the white base and the railing of the shore.
+  const iron=mat("#6d655e",.75,.2),rust=mat("#8a6a52",.85,.05),spokes=(x,y,z,R,n,ax,a0=0,a1=Math.PI*2)=>{for(let k=0;k<n;k++){const t=a0+(a1-a0)*k/n,q=r=>ax?[x+Math.cos(t)*r,y+Math.sin(t)*r,z]:[x,y+Math.sin(t)*r,z+Math.cos(t)*r];rod(base,iron,q(.1),q(R*(k%2?1:.93)),.011);}for(const r of [.1,R*.5])for(let k=0;k<n;k++){const t=a0+(a1-a0)*k/n,u=a0+(a1-a0)*(k+1)/n,q=v=>ax?[x+Math.cos(v)*r,y+Math.sin(v)*r,z]:[x,y+Math.sin(v)*r,z+Math.cos(v)*r];rod(base,iron,q(t),q(u),.012);}};
+  both(s=>{const x=X(s,12.75);for(let z=35.55;z<36.75;z+=.12)rod(base,iron,[x,.03,z],[x,1.35,z],.012);for(const y of [.1,1.35])B(base,iron,x-.02,x+.02,y-.02,y+.02,35.5,36.75);B(base,iron,x-.03,x+.03,0,2.9,35.47,35.53);spokes(x-s*.03,1.5,36.25,1.12,30,false);
+    spokes(X(s,13.1),5.4,36.3,1.2,30,false);for(const y of [5.45,5.95])rod(base,rust,[X(s,13.05),y,34.1],[X(s,13.05),y,36.6],.03);for(let z=34.2;z<36.4;z+=.16)rod(base,iron,[X(s,13.05),5.95,z],[X(s,13.05),6.2,z],.01);
+    const a=[17.75,42.72],b=[19.05,43.1],n=14,q=t=>[X(s,a[0]+(b[0]-a[0])*t),a[1]+(b[1]-a[1])*t];for(let k=0;k<=n;k++){const [u,v]=q(k/n);rod(base,iron,[u,.02,v],[u,1.3+(k%2)*.06,v],k%7?.012:.025);}for(const y of [.15,1.1]){const [c,d]=q(0),[e,f]=q(1);rod(base,iron,[c,y,d],[e,y,f],.018);}
+    const [e,f]=q(1);spokes(e,.35,f,.95,13,true,s<0?Math.PI*.5:-Math.PI*.5,s<0?Math.PI*1.5:Math.PI*.5);});
 
   // Gangways (29 August 2014): a decking of boards, yellow on the side of the building and red on the other, with battens across;
   // tube rails that slope down at the ends, posts, diagonals and wire mesh; wheels of the hoist on a beam over the stage.
@@ -134,9 +145,17 @@ window.WAN_CHAI_PIER_GROUND=(K,detail)=>{
   // The same board again in the passage.
   tst(-2.6,2.5,-1.2);
   // Over the turnstiles.
-  board(-4.6,2.42,I.turn+.2,1.5,.34,[["旅遊票或月票",0,.07,.1,"#23262a",zh],["Tourist Ticket or Monthly Ticket",0,-.09,.055,"#23262a"]],"#e3b92e");board(-2.9,2.42,I.turn+.2,1.2,.34,[["八達通",0,.07,.11,ink,zh],["Octopus",0,-.09,.07]]);board(-1.2,2.42,I.turn+.2,1.5,.34,[["八達通或代幣",0,.07,.1,"#23262a",zh],["Octopus or Token",0,-.09,.07,"#23262a"]],"#e3b92e");
+  const tz=I.turn+.2,down=(x,y,h,k)=>{B(base,k,x-h*.1,x+h*.1,y-h*.1,y+h*.5,tz+.052,tz+.058);face(base,k,[x+h*.36,y,tz+.056],[x-h*.36,y,tz+.056],[x,y-h*.5,tz+.056],[x,y-h*.5,tz+.056]);};
+  board(-5.72,2.42,tz,.96,.4,[["旅遊票或月票",0,.08,.1,"#23262a",zh],["Tourist Ticket or Monthly Ticket",0,-.1,.05,"#23262a"]],"#e3b92e");
+  board(-3.98,2.42,tz,2.36,.4,[["八達通",-.25,.08,.12,ink,zh],["Octopus",-.25,-.1,.08]]);board(-1.5,2.42,tz,2.42,.4,[["八達通",-.62,.08,.12,"#23262a",zh],["Octopus",-.62,-.1,.08,"#23262a"],["或",.02,.08,.12,"#23262a",zh],["or",.02,-.1,.08,"#23262a"],["代幣",.42,.08,.12,"#23262a",zh],["Token",.42,-.1,.08,"#23262a"]],"#e3b92e");
+  {const pale=mat(ink,.5,0);down(-4.85,2.42,.26,pale);down(-3.1,2.42,.26,pale);down(-2.52,2.42,.3,blackM);down(-.44,2.42,.3,blackM);
+    // Cards and tokens as plain coloured shapes of our own.
+    for(const [x,w] of [[-3.72,.28],[-1.83,.3]]){B(base,octo,x-w/2,x+w/2,2.33,2.51,tz+.052,tz+.056);B(base,orange,x-w/2,x-w*.1,2.33,2.42,tz+.056,tz+.058);B(base,token,x-w*.1,x+w/2,2.44,2.51,tz+.056,tz+.058);}
+    const coin=new T.CylinderGeometry(1,1,1,16),flat=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2);emit(base,red,coin,-.86,2.45,tz+.055,.085,.006,.085,flat);emit(base,brass,coin,-.74,2.4,tz+.059,.085,.006,.085,flat);}
   // Token board beside the machine.
   {const z=-9.23+.535;for(const [t,x,y,h,f] of [["八達通",L-.99,1.72,.06,zh],["Octopus",L-.99,1.6,.04,en],["Card",L-.99,1.54,.035,en],["購買代幣",L-.69,1.7,.055,zh],["Purchase",L-.69,1.35,.045,en],["Token",L-.69,1.28,.045,en]])letters({text:t,font:f,weight:600,at:[x,y,z],height:h,depth:0,colour:ink});}
   // On the long west side, between the columns of the upper floor (13 October 2022).
-  board(X(-1,12.62),4.75,18.64,5.4,.82,[["天星小輪往尖沙咀",.3,.17,.3,ink,zh],['"Star" Ferry To Tsim Sha Tsui',.3,-.2,.2]],blue,-Math.PI/2);
+  // The cloth has faded. The drawing at its right end, a boat before a clock tower, is our own and plainer than the printed one.
+  board(X(-1,12.62),4.75,18.64,5.4,.82,[["天星小輪往尖沙咀",-.35,.17,.3,ink,zh],['"Star" Ferry To Tsim Sha Tsui',-.35,-.2,.2]],"#6f90b4",-Math.PI/2);
+  {const k=mat("#dfe6ea",.7,0),x=X(-1,12.62)-.055,d=(z0,z1,y0,y1)=>B(base,k,x-.004,x,y0,y1,z0,z1);d(20.0,21.05,4.47,4.56);d(20.12,20.95,4.58,4.68);d(20.22,20.85,4.70,4.78);for(let z=20.3;z<20.8;z+=.12)d(z,z+.07,4.8,4.86);d(20.5,20.58,4.86,4.96);d(21.0,21.14,4.6,5.0);d(20.97,21.17,5.0,5.04);d(21.03,21.11,5.04,5.1);}
 };

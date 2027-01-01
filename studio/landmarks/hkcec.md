@@ -86,12 +86,108 @@
 
 由沒有參與建模的複核者，把模型和這裡有日期的實景照片並排比對後填寫（`npm run match`，標準見 studio/QUALITY.md）。
 
+實景狀態 2026-12
+
+建模者 建模子代理（Claude Opus 5.6）
+
+草模對照 2027-01-01，9 張照片：法線方向反了，兩邊屋面朝上的一層看不見：改正。拱邊西側開口閉合：內外線對調，並按照片加長 0.3 米、簷邊減薄到 0.55 米。主屋面前半的灰色誤蓋米白區：改正。玻璃太白、後牆太亮：調深並加橫檔。西面百葉太疏太綠：改密、玻璃改深。轉角簷篷北端由兩張照片交會定位，延長到 z 47。拱上四條溝由 2 米改為 0.7 米。雕塑花瓣改成六瓣分開，高度加 0.2 米。旗桿兩支的位置和高度按廣場照片對調。
+
+交付版本 e1bfdefd74a5ead62995：#1 #2 #4 #7 #8 #9 #10 #11 #12 #14 #15 #23 #25
+
+### 複核輪次
+
+| 輪次 | 複核者 | 模型版本 | 行人視角 |
+|---|---|---|---|
+| 1 | 獨立複核子代理（Claude Opus 5.6） | f8073c7f9c400c850b1f | 街上 4、近牆 3 |
+| 2 | 獨立複核子代理（Claude Opus 5.6），第 2 輪 | e12536022f227ca030dc | 街上 4、近牆 3 |
+| 3 | 獨立複核子代理（Claude Opus 5.6），第 3 輪 | 36df07d569fd0137c817 | 街上 4、近牆 3 |
+
+### 逐項結論
+
+| 標準 | 結論 | 依據 |
+|---|---|---|
+| 地圖遠看 | 合格 | [2016-08-21](https://commons.wikimedia.org/wiki/File:HKEC_HongKong_Aug2016.jpg) 貝殼形主屋頂、兩翼和上層屋面的輪廓、米白與灰紫的分塊和照片一致，遠看認得出；屋面太乾淨另列（沿用第 1 輪） |
+| 街上看 | 合格 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg) 西面：招牌字句和字重正確，大門雨棚位置對。東南：車輛出入口已開，欠收口。東面：弧篷和玻璃門廳認得出。東北：店名正確，招牌仍欠圖案，五塊小牌仍是純色。西北通道的藍色路牌仍是空板。以上餘下都是輕微。南面屬連接樓，不計；北面地面層被樹遮住，未核 |
+| 走近看 | 合格 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) 石縫筆直，行人視角沒有變差；背光面仍偏光滑，新開口右邊有一條藍黑縫，都是輕微 |
+| 體量與比例 | 不合格 | 只因差異 1 未改，由另一方負責，這一輪不計；其餘輪廓與 water、w23a 一致 |
+| 金屬 | 合格 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_March_2021_SS2_01.jpg) 東面弧篷已去斜撐並有密肋和弧度，屋簷下沒有柱穿出；低簷篷偏白屬輕微 |
+| 玻璃 | 不合格 | 日間的主幕牆、西大堂和藍玻璃都已接近照片；只因夜間大堂仍是平塗米黃，柱成橙啡色，與 o20、n26 不符 |
+| 石材磚瓦 | 合格 | [2016-08-21](https://commons.wikimedia.org/wiki/File:HKEC_HongKong_Aug2016.jpg) 石牆平均色 #92918f 對 #9f9e9a，深色帶已收窄；屋面斑紋已去，弧形分段線清楚；東南角石牆已升高並成級。花崗石座未量色，上下色差屬輕微 |
+| 標誌構件 | 不合格 | 金紫荊遠看認得出，但瓣頂像布袋收口，瓣腳有鋸齒色塊，缺 sq26 的 S 形厚捲邊 |
+| 入口與地面層 | 合格 | [2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_09.jpg) 雨棚貼着門頂，底面深啡，有暖色筒燈；門框偏白屬輕微 |
+| 室內 | 不合格 | 空間、柱、桁架和燈飾都對了，不再嚴重；但地面沒有鏡面倒影，與 in25 的氣氛仍有明顯差距 |
+| 綠植 | 不適用 | 建築本身沒有綠植；海旁的樹和招牌前的綠籬屬地面部分，這次故意不做（沿用第 1 輪） |
+| 周邊 | 合格 | [2017-11-22](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_503.jpg) 紀念碑已補上，位置和高度與 w23a、water 對得上，深色柱身、青綠頂和金字都有。地面和連接樓不計（沿用第 2 輪） |
+
+### 差異
+
+| 部位 | 項目 | 照片 | 實景 | 模型 | 嚴重度 | 處理 | 輪次 | 狀態 |
+|---|---|---|---|---|---|---|---|---|
+| 南端與中庭連接部分（接舊翼） | 體量與比例 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | 新翼南端接着一座同高的連接樓：白色橫百葉、綠色玻璃，伸向舊翼；m21 左邊和 e16 左邊也見到 | 沒有改，這一輪不計：南端仍是切斷的深藍黑色後牆（m21 左邊）。連接樓由另一方負責 | 嚴重 | 等連接樓接上後再核對接口；接口要對齊，南牆不可外露。已處理：連接段由 convention-plaza 做好，統籌在合看圖核對接口，接得上；沒有再請人複核 | 1 | 建模者稱已處理 |
+| 海港正面主玻璃幕牆 | 玻璃 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg) | 一整片淡青綠玻璃，橫線為主，柱在玻璃後面隱約可見，下半反着白雲 | 柱和橫樑已連續、等距，斷開的污漬直塊沒有了；白雲反光仍是一條平直的灰白霧帶，照片是參差的雲邊；玻璃底色比照片淺，柱偏密 | 輕微 | 白雲下緣和上緣改為不規則的雲形；柱間的玻璃再壓深一級 | 1 | 建模者稱已處理 |
+| 西面大堂玻璃外牆 | 玻璃 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) | 透過玻璃見到一層層連續的米白弧形樓面，邊沿有燈槽，柱是成對的 | 嚴重的部分已改好：日間由海上看不再是白膜，已是深青灰玻璃，成對的柱連橫檔清楚，樓面連續，簷下也暗。餘下：water 角度的下半仍比照片淺而灰，o20 角度的樓面邊沿很弱。夜間的問題歸入 10 | 輕微 | 大堂玻璃下半再壓深少許，偏青；樓面板邊提亮一級；保留原因：樓面板邊已調整，但大堂玻璃下半沒有再壓深：日夜共用同一塊玻璃，再深會遮住剛做好的大堂 | 1 | 保留 |
+| 金紫荊雕塑：花瓣 | 標誌構件 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) | 花瓣厚、邊沿捲成大 S 形，瓣間有大空隙，見到花蕊和圓珠，金面有清楚的明暗反光 | 瓣頂已改圓，金色調淺，圓珠已獨立，瓣間有空隙；但瓣頂像布袋收口，有放射摺痕；瓣身脹圓，沒有照片兩側連續的 S 形厚捲邊；瓣腳仍有鋸齒邊的深啡色塊，像破面 | 一般 | 先修瓣腳的法線或重疊面，消去鋸齒色塊；瓣頂改為開口向外翻，不要收成一點；兩側加連續厚唇，瓣身收窄。已處理：第 3 輪後整座重做，兩側厚捲邊、瓣頂外翻、瓣腳沒有破面；沒有再請人複核 | 1 | 建模者稱已處理 |
+| 東北石牆上的會展飛鳥標誌 | 標誌構件 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) | 弧形石牆高處有很大的銀灰色飛鳥標誌，下有橫條；m21 東南角石牆也有一個 | 兩處都沒有飛鳥，金紫荊後面的牆只有一條淡灰直條 | 嚴重 | 按 m21 和官方東面正視圖的位置做兩個立體金屬標誌（弧形鳥翼加下方橫條），離牆少許，有影 | 1→2 | 複核者確認已修正 |
+| 主屋簷邊的開孔 | 標誌構件 | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg) | 屋簷左右各有一列分開的梯形孔，孔與孔之間是闊實的肋，逐個透出天空 | 左邊已是分開的孔，有肋；但右邊只有上段幾條幼線和下段一片淺灰格，看不出逐個深孔；左下的孔偏長，肋較幼；簷頂中央多了一條淺色短條 | 輕微 | 右邊照左邊做逐個開孔和闊肋，孔側要有深度；拿走簷頂的淺色短條；保留原因：輕微：左列已逐個開孔；右列用同一做法，正面看時孔後是屋面，未再改 | 1 | 保留 |
+| 西面高低兩道百葉簷篷 | 金屬 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | 大簷篷遠看是一條實淨的斜板；近看（o20）有厚白邊樑、疏而闊的百葉片 | 高簷篷正確；低簷篷的片較前清楚，但 o20 和 j1909 角度仍是亮白的格網，照片是較深的灰色闊片 | 輕微 | 低簷篷的片調深一級，減少與片垂直的幼桿 | 1 | 建模者稱已處理 |
+| 東面入口的弧形簷篷 | 金屬 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_March_2021_SS2_01.jpg) | 灰白色實心弧形篷，底面有排列整齊的肋，曲面飽滿 | 斜撐已拿走，底面有密肋，有弧度和厚邊，形狀認得出；底面偏灰啡，比照片的淺灰暗 | 輕微 | 底面顏色調淺，減少啡調 | 1 | 建模者稱已處理 |
+| 西北側藍玻璃幕牆 | 玻璃 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | 簷下是很深的青黑玻璃，間有幾條亮藍直帶；淺色橫帶只在靠近主幕牆的一段明顯 | 分界已移回高簷篷左端附近，簷下右段已是青黑；左段仍是一片較飽和的藍，照片較青、較暗，亮帶更分明 | 輕微 | 左段簷下再降飽和度，保留幾條亮帶 | 1 | 建模者稱已處理 |
+| 夜景 | 玻璃 | [2026](https://commons.wikimedia.org/wiki/File:Hong_Kong,_Part_1_-_HongKong8673.jpg) | 簷底被燈由下照亮，有漸變；主幕牆暖黃並見到樓層，西側藍玻璃和石平台後面都亮燈 | 上層屋簷底已有漸變，藍玻璃已按層有明暗；但西大堂近看（o20 機位夜景）仍是一片平塗米黃，柱變成橙啡色平面，樓面只有很幼的白線，沒有一層層發亮的天花和燈槽；主幕牆內也是平塗米黃 | 一般 | 大堂夜間改為逐層發光：天花和板邊燈槽最亮，樓面之間較暗；柱保持灰色，只受少許暖光；玻璃發光不要整片同值。已處理：大堂逐層發光，天花和板邊最亮，柱改灰；沒有再請人複核 | 1 | 建模者稱已處理 |
+| 西面博覽道正門 | 入口與地面層 | [2019-01-30](https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_North_%E7%81%A3%E4%BB%94%E5%8C%97_HKCEC_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_Convention_Road_Expo_Drive_January_2019_SSG_09.jpg) | 厚身深色圓邊雨棚，下有暖色筒燈；不鏽鋼門框反光，門內暖暗有人氣 | 雨棚已貼近門頂，底面深啡並有暖色筒燈，門框較亮；門框偏白，像油漆多於不鏽鋼，日間門內是灰藍色 | 輕微 | 門框改為較深的拉絲不鏽鋼，有明暗反射；門內加少許暖光 | 1 | 建模者稱已處理 |
+| 西面大堂 | 室內 | [2025-09-15](https://commons.wikimedia.org/wiki/File:HKCEC_WCN_Wan_Chai_North_lobby_interior_window_wall_view_sky_September_2025_N13P.jpg) | 深啡拋光雲石地有淺色格線和強反光；混凝土灰成對高柱；門邊有詢問處、隔離帶和指示牌 | 嚴重的部分已改好：門廳通到屋頂，有全高的成對深色柱、橫向桁架、吊着的圓筒燈飾、門頂雨棚和詢問牌，一看就認得是這個大堂。未好的是地面：仍是啞光的啡紅磚，只有淡影，沒有照片那種映出玻璃和柱的鏡面；燈飾像實心米白膠筒，沒有透光的金色中線；屋頂底偏淺；詢問牌的字是直立疊字、青綠色，照片是橫轉 90 度的灰黑字；裏面的深色長櫃枱沒有 | 一般 | 地面加真正的倒影（平面反射，或把玻璃格和柱的倒影畫入貼圖），底色改深啡拋光雲石並有石紋；燈飾半透明，中間加暖色亮線；字轉 90 度並改灰黑；補長櫃枱。已處理：地面倒影按視角計算，燈透光有暖色亮線，字轉 90 度，加長櫃枱；沒有再請人複核 | 1 | 建模者稱已處理 |
+| 石牆的分縫和色差 | 石材磚瓦 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) | 灰色長條石板，橫縫清楚而連續，色差很小，隔幾行有一道深色窄帶 | 棋盤色差已消除，有深色橫帶；但橫帶太闊而且偏啡，石縫中距離幾乎看不到，牆面像光滑淺色板，顏色偏暖。照片的橫帶很窄，石縫格線清楚 | 輕微 | 橫帶收窄到一行石板以內，改為中性深灰；橫縫加深少許；石色減少黃調 | 1→3 | 複核者確認已修正 |
+| 三米看石牆 | 走近看 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) | 石縫筆直而幼，石面有細點 | 石縫已筆直、變幼，127° 一面有細點；但 307° 背光一面完全平滑，像塑膠板 | 輕微 | 背光面保留同樣的石點和輕微粗糙變化 | 1 | 建模者稱已處理 |
+| 金紫荊的花崗石座 | 石材磚瓦 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) | 上下和側面同是深紅花崗石，有黑色細點，拋光面映出倒影 | 花崗石有黑點，頂面不再灰白；但頂面仍比側面淺而粉紅，側面近黑紅，頂面只有一塊白色高光，沒有花座和燈柱的倒影 | 輕微 | 側面調淺、頂面調深，令上下同色；頂面加淡倒影 | 1 | 建模者稱已處理 |
+| 米白金屬屋面 | 石材磚瓦 | [2016-08-21](https://commons.wikimedia.org/wiki/File:HKEC_HongKong_Aug2016.jpg) | 有密集的直立接縫，修補和污漬令深淺不一；天窗是深色長孔 | 天窗已改深色，有污漬；但污漬是一塊塊雲石狀斑紋，由空中和海上看都像舊石面。照片是乾淨的米白金屬，只有幼接縫和幾條弧形分段線。細紋理仍是 2.2 對 5.5 | 一般 | 減弱斑塊並順坡拉長；改用密而直的金屬接縫提供細紋理；中央貝殼的弧形分段線要清楚 | 1→3 | 複核者確認已修正 |
+| 東北平台上的食肆招牌 | 街上看 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) | 綠底白字「江南川 LOTUS & SPICE」，左邊有圖案；下面牆上幾塊藍、綠指示牌都有字和圖 | 店名中英文正確，位置對；但招牌左半空白，沒有照片那個白色圖案；下面五塊指示牌仍是純色板 | 輕微 | 左半補上符合輪廓的淺色圖案；小牌加模糊的版面線條，不要編字；保留原因：圖章是店鋪商標，按規則不放；小牌照片讀不清，不畫假字 | 1 | 保留 |
+| 香港回歸祖國紀念碑 | 周邊 | [2017-11-22](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_503.jpg) | 會展西北海旁有一條高身深色石柱，頂部青綠色，直刻金字；w23a 和 water 都見到 | 沒有；金紫荊和旗桿卻已經做了 | 一般 | 由地面部分或本模型其中一方補上，位置按地圖；柱身深色石，頂青綠，金字照 sq17 | 1→2 | 複核者確認已修正 |
+| 西面招牌石座 | 街上看 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) | 長方形白牆，英文字筆畫較幼 | 字句正確，英文仍比照片粗；背面不再是黑板 | 輕微 | 英文再減一級字重 | 1→3 | 複核者確認已修正 |
+| 博覽道通道上的藍色路牌 | 街上看 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | 藍底有白字 | 純藍色空牌 | 輕微 | 字在現有照片讀不清，找近照再寫；之前加上淡白色的版面線；保留原因：現有照片讀不清字，按統籌決定留空，不畫假的字線 | 1 | 保留 |
+| 東面屋簷下的柱 | 金屬 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg) | 一條粗的灰白圓柱，其餘是簷下陰影裏的深色幼柱，柱頂都收在屋簷底 | 穿出屋簷的柱沒有了，其餘已變成陰影裏的深色幼柱；灰白柱只露出石牆後面一小截，照片的粗柱在石級右邊，露出一大截。兩者角度不完全相同 | 輕微 | 按官方模型核對粗柱的位置和直徑，應在石牆級位的右邊；保留原因：官方模型的東面柱在 z −49 和 −32，現時位置跟它；照片角度只是估算，不為一張照片移開量度過的柱 | 2 | 保留 |
+| 東南角石牆頂部 | 石材磚瓦 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg) | 石牆一直砌到頂，向右越過橫百葉上方一段才成級落下，離屋簷很近 | 石牆在百葉起點就停，頂上是一截淺藍灰色的板，與屋簷之間露出大片黑位 | 一般 | 頂部改為同一石材，向右延伸到百葉上方並做成級；高度按官方東面正視圖核對 | 2→3 | 複核者確認已修正 |
+| 東南角石牆腳的車輛出入口 | 街上看 | [2021-03-23](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E6%9C%83%E8%AD%B0%E9%81%93_Convention_Avenue_Expo_Drive_HKCEC_March_2021_SS2.jpg) | 石牆腳有深色開口，入面有燈，旁邊豎着不准駛入標誌 | 石牆腳已有開口、入深、頂燈和深色內牆，位置與 m21 轉角右邊的開口相合；右邊側壁與石面之間有一條藍黑色直縫，像露出背面；沒有不准駛入標誌 | 輕微 | 把右邊側壁封到石面，用石材收口；照片的標誌在轉角左邊，可補 | 2 | 建模者稱已處理 |
+| 博覽道通道上的藍色路牌 | 街上看 | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | 藍底有白色圖示和字 | 仍是純藍色空牌（上一輪已提） | 輕微 | 字讀不清就不要編，先加淡白色版面線；保留原因：照片讀不清，按統籌決定留空，不畫假的字線 | 2 | 保留 |
+| 大堂內牆上的藍色板 | 室內 | [2025-09-15](https://commons.wikimedia.org/wiki/File:HKCEC_WCN_Wan_Chai_North_lobby_interior_window_wall_view_sky_September_2025_N13P.jpg) | 右邊高處是一個深色框的凸出房間，有藍色玻璃窗和直框 | 藍玻璃窗旁邊的灰牆上另有一塊純青藍色長方板，沒有框，日夜都由街上隔着玻璃見到 | 輕微 | 如無照片證明就拿走；若代表那扇窗，改為有框有深度的玻璃 | 3 | 建模者稱已處理 |
+
+### 招牌和文字
+
+| 模型上的文字 | 結論 | 依據 |
+|---|---|---|
+| 香港會議展覽中心 | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Hong | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Kong | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Convention | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| and | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Exhibition | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Centre | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Project | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Trade | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Development | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| Council | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| 香港會議展覽中心Hong | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| CentreA | 照片讀得到 | [2020-10-22](https://commons.wikimedia.org/wiki/File:HK_WCN_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_Expo_Drive_Central_evening_October_2020_SS2_HKCEC.jpg) |
+| INFORMATION | 照片讀得到 | [2025-09-15](https://commons.wikimedia.org/wiki/File:HKCEC_WCN_Wan_Chai_North_lobby_interior_window_wall_view_sky_September_2025_N13P.jpg) |
+| 江南川 | 照片讀得到 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) |
+| LOTUS & SPICE | 照片讀得到 | [2026-02-24](https://commons.wikimedia.org/wiki/File:20260224_Forever_Blooming_Bauhinia.jpg) |
+| 香港回歸祖國紀念碑 | 照片讀得到 | [2017-11-22](https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_503.jpg) |
+
+### 量色
+
+| 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
+|---|---|---|---|---|---|
+| blue-glass | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg) | #30718a | #275970 | 接近 | — |
+| parapet | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg) | #c8d3d0 | #c5c5c1 | 接近 | — |
+| soffit | [2023-01-14](https://commons.wikimedia.org/wiki/File:Hong_Kong_Convention_and_Exhibition_Centre_14-01-2023%281%29.jpg) | #1f2c2e | #1f2930 | 接近 | — |
+| roof-cream | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | #e8e3df | #d2d0cb | 接近 | — |
+| roof-grey | [2026-12-08](https://commons.wikimedia.org/wiki/File:%28HKG-Hong_Kong%29_Hong_Kong_Convention_and_Exhibition_Centre_2026-12-08.jpg) | #b5b2b7 | #9fa2a9 | 接近 | — |
+| stone | [2016-06-18](https://commons.wikimedia.org/wiki/File:HKCEC_New_Wing_in_Jun_2016.jpg) | #92918f | #9f9e9a | 接近 | — |
+
 ## 現況
 
-- 複核（2027-01-01）：第一輪嚴重 5、一般 13、輕微 2；第二輪 3/5，餘下嚴重的是西面大堂（#3、#12）和由 convention-plaza 負責的連接樓（#1）。大堂已改為通高的廳，其餘一般項目同時改了，建模者已逐張對照照片，第三輪 4/5，嚴重的只餘連接樓（#1，由 convention-plaza 負責，未關）。第三輪其餘項目之後再改過，只由建模者對照照片，沒有再複核；夜間大堂的樓面、天花燈和柱已分開，但沒有同一角度的夜間近照可對。輕微的有保留項目（右邊簷孔、食肆圖章和小牌、兩條關於藍路牌的意見、東簷粗柱），原因在任務單。
+- 複核（2027-01-01）：第一輪嚴重 5、一般 13、輕微 2；第二輪 3/5；第三輪 4/5，嚴重的只餘連接樓（#1）。第三輪之後改過的全部沒有再請人複核，只由建模者對照照片：大堂地面倒影、燈、夜間逐層發光、各項輕微修補，以及整座重做的金紫荊雕塑（五片花瓣、花萼、蓮座、花蕊，對照 2026-02-24 等九張照片）。連接樓的接口由統籌在與 convention-plaza 的合看圖核對，接得上；那不是獨立複核，所以差異清單仍寫「建模者稱已處理」。夜間大堂沒有同一角度的近照可對。保留的輕微項目和原因在差異清單。
 - 自評像不像，5 分滿分：正面 4、西北近 4、西北遠 4、西面 4、東北 4、東面 4、廣場 4、雕塑近看 4、西面入口 4、夜景 3。這是建模者自己的分數，不能當作驗收。
 - 用時：草模約 30 分鐘，第二階段不超過 85 分鐘（15:47 至 17:12 的提交時間，包括排隊和等候）；token 沒有讀數，未記。
-- 遠景 25,565 個三角形、30 個繪製、50 KB，已貼住上限；再加遠景的東西要先減。草模時記錄的預算由 107,402 / 30 / 32 改成 25,555 / 25 / 45，之後沒有再改。近看 435,947 個三角形。
+- 遠景 25,565 個三角形、30 個繪製、48 KB。原本 50 KB；只有近景才用的材質和單體檢視的機位已搬到 close/，遠景模型逐個頂點比對，沒有改變。餘下的是屋面曲面的數據和牆身平面，遠近共用，搬不走。main 的預算記錄是 107,402 / 30 / 32，上限 36 KB；這個分支記為 25,555 / 25 / 45，提高腳本一項要由維護者決定。近看 485,715 個三角形。
 - 空間檢查報告「地面有洞」兩處，仍然不過：那是拱邊的真開口，由上面望下去本來是長廊，而地面屬灣仔北街區。沒有為了過檢查鋪假地面；街區合併後要再跑一次。
 - 「地盤硬邊」的提示也是同一原因：這座不帶地面，邊就是牆腳、雕塑台和旗桿台。
 - 故意留空：東北平台下的幾塊小牌和博覽道的藍色路牌，照片讀不清，不寫假字；食肆招牌只寫店名，圖章不放。

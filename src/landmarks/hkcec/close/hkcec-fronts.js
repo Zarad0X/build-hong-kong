@@ -11,7 +11,7 @@
   for(const{front,y}of K.terraces)rail({path:out(front,-.32).map(q=>[q[0],y,q[1]]),height:.68,infill:"glass",posts:0,top:.045,topShape:"flat",fixings:"channel",colour:"#b9bfbf",pane:2.4});
   // A pair of doors with its frame, standing in the wall at x, z, which faces a.
   const doors=(x,y,z,a,{w=2.3,h=2.45,k=frame,glass=leaf,bar=.2,pull=false}={})=>{const c=Math.cos(a),s=Math.sin(a),at=(u,v,d)=>[x+c*u+s*d,y+v,z-s*u+c*d],b=(mt,u,v,d,ww,hh,dd)=>box(body,mt,...at(u,v,d),ww,hh,dd,a);
-    b(glass,0,h/2,.05,w,h,.05);for(const u of[-w/2,0,w/2])b(k,u,h/2,.09,bar*(u?1:1.3),h,.16);for(const v of[.1,h-.06])b(k,0,v,.09,w+bar,bar*1.2,.16);b(k,0,1.02,.09,w,.07,.1);
+    b(glass,0,h/2,.11,w,h,.05);for(const u of[-w/2,0,w/2])b(k,u,h/2,.09,bar*(u?1:1.3),h,.16);for(const v of[.1,h-.06])b(k,0,v,.09,w+bar,bar*1.2,.16);b(k,0,1.02,.09,w,.07,.1);
     if(pull)for(const u of[-.16,.16]){b(steel,u,1.15,.24,.035,.62,.035);b(steel,u,.86,.17,.035,.035,.15);b(steel,u,1.44,.17,.035,.035,.15);}};
   for(const y of[10.35,17.85,25.15]){doors(23.6,y,104.95,face(.28,.96));doors(-34.2,y,102.1,face(-.42,.9));}
   for(const y of[17.7,25.2,32.8]){doors(47.3,y,88.3,face(.9,.42));doors(-57.6,y,83.1,face(-.52,.85));doors(-70.2,y,75.4,face(-.52,.85));}

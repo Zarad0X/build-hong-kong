@@ -23,7 +23,7 @@
   const column=(x,z,r,y0,y1,rings=1.875)=>{tube(body,shaft,x,(y0+y1)/2,z,r,y1-y0);for(let y=y0+rings;y<y1-.3;y+=rings)tube(body,collar,x,y,z,r+.045,.09);};
   const spots=(poly,y,step,size=.26)=>{const xs=poly.map(q=>q[0]),zs=poly.map(q=>q[1]);for(let x=Math.min(...xs)+step/2;x<Math.max(...xs);x+=step)for(let z=Math.min(...zs)+step/2;z<Math.max(...zs);z+=step)if(K.inside(poly,x,z))box(body,lamp,x,y,z,size,.05,size);};
   // A storey's back wall: one pale surface with a light trough under the ceiling and a dark skirting.
-  const storey=(pts,y0,y1,k)=>{wall(k,pts,y0,y1);strip(cove,pts,y1-.75,.18,.02,.24);strip(collar,pts,y0,.22,-.08,.09);};
+  const storey=(pts,y0,y1,k)=>{wall(k,pts,y0,y1);for(let i=1;i<pts.length;i++){const q=[pts[i-1],pts[i]];strip(cove,q,y1-.75,.18,.02,.24);strip(collar,q,y0,.22,-.08,.09);}};
 
   // ---- the hall under the arch: two foyers, then one tall room up to the roof.
   const{bow,inner,inset}=p,core=[[-42,96.6],...p.core.slice(1,-1),[44.8,90]],foyer=[...inset,...rev(core)];
@@ -33,7 +33,7 @@
     // One bright cloud with ragged edges, above the long terrace and left of the middle; the rest stays clear.
     const P=walk(bow,1.55),n=P.length,top=x=>x<-26?0:x<-14?31+(x+26)*.5:x<3?37:x<17?41.5-(x-3)*.75:0;for(let i=0;i<150;i++){const a=Math.floor(rng()*n),e=top(P[a][0]);if(!e)continue;const r=(1+rng()*rng()*3.4)/50.6*h,x=(a+rng())/n*w,y=Y(27+(e-27)*Math.sqrt(rng())),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(220,233,236,.13)");g.addColorStop(.6,"rgba(214,228,232,.08)");g.addColorStop(1,"rgba(210,224,230,0)");c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);}
     cloud(c,w,h*.72,7,.12,h*.4);},{off:-.05,night:0});
-  storey(core,11.3,18.1,warm);storey(core,18.6,25.6,cream);flat(marble,foyer,11.32);flat(marble,foyer,26.12);flat(marble,foyer,18.62);
+  storey(core,11.3,18.1,warm);storey(core,18.6,25.6,cream);flat(marble,foyer,11.32);flat(marble,foyer,26.15);flat(marble,foyer,18.65);
   for(const y of[18.1,25.6]){flat(ceiling,foyer,y,{down:true});spots(foyer,y-.05,4.2,.2);strip(pale,inset,y-.1,.62,-.12,.02);}
   // Long pale curtains hang behind the two lowest rows of glass.
   {const pleats=K.hk.canvas(256,8,c=>{for(let x=0;x<256;x+=8){const v=Math.round(150+Math.sin(x*.19)*10+(x/8%2?16:-16));c.fillStyle=`rgb(${v-6},${v+6},${v+4})`;c.fillRect(x,0,8,8);}}),k=new T.MeshStandardMaterial({map:pleats,roughness:.95,side:T.DoubleSide,emissive:"#8a7a55",emissiveIntensity:0});lights.push([k,0,.8]);pleats.wrapS=pleats.wrapT=T.RepeatWrapping;pleats.repeat.set(1/5,1);

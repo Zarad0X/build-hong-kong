@@ -14,8 +14,10 @@ window.buildHkapa=detail=>{
   const group=name=>{const g=new T.Group();g.name="hkapa_"+name;root.add(g);return g;};
   const G={theatre:group("theatre"),wing:group("wing"),annex:group("annex"),atrium:group("atrium"),garden:group("garden")};
   const m={
-    concrete:mat("#b9b3aa",.93,0),      // narrow upright tiles of 1985, in the sun #cdc4b5 (2015-12), overcast #cecabf (2019-03)
-    fresh:mat("#c6c1b9",.93,0),         // strips below the copings, newly coated: 5 to 12 % paler (2022-12, 2019-03)
+    concrete:mat("#b3ada1",.93,0),      // narrow upright tiles of 1985, in the sun #cdc4b5 (2015-12), overcast #cecabf (2019-03)
+    plain:mat("#b3ada1",.93,0),         // the same tiles on low walls and indoors, without the joints at each floor (2022-11)
+    under:mat("#9a907c",.93,0),         // walls of the drive, in shade but lit by its lamps (2019-03: #7a7a70 to #8d8c84)
+    fresh:mat("#c2bcb1",.93,0),         // strips below the copings, newly coated: 5 to 12 % paler (2022-12, 2019-03)
     coat:mat("#d0cdc5",.9,0),           // white-painted top floor behind the frame (2022-12)
     annex:mat("#b5b3ad",.9,0),          // painted render of the annex, paler and greyer (2022-11)
     white:mat("#d3d4d4",.6,.05),        // steel frame on the roof (2022-12: #d0d1d4)
@@ -24,22 +26,22 @@ window.buildHkapa=detail=>{
     bay:mat("#2a323c",.18,.12),         // folded glass corner of the annex (2022-11: #424e5c east, #85868c north)
     atrium:mat("#26364a",.16,.15),      // dark blue glass over the atrium
     curtain:mat("#4f6f68",.2,.1),       // green-tinted glass of the amphitheatre (official model)
-    frame:mat("#8b918f",.5,.3),
-    louvre:mat("#57564f",.7,.1),black:mat("#22252a",.5,.2),dark:mat("#1d1d1c",.95,0),grid:mat("#aaa79f",.85,0),
+    frame:mat("#8f8f8a",.6,.05),
+    louvre:mat("#57564f",.7,.1),black:mat("#2b2b2c",.6,0),dark:mat("#1d1d1c",.95,0),grid:mat("#aaa79f",.85,0),
     sky:mat("#26364a",.16,.15),         // the glazed part of the amphitheatre roof
-    space:mat("#4f7288",.5,.2),slats:mat("#5d3a33",.7,.05),band:mat("#d2d0c8",.6,.05),
+    space:mat("#4f7288",.5,.2),slats:mat("#6b4840",.8,0,{emissive:"#5d3f36",emissiveIntensity:.32}),band:mat("#d2d0c8",.6,.05),
     sheet:mat("#b6ab97",.7,.1),strip:mat("#cbbfa8",.7,.1),pale:mat("#aeb8b8",.9,0),dull:mat("#6d675d",.95,0),grey:mat("#8f8d86",.9,0),
-    plant:mat("#a3a29b",.8,.1),pave:mat("#77746e",.95,0),step:mat("#cbc4b2",.9,0),slate:mat("#5a5855",.9,0),lattice:mat("#d5c4ae",.6,0),soil:mat("#4b523d",1,0),posters:["#7d2b3e","#8a5232","#1d205c"].map(c=>mat(c,.8,0)),stripe:mat("#7f7b72",.9,0)
+    plant:mat("#a3a29b",.8,.1),pave:mat("#77746e",.95,0),step:mat("#cbc4b2",.9,0),slate:mat("#5a5855",.9,0),lattice:mat("#d5c4ae",.6,0),soil:mat("#48463a",1,0),posters:["#7d2b3e","#8a5232","#1d205c"].map(c=>mat(c,.8,0)),stripe:mat("#7f7b72",.9,0)
   };
   const L=S.levels,U=S.uprights,skin=S.skin;
-  skin(hk,m.concrete,"tile",{levels:L.old,at:U.old});skin(hk,m.fresh,"tile",{levels:[],at:U.old});skin(hk,m.annex,"render",{levels:L.annex,at:U.annex,joint:.032,gap:"#16171a"});
+  skin(hk,m.concrete,"tile",{levels:L.old,at:U.old});skin(hk,m.plain,"tile");skin(hk,m.under,"tile");skin(hk,m.fresh,"tile",{levels:[],at:U.old});skin(hk,m.annex,"render",{levels:L.annex,at:U.annex,joint:.018,gap:"#16171a"});
   skin(hk,m.step,"block",{pitch:.3,joint:.006,gap:"#57534a",run:[2,.25]});skin(hk,m.coat,"render",{});skin(hk,m.slats,"slats",{gap:"#0b0908"});skin(hk,m.pave,"pave",{joint:.008,pitch:.3});skin(hk,m.sheet,"seam",{pitch:.42,joint:.03,run:[0,1]});skin(hk,m.strip,"seam",{pitch:.42,joint:.03,run:[.7071,.7071]});
   skin(hk,m.band,"seam",{pitch:.3,joint:.06,run:[.7071,.7071],gap:"#8c8d88"});skin(hk,m.white,"seam",{pitch:1.5,joint:.012,run:[1,0],gap:"#6d7072"});
   // Dark glass: what the panes give back was read on the photographs named in the note.
   const near=far?null:S.near?.(P,m),clad=window.HK_PROPS.cladding({hk,across:60,roofs:80,seed:"hkapa"});
   clad.glass(m.glass,{sky:"#25282a",town:"#0f1011",mirror:.3,pane:[4.8,2.95]});clad.glass(m.pane,{sky:"#434e5b",town:"#26282c",mirror:.45,pane:[1.1,2.4]});
   clad.glass(m.bay,{sky:"#767880",town:"#2f3842",mirror:.5,pane:[1.35,1.4],tilt:.35});clad.glass(m.atrium,{sky:"#43545f",town:"#1f2629",mirror:.4,pane:[2.2,2.2]});clad.glass(m.sky,{sky:"#4a555c",town:"#222a30",mirror:.5,pane:[1.5,1.5]});clad.glass(m.curtain,{sky:"#a3b7af",town:"#4f6660",mirror:.4,pane:[1.45,2.8]});
-  clad.metal(m.louvre,{sky:"#8b8980",town:"#5b5952",ribs:{pitch:95,width:50,depth:60,run:"across",behind:.15}});
+  clad.metal(m.louvre,{sky:"#4f4d47",town:"#2c2b28",ribs:{pitch:95,width:50,depth:60,run:"across",behind:.15}});
 
   // Plain triangles are gathered by group and material: one mesh each.
   const bags=new Map(),put=(g,k,...p)=>{let by=bags.get(g);if(!by)bags.set(g,by=new Map());let a=by.get(k);if(!a)by.set(k,a=[]);for(const q of p)a.push(...q);};

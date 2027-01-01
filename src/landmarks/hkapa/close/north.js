@@ -25,7 +25,7 @@
     for(const u of[2.7,7.2]){pipe(a,m.frame,[F(u,0,.2),F(u,8.9,.2)],.1);pipe(a,m.red,[F(u+.45,0,.2),F(u+.45,6,.2)],.06);}pipe(a,m.pipe,[F(.5,6.4,.6),F(8,6.4,.6)],.28,12);pipe(a,m.red,[F(.3,4.9,.5),F(12,4.9,.5)],.05);
     for(const u of[4.6,9.3])bar(a,m.warm,F(u,5.2,.1),F(u+.5,5.2,.1),.14,.12);for(const u of[.6,1.1,1.6])pipe(a,m.black,[G(u,2,.2),G(u,5,.2)],.07);
     // Roofs: low rail of planting along the east block, tanks and cooling units behind the screens (from the official model's roof; kinds inferred).
-    K.grow.shrubs([[96.1,43.9,-39.9],[82.3,43.9,-53.7]],{height:.95,width:.5,kind:"green",seed:8});
-    for(const[x,z_,w,h,d]of[[72,-42,4,2.2,2.6],[76.5,-42,3,2.2,2.6],[72,-48,5,1.8,3],[56,-54.5,4.5,2,2.4],[61.5,-54.5,3.6,2,2.4],[41,-54.5,4,1.6,2.4]]){const y=x>68?54.4:x<45?52:47.5;K.box(a,m.plant,x,y+h/2+.2,z_,w,h,d);for(let k=0;k<Math.floor(w/1.3);k++)K.tube(a,m.black,x-w/2+.8+1.3*k,y+h+.24,z_,.5,.1,.5,16);quad(a,m.louvre,[x-w/2+.1,y+.5,z_+d/2+.02],[x+w/2-.1,y+.5,z_+d/2+.02],[x+w/2-.1,y+h-.1,z_+d/2+.02],[x-w/2+.1,y+h-.1,z_+d/2+.02]);}
+    K.grow.shrubs([[96.1,43.9,-39.9],[82.3,43.9,-53.7]],{height:.42,width:.5,kind:"green",seed:8});
+    for(const[x,z_,w,h,d]of[[72,-42,4,2.2,2.6],[76.5,-42,3,2.2,2.6],[72,-48,5,1.8,3],[56,-54.5,4.5,2,2.4],[61.5,-54.5,3.6,2,2.4],[41,-54.5,4,1.6,2.4]]){const y=x>68?54.4:x<45?52:47.5;K.box(a,m.plant,x,y+h/2+.2,z_,w,h,d);for(let k=0;k<Math.floor(w/1.3);k++)K.tube(a,m.black,x-w/2+.8+1.3*k,y+h+.24,z_,.5,.1,.5,16);quad(a,m.louvre,[x-w/2+.1,y+.5,z_+d/2+.06],[x+w/2-.1,y+.5,z_+d/2+.06],[x+w/2-.1,y+h-.1,z_+d/2+.06],[x-w/2+.1,y+h-.1,z_+d/2+.06]);}
   };
 })();

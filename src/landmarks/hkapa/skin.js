@@ -16,7 +16,7 @@
   `;
   const FACE=`vec3 ln=normalize((hkLocal*vec4(inverseTransformDirection(normal,viewMatrix),0.)).xyz);
     vec2 tg=abs(ln.y)>.8?vec2(.7071,-.7071):normalize(vec2(-ln.z,ln.x));float u=dot(hkPos.xz,tg),y=hkPos.y,pu=max(fwidth(u),1e-4),py=max(fwidth(y),1e-4),line=0.;vec3 tone=vec3(1.);`;
-  const JOINTS=`if(abs(ln.y)<.8){for(int i=0;i<${SIZE};i++){line=max(line,hkRule(y-hkLv[i],hkMade.x,py));vec2 q=hkPos.xz-hkAt[i];if(abs(dot(q,ln.xz))<.5)line=max(line,.8*hkRule(dot(q,tg),hkMade.x,pu));}}`;
+  const JOINTS=`if(abs(ln.y)<.8){for(int i=0;i<${SIZE};i++){line=max(line,hkRule(y-hkLv[i],max(hkMade.x,min(.6*py,.06)),py));vec2 q=hkPos.xz-hkAt[i];if(abs(dot(q,ln.xz))<.5)line=max(line,.8*hkRule(dot(q,tg),max(hkMade.x,min(.5*pu,.05)),pu));}}`;
   const BODY={
     tile:`if(abs(ln.y)<.8){
         float c=floor(u/.045),off=hkNoise(vec2(c,7.)),v=y/.24+off,near=1.-smoothstep(.008,.03,max(pu,py));vec2 f=vec2(fract(u/.045)*.045,fract(v)*.24);

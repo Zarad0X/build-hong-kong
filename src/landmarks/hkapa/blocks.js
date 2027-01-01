@@ -82,7 +82,7 @@
   S.blocks=K=>{
     const{G:{theatre:g,annex:a},m,block,wall,sheet,bar,quad,far}=K,C=m.concrete;
     // Ground storeys, and the two lowest roofs at their top.
-    const f=T.foot;f.forEach((p,i)=>wall(g,C,p,f[(i+1)%f.length],0,12.2));
+    const f=T.foot;f.forEach((p,i)=>{if(!i)wall(g,m.under,p,f[1],0,4.9);wall(g,C,p,f[(i+1)%f.length],i?0:4.9,12.2);});
     // North: above 6.5 m the wall stands out to a point, on a small three-cornered column.
     block(g,C,[[31,-42.8],[19,-54.8],[9.6,-45.4],[28.3,-45.6]],6.5,12.7,{deck:12.7,roof:null,under:m.grey,skip:[[18.95,-45.5],[29.65,-44.2]]});
     block(g,C,[[17,-52.8],[21.1,-52.8],[19,-54.8]],0,6.5,{roof:null});
@@ -135,7 +135,7 @@
     // The framed panels, bar by bar as they stand on the photograph of 2021-04 (walls laid flat with its solved camera).
     for(const[p,q,hs,vs,low]of S.crown){const L=Math.hypot(q[0]-p[0],q[1]-p[1]),r=[(q[0]-p[0])/L,(q[1]-p[1])/L],at=(u,y)=>[p[0]+r[0]*u-r[1]*.05,y,p[1]+r[1]*u+r[0]*.05];
       for(const[u0,u1,y,w=.13,y1=y]of hs)bar(a,m.black,at(u0,y),at(u1,y1),.16,w);for(const[u,y0,y1,w=.13]of vs)K.beam(a,m.black,at(u,y0),at(u,y1),w,.16);
-      if(low){const f=(u,y)=>[p[0]+r[0]*u-r[1]*.02,y,p[1]+r[1]*u+r[0]*.02];for(const[u0,y0,u1,y1]of low)quad(a,m.grid,f(u0,y0),f(u1,y1),f(u1,48.3),f(u0,48.3));}}
+      if(low){const f=(u,y)=>[p[0]+r[0]*u-r[1]*.07,y,p[1]+r[1]*u+r[0]*.07];for(const[u0,y0,u1,y1]of low)quad(a,m.grid,f(u0,y0),f(u1,y1),f(u1,48.3),f(u0,48.3));}}
     // Columns of the open ground storey, and the ramp wall round it.
     for(const[x,z,w,d,r]of[[78,-45.2,1.55,2.5,pi4],[80.25,-53.65,1.55,1.3,0],[86.25,-49.55,1.55,.75,-pi4],[90.8,-45.1,1.55,.75,-pi4],[95.9,-39.9,1.55,.75,-pi4],[72.9,-56.25,1.6,.7,0],[77.05,-56.05,1.5,.7,0],[42.9,-58.5,7.1,.35,0],[61.1,-50.6,1.3,1.1,pi4]])K.box(a,R,x,4.6,z,w,9.2,d,r);
     block(a,R,[[50.6,-60.1],[50.6,-58.7],[49.2,-58.7],[49.2,-58.4],[65.7,-58.4],[65.7,-59.8],[67.1,-59.8],[67.1,-60.1]],0,9.2,{deck:9.2,roof:null});
@@ -145,7 +145,7 @@
     sheet(a,m.pave,[[56.7,-51.4],[67.1,-41],[67.1,-58.5],[49.2,-58.5],[39.3,-58.5],[39.3,-51.4]],.05);
     block(a,R,[[67.1,-38.1],[76,-38.1],[75.9,-41.6],[80.2,-45.9],[83.1,-43],[89.9,-37.6],[93.4,-33.8],[90,-30.2],[82.1,-38]],0,9.2,{deck:9.2,roof:null});
     wall(a,R,[56.7,-51.4],[39.3,-51.4],0,9.2,[]);
-    for(let i=1;i<ramp.length-1;i++){const p=ramp[i-1],q=ramp[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=[(q[1]-p[1])/l*.26,-(q[0]-p[0])/l*.26];bar(a,m.stripe,[p[0]+n[0],1.42,p[1]+n[1]],[q[0]+n[0],1.42,q[1]+n[1]],.03,.45);}   // dull band round the ramp wall (2022-11)
+    for(let i=1;i<ramp.length-1;i++){const p=ramp[i-1],q=ramp[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=[(q[1]-p[1])/l*.3,-(q[0]-p[0])/l*.3];bar(a,m.stripe,[p[0]+n[0],1.42,p[1]+n[1]],[q[0]+n[0],1.42,q[1]+n[1]],.03,.45);}   // dull band round the ramp wall (2022-11)
   };
   const pi4=Math.PI/4;
 })();

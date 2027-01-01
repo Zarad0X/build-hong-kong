@@ -11,7 +11,7 @@
     for(const[u,y]of[[2.6,1.1],[4.4,2],[6.6,2.9]])for(const w of[.02,8.83]){const a=at(w,u,y),b=at(w,u+.1,y),s=w<1?1:-1,q=[a,b,[b[0],y+.34,b[2]],[a[0],y+.34,a[2]]].map(p=>[p[0]-.02*s*h,p[1],p[2]+.02*s*h]);quad(g,m.black,...(s>0?q:q.reverse()));}
     for(const[u,w_,y]of[[1.75,.28,1.55],[2.2,.38,1.45],[2.85,.24,1.75]]){const a=at(.025,u,y),b=at(.025,u+w_,y);quad(g,m.board,a,b,[b[0],y+.45,b[2]],[a[0],y+.45,a[2]]);}
     // Slate nosings over the cream risers.
-    for(const[u0,run,y0,y1,n]of[[1.93,3.67,.45,2.47,13],[6.3,1.95,2.47,Y,7]])for(let i=0;i<n;i++){const u=u0+run*i/n-.012,y=y0+(y1-y0)*(i+1)/n-.018;bar(g,m.slate,at(0,u,y),at(8.85,u,y),.05,.045);}
+    for(const[u0,run,y0,y1,n]of[[1.93,3.67,.45,2.47,13],[6.3,1.95,2.47,Y,7]])for(let i=0;i<n;i++){const u=u0+run*i/n-.012,y=y0+(y1-y0)*(i+1)/n-.018;bar(g,m.slate,at(0,u,y),at(8.85,u,y),.05,.028);}
     {const q=on([-92.55,-34.45],[-94.25,-32.75]);quad(g,m.block,q(.1,1.15,-.1),q(1.55,1.15,-.1),q(1.55,3.3,-.1),q(.1,3.3,-.1));}
     // White rails of the two small flights.
     for(const[a,b]of[[[-85.4,Y,-8.9],[-85.4,1.7,-3.4]],[[-83.3,Y,-6.8],[-83.3,1.7,-1.4]]])rail({path:[b,a],risers:[12],height:.95,infill:"none",posts:1.5,fixings:"plates",colour:"#d9dad8",ends:"post",rails:[.5]});

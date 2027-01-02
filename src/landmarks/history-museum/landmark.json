@@ -2,28 +2,123 @@
   "id": "history-museum",
   "name": "香港歷史博物館",
   "english": "Hong Kong Museum of History",
-  "district": "待填",
-  "year": 2000,
+  "district": "尖沙咀東",
+  "year": 1998,
   "builder": "buildHistoryMuseum",
   "order": 1109,
-  "coordinates": [114.17741,22.301826],
-  "heading": 48.25,
-  "height": 17,
-  "breadth": 34,
-  "shape": "待填：一句話說出它最容易認出的形狀。",
-  "credit": "待填：建築師或年代",
-  "builtBy": "",
-  "sources": [],
-  "views": [
-    ["orbit","整幢"],
-    ["street","街道立面"],
-    ["roof","屋頂"]
+  "coordinates": [
+    114.17741,
+    22.301826
   ],
-  "scenery": ["history-museum_ground"],
-  "props": ["weather"],
+  "heading": 48.25,
+  "height": 31,
+  "breadth": 142,
+  "shape": "銀灰金屬圓筒塔立在入口旁，每層一圈露台；一大片金屬板幕牆向外弧出，上面凌空架着一個方框；沿漆咸道一列拱形屋頂逐級降低。",
+  "credit": "巴馬丹拿 · 概念 E. Verner Johnson · 1998 年開放 · 漆咸道南 100 號",
+  "builtBy": "",
+  "sources": [
+    [
+      "外形及高度（地政總署三維模型，Open3Dhk）",
+      "https://3d.map.gov.hk/"
+    ],
+    [
+      "建築輪廓（OpenStreetMap）",
+      "https://www.openstreetmap.org/relation/10331794"
+    ],
+    [
+      "開放日期及建築師（維基百科）",
+      "https://zh.wikipedia.org/wiki/香港歷史博物館"
+    ],
+    [
+      "維基共享：正門（2022-02）",
+      "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Museum_of_History_%E5%9C%B0%E4%B8%8B%E5%85%A5%E5%8F%A3_Ground_Level_Entrance,_2022.jpg"
+    ],
+    [
+      "維基共享：前庭（2026-07）",
+      "https://commons.wikimedia.org/wiki/File:HK_YTM_Tsim_Sha_Tsui_Chatham_Road_South_July_2026_N13P_108.jpg"
+    ],
+    [
+      "維基共享：平台（2022-05）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_East_HKMH_%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Museum_of_History_May_2022_Px3_01.jpg"
+    ],
+    [
+      "維基共享：平台入口（2026-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%9D%B1_TST_East_%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8_Hong_Kong_Museum_of_History_%E9%81%94%E5%BE%B7%E5%AD%B8%E9%99%A2_Tat_Tak_Institute_history_exhibition_sign_October_2026_N13P_01.jpg"
+    ],
+    [
+      "維基共享：平台入口（2010-10）",
+      "https://commons.wikimedia.org/wiki/File:HK_Hong_Kong_Museum_of_History.JPG"
+    ],
+    [
+      "維基共享：平台一面（2017-11）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_%282017%29_-_1,300.jpg"
+    ],
+    [
+      "維基共享：北面（2022-07）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Kong_Museum_of_History_03-07-2022.jpg"
+    ],
+    [
+      "維基共享：東面（2022-02）",
+      "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8_Hong_Kong_Science_Museum_%E5%81%9C%E8%BB%8A%E5%A0%B4_Car_Park,_2022.jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "front",
+      "正門"
+    ],
+    [
+      "tower",
+      "圓筒塔"
+    ],
+    [
+      "terrace",
+      "平台入口"
+    ],
+    [
+      "hall",
+      "長條樓"
+    ],
+    [
+      "galleries",
+      "漆咸道展廳"
+    ],
+    [
+      "name",
+      "館名牆"
+    ],
+    [
+      "road",
+      "科學館道一面"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ]
+  ],
+  "scenery": [
+    "history-museum_ground",
+    "history-museum_plants"
+  ],
+  "props": [
+    "cladding",
+    "grove"
+  ],
   "shadows": true,
-  "closeUp": [34,30,78],
-  "azimuth": 0.6,
-  "focusZoom": 18,
-  "pinBearing": 20
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": -0.5,
+  "focusZoom": 17.2,
+  "pinBearing": 20,
+  "color": "#b9bfc4",
+  "viewerLight": {
+    "study": true
+  }
 }

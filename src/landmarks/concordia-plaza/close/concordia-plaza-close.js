@@ -6,7 +6,7 @@ window.ConcordiaPlazaClose=k=>{
   const inner=group("halls"),night=group("night"),detail="viewer",rnd=hk.rng(1994),both={side:T.DoubleSide},lights=[];
   const glow=(color,day,dark,more={})=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day,...both,...more});lights.push([m,day,dark]);return m;};
   const C={
-    seam2:std("#77746c",.8),slot:std("#565b5e",.6),frame:std("#868b8d",.5,.1),
+    seam2:std("#77746c",.8),slot:std("#777a7b",.6),frame:std("#a0a2a2",.5,.1),
     marble:clad.tile(std("#a5977c",.25,0,both),{color:"#a5977c",grout:"#7d725e",size:[900,900],joint:3,vary:.06,gloss:.5}),
     cream:glow("#cdae66",.08,.5),ceil:glow("#eadfbf",.25,.55),cove:glow("#ffe2a0",.9,1.7),mural:glow("#d2b978",.24,.5),
     skirt:glow("#c9c3ae",.15,.35),step:std("#7d8a80",.6,.1),tread:std("#4c4c4b",.5,.5),rail:std("#23211f",.5),steel:clad.metal(std("#dfe3e5",.2,.4),{sky:"#eef2f4",up:"#c8d0d5",town:"#666b6e",finish:"polished",panel:[.8,.8],tilt:.4,bow:.8,matte:.45,roofs:10}),balus:std("#b8c9c2",.1,0,{transparent:true,opacity:.28,depthWrite:false,...both}),
@@ -222,7 +222,7 @@ window.ConcordiaPlazaClose=k=>{
   // joints hardly lighter than itself and no lit windows in it (2022-11). Each entry is a colour and what the night makes of it.
   const dusk=[],by=(list,f)=>{for(const m of list){const u=window.HK_LOOK.of(m)?.fixed??{};for(const k in f){const v=k==="color"?m.color:u[k]?.value;if(v)dusk.push([v,v.clone(),f[k]]);}}};
   by([M.pink,M.pinkE],{cSky:[1.12,1.5,1.4],cUp:[1.12,1.5,1.4],cTown:[1.05,1.5,1.35]});by([M.gold],{cSky:[2.6,2.65,2.9],cUp:[2.6,2.65,2.9],cTown:[2.6,2.65,2.9]});
-  by([...shiny,M.jet,M.pale,M.honed,M.canopy,M.band,M.party,M.trim,M.seam,C.slot,C.frame,run,M.post,M.slats],{color:[.42,.42,.43],cLine:[.16,.16,.17],cSky:[.8,.82,.92],cUp:[.8,.82,.92],cSide:[1,0,1,1]});
+  by([...shiny,M.jet,M.pale,M.honed,M.canopy,M.band,M.party,M.trim,M.seam,run,M.post,M.slats],{color:[.42,.42,.43],cLine:[.11,.11,.12],cSky:[.8,.82,.92],cUp:[.8,.82,.92],cSide:[1,0,1,1]});by([C.slot,C.frame],{color:[.3,.3,.31]});
 
   return ()=>{
     // the polished stone keeps its polish (its white runs are drawn above); belts, decks, slabs and the station age

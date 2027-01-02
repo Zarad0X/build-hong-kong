@@ -24,15 +24,16 @@ window.buildConcordiaPlaza=detail=>{
   // Black granite, polished (2020-10, 2022-05). Above the grey belt upright slabs of 0.56 by 1.12 m, their upright joints filled with
   // pale sealant, alternate with a thin course set off by half a slab, 1.5 m from course to course; below it slabs of 0.86 by
   // 0.67 m with ledges a shade lighter. High up the walls mirror the sky and, faintly, the houses
-  // opposite; low down only the dark street, which shows no outline in them. Each side mirrors its own.
+  // opposite; low down only the dark street, which shows no outline in them. Each side mirrors its own;
+  // above the gallery the wall over the bus bays faces open sky and is pale with it (2007-11).
   const spark=far?null:hk.canvas(512,512,c=>{const rnd=hk.rng(77);c.fillStyle="#000";c.fillRect(0,0,512,512);for(let i=0;i<1700;i++){const v=90+rnd()*165|0;c.fillStyle=`rgb(${v},${v},${v*1.03|0})`;const d=rnd()<.2?2:1;c.fillRect(rnd()*512,rnd()*512,d,d);}}),shiny=[];
   if(spark){spark.wrapS=spark.wrapT=T.RepeatWrapping;spark.repeat.set(1.3,1.3);}
   function stones(side,across,tone,roofs){const lay=window.HK_PROPS.cladding({hk,across,roofs,seed:"concordia-"+side}),
-      t=(color,o)=>{const m=std(color,.34,.05,{side:T.DoubleSide,...(far?{}:{emissive:"#ffffff",emissiveMap:spark,emissiveIntensity:.5})});shiny.push(m);return lay.tile(m,{color,uv:true,vary:.24,tilt:.11,...o});},
-      high={gloss:{S:.72,W:.62,N:.34,E:.4}[side],sky:tone,up:"#8c9cab",town:side==="S"?"#868c90":"#a0a6aa"};
-    return {stone:t("#313134",{size:[560,far?1500:560],joint:far?12:6,grout:"#74777a",at:[.3,far?COURSE:0],...high}),thin:t("#2c2c2f",{size:[560,380],joint:5,grout:"#5b5d60",at:[.02,0],...high}),
-      low:t("#2a2827",{size:[860,667],joint:far?10:6,grout:"#4f4b48",at:[.1,.133],gloss:.62,sky:"#565b5e",up:"#4b5155",town:"#4a4845",roofs:12})};}
-  const STONE={S:stones("S",45,"#bccad4",17),W:stones("W",70,"#b9c5cd",14),N:stones("N",60,"#a9b0b4",12),E:stones("E",30,"#a4abae",12)};
+      t=(color,o)=>{const m=std(color,.34,.05,{side:T.DoubleSide,...(far?{}:{emissive:"#ffffff",emissiveMap:spark,emissiveIntensity:.5})});shiny.push(m);return lay.tile(m,{color,uv:true,vary:.3,tilt:.11,...o});},
+      high={gloss:{S:.56,W:.5,N:.34,E:.4,B:1}[side],sky:tone,up:side==="B"?"#c3c8cb":"#959799",town:side==="S"?"#8a8c8d":"#a2a4a5"};
+    return {stone:t("#313134",{size:[560,far?1500:560],joint:far?12:9,grout:"#929392",at:[.3,far?COURSE:0],...high}),thin:t("#2c2c2f",{size:[560,380],joint:7,grout:"#6c6d6d",at:[.02,0],...high}),
+      low:t("#2a2827",{size:[860,667],joint:far?10:7,grout:"#625e59",at:[.1,.133],gloss:.62,sky:"#565b5e",up:"#4b5155",town:"#4a4845",roofs:12})};}
+  const STONE={S:stones("S",45,"#c6c8c8",17),W:stones("W",70,"#c0c2c2",14),N:stones("N",60,"#acafb0",12),E:stones("E",30,"#a7aaab",12),B:stones("B",90,"#e2e5e6",10)};
   // black louvres: a picture of slats, 0.15 m apart
   const slatted=hk.canvas(8,64,c=>{const g=c.createLinearGradient(0,0,0,64);g.addColorStop(0,"#3a3a3c");g.addColorStop(.3,"#222224");g.addColorStop(.55,"#09090a");g.addColorStop(1,"#09090a");c.fillStyle=g;c.fillRect(0,0,8,64);});slatted.wrapS=slatted.wrapT=T.RepeatWrapping;slatted.repeat.set(1,1/.15);
   const M={
@@ -113,11 +114,11 @@ window.buildConcordiaPlaza=detail=>{
   // An upright piece; black stone is laid in its courses.
   function rect(g,m,F,u0,u1,y0,y1,o=0){
     if(m!==M.stone)return slab(g,m,F,u0,u1,y0,y1,o);
-    const K=STONE[F.n[1]>.5?"S":F.n[0]<-.7?"W":F.n[1]<-.5&&F.at(u0,0)[0]<28?"N":"E"];
-    const put=(mat,a,b,v)=>{a=Math.max(a,y0);b=Math.min(b,y1);if(b-a>.002)slab(g,mat,F,u0,u1,a,b,o,v);};
-    if(far){put(K.low,-9,6.08,0);put(K.stone,6.08,99,0);return;}
+    const K=STONE[F.n[1]<-.95&&F.at(u0,0)[0]>-2&&F.at(u0,0)[0]<30?"B":F.n[1]>.5?"S":F.n[0]<-.7?"W":F.n[1]<-.5&&F.at(u0,0)[0]<28?"N":"E"];
+    const U=c=>K===STONE.B&&c<10.4?STONE.N:K,put=(mat,a,b,v)=>{a=Math.max(a,y0);b=Math.min(b,y1);if(b-a>.002)slab(g,mat,F,u0,u1,a,b,o,v);};
+    if(far){put(K.low,-9,6.08,0);put(U(6).stone,6.08,10.5,0);put(K.stone,10.5,99,0);return;}
     let y=-9;for(const l of LEDGE){put(K.low,y,l,0);put(M.trim,l,l+.1,0);y=l+.1;}put(K.low,y,6.08,0);
-    for(let k=0;k<12;k++){const c=COURSE+1.5*k;put(M.seam,Math.max(c-.01,6.08),c,0);put(K.thin,Math.max(c,6.08),c+.38,c);put(K.stone,Math.max(c+.38,6.08),c+1.49,c+.38);}
+    for(let k=0;k<12;k++){const c=COURSE+1.5*k;put(M.seam,Math.max(c-.01,6.08),c,0);put(U(c).thin,Math.max(c,6.08),c+.38,c);put(U(c).stone,Math.max(c+.38,6.08),c+1.49,c+.38);}
   }
   function box(g,m,F,u0,u1,y0,y1,o0,o1){
     rect(g,m,F,u0,u1,y0,y1,o1);const q=(P,n)=>face(g,m,P,null,n),f=F.at;
@@ -197,7 +198,7 @@ window.buildConcordiaPlaza=detail=>{
     for(const [a,b,w] of [[8.44,8.54,.07],[8.3,8.36,.05]])box(gilt,M.gold,F,0,L,a,b,-w,w);});
   {const F=frameOf(CURVE[0],CURVE[1]),G=frameOf(CURVE[1],CURVE[2]),a=F.at(.47,0),b=CURVE[1],c=G.at(1.42,0),d=G.at(1.42,0,-2.3),e=F.at(.47,0,-2.3),pt=p=>p.length>2?[p[0],p[2]]:p;
     for(const [p,q] of [[a,e],[e,d],[d,c]]){const B=frameOf(pt(p),pt(q),1);rect(podium,M.jet,B,0,B.L,0,3.25);}flat(podium,M.soffit,[a,b,c,d,e].map(pt),3.25,-1);flat(podium,M.slab,[a,b,c,d,e].map(pt),.08);
-    const B=frameOf(pt(e),pt(d),1),m=B.L/2;box(podium,M.window,B,m-1.1,m+1.1,.08,2.5,.02,.06);for(const u of [m-1.14,m-.03,m+1.08])box(gilt,M.gold,B,u,u+.06,.08,2.56,.04,.12);box(gilt,M.gold,B,m-1.14,m+1.14,2.5,2.56,.04,.12);}
+    const B=frameOf(pt(e),pt(d),1),m=B.L/2;box(podium,M.dark,B,m-1.1,m+1.1,.08,2.5,.02,.06);for(const u of [m-1.14,m-.03,m+1.08])box(podium,M.edge,B,u,u+.06,.08,2.56,.04,.12);box(podium,M.edge,B,m-1.14,m+1.14,2.5,2.56,.04,.12);}
   {const D_=[0];for(let i=1;i<CURVE.length;i++)D_.push(D_[i-1]+Math.hypot(CURVE[i][0]-CURVE[i-1][0],CURVE[i][1]-CURVE[i-1][1]));
     const along=u=>{let i=1;while(i<CURVE.length-1&&D_[i]<u)i++;return [frameOf(CURVE[i-1],CURVE[i]),u-D_[i-1]];},pt=(u,y,o)=>{const [F,v]=along(u);return F.at(v,y,o);};
 ;

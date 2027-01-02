@@ -96,7 +96,7 @@ window.buildHistoryMuseum=detail=>{
     concrete:concrete("#c3c8ca",.16),pale:concrete("#d3d6d6",.10),pilaster:seam(std("#9fadb0",.85),[9,3.6],{joint:12,dark:.25,runs:.14}),
     stone:seam(std("#ab9b92",.74),[1e4,1e4],{grain:.34,slabs:1,joint:19}),shield:seam(std("#cdb9ab",.76),[1e4,1e4],{grain:.30,slabs:1,joint:17,runs:.05}),
     tile:tile("#ecd0c0","#967868",150,[1.95,1.5]),red:tile("#d68a80","#b0685f",150,[1.95,1.9],{dark:.6}),
-    drum:metal("#dadada","#eff0f0","#8c8e90",{shine:.22,vary:.20,tilt:1.1,bow:2,matte:.44,panel:[1.113,1]},.06),curtain:metal("#dcdee0","#eceff2","#9a9fa5",{shine:.22,vary:.18,tilt:1.1,bow:2,matte:.44,panel:[1.005,1],at:[0,10.8]},.06),edge:metal("#adb1b3","#cfd2d4","#7c8186",{panel:[2.4,9],joint:far?0:14,matte:.5}),
+    drum:metal("#dadada","#edeff1","#838f99",{up:"#a4b1bd",shine:.22,vary:.20,tilt:1.1,bow:2,matte:.44,panel:[1.113,1]},.06),curtain:metal("#dcdee0","#eaeff3","#959fa9",{up:"#a6b1bc",shine:.22,vary:.18,tilt:1.1,bow:2,matte:.44,panel:[1.005,1],at:[0,10.8]},.06),edge:metal("#adb1b3","#cfd2d4","#7c8186",{panel:[2.4,9],joint:far?0:14,matte:.5}),
     sheet:seam(std("#cbc8bc",.82),[.42,60],{joint:70,dark:.26,runs:.14}),soffit:metal("#b4b9ba","#cdd2d3","#8d9394",{panel:[1.2,1.5],joint:far?0:16,matte:.7,vary:.04},0),
     louvre:metal("#bab6b0","#c9c6c0","#8f8c87",{ribs:{pitch:150,width:95,depth:60,run:"across",behind:.35},panel:[1.95,4],matte:.7,vary:.03},0),
     dark:barred([1.2,.95],{},"office",{lit:.16,...DIM},white,.07,.055),tall:glass([1.113,4],{at:[0,0]},null,null,std("#232c2e",.12,.1,clear())),round:glass([1.005,.87],{},null,null,std("#232c2e",.12,.1,clear())),
@@ -109,7 +109,7 @@ window.buildHistoryMuseum=detail=>{
     // the doors on the terrace, seen from outside: nearly black, the forecourt mirrored in them (2021-04, 2026-10)
     dim:clad.glass(std("#0d0f0f",.08,.1,{transparent:true,opacity:.84,depthWrite:false}),{sky:"#5c6563",town:"#191c1c",pane:[2,2],mirror:.34,tilt:.2,bow:.3,uv:true}),
     vent:metal("#8b8883","#a5a29d","#63605c",{ribs:{pitch:150,width:95,depth:60,run:"across",behind:.5},panel:[1.9,4],matte:.8,vary:.04},0),
-    name:std("#b4b4ab",.5,.25),plate:std("#dcd5c8",.62,.08),shaded:tile("#94806f","#64503f",150,[1.95,1.5]),
+    name:std("#8b8b8b",.5,.25),plate:std("#6c6055",.62,.08),shaded:tile("#94806f","#64503f",150,[1.95,1.5]),
     dusk:clad.glass(std("#101313",.08,.1,{transparent:true,opacity:.68,depthWrite:false}),{sky:"#5f6b70",town:"#1b1f1f",pane:[1,2],mirror:.34,tilt:.2,bow:.2,uv:true}),canopy:std("#c6c7c5",.62,.08),joint:std("#a39e91",.55,.1),link:clad.glass(std("#a9b0b0",.25,.1,{transparent:true,opacity:.6,depthWrite:false}),{sky:"#c9d0d2",town:"#7f8686",pane:[.9,2.4],joint:30,line:"#d6d8d6",mirror:.3,uv:true}),planter:tile("#a8705c","#7c5444",200,[1e4,1e4]),
     clear:clad.glass(std("#343c3c",.08,.1,{transparent:true,opacity:.38,depthWrite:false}),{sky:"#a9b8c2",town:"#2b3230",pane:[2,3],mirror:.3,tilt:.2,bow:.2,uv:true}),
     rim:seam(std("#bdbfba",.7,.05),[1.2,9],{joint:9,dark:.3,runs:.1}),lip:std("#b9b8b2",.65,.1),steel:std("#cbc0b3",.5,.05),deep:std("#5f6467",.9),roof:seam(std("#8d8375",.95),[.3,.3],{joint:10,dark:.25,runs:.1}),cream:seam(std("#d5d2c6",.9),[3,3],{joint:10,dark:.2,runs:.12}),plant:std("#8c8f8e",.9),
@@ -332,7 +332,7 @@ window.buildHistoryMuseum=detail=>{
     for(const t of FIELDS)P.bar(terrace,M.joint,t-.018,t+.018,t>o0-.1&&t<o1+.1?head:12.05,14.9,-.01,.025);for(const y of [12.95,13.925])P.bar(terrace,M.joint,0,9.8,y-.018,y+.018,-.01,.022);
     P.bar(terrace,M.plate,o0,o1,11,head,-.06,.05);for(const [a,b] of [[.02,o0-.04],[o1+.04,9.78]])P.bar(terrace,M.poster,a,b,DECK+.07,12.05,.04,.10);
     for(const t of [o0,o1])P.bar(terrace,M.steel,t-.05,t+.05,DECK,11,-.05,.06);P.bar(terrace,M.steel,o0,o1,10.94,11.02,-.05,.065);
-    brand(terrace,M.name,P,2.65,7.13,11.4,.42,.05,.07);ENGLISH.push({at:P.at(4.87,11.22,.05),turn:pi/2,height:.37,width:4.09,colour:"#acaca3",off:.02,depth:.06});
+    brand(terrace,M.name,P,2.65,7.13,11.4,.42,.05,.07);ENGLISH.push({at:P.at(4.87,11.22,.05),turn:pi/2,height:.37,width:4.09,colour:"#8a8a86",off:.02,depth:.06});
     for(const t of [.06,o0-.25,o1+.25,9.74]){for(const d of [-.12,-.9])tube(terrace,M.steel,P.at(t,DECK,d),P.at(t,d<-.5?13.8:14.9,d),.065);for(let y=DECK+.1,i=0;y<13;y+=1.5,i++)tube(terrace,M.steel,P.at(t,y,i%2?-.12:-.9),P.at(t,y+1.5,i%2?-.9:-.12),.04);}
     for(const y of [12.95,13.9,14.9])rod(terrace,M.steel,P.at(0,y,-.12),P.at(9.8,y,-.12),.09);for(const [a,b] of [[.1,2.4],[7.4,9.7],[2.6,4.9],[4.9,7.2]])rod(terrace,M.steel,P.at(a,12.95,-.2),P.at(b,14.8,-.2),.07);
     // The canopy bends like a bow across the door and rises a little outwards; a round tube runs along its three free edges (2026-10).
@@ -376,16 +376,17 @@ window.buildHistoryMuseum=detail=>{
     g.shrubs([[-17,.42,69],[-12.4,.42,76.8],[-9.3,.42,78.9],[-5.9,.42,78.6],[-3.1,.42,76.6],[-1.1,.42,74],[-.2,.42,71.4]],{height:.75,width:1.1,kind:"green",tint:[.72,.78,.72],seed:3});g.shrubs([[7.3,.42,71.2],[7.4,.42,74],[7.8,.42,77],[8.3,.42,79.4],[9.1,.42,82],[9.6,.42,84.8],[9.8,.42,88],[9.9,.42,90.4]],{height:.75,width:1.1,kind:"green",tint:[.72,.78,.72],seed:4});g.shrubs([[10,.42,71.5],[10.4,.42,80],[11,.42,89.5]],{height:.6,width:1.7,kind:"dark",seed:5});
     for(const [x,z,h] of [[-5,-24,10],[4,-22,9],[13,-25,10]])g.tree(x,.12,z,h,{kind:"slender",spread:7,seed:x+30});
     // Paperbarks before the halls: tall airy crowns on pale peeling trunks (2019-06).
-    const PAPER=(x,z)=>[12.5+(Math.abs(x*7+z)%5)*.75,{kind:"paperbark",spread:5.4+(Math.abs(x*3-z)%4)*.6,thin:.38,lean:0,tint:[.80,.80,.92],seed:Math.abs(x)}];
+    const PAPER=(x,z)=>[12.5+(Math.abs(x*7+z)%5)*.75,{kind:"paperbark",spread:5.4+(Math.abs(x*3-z)%4)*.6,thin:.38,leaf:.68,lean:0,tint:[.80,.80,.92],seed:Math.abs(x)}];
     for(const [x,z] of [[-71.5,-37],[-70.6,-28],[-66.6,-9],[-61,1],[-54,14],[-49,22],[-42,33],[-36.5,42],[-45,-67],[-37.5,-68.5],[-30,-70]]){const p=PAPER(x,z);BARKS.push([x,.08,z,p[0]]);g.tree(x,.08,z,...p);}
     // The row along Science Museum Road, each tree after the photograph of 2022-07: place, height, habit.
-    for(const [t,h,kind,spread,lean] of [[10.2,14.6,"camphor",7,.10],[17.2,14,"camphor",7.6,.04],[21.6,14.8,"acacia",8,.12],[25,16,"camphor",8.4,.09],[30.6,16.4,"camphor",10,.12],[34.4,15.2,"camphor",9,.06],[37,18.6,"slender",6,.10],[39.6,15,"acacia",9.5,.09],[44,14.4,"camphor",8.8,.08],[47.5,11,"slender",7,.05]])g.tree(21.5-(t-3.8)*.707,.06,-38.3-(t+3.8)*.707,h,{kind,spread,lean,tint:kind==="camphor"?[.92,.80,1]:kind==="acacia"?[.80,.74,.98]:[1.1,1.05,1.1],seed:50+t});
+    for(const [t,h,kind,spread,lean] of [[10.2,14.6,"camphor",7,.10],[17.2,14,"camphor",7.6,.04],[21.6,14.8,"acacia",8,.12],[25,16,"camphor",8.4,.09],[30.6,16.4,"camphor",10,.12],[34.4,15.2,"camphor",9,.06],[37,18.6,"slender",6,.10],[39.6,15,"acacia",9.5,.09],[44,14.4,"camphor",8.8,.08],[47.5,11,"slender",7,.05]])g.tree(21.5-(t-3.8)*.707,.06,-38.3-(t+3.8)*.707,h,{kind,spread,lean,tint:kind==="camphor"?[.92,.80,1]:kind==="acacia"?[.80,.74,.98]:[.72,.55,.80],seed:50+t});
     // The end of the brick planter that reaches onto this strip of the terrace; the rest of it belongs to the plaza (2017-11, 2021-04, 2022-05).
     {const c=new T.SplineCurve([[24,30.2],[23.1,29.3],[22.6,27],[22.6,24],[22.9,20],[23.4,16],[24,12.6]].map(p=>new T.Vector2(...p))).getPoints(far?10:26).map(p=>[p.x,p.y]),top=c.map(([x,z])=>[Math.min(24,x+.34),z]);let u=0;
       for(let i=1;i<c.length;i++){const [p,q,a,b]=[c[i-1],c[i],top[i-1],top[i]],l=Math.hypot(q[0]-p[0],q[1]-p[1]);face(ground,M.planter,[[p[0],DECK,p[1]],[q[0],DECK,q[1]],[b[0],DECK+.62,b[1]],[a[0],DECK+.62,a[1]]],[-1,.5,0],[[u,0],[u+l,0],[u+l,.7],[u,.7]]);u+=l;}
       flat(ground,M.lawn,[...top,[24,20]],DECK+.58);g.shrubs([[23.5,DECK+.55,28.6],[23.3,DECK+.55,25.5],[23.4,DECK+.55,22]],{height:.8,width:.8,kind:"green",tint:[1.1,1.05,.9],seed:21});g.shrubs([[23.5,DECK+.55,21],[23.75,DECK+.55,15.4]],{height:.9,width:.6,kind:"purple",tint:[1.5,.8,.6],seed:22});
-      for(const [z,h] of [[26.8,6],[20.6,5.2]])g.tree(23.5,DECK+.5,z,h,{kind:"slender",spread:3.6,thin:.3,lean:.05,tint:[2.1,1.95,1.4],seed:z});}
-    for(const [x,z,h] of [[-62.6,-57.5,14],[-63.4,-54,15],[-62.9,-50.2,13.5],[-18,-76,12]]){BARKS.push([x,.08,z,h]);g.tree(x,.08,z,h,{kind:"paperbark",spread:5.4,thin:.38,lean:0,tint:[.80,.80,.92],seed:Math.abs(x)});}
+      // one thin young tree behind a dark bush (2022-05; its crown has closed a little by 2026-10)
+      g.shrubs([[23.55,DECK+.5,27.3],[23.6,DECK+.5,26.1]],{height:1.5,width:1.1,kind:"dark",seed:23});g.tree(23.5,DECK+.5,26.8,3.8,{kind:"slender",spread:2,thin:.9,leaf:.45,lean:.08,tint:[1.5,1.3,1],seed:26});}
+    for(const [x,z,h] of [[-62.6,-57.5,14],[-63.4,-54,15],[-62.9,-50.2,13.5],[-18,-76,12]]){BARKS.push([x,.08,z,h]);g.tree(x,.08,z,h,{kind:"paperbark",spread:5.4,thin:.38,leaf:.68,lean:0,tint:[.80,.80,.92],seed:Math.abs(x)});}
     g.plant("history-museum");
   }
 

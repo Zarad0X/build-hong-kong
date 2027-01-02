@@ -24,16 +24,15 @@ window.buildConcordiaPlaza=detail=>{
   // Black granite, polished (2020-10, 2022-05). Above the grey belt upright slabs of 0.56 by 1.12 m, their upright joints filled with
   // pale sealant, alternate with a thin course set off by half a slab, 1.5 m from course to course; below it slabs of 0.86 by
   // 0.67 m with ledges a shade lighter. High up the walls mirror the sky and, faintly, the houses
-  // opposite; low down only the dark street, which shows no outline in them. Each side mirrors its own;
-  // above the gallery the wall over the bus bays faces open sky and is pale with it (2007-11).
+  // opposite; low down only the dark street, which shows no outline in them. Each side mirrors its own.
   const spark=far?null:hk.canvas(512,512,c=>{const rnd=hk.rng(77);c.fillStyle="#000";c.fillRect(0,0,512,512);for(let i=0;i<1700;i++){const v=90+rnd()*165|0;c.fillStyle=`rgb(${v},${v},${v*1.03|0})`;const d=rnd()<.2?2:1;c.fillRect(rnd()*512,rnd()*512,d,d);}}),shiny=[];
   if(spark){spark.wrapS=spark.wrapT=T.RepeatWrapping;spark.repeat.set(1.3,1.3);}
   function stones(side,across,tone,roofs){const lay=window.HK_PROPS.cladding({hk,across,roofs,seed:"concordia-"+side}),
       t=(color,o)=>{const m=std(color,.34,.05,{side:T.DoubleSide,...(far?{}:{emissive:"#ffffff",emissiveMap:spark,emissiveIntensity:.5})});shiny.push(m);return lay.tile(m,{color,uv:true,vary:.3,tilt:.11,...o});},
-      high={gloss:{S:.56,W:.5,N:.34,E:.4,B:1}[side],sky:tone,up:side==="B"?"#c3c8cb":"#959799",town:side==="S"?"#8a8c8d":"#a2a4a5"};
+      high={gloss:{S:.56,W:.5,N:.34,E:.4}[side],sky:tone,up:"#959799",town:side==="S"?"#8a8c8d":"#a2a4a5"};
     return {stone:t("#313134",{size:[560,far?1500:560],joint:far?12:9,grout:"#929392",at:[.3,far?COURSE:0],...high}),thin:t("#2c2c2f",{size:[560,380],joint:7,grout:"#6c6d6d",at:[.02,0],...high}),
       low:t("#2a2827",{size:[860,667],joint:far?10:7,grout:"#625e59",at:[.1,.133],gloss:.62,sky:"#565b5e",up:"#4b5155",town:"#4a4845",roofs:12})};}
-  const STONE={S:stones("S",45,"#c6c8c8",17),W:stones("W",70,"#c0c2c2",14),N:stones("N",60,"#acafb0",12),E:stones("E",30,"#a7aaab",12),B:stones("B",90,"#e2e5e6",10)};
+  const STONE={S:stones("S",45,"#c4c8ca",17),W:stones("W",70,"#c0c2c2",14),N:stones("N",60,"#acafb0",12),E:stones("E",30,"#a7aaab",12)};
   // black louvres: a picture of slats, 0.15 m apart
   const slatted=hk.canvas(8,64,c=>{const g=c.createLinearGradient(0,0,0,64);g.addColorStop(0,"#3a3a3c");g.addColorStop(.3,"#222224");g.addColorStop(.55,"#09090a");g.addColorStop(1,"#09090a");c.fillStyle=g;c.fillRect(0,0,8,64);});slatted.wrapS=slatted.wrapT=T.RepeatWrapping;slatted.repeat.set(1,1/.15);
   const M={
@@ -41,7 +40,7 @@ window.buildConcordiaPlaza=detail=>{
     recess:glass({sky:"#2f4a6a",up:"#22395a",town:"#182838"}), // two walls of the corner mirror each other: 2021-12
     ...STONE.S,trim:std("#4d4e50",.55,0,{side:T.DoubleSide}),seam:std("#242426",.9),party:clad.tile(std("#39393b",.7),{color:"#39393b",grout:"#232325",size:[1120,1120],joint:10,vary:.12,gloss:.12,uv:true}),
     jet:clad.tile(std("#242326",.3,.05,{side:T.DoubleSide}),{color:"#242326",grout:"#47464a",size:[900,900],joint:far?14:7,at:[.45,0],vary:.1,gloss:.6,tilt:.07,sky:"#565c60",up:"#484e52",town:"#454341",uv:true,roofs:12}),
-    sheetY:std("#c29024",.5,.1,{emissive:"#c29024",emissiveIntensity:.08}),pale:clad.tile(std("#6a6d70",.45),{color:"#6a6d70",grout:"#4c4e51",size:[860,800],joint:7,vary:.09,gloss:.12,uv:true}),honed:clad.tile(std("#55585b",.6),{color:"#55585b",grout:"#47494c",size:[860,900],joint:5,vary:.05,gloss:.06,uv:true}),canopy:clad.tile(std("#5d5f61",.42),{color:"#5d5f61",grout:"#45474a",size:[1100,2000],joint:8,vary:.08,gloss:.3,uv:true}),
+    sheetY:std("#c29024",.5,.1,{emissive:"#c29024",emissiveIntensity:.08}),pale:clad.tile(std("#9b9284",.5),{color:"#9b9284",grout:"#6b6762",size:[860,800],joint:7,vary:.09,gloss:.12,uv:true}),honed:clad.tile(std("#78716a",.6),{color:"#78716a",grout:"#5b5854",size:[860,900],joint:5,vary:.05,gloss:.06,uv:true}),canopy:clad.tile(std("#5d5f61",.42),{color:"#5d5f61",grout:"#45474a",size:[1100,2000],joint:8,vary:.08,gloss:.3,uv:true}),
     balus:std("#a9bcb9",.08,0,{transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false}),slats:std("#ffffff",.7,0,{map:slatted}),
     band:clad.tile(std("#84878a",.5),{color:"#84878a",grout:"#4a4b4d",size:[860,900],joint:6,vary:.05,gloss:.25,uv:true}),
     gold:clad.metal(std("#e0c486",.36,.25),{sky:"#ecd6a2",up:"#d3b878",town:"#a98f5c",finish:"satin",panel:[2.4,2.4],tilt:.5,bow:.6,vary:.05,matte:.6,roofs:12}),letter:std("#e2c07c",.34,.35,{emissive:"#5c441c",emissiveIntensity:.3}),edge:std("#a88a52",.4,.45,{emissive:"#3a2e18",emissiveIntensity:.3}),mullion:std("#8f7150",.45,.4),
@@ -114,11 +113,11 @@ window.buildConcordiaPlaza=detail=>{
   // An upright piece; black stone is laid in its courses.
   function rect(g,m,F,u0,u1,y0,y1,o=0){
     if(m!==M.stone)return slab(g,m,F,u0,u1,y0,y1,o);
-    const K=STONE[F.n[1]<-.95&&F.at(u0,0)[0]>-2&&F.at(u0,0)[0]<30?"B":F.n[1]>.5?"S":F.n[0]<-.7?"W":F.n[1]<-.5&&F.at(u0,0)[0]<28?"N":"E"];
-    const U=c=>K===STONE.B&&c<10.4?STONE.N:K,put=(mat,a,b,v)=>{a=Math.max(a,y0);b=Math.min(b,y1);if(b-a>.002)slab(g,mat,F,u0,u1,a,b,o,v);};
-    if(far){put(K.low,-9,6.08,0);put(U(6).stone,6.08,10.5,0);put(K.stone,10.5,99,0);return;}
+    const K=STONE[F.n[1]>.5?"S":F.n[0]<-.7?"W":F.n[1]<-.5&&F.at(u0,0)[0]<28?"N":"E"];
+    const put=(mat,a,b,v)=>{a=Math.max(a,y0);b=Math.min(b,y1);if(b-a>.002)slab(g,mat,F,u0,u1,a,b,o,v);};
+    if(far){put(K.low,-9,6.08,0);put(K.stone,6.08,99,0);return;}
     let y=-9;for(const l of LEDGE){put(K.low,y,l,0);put(M.trim,l,l+.1,0);y=l+.1;}put(K.low,y,6.08,0);
-    for(let k=0;k<12;k++){const c=COURSE+1.5*k;put(M.seam,Math.max(c-.01,6.08),c,0);put(U(c).thin,Math.max(c,6.08),c+.38,c);put(U(c).stone,Math.max(c+.38,6.08),c+1.49,c+.38);}
+    for(let k=0;k<12;k++){const c=COURSE+1.5*k;put(M.seam,Math.max(c-.01,6.08),c,0);put(K.thin,Math.max(c,6.08),c+.38,c);put(K.stone,Math.max(c+.38,6.08),c+1.49,c+.38);}
   }
   function box(g,m,F,u0,u1,y0,y1,o0,o1){
     rect(g,m,F,u0,u1,y0,y1,o1);const q=(P,n)=>face(g,m,P,null,n),f=F.at;
@@ -308,7 +307,7 @@ window.buildConcordiaPlaza=detail=>{
   for(const [a,b] of [[[-2.9,-28.2],[-1.1,-27]],[[-1.1,-27],[1.7,-27]],[[1.7,-27],[5.1,-23.6]]])wall(podium,M.stone,a,b,10.6,FOOT);
   {const F=frameOf([5.1,-23.6],[5.1,-12]);pierced(podium,M.stone,F,0,F.L,10.6,FOOT,[[1,2.8,18.3,19.5,.15,M.louvre],[1,2.8,15.9,17.1,.15,M.louvre],[1,2.8,12.7,14,.15,M.louvre]]);}
   flat(podium,M.soffit,[[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.2,-12],[-1.8,-12.2]],10.6,-1);
-  for(const [x,z] of [[4.4,-23],[4.6,-12.6]])crate(podium,M.stone,x-.6,x+.6,0,10.6,z-.6,z+.6);
+  for(const [x,z] of [[4.4,-23],[4.6,-12.6]]){const P=[[x-.6,z-.6],[x+.6,z-.6],[x+.6,z+.6],[x-.6,z+.6]];P.forEach((p,i)=>wall(podium,M.stone,p,P[(i+1)%4],0,10.6));}
   {const P=[[29.8,-12],[30.5,-12.7],[36.2,-18.4]];for(let i=0;i<2;i++)wall(podium,M.stone,P[i],P[i+1],0,i?16.65:19.6);}
   // the block of the car ramp (2007-11; its outline from the official plan): polished slabs crossed by weak honed bands, darker at the
   // foot, under a black cornice, with a pale louvre

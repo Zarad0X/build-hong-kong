@@ -15,7 +15,7 @@ window.ConcordiaPlazaClose=k=>{
     yellow:glow("#c29024",.13,.5),seam:glow("#8c6716",.1,.15),grille:std("#b9b6ab",.6,.2),
     concrete:std("#77726a",.95,0,{...both,emissive:"#4a3c24",emissiveIntensity:.12}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
     granite:clad.tile(std("#b9b5aa",.8),{color:"#b9b5aa",grout:"#8d897f",size:[900,450],joint:4,vary:.1,gloss:.05}),tactile:std("#d1a83c",.85),
-    paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.4,.1),blue2:std("#2a5d96",.35,.15,both),sign:std("#c9cf2c",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
+    paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.4,.1),drum:std("#a8946a",.5,0,{...both,emissive:"#a8843c",emissiveIntensity:.05}),blue2:std("#2a5d96",.35,.15,both),sign:std("#c9cf2c",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
   const own=(name,geo,m,list,g=inner)=>{const I=new T.InstancedMesh(geo,m,list.length),o=new T.Object3D();I.name=name;list.forEach(([x,y,z,ry=0,sx=1,sy=sx,sz=sx],i)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(sx,sy,sz);o.updateMatrix();I.setMatrixAt(i,o.matrix);});I.castShadow=true;g.add(I);return I;};
 
   // ---- tower: panes that were replaced by plain grey glass, and top-hung windows standing open, each where the photograph of
@@ -81,7 +81,7 @@ window.ConcordiaPlazaClose=k=>{
   // ---- bus station (photographs of 2007, 2020 and January 2023): yellow air ducts with raised seams under a dark slab, one column boxed in
   // yellow sheet over a grille, walls of small upright yellowish tiles on a black foot, bell lamps, red rails on islands
   // at dusk the lamps fill the whole station with yellow light (2022-11)
-  M.floor.emissive.set("#8a7448");M.floor.emissiveIntensity=0;lights.push([C.tile,.05,.95],[C.concrete,.16,1.3],[M.floor,0,.3],[M.inside,.35,2.6],[M.sheetY,.08,.5]);for(const m of shiny)lights.push([m,.3,.05]);
+  M.floor.emissive.set("#8a7448");M.floor.emissiveIntensity=0;lights.push([C.tile,.05,.95],[C.concrete,.16,1.3],[M.floor,0,.3],[M.inside,.12,2.4],[M.sheetY,.08,.5]);for(const m of shiny)lights.push([m,.3,.05]);
   {const wallIn=(a,b)=>{const F=frameOf(a,b);rect(inner,C.tile,F,0,F.L,1,6.05);rect(inner,C.dado,F,0,F.L,.06,1,.01);box(inner,C.red,F,0,F.L,1,1.05,0,.05);};
     for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[-19.7,22.1],[-19.7,8]],[[-19.3,8],[-19.3,22.2]],[[-19.7,8],[-19.3,8]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[1,6.1],[20,6.1]],[[20,5.8],[1,5.8]],[[20,6.1],[20,5.8]],[[13,-1.9],[31,-1.9]],[[31,-2.2],[13,-2.2]],[[13,-2.2],[13,-1.9]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
     const back=between([54.9,-20.15],[U1,-20.15]);rect(inner,C.tile,back,0,back.L,.06,6.05,-.02);const side=between([54.9,-12.3],[54.9,-20.15]);rect(inner,C.tile,side,0,side.L,.06,6.05,.02);
@@ -97,7 +97,7 @@ window.ConcordiaPlazaClose=k=>{
     const L=[];for(const x of [-22,-15,-9,4.9,10,17,27])for(const z of [-9.8,1.5,14.5,25])if(x>-22&&!(x>-14&&x<1&&z<6)&&z<11.2+(x+38.4)*.6354-2&&!(x>12&&z>22))L.push([x,4.55,z]);
     for(let z=-8;z<20;z+=3.5)L.push([-22.8,4.55,z]);
     // the ramp to the car park turns down through the ceiling behind the north-east block: a drum of the same small tiles (2007-11)
-    {const m=new T.Mesh(new T.CylinderGeometry(4.6,4.6,3,36,1,true,Math.PI,Math.PI),C.tile);m.position.set(30.9,4.5,-7.4);m.name="ramp drum";inner.add(m);const q=new T.Mesh(new T.CircleGeometry(4.6,36),C.tile);q.rotation.x=Math.PI/2;q.position.set(30.9,3,-7.4);inner.add(q);}
+    {const m=new T.Mesh(new T.CylinderGeometry(4.6,4.6,3,36,1,true,Math.PI,Math.PI),C.drum);m.position.set(30.9,4.5,-7.4);m.name="ramp drum";inner.add(m);const q=new T.Mesh(new T.CircleGeometry(4.6,36),C.drum);q.rotation.x=Math.PI/2;q.position.set(30.9,3,-7.4);inner.add(q);}
     // each lamp throws a pool of warm light on the floor after dark
     {const art=hk.canvas(128,128,c=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,206,128,.95)");g.addColorStop(.35,"rgba(240,170,84,.5)");g.addColorStop(1,"rgba(200,120,40,0)");c.fillStyle=g;c.fillRect(0,0,128,128);}),geo=new T.PlaneGeometry(8.4,8.4);geo.rotateX(-Math.PI/2);
       const m=new T.MeshBasicMaterial({map:art,transparent:true,opacity:1,blending:T.AdditiveBlending,depthWrite:false}),I=own("pools",geo,m,L.map(([x,,z])=>[x,.11,z]),night);I.castShadow=false;const J=own("ceiling pools",geo,m,L.map(([x,,z])=>[x,5.84,z,0,.5,-1,.5]),night);J.castShadow=false;}
@@ -117,7 +117,9 @@ window.ConcordiaPlazaClose=k=>{
       text=(t,x,y,px,f,font=serif,w=700,max)=>{c.font=`${w} ${px}px ${font}`;c.fillStyle=f;c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y,max);},
       lines=(x,y,w,n,step,f="#8b8d8f")=>{for(let i=0;i<n;i++)fill(f,x,y+i*step,w*(.55+.45*((i*37)%10)/10),step*.34);},
       // the libraries' mark: a red disc with a white running figure
-      mark=(x,y,h)=>{const u=h/100;c.save();c.translate(x,y);c.scale(u,u);c.fillStyle="#d2382f";c.beginPath();c.ellipse(0,-6,31,42,.12,0,7);c.fill();c.fillStyle=c.strokeStyle="#fbf7f2";c.lineCap=c.lineJoin="round";c.beginPath();c.arc(6,-28,7,0,7);c.fill();c.lineWidth=8;for(const q of [[[-24,-8],[-4,-14],[10,-12],[24,-24]],[[4,-12],[-2,8],[14,20],[10,36]],[[-2,8],[-14,24],[-34,44]]]){c.beginPath();q.forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.stroke();}c.restore();};
+      mark=(x,y,h)=>{const u=h/100;c.save();c.translate(x,y);c.scale(u,u);c.fillStyle="#cf3d38";c.beginPath();c.ellipse(0,-8,30,41,.1,0,7);c.fill();c.fillStyle=c.strokeStyle="#cfe6ea";c.lineCap=c.lineJoin="round";c.lineWidth=3.4;c.beginPath();c.arc(8,-35,7.5,0,7);c.stroke();
+        c.beginPath();c.moveTo(-21,-22);c.bezierCurveTo(-14,-8,2,-8,16,-22);c.bezierCurveTo(24,-28,27,-18,24,-8);c.bezierCurveTo(20,2,4,2,-4,12);c.bezierCurveTo(-16,26,-26,38,-36,48);c.lineTo(-40,47);c.bezierCurveTo(-30,24,-20,6,0,-3);c.bezierCurveTo(12,-7,18,-10,18,-17);c.bezierCurveTo(4,-4,-16,-4,-21,-22);c.fill();
+        c.beginPath();c.moveTo(-6,13);c.bezierCurveTo(2,6,12,6,16,12);c.bezierCurveTo(14,22,8,28,2,33);c.bezierCurveTo(5,24,7,18,5,15);c.fill();c.restore();};
     in_("mark",(w,h)=>mark(w/2,h/2,h*.98));
     in_("chair",(w,h)=>{fill("#1763b0",0,0,w,h);c.strokeStyle=c.fillStyle="#fff";c.lineWidth=13;c.lineCap=c.lineJoin="round";c.beginPath();c.arc(84,38,13,0,7);c.fill();c.beginPath();c.moveTo(84,58);c.lineTo(90,112);c.lineTo(132,112);c.lineTo(150,160);c.lineTo(166,154);c.moveTo(87,84);c.lineTo(122,84);c.stroke();c.beginPath();c.arc(92,128,42,-2.4,.75,true);c.stroke();});
     in_("door",(w,h)=>{mark(w/2,62,112);text("尖沙咀公共圖書館",w/2,150,40,"#26211d",song);text("TSIM SHA TSUI",w/2,196,38,"#26211d");text("PUBLIC LIBRARY",w/2,234,38,"#26211d");});
@@ -137,16 +139,16 @@ window.ConcordiaPlazaClose=k=>{
   // ---- Tsim Sha Tsui Public Library (October 2020, May 2022): on Science Museum Road the whole bay is recessed up to the sill, its
   // name stands on a stone lintel set back inside, under it a ramp leads to the door at the far left
   const letters=window.HK_PROPS.lettering({hk,seed:"concordia"},detail),face2=F=>Math.atan2(F.n[0],F.n[1]);
-  for(const [F,c,e1,h1,w1,e2,h2,w2,o] of [[S,(s(-34.57)+s(-32.04))/2+.15,2.68,.148,3.4,2.96,.28,3.25,-.745],[W,18.15,4.07,.17,4.05,4.4,.34,3.87,.005]]){const q={colour:"#dcb872",side:"#8a6a34",depth:.03,off:.02,turn:face2(F)};
+  for(const [F,c,e1,h1,w1,e2,h2,w2,o] of [[S,(s(-34.57)+s(-32.04))/2+.15,2.68,.148,3.4,2.96,.28,3.25,-.745],[W,18.15,4.07,.17,4.05,4.4,.34,3.87,.005]]){const q={colour:"#cf9f62",side:"#8a6034",depth:.03,off:.02,turn:face2(F)};
     letters({...q,text:"TSIM SHA TSUI PUBLIC LIBRARY",font:serif,weight:700,at:F.at(c,e1,o),height:h1,spacing:F===S?.002:.008});
     [..."尖沙咀公共圖書館"].forEach((t,i)=>letters({...q,text:t,font:song,weight:700,at:F.at(c+(i-3.5)*w2/7.3,e2,o),height:h2}));poster(podium,"mark",F,c-w1/2-h2*1.62,c-w1/2-h2*.38,e1-h1*.65,e1-h1*.65+h2*1.58,o+.03);}
   letters.finish(podium);
   box(podium,C.white,W,14.7,21.1,4.62,4.72,.02,.42);for(let u=15.3;u<21;u+=1)box(podium,C.rail,W,u,u+.08,4.5,4.64,.2,.34);
-  {const a=s(-35.72),b=s(-31.2),f=S.at;rect(podium,M.low,S,a,b,.02,2.41,-2.15);box(podium,M.low,S,a,b,2.41,3.55,-2.19,-.75);box(podium,M.trim,S,a-.05,b+.05,3.5,3.64,-.3,.08);
+  {const a=s(-35.72),b=s(-31.2),f=S.at;rect(podium,M.low,S,a,b,.02,2.41,-2.13);box(podium,M.low,S,a-.06,b+.06,2.41,3.48,-2.14,-.75);box(podium,M.trim,S,a-.05,b+.05,3.5,3.64,-.3,.08);
     face(podium,M.slats,[f(a,2.4,-.75),f(b,2.4,-.75),f(b,2.4,-2.15),f(a,2.4,-2.15)],[[0,0],[b-a,0],[b-a,1.4],[0,1.4]],[0,-1,0]);
     face(podium,C.granite,[f(a+1.4,.42,.02),f(b,.06,.02),f(b,.06,-2.1),f(a+1.4,.42,-2.1)],null,[0,1,0]);face(podium,C.granite,[f(a,.42,.02),f(a+1.4,.42,.02),f(a+1.4,.42,-2.1),f(a,.42,-2.1)],null,[0,1,0]);face(podium,C.granite,[f(a,.02,.02),f(b,.02,.02),f(b,.06,.02),f(a+1.4,.42,.02),f(a,.42,.02)],null,[S.n[0],0,S.n[1]]);
     face(podium,C.tactile,[f(a+.5,.425,-.6),f(a+1.1,.425,-.6),f(a+1.1,.425,-1.9),f(a+.5,.425,-1.9)],null,[0,1,0]);
-    {const in_=glow("#8d8268",.16,.55);rect(podium,in_,S,a+.1,a+1.2,.42,2.35,-2.12);rect(podium,M.clear,S,a+.14,a+1.16,.46,2.3,-2.06);for(const [x,X,y,Y] of [[.05,.13,.42,2.38],[1.17,1.25,.42,2.38],[.62,.68,.42,2.3],[.05,1.25,2.3,2.38],[.05,1.25,.42,.5]])box(podium,C.steel,S,a+x,a+X,y,Y,-2.12,-2.0);}
+    {const in_=glow("#8d8268",.16,.55);rect(podium,in_,S,a+.1,a+1.2,.42,2.35,-2.085);rect(podium,M.clear,S,a+.14,a+1.16,.46,2.3,-2.05);for(const [x,X,y,Y] of [[.05,.13,.42,2.38],[1.17,1.25,.42,2.38],[.62,.68,.42,2.3],[.05,1.25,2.3,2.38],[.05,1.25,.42,.5]])box(podium,C.steel,S,a+x,a+X,y,Y,-2.12,-2.0);}
     const rail=window.HK_PROPS.railing({hk,seed:"concordia"},detail);for(const o of [-.15,-1.75])rail({path:[f(a+(o<-1?1.5:.5),.42,o),f(a+(o<-1?1.6:1.4),.42,o),f(b-1.1,.15,o)],height:.95,infill:"none",posts:1.2,fixings:"none",rails:[.5],ends:"down",finish:C.steel,colour:"#dfe3e5"});
     {const q=x=>{const p=E.at(ex(x),0,.5);return [p[0],0,p[2]];};rail({path:[q(39.6),q(43.4)],height:1.05,infill:"bars",posts:1.9,fixings:"none",colour:"#8d9192"});}rail.finish(podium);
     poster(podium,"board",S,b-1.25,b-.35,1.45,2.05,-2.12);for(const [u,y,n] of [[.1,1.6,"sheet1"],[.42,1.6,"sheet2"],[.42,1.18,"sheet1"]])poster(podium,n,S,a+1.3+u,a+1.55+u,y,y+.36,-2.12);poster(podium,"chair",S,a+2.95,a+3.25,1.45,1.75,-2.12);

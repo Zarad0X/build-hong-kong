@@ -39,7 +39,7 @@ window.buildConcordiaPlaza=detail=>{
     recess:glass({sky:"#2f4a6a",up:"#22395a",town:"#182838"}), // two walls of the corner mirror each other: 2021-12
     ...STONE.S,trim:std("#4d4e50",.55,0,{side:T.DoubleSide}),seam:std("#1f1f21",.9),party:clad.tile(std("#39393b",.7),{color:"#39393b",grout:"#232325",size:[1120,1120],joint:10,vary:.12,gloss:.12,uv:true}),
     jet:clad.tile(std("#242326",.3,.05,{side:T.DoubleSide}),{color:"#242326",grout:"#47464a",size:[900,900],joint:far?14:7,at:[.45,0],vary:.1,gloss:.6,tilt:.07,sky:"#8d979e",up:"#566068",town:"#3a3836",uv:true,roofs:70}),
-    sheetY:std("#c29024",.5,.1,{emissive:"#c29024",emissiveIntensity:.08}),pale:clad.tile(std("#acb0b2",.45),{color:"#acb0b2",grout:"#5b5e61",size:[860,800],joint:8,vary:.07,gloss:.3,uv:true}),canopy:clad.tile(std("#5d5f61",.42),{color:"#5d5f61",grout:"#45474a",size:[1100,2000],joint:8,vary:.08,gloss:.3,uv:true}),
+    sheetY:std("#c29024",.5,.1,{emissive:"#c29024",emissiveIntensity:.08}),pale:clad.tile(std("#acb0b2",.45),{color:"#acb0b2",grout:"#5b5e61",size:[860,800],joint:8,vary:.07,gloss:.1,uv:true}),canopy:clad.tile(std("#5d5f61",.42),{color:"#5d5f61",grout:"#45474a",size:[1100,2000],joint:8,vary:.08,gloss:.3,uv:true}),
     balus:std("#a9bcb9",.08,0,{transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false}),slats:std("#ffffff",.7,0,{map:slatted}),
     band:clad.tile(std("#84878a",.5),{color:"#84878a",grout:"#4a4b4d",size:[860,900],joint:6,vary:.05,gloss:.25,uv:true}),
     gold:clad.metal(std("#e6c484",.36,.25),{sky:"#f0d49a",up:"#c9a05a",town:"#8f6c38",finish:"satin",panel:[2.4,2.4],tilt:.5,bow:.6,vary:.06,matte:.75,roofs:12}),letter:std("#e2c07c",.34,.35,{emissive:"#5c441c",emissiveIntensity:.3}),edge:std("#a87e3c",.4,.45,{emissive:"#3a2a10",emissiveIntensity:.3}),mullion:std("#8f7150",.45,.4),
@@ -130,7 +130,7 @@ window.buildConcordiaPlaza=detail=>{
     const cut=(lo,hi,i)=>[...new Set([lo,hi,...holes.flatMap(h=>[h[i],h[i+1]])])].filter(v=>v>=lo&&v<=hi).sort((a,b)=>a-b),U=cut(u0,u1,0),Y=cut(y0,y1,2);
     for(let j=0;j<Y.length-1;j++){let from=null;for(let i=0;i<U.length;i++){const c=i<U.length-1&&!holes.some(h=>h[0]<U[i+1]-.001&&h[1]>U[i]+.001&&h[2]<Y[j+1]-.001&&h[3]>Y[j]+.001);if(c&&from===null)from=U[i];if(!c&&from!==null){rect(g,m,F,from,U[i],Y[j],Y[j+1]);from=null;}}}
     for(const [a,b,c,d,deep,back] of holes){const f=F.at,uv=[[0,0],[deep,0],[deep,1],[0,1]];
-      for(const [u,s] of [[a,1],[b,-1]])face(g,m===M.stone&&d<6.2?M.low:m,[f(u,c,0),f(u,c,-deep),f(u,d,-deep),f(u,d,0)],[[0,c],[deep,c],[deep,d],[0,d]],[F.d[0]*s,0,F.d[1]*s]);
+      for(const [u,s] of [[a,1],[b,-1]])face(g,m===M.stone&&(d<6.2||deep>1.5)?M.jet:m,[f(u,c,0),f(u,c,-deep),f(u,d,-deep),f(u,d,0)],[[0,c],[deep,c],[deep,d],[0,d]],[F.d[0]*s,0,F.d[1]*s]);
       for(const [y,s] of [[c,1],[d,-1]])if(y>.05)face(g,m,[f(a,y,0),f(b,y,0),f(b,y,-deep),f(a,y,-deep)],[[a,0],[b,0],[b,deep],[a,deep]],[0,s,0]);
       if(back)rect(g,back,F,a,b,c,d,-deep);}
   }
@@ -221,8 +221,8 @@ window.buildConcordiaPlaza=detail=>{
   flight(N,[[nx(-24.6),7.75],[nx(-17.6),7.75],[nx(-8.7),2.5],[nx(-6.6),2.5]],2.6);
   // the outer walls of both stairs carry the grey band, the ledges as far as the slope lets them, and black louvres (2013-10, official texture)
   for(const [F,a,b,c,o,d,g] of [[N,nx(-24.6),nx(-17.6),nx(-8.7),2.6,5.25,[[nx(-23),nx(-15),1.9,4.9]]],[W,wz(-13.7),wz(-7.4),wz(2),1.65,5.55,[[wz(-12.9),wz(-9.6),3.1,4.45],[wz(-8.2),wz(-6.9),3.3,4.4]]]]){
-    const end=y=>Math.min(c,b+(7.55-y)*(c-b)/d)-.25;rect(podium,M.band,F,a,end(6.95),6.1,6.95,o+.012);for(const l of LEDGE.slice(1))rect(podium,M.trim,F,a,end(l+.1),l,l+.1,o+.012);
-    for(const [u,v,y,z] of g){rect(podium,M.slats,F,u,v,y,z,o+.02);for(const [p,q,t,w] of [[u,v,y-.06,y],[u,v,z,z+.06],[u-.06,u,y-.06,z+.06],[v,v+.06,y-.06,z+.06]])box(podium,M.trim,F,p,q,t,w,o,o+.05);}}
+    const end=y=>Math.min(c,b+(7.55-y)*(c-b)/d)-.25;rect(podium,M.band,F,a,end(6.95),6.1,6.95,o+.05);for(const l of LEDGE.slice(1))rect(podium,M.trim,F,a,end(l+.1),l,l+.1,o+.05);
+    for(const [u,v,y,z] of g){rect(podium,M.slats,F,u,v,y,z,o+.08);for(const [p,q,t,w] of [[u,v,y-.06,y],[u,v,z,z+.06],[u-.06,u,y-.06,z+.06],[v,v+.06,y-.06,z+.06]])box(podium,M.trim,F,p,q,t,w,o,o+.12);}}
   // corner of Science Museum Road with the door of the library under a three-sided soffit
   const corner={};{const A=corner.A=frameOf([-40.2,7.3],[-38.4,8.4],-1),B=corner.B=frameOf([-38.4,8.4],[-38.4,11.2],-1);
     rect(podium,M.stone,A,0,A.L,0,FOOT);pierced(podium,M.stone,B,0,B.L,5.85,FOOT,[[.5,2.3,16.1,17.3,.15,M.louvre],[.5,2.3,12.9,14.05,.15,M.louvre]]);for(const F of [A,B])belt(F,0,F.L);
@@ -298,7 +298,7 @@ window.buildConcordiaPlaza=detail=>{
   for(const [a,b] of [[16.6,27.1],[8.2,15.9]]){rect(podium,M.balus,H,hx(a),hx(b),8.05,8.78,-.12);box(gilt,M.gold,H,hx(a),hx(b),8.78,8.85,-.17,-.07);for(let x=a+.9;x<b-.4;x+=1.63){for(const k of [0,.2])box(gilt,M.gold,H,hx(x+k),hx(x+k)+.05,8.05,8.8,-.17,-.07);if(!far)for(let y=8.15;y<8.75;y+=.15)box(gilt,M.gold,H,hx(x),hx(x+.2),y,y+.03,-.15,-.09);}}
   wall(podium,M.stone,[-2.1,-27.6],[-1.8,-12.2],0,10.6);wall(podium,M.stone,[-1.8,-12.2],[5.2,-12],6.04,10.6);
   // the third bay, under the tower, is framed in yellow sheet with rounded corners; dark windows over it (official texture, 2007-11)
-  {const F=frameOf([-1.8,-12.2],[5.2,-12]),L=F.L;rect(podium,M.window,F,.3,L-.2,7.3,10.2,.02);for(let u=.3;u<L;u+=1.6)box(podium,M.trim,F,u-.04,u+.04,7.3,10.2,0,.05);
+  {const F=frameOf([-1.8,-12.2],[5.2,-12]),L=F.L;rect(podium,M.window,F,.3,L-.2,7.3,10.2,.07);for(let u=.3;u<L;u+=1.6)box(podium,M.trim,F,u-.04,u+.04,7.3,10.2,0,.12);
     for(const [a,b,c,d] of [[.1,.85,0,5.9],[L-.85,L-.1,0,5.9],[.85,L-.85,5.15,5.9]])box(podium,M.sheetY,F,a,b,c,d,-.5,.15);for(const [u,e] of [[.85,1],[L-.85,-1]])face(podium,M.sheetY,[F.at(u,5.16,.14),F.at(u+e*.55,5.16,.14),F.at(u,4.6,.14)],null,[F.n[0],0,F.n[1]]);}
   for(const [a,b] of [[[-2.9,-28.2],[-1.1,-27]],[[-1.1,-27],[1.7,-27]],[[1.7,-27],[5.1,-23.6]]])wall(podium,M.stone,a,b,10.6,FOOT);
   {const F=frameOf([5.1,-23.6],[5.1,-12]);pierced(podium,M.stone,F,0,F.L,10.6,FOOT,[[1,2.8,18.3,19.5,.15,M.louvre],[1,2.8,15.9,17.1,.15,M.louvre],[1,2.8,12.7,14,.15,M.louvre]]);}
@@ -331,7 +331,7 @@ window.buildConcordiaPlaza=detail=>{
   const coping=(F,u0,u1,y)=>{rect(podium,M.stone,frameOf([F.at(u1,0,-.45)[0],F.at(u1,0,-.45)[2]],[F.at(u0,0,-.45)[0],F.at(u0,0,-.45)[2]],F===S?-1:1),0,u1-u0,15.1,y);face(podium,M.band,[F.at(u0,y,0),F.at(u1,y,0),F.at(u1,y,-.45),F.at(u0,y,-.45)],null,[0,1,0]);};
   coping(S,0,TALL,19.6);coping(S,TALL,S.L,17.6);coping(E,0,E.L,16.65);coping(H,0,24.6,19.6);
   {const F=frameOf([66.5,-10.1],[26.6,52.5]);coping(F,0,F.L,16.65);}
-  crate(podium,M.stone,26.2,31.7,17,23.7,19.1,24.4);crate(podium,M.stone,31.7,34.4,17,20.7,19.2,24.1);crate(podium,M.stone,37.5,44.3,17,20.8,19.2,22);
+  crate(podium,M.stone,26.2,31.7,17,23.7,19.1,24.4);crate(podium,M.stone,31.7,34.4,17,20.7,19.2,23.95);crate(podium,M.stone,37.5,44.3,17,20.8,19.2,22);
 
   // ======== the golden name, a script of its own: outlines traced on two photographs laid flat on the wall (2022-05, 2022-11),
   // in centimetres, set out between the ends the official model gives the word (x 6.5 to 23.9); a figure inside another is a hole. Each letter is a box of gilt metal on pins.

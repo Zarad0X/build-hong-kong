@@ -1,0 +1,29 @@
+{
+  "id": "history-museum",
+  "name": "香港歷史博物館",
+  "english": "Hong Kong Museum of History",
+  "district": "待填",
+  "year": 2000,
+  "builder": "buildHistoryMuseum",
+  "order": 1109,
+  "coordinates": [114.17741,22.301826],
+  "heading": 48.25,
+  "height": 17,
+  "breadth": 34,
+  "shape": "待填：一句話說出它最容易認出的形狀。",
+  "credit": "待填：建築師或年代",
+  "builtBy": "",
+  "sources": [],
+  "views": [
+    ["orbit","整幢"],
+    ["street","街道立面"],
+    ["roof","屋頂"]
+  ],
+  "scenery": ["history-museum_ground"],
+  "props": ["weather"],
+  "shadows": true,
+  "closeUp": [34,30,78],
+  "azimuth": 0.6,
+  "focusZoom": 18,
+  "pinBearing": 20
+}

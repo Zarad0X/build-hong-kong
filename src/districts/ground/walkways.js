@@ -337,6 +337,44 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     tonnochy(b,st){const h=b.half,dark="#1d2030";level(b,st,{deck:"#a39c95",under:"#86807a",floor:"#8f8a82",deep:.6,roof:{colour:"#2f8a88",under:dark,thick:.56,high:2.7,out:.34},side:{wall:"#a8a19a",high:.95},pier:{colour:"#a39c95",r:.5,n:4}});
       for(const k of [-1,1]){const u=k*(h+.1);sweep(st,PAINT,dark,rect(u-.13,u+.13,2.08,2.72));sweep(st,PAINT,"#3b3735",rect(u-.1,u+.1,.95,1.15));
         for(const o of along(st,7.2,2.4))for(const d of [-1.25,1.25]){const q=between(st,o.s+d),A=at(o,u,1.13),B=at(q,u,2.1);for(const [x,y] of [[.1,0],[0,.1]])quad(solid,METAL,"#5d5650",[[A[0]-o.tx*x,A[1]-y,A[2]-o.tz*x],[A[0]+o.tx*x,A[1]+y,A[2]+o.tz*x],[B[0]+o.tx*x,B[1]+y,B[2]+o.tz*x],[B[0]-o.tx*x,B[1]-y,B[2]-o.tz*x]]);}}},
+    // ---- Tsim Sha Tsui East. ----
+    // Mody Road: members of thick grey steel slant both ways from the edge of the roof to the deck, clear panes of glass in a triangle round every foot, dark brown bars between them;
+    // the ceiling is of grey panels at the sides and of white glass in the middle, under beams folded like a low gable (2023-03-04).
+    mody(b,st){const h=b.half,H=2.95,GREY="#858c8b",EDGE="#a6aaa6",c=h*.46,bay=6.4,open=(s,k,m=.5)=>(b.gaps??[]).some(([p,q,w])=>w===k&&s>p-m&&s<q+m);
+      level(b,st,{deck:"#bdbcb4",under:"#989389",floor:"#756d63",deep:.75,side:{},pier:{colour:"#d3c6b2",r:.55}});
+      for(const k of [-1,1]){sweep(st,METAL,EDGE,[[k*(h+.42),H],[k*(h+.42),H+.34],[k*c,H+.52],[k*(c-.02),H+.1]],{belly:"#b2b6b3"});sweep(st,METAL,GREY,rect(k*c-.13,k*c+.13,H-.02,H+.34));
+        sweep(st,PAINT,"#dfe3df",[[k*c,H+.52],[0,H+.74]],{open:true,mark:1});sweep(st,LAMP,"#f1f4ef",k<0?[[0,H+.7],[k*c,H+.48]]:[[k*c,H+.48],[0,H+.7]],{open:true});for(const o of along(st,3.2,1.6))post(o,k*(h+c)/2,H+.03,H+.07,.15,"#5f6463",{n:12});}
+      sweep(st,METAL,GREY,rect(-.08,.08,H+.46,H+.7));for(const o of along(st,bay,.4))for(const k of [-1,1])rib(o,[k*c,H+.34],[0,H+.58],.34,.3,.3,GREY,METAL);
+      for(const k of [-1,1]){const feet=along(st,bay,1.9).filter(o=>!open(o.s,k));
+        for(const o of feet)for(const e of [-1,1]){const s=o.s+e*1.75;if(s<0||s>st.at(-1).s||open(s,k))continue;const q=between(st,s),u=k*(h+.06),A=at(o,u,-.05),B=at(q,u,H+.05),n=.13,w=.15;
+          const R=(p,o,d,f)=>[p[0]+o.nx*d+o.tx*f,p[1],p[2]+o.nz*d+o.tz*f];for(const d of [-n,n])quad(solid,METAL,GREY,[R(A,o,d,-w),R(A,o,d,w),R(B,q,d,w),R(B,q,d,-w)]);for(const f of [-w,w])quad(solid,METAL,GREY,[R(A,o,-n,f),R(A,o,n,f),R(B,q,n,f),R(B,q,-n,f)]);}
+        for(const run of runs(st,b.gaps,k)){const u=k*(h-.12),from=run[0].s,till=run.at(-1).s,P=(s,v)=>at(between(st,s),u,v),mine=feet.filter(o=>o.s>from+.9&&o.s<till-.9);let s=from;
+          const bars=(p,q,a=0,z=0)=>{if(q-p<.1)return;quad(solid,BARS,"#463a33",[P(p,.1),P(q,.1),P(q+z,1.04),P(p-a,1.04)],[[p,.1],[q,.1],[q+z,1.04],[p-a,1.04]]);};
+          for(const o of mine){bars(s+(s>from?.12:0),o.s-.12,s>from?-.66:0,-.66);quad(glass,GLASS,"#a9c6bd",[P(o.s-.1,.1),P(o.s+.1,.1),P(o.s+.74,1.04),P(o.s-.74,1.04)],[[0,0],[.2,0],[.84,1],[-.64,1]],1);
+            for(const e of [-1,1]){const A=P(o.s+e*.1,.1),B=P(o.s+e*.76,1.04),x=o.tx*.035,z=o.tz*.035;quad(solid,METAL,"#564a41",[[A[0]-x,A[1],A[2]-z],[A[0]+x,A[1],A[2]+z],[B[0]+x,B[1],B[2]+z],[B[0]-x,B[1],B[2]-z]]);}s=o.s;}
+          bars(s+(s>from?.12:0),till,s>from?-.66:0,0);sweep(run,METAL,"#5d5047",rect(u-.05,u+.05,1.02,1.1));pipe(run,u-k*.06,1.17,.045,"#b4b8b6");sweep(run,METAL,"#564a41",rect(u-.04,u+.04,.05,.13));}}
+    },
+    // The Royal Garden over Mody Road and to Houston Centre (2020-04, 2023-03-04): a closed passage of glass in gilt-brown frames between two beams faced in beige stone.
+    "royal-garden"(b,st){const h=b.half,stone="#b0a48f";sweep(st,FLOOR,"#8f8878",[[-h,0],[h,0]],{open:true,mark:1});sweep(st,PAINT,stone,rect(-h-.25,h+.25,-1.05,-.02),{belly:"#8f8574"});sweep(st,PAINT,stone,rect(-h-.25,h+.25,2.5,3.4),{belly:"#c9c0ad"});lamps(st,3,[0],2.49,.5,.5);
+      for(const k of [-1,1]){const u=k*(h+.12);sweep(st,PAINT,stone,rect(u-.13,u+.13,-.05,.28));sweep(st,GLASS,"#c3c9c0",[[u,.28],[u,2.5]],{s:glass,open:true,mark:2});for(const o of along(st,2,.2))post(o,u,.25,2.52,.11,"#a98848",{n:4});for(const v of [.95,2.44])pipe(st,u,v,.07,"#a98848");}},
+    // Mody Lane, Tsim Sha Tsui Centre to Empire Centre (2023-03-04): glass in dark frames under a dark roof, a flat gilt arch on each side from end to end.
+    "mody-arch"(b,st){const h=b.half,L=st.at(-1).s,a0=st[0].s;sweep(st,FLOOR,"#6f6a60",[[-h,0],[h,0]],{open:true,mark:1});sweep(st,PAINT,"#b59e6e",[[-h-.5,-.15],[-h-.3,.12],[h+.3,.12],[h+.5,-.15],[h+.3,-.9],[-h-.3,-.9]].map(([u,v])=>[u,v>0?-.02:v]),{belly:"#7d7258"});sweep(st,PAINT,"#4a4a48",rect(-h-.3,h+.3,2.7,3.05),{belly:"#8b8474"});lamps(st,3.5,[0],2.69,.6,.3);
+      for(const k of [-1,1]){const u=k*(h+.1),c=k*(h+.42);sweep(st,GLASS,"#6f7f86",[[u,.05],[u,2.7]],{s:glass,open:true,mark:1.5});for(const o of along(st,1.5,.1))post(o,u,0,2.72,.05,"#2e302f",{n:4});
+        const N=22,Y=t=>-.5+5.9*4*t*(1-t);for(let i=0;i<N;i++){const p=between(st,a0+(st.at(-1).s-a0)*i/N),q=between(st,a0+(st.at(-1).s-a0)*(i+1)/N),y=Y(i/N),z=Y((i+1)/N);for(const w of [-.16,.16])quad(solid,METAL,"#d0b67c",[at(p,c+w,y-.28),at(q,c+w,z-.28),at(q,c+w,z+.28),at(p,c+w,y+.28)]);for(const d of [.28,-.28])quad(solid,METAL,"#c2a86f",[at(p,c-.16,y+d),at(q,c-.16,z+d),at(q,c+.16,z+d),at(p,c+.16,y+d)],null,d>0?1:2);}
+        for(const o of along(st,(L-a0)/7,1.5)){const t=(o.s-a0)/(L-a0),y=Y(t);if(y>3.3)post(o,c,3,y-.2,.05,"#b9a271",{n:4});}}},
+    // Science Museum Path (2026-10-28, 2026-05-05): sky-blue posts and edge, blue bars between two mustard rails, a thin pale roof with brown boards and lamps under it.
+    science(b,st){level(b,st,{deck:"#bccdd0",under:"#aab4b3",floor:"#9a9b97",tiles:1,deep:.95,body:"hex",roof:{colour:"#c9d8d8",under:"#8a7546",thick:.26,high:2.9,out:.5,top:"#a9b5b3"},post:{colour:"#74b9d6",every:3,r:.11},side:{bars:"#79b4cc",hand:"#d7b04a",broad:.08},pier:{colour:"#d5d7d3",r:.55,band:"#9cc3cf",cap:true}});
+      for(const k of [-1,1]){sweep(st,METAL,"#74b9d6",rect(k*(b.half+.36)-.05,k*(b.half+.36)+.05,-.3,.16));for(const run of runs(st,b.gaps,k))pipe(run,k*(b.half+.02),.2,.1,"#d7b04a");}},
+    // Chatham Road South before the Museum of History (2022-05, 2026-07): blue-green steel, a thin flat roof, troughs of plants along the railing.
+    chatham(b,st){level(b,st,{deck:"#8cc9c1",under:"#b9c6c5",floor:"#4f4b4f",deep:.8,roof:{colour:"#6fb5ad",under:"#b79a93",thick:.2,high:2.9,out:.42},post:{colour:"#74b3b3",every:4,r:.11},side:{bars:"#b9d6cb",hand:"#a5b9ae"},pier:{colour:"#c5d3d5",r:.5,cap:true}});
+      // Dark red troughs hung on the inner side of the railing between the posts (2026-10-28).
+      for(const k of [-1,1])for(const run of runs(st,b.gaps,k))for(const o of along(run,4,2)){const p=between(st,Math.max(run[0].s,o.s-.7)),q=between(st,Math.min(run.at(-1).s,o.s+.7)),u=k*(b.half-.2);sweep([p,q],PAINT,"#5b2c2a",rect(u-.15,u+.15,.72,1.06));shrub([p,o,q],u,1.06,.24,.34,{a:"#5f7c42",b:"#36522c",size:.34,dense:22});}},
+    // Its round ramp (2026-10-28, from the bridge): the same bars, a thin blue-green roof. The number of turns and the slope, 1 in 12, are inferred from its length.
+    "chatham-ramp"(b,st){level(b,st,{deck:"#b9cfca",under:"#aebcb9",floor:"#6b6a69",deep:.5,roof:{colour:"#6fb5ad",under:"#b9c6c5",thick:.1,high:2.45,out:.2},post:{colour:"#74b3b3",every:5,r:.07},side:{bars:"#b9d6cb",hand:"#a5b9ae"},pier:{colour:"#c5d3d5",r:.3}});},
+    // Mody Road to the sea at New World Millennium: no roof, a railing of thin pale blue-green bars (2020-03-09, taken from it). Body and piers inferred.
+    "sea-link"(b,st){level(b,st,{deck:"#b9b6ab",under:"#a29e93",floor:"#93918a",tiles:1,deep:.9,side:{bars:"#b3cbc4",hand:"#c9d6d1"},pier:{colour:"#b3b0a7",r:.5,cap:true}});},
+    // Links of the podium by the sea and of the one round the Coliseum: low beige walls under a white rail (2024-08, 2026-07-01).
+    podium(b,st){level(b,st,{deck:"#c3beb2",under:"#a8a397",floor:"#a19e96",tiles:1,deep:.9,side:{wall:"#cfcbc2",high:.98,hand:"#e6e6e2"},pier:{colour:"#b9bab4",r:.5}});},
     // A plain covered link, where no photograph shows what it looks like: slab, flat roof, bars. Inferred.
     plain(b,st){
       const h=b.half,H=3.1,grey="#b3b0a7";
@@ -366,6 +404,11 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     "admiralty-gov":{wall:.3,post:"#59605f",rail:"#7f8583",roof:{colour:"#6f7a74",thick:.2}},
     morrison:{flights:3,post:"#b5382f",rail:"#2f3a55",hand:"#c2a475",side:"#c98f84",step:"#5b5955",roof:"#cfc8b6",belly:"#ebe5d4"},
     broad:{wall:0,bare:true},
+    // Tsim Sha Tsui East: white steel with panes of pale green glass (2023-03-04); sky blue with dark bars (2026-08); blue-green (2026-07); pale bars, no roof.
+    mody:{flights:3,post:"#b9bdba",rail:"#8f9a95",glass:"#9cc2b4",hand:"#a9adab",side:"#c4c3bb",step:"#8a8780",roof:"#c9ccc7",belly:"#d9dbd6",up:.12},
+    science:{wall:.3,post:"#74b9d6",rail:"#4b3b32",hand:"#d7b04a",roof:{colour:"#c9d8d8",thick:.16}},
+    chatham:{wall:.16,post:"#7cc0b8",rail:"#7cc0b8",hand:"#a5d0ca",roof:{colour:"#6fb5ad",thick:.14}},
+    "sea-link":{wall:.16,rail:"#b3cbc4",hand:"#c9d6d1"},
     // Harbour Building: a white plate folded over the head of the stair, thin bars under a purple handrail.
     harbour:{wall:.16,rail:"#c9c8c4",hand:"#7b5a94",roof:{colour:"#e4e2da",thick:.3,flat:1.4,lip:.35}},
     // World-Wide House: solid walls faced in pale tiles, green glass overhead on dark steel.
@@ -373,7 +416,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     // The General Post Office: a deep white fold of concrete over the stair and the escalator, solid parapets in steps.
     post:{wall:.95,stepped:true,cap:"#c9c7bf",roof:{colour:"#dedcd4",thick:.55,flat:2.2,lip:.5}},
   };
-  // Stairs in flights with landings between, under a vault that goes down with them: dark terrazzo with black nosings,
+  // Stairs in flights with landings between, under a vault (with a small `up` a nearly flat roof) that goes down with them: dark terrazzo with black nosings,
   // yellow warning strips at every landing, painted sides, bars, a broad hand rail and a steel one inside it.
   function flights({top,foot,half,back:gap=.4},own){
     const first=solid.pos.length;
@@ -385,10 +428,10 @@ window.buildWalkways=function(id,{box,fade=70}={}){
       for(let i=0;i<count;i++){quad(solid,PAINT,"#5d5c60",[P(s,y,-half),P(s,y-rise,-half),P(s,y-rise,half),P(s,y,half)]);flat(s-.06,s,y+.004,"#26262a");y-=rise;if(i<count-1){flat(s,s+tread,y,own.step);s+=tread;}}
       line.push([s,y]);if(f<m-1){const e=s+tread+rest;flat(s,e,y,own.step);for(const a of [s+.22,e-.72])flat(a,a+.42,y+.005,"#a8823a",half-.08);s=e;line.push([s,y]);}
     }
-    const st=stations(line.map(([a,b])=>[top[0]+tx*a,b,top[2]+tz*a]),1.25),H=2.6,up=.5,e=half+.38,N=6,arc=k=>{const a=-1+2*k/N;return [a*e,H+up*(1-a*a)];},over=[],under=[];
+    const st=stations(line.map(([a,b])=>[top[0]+tx*a,b,top[2]+tz*a]),1.25),H=2.6,up=own.up??.5,e=half+.38,N=6,arc=k=>{const a=-1+2*k/N;return [a*e,H+up*(1-a*a)];},over=[],under=[];
     for(let k=0;k<=N;k++){const [u,v]=arc(k);over.push([u,v+.05]);under.unshift([u,v]);}
     sweep(st,PAINT,"#a9a69c",[[-half-.14,-.2],[half+.14,-.2],[half+.14,-.42],[-half-.14,-.42]]);
-    for(const k of [-1,1]){const side=(a,b,c,d,kind,tone)=>sweep(st,kind,tone,rect(...(k<0?[-b,-a]:[a,b]),c,d));side(half,half+.14,-.42,.16,PAINT,own.side);sweep(st,BARS,own.rail,[[k*(half+.07),.16],[k*(half+.07),1.02]],{open:true});side(half-.03,half+.17,1.02,1.1,PAINT,own.hand);side(half-.12,half-.07,.86,.91,METAL,"#b9bcbc");}
+    for(const k of [-1,1]){const side=(a,b,c,d,kind,tone)=>sweep(st,kind,tone,rect(...(k<0?[-b,-a]:[a,b]),c,d));side(half,half+.14,-.42,.16,PAINT,own.side);own.glass?sweep(st,GLASS,own.glass,[[k*(half+.07),.16],[k*(half+.07),1.02]],{s:glass,open:true,mark:1.2}):sweep(st,BARS,own.rail,[[k*(half+.07),.16],[k*(half+.07),1.02]],{open:true});side(half-.03,half+.17,1.02,1.1,PAINT,own.hand);side(half-.12,half-.07,.86,.91,METAL,"#b9bcbc");}
     sweep(st,PAINT,own.roof,[...over,...under],{belly:own.belly});
     for(const o of along(st,1.3,.3))for(let k=1;k<=N;k++)rib(o,arc(k-1),arc(k),.08,.09,.09,"#d6cfbd");
     // One post on each side at every break and midway along a flight, up to a beam under the edge of the vault.
@@ -396,7 +439,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
     for(const [a] of line.slice(1)){const o=between(st,Math.max(.1,Math.min(st.at(-1).s-.1,a+gap)));for(const k of [-1,1])post(o,k*(half+.07),-.4,H+.1,.075,own.post,{n:4});}
     for(const o of along(st,2.4,.8))if(line.every(([a])=>Math.abs(o.s-a-gap)>.8))for(const k of [-1,1])post(o,k*(half+.07),0,H+.1,.075,own.post,{n:4});
     // One long line of narrow dark trays hangs below the crown, a tube in every second one.
-    for(const [i,o] of along(st,1.35,.7).entries()){const run=[between(st,Math.max(0,o.s-.6)),between(st,Math.min(st.at(-1).s,o.s+.6))],y=H+up-.3;sweep(run,METAL,"#3b3733",rect(-.12,.12,y,y+.05));if(i%2===0)quad(solid,LAMP,"#f3e3bd",[[0,-.035],[1,-.035],[1,.035],[0,.035]].map(([e,u])=>at(run[e],u,y-.006)));}
+    if(!own.glass)for(const [i,o] of along(st,1.35,.7).entries()){const run=[between(st,Math.max(0,o.s-.6)),between(st,Math.min(st.at(-1).s,o.s+.6))],y=H+up-.3;sweep(run,METAL,"#3b3733",rect(-.12,.12,y,y+.05));if(i%2===0)quad(solid,LAMP,"#f3e3bd",[[0,-.035],[1,-.035],[1,.035],[0,.035]].map(([e,u])=>at(run[e],u,y-.006)));}
     for(const [a,b] of line.slice(2,-1))if(b>1.6)for(const k of [-1,1])post(between(st,a+gap+.1),k*(half-.25),-b+foot[1],-.4,.16,"#b3b0a7",{n:10,kind:PAINT});
     for(let i=first+1;i<solid.pos.length;i+=3)solid.pos[i]=Math.max(foot[1],solid.pos[i]);   // the last flight ends on the street, not in it
   }
@@ -472,7 +515,7 @@ window.buildWalkways=function(id,{box,fade=70}={}){
         float h1(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
         float n1(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
         float n3(vec2 p){return .5*n1(p)+.3*n1(p*2.7+9.)+.2*n1(p*6.1+31.);}
-        float hkFar(){vec2 d=min(vAt.xz-hkBox.xy,hkBox.zw-vAt.xz);float a=smoothstep(0.,hkFade,min(d.x,d.y))*hkIn;return a<=0.?0.:a>=1.?1.:clamp(a+(fract(52.983*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))-.5)*.24,0.,1.);}
+        float hkFar(){vec2 d=min(vAt.xz-hkBox.xy,hkBox.zw-vAt.xz);float a=smoothstep(0.,hkFade,min(d.x,d.y))*hkIn;return a<=0.?0.:a>=1.?1.:clamp(a+(fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)-.5)*.24,0.,1.);}
         float joint(vec2 p,vec2 q,float w){vec2 f=abs(fract(p/q)-.5)*q,a=fwidth(p),d=q*.5-f;return max((1.-smoothstep(w,w+a.x,d.x))*smoothstep(.6,.1,a.x/q.x),(1.-smoothstep(w,w+a.y,d.y))*smoothstep(.6,.1,a.y/q.y));}
         vec4 walkway(vec3 c,out float rough){
           vec2 p=vWay.xy;float k=vWay.z,mark=vWay.w,px=max(fwidth(vAt.x)+fwidth(vAt.z),fwidth(vAt.y)),near=smoothstep(.14,.01,px),cover=1.;rough=.85;

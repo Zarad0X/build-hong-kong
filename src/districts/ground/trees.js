@@ -8,11 +8,14 @@ window.buildStreetTrees=function(id,{reach=420,most=240,low=400}={}){
     // Shrubs of a planter, where an area sets them out itself: two green ones and one with bronze leaves.
     {kind:"bush",seed:1,tint:[.98,.74,.88]},{kind:"bush",seed:2,tint:[.8,.64,.75]},{kind:"bush",seed:3,tint:[1.25,.6,.68]}],bushes=models.length-3;
   // Tufts for the crowns of old trees, which an area draws limb by limb (old.js); from afar both are one dappled lump, as dark as the leaves,
-  // and the two green shrubs are one as well; the third size of tree, the largest acacia and a terminalia are then the second size drawn larger.
+  // and the two green shrubs are one as well; the third size of tree, the largest acacia, a terminalia and a thin tree are then the second size drawn larger.
   const tufts=window.HK_STREET_OLD?models.push({kind:"tuft",seed:1},{kind:"tuft",seed:2},{kind:"tuft",seed:3,tint:[1.75,1.62,1.15]})-3:0;
   // Terminalias of gardens, in level tiers: only where an area asks for one, by a fourth value below 0, the height in decimetres.
   const tiers=(window.HK_STREET_FRONTS?.[id]?.shrubs??[]).some(q=>q[5]===3&&q[4]<0)?models.push({kind:"terminalia",r:3,h:8,seed:3,tint:[.62,.7,.95]})-1:0;
+  // Thin trees with loose light crowns, likewise only where asked for: a fourth value of .25.
+  const loose=(window.HK_STREET_FRONTS?.[id]?.shrubs??[]).some(q=>q[5]===3&&q[4]===.25)?[5,11].map(seed=>models.push({kind:"slender",r:2.6,h:8.8,seed,thin:.5,leaf:.72,tint:[1.7,1.35,1.6]})-1):[];
   const planted=(x,y,z,r,kind)=>{
+    if(kind===.25){const s=Math.abs(Math.round(x*7.3+z*13.7)),v=(s*.61803)%1;return {x,z,n:loose[s%2],d:0,early:.75+.5*((v*7.31)%1),matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(r/2.6,.84+.3*v,r/2.6))};}
     if(kind===.5)return {...planted(x,y,z,r,0),pale:true,early:.4};
     const palm=kind;
     const s=Math.abs(Math.round(x*7.3+z*13.7)),v=(s*.61803)%1,w=(s*.37139)%1;
@@ -23,9 +26,9 @@ window.buildStreetTrees=function(id,{reach=420,most=240,low=400}={}){
   };
   const trees=window.HK_STREET_TREES[id].map(([x,z,r,palm])=>planted(x/10,0,z/10,r/10,palm));
   // What an area sets out itself: shrubs [x, y, z, width, height, 1 for bronze leaves 2 for a tuft, 4 for a sunlit one or 5 for one in the dark of a crown], and trees that stand on a terrace or in a garden: [x, y, z, crown radius, as the fourth value of a street tree, 3].
-  // A fourth value of .5 is a broad-leaved tree in flower, light yellow-green.
+  // A fourth value of .25 is a thin tree with a loose light crown, one of .5 a broad-leaved tree in flower, light yellow-green.
   for(const [x,y,z,wide,high,bronze] of window.HK_STREET_FRONTS?.[id]?.shrubs??[]){if(bronze===3){trees.push(planted(x,y,z,wide,high));continue;}const v=Math.abs(x*7.3+z*13.7)%1;trees.push({x,z,low:true,dark:bronze===5,n:bronze===4?tufts+2:bronze===2||bronze===5?tufts+(v>.5?1:0):bushes+(bronze?2:v>.5?1:0),d:0,early:(bronze===2||bronze>3||wide>2.5?1:3)+(bronze===2||bronze>3?.2:1)*v,matrix:new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),v*Math.PI*2),new T.Vector3(wide,high,wide))});}
-  const lump=n=>tufts&&(n===tufts+1||n===tufts+2)?tufts:n===bushes+1?bushes:tiers&&n===tiers?5:n>5&&n<9?n-3:n===11?5:n===14||n===15?n-2:n,counts=models.map((_,n)=>trees.filter(tree=>tree.n===n).length),lumps=models.map((_,n)=>trees.filter(tree=>lump(tree.n)===n).length);
+  const lump=n=>tufts&&(n===tufts+1||n===tufts+2)?tufts:n===bushes+1?bushes:tiers&&n===tiers?5:loose.includes(n)?3:n>5&&n<9?n-3:n===11?5:n===14||n===15?n-2:n,counts=models.map((_,n)=>trees.filter(tree=>tree.n===n).length),lumps=models.map((_,n)=>trees.filter(tree=>lump(tree.n)===n).length);
   const enlarged=({n,matrix})=>{const m=models[n],l=models[lump(n)];return m===l||!m.h?matrix:matrix.clone().scale(new T.Vector3(m.r/l.r,m.h/l.h,m.r/l.r));};
   const middle=new T.Vector3(),wide=new T.Sphere();for(const t of trees)middle.add(t);middle.y=0;middle.divideScalar(trees.length||1);
   wide.set(middle,Math.max(...trees.map(t=>Math.hypot(t.x-middle.x,t.z-middle.z)))+15);
@@ -51,13 +54,13 @@ window.buildStreetTrees=function(id,{reach=420,most=240,low=400}={}){
       else if(m.kind==="tuft"&&detail==="map")grow.shrubs([[0,0]],{height:1,width:1,kind:"dark",tint:[.98,.98,.82].map((k,i)=>k*(m.tint?.[i]??1)),seed:m.seed});
       else if(m.kind==="tuft"){const {tuft,TUFT:[w,h]}=window.HK_STREET_OLD;tuft(grow,m.seed,m.tint);group.scale.set(1/w,1/h,1/w);}
       else if(m.kind==="bush")grow.shrubs([[0,0]],{height:1,width:1,kind:"dark",tint:m.tint.map(k=>k*(detail==="map"?1.9:1)),seed:m.seed});
-      else grow.tree(0,0,0,m.h,{kind:m.kind,spread:m.r*2.15,seed:m.seed,tint:[[1.02,1,.95],[.93,.97,.86],[1.1,1.03,.9]][n%3].map((k,i)=>k*bright*leaves[i]*(m.tint?.[i]??1))});
+      else grow.tree(0,0,0,m.h,{kind:m.kind,spread:m.r*2.15,seed:m.seed,...(m.thin?{thin:m.thin,leaf:m.leaf}:{}),tint:[[1.02,1,.95],[.93,.97,.86],[1.1,1.03,.9]][n%3].map((k,i)=>k*bright*leaves[i]*(m.tint?.[i]??1))});
       grow.plant("street");group.updateMatrixWorld(true);
       const list=[];group.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);{const p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)<0&&m.kind!=="bush")p.setY(i,0);}if(detail==="map"&&m.kind!=="palm"&&m.kind!=="foxtail"&&m.kind!=="bush")rough(g);const copy=new T.InstancedMesh(g,o.material,copies);copy.count=0;copy.boundingSphere=wide;copy.name="street-trees";root.add(copy);list.push(copy);});
       return list;
     });
     // Sending a list again stalls the drawing, so a model keeps the one it has until a tree joins or leaves it.
-    const sent=models.map(()=>null),light=models.map((_,n)=>trees.some(tree=>(tree.pale||tree.dark)&&(detail==="map"?lump(tree.n):tree.n)===n)),PLAIN=new T.Color(1,1,1),PALE=new T.Color(1.9,2.4,1.3),DARK=new T.Color(.42,.5,.5);
+    const sent=models.map(()=>null),light=models.map((_,n)=>trees.some(tree=>(tree.pale||tree.dark)&&(detail==="map"?lump(tree.n):tree.n)===n)),PLAIN=new T.Color(1,1,1),PALE=new T.Color(2,1.7,1.6),DARK=new T.Color(.42,.5,.5);
     return {set(chosen){
       const lists=models.map(()=>[]);for(const tree of trees)if(chosen.has(tree))lists[detail==="map"?lump(tree.n):tree.n].push(tree);
       lists.forEach((list,i)=>{

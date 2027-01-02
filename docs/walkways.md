@@ -1,6 +1,6 @@
 # 行人天橋
 
-香港的行人天橋是街道的一部分。它們和[街區樓](blocks.md)一樣屬於一整片，不列入地標目錄，不能點開。現在有四片：`central-west`，中環至上環的行人天橋系統，17 段、約 1.5 公里，8 道樓梯、3 道扶手電梯，2 部升降機；`sheung-wan`，3 道橋、約 260 米、6 道樓梯；`admiralty`，11 段橋，接起太古廣場、海富中心、政府總部、中信大廈和琳寳徑；`wan-chai`，23 段、約 1.5 公里、十三款，多數共用 `level`。橋頭接地標時在 `joins` 寫明那一端，接街區樓時在 `doors` 開門。
+香港的行人天橋是街道的一部分。它們和[街區樓](blocks.md)一樣屬於一整片，不列入地標目錄，不能點開。現在有五片：`central-west`，中環至上環的行人天橋系統，17 段、約 1.5 公里，8 道樓梯、3 道扶手電梯，2 部升降機；`sheung-wan`，3 道橋、約 260 米、6 道樓梯；`admiralty`，11 段橋，接起太古廣場、海富中心、政府總部、中信大廈和琳寳徑；`wan-chai`，23 段、約 1.5 公里、十三款，多數共用 `level`；`east-tst`，尖沙咀東 15 段、約一公里、八款，12 道樓梯、3 部升降機。橋頭接地標時在 `joins` 寫明那一端，接街區樓時在 `doors` 開門。
 
 ## 共用的和專屬的
 
@@ -19,6 +19,14 @@
 | 郵政總局至國金商場 | 兩排白圓柱；灰色頂板向中間彎起，托着一條玻璃天窗；柱外是木格柵；玻璃欄和修剪過的灌木；郵政總局一端有一段闊梯級 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_n_Harbour_View_Street_footbridge_stairs_to_IFC_Mall_March_2026_N13P_01.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_Central_Man_Yiu_Street_footbridge_n_construction_site_in_progress_December_2025_N13P.jpg) |
 | 東慶里（干諾道西） | 淺色浪板拱頂，藍色圓柱，淺綠欄杆、深綠扶手，橋面兩旁有花盆 | [照片](https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_footbridge_February_2020_SS2_03.jpg)（2020-02） |
 | 摩利臣街 | 同樣的拱頂，朱紅柱、深藍欄杆、米色扶手；樓梯分三段，斜拱頂 | [照片](https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E5%B9%B2%E8%AB%BE%E9%81%93%E8%A5%BF_Connaught_Road_West_footbridge_stairs_November_2022_Px3.jpg)（2022-11） |
+| 尖東麼地道至海濱 | 白色鋼桁架和斜撐，灰白平頂中間一列天窗，深色直條欄杆夾着綠玻璃，米灰地磚 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_TST_尖沙咀東海濱_Tsim_Sha_Tsui_East_Waterfront_Promenade_梳士巴利道_Salisbury_Road_buildings_March_2020_SS2_06.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_TST_尖沙咀東_Tsim_Sha_Tsui_East_海濱公園_Promenade_Waterfront_梳士巴利道_Salisbury_Road_footbridge_interior_March_2023_Px3.jpg) |
+| 尖東帝苑酒店兩道橋 | 密封的玻璃通道，金褐窗框，上下各一條米色石面大樑 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_TST_尖東_East_麼地道_Mody_Road_footbridge_The_Royal_Garden_March_2023_Px3_01.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:The_Royal_Garden_202004.jpg) |
+| 尖東麼地里拱橋 | 深框玻璃和深色頂，兩邊各有一道由頭到尾的扁平金色拱 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_YTMD_尖沙咀_TST_East_麼地道_Mody_Road_帝國中心_Empire_Centre_麼地里_Mody_Lane_footbridge_May_2022_Px3_01.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_TST_尖沙咀東海濱_Tsim_Sha_Tsui_East_Waterfront_Promenade_梳士巴利道_Salisbury_Road_buildings_March_2020_SS2_08.jpg) |
+| 科學館徑（暢運道） | 天藍色柱和橋邊，兩條芥黃扶手夾着藍色直條，薄頂、褐色天花和燈 | [照片 1](https://commons.wikimedia.org/wiki/File:Science_Museum_Path_2026.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_TST_尖沙咀_Tsim_Sha_Tsui_暢運道_Cheong_Wan_Road_footbridge_December_2021_SS2_01.jpg) |
+| 漆咸道南歷史博物館 | 藍綠色鋼柱，薄平頂，欄杆旁有花槽 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_Chatham_Road_Hong_Kong_Museum_of_History_footbridge_view_October_2026_N13P_03.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_TST_尖沙咀_Tsim_Sha_Tsui_漆咸道南_Chatham_Road_South_n_加連威老道_Granville_Road_office_building_facades_March_2025_R12S_01.jpg) |
+| 漆咸道南環形坡道 | 同一套欄杆和薄頂；圈數和斜度由長度推斷 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_TST_Tsim_Sha_Tsui_Chatham_Road_Hong_Kong_Museum_of_History_footbridge_view_October_2026_N13P_03.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_TST_尖沙咀_Tsim_Sha_Tsui_漆咸道南_Chatham_Road_South_n_加連威老道_Granville_Road_office_building_facades_March_2025_R12S_01.jpg) |
+| 千禧新世界酒店至海濱 | 無頂，淺藍綠色細直條欄杆；橋身和橋柱屬推斷 | [照片](https://commons.wikimedia.org/wiki/File:HK_TST_尖沙咀東海濱_Tsim_Sha_Tsui_East_Waterfront_Promenade_梳士巴利道_Salisbury_Road_footbridge_view_New_World_Millennium_Hotel_March_2020_SS2_05.jpg) |
+| 尖東海濱平台和體育館平台的接駁 | 無頂，米色矮牆加白扶手 | [照片 1](https://commons.wikimedia.org/wiki/File:HK_Hung_Hom_Hong_Kong_Coliseum_July_2026_N13P_205.jpg)、[照片 2](https://commons.wikimedia.org/wiki/File:HK_Hung_Hom_Hong_Kong_Coliseum_July_2026_N13P_201.jpg) |
 | 其餘短接駁 | 沒有照片。只有橋板、平頂和欄杆，屬推斷 | 無 |
 
 信德方向支線、南豐大廈支線和交易廣場過街支線接着干諾道中主線，用同一種設計；它們各自沒有近看的照片，屬推斷。

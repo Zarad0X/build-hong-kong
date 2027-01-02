@@ -8,7 +8,7 @@ import vm from "node:vm";
 import {atlasContext} from "./sandbox.mjs";
 import {root,source} from "./registry.mjs";
 import {flickerReport} from "./flicker.mjs";
-import {allowed,beside,carrier,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,sideDoubts,sortOf} from "./blocks.mjs";
+import {allowed,beside,carrier,covered,doubts,finishes,inside,unread,landmarkCover,offRoad,onTar,sideDoubts,sortOf} from "./blocks.mjs";
 import {clashes,loose,stranded,tarmac} from "./walkways.mjs";
 import {badEnds,faces,walkEnds} from "./walk-ends.mjs";
 import {landmarkViews} from "./street.mjs";
@@ -103,14 +103,23 @@ test("the ordinary buildings and street trees of each surface build, and leave t
     // Measured palms (trunk height given) may also stand in the planter between the two carriageways.
     const median=(x,z)=>{const c=ctx.HK_GROUND_DATA[id]?.carriage;return c&&Math.abs((x-c.origin[0])*c.along[1]-(z-c.origin[1])*c.along[0])<2;};
     for(const [x,z,,trunk=0] of ctx.HK_STREET_TREES[id]){if(trunk>1&&median(x/10,z/10))continue;const at=offRoad([x/10,z/10],streets);assert(at&&Math.hypot(at[0]-x/10,at[1]-z/10)<.3,`tree on a road at ${x/10}, ${z/10}`);}
-    const trees=ctx.HK_STREET_TREES[id];
+    // A plaza or a yard of asphalt is a carriageway without a line. Areas planted before this was asked have some, each to be looked up: their number may only fall.
+    const older={"central-west":57,admiralty:10,"sheung-wan":2}[id]??0,tarred=ctx.HK_STREET_TREES[id].filter(([x,z,,trunk=0])=>!(trunk>1)&&onTar([x/10,z/10],ctx.HK_GROUND_DATA[id])).map(([x,z])=>`${x/10}, ${z/10}`);
+    assert(tarred.length<=older,`trees on asphalt: ${tarred.join("; ")}`);
+    // Trees that the fronts of an area set out by themselves (its "shrubs" with a 3 at the end) stand by the same rules, where they grow at the level of the street.
+    const set=(ctx.HK_STREET_FRONTS?.[id]?.shrubs??[]).filter(([,y,,,,kind])=>kind===3&&y<1);
+    const before={tst:5,"wan-chai":8}[id]??0,onRoad=set.filter(([x,,z])=>{const at=offRoad([x,z],streets);return !at||Math.hypot(at[0]-x,at[1]-z)>=.3;}).map(([x,,z])=>`${x}, ${z}`);assert(onRoad.length<=before,`trees of the fronts on a road: ${onRoad.join("; ")}`);   // those there before this was asked may only become fewer
+    for(const [x,,z] of set){assert(!onTar([x,z],ctx.HK_GROUND_DATA[id]),`tree of the fronts on asphalt at ${x}, ${z}`);}
+    const trees=[...ctx.HK_STREET_TREES[id],...set.map(([x,,z,r])=>[x*10,z*10,r*10])];
     // Nor inside a landmark, such as one built after the trees were planted: the trunk's square metre and the four around it.
     const built=await landmarkCover(coordinates,box,true);
     for(const [x,z] of trees)assert(![[0,0],[1,0],[-1,0],[0,1],[0,-1]].every(([a,b])=>built.has(Math.floor(x/10+a)+","+Math.floor(z/10+b))),`tree inside a landmark at ${x/10}, ${z/10}`);
-    for(const [x,z,r] of trees) assert(within(box,x/10,z/10)&&r>10&&r<60,`tree at ${x/10}, ${z/10}`);
+    // What grows on the ground of a landmark with planting is the landmark's.
+    const theirs=await landmarkCover(coordinates,box,"ground"),guests=trees.filter(([x,z])=>theirs.has(Math.floor(x/10)+","+Math.floor(z/10)));assert(!guests.length,`trees on the ground of a landmark: ${guests.map(([x,z])=>`${x/10}, ${z/10}`).join("; ")}`);
+    for(const [x,z,r] of ctx.HK_STREET_TREES[id]) assert(within(box,x/10,z/10)&&r>10&&r<60,`tree at ${x/10}, ${z/10}`);
     const grown=ctx.buildStreetTrees(id),eye=new T.Vector3(0,60,0);
     const count=()=>{let copies=0,triangles=0,calls=0;grown.traverseVisible(o=>{if(!o.isMesh)return;calls++;copies+=o.count;triangles+=o.count*(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});return {copies,triangles,calls};};
-    const far=count();const planted=trees.length+(ctx.HK_STREET_FRONTS?.[id]?.shrubs?.length??0);assert.equal(far.copies,planted);assert(far.triangles<Math.min(4e5,planted*250)&&far.calls<20,JSON.stringify(far));
+    const far=count();const planted=ctx.HK_STREET_TREES[id].length+(ctx.HK_STREET_FRONTS?.[id]?.shrubs?.length??0);assert.equal(far.copies,planted);assert(far.triangles<Math.min(4e5,planted*250)&&far.calls<20,JSON.stringify(far));
     grown.userData.update(eye,true);const close=count();assert(close.triangles>far.triangles&&close.triangles<900000&&close.calls<70,JSON.stringify(close));
     grown.userData.update(eye,false);assert.deepEqual(count(),far);
   }
@@ -218,6 +227,17 @@ test("a landmark whose own name says plaza, street or bridge still makes the blo
   const cover=await landmarkCover([114.17365,22.28],[-60,-60,60,60]);
   assert([...cover.values()].includes("plaza"));
 });
+test("the paving of a landmark with planting of its own is known, so that the area plants nothing there",async()=>{
+  const {HK_STREETS}=await read("districts/streets.js"),{coordinates,box}=HK_STREETS.find(s=>s.id==="tst"),ids=new Set((await landmarkCover(coordinates,box,"ground")).values());
+  assert(ids.has("k11"));assert(!ids.has("isquare"),"it lays paving, but brings no plants");
+});
+
+test("a measured apron has a kerb all round, one that joins other asphalt has none",async()=>{
+  const ctx=await atlasContext();await ctx.HK_LOADER.files(["districts/ground/surface.js"]);ctx.HK_GROUND_DATA={};
+  const size=kind=>{ctx.HK_GROUND_DATA.fake={roads:[],areas:[[kind,[0,0,200,0,200,200,0,200]]],coast:[],crossings:[],trees:[],levels:[]};let n=0;ctx.buildStreetGround("fake",{box:[-50,-50,50,50]}).traverse(o=>{if(o.isMesh)n+=o.geometry.index.count/3;});return n;};
+  assert.equal(size("apron")-size("apron0"),2);assert.equal(size("apron0")-size("none"),2);
+});
+
 test("what a photograph says about a wall reaches the house",()=>{
   const f={kind:2,ac:.5,ledges:[[4,1,.2],[30,1,.2]],boards:["aa0000"],bays:{every:3,wide:2,deep:1,to:25},parts:[{h:10,base:0,floors:3},{h:40,base:10,floors:9,ac:0,window:{lo:.2}}]};
   assert.deepEqual(finishes(f,f.parts[0]),{ac:.5,ledges:[[4,1,.2]],boards:["aa0000"],bays:{every:3,wide:2,deep:1,from:0,to:10}});

@@ -12,7 +12,7 @@ window.buildStreetFronts=function(id,eye,shown){
   const pick=a=>a[Math.floor(rand()*a.length)];
   const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
   // What a surface is: the shader reads this number.
-  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,rubber:16,shade:17,asphalt:18,panel:19,mark:20,beauty:22,wear:23,jewels:24,gadgets:25,bark:26,drinks:27,medicine:28,pavers:29};
+  const KIND={plaster:0,metal:1,tile:2,cloth:3,shutter:4,glass:5,fan:6,grille:7,goods:8,stone:9,lamp:10,curtain:11,slats:12,patch:13,room:14,pebble:15,paint:16,rubber:16,shade:17,asphalt:18,panel:19,mark:20,beauty:22,wear:23,jewels:24,gadgets:25,bark:26,drinks:27,medicine:28,pavers:29,setts:30,squares:31};
   const sheet=()=>({pos:[],nor:[],col:[],info:[],uv:[],index:[]}),big=sheet(),small=sheet(),veil=sheet(),signs={pos:[],nor:[],uv:[],glow:[],index:[]};
   let seed=1;const rand=()=>{seed=Math.imul(seed^seed>>>15,2246822519)+0x9e3779b9|0;const v=Math.imul(seed^seed>>>13,3266489917);return ((v^v>>>16)>>>0)/4294967296;};
 
@@ -350,6 +350,8 @@ window.buildStreetFronts=function(id,eye,shown){
         else if(k<13.5){float e=n3(g*vec2(1.0,.34))*.75+n1(g*4.3)*.17+n1(g*17.)*.08;hkAlpha=smoothstep(.34,.60,e)*.72;vec2 b=p/vec2(.23,.075);b.x+=.5*mod(floor(b.y),2.);float j=max(line(b.x,.03,fwidth(b.x)),line(b.y,.07,fwidth(b.y)));c*=.62+.5*fine+.2*h1(floor(b));c=mix(c,vec3(.30,.27,.23),j*.35*step(c.b*1.35,c.r));}
         else if(k<14.5){c*=.62+.28*n3(p*1.3)+.1*fine;hkGlow=c*.36*lit;}
         else if(k<15.5){float a=n1(p*52.)*.6+n1(p*95.)*.4;c*=mix(1.,.55+.9*a,smoothstep(.03,.006,px));c*=.86+.2*broad;c*=1.-dirt*.3*smoothstep(.15,.5,run);}
+        else if(k>29.5){ // small square tiles: of .1 in straight rows both ways, or of .15, hardly varied, every course half a tile on
+          float big=step(30.5,k),w=.1+.05*big;vec2 q=p/w;q.x+=.5*big*mod(floor(q.y),2.);vec2 e=(.5-abs(fract(q)-.5))*w;c*=.84+.22*big+(.30-.22*big)*mix(.5,h1(floor(q)+3.),smoothstep(.10,.01,px));c*=.86+.26*broad;c*=1.-.5*smoothstep(.06,.01,px)*(1.-smoothstep(.003,.003+max(px,.002),min(e.x,e.y)));c*=1.-dirt*.3*smoothstep(.5,.8,n3(g*1.9));rough=.95;}
         else if(k>28.5){ // bricks of .2 by .1 in herringbone, as the "grey" ground of surface.js, for paving that slopes
           vec2 q=p/.1,i=floor(q),f=q-i;float d=mod(i.x-i.y,4.);bool up=d>1.5;vec2 one=up?i-vec2(0.,step(d,2.5)):i-vec2(d,0.),at=up?vec2(f.y+step(d,2.5),f.x):vec2(f.x+d,f.y),e=.1*min(at,vec2(2.,1.)-at);
           c*=.74+.52*mix(.5,h1(one+3.),smoothstep(.12,.01,px));c*=.86+.26*broad;c*=1.-.6*smoothstep(.05,.01,px)*(1.-smoothstep(.003,.003+max(px,.002),min(e.x,e.y)));c*=1.-dirt*.3*smoothstep(.5,.8,n3(g*1.9));rough=.95;}

@@ -1,0 +1,84 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "元創方歷史與建築場地資料",
+      "url": "https://www.pmq.org.hk/heritage/history-of-pmq/",
+      "kind": "page"
+    },
+    {
+      "label": "元創方（前荷李活道已婚警察宿舍）三級歷史建築與保育資料",
+      "url": "https://zh.wikipedia.org/wiki/%E5%85%83%E5%89%B5%E6%96%B9",
+      "kind": "page"
+    },
+    {
+      "label": "中庭開放式長廊與陽台近照（2026 年 1 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Balconies_of_PMQ_January_2026.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "鴨巴甸街紅陶門廊與路牌（2025 年 2 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E5%B7%B2%E5%A9%9A%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D_Hollywood_Road_Police_R_%26_F_Married_Quarters_February_2025_R12S_01.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "士丹頓街外立面與變電附翼（2024 年 8 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:PMQ_01-08-2024.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "中庭 Qube 底下與夜景（2024 年 3 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E8%98%87%E8%B1%AA%E5%8D%80_Soho_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_night_March_2024_R12S_03.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "中庭長廊、Qube 玻璃館與天幕（2022 年 5 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_May_2022_Px3_01.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "荷李活道及鴨巴甸街全景（2015 年 10 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:PMQ_Overview_201510.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "中央書院花崗岩擋土牆與石級（2014 年 7 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Granite_steps_of_the_Central_School_2014.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "前中區少年警訊會所外貌（2015 年 3 月，Wikimedia）",
+      "url": "https://commons.wikimedia.org/wiki/File:Outlook_of_the_building_of_the_former_clubhouse.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "元創方建築群地圖輪廓（OSM way 242554453）",
+      "url": "https://www.openstreetmap.org/way/242554453",
+      "kind": "map"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Aberdeen_Street_PMQ_name_sign_n_tree_May_2022_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%A3%AB%E4%B8%B9%E9%A0%93%E8%A1%97_Staunton_Street_PMQ_void_tree_May_2022_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_20-05-2022(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Staunton_Street_Shing_Wong_Street_PMQ_February_2020_SS2_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%85%83%E5%89%B5%E6%96%B9_PMQ_Terrace_Garden_Nov_2018_IX2_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_QUBE_Interior_201703.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_Night_view_201703.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E9%B4%A8%E5%B7%B4%E7%94%B8%E8%A1%97_Aberdeen_Street_PQM_June_2017_IX1.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_PMQ_mall_corridor_interior_Jan-2016_DSC.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Central_PMQ_mall_shops_Jan-2016_DSC.JPG",
+    "https://commons.wikimedia.org/wiki/File:Tree_growing_on_a_wall,_Shing_Wong_Street,_Hong_Kong_-_20151206-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hollywood_Road_201505.jpg",
+    "https://commons.wikimedia.org/wiki/File:Glass_ceiling.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_building_in_Sheung_Wan.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_rooftop_garden_%27PLATEAU%27.jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrance_of_the_former_Central_School_201407.jpg",
+    "https://commons.wikimedia.org/wiki/File:PMQ_Rubble_retaining_wall_of_the_Central_School_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E5%BE%9E%E9%AB%98%E7%A9%BA%E6%8B%8D%E6%94%9D%E7%9A%84%E5%89%8D%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93%E8%AD%A6%E5%AF%9F%E5%AE%BF%E8%88%8D.JPG"
+  ]
+}

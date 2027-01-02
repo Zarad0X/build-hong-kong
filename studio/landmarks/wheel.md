@@ -36,3 +36,13 @@
 | 單體 8 機位與 `rotate` 運轉動畫 | `harbour`、`rotate`、`cabin`、`deck`、`park`、`carousel`、`piers`、`night` 全部 0 錯 |
 | 前後對照與縮圖 | [wheel-before-after.png](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/wheel-before-after.png)、`src/thumbs/wheel.png` |
 | 待驗項目 | 低階實體手機長時間瀏覽與滑動幀率（本機僅以 Chrome `390×844` 觸控模擬驗證） |
+
+## 2027-01-02 遠看不見了的碼頭
+
+中環九、十號碼頭和旁邊的碼頭面原先只畫在近景和單體，地圖拉遠就只剩底圖的灰影。現在遠景也有：弧形拱頂、柱、碼頭面和海堤，省去欄杆、防撞木、燈和號牌。單體和近景沒有改動，也沒有重新做實景對照。
+
+## 空間抽查
+
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 十號碼頭棚下由海邊走到岸上沒有封死，看得到後面的售票亭 | 33,1.9,-160 | 0,0,1 | 134 | 137 |

@@ -8,7 +8,7 @@
 // parts have a mesh of their own that is left out from far away.
 window.buildStreetFronts=function(id,eye,shown){
   const T=window.THREE,{origin,along,make,trade="goods",early=false}=window.HK_STREET_FRONTS[id],root=new T.Group(),[tx,tz]=along;
-  const colour=new T.Color(),linear=c=>{if(Array.isArray(c))return c;colour.set("#"+c);return [colour.r,colour.g,colour.b];};
+  const colour=new T.Color(),linear=c=>{if(Array.isArray(c))return c;if(c[0]==="#")throw new Error(`fronts.js: write the colour ${c} without #`);colour.set("#"+c);return [colour.r,colour.g,colour.b];};
   const pick=a=>a[Math.floor(rand()*a.length)];
   const street=(s,d)=>[origin[0]+s*tx+d*tz,origin[1]+s*tz-d*tx];
   // What a surface is: the shader reads this number.

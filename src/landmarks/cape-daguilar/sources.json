@@ -1,0 +1,60 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "古蹟辦法定古蹟檔案",
+      "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_80/index.html",
+      "kind": "page"
+    },
+    {
+      "label": "古蹟辦界線圖則（HKM7688）",
+      "url": "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_80.pdf",
+      "kind": "plan"
+    },
+    {
+      "label": "古蹟辦英文檔案及五幀官方照片（DM080_1–5）",
+      "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_80/index.html",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "地圖輪廓（OSM way 97700183）",
+      "url": "https://www.openstreetmap.org/way/97700183",
+      "kind": "map"
+    },
+    {
+      "label": "地政總署數碼正射影像及底圖",
+      "url": "https://portal.csdi.gov.hk/",
+      "kind": "map"
+    },
+    {
+      "label": "正門粗琢石拱與 158 號實景（2021）",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_Ph1.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "鐵門幾何鐵花與石階實景（2021）",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph2.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "岬角懸崖與燈塔遠眺（2021）",
+      "url": "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph4.jpg",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_Ph1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_ph5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_d%27aguilar_lighthouse.jpg",
+    "https://commons.wikimedia.org/wiki/File:D%27Aguilar_Peak.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sunrise_Flare_Hok_Tsui_Cape_D_Aguilar_(200068993).jpeg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse_at_Dusk.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Cape_D%27Aguilar_Lighthouse.jpg"
+  ]
+}

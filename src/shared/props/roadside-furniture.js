@@ -253,8 +253,8 @@ window.HK_PROPS.roadside = function({ hk, group, seed = "roadside" }) {
   // points: [x, z] or [x, z, y]. side 1 lays it to the right of the way the line runs, -1 to the left. closed
   // runs it all the way round an outline; otherwise the two ends fade as well, over `ends` metres.
   const fading = [];
-  // A material that is handed in stays as it is: other ground is drawn with it too.
-  const own = given => Object.assign(given.clone(), { onBeforeCompile: given.onBeforeCompile, customProgramCacheKey: given.customProgramCacheKey });
+  // A material that is handed in stays as it is: other ground is drawn with it too. three.js drops the defines of a copy.
+  const own = given => Object.assign(given.clone(), { defines: { ...given.defines }, onBeforeCompile: given.onBeforeCompile, customProgramCacheKey: given.customProgramCacheKey });
   function fade(points, { surface = "asphalt", width = 7, out = 4, ends = 6, side = 1, y = 0, closed = false, ...look } = {}) {
     const P = points.map(([x, z, h = y]) => [x, z, h]); if (closed) P.push(P[0]);
     // Mitred normals, so that the strip keeps its width round a corner and does not tear.

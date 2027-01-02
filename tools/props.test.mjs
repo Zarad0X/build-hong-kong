@@ -335,6 +335,7 @@ test("roadside furniture is deterministic per seed, drawn as instances and close
     const shader={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"};m.onBeforeCompile(shader);
     assert(!/undefined|NaN|\[object/.test(shader.fragmentShader),"every option of the concrete reaches the shader");
   }
+  const tiles=new T.MeshStandardMaterial();tiles.defines.USE_UV="";const copy=c.k.fade([[0,0],[10,0]],{surface:tiles}).material;assert(copy!==tiles&&"USE_UV" in copy.defines&&!tiles.transparent,"a surface handed in keeps its defines");
   const map=await atlasContext();await map.HK_LOADER.loadProps(["roadside"],"map");
   assert.throws(()=>map.HK_PROPS.roadside({}),/close detail only/);
 });

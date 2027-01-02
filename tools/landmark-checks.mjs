@@ -25,6 +25,7 @@ import {affected} from "./affected.mjs";
 import {checkHybrid} from "./hybrid.mjs";
 import {checkQuality} from "./quality.mjs";
 import {atlasContext, definedBy, measure, run} from "./sandbox.mjs";
+import {vanished, vanishProblems} from "./vanish.mjs";
 import {closeCost, closeWarnings, mapCost, overBudget, readBudget, sceneryOf} from "./budget.mjs";
 import {analyse, detailProblems, readDetailBaseline} from "./detail.mjs";
 import {readSiteBaseline, siteProblems, siteReport} from "./site.mjs";
@@ -92,6 +93,8 @@ export function checkLandmarks(shard){
       await loader.load(place.id,"close");
       // Building them is most of the work, so every check below looks at the same two models.
       const models=["mapExterior",undefined].map(detail=>ctx.buildHongKongLandmark(place.id,detail)),viewer=models[1];
+      // Nothing that stands beside it vanishes as the map draws back (tools/vanish.mjs).
+      if(place.closeUp){const lost=vanishProblems(place.id,vanished(ctx,first,models[0]));assert.deepEqual(lost,[],lost.join("\n"));}
       for(const [i,name] of ["mapExterior","viewer"].entries()) assert(finite(measure(ctx,models[i])),`the ${name} model is empty or has non-finite bounds`);
       const shared=sharedUnkept(ctx,[first,...models,ctx.buildHongKongLandmark(place.id,"mapExterior")]);
       assert.deepEqual(shared,[],`${shared.join(", ")}: a picture kept for the next model must come from window.HK_PROPS or go through window.HK_KEPT.keep(); the map empties its canvas otherwise`);

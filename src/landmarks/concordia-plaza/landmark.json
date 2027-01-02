@@ -84,6 +84,18 @@
       "正門"
     ],
     [
+      "hall",
+      "大堂"
+    ],
+    [
+      "station",
+      "巴士總站"
+    ],
+    [
+      "library",
+      "圖書館轉角"
+    ],
+    [
       "corner",
       "暢運道轉角"
     ],
@@ -94,13 +106,21 @@
     [
       "roof",
       "屋頂"
+    ],
+    [
+      "night",
+      "夜景"
     ]
   ],
   "scenery": [
     "concordia-plaza_ground"
   ],
   "props": [
-    "cladding"
+    "cladding",
+    "street",
+    "lettering",
+    "railing",
+    "weather"
   ],
   "shadows": true,
   "closeUp": [

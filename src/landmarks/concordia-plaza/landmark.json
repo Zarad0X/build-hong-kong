@@ -130,7 +130,8 @@
     "lettering",
     "railing",
     "weather",
-    "roadside"
+    "roadside",
+    "bus"
   ],
   "shadows": true,
   "closeUp": [

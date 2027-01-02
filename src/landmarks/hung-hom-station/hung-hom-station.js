@@ -51,14 +51,14 @@ window.buildHungHomStation=detail=>{
     outgoingLight*=k;
   `,{hhPlan:{value:new T.Vector2(TROUGH,L)}},`uniform vec2 hhPlan;float hkNoise(vec2);
     float hhValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hkNoise(i),hkNoise(i+vec2(1.,0.)),f.x),mix(hkNoise(i+vec2(0.,1.)),hkNoise(i+vec2(1.,1.)),f.x),f.y);}`);
-  const louvre=mat("#8b7f74",.7),panel=mat("#b8aea4",.4,.1),board=mat("#7c9c22",.6),band=mat("#c9c6bf",.35,.15),dark=mat("#191c1d",.8);
+  const louvre=mat("#8b7f74",.7),panel=mat("#b8aea4",.4,.1),board=mat("#709738",.6),band=mat("#c9c6bf",.35,.15),dark=mat("#191c1d",.8);
   const floor=mat(far?"#85857f":"#c9c7c0",.3),inside=mat("#8b8b86",.8),slab=mat("#7c7d7a",.8),lamp=mat("#ffffff",.5,0,{emissive:"#fff6e2",emissiveIntensity:.8});
   const clad=window.HK_PROPS.cladding({hk,across:95,roofs:45,seed:"hung-hom-station"});
   clad.glass(green,{sky:"#9db0bb",town:"#1f3834",pane:[BAY/2,ROW],at:[M0,SILL],mirror:.5,tilt:.7,bow:.7,across:60,roofs:15});
   clad.glass(shade,{sky:"#5f6d70",town:"#26312f",pane:[BAY,1.5],at:[M0,HEAD],mirror:.2,tilt:.3});
   clad.glass(clear,{sky:"#9aa5a6",town:"#4a5350",pane:[BAY/2,4.6],at:[M0,HEAD],mirror:.15,tilt:.25});
   // Brushed steel leaves of the plant rooms: each mirrors a little differently (2021-05, 2026-10).
-  clad.metal(panel,{sky:"#b1aea8",town:"#716d67",finish:"brushed-up",panel:[1.52,2.7],at:[S,0],vary:.16,tilt:.5,bow:.9});
+  clad.metal(panel,{sky:"#c9c6c0",town:"#a3a09a",finish:"brushed-up",panel:[1.52,2.7],at:[S,0],vary:.05,tilt:.5,bow:.9});
   clad.glass(skylight,{sky:"#b4c3c9",town:"#6d7f83",pane:[2.1,1.49],at:[0,0],mirror:.2,tilt:.3});
 
   // ---- Helpers ----------------------------------------------------------------------------------------------
@@ -152,8 +152,8 @@ window.buildHungHomStation=detail=>{
       for(let i=1;b+step*i<WALL-.3||a-step*i>BACK+.3;i++)for(const z of [b+step*i,a-step*i]){if(z>WALL-.3||z<BACK+.3)continue;const high=i%2?LINTEL:HEAD;if(i%2)out(bar,SILL,high,z-.03,z+.03,.07);for(const d of trim)out(cap,SILL,high,z+d-.014,z+d+.014,.124);}}
     box(walls,dark,Math.min(xs,x-side*.25),Math.max(xs,x-side*.25),0,HEAD,a,b);
     for(let y=side>0?2.78:.3;y<HEAD-.1;y+=far?.36:.12)for(const [p,q] of y<2.7?[[a,c],[d,b]]:[[a,b]])box(walls,louvre,Math.min(x,x+side*.1),Math.max(x,x+side*.1),y,y+(far?.28:.088),p,q);
-    for(let i=0,n=Math.round((d-c)/1.52);i<n;i++){const w=(d-c)/n;box(walls,panel,Math.min(x,x+side*.08),Math.max(x,x+side*.08),.1,2.7,c+w*i+.015,c+w*(i+1)-.015);}
-    for(let z=a;z<=b+.01;z+=(b-a)/Math.round((b-a)/3.045))box(walls,bar,side>0?o0:o0-.08,side>0?o1+.08:o1,SILL,HEAD,z-.04,z+.04);
+    for(let i=0,n=Math.round((d-c)/1.52);i<n;i++){const w=(d-c)/n;box(walls,panel,Math.min(x,x+side*.08),Math.max(x,x+side*.08),.1,2.7,c+w*i+.005,c+w*(i+1)-.005);}
+    for(let z=a;z<=b+.01;z+=(b-a)/Math.round((b-a)/3.045))box(walls,bar,side>0?o0:o0-.08,side>0?o1+.08:o1,z>c+.1&&z<d-.1?2.72:SILL,HEAD,z-.04,z+.04);
     box(walls,bar,o0-.3,o1+.05,HEAD-.02,HEAD+.24,BACK,WALL);
     const q=back[side>0?1:0];mesh(walls,shade,[q,HEAD,BACK, q,HEAD,WALL, q,soffit(q),WALL, q,HEAD,BACK, q,soffit(q),WALL, q,soffit(q),BACK]);
     box(walls,bar,q-.05,q+.05,9.5,9.6,BACK,WALL);box(walls,dark,Math.min(q,x),Math.max(q,x),HEAD+.1,HEAD+.2,BACK,WALL);
@@ -168,8 +168,8 @@ window.buildHungHomStation=detail=>{
   const FILM=[[11.75,20.75],[21.25,39.6],[40.05,54.25],[-32.6,-14.95],[-46.6,-33.05],[-61.05,-47.05]];
   for(const [a,b] of BOX)box(fronts,band,a,b,3.3,3.95,WALL,WALL+.5);
   for(const [a,b] of FILM){box(fronts,board,a+.06,b-.06,.12,3.26,WALL+.3,WALL+.42);box(fronts,dark,a,b,0,.1,WALL+.2,WALL+.44);for(const x of [a,b])box(fronts,band,x-.06,x+.06,0,3.3,WALL+.1,WALL+.47);
-    // Two dark pull bars at the leaves that open.
-    if(!far&&b-a>3)for(const x of [a+1.1,b-(b-a>12?.8:99)].filter(x=>x>a))for(const d of [-.13,.13])box(fronts,dark,x+d-.045,x+d+.045,.45,2.95,WALL+.425,WALL+.5);}
+    // Two stainless pull bars at the leaves that open.
+    if(!far&&b-a>3)for(const x of [a+1.1,b-(b-a>12?.8:99)].filter(x=>x>a))for(const d of [-.13,.13])box(fronts,band,x+d-.045,x+d+.045,.45,2.95,WALL+.425,WALL+.5);}
   const steelDoor=mat("#cfccc6",.3,.2,{side:T.DoubleSide}),whiteBand=mat("#e9e7e0",.5,0,{side:T.DoubleSide});
   for(const x of DOOR){const R=1.47,z=WALL-.35,seg=far?14:36;
     const ring=(y0,y1,r,material,from=0,to=Math.PI*2)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,y1-y0,far?seg:Math.ceil(seg*(to-from)/6.28),1,true,from,to-from),material);o.position.set(x,(y0+y1)/2,z);fronts.add(o);};
@@ -184,11 +184,11 @@ window.buildHungHomStation=detail=>{
   // the north face (2022-05, 2026-10). Both are bodies with their light; the railway's own mark is left off.
   const red_=mat("#c4161f",.45,0,{emissive:"#e01822",emissiveIntensity:.42}),rimLight=mat("#f3efe6",.5,0,{emissive:"#fff6e8",emissiveIntensity:.5}),boxFace=mat("#b5b08e",.5,0,{emissive:"#ffeec2",emissiveIntensity:.06}),boxDisc=mat("#b3502c",.5,0,{emissive:"#e8452a",emissiveIntensity:.06});
   {const seg=far?24:56,at=(g,m,x,y,z,sx=1,sy=1)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,1);fronts.add(o);return o;},R=1.17,q=.84;
-    at(new T.CylinderGeometry(1,1,.3,seg,1,true).rotateX(Math.PI/2),rimLight,70.95,6.35,WALL+.42,R,R*q);at(new T.CircleGeometry(1,seg).rotateY(Math.PI),dark,70.95,6.35,WALL+.27,R,R*q);
-    at(new T.RingGeometry(.945,1,seg),rimLight,70.95,6.35,WALL+.57,R,R*q);at(new T.CircleGeometry(.945,seg),red_,70.95,6.35,WALL+.57,R,R*q);
-    for(const d of [-.5,.5])box(fronts,bar,70.95+d-.05,70.95+d+.05,6.25,6.45,WALL+.08,WALL+.28);
-    const X=N+.5,Y=4.5,Z=22.68,e=.33;box(fronts,bar,X-e,X+e,Y-e,Y+e,Z-.1,Z+.1);box(fronts,bar,N+.1,X-e,Y-.2,Y-.1,Z-.04,Z+.04);box(fronts,bar,N+.1,X-e,Y+.1,Y+.2,Z-.04,Z+.04);
-    for(const s of [-1,1]){at(new T.PlaneGeometry(2*e-.07,2*e-.07).rotateY(s>0?0:Math.PI),boxFace,X,Y,Z+s*.104);at(new T.CircleGeometry(1,far?16:36).rotateY(s>0?0:Math.PI),boxDisc,X,Y,Z+s*.13,.235,.2);}}
+    at(new T.CylinderGeometry(1,1,.15,seg,1,true).rotateX(Math.PI/2),post,70.95,6.35,WALL+.42,R,R*q);at(new T.CircleGeometry(1,seg).rotateY(Math.PI),dark,70.95,6.35,WALL+.345,R,R*q);
+    at(new T.RingGeometry(.945,1,seg),rimLight,70.95,6.35,WALL+.495,R,R*q);at(new T.CircleGeometry(.945,seg),red_,70.95,6.35,WALL+.495,R,R*q);
+    for(const d of [-.5,.5])box(fronts,bar,70.95+d-.05,70.95+d+.05,6.25,6.45,WALL+.08,WALL+.35);
+    const X=N+.5,Y=4.5,Z=22.68,e=.33;box(fronts,post,X-e,X+e,Y-e,Y+e,Z-.065,Z+.065);box(fronts,bar,N+.1,X-e,Y-.2,Y-.1,Z-.04,Z+.04);box(fronts,bar,N+.1,X-e,Y+.1,Y+.2,Z-.04,Z+.04);
+    for(const s of [-1,1]){at(new T.PlaneGeometry(2*e-.07,2*e-.07).rotateY(s>0?0:Math.PI),boxFace,X,Y,Z+s*.07);at(new T.CircleGeometry(1,far?16:36).rotateY(s>0?0:Math.PI),boxDisc,X,Y,Z+s*.1,.235,.2);}}
   if(detail)box(hall,floor,S,N,-.02,.05,BACK,WALL);
   // Upper floor along the west, its edge drawn in two shallow bows, with one oval opening; the two long dark red boxes with
   // ticket machines stand behind the shop fronts. What is smaller is in close/hall.js.

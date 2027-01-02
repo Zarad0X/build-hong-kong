@@ -49,3 +49,22 @@
 - 實景照片顯示紅館近年已塗佈白色隔熱立縫屋面且倒金字塔底部呈明確豎向肋紋，單靠舊版暖米灰平面貼圖會顯得陳舊平滑；把肋條、滴水槽與簷口欄架做成真幾何後，在中性光與夜景下辨識度大幅提高。
 - 檢查舊版俯視圖和背面視角能揪出不易察覺的幾何穿模與懸空（如原版東側護欄浮出平台外、北斜道反傾）。
 - **回退方法**：還原 `src/landmarks/coliseum/hong-kong-coliseum.js`、`src/thumbs/coliseum.png`、`src/landmarks/coliseum/landmark.json` 與 `src/app.js` 中 `coliseum` 的 LOD／視角／`architectural` 項目即可退回 `5abca26`。已於 `boc-map-lod` 與 `architectural-finishes` 經驗卡追加 `coliseum` 案例。
+
+## 2027-01-02 在地圖上抬高 9.5 米
+
+紅館建在紅磡站的平台上。[地政總署](https://portal.csdi.gov.hk/)測高點：廣場在主水平基準以上 13.6 至 13.7 米，旁邊街道 3.9 至 5.1 米。模型之前放在街面，低了約 9.5 米，現在用 `mapDatum` 抬高；平台的邊牆、樓梯和車路由街區 `east-tst` 畫。模型本身沒有改動，也沒有重新做實景對照。
+
+## 專屬構件與工法
+
+這一輪沒有新做構件，下表按現有模型補記，全部是規則或平面構件。
+
+| 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
+|---|---|---|---|---|---|---|---|---|---|
+| 倒金字塔外殼和屋頂立縫 | measured | parametric | https://commons.wikimedia.org/wiki/Category:Hong_Kong_Coliseum | 四面相同的斜板，肋紋等距 | - | landmarks/coliseum/hong-kong-coliseum.js | - | piazza | 2026-12-14 精修時的做法，這次沒有改動，也沒有再比對 |
+| 綠閘樹形雨棚 | measured | parametric | https://fpf.ccidahk.gov.hk/en/location/detail.php?id=34 | 直管和平面玻璃組成，沒有自由曲面 | - | landmarks/coliseum/hong-kong-coliseum.js | - | canopy | 同上 |
+
+## 空間抽查
+
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 綠閘前的廣場可以走到雨棚和大堂，中間沒有牆 | -75,1.7,0 | 1,0,0 | 24 | 25.5 |

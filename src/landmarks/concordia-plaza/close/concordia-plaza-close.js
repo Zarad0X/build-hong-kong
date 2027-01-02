@@ -2,20 +2,20 @@
 // under the podium, the library's two doors, lamps, and the night. What each part follows is said where it is built;
 // plans of the two halls behind their fronts are inferred from what photographs show through the openings.
 window.ConcordiaPlazaClose=k=>{
-  const {T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,s,at2,plan,between,RING,skins,bays,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR}=k;
+  const {T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,s,at2,plan,between,RING,skins,bays,shiny,STONE,E,ex,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR}=k;
   const inner=group("halls"),night=group("night"),detail="viewer",rnd=hk.rng(1994),both={side:T.DoubleSide},lights=[];
   const glow=(color,day,dark,more={})=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day,...both,...more});lights.push([m,day,dark]);return m;};
   const C={
     seam2:std("#77746c",.8),slot:std("#8d9294",.6),frame:std("#a4a8a9",.5,.1),
     marble:clad.tile(std("#a5977c",.25,0,both),{color:"#a5977c",grout:"#7d725e",size:[900,900],joint:3,vary:.06,gloss:.5}),
     cream:glow("#d8c28e",.22,.5),ceil:glow("#eadfbf",.25,.55),cove:glow("#ffe2a0",.9,1.7),mural:glow("#d2b978",.24,.5),
-    skirt:glow("#c9c3ae",.15,.35),step:std("#7d8a80",.6,.1),tread:std("#4c4c4b",.5,.5),rail:std("#23211f",.5),steel:std("#b9bbb8",.35,.25),balus:std("#b8c9c2",.1,0,{transparent:true,opacity:.28,depthWrite:false,...both}),
+    skirt:glow("#c9c3ae",.15,.35),step:std("#7d8a80",.6,.1),tread:std("#4c4c4b",.5,.5),rail:std("#23211f",.5),steel:clad.metal(std("#dfe3e5",.2,.4),{sky:"#eef2f4",up:"#c8d0d5",town:"#666b6e",finish:"polished",panel:[.8,.8],tilt:.4,bow:.8,matte:.45,roofs:10}),balus:std("#b8c9c2",.1,0,{transparent:true,opacity:.28,depthWrite:false,...both}),
     vase:std("#cfc7b0",.35,.1),leaf:std("#41603a",.8),bloom:std("#b56a86",.8),
-    tile:clad.tile(std("#c2a468",.5,0,{...both,emissive:"#5c4826",emissiveIntensity:.22}),{color:"#c2a468",grout:"#8f7a50",size:[45,145],joint:5,vary:.12,gloss:.3}),dado:std("#1f1e20",.3,.05,both),
+    tile:clad.tile(std("#66573b",.6,0,{...both,emissive:"#b58f50",emissiveIntensity:.02}),{color:"#66573b",grout:"#41382a",size:[45,145],joint:5,vary:.12,gloss:.3}),dado:std("#1f1e20",.3,.05,both),
     yellow:glow("#c29024",.13,.5),seam:glow("#8c6716",.1,.15),grille:std("#b9b6ab",.6,.2),
-    concrete:std("#77726a",.95,0,{...both,emissive:"#2c281f",emissiveIntensity:.5}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
+    concrete:std("#77726a",.95,0,{...both,emissive:"#4a3c24",emissiveIntensity:.12}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
     granite:clad.tile(std("#b9b5aa",.8),{color:"#b9b5aa",grout:"#8d897f",size:[900,450],joint:4,vary:.1,gloss:.05}),tactile:std("#d1a83c",.85),
-    paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
+    paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.4,.1),blue2:std("#2a5d96",.35,.15),sign:std("#c9cf2c",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
   const own=(name,geo,m,list,g=inner)=>{const I=new T.InstancedMesh(geo,m,list.length),o=new T.Object3D();I.name=name;list.forEach(([x,y,z,ry=0,sx=1,sy=sx,sz=sx],i)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(sx,sy,sz);o.updateMatrix();I.setMatrixAt(i,o.matrix);});I.castShadow=true;g.add(I);return I;};
 
   // ---- tower: panes that were replaced by plain grey glass, and top-hung windows standing open, each where the photograph of
@@ -29,11 +29,12 @@ window.ConcordiaPlazaClose=k=>{
   // ---- stone: upright slots of pale metal in every second metre of the tall courses above the openings (flat picture of May 2022)
   const LAD=[-35.45,-31.95,-28.35,-21.3,-17.8,-14.2,-6.9,-2,2.65].map(s);
   for(let u=56.3-2.24*25;u<S.L-1;u+=2.24)for(const c of [10.5,12,13.5,15]){const a=c+.38,b=c+1.5;
-    if(u<.6||(c>14&&u<TALL+.5)||(u>s(3.1)&&u<s(4.5))||(c<11&&LAD.some(v=>Math.abs(v-u)<.55)))continue;
+    if(u<.6||(c>14&&u>52.2)||(c>14&&u<TALL+.5)||(u>s(3.1)&&u<s(4.5))||(c<11&&LAD.some(v=>Math.abs(v-u)<.55)))continue;
     rect(podium,C.slot,S,u-.05,u+.03,a+.02,b-.05,.008);rect(podium,M.dark,S,u-.05,u+.055,b-.05,b,.009);for(const e of [-.07,.035])box(podium,C.frame,S,u+e,u+e+.022,a,b,0,.03);box(podium,C.frame,S,u-.07,u+.057,a,a+.02,0,.03);}
-  // white runs down the stone: under the name, the slots, the beam and the belts (May 2022)
-  {const art=hk.canvas(256,256,c=>{c.clearRect(0,0,256,256);for(let i=0;i<46;i++){const x=rnd()*256,y=rnd()*60,h=40+rnd()*150,w=1+rnd()*5,g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,`rgba(205,210,212,${.1+rnd()*.3})`);g.addColorStop(1,"rgba(205,210,212,0)");c.fillStyle=g;c.fillRect(x,y,w,h);}}),run=new T.MeshStandardMaterial({map:art,transparent:true,opacity:.5,roughness:.7,depthWrite:false});
-    for(const [F,u0,u1,y0,y1] of [[S,56,65,12.3,13.9],[S,67,74,12.2,13.9],[S,44.5,54,12.4,14.5],[S,3,30,11.6,14.4],[S,30,43,11.6,14.4],[S,37,74.5,15.6,16.9],[W,1,21,11.8,14],[W,1,21,15.5,19.6],[N,1,22,11.8,14],[N,1,22,15.5,19.6],[W,3,21,4.9,6.05],[S,44,48.6,2.3,6]])for(let u=u0;u<u1;u+=3.2){const b=Math.min(u1,u+3.2),t=rnd();face(podium,run,[F.at(u,y0,.018),F.at(b,y0,.018),F.at(b,y1,.018),F.at(u,y1,.018)],[[t,0],[t+(b-u)/3.2,0],[t+(b-u)/3.2,1],[t,1]],[F.n[0],0,F.n[1]]);}}
+  // white marks left by water, here and there under joints, slots and ledges: a smear along the joint and a few runs of unequal length
+  {const art=hk.canvas(1024,256,c=>{c.clearRect(0,0,1024,256);for(let n=0;n<9;n++){const x0=rnd()*960+20,y0=[4,74,150][Math.floor(rnd()*3)],w0=14+rnd()*50;let g=c.createRadialGradient(x0,y0,0,x0,y0,w0);g.addColorStop(0,`rgba(200,205,208,${.16+rnd()*.2})`);g.addColorStop(1,"rgba(200,205,208,0)");c.save();c.translate(0,y0*.86);c.scale(1,.14);c.fillStyle=g;c.fillRect(x0-w0,y0-w0,2*w0,2*w0);c.restore();
+        for(let i=0,m=Math.floor(rnd()*4);i<m;i++){let x=x0+(rnd()-.5)*w0*1.3,y=y0;const h=18+rnd()*rnd()*90,w=2+rnd()*9,a=.07+rnd()*.14;for(let t=0;t<h;t+=3){x+=(rnd()-.5)*1.6;c.fillStyle=`rgba(200,205,208,${a*(1-t/h)})`;c.beginPath();c.ellipse(x,y+t,w*(1-.6*t/h)*.5,3,0,0,7);c.fill();}}}}),run=new T.MeshStandardMaterial({map:art,transparent:true,opacity:.75,roughness:.8,depthWrite:false});art.wrapS=T.RepeatWrapping;
+    for(const [F,u0,u1,y0,y1] of [[S,54,74,10.6,13.9],[S,30,52,11.2,14.4],[S,2,30,11.5,14.4],[S,37,74,15.3,16.9],[S,2,34,15.4,16.1],[W,1,21,11.6,14],[W,1,21,15.5,19.6],[N,1,22,11.6,14],[N,1,22,15.5,19.6],[W,8,21,1,4.9],[S,44,48.6,1.2,5.9],[S,66,74,11,13.6]])for(let u=u0;u<u1;u+=6.4){const b=Math.min(u1,u+6.4),t=rnd(),e=rnd()<.5?-1:1;if(rnd()<.2)continue;face(podium,run,[F.at(u,y0,.018),F.at(b,y0,.018),F.at(b,y1,.018),F.at(u,y1,.018)],[[t,0],[t+e*(b-u)/6.4,0],[t+e*(b-u)/6.4,1],[t,1]],[F.n[0],0,F.n[1]]);}}
   // vents of the library corner: pale slats in a frame; gilt frames with flood lamps under the two hanging fins
   {const B=k.B;for(const [y0,y1] of [[16.1,17.3],[12.9,14.05]]){for(const u of [.48,2.28])box(podium,C.grille,B,u,u+.05,y0,y1,-.1,.03);for(const y of [y0,y1-.05])box(podium,C.grille,B,.48,2.33,y,y+.05,-.1,.03);for(let y=y0+.1;y<y1-.05;y+=.1)box(podium,C.grille,B,.52,2.29,y,y+.035,-.1,-.01);}
     for(const [a,t,b] of [[[-40.1,-8.5],[-41.7,-7.1],[-40.1,-5.6]],[[-17.4,-28.2],[-18.8,-29.6],[-20.3,-28.2]]]){const P=[[a,13.7],[b,13.7],[t,15.5]],L=[];for(const [p,q] of [[0,1],[1,2],[2,0]])for(const d of [0,-.5])k.beam(gilt,M.gold,[P[p][0][0],P[p][1]+d,P[p][0][1]],[P[q][0][0],P[q][1]+d,P[q][0][1]],.1,.1);
@@ -80,9 +81,9 @@ window.ConcordiaPlazaClose=k=>{
   // ---- bus station (photographs of 2007, 2020 and January 2023): yellow air ducts with raised seams under a dark slab, one column boxed in
   // yellow sheet over a grille, walls of small upright yellowish tiles on a black foot, bell lamps, red rails on islands
   // at dusk the lamps fill the whole station with yellow light (2022-11)
-  M.floor.emissive.set("#8a7448");M.floor.emissiveIntensity=0;lights.push([C.tile,.22,1.1],[C.concrete,.5,1.8],[M.floor,0,.8]);
+  M.floor.emissive.set("#8a7448");M.floor.emissiveIntensity=0;lights.push([C.tile,.02,.42],[C.concrete,.12,.8],[M.floor,0,.16],[M.inside,.1,.5],[M.sheetY,.08,.3]);for(const m of shiny)lights.push([m,.3,.05]);
   {const wallIn=(a,b)=>{const F=frameOf(a,b);rect(inner,C.tile,F,0,F.L,1,6.05);rect(inner,C.dado,F,0,F.L,.06,1,.01);box(inner,C.red,F,0,F.L,1,1.05,0,.05);};
-    for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[-19.7,22.1],[-19.7,8]],[[-19.3,8],[-19.3,22.2]],[[-19.7,8],[-19.3,8]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
+    for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[-19.7,22.1],[-19.7,8]],[[-19.3,8],[-19.3,22.2]],[[-19.7,8],[-19.3,8]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[1,6.1],[20,6.1]],[[20,5.8],[1,5.8]],[[20,6.1],[20,5.8]],[[13,-1.9],[31,-1.9]],[[31,-2.2],[13,-2.2]],[[13,-2.2],[13,-1.9]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
     const back=between([54.9,-20.15],[U1,-20.15]);rect(inner,C.tile,back,0,back.L,.06,6.05,-.02);const side=between([54.9,-12.3],[54.9,-20.15]);rect(inner,C.tile,side,0,side.L,.06,6.05,.02);
     for(const [x,z] of [[-19.5,7.4],[-19.5,-3],[-7,12],[7,12],[7,-4],[19,-4],[19,12],[7,24]])crate(podium,M.jet,x-.5,x+.5,0,6.12,z-.5,z+.5);
     const duct=(x0,x1,z0,z1,y0,y1)=>{crate(inner,C.yellow,x0,x1,y0,y1,z0,z1);const along=x1-x0>z1-z0,e=.035;for(let t=(along?x0:z0)+.6;t<(along?x1:z1)-.1;t+=1.2)along?crate(inner,C.seam,t,t+.05,y0-e,y1,z0-e,z1+e):crate(inner,C.seam,x0-e,x1+e,y0-e,y1,t,t+.05);};
@@ -90,11 +91,16 @@ window.ConcordiaPlazaClose=k=>{
     crate(inner,C.yellow,-5,-3,1.97,4.8,25,27);for(const y of [2.6,3.2,3.8,4.4])crate(inner,C.seam,-5.03,-2.97,y,y+.04,24.97,27.03);crate(inner,C.grille,-4.98,-3.02,.5,2.01,25.02,26.98);for(let y=.6;y<1.95;y+=.12)crate(inner,C.concrete,-5.02,-2.98,y,y+.035,24.98,27.02);
     for(let z=-9;z<28;z+=5.2)crate(inner,C.concrete,Math.max(-26,(z-11.2)/.6354-36.4),z>21?12:31,5.86,6.04,z,z+.5);
     // islands between the lanes, with red rails and stop posts; the plates on the posts are left blank
-    for(const x of [-16.5,13,22])for(const [z0,z1] of x<0?[[-8,16]]:x>20?[[-10,20]]:[[-10,22]]){crate(inner,C.kerb,x-.9,x+.9,.06,.2,z0,z1);for(const y of [.72,1.15])crate(inner,C.red,x+.6,x+.65,y,y+.05,z0+1,z1-1);for(let z=z0+1;z<=z1-1;z+=2)crate(inner,C.red,x+.6,x+.65,.2,1.18,z,z+.05);
+    for(const x of [-16.5,13,22])for(const [z0,z1] of x<0?[[-8,16]]:x>20?[[-10,-3.5]]:[[-10,4.5]]){crate(inner,C.kerb,x-.9,x+.9,.06,.2,z0,z1);for(const y of [.72,1.15])crate(inner,C.red,x+.6,x+.65,y,y+.05,z0+1,z1-1);for(let z=z0+1;z<=z1-1;z+=2)crate(inner,C.red,x+.6,x+.65,.2,1.18,z,z+.05);
       for(const z of [z0+2,(z0+z1)/2]){crate(inner,C.red,x-.5,x-.44,.2,2.6,z,z+.06);const m=new T.Mesh(new T.CylinderGeometry(.27,.27,.04,20),C.red);m.rotation.z=Math.PI/2;m.position.set(x-.47,2.75,z+.03);inner.add(m);const q=new T.Mesh(new T.PlaneGeometry(.34,.24),C.paper);q.position.set(x-.445,2.76,z+.03);q.rotation.y=Math.PI/2;inner.add(q);}}
-    for(const x of [-21,-10.5,9.5,17.5,26])for(let z=-8;z<18;z+=3)crate(inner,C.lane,x,x+.1,.065,.07,z,z+1.5);
+    for(const x of [-21,-10.5,9.5,17.5,26])for(let z=-8;z<18;z+=3)if(!(x>1&&x<20&&z>3&&z<7)&&!(x>13&&z>-5&&z<-1))crate(inner,C.lane,x,x+.1,.065,.07,z,z+1.5);
     const L=[];for(const x of [-22,-15,-9,4.9,10,17,27])for(const z of [-9.8,1.5,14.5,25])if(x>-22&&!(x>-14&&x<1&&z<6)&&z<11.2+(x+38.4)*.6354-2&&!(x>12&&z>22))L.push([x,4.55,z]);
     for(let z=-8;z<20;z+=3.5)L.push([-22.8,4.55,z]);
+    // the ramp to the car park turns down through the ceiling behind the north-east block: a drum of the same small tiles (2007-11)
+    {const m=new T.Mesh(new T.CylinderGeometry(4.6,4.6,3,36,1,true,Math.PI,Math.PI),C.tile);m.position.set(30.9,4.5,-7.4);m.name="ramp drum";inner.add(m);const q=new T.Mesh(new T.CircleGeometry(4.6,36),C.tile);q.rotation.x=Math.PI/2;q.position.set(30.9,3,-7.4);inner.add(q);}
+    // each lamp throws a pool of warm light on the floor after dark
+    {const art=hk.canvas(128,128,c=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,206,128,.95)");g.addColorStop(.35,"rgba(240,170,84,.5)");g.addColorStop(1,"rgba(200,120,40,0)");c.fillStyle=g;c.fillRect(0,0,128,128);}),geo=new T.PlaneGeometry(8.4,8.4);geo.rotateX(-Math.PI/2);
+      const m=new T.MeshBasicMaterial({map:art,transparent:true,opacity:.62,blending:T.AdditiveBlending,depthWrite:false}),I=own("pools",geo,m,L.map(([x,,z])=>[x,.11,z]),night);I.castShadow=false;const J=own("ceiling pools",geo,m,L.map(([x,,z])=>[x,5.84,z,0,.5,-1,.5]),night);J.castShadow=false;}
     own("bells",new T.CylinderGeometry(.09,.24,.24,14,1,true),C.shell,L);own("bulbs",new T.SphereGeometry(.2,12,6,0,6.283,1.57,1.57),C.lamp,L.map(([x,y,z])=>[x,y-.1,z,0,1,.6,1]));own("stems",new T.BoxGeometry(.04,1.3,.04),C.shell,L.map(([x,y,z])=>[x,y+.77,z]));
     for(const [a,b] of [[s(-25.75),s(-19.8)],[s(-7.9),s(3.2)]])box(podium,C.kerb,S,a,b,0,.1,-1,0);}
 
@@ -105,21 +111,62 @@ window.ConcordiaPlazaClose=k=>{
   // at night the curtains of the first floor show greenish above a dark strip (2022-11)
   {const art=hk.canvas(256,64,c=>{for(let x=0;x<256;x+=4){const v=.75+rnd()*.25;c.fillStyle=`rgb(${166*v|0},${176*v|0},${148*v|0})`;c.fillRect(x,0,4,64);}}),m=new T.MeshBasicMaterial({map:art,color:"#8f9488"});for(const [a,b,y] of bays)if(y>=6)face(night,m,[S.at(s(a),7.4,-.37),S.at(s(b),7.4,-.37),S.at(s(b),10.4,-.37),S.at(s(a),10.4,-.37)],[[0,0],[(b-a)/4,0],[(b-a)/4,1],[0,1]]);}
 
-  // ---- Tsim Sha Tsui Public Library: the words on both streets, the ramp, notice boards, door (October 2020, May 2022). Its emblem is not drawn.
-  const letters=window.HK_PROPS.lettering({hk,seed:"concordia"},detail),face2=F=>Math.atan2(F.n[0],F.n[1]),serif='"Times New Roman",Tinos,serif',song='"Songti TC","Noto Serif TC","Source Han Serif TC",serif';
-  for(const [F,c,e1,h1,w1,e2,h2,w2] of [[S,(s(-34.57)+s(-32.04))/2,2.73,.16,2.95,3.0,.27,2.85],[W,18.15,4.05,.21,3.95,4.4,.34,3.8]]){const o={colour:"#d6b06a",side:"#8a6a34",depth:.03,off:.02,turn:face2(F)};
-    letters({...o,text:"TSIM SHA TSUI PUBLIC LIBRARY",font:serif,weight:700,at:F.at(c,e1,.005),height:h1,spacing:.04});
-    [..."尖沙咀公共圖書館"].forEach((t,i)=>letters({...o,text:t,font:song,weight:700,at:F.at(c+(i-3.5)*w2/7.3,e2,.005),height:h2}));}
+  // ---- pictures for signs, all on one sheet. Words only where the photographs can be read; the rest is grey lines.
+  const serif='"Times New Roman",Tinos,serif',song='"Songti TC","Noto Serif TC","Source Han Serif TC",serif',AT={mark:[0,0,200,256],chair:[208,0,200,200],door:[416,0,360,256],P:[784,0,240,240],sheet1:[0,264,150,212],sheet2:[158,264,150,212],board:[316,264,240,300],plate:[564,264,240,270],book:[0,484,240,330],lid:[248,572,300,70],totem:[816,248,90,540],price:[914,248,100,330],arrow:[560,572,200,200],gate:[248,660,200,150]};
+  const art=hk.canvas(1024,1024,c=>{c.clearRect(0,0,1024,1024);const in_=(n,f)=>{const [x,y,w,h]=AT[n];c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.translate(x,y);f(w,h);c.restore();},fill=(f,...q)=>{c.fillStyle=f;c.fillRect(...q);},
+      text=(t,x,y,px,f,font=serif,w=700,max)=>{c.font=`${w} ${px}px ${font}`;c.fillStyle=f;c.textAlign="center";c.textBaseline="middle";c.fillText(t,x,y,max);},
+      lines=(x,y,w,n,step,f="#8b8d8f")=>{for(let i=0;i<n;i++)fill(f,x,y+i*step,w*(.55+.45*((i*37)%10)/10),step*.34);},
+      // the libraries' mark: a red disc with a white running figure
+      mark=(x,y,h)=>{const u=h/100;c.save();c.translate(x,y);c.scale(u,u);c.fillStyle="#d2382f";c.beginPath();c.ellipse(0,-6,31,42,.12,0,7);c.fill();c.fillStyle=c.strokeStyle="#fbf7f2";c.lineCap=c.lineJoin="round";c.beginPath();c.arc(6,-28,7,0,7);c.fill();c.lineWidth=8;for(const q of [[[-24,-8],[-4,-14],[10,-12],[24,-24]],[[4,-12],[-2,8],[14,20],[10,36]],[[-2,8],[-14,24],[-34,44]]]){c.beginPath();q.forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.stroke();}c.restore();};
+    in_("mark",(w,h)=>mark(w/2,h/2,h*.98));
+    in_("chair",(w,h)=>{fill("#1763b0",0,0,w,h);c.strokeStyle=c.fillStyle="#fff";c.lineWidth=13;c.lineCap=c.lineJoin="round";c.beginPath();c.arc(84,38,13,0,7);c.fill();c.beginPath();c.moveTo(84,58);c.lineTo(90,112);c.lineTo(132,112);c.lineTo(150,160);c.lineTo(166,154);c.moveTo(87,84);c.lineTo(122,84);c.stroke();c.beginPath();c.arc(92,128,42,-2.4,.75,true);c.stroke();});
+    in_("door",(w,h)=>{mark(w/2,62,112);text("尖沙咀公共圖書館",w/2,150,40,"#26211d",song);text("TSIM SHA TSUI",w/2,196,38,"#26211d");text("PUBLIC LIBRARY",w/2,234,38,"#26211d");});
+    in_("P",(w,h)=>{fill("#e9e6d8",0,0,w,h);fill("#e7e04a",14,14,w-28,h-28);c.font=`italic 700 190px "Snell Roundhand","Apple Chancery","Times New Roman",cursive`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#243f9c";c.fillText("P",w/2,h/2+8);lines(120,204,70,1,14,"#243f9c");});
+    for(const n of ["sheet1","sheet2"])in_(n,(w,h)=>{fill("#eceae2",0,0,w,h);lines(14,16,w-28,2,16,"#55585c");lines(14,58,w-28,n==="sheet1"?10:7,14,"#a3a5a6");});
+    in_("board",(w,h)=>{fill("#dfe3e2",0,0,w,h);fill("#f2f2ec",0,0,w,40);lines(24,14,180,1,30,"#3b5a78");fill("#9fd0c6",14,56,70,84);fill("#f3efe2",94,56,62,84);fill("#a9c6e2",166,56,60,110);fill("#f0d9a2",14,152,70,110);fill("#f6f5ef",94,152,62,120);fill("#e8b9b4",166,178,60,92);for(const [x,y] of [[20,66],[100,66],[172,66],[20,162],[100,162],[172,188]])lines(x,y,48,5,11,"#8d9296");});
+    in_("plate",(w,h)=>{fill("#a3a4a1",0,0,w,h);mark(w/2,30,46);text("尖沙咀公共圖書館",w/2,68,21,"#3a3a38",song);text("TSIM SHA TSUI PUBLIC LIBRARY",w/2,90,12,"#3a3a38");lines(20,112,90,9,15,"#62625f");lines(130,112,90,9,15,"#62625f");});
+    in_("book",(w,h)=>{fill("#f1e2ea",0,0,w,h);fill("#e3b7cf",0,0,w,120);fill("#f2ecc6",54,14,w-108,92);mark(w/2,36,38);text("還書箱服務",w/2,84,26,"#8a2d4f",song);text("BOOK DROP SERVICE",w/2,112,15,"#8a2d4f");fill("#faf8f4",14,128,w-28,h-142);lines(26,142,w-52,12,14,"#a9a4a8");});
+    in_("lid",(w,h)=>{fill("#d9a3bd",0,0,w,30);for(const x of [60,150,240])fill("#3f9a58",x-18,4,36,22);fill("#c9a24e",40,42,w-80,24);lines(60,50,180,1,20,"#6d4f1a");});
+    in_("totem",(w,h)=>{fill("#d8de2b",0,0,w,h);fill("#1f9c96",0,0,w*.55,52);fill("#eef1ec",w*.55,0,w*.45,52);c.fillStyle="#fff";c.beginPath();c.moveTo(8,26);c.lineTo(26,10);c.lineTo(26,42);c.fill();for(let i=0;i<7;i++){lines(10,70+i*62,44,2,11,"#5c6a1a");fill("#3e4b12",10,96+i*62,58,20);}});
+    in_("price",(w,h)=>{fill("#d8de2b",0,0,w,h);for(let i=0;i<4;i++){lines(12,16+i*80,60,2,12,"#5c6a1a");fill("#3e4b12",12,46+i*80,70,26);}});
+    in_("arrow",(w,h)=>{c.fillStyle="#f3f5f4";c.beginPath();c.arc(100,100,98,0,7);c.fill();c.fillStyle="#1d72b8";c.beginPath();c.arc(100,100,88,0,7);c.fill();c.fillStyle="#fff";c.beginPath();c.moveTo(30,84);c.lineTo(108,84);c.lineTo(108,50);c.lineTo(168,100);c.lineTo(108,150);c.lineTo(108,116);c.lineTo(30,116);c.fill();});});
+  const print=std("#ffffff",.6,0,{map:art,transparent:true,alphaTest:.25,emissive:"#ffffff",emissiveMap:art,emissiveIntensity:.05,...both});lights.push([print,.05,.35]);
+  // flip: the frame runs from right to left as one looks at the wall
+  const poster=(g,name,F,u0,u1,y0,y1,o,flip=false)=>{const [x,y,w,h]=AT[name],[a,b]=flip?[(x+w)/1024,x/1024]:[x/1024,(x+w)/1024],c=1-(y+h)/1024,d=1-y/1024;face(g,print,[F.at(u0,y0,o),F.at(u1,y0,o),F.at(u1,y1,o),F.at(u0,y1,o)],[[a,c],[b,c],[b,d],[a,d]],[F.n[0],0,F.n[1]]);};
+
+  // ---- Tsim Sha Tsui Public Library (October 2020, May 2022): on Science Museum Road the whole bay is recessed up to the sill, its
+  // name stands on a stone lintel set back inside, under it a ramp leads to the door at the far left
+  const letters=window.HK_PROPS.lettering({hk,seed:"concordia"},detail),face2=F=>Math.atan2(F.n[0],F.n[1]);
+  for(const [F,c,e1,h1,w1,e2,h2,w2,o] of [[S,(s(-34.57)+s(-32.04))/2+.15,2.68,.17,3.05,2.98,.28,3,-.745],[W,18.15,4.05,.21,3.95,4.4,.34,3.9,.005]]){const q={colour:"#dcb872",side:"#8a6a34",depth:.03,off:.02,turn:face2(F)};
+    letters({...q,text:"TSIM SHA TSUI PUBLIC LIBRARY",font:serif,weight:700,at:F.at(c,e1,o),height:h1,spacing:.04});
+    [..."尖沙咀公共圖書館"].forEach((t,i)=>letters({...q,text:t,font:song,weight:700,at:F.at(c+(i-3.5)*w2/7.3,e2,o),height:h2}));poster(podium,"mark",F,c-w1/2-h2*1.75,c-w1/2-h2*.45,e1-h1*.55,e2+h2*.75,o+.03);}
   letters.finish(podium);
   box(podium,C.white,W,14.7,21.1,4.62,4.72,.02,.42);for(let u=15.3;u<21;u+=1)box(podium,C.rail,W,u,u+.08,4.5,4.64,.2,.34);
-  {const a=s(-35.72),b=s(-31.2),f=S.at;rect(podium,M.low,S,a,b,.02,2.41,-2.15);flat(podium,M.soffit,[S.at(a,0,0),S.at(b,0,0),S.at(b,0,-2.15),S.at(a,0,-2.15)].map(p=>[p[0],p[2]]),2.4,-1);
+  {const a=s(-35.72),b=s(-31.2),f=S.at;rect(podium,M.low,S,a,b,.02,2.41,-2.15);box(podium,M.low,S,a,b,2.41,3.55,-2.19,-.75);box(podium,M.trim,S,a-.05,b+.05,3.5,3.64,-.3,.08);
+    face(podium,M.slats,[f(a,2.4,-.75),f(b,2.4,-.75),f(b,2.4,-2.15),f(a,2.4,-2.15)],[[0,0],[b-a,0],[b-a,1.4],[0,1.4]],[0,-1,0]);
     face(podium,C.granite,[f(a+1.4,.42,.02),f(b,.06,.02),f(b,.06,-2.1),f(a+1.4,.42,-2.1)],null,[0,1,0]);face(podium,C.granite,[f(a,.42,.02),f(a+1.4,.42,.02),f(a+1.4,.42,-2.1),f(a,.42,-2.1)],null,[0,1,0]);face(podium,C.granite,[f(a,.02,.02),f(b,.02,.02),f(b,.06,.02),f(a+1.4,.42,.02),f(a,.42,.02)],null,[S.n[0],0,S.n[1]]);
-    face(podium,C.tactile,[f(a+.5,.425,-.6),f(a+1.1,.425,-.6),f(a+1.1,.425,-1.9),f(a+.5,.425,-1.9)],null,[0,1,0]);rect(podium,M.dark,S,a+.05,a+1.25,.42,2.35,-2.1);
-    const rail=window.HK_PROPS.railing({hk,seed:"concordia"},detail);for(const o of [-.15,-1.75])rail({path:[f(a+.5,.42,o),f(a+1.4,.42,o),f(b-1.1,.15,o)],height:.95,infill:"none",posts:1.2,fixings:"none",rails:[.5],ends:"down",finish:"steel",colour:"#b9bbb8"});rail.finish(podium);
-    rect(podium,C.paper,S,b-1.25,b-.35,1.45,2.05,-2.12);for(const [u,y] of [[.1,1.6],[.42,1.6],[.74,1.6]])rect(podium,C.paper,S,a+1.3+u,a+1.55+u,y,y+.36,-2.12);rect(podium,C.blue,S,a+3,a+3.25,1.5,1.75,-2.12);
-    box(podium,C.blue,S,b+.1,b+1.05,.06,1.35,.05,.75);box(podium,C.pinkish,S,b+.28,b+.86,.3,1,.7,.765);for(const u of [a+.9,a+2.6,a+4.3]){const m=new T.Mesh(new T.CylinderGeometry(.08,.08,.03,12),C.lamp);m.position.set(...f(u,2.385,-.8));podium.add(m);}}
-  {const A=k.A,D=k.D;box(podium,C.board,A,.38,1.35,1.42,2.51,0,.04);for(const [u,y] of [[1.42,1.75],[1.42,1.3],[1.62,2.1]])rect(podium,C.paper,A,u,u+.24,y,y+.34,.015);
-    box(gilt,M.gold,D,.62,1.55,1.35,2.5,0,.1);rect(podium,C.paper,D,.68,1.49,1.41,2.44,.105);}
+    face(podium,C.tactile,[f(a+.5,.425,-.6),f(a+1.1,.425,-.6),f(a+1.1,.425,-1.9),f(a+.5,.425,-1.9)],null,[0,1,0]);
+    {const in_=glow("#8d8268",.16,.55);rect(podium,in_,S,a+.1,a+1.2,.42,2.35,-2.12);rect(podium,M.clear,S,a+.14,a+1.16,.46,2.3,-2.06);for(const [x,X,y,Y] of [[.05,.13,.42,2.38],[1.17,1.25,.42,2.38],[.62,.68,.42,2.3],[.05,1.25,2.3,2.38],[.05,1.25,.42,.5]])box(podium,C.steel,S,a+x,a+X,y,Y,-2.12,-2.0);}
+    const rail=window.HK_PROPS.railing({hk,seed:"concordia"},detail);for(const o of [-.15,-1.75])rail({path:[f(a+(o<-1?1.5:.5),.42,o),f(a+(o<-1?1.6:1.4),.42,o),f(b-1.1,.15,o)],height:.95,infill:"none",posts:1.2,fixings:"none",rails:[.5],ends:"down",finish:C.steel,colour:"#dfe3e5"});
+    {const q=x=>{const p=E.at(ex(x),0,.5);return [p[0],0,p[2]];};rail({path:[q(39.6),q(43.4)],height:1.05,infill:"bars",posts:1.9,fixings:"none",colour:"#8d9192"});}rail.finish(podium);
+    poster(podium,"board",S,b-1.25,b-.35,1.45,2.05,-2.12);for(const [u,y,n] of [[.1,1.6,"sheet1"],[.42,1.6,"sheet2"],[.42,1.18,"sheet1"]])poster(podium,n,S,a+1.3+u,a+1.55+u,y,y+.36,-2.12);poster(podium,"chair",S,a+2.95,a+3.25,1.45,1.75,-2.12);
+    // the book drop: a blue steel chest with a sloping lid, a slot under it, its sheet on the front
+    {const u=b+.1,v=b+1.05,q=[[.05,.06],[.05,1.5],[.3,1.5],[.78,1.22],[.78,.06]];box(podium,C.blue,S,u,v,.06,1.02,.05,.72);for(const x of [u-.03,v+.03])face(podium,C.blue2,[[.05,1.02],[.78,1.02],[.78,1.2],[.32,1.5],[.05,1.5]].map(([o,y])=>f(x,y,o)));
+      const N3=[S.n[0],0,S.n[1]];face(podium,C.blue2,[f(u-.03,1.2,.78),f(v+.03,1.2,.78),f(v+.03,1.5,.32),f(u-.03,1.5,.32)],null,[S.n[0],1,S.n[1]]);face(podium,C.blue2,[f(u-.03,1.5,.32),f(v+.03,1.5,.32),f(v+.03,1.5,.05),f(u-.03,1.5,.05)],null,[0,1,0]);face(podium,C.blue2,[f(u-.03,1.1,.78),f(v+.03,1.1,.78),f(v+.03,1.2,.78),f(u-.03,1.2,.78)],null,N3);rect(podium,M.dark,S,u+.1,v-.1,1.03,1.1,.725);
+      const [x,y,w,h]=AT.lid,U=[x/1024,(x+w)/1024],V=[1-(y+h)/1024,1-y/1024];face(podium,print,[f(u+.05,1.235,.745),f(v-.05,1.235,.745),f(v-.05,1.475,.377),f(u+.05,1.475,.377)],[[U[0],V[0]],[U[1],V[0]],[U[1],V[1]],[U[0],V[1]]],[S.n[0],1,S.n[1]]);poster(podium,"book",S,u+.14,v-.14,.16,.98,.73);}
+    for(const u of [a+.9,a+2.6,a+4.3]){const m=new T.Mesh(new T.CylinderGeometry(.08,.08,.03,12),C.lamp);m.position.set(...f(u,2.385,-1.3));podium.add(m);}}
+
+  // ---- car park on the slip road: signs of August 2026, small print left out. Round traffic signs on posts belong to the street.
+  {const arm=(x,o0,o1,side)=>{const a=E.at(ex(x),0,o0),b=E.at(ex(x),0,o1);return frameOf([a[0],a[2]],[b[0],b[2]],side);};
+    for(const [name,x,o0,o1,y0,y1,deep] of [["P",58.1,.3,1.55,4.35,5.6,.22],["price",61.3,.15,.75,3.6,5.5,.12],["totem",57.3,1.5,2,.35,3.35,.16]]){const F=arm(x,o0,o1,-1);box(podium,name==="P"?C.grille:C.sign,F,0,F.L,y0,y1,-deep,0);poster(podium,name,F,.02,F.L-.02,y0+.02,y1-.02,.012);poster(podium,name,arm(x,o0,o1,1),.02,F.L-.02,y0+.02,y1-.02,deep+.012,true);}
+    box(podium,C.rail,E,ex(58.05),ex(58.15),5.2,5.3,0,.32);box(podium,C.seam,E,ex(55.6),ex(57.7),.06,.24,1.3,2.15);poster(podium,"arrow",arm(40.3,-1,-.35,-1),0,.65,2.5,3.15,.3);}
+  {const A=k.A,D=k.D;box(podium,C.board,A,.38,1.35,1.42,2.51,0,.04);poster(podium,"plate",A,.39,1.34,1.43,2.5,.045);for(const [u,y,n] of [[1.42,1.75,"sheet1"],[1.42,1.3,"sheet2"],[1.62,2.1,"sheet1"]])poster(podium,n,A,u,u+.24,y,y+.34,.018);
+    box(gilt,M.gold,D,.62,1.55,1.35,2.5,0,.1);poster(podium,"board",D,.68,1.49,1.41,2.44,.105);const V=[-36.5,8.9],F=frameOf([-38.4,8.4],V,-1);poster(podium,"door",F,.2,1.08,1.6,2.3,-.3);}
+  // flood lamps of the north court: eleven on the stone over the bays, three on the slanting wall, four on the plank of the space frame
+  {const L=[],P=[];for(const x of [26.6,24.8,22.3,20.5,18.1,16.3,13.9,12,9.6,7.8,5.9])L.push([x,11.4,-12.35]);for(const t of [1.7,3.4,5])L.push([30.5+t-.25,11.4,-12.7-t-.25]);for(const x of [7.5,8.9,10.3,11.7])P.push([x,14.68,-17.65]);
+    own("flood lamps",new T.BoxGeometry(.26,.34,.3),C.grille,[...L,...P],podium);own("lamp hoods",new T.BoxGeometry(.5,.05,.55),C.rail,[...L.map(([x,y,z])=>[x,y+.24,z]),...P.map(([x,y,z])=>[x,y+.22,z])],podium);}
+  // white aerials behind the parapet of the podium (2022-11)
+  {const L=[[-13.2,20.1],[-9.6,20.35],[-9,20.4]];own("aerials",new T.BoxGeometry(.38,.95,.2),C.white,L.map(([x,y])=>[...S.at(s(x),y,-.6),-.57]),podium);own("aerial poles",new T.BoxGeometry(.07,1.3,.07),C.frame,L.map(([x,y])=>[...S.at(s(x),y-.35,-.78)]),podium);}
 
   // ---- tower roof, read from above on the official model's picture, which has no date: a red fire main round the parapet, silver
   // pipes between the coolers and the plant house, two small coolers, hatches, the crane of the window cleaners
@@ -134,14 +181,19 @@ window.ConcordiaPlazaClose=k=>{
   {const L=[];for(const x of [9,12,15,18,21,24,27])L.push([x,10.15,-10.2]);for(const [x,z] of [[-1.5,-17],[2.5,-17],[-1.5,-23],[2.5,-21]])L.push([x,10.57,z]);own("court lamps",new T.CylinderGeometry(.12,.12,.04,12),C.lamp,L);}
 
   // ---- night: offices that are still lit, in runs along a storey as on 9 November 2022
-  const on=new T.MeshBasicMaterial({color:"#f0dfb8",transparent:true,opacity:.72,depthWrite:false}),dim=new T.MeshBasicMaterial({color:"#b9b49f",transparent:true,opacity:.45,depthWrite:false});
-  for(const q of skins.all){if(q.y1-q.y0<8)continue;const F=frameOf(q.a,q.b),n=Math.max(1,Math.round(F.L/1.21)),w=F.L/n;for(let y=Math.ceil((q.y0-FOOT)/ROW/2)*2;FOOT+(y+1)*ROW<q.y1;y+=2){let run=0,m=on;for(let i=0;i<n;i++){if(!run&&rnd()<.11){run=1+Math.floor(rnd()*5);m=rnd()<.55?on:dim;}if(run){run--;rect(night,m,F,i*w+.09,(i+1)*w-.09,FOOT+y*ROW+.15,FOOT+(y+1)*ROW-.12,.03);}}}}
+  // seen from below each is a ceiling with its light strips, the glass keeping its own colour round them
+  const rooms=warm=>hk.canvas(512,128,c=>{for(let i=0;i<4;i++){const x=i*128,g=c.createLinearGradient(0,0,0,128);g.addColorStop(0,warm?"rgba(226,206,160,.85)":"rgba(178,188,190,.6)");g.addColorStop(.72,warm?"rgba(150,128,92,.7)":"rgba(104,116,124,.5)");g.addColorStop(1,"rgba(60,58,66,.35)");c.clearRect(x,0,128,128);c.fillStyle=g;c.fillRect(x,0,128,128);
+      c.fillStyle=warm?"#fff6dc":"#eef4f2";for(let n=0;n<2+i%2;n++){const u=x+14+((n*47+i*29)%92),v=12+n*26;c.save();c.translate(u,v);c.transform(1,0,-.35,1,0,0);c.fillRect(0,0,i%2?9:26,i%2?30:7);c.restore();}if(i===2){c.fillStyle="rgba(40,36,40,.55)";c.fillRect(x+70,58,58,70);}}});
+  const on=new T.MeshBasicMaterial({map:rooms(true),transparent:true,depthWrite:false}),dim=new T.MeshBasicMaterial({map:rooms(false),color:"#c8c8c4",transparent:true,opacity:.85,depthWrite:false});
+  for(const q of skins.all){if(q.y1-q.y0<8)continue;const F=frameOf(q.a,q.b),n=Math.max(1,Math.round(F.L/1.21)),w=F.L/n;for(let y=Math.ceil((q.y0-FOOT)/ROW/2)*2;FOOT+(y+1)*ROW<q.y1;y+=2){let run=0,m=on;for(let i=0;i<n;i++){if(!run&&rnd()<.11){run=1+Math.floor(rnd()*5);m=rnd()<.55?on:dim;}if(run){run--;const f=F.at,a=i*w+.07,b=(i+1)*w-.07,c=FOOT+y*ROW+.1,d=FOOT+(y+1)*ROW-.1,t=Math.floor(rnd()*4)/4;face(night,m,[f(a,c,.03),f(b,c,.03),f(b,d,.03),f(a,d,.03)],[[t,0],[t+.25,0],[t+.25,1],[t,1]],[F.n[0],0,F.n[1]]);}}}}
   night.visible=false;
+  // after sunset the pink half turns violet, it does not go wine red (2022-11)
+  const dusk=new T.Vector3(),violet=[M.pink,M.pinkE].flatMap(m=>{const u=window.HK_LOOK.of(m)?.fixed??{};return [u.cSky,u.cUp,u.cTown].filter(Boolean).map(({value})=>[value,value.clone()]);});
 
   return ()=>{
     // the polished stone keeps its polish (its white runs are drawn above); belts, decks, slabs and the station age
     const aged=window.HK_PROPS.weather({hk,seed:7});for(const m of [M.chiller,M.plant,M.sheet])aged(m,"concrete",{runs:.25,broad:.25});aged(M.band,"stone",{runs:.45,foot:0,broad:.14});for(const m of [M.deck,M.slab,M.roof])aged(m,"concrete",{broad:.35,runs:.15});
-    aged(C.concrete,"concrete",{broad:.3});aged(M.floor,"concrete",{broad:.4,patch:.15});aged(M.soffit,"shade");aged.finish(root);
-    root.userData.setPreviewView=v=>{const dark=v==="night";night.visible=dark;hk.strength.value=dark?.13:1;for(const [m,a,b] of lights)m.emissiveIntensity=dark?b:a;M.letter.emissiveIntensity=dark?.9:.35;M.clear.opacity=dark?.1:.5;};root.userData.setPreviewView("orbit");
+    aged(C.concrete,"concrete",{broad:.3});aged(C.tile,"plaster",{broad:.5,runs:.55,foot:.5});aged(M.floor,"concrete",{broad:.4,patch:.15});aged(M.soffit,"shade");aged.finish(root);
+    root.userData.setPreviewView=v=>{const dark=v==="night";night.visible=dark;hk.strength.value=dark?.16:1;for(const [v,o] of violet)v.copy(o).multiply(dusk.set(...(dark?[.8,1.15,2.3]:[1,1,1])));for(const [m,a,b] of lights)m.emissiveIntensity=dark?b:a;M.letter.emissiveIntensity=dark?.9:.35;M.clear.opacity=dark?.1:.5;};root.userData.setPreviewView("orbit");
   };
 };

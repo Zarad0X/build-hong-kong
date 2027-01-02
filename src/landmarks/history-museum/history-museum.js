@@ -84,7 +84,7 @@ window.buildHistoryMuseum=detail=>{
       outgoingLight*=k;}
       #include <opaque_fragment>`);};
     window.HK_LOOK.set(m,{},u,look);return m;};
-  const metal=(color,sky,town,o={},runs=.16)=>{const m=clad.metal(std(color,.42,.5),{sky,town,up:"#aab2ba",panel:[1,1],joint:far?0:22,line:"#55585a",vary:.09,tilt:.7,bow:1.2,matte:.34,uv:true,...o});return runs?seam(m,[1e4,1e4],{runs}):m;};
+  const metal=(color,sky,town,{shine=.5,...o}={},runs=.16)=>{const m=clad.metal(std(color,.42,shine),{sky,town,up:"#aab2ba",panel:[1,1],joint:far?0:22,line:"#55585a",vary:.09,tilt:.7,bow:1.2,matte:.34,uv:true,...o});return runs?seam(m,[1e4,1e4],{runs}):m;};
   // kind and look: what is seen behind the pane (HK_PROPS.rooms). On the map the bars are drawn in the pane, close by they stand before it.
   const glass=(pane,o={},kind,look,m=std("#232c2e",.12,.1))=>{if(kind&&rooms)rooms(m,kind,{...look,mirror:.05});return clad.glass(m,{sky:far?"#8fa3b2":"#7c8d99",town:"#2b3534",up:"#5f7a96",pane,joint:50,line:"#b7b8b6",mirror:.5,tilt:.3,bow:.3,uv:true,...o});};
   const barred=(pane,o,kind,look,m,d,t)=>{const g=glass(pane,far?o:{...o,joint:0,line:null},kind,look);if(!far)BARS.set(g,{m,w:pane[0],h:pane[1],d,t});return g;};
@@ -96,7 +96,7 @@ window.buildHistoryMuseum=detail=>{
     concrete:concrete("#c3c8ca",.16),pale:concrete("#d3d6d6",.10),pilaster:seam(std("#9fadb0",.85),[9,3.6],{joint:12,dark:.25,runs:.14}),
     stone:seam(std("#ab9b92",.74),[1e4,1e4],{grain:.34,slabs:1,joint:19}),shield:seam(std("#cdb9ab",.76),[1e4,1e4],{grain:.30,slabs:1,joint:17,runs:.05}),
     tile:tile("#ecd0c0","#967868",150,[1.95,1.5]),red:tile("#d68a80","#b0685f",150,[1.95,1.9],{dark:.6}),
-    drum:metal("#dadada","#eff0f0","#8c8e90",{vary:.20,tilt:1.1,bow:2,panel:[1.113,1]},.06),curtain:metal("#dcdee0","#eceff2","#9a9fa5",{vary:.18,tilt:1.1,bow:2,panel:[1.005,1],at:[0,10.8]},.06),edge:metal("#adb1b3","#cfd2d4","#7c8186",{panel:[2.4,9],joint:far?0:14,matte:.5}),
+    drum:metal("#dadada","#eff0f0","#8c8e90",{shine:.22,vary:.20,tilt:1.1,bow:2,matte:.44,panel:[1.113,1]},.06),curtain:metal("#dcdee0","#eceff2","#9a9fa5",{shine:.22,vary:.18,tilt:1.1,bow:2,matte:.44,panel:[1.005,1],at:[0,10.8]},.06),edge:metal("#adb1b3","#cfd2d4","#7c8186",{panel:[2.4,9],joint:far?0:14,matte:.5}),
     sheet:seam(std("#cbc8bc",.82),[.42,60],{joint:70,dark:.26,runs:.14}),soffit:metal("#b4b9ba","#cdd2d3","#8d9394",{panel:[1.2,1.5],joint:far?0:16,matte:.7,vary:.04},0),
     louvre:metal("#bab6b0","#c9c6c0","#8f8c87",{ribs:{pitch:150,width:95,depth:60,run:"across",behind:.35},panel:[1.95,4],matte:.7,vary:.03},0),
     dark:barred([1.2,.95],{},"office",{lit:.16,...DIM},white,.07,.055),tall:glass([1.113,4],{at:[0,0]},null,null,std("#232c2e",.12,.1,clear())),round:glass([1.005,.87],{},null,null,std("#232c2e",.12,.1,clear())),
@@ -108,12 +108,12 @@ window.buildHistoryMuseum=detail=>{
     screen:clad.glass(std("#b2a89a",.2,.1,{transparent:true,opacity:.80,depthWrite:false}),{sky:"#e0d7c9",town:"#8f867a",up:"#cbc2b5",pane:[.98,.975],joint:0,line:null,mirror:.6,tilt:.35,bow:.9,uv:true}),
     // the doors on the terrace, seen from outside: nearly black, the forecourt mirrored in them (2021-04, 2026-10)
     dim:clad.glass(std("#0d0f0f",.08,.1,{transparent:true,opacity:.84,depthWrite:false}),{sky:"#5c6563",town:"#191c1c",pane:[2,2],mirror:.34,tilt:.2,bow:.3,uv:true}),
-    vent:metal("#8b8883","#a5a29d","#63605c",{ribs:{pitch:150,width:80,depth:90,run:"across",behind:.3},panel:[1.9,4],matte:.8,vary:.04},0),
+    vent:metal("#8b8883","#a5a29d","#63605c",{ribs:{pitch:150,width:95,depth:60,run:"across",behind:.5},panel:[1.9,4],matte:.8,vary:.04},0),
     name:std("#b4b4ab",.5,.25),plate:std("#dcd5c8",.62,.08),shaded:tile("#94806f","#64503f",150,[1.95,1.5]),
     dusk:clad.glass(std("#101313",.08,.1,{transparent:true,opacity:.68,depthWrite:false}),{sky:"#5f6b70",town:"#1b1f1f",pane:[1,2],mirror:.34,tilt:.2,bow:.2,uv:true}),canopy:std("#c6c7c5",.62,.08),joint:std("#a39e91",.55,.1),link:clad.glass(std("#a9b0b0",.25,.1,{transparent:true,opacity:.6,depthWrite:false}),{sky:"#c9d0d2",town:"#7f8686",pane:[.9,2.4],joint:30,line:"#d6d8d6",mirror:.3,uv:true}),planter:tile("#a8705c","#7c5444",200,[1e4,1e4]),
     clear:clad.glass(std("#343c3c",.08,.1,{transparent:true,opacity:.38,depthWrite:false}),{sky:"#a9b8c2",town:"#2b3230",pane:[2,3],mirror:.3,tilt:.2,bow:.2,uv:true}),
     rim:seam(std("#bdbfba",.7,.05),[1.2,9],{joint:9,dark:.3,runs:.1}),lip:std("#b9b8b2",.65,.1),steel:std("#cbc0b3",.5,.05),deep:std("#5f6467",.9),roof:seam(std("#8d8375",.95),[.3,.3],{joint:10,dark:.25,runs:.1}),cream:seam(std("#d5d2c6",.9),[3,3],{joint:10,dark:.2,runs:.12}),plant:std("#8c8f8e",.9),
-    paving:std("#8b8884",.9),light:std("#a5a19b",.9),band:std("#57544f",.9),brick:std("#a97c6a",.92),grey2:std("#989288",.92),granite:std("#3f3d3b",.8),walk:std("#7f746a",.92),hedge:std("#8aa33c",1),kerb:std("#c08a78",.8),lawn:std("#5b6440",1),poster:std("#dcdcd6",.8),spandrel:metal("#dddedd","#ebecec","#b6b8b8",{panel:[1.005,3],joint:far?0:16,matte:.7,vary:.05},.03),strake:metal("#dddedd","#ebecec","#b6b8b8",{panel:[1.2,3],joint:far?0:16,matte:.7,vary:.05},.03),panel:metal("#d2d3d2","#e2e3e2","#b2b5b5",{panel:[.94,3],joint:far?0:10,matte:.75,vary:.03},0),letters:std("#8d999d",.5,.35),ink:std("#23272b",.6,.1),door:seam(std("#6a5746",.65,.05),[.6,2.6],{joint:10,dark:.5,runs:.2}),entry:std("#2b2d2e",.5),shutter:seam(std("#54483f",.7),[.16,9],{joint:26,dark:.45,runs:.1}),slat:std("#b5afa5",.65,.1),navy:std("#1f4a78",.5,.1),teal:std("#4d7f86",.5,.2)
+    paving:std("#8b8884",.9),light:std("#a5a19b",.9),band:std("#57544f",.9),brick:std("#a97c6a",.92),grey2:std("#989288",.92),granite:std("#3f3d3b",.8),walk:std("#7f746a",.92),hedge:std("#8aa33c",1),kerb:std("#c08a78",.8),lawn:std("#5b6440",1),poster:std("#dcdcd6",.8),spandrel:metal("#dddedd","#ebecec","#b6b8b8",{shine:.15,panel:[1.005,3],joint:far?0:16,matte:.75,vary:.05},.03),strake:metal("#dddedd","#ebecec","#b6b8b8",{shine:.15,panel:[1.2,3],joint:far?0:16,matte:.75,vary:.05},.03),panel:metal("#d2d3d2","#e2e3e2","#b2b5b5",{panel:[.94,3],joint:far?0:10,matte:.75,vary:.03},0),letters:std("#8d999d",.5,.35),ink:std("#23272b",.6,.1),door:seam(std("#6a5746",.65,.05),[.6,2.6],{joint:10,dark:.5,runs:.2}),entry:std("#2b2d2e",.5),shutter:seam(std("#54483f",.7),[.16,9],{joint:26,dark:.45,runs:.1}),slat:std("#b5afa5",.65,.1),navy:std("#1f4a78",.5,.1),teal:std("#4d7f86",.5,.2)
   };
   if(!far){for(const [m,w,h] of [[M.paving,.2,.1],[M.light,.2,.1],[M.band,.2,.1],[M.granite,.9,.7],[M.walk,.2,.1],[M.kerb,.6,.19]])hk.masonry(m,w,h,1);for(const m of [M.brick,M.grey2])hk.masonry(m,.2,.2,2);}
 
@@ -296,7 +296,7 @@ window.buildHistoryMuseum=detail=>{
       o(56.4,52.35,7.1,10.9,.6,null),o(52.2,48.05,7.1,10.9,.2,M.tile),o(47.4,39.1,7.1,10.9,.2,M.tile),o(38.4,34.5,7.1,16.55,2.4,M.shaded,M.shaded),o(33.7,25.6,7.1,10.9,.2,M.tile),
       o(56.4,52.4,.3,5.2,.6,null),o(52.25,48.05,.7,6.3,.2,M.tile),o(47.35,40.3,.7,6.3,.2,M.tile),o(39.45,34.5,.7,6.3,.2,M.tile),o(33.8,25.6,.7,6.3,.2,M.tile)]);
     for(const [a,b,y0,y1] of [[56.3,52.5,15.75,16.53],[51.85,48.15,15.75,16.53],[47.3,43.5,15.75,16.53],[42.95,39.05,15.75,16.53],[51.8,48.1,10.05,10.88],[47.35,43.6,10.05,10.88],[42.9,39.15,10.05,10.88],[33.65,29.9,10.05,10.88],[29.1,25.65,10.05,10.88],[52.2,48.1,5.3,6.27],[47.3,40.35,5.3,6.27],[39.4,34.55,5.3,6.27],[33.75,25.65,5.3,6.27]])N.bar(wing,M.vent,n(a),n(b),y0,y1,-.2,-.1);
-    for(const [a,b] of [[52.5,51.84],[43.53,42.94],[29.96,29.34]])N.pane(wing,M.tile,n(a),n(b),18.3,22.05,.012);N.pane(wing,M.tile,n(29.96),n(29.34),12.75,16.55,.012);
+    for(const [a,b] of [[52.5,51.84],[43.53,42.94],[29.96,29.34]])N.pane(wing,M.tile,n(a),n(b),18.3,22.05,.035);N.pane(wing,M.tile,n(29.96),n(29.34),12.75,16.55,.035);
     for(const [a,b] of [[52.15,49],[38.35,34.6]]){N.bar(wing,M.panel,n(a),n(b),4.1,4.95,-.2,-.13);N.pane(wing,M.dark,n(a),n(b),2.05,4.1,-.17);}
     for(const [a,b] of [[47.1,45.9],[42.9,41.75],[33.45,32.1],[28.5,27.2]]){N.bar(wing,M.door,n(a),n(b),.7,3.8,-.2,-.12);N.bar(wing,M.frameGrey,n(a)-.1,n(b)+.1,3.82,3.9,-.2,.1);}for(const [a,b] of [[44.4,43.2],[30.4,29]])N.bar(wing,M.vent,n(a),n(b),1.05,1.7,-.2,.02);
     flat(wing,M.roof,rect(20.2,Xe-.5,Zn+.8,Zs-.5),18.1);for(const q of [rect(Xe-.5,Xe,Zn,-15.5),rect(25.4,Xe,Zn,Zn+.5),rect(20.2,Xe,Zs-.5,Zs)])flat(wing,M.concrete,q,ROOF);
@@ -384,7 +384,7 @@ window.buildHistoryMuseum=detail=>{
     {const c=new T.SplineCurve([[24,30.2],[23.1,29.3],[22.6,27],[22.6,24],[22.9,20],[23.4,16],[24,12.6]].map(p=>new T.Vector2(...p))).getPoints(far?10:26).map(p=>[p.x,p.y]),top=c.map(([x,z])=>[Math.min(24,x+.34),z]);let u=0;
       for(let i=1;i<c.length;i++){const [p,q,a,b]=[c[i-1],c[i],top[i-1],top[i]],l=Math.hypot(q[0]-p[0],q[1]-p[1]);face(ground,M.planter,[[p[0],DECK,p[1]],[q[0],DECK,q[1]],[b[0],DECK+.62,b[1]],[a[0],DECK+.62,a[1]]],[-1,.5,0],[[u,0],[u+l,0],[u+l,.7],[u,.7]]);u+=l;}
       flat(ground,M.lawn,[...top,[24,20]],DECK+.58);g.shrubs([[23.5,DECK+.55,28.6],[23.3,DECK+.55,25.5],[23.4,DECK+.55,22]],{height:.8,width:.8,kind:"green",tint:[1.1,1.05,.9],seed:21});g.shrubs([[23.5,DECK+.55,21],[23.75,DECK+.55,15.4]],{height:.9,width:.6,kind:"purple",tint:[1.5,.8,.6],seed:22});
-      for(const [z,h] of [[26.8,6],[20.6,5.2]])g.tree(23.5,DECK+.5,z,h,{kind:"veteran",spread:4.4,thin:.35,lean:.08,tint:[2,1.75,1.3],seed:z});}
+      for(const [z,h] of [[26.8,6],[20.6,5.2]])g.tree(23.5,DECK+.5,z,h,{kind:"slender",spread:3.6,thin:.3,lean:.05,tint:[2.1,1.95,1.4],seed:z});}
     for(const [x,z,h] of [[-62.6,-57.5,14],[-63.4,-54,15],[-62.9,-50.2,13.5],[-18,-76,12]]){BARKS.push([x,.08,z,h]);g.tree(x,.08,z,h,{kind:"paperbark",spread:5.4,thin:.38,lean:0,tint:[.80,.80,.92],seed:Math.abs(x)});}
     g.plant("history-museum");
   }

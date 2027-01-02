@@ -139,7 +139,7 @@ window.HistoryMuseumClose=k=>{
     for(const [a,b] of [[47.1,41.1],[36.34,29.1]])for(const y of [DECK+.05,10.84])H(a,b,y);H(47.1,42.35,9.1);H(34.85,29.1,9.1);for(const y of [8.1,9,9.85])H(42.35,41.13,y,.05);
     for(const q of [35.85,35.35])for(const y of [7.9,8.8,9.7])E.bar(bar,bright,z(q)-.035,z(q)+.035,y-.035,y+.035,D0,D0+.05);
     for(const [a,b] of [[41.1,39.07],[38.35,36.34]]){const m=(a+b)/2;E.pane(bar,M.dim,z(a)+.04,z(b)-.04,DECK+.06,9.66,D0-.02);for(const q of [a-.03,b+.03])V(q,DECK,9.74,.06,bright);H(a,b,9.69,.1,bright);
-      for(const [u,v] of [[z(a)+.07,z(m)-.01],[z(m)+.01,z(b)-.07]]){E.bar(bar,bright,u,v,DECK+.04,DECK+.22,D0-.04,D0+.02);E.bar(bar,bright,u,v,9.53,9.61,D0-.04,D0+.02);}for(const e of [-.09,.09])rod(bar,bright,E.at(z(m)+e,DECK+.85,D0+.09),E.at(z(m)+e,DECK+1.45,D0+.09),.035);E.bar(bar,black,z(a)+.05,z(b)-.05,DECK+.005,DECK+.02,D0+.05,D0+.95);}
+      for(const [u,v] of [[z(a)+.07,z(m)-.01],[z(m)+.01,z(b)-.07]]){E.bar(bar,bright,u,v,DECK+.04,DECK+.22,D0-.04,D0+.02);E.bar(bar,bright,u,v,9.53,9.61,D0-.04,D0+.02);}for(const e of [-.09,.09])rod(bar,bright,E.at(z(m)+e,DECK+.85,D0+.09),E.at(z(m)+e,DECK+1.45,D0+.09),.035);E.bar(bar,black,z(a)+.05,z(b)-.05,DECK+.04,DECK+.055,D0+.05,D0+.95);}
     for(const y of [8.05,9.75])E.bar(bar,M.deep,z(39.07),z(38.35),y-.006,y+.006,-.95,-.946);for(const [a,b] of [[41.1,39.07],[38.35,36.34]])E.bar(bar,M.deep,z((a+b)/2)-.006,z((a+b)/2)+.006,9.74,10.88,-1.06,-1.056);E.bar(bar,bright,z(38.93),z(38.49),DECK+.06,DECK+1.72,-.95,-.90);E.bar(bar,M.panel,z(38.9),z(38.52),DECK+.5,DECK+1.68,-.90,-.895);
     const l=[-3.5,10.75,29.1,47.1],top=10.8,back=wall([l[0],l[3]],[l[0],l[2]]);flat(lobby,inner.floor,rect(...l),DECK+.03);flat(lobby,inner.ceiling,rect(...l),top,DOWN);back.cut(lobby,inner.wall,0,18,DECK,top,[{a:3.2,b:6.4,y0:DECK,y1:9.9,d:3,m:inner.dark,side:inner.plain},{a:11.6,b:14.8,y0:DECK,y1:9.9,d:3,m:inner.dark,side:inner.plain}]);
     wall([l[0],l[2]],[l[1],l[2]]).pane(lobby,inner.wall,0,14.25,DECK,top);wall([l[1],l[3]],[l[0],l[3]]).pane(lobby,inner.wall,0,14.25,DECK,top);
@@ -150,7 +150,7 @@ window.HistoryMuseumClose=k=>{
 
   // ---- screen, canopy and pavilions on the terrace
   {
-    const Q=wall([21,43.5],[21,33.7]);for(const [a,b] of [[.02,2.56],[7.24,9.78]])picture(Q,a,b,DECK+.07,12.05,.105,640,harbour(53),.35);   // one and the same sheet on both sides of the door (2026-10)
+    const Q=wall([21,43.5],[21,33.7]);for(const [a,b] of [[.02,2.56],[7.24,9.78]])picture(Q,a,b,DECK+.07,12.05,.14,640,harbour(53),.16);   // one and the same sheet on both sides of the door (2026-10)
     for(const t of [.97,1.94,2.53,3.5])Q.bar(terrace,M.joint,2.6+t-.005,2.6+t+.005,11.03,12.95,.05,.0515);
     { // long marks of water from the top of the glass down, thick in a few places (2026-10)
       const r=hk.rng(2026),t=hk.canvas(1960,580,(c,w,h)=>{c.clearRect(0,0,w,h);for(let i=0;i<260;i++){const near=[.36,.40,.12,.63,.80][i%5],x=w*(i%3?near+(r()-.5)*.09:r()),l=h*(.12+.85*r()*r()),q=1+r()*r()*9,a=.18+.42*r(),g=c.createLinearGradient(0,0,0,l);g.addColorStop(0,`rgba(66,62,54,${a})`);g.addColorStop(.6,`rgba(78,73,64,${a*.6})`);g.addColorStop(1,"rgba(90,84,72,0)");c.fillStyle=g;c.fillRect(x,0,q,l);}
@@ -159,7 +159,7 @@ window.HistoryMuseumClose=k=>{
     for(const t of [3.05,6.72]){const p=Q.at(t,12.05+.3+.6*Math.sin(pi*(t-2.5)/4.8)-.1,2.12),[x,y,z]=p;rod(terrace,M.frameGrey,[x+.1,y+.1,z],[x,y-.16,z],.04);box(fit,M.edge,x-.13,x+.13,y-.34,y-.14,z-.2,z+.2,M.edge);tube(fit,black,[x,y-.5,z-.2],[x,y-.5,z+.2],.145);tube(fit,lens,[x-.06,y-.56,z-.17],[x-.06,y-.56,z+.17],.10);for(const e of [-.21,.21])rod(fit,black,[x,y-.28,z+e],[x,y-.5,z+e],.03);}
     for(const [x,y] of [[20.25,11.55],[16.4,11],[13,10.95]])for(const z of [40.6,36.6]){rod(fit,black,[x,y,z],[x,y-.12,z],.03);put(new T.CylinderGeometry(.085,.085,.3,16),black,x,y-.27,z);put(new T.CylinderGeometry(.07,.07,.01,16),lens,x,y-.425,z);}
     for(const d of [.8,1.55])for(let i=0,n=22;i<n;i++){const q=t=>Q.at(2.5+4.8*t,12.05+.13*d+.6*Math.sin(pi*t)-.006,d);rod(terrace,M.joint,q(i/n),q((i+1)/n),.012);}rod(terrace,M.joint,Q.at(4.9,12.65,.1),Q.at(4.9,12.93,2.25),.012);
-    for(const [z,paint] of [[49.25,titled(arcade(77))],[26.65,titled(harbour(5))]]){picture(wall([21.33,z+1.85],[21.33,z-1.85]),0,3.7,DECK+.55,12.05,.05,640,paint,.4);for(const q of [-.95,.95])flood(21.05,12.55,z+q,1,0,.36);}
+    for(const [z,paint] of [[49.25,titled(arcade(77))],[26.65,titled(harbour(5))]]){picture(wall([21.33,z+1.85],[21.33,z-1.85]),0,3.7,DECK+.55,12.05,.05,640,paint,.18);for(const q of [-.95,.95])flood(21.05,12.55,z+q,1,0,.36);}
     for(const z of [72.4,49.9,27.3]){box(terrace,cool,17.9,18.9,12.0,12.045,z-.5,z+.5,null);}
     for(const [x,z] of [[16.4,46.2],[16.4,31]]){put(new T.CylinderGeometry(.19,.17,.8,18),bright,x,DECK+.43,z);put(new T.CylinderGeometry(.15,.15,.03,18),black,x,DECK+.84,z);}   // bins
   }

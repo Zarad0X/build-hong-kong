@@ -1,5 +1,5 @@
 // 灣仔北街面共用的畫法：路面標線、圍板、白棚、貨櫃屋、堆料、亂石、石柱欄。座標用這一區的米（x 向東，z 向南）。尺寸和顏色由各檔傳入並在那裏寫出處。
-window.HK_WC_KIT=({front,street,pipe,letter,rand})=>{
+window.HK_WC_KIT=({front,street,pipe,letter,rand},id="wan-chai")=>{
   const WHITE="d9d7cf",YELLOW="c9a23e",AMBER="d2a42e",sd=p=>[p[0],-p[1]],far=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),mid=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],pick=a=>a[Math.floor(rand()*a.length)];
   const wall=(p,q,o)=>front(p[0],-p[1],q[0],-q[1],o),along=(pts,f)=>pts.slice(1).forEach((q,i)=>{if(far(pts[i],q)>.2)f(wall(pts[i],q),far(pts[i],q),pts[i],q);});
   // A place to stand at, looking towards `to`: its own frame of one metre, u .5 in the middle, w out to the front.
@@ -45,7 +45,7 @@ window.HK_WC_KIT=({front,street,pipe,letter,rand})=>{
   const rock=([x,z],r,h,c,y=0)=>{const t=rand()*6.3,low=[],top=[];for(let i=0;i<5;i++){const a=t+i*1.2566+rand()*.4,k=r*(.8+.35*rand()),m=k*(.45+.3*rand());low.push([x+k*Math.cos(a),-(z+k*Math.sin(a)),y]);top.push([x+m*Math.cos(a),-(z+m*Math.sin(a)),y+h*(.75+.4*rand())]);}
     for(let i=0;i<5;i++){const j=(i+1)%5;street.tilt([low[i],low[j],top[j],top[i]],{colour:c,kind:"stone",dirt:.4},[(low[i][0]+low[j][0])/2-x,.5,-((low[i][1]+low[j][1])/2+z)]);}street.tilt([top[0],top[1],top[2],top[3]],{colour:c,kind:"stone",dirt:.3});street.tilt([top[0],top[3],top[4],top[4]],{colour:c,kind:"stone",dirt:.3});};
   // ---- What is there already: the nearest road at a place, and the nearest wall of an ordinary building. ----
-  const ROADS=(window.HK_GROUND_DATA?.["wan-chai"].roads??[]).filter(r=>r[0]&&!r[4]).map(([rank,w,lanes,oneway,,l])=>({half:w/20,lanes,oneway,pts:l.reduce((o,v,i)=>i%2?[...o,[l[i-1]/10,v/10]]:o,[])}));
+  const ROADS=(window.HK_GROUND_DATA?.[id].roads??[]).filter(r=>r[0]&&!r[4]).map(([rank,w,lanes,oneway,,l])=>({half:w/20,lanes,oneway,pts:l.reduce((o,v,i)=>i%2?[...o,[l[i-1]/10,v/10]]:o,[])}));
   const near=(pts,[x,z])=>{let d=Infinity,o,at=0,T=0;for(let i=1;i<pts.length;i++){const [ax,az]=pts[i-1],[qx,qz]=pts[i],L=Math.hypot(qx-ax,qz-az)||1,t=Math.max(0,Math.min(1,((x-ax)*(qx-ax)+(z-az)*(qz-az))/L/L)),ox=ax+(qx-ax)*t,oz=az+(qz-az)*t,e=Math.hypot(x-ox,z-oz);if(e<d){d=e;o=[ox,oz];at=i;T=L;}}
     if(!at)return null;const a=pts[at-1],q=pts[at];return {d,o,t:[(q[0]-a[0])/T,(q[1]-a[1])/T],i:at};};
   // The road whose kerb is nearest; those whose frame lies farther off than the best so far are not looked at.
@@ -54,10 +54,10 @@ window.HK_WC_KIT=({front,street,pipe,letter,rand})=>{
   // k metres in from the kerb that p stands at, and the way to the road from there.
   const kerb=(p,k=.6)=>{const {o,t,r}=road(p),n=[-t[1],t[0]],s=(p[0]-o[0])*n[0]+(p[1]-o[1])*n[1]>0?1:-1;return {at:[o[0]+n[0]*s*(r.half+k),o[1]+n[1]*s*(r.half+k)],to:[-n[0]*s,-n[1]*s],along:t,road:r};};
   // Free of every carriageway and bay of asphalt; and the nearest such place from p, looked for along `ways` in turn.
-  const BAYS=(window.HK_GROUND_DATA?.["wan-chai"].areas??[]).filter(a=>a[0]==="asphalt").map(a=>a[1]),TAR=(window.HK_GROUND_DATA?.["wan-chai"].roads??[]).filter(r=>!r[4]&&!r[6]).map(r=>({half:r[1]/20,pts:r[5].reduce((o,v,i)=>i%2?[...o,[r[5][i-1]/10,v/10]]:o,[])})),inBay=([x,z])=>BAYS.some(l=>{let c=false;for(let i=0,j=l.length-2;i<l.length;j=i,i+=2)if((l[i+1]>z*10)!==(l[j+1]>z*10)&&x*10<(l[j]-l[i])*(z*10-l[i+1])/(l[j+1]-l[i+1])+l[i])c=!c;return c;});
+  const BAYS=(window.HK_GROUND_DATA?.[id].areas??[]).filter(a=>a[0]==="asphalt").map(a=>a[1]),TAR=(window.HK_GROUND_DATA?.[id].roads??[]).filter(r=>!r[4]&&!r[6]).map(r=>({half:r[1]/20,pts:r[5].reduce((o,v,i)=>i%2?[...o,[r[5][i-1]/10,v/10]]:o,[])})),inBay=([x,z])=>BAYS.some(l=>{let c=false;for(let i=0,j=l.length-2;i<l.length;j=i,i+=2)if((l[i+1]>z*10)!==(l[j+1]>z*10)&&x*10<(l[j]-l[i])*(z*10-l[i+1])/(l[j+1]-l[i+1])+l[i])c=!c;return c;});
   const clear=p=>!inBay(p)&&TAR.every(r=>{r.reach??=[0,1].flatMap(k=>{const v=r.pts.map(q=>q[k]);return [Math.min(...v)-r.half-1,Math.max(...v)+r.half+1];});return p[0]<r.reach[0]||p[0]>r.reach[1]||p[1]<r.reach[2]||p[1]>r.reach[3]||near(r.pts,p).d>r.half+.42;});
   const aside=(p,ways,most=6)=>{for(let d=0;d<=most;d+=.3)for(const [x,z] of ways){const l=Math.hypot(x,z),q=[p[0]+x/l*d,p[1]+z/l*d];if(clear(q))return q;}return null;};
-  const WALLS=(window.HK_BLOCK_DATA?.["wan-chai"]??[]).filter(b=>b[1]===0).flatMap(b=>{const l=b[8][0],ring=l.reduce((o,v,i)=>i%2?[...o,[l[i-1]/10,v/10]]:o,[]),area2=ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length];return s+p[0]*q[1]-q[0]*p[1];},0);return ring.map((p,i)=>{const q=ring[(i+1)%ring.length];return {a:area2>0?q:p,b:area2>0?p:q,top:b[2]};});});
+  const WALLS=(window.HK_BLOCK_DATA?.[id]??[]).filter(b=>b[1]===0).flatMap(b=>{const l=b[8][0],ring=l.reduce((o,v,i)=>i%2?[...o,[l[i-1]/10,v/10]]:o,[]),area2=ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length];return s+p[0]*q[1]-q[0]*p[1];},0);return ring.map((p,i)=>{const q=ring[(i+1)%ring.length];return {a:area2>0?q:p,b:area2>0?p:q,top:b[2]};});});
   const face=p=>{const w=WALLS.map(w=>({...w,...near([w.a,w.b],p)})).sort((a,b)=>a.d-b.d)[0],F=wall(w.a,w.b);F.top=w.top;F.at=q=>far(w.a,near([w.a,w.b],q).o);return F;};
   // ---- Poles. Each says where it stands, and tools/street.mjs refuses one on a carriageway or in a bay of asphalt. ----
   const stood=(kind,p)=>street.stood(kind,...sd(p));

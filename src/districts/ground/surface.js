@@ -120,9 +120,9 @@ window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/
     for(const [a,b,c] of T.ShapeUtils.triangulateShape(ring,[]))flat.index.push(first+a,first+b,first+c);
   }};
   // Carriageways measured kerb by kerb ("paved" in <id>.views.json): "lanes4" is asphalt with four lanes, "slabs4" concrete; one half of
-  // the ring runs along one kerb, the other back along the other, point against point. "apron" is a junction or mouth without lanes.
+  // the ring runs along one kerb, the other back along the other, point against point. "apron" is a junction or mouth without lanes, "apron0" one that joins other asphalt and has no kerb.
   // "refuge" and "planter" lie on the carriageway, a kerbstone wide inside their edge.
-  const survey=D.areas.flatMap(([kind,list])=>{const m=/^(lanes|slabs|apron|refuge|planter)(\d*)$/.exec(kind);return m?[{what:m[1],lanes:+m[2],ring:metres(list)}]:[];}),turned=ring=>T.ShapeUtils.area(ring)<0?ring.slice().reverse():ring;
+  const survey=D.areas.flatMap(([kind,list])=>{const m=/^(lanes|slabs|apron|refuge|planter)(\d*)$/.exec(kind);return m?[{what:m[1],lanes:+m[2],open:m[2]==="0",ring:metres(list)}]:[];}),turned=ring=>T.ShapeUtils.area(ring)<0?ring.slice().reverse():ring;
   const grown=(points,by)=>{const ring=turned(points);return ring.map((p,i)=>{const a=ring.at(i-1),b=ring[(i+1)%ring.length],m=p.clone().sub(a).normalize(),n=b.clone().sub(p).normalize(),t=m.clone().add(n).normalize(),k=by/Math.max(.5,t.dot(n));return new T.Vector2(p.x+t.y*k,p.y-t.x*k);});};
   function laid(ring,kind){ // its bays run along the first edge
     const g=turned(ring),[a,b]=ring,l=a.distanceTo(b)||1,ux=(b.x-a.x)/l,uz=(b.y-a.y)/l,first=flat.pos.length/3;
@@ -137,7 +137,7 @@ window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/
       if(last)flat.index.push(last[0],last[1],p[1],last[0],p[1],p[0]);last=p;
     }
   }
-  for(const a of survey)if(a.what==="lanes"||a.what==="slabs")lanes(a,"kerb",kerb);else if(a.what==="apron")laid(grown(a.ring,kerb),"kerb");
+  for(const a of survey)if(a.what==="lanes"||a.what==="slabs")lanes(a,"kerb",kerb);else if(a.what==="apron"&&!a.open)laid(grown(a.ring,kerb),"kerb");
   for(const r of streets)if(!r.slabs)ribbon(flat,r,r.half+kerb,"kerb");
   mouths("kerb",kerb);
   // A measured street is as wide as its kerbs stand apart, bus bays and all.
@@ -167,7 +167,7 @@ window.buildStreetGround=function(id,{box,clip,fade=Math.min(70,(box[3]-box[1])/
   // Decks do not fade towards a neighbour that carries them on.
   const far=solid=>`${solid?"uniform vec4 hkNext[4];uniform float hkNextFade[4];":""}
     float hkSea=1.;float hkEdge(vec4 b,float f){vec2 d=min(vAt.xz-b.xy,b.zw-vAt.xz);return smoothstep(0.,f,min(d.x,d.y));}
-    float hkFar(){float a=hkEdge(hkBox,hkFade);${solid?"for(int i=0;i<4;i++)a=max(a,hkEdge(hkNext[i],hkNextFade[i]));":""}a*=hkIn*hkSea;return a<=0.?0.:a>=1.?1.:clamp(a+(fract(52.983*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))-.5)*.24,0.,1.);}`;
+    float hkFar(){float a=hkEdge(hkBox,hkFade);${solid?"for(int i=0;i<4;i++)a=max(a,hkEdge(hkNext[i],hkNextFade[i]));":""}a*=hkIn*hkSea;return a<=0.?0.:a>=1.?1.:clamp(a+(fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)-.5)*.24,0.,1.);}`;
   function material(solid){
     const m=new T.MeshStandardMaterial({color:"#ffffff",roughness:.95,metalness:0,depthWrite:solid,side:T.DoubleSide,
       // The edges fade by covering fewer samples of a pixel, not by blending: where pieces overlap, the last one

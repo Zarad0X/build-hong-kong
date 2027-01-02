@@ -1,7 +1,34 @@
 // A piece of a street area's ground round one landmark, for the viewer that shows it alone. A landmark inside an area
 // lays no ground of its own, because on the map the area does; "streets" in landmark.json names that area, and the
-// loader calls this for the viewer only. Ground alone: bridges, podiums, blocks, trees and sunken ramps have other scripts.
+// loader calls this for the viewer only. Ground alone: bridges, podiums, blocks, trees and sunken ramps have other scripts. Only
+// where the area says so ("doorsteps" in streets.js) the forecourt or plaza before the landmark's door is built too.
 // It reaches round the `others` as well, the landmarks set beside this one (below).
+(()=>{
+const T=window.THREE,BLEND={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor};
+// Parts of the fronts of an area with their planting, cut off where the ground ends and fading with it.
+function doorstep(area,names,clip,fade){
+  const {id,doorsteps:{from}}=area,sides=names.map(name=>window[from][name]),[x0,z0,x1,z1]=clip,eye=new T.Vector3((x0+x1)/2,2,(z0+z1)/2),inner=fade*.6;
+  const grows=([x,,z])=>x>x0+inner&&x<x1-inner&&z>z0+inner&&z<z1-inner;
+  // The builders read what an area has from the page. For this moment it has these parts only; on the map it stays whole.
+  const whole={HK_STREET_FRONTS:{[id]:{origin:[0,0],along:[1,0],cuts:[],shrubs:sides.flatMap(s=>s.shrubs??[]).filter(grows),make(kit){for(const s of sides)s.make(kit);}}},HK_STREET_TREES:{[id]:[]},HK_STREET_SIGNS:{},HK_WALKWAYS:{},HK_STREET_OLD:undefined};
+  const kept=Object.fromEntries(Object.keys(whole).map(name=>[name,window[name]]));let fronts,plants;
+  try{Object.assign(window,whole);fronts=window.buildStreetFronts(id,eye,{value:1});plants=window.buildStreetTrees(id);plants.userData.update(eye,true);}finally{Object.assign(window,kept);}
+  const edge={hkClip:{value:new T.Vector4(...clip)},hkSoft:{value:fade}},done=new Set();
+  fronts.traverse(o=>{if(!o.isMesh)return;
+    const at=o.geometry.attributes.position,{array:list}=o.geometry.index,left=[];
+    for(let i=0;i<list.length;i+=3){const x=[0,1,2].map(k=>at.getX(list[i+k])),z=[0,1,2].map(k=>at.getZ(list[i+k]));if(Math.max(...x)>x0&&Math.min(...x)<x1&&Math.max(...z)>z0&&Math.min(...z)<z1)left.push(list[i],list[i+1],list[i+2]);}
+    o.geometry.setIndex(left);const m=o.material;if(done.has(m))return;done.add(m);
+    const lay=m.onBeforeCompile,key=m.customProgramCacheKey();m.customProgramCacheKey=()=>key+"-piece";
+    m.onBeforeCompile=(s,renderer)=>{lay.call(m,s,renderer);Object.assign(s.uniforms,edge);
+      s.vertexShader="varying vec2 vStep;\n"+s.vertexShader.replace("#include <project_vertex>","vStep=position.xz;\n#include <project_vertex>");
+      s.fragmentShader="varying vec2 vStep;uniform vec4 hkClip;uniform float hkSoft;\n"+s.fragmentShader.replace("#include <clipping_planes_fragment>","#include <clipping_planes_fragment>\nvec2 hkRim=min(vStep-hkClip.xy,hkClip.zw-vStep);float hkStay=smoothstep(0.,hkSoft,min(hkRim.x,hkRim.y));if(hkStay<.01)discard;")
+        .replace("#include <dithering_fragment>","#include <dithering_fragment>\ngl_FragColor.a*=hkStay;");};
+    // Blended into the clear canvas at the edge like the ground, yet drawn among the solid things and with depth.
+    if(!m.transparent)Object.assign(m,BLEND);});
+  const out=[];for(const root of [fronts,plants])root.traverse(o=>{if(o.isMesh&&(o.isInstancedMesh?o.count:o.geometry.index.count))out.push(o);});
+  for(const o of out){o.name="studio_only_road_extension";o.raycast=()=>{};Object.assign(o.userData,{aside:true,solid:false});}
+  return out;
+}
 window.layStreetPiece=function(place,model,others=[]){
   const T=window.THREE,area=window.HK_STREETS.find(s=>s.id===place.streets),[lng,lat]=area.coordinates,aside="studio_only_road_extension";
   // The landmark where it stands in the area, as on the map.
@@ -39,9 +66,11 @@ window.layStreetPiece=function(place,model,others=[]){
   // Not part of the model: no bounds, nothing to click. `solid` is where it has not begun to fade (west, north, east, south), for tools/site.mjs.
   floor.name=aside;floor.raycast=()=>{};floor.userData.aside=true;floor.userData.solid=[clip[0]+fade,clip[1]+fade,clip[2]-fade,clip[3]-fade];
   const piece=new T.Group();piece.name=aside;piece.add(floor);
+  const parts=area.doorsteps?.of[place.id];if(parts)for(const part of doorstep(area,parts,clip,fade))piece.add(part);
   stand.position.y=(model.userData.mapDatum??place.mapDatum??0)+.05;stand.updateMatrix();piece.applyMatrix4(stand.matrix.invert());
   return piece;
 };
+})();
 
 // A landmark this one is joined to ("beside" in landmark.json), as the map has it from afar, set where it stands: without it
 // the viewer shows a wall that nobody can see in the street. Like the ground it is no part of the model: no bounds, nothing

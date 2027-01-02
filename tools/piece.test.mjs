@@ -96,3 +96,22 @@ test("the building opens when a neighbour cannot be fetched or made",async()=>{
   lost.ctx[lost.ctx.HK_LANDMARKS.find(p=>p.id==="hsbc").builder]=()=>{throw new Error("broken");};
   assert.equal(laid(lost.ctx.buildHongKongLandmark(id)).length,1);
 });
+
+test("before a door that an area names, its plaza is built too: for the viewer, for that landmark only, and no part of the model",async()=>{
+  // The landmark of these tests, set down on the plaza of another area, first unnamed and then named there.
+  const set=async named=>{const all=await context("east-tst"),area=all.ctx.HK_STREETS.find(s=>s.id==="east-tst");all.place.coordinates=[area.coordinates[0]-245/102879,area.coordinates[1]+305/111195];if(named)area.doorsteps.of[id]=["museum"];await all.loader.load(id,"viewer");return {...all,area};};
+  const plain=await set(false);assert.equal(plain.ctx.buildStreetFronts,undefined);assert.equal(plain.ctx.buildStreetTrees,undefined);assert.equal(laid(plain.ctx.buildHongKongLandmark(id))[0].children.length,1);
+  const {ctx,T}=await set(true),whole={"east-tst":{mark:1}};assert.deepEqual(Object.keys(ctx.HK_EAST_SIDES),["museum"],"no other part of the fronts is fetched");assert.equal(ctx.HK_BLOCK_DATA,undefined);
+  ctx.HK_STREET_FRONTS=whole;
+  const model=ctx.buildHongKongLandmark(id),[piece]=laid(model),floor=piece.children[0];model.updateMatrixWorld(true);
+  assert.equal(ctx.HK_STREET_FRONTS,whole,"what the map has stays as it was");assert.equal(ctx.HK_STREET_TREES,undefined);
+  const parts=piece.children.slice(1);assert(parts.length>3&&parts.some(o=>o.isInstancedMesh));for(const o of parts)assert(o.name===aside&&o.userData.aside&&!o.userData.solid);
+  const down=new T.Raycaster();down.set(new T.Vector3(0,500,0),new T.Vector3(0,-1,0));assert.equal(down.intersectObject(piece,true).length,0);
+  // All of it lies within the ground round the landmark, and the plaza stands at its level over the street.
+  const [x0,z0,x1,z1]=floor.userData.solid,wide=60,box=new T.Box3();let triangles=0;
+  for(const o of parts.filter(o=>!o.isInstancedMesh)){const at=o.geometry.attributes.position,list=o.geometry.index.array;triangles+=list.length/3;
+    for(let i=0;i<list.length;i+=3){const x=[0,1,2].map(k=>at.getX(list[i+k])),z=[0,1,2].map(k=>at.getZ(list[i+k]));assert(Math.max(...x)>x0-wide&&Math.min(...x)<x1+wide&&Math.max(...z)>z0-wide&&Math.min(...z)<z1+wide);}
+    box.expandByObject(o);}
+  assert(triangles>2000&&triangles<60000&&box.max.y>7,`${triangles} triangles up to ${box.max.y} m`);
+  for(const s of ctx.HK_STREETS.filter(s=>s.doorsteps))for(const [who,names] of Object.entries(s.doorsteps.of))for(const name of names)assert(s.scripts.some(url=>url.endsWith(`/${s.id}-${name}.js`)),`${who}: ${s.id}-${name}.js`);
+});

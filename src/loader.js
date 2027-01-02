@@ -58,7 +58,10 @@
   function groundUrls(id){
     const {streets}=places.get(id)??{};
     if(!streets) return [];
-    return [...window.HK_STREET_PIECE,...window.HK_STREETS.find(area=>area.id===streets).scripts.filter(url=>url.split("/").pop().split(".")[0]===streets)];
+    const {scripts,planting=[],props=[],doorsteps}=window.HK_STREETS.find(area=>area.id===streets),named=(list,...names)=>list.filter(url=>names.includes(url.split("/").pop().split(".")[0]));
+    // Before the doors of a few landmarks stand parts of the area's fronts as well, with what grows there.
+    const parts=doorsteps?.of[id];
+    return [...window.HK_STREET_PIECE,...named(scripts,streets),...(parts?[...doorsteps.kit,...named(scripts,...parts.map(part=>`${streets}-${part}`)),...propUrls(props,"close"),...named(planting,"trees")]:[])];
   }
   // What came of it, by landmark: the ground, and which neighbours. Asked for by the viewer only, so a tool on the map page
   // does not get them by chance.

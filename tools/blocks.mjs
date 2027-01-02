@@ -35,16 +35,18 @@ export function owns(all,id){
 export function inside(ring,x,z){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[p,q]=ring[j];if((b>z)!==(q>z)&&x<(p-a)*(z-b)/(q-b)+a)c=!c;}return c;}
 
 // Metre squares that a landmark's distant model stands on: anything of it more than 5 m above the street.
-// With `all`, its trees, lamps and street furniture as well, from 1.5 m up.
+// With `all`, its trees, lamps and street furniture as well, from 1.5 m up. With "ground", the paving and lawns of the landmarks that bring their
+// own planting: what grows there is theirs, and no tree of the area stands on it.
 export async function landmarkCover(origin,[x0,z0,x1,z1],all=false){
   const K=111195*Math.cos(origin[1]*Math.PI/180),cover=new Map();
   for(const place of await loadRegistry()){
     const X=(place.coordinates[0]-origin[0])*K,Z=(origin[1]-place.coordinates[1])*111195;
     if(X<x0-250||X>x1+250||Z<z0-250||Z>z1+250)continue;
+    const own=all==="ground",lawns=(place.scenery??[]).filter(n=>/_(ground|forecourt|plaza|site|garden)$/.test(n));if(own&&!(lawns.length&&place.scenery.some(n=>/_plant(s|ing)$/.test(n))))continue;
     const ctx=await atlasContext(),T=ctx.THREE;await ctx.HK_LOADER.load(place.id,"map");
     const model=ctx.buildHongKongLandmark(place.id,"map");model.position.set(X,0,Z);model.rotation.y=-(place.heading??0)*Math.PI/180;model.updateMatrixWorld(true);
     const scenery=new Set(place.scenery??[]),m=new T.Matrix4(),p=[new T.Vector3(),new T.Vector3(),new T.Vector3()];
-    const low=all?1.5:5,skip=o=>{if(all)return false;for(let q=o;q&&q!==model;q=q.parent)if(scenery.has(q.name)||/tree|street|road|ground|plaza|scenery|landscape|planting|people|lamp|bridge|canopy/i.test(q.name)&&new T.Box3().setFromObject(q).max.y<30)return true;return false;}; // "plaza_building", 280 m high, is a building
+    const low=own?-9:all?1.5:5,skip=o=>{if(own){for(let q=o;q&&q!==model;q=q.parent)if(lawns.includes(q.name))return false;return true;}if(all)return false;for(let q=o;q&&q!==model;q=q.parent)if(scenery.has(q.name)||/tree|street|road|ground|plaza|scenery|landscape|planting|people|lamp|bridge|canopy/i.test(q.name)&&new T.Box3().setFromObject(q).max.y<30)return true;return false;}; // "plaza_building", 280 m high, is a building
     model.traverseVisible(o=>{
       if(!o.isMesh||skip(o))return;const g=o.geometry,at=g.attributes.position,ix=g.index,n=ix?ix.count:at.count;
       for(let k=0;k<(o.isInstancedMesh?o.count:1);k++){
@@ -87,6 +89,15 @@ export function doubts(rows,decks=[],checked={}){
   }
   return [...new Set(out)];
 }
+// Yards, bays and plazas laid with asphalt ("asphalt" areas of <id>.js) are carriageways too, though no line of a road runs there: whether x, z is on
+// one and on no bed, island or refuge inside it. A street tree found on one is left out; where a bed is, the ground has to say so.
+export function onTar([x,z],data){
+  let tar=false;
+  for(const [kind,l] of data?.areas??[]){if(kind!=="asphalt"&&!/^(grass|island|refuge|planter)$/.test(kind))continue;
+    let c=false;for(let i=0,j=l.length-2;i<l.length;j=i,i+=2)if((l[i+1]>z*10)!==(l[j+1]>z*10)&&x*10<(l[j]-l[i])*(z*10-l[i+1])/(l[j+1]-l[i+1])+l[i])c=!c;
+    if(c){if(kind!=="asphalt")return false;tar=true;}}
+  return tar;
+}
 // Where a tree at x, z may stand: itself, the nearest kerb if it is just over it, or nowhere on a carriageway.
 export function offRoad([x,z],lines){
   for(let turn=0;turn<3;turn++){
@@ -103,7 +114,7 @@ export function offRoad([x,z],lines){
 }
 export const allowed=.12;   // a landmark's canopy or a shared wall may reach this far into an outline
 
-const FINISH=["window","frame","hue","skin","dirt","ac","piers","belts","plinth","shops","boards","round","cut","bays","fins","ledges","rim","plant","sides"],SIDE=["facing","blank","kind","wall","glass"],PAINT=["window","frame","hue","skin","dirt","ac","piers","belts","plinth","shops","boards"],GLASS=["lo","hi","wide","bay","split","cols","from","storey","rows","trim"],
+const FINISH=["window","frame","hue","mirror","skin","dirt","ac","piers","belts","plinth","shops","boards","round","cut","bays","fins","ledges","rim","plant","sides"],SIDE=["facing","blank","kind","wall","glass"],PAINT=["window","frame","hue","mirror","skin","dirt","ac","piers","belts","plinth","shops","boards"],GLASS=["lo","hi","wide","bay","split","bar","cols","from","storey","rows","trim"],
   FACT=["kind","wall","glass","roof","by","name","checked","parts","signs","words"],PART=["h","base","floors","ring","kind","wall","glass","roof","words"];
 // What is wrong with the sides of one part: said for a way no wall looks, or windows that would fall beside the wall or over one another.
 export function sideDoubts(part,ring,sides=[]){
@@ -143,7 +154,7 @@ export function finishes(f,part){
 export const unread=facts=>Object.entries(facts).flatMap(([k,f])=>[[f,FACT],...(f.parts??[]).map(p=>[p,PART])].flatMap(([o,known])=>[...Object.keys(o).filter(n=>!known.includes(n)&&!FINISH.includes(n)),...Object.keys(o.words??{}).filter(n=>!FINISH.includes(n))].map(n=>`${k} ${f.name??""}: "${n}" is not a field the blocks know`)));
 
 // Words that are a height or a share: a colour written there makes corners that are not numbers, and the whole house is not drawn.
-const NUMBER=["rim","hue","dirt","ac"];
+const NUMBER=["rim","hue","mirror","dirt","ac"];
 export const sortOf=facts=>Object.entries(facts).flatMap(([k,f])=>[f,...(f.parts??[])].flatMap(o=>[o,o.words,...(o.sides??[]),...(o.words?.sides??[])].filter(Boolean)).flatMap(o=>NUMBER.filter(n=>o[n]!==undefined&&o[n]!==null&&!Number.isFinite(o[n])).map(n=>`${k} ${f.name??""}: "${n}" is a number, not ${JSON.stringify(o[n])}`)));
 // The part that carries a sign: the one behind it, or the highest one under letters that stand on its roof.
 export const carrier=(rows,key,low,high)=>{const own=rows.filter(r=>r[0]===key),mid=(low+high)/2;return own.find(r=>r[1]<=mid&&r[2]>=mid)??own.filter(r=>low>=r[2]-1&&low<=r[2]+4).sort((a,b)=>b[2]-a[2])[0];};
@@ -180,7 +191,7 @@ async function main(){
   await writeSigns(id,rows,facts);
   console.log(`${new Set(rows.map(r=>r[0])).size} buildings in ${rows.length} parts written; ${left.length} belong to landmarks; ${none.length} without facts or too small`);
   if(planted){
-    const near=await landmarkCover(origin,place.box,true),under=await walkways(id),others=await treesBefore(all,id),kept=JSON.parse(await readFile(planted)).flatMap(([x,z,...more])=>{const at=more[1]>1?[x,z]:offRoad([x,z],streets);return at?[[...at,...more]]:[];}).filter(([x,z,r])=>{if(under.some(b=>beside(b,x,z)<b.half+Math.min(2.4,r*.5)))return false;if(others.some(([a,b,c])=>Math.hypot(x-a,z-b)<Math.max(3,(r+c)*.6)))return false;if(x<place.box[0]+20||x>place.box[2]-20||z<place.box[1]+20||z>place.box[3]-20)return false;const n=Math.ceil(r*.7);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(near.has(Math.floor(x+a)+","+Math.floor(z+b)))return false;return true;});
+    const near=await landmarkCover(origin,place.box,true),theirs=await landmarkCover(origin,place.box,"ground"),under=await walkways(id),others=await treesBefore(all,id),kept=JSON.parse(await readFile(planted)).flatMap(([x,z,...more])=>{const at=more[1]>1?[x,z]:offRoad([x,z],streets);return at&&(more[1]>1||!onTar(at,ctx.HK_GROUND_DATA?.[id]))?[[...at,...more]]:[];}).filter(([x,z,r])=>{if(theirs.has(Math.floor(x)+","+Math.floor(z)))return false;if(under.some(b=>beside(b,x,z)<b.half+Math.min(2.4,r*.5)))return false;if(others.some(([a,b,c])=>Math.hypot(x-a,z-b)<Math.max(3,(r+c)*.6)))return false;if(x<place.box[0]+20||x>place.box[2]-20||z<place.box[1]+20||z>place.box[3]-20)return false;const n=Math.ceil(r*.7);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(near.has(Math.floor(x+a)+","+Math.floor(z+b)))return false;return true;});
     kept.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
     await writeFile(path.join(source,`districts/ground/${id}-trees.js`),`// Street trees of ${id}: [x, z, crown radius in decimetres, 1 for a palm or the height of its trunk], in decimetres east and south.\n// Crowns seen on aerial pictures and trees recorded on OpenStreetMap (© OpenStreetMap contributors, ODbL); see docs/blocks.md.\n// Made by tools/blocks.mjs; do not edit.\n(window.HK_STREET_TREES??={})[${JSON.stringify(id)}]=${JSON.stringify(kept.map(([x,z,r,p])=>[Math.round(x*10),Math.round(z*10),Math.round(r*10),p]))};\n`);
     console.log(`${kept.length} trees written`);

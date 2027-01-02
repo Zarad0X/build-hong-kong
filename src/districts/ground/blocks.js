@@ -8,8 +8,9 @@
 //
 // A building can say more about itself: the tenth value of a row is an object of words, all optional, in metres and
 // heights above the street. Without it nothing changes. What is only drawn on the wall costs no triangles:
-//   window {lo, hi, wide, bay, split}  glass within a storey and a bay, as shares; bay in metres; panes in a bay
+//   window {lo, hi, wide, bay, split, bar}  glass within a storey and a bay, as shares; bay in metres; panes in a bay; height of a cross bar, as a share of the storey
 //   frame "hex", hue 0..1              colour of the window frames; how much the glass colours what it reflects
+//   mirror 0..1                        reflecting glass from edge to edge of a pane: share of the light it sends back (.9 silver, .6 gold, .15 near black); hue then says how much of its own colour that takes
 //   skin [name, w, h]                  stone, louvres, fins, brick, panels or tiles on the wall
 //   dirt 0..1, ac 0..1                 stains (1 as usual), share of windows with an air conditioner
 //   piers {every, wide, colour, from, to}   upright strips over wall and glass alike
@@ -65,8 +66,8 @@ window.buildStreetBlocks=function(id){
     if(piers){const from=(piers.from??0)*10,to=(piers.to??6e3)*10;set(2,...bytes(piers.colour),piers.every*10);set(3,piers.wide*50,from>>8,from&255);set(7,Math.min(255,to>>8),to>>8>255?255:to&255);}
     row[30]=cols>>8;row[31]=cols&255;
     if(plinth)set(4,...bytes(plinth[1]),plinth[0]*20);
-    if(w.frame)set(5,...bytes(w.frame),255);
-    set(6,w.ac===undefined?0:1+w.ac*254,w.shops===false?1:0,boards.length,g.split??0);
+    if(w.frame)set(5,...bytes(w.frame));row[23]=(w.frame?128:0)+Math.round(Math.min(1,w.mirror??0)*127);
+    set(6,w.ac===undefined?0:1+w.ac*254,w.shops===false?1:0,boards.length,(g.split??0)+16*Math.round((g.bar??0)*15));
     boards.slice(0,4).forEach((c,i)=>set(8+i,...bytes(c)));
     belts.slice(0,4).forEach(([a,b,what,c="808080"],i)=>{const y=Math.round(a*10);set(12+i*2,y>>8,y&255,(b-a)*10,BELT[what]);set(13+i*2,...bytes(c));});
     return rows.push(row)-1;
@@ -213,9 +214,9 @@ window.buildStreetBlocks=function(id){
       // The windows of a wall that places them itself, a dot at a time, in metres.
       vec4 plan(float i,float row){return texelFetch(hkPlan,ivec2(int(i+.5),int(row-.5)),0);}
       vec3 tone(vec4 w){return pow(w.rgb/255.,vec3(2.2));}
-      float hkHue;
+      float hkHue,hkShine;
       // What the pane adds of its own colour to what it reflects.
-      vec3 through(vec3 c){vec3 own=vPane/max(.02,dot(vPane,vec3(.3,.55,.15)));return c*mix(.55+vPane*1.5,own*.72,hkHue);}
+      vec3 through(vec3 c){vec3 own=vPane/max(.02,dot(vPane,vec3(.3,.55,.15)));if(hkShine>.001)return mix(c,vec3(dot(c,vec3(.3,.55,.15))),.7*hkHue)*mix(vec3(1.),own,hkHue)*hkShine*1.3;return c*mix(.55+vPane*1.5,own*.72,hkHue);}
       float joint(float x,float w,float a){float d=abs(fract(x+.5)-.5);return (1.-smoothstep(w,w+a,d))*smoothstep(.6,.2,a);}
       // The face of a wall, w by h metres to a piece.
       vec3 clad(vec3 c,float id,vec2 p,vec2 size,inout float rough){
@@ -231,8 +232,8 @@ window.buildStreetBlocks=function(id){
         return mix(c,id>3.5&&id<4.5?vec3(.30,.27,.23):c*.5,j*(id<4.5?.75:.6));}
       vec3 facade(vec3 ray,out float rough){
         float u=vWall.x,v=vWall.y,L=vWall.z,H=vWall.w,kind=vLook.x,fh=vLook.y,seed=vLook.w;
-        rough=.88;hkGlow=vec3(0.);hkMirror=0.;hkHue=0.;
-        bool own=vSaid>.5;float laid=0.;vec4 W0=vec4(0.,0.,0.,255.),W1=vec4(0.),W5=vec4(0.),W6=vec4(0.);if(own){vec4 W7=word(7.);laid=W7.z*256.+W7.w;W0=word(0.);W1=word(1.);W5=word(5.);W6=word(6.);hkHue=W1.w/255.;}
+        rough=.88;hkGlow=vec3(0.);hkMirror=0.;hkHue=0.;hkShine=0.;
+        bool own=vSaid>.5;float laid=0.,bar=0.;vec4 W0=vec4(0.,0.,0.,255.),W1=vec4(0.),W5=vec4(0.),W6=vec4(0.);if(own){vec4 W7=word(7.);laid=W7.z*256.+W7.w;W0=word(0.);W1=word(1.);W5=word(5.);W6=word(6.);bar=floor(W6.w/16.)/15.;W6.w=mod(W6.w,16.);hkHue=W1.w/255.;hkShine=mod(W5.w,128.)/127.;}
         vec2 at=vec2(u+seed*7.,v);float px=max(fwidth(u),fwidth(v)),near=smoothstep(.10,.015,px);
         float broad=n3(at*vec2(.05,.03)+seed),grain=n3(at*vec2(1.3,.9));
         // Rain runs down from every ledge; the top and the foot of a wall are the dirtiest.
@@ -244,8 +245,8 @@ window.buildStreetBlocks=function(id){
           rough=.95;return vTint*(.72+.42*n3(p*.09+seed))*(1.-.22*pond)*(1.-.10*j)*(.93+.14*n3(p*1.7));}
         if(kind>7.5){float louvre=.86+.14*step(.5,fract(v*4.));rough=.8;return body*mix(1.,louvre,near*step(.5,h1(vec2(seed,2.)))*step(abs(vOut.y),.5));}
         float edge=min(u,L-u);
-        if(kind>3.5&&kind<4.5||L<2.2&&laid<.5)return body;
-        float street=vFoot>.1?vFoot:kind>4.5?0.:4.4;if(W6.y>.5&&v<street)return body;float margin=kind<.5||W0.z>251.?.12:min(.8,L*.08),n=max(1.,floor((L-2.*margin)/vLook.z+.5)),b=(L-2.*margin)/n;
+        if(kind>3.5&&kind<4.5||L<(hkShine>.001?.5:2.2)&&laid<.5)return body;
+        float street=vFoot>.1?vFoot:kind>4.5?0.:4.4;if(W6.y>.5&&v<street)return body;float margin=hkShine>.001&&L<8.?.02:kind<.5||W0.z>251.?.12:min(.8,L*.08),n=max(1.,floor((L-2.*margin)/vLook.z+.5)),b=(L-2.*margin)/n;
         vec3 t=normalize(cross(vOut,vec3(0.,1.,0.)));float into=max(.08,-dot(ray,vOut));vec2 slope=vec2(dot(ray,t),ray.y)/into;
         vec3 refl=reflect(ray,vOut);float fres=.05+.95*pow(1.-into,5.);
         if(v<street&&vFoot<.1){ // street floor: columns, a plain fascia, glass with light behind
@@ -304,14 +305,15 @@ window.buildStreetBlocks=function(id){
         vec2 q=vec2(s.x,s.y)+slope*vec2(1.6/b,1.6/fh);vec3 room=mix(vec3(.028,.032,.036),vec3(.10,.10,.092),smoothstep(.55,1.2,q.y))*(kind<.5?.85+.3*who:.6+.9*who);
         float along=h1(vec2(floor(cell.x/5.+seed),cell.y)+seed);float blind=kind<.5?step(.86,along)*step(1.-.55*along*who2-.2,s.y):step(.52,who)*step(1.-.75*who2,s.y);room=mix(room,vec3(.40,.39,.36)*(.55+.5*who2)*(.88+.12*step(.5,fract(s.y*fh*11.))*near),blind*.8);
         float lit=step(.90,who2)*step(.8,fract(q.y));room+=vec3(.55,.50,.40)*lit*.5;
-        vec3 mullion=kind<.5?mix(vPane*.6,vec3(.30,.31,.32),.4):vec3(.16,.165,.17);if(W5.w>.5)mullion=tone(W5);
+        vec3 mullion=kind<.5?mix(vPane*.6,vec3(.30,.31,.32),.4):vec3(.16,.165,.17);if(W5.w>127.5)mullion=tone(W5);
         float rail=laid>.5?.05/b:.045,frame=1.-span(s.x,lo.x+rail,hi.x-rail,ax)*span(s.y,lo.y+.03,hi.y-.03,ay);
         if(kind>.5&&kind<1.5&&laid<.5)frame=max(1.-span(s.y,lo.y+.03,hi.y-.03,ay),1.-span(cx,.02,.98,ax));
         if(kind>1.5&&kind<2.5&&laid<.5)frame=max(frame,span(s.x,.485,.515,ax));
         if(W6.w>1.5){float m=fract((s.x-lo.x)/(hi.x-lo.x)*W6.w),am=ax*W6.w/(hi.x-lo.x);frame=max(frame,1.-span(m,.05,.95,am));}
+        if(bar>.01)frame=max(frame,1.-smoothstep(.02,.02+ay,abs(s.y-bar)));
         float gleam=kind<.5?.64:.24,bent=kind<.5?.014:.05,tilt=(who-.5)*bent;vec3 r=normalize(refl+vec3(tilt,(who2-.5)*bent,-tilt));
-        vec3 paned=mix(room*(.35+vPane*1.9),through(sky(r,far)),clamp(gleam*(.65+.7*vPane.b)+fres,0.,.92));
-        if(kind<.5&&laid<.5){float slab=1.-span(cy,.20,.985,ay);paned=mix(paned,vPane*.55+sky(r,far)*.25,slab*.75);}   // opaque glass at the slab
+        vec3 paned=mix(room*(.35+vPane*1.9),through(sky(r,far)),hkShine>.001?.94:clamp(gleam*(.65+.7*vPane.b)+fres,0.,.92));
+        if(kind<.5&&laid<.5&&hkShine<.001){float slab=1.-span(cy,.20,.985,ay);paned=mix(paned,vPane*.55+sky(r,far)*.25,slab*.75);}   // opaque glass at the slab
         vec3 hole=mix(reveal,mix(paned,mullion,frame*.85),clear);
         hkMirror=open*clear*(1.-frame);rough=mix(.88,.30,hkMirror);
         vec3 outer=body;
@@ -324,7 +326,7 @@ window.buildStreetBlocks=function(id){
         }
         if(kind>2.5&&laid<.5)outer=mix(body*.72,body,max(1.-span(cx,lo.x,hi.x,ax),step(abs(cy-.11),0.)));   // spandrels set back between the piers
         vec3 colour=mix(outer,hole,open);
-        vec3 mean=mix(body*(kind>2.5?.85:.95),mix(vec3(.10,.105,.11)*(.4+vPane*1.7),through(sky(refl,1.)),clamp(gleam+fres,0.,.85)),share*inner);
+        vec3 mean=mix(body*(kind>2.5?.85:.95),mix(vec3(.10,.105,.11)*(.4+vPane*1.7),through(sky(refl,1.)),hkShine>.001?.9:clamp(gleam+fres,0.,.85)),share*inner);
         rough=mix(rough,.65,far);hkMirror=mix(hkMirror,share*.6,far);
         return mix(colour,mean,far);
       }

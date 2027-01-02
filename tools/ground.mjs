@@ -12,6 +12,8 @@
 // one covers, and "surface": "concrete" and "pavement": "setts" say what they are paved with.
 // "mouths" are the ends of side streets, whose kerbs curve: [{"by": "the photograph", "ring": [[s, d], ...]}, ...].
 // "paved" are pavements of another kind than the rest: [{"by", "kind": "brick", "mixed" (red and grey) or "grey" (dark grey, in herringbone), "ring"}, ...].
+// Without a measured street, or away from it, the same goes into "paved" beside "views", its ring in metres east and south of the given point.
+// Its kinds may also be those of a carriageway read kerb by kerb: "slabs2", "lanes3", "apron", "apron0" (joins other asphalt: no kerb), "refuge", "planter".
 // Any other road measured to lie elsewhere than on the map goes into "lines" of the same file:
 //   [{"way": OpenStreetMap id, "by": "the photograph or record", "pieces": [{"line": [[x, z], ...], "width": metres or left out}, ...]}, ...]
 // The pieces take the place of the way; x and z are metres east and south of the given point.
@@ -24,7 +26,7 @@ const DRIVE={motorway:2,trunk:2,trunk_link:1,primary:2,primary_link:1,secondary:
 const GROUND=t=>t["area:highway"]==="footway"&&t.colour==="grey"?"grey":t.leisure==="park"||t["area:highway"]==="footway"?"brick"
   :/grass|wood|scrub/.test([t.natural,t.surface,t.landuse].join())||t.leisure==="garden"||t["area:highway"]==="verge"?"grass"
   :t["area:highway"]==="traffic_island"?"island":t.landuse==="highway"||t.amenity==="bus_station"?"asphalt":t.landuse==="construction"?"earth":null;
-const {measured:survey,lines=[]}=JSON.parse(await readFile(`studio/districts/${id}.views.json`,"utf8").catch(()=>"{}")),kerbs=survey?.across.map(([s,,a,b])=>[s,a,b])??[];
+const {measured:survey,lines=[],paved=[]}=JSON.parse(await readFile(`studio/districts/${id}.views.json`,"utf8").catch(()=>"{}")),kerbs=survey?.across.map(([s,,a,b])=>[s,a,b])??[];
 for(const {way,by,pieces} of lines){
   if(!/[\p{L}]{2}/u.test(by??""))throw new Error(`lines: say where way ${way} was read ("by").`);
   if(!elements.some(e=>e.type==="way"&&e.id===way))throw new Error(`lines: way ${way} is not in ${file}.`);
@@ -85,6 +87,7 @@ for(const e of elements){
   if(kind&&closed)areas.push([kind,line.slice(0,-1).flat()]);
 }
 for(const {by,kind,ring} of survey?.paved??[]){if(!/[\p{L}]{2}/u.test(by??""))throw new Error(`paved: say where the ${kind} was seen ("by").`);const {origin:[ox,oz],along:[tx,tz]}=survey;areas.push([kind,ring.flatMap(([s,d])=>[ox+s*tx+d*tz,oz+s*tz-d*tx].map(v=>Math.round(v*10)))]);}
+for(const {by,kind,ring} of paved){if(!/[\p{L}]{2}/u.test(by??""))throw new Error(`paved: say where the ${kind} was seen ("by").`);areas.push([kind,ring.flat().map(v=>Math.round(v*10))]);}
 const levels=measured?JSON.parse(await readFile(measured)).map(([x,z,h,layer])=>[Math.round(x*10),Math.round(z*10),Math.round(h*10),layer]):[];
 const decks=roads.filter(r=>r[4]).length;if(decks&&!levels.length)console.log(`WARNING: ${decks} road decks and no measured level: their height will be an estimate. Look for spot levels first (docs/blocks.md).`);
 await writeFile(`src/districts/ground/${id}.js`,`// Streets of ${id}, from OpenStreetMap (© OpenStreetMap contributors, ODbL). Made by tools/ground.mjs; do not edit.\n(window.HK_GROUND_DATA??={})[${JSON.stringify(id)}]=${JSON.stringify({roads,areas,coast,crossings,trees,levels,...(rails.length?{rails}:{}),...(survey?{kerbs}:{}),...(survey?.main?{carriage:{origin:survey.origin,along:survey.along,concrete:survey.surface==="concrete"?1:0,...(survey.pavement?{pavement:survey.pavement}:{}),rows:kerbs,...(survey.mouths?{mouths:survey.mouths.map(m=>m.ring)}:{})}}:{})})};\n`);

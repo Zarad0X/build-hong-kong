@@ -141,5 +141,6 @@
   "color": "#b9bfc4",
   "viewerLight": {
     "study": true
-  }
+  },
+  "streets": "east-tst"
 }

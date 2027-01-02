@@ -7,7 +7,7 @@ window.ConcordiaPlazaClose=k=>{
   const glow=(color,day,dark,more={})=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day,...both,...more});lights.push([m,day,dark]);return m;};
   const C={
     seam2:std("#77746c",.8),slot:std("#8d9294",.6),frame:std("#a4a8a9",.5,.1),
-    marble:clad.tile(std("#d9cdb6",.25,0,both),{color:"#d9cdb6",grout:"#b5a88f",size:[900,900],joint:3,vary:.06,gloss:.5}),
+    marble:clad.tile(std("#a5977c",.25,0,both),{color:"#a5977c",grout:"#7d725e",size:[900,900],joint:3,vary:.06,gloss:.5}),
     cream:glow("#d8c28e",.22,.5),ceil:glow("#eadfbf",.25,.55),cove:glow("#ffe2a0",.9,1.7),mural:glow("#d2b978",.24,.5),
     skirt:glow("#c9c3ae",.15,.35),step:std("#7d8a80",.6,.1),tread:std("#4c4c4b",.5,.5),rail:std("#23211f",.5),steel:std("#b9bbb8",.35,.25),balus:std("#b8c9c2",.1,0,{transparent:true,opacity:.28,depthWrite:false,...both}),
     vase:std("#cfc7b0",.35,.1),leaf:std("#41603a",.8),bloom:std("#b56a86",.8),
@@ -69,7 +69,9 @@ window.ConcordiaPlazaClose=k=>{
     own("vases",new T.LatheGeometry(profile,20),C.vase,spots.map(([u,o])=>[...S.at(u,.1,o)]));const ball=new T.IcosahedronGeometry(.12,0),lf=[],fl=[];for(const [u,o] of spots)for(let i=0;i<26;i++){const a=rnd()*6.28,r=rnd()*.4,p=S.at(u+r*Math.cos(a),1.85+rnd()*.5*(1-r),o+r*Math.sin(a));(i%3?lf:fl).push([...p,a,.6+rnd()*.6]);}own("leaves",ball,C.leaf,lf);own("flowers",ball,C.bloom,fl);
     // door pulls: gilt half hoops
     const hoop=new T.TorusGeometry(.17,.022,6,14,Math.PI),pulls=[];const pull=(F,c)=>{for(const e of [-1,1]){const p=F.at(c+e*.1,1.15,-.12);pulls.push([p,Math.atan2(F.n[0],F.n[1]),e]);}};
-    RING.slice(1,5).forEach((q,i)=>{const F=between(RING[i],q);if(i)pull(F,F.L/2);});const G=between([BLOCK,DOOR],[U1,DOOR]);for(const c of [67.2,69.85,72.4])pull(G,c-BLOCK);
+    RING.slice(1,5).forEach((q,i)=>{const F=between(RING[i],q);if(i)pull(F,F.L/2);});const G=between([BLOCK,DOOR],[U1,DOOR]);for(const c of [67.2,72.4])pull(G,c-BLOCK);
+    // the middle pair stands open, folded back into the hall
+    for(const u of [68.98,70.72]){const a=S.at(u,0,DOOR-.25),b=S.at(u,0,DOOR-1.13),F=frameOf([a[0],a[2]],[b[0],b[2]]);rect(gilt,M.clear,F,.05,F.L-.05,.1,2.44,0);for(const [x,X,y,Y] of [[0,.08,.07,2.47],[F.L-.08,F.L,.07,2.47],[0,F.L,.07,.17],[0,F.L,2.37,2.47],[0,F.L,1.1,1.2]])box(gilt,M.gold,F,x,X,y,Y,-.025,.025);}
     for(const [p,a,e] of pulls){const m=new T.Mesh(hoop,M.letter);m.position.set(...p);m.rotation.order="YXZ";m.rotation.set(0,a,-e*Math.PI/2);inner.add(m);}}
   // lights in the black ceilings of the porch and canopy, and the three flood lamps that stand on the canopy
   {const d=new T.CylinderGeometry(.11,.11,.03,14),L=[];for(const o of [-2.2,-5,-7.8])for(let u=55;u<74;u+=2.9)if(Math.hypot(u-65,o+14)>10.6)L.push([...S.at(u,9.93,o)]);for(const u of [66,68,70,72,74])L.push([...S.at(u,6.69,.3)]);own("downlights",d,C.lamp,L);
@@ -95,7 +97,7 @@ window.ConcordiaPlazaClose=k=>{
     for(const [a,b] of [[s(-25.75),s(-19.8)],[s(-7.9),s(3.2)]])box(podium,C.kerb,S,a,b,0,.1,-1,0);}
 
   // the door beside the bus exit (2022-11): a bright little lobby up three steps, steel frame, rails on both sides; its notices are left blank
-  {const a=s(-18.3),b=s(-13.9),d=-2.4,lit=glow("#e6ece8",.3,.8);rect(inner,lit,S,a,b,.5,3.4,d);rect(inner,C.tile,frameOf([S.at(a+.02,0,d)[0],S.at(a+.02,0,d)[2]],[S.at(a+.02,0,-1)[0],S.at(a+.02,0,-1)[2]]),0,1.4,0,3.4,0);rect(inner,C.tile,frameOf([S.at(b-.02,0,-1)[0],S.at(b-.02,0,-1)[2]],[S.at(b-.02,0,d)[0],S.at(b-.02,0,d)[2]]),0,1.4,0,3.4,0);
+  {const a=s(-18.3),b=s(-13.9),d=-2.4,lit=glow("#e6ece8",.3,.8);rect(inner,lit,S,a,b,.5,3.4,d);rect(inner,C.tile,frameOf([S.at(a+.06,0,d)[0],S.at(a+.06,0,d)[2]],[S.at(a+.06,0,-1)[0],S.at(a+.06,0,-1)[2]]),0,1.4,0,3.4,0);rect(inner,C.tile,frameOf([S.at(b-.06,0,-1)[0],S.at(b-.06,0,-1)[2]],[S.at(b-.06,0,d)[0],S.at(b-.06,0,d)[2]]),0,1.4,0,3.4,0);
     for(let i=0;i<3;i++)box(inner,C.step,S,a,b,0,.17*(i+1),d,-.5-.32*i);const y=.51,m=(a+b)/2;for(const u of [m-1.1,m-.03,m+1.04])box(inner,C.steel,S,u,u+.06,y,2.75,d+.01,d+.09);for(const h of [2.7,y])box(inner,C.steel,S,m-1.1,m+1.1,h,h+.06,d+.01,d+.09);rect(inner,M.clear,S,m-1.04,m+1.04,y+.06,2.7,d+.04);
     box(inner,C.lamp,S,m-.6,m+.6,3.2,3.28,-1.6,-1.45);for(const u of [m-1.75,m+1.35])rect(inner,C.paper,S,u,u+.3,1.5,1.95,d+.02);for(const u of [m-1.3,m+1.3]){box(inner,C.steel,S,u,u+.045,.9,.95,-.5,.5);for(const o of [-.5,.45])box(inner,C.steel,S,u,u+.045,0,.95,o,o+.045);}}
   // at night the curtains of the first floor show greenish above a dark strip (2022-11)

@@ -236,8 +236,9 @@ window.buildConcordiaPlaza=detail=>{
   RING.slice(1).forEach((q,i)=>{const F=between(RING[i],q),L=F.L,a=.5,b=L-.5,low=i<4;
     pierced(podium,M.jet,F,0,L,low?0:6.9,9.95,[...(low?[[a,b,.02,2.5,.3,pane2]]:[]),[a,b,low?3.05:7.35,9.1,.3,pane2]]);if(low)leaves(F,a,b,2.5,-.2);tracery(F,a,b,low?3.05:7.35,9.1,low?7:2,-.2);});
   {const G=between([BLOCK,DOOR],[U1,DOOR]),w=v=>v-BLOCK,doors=[[66.25,68.15],[68.95,70.75],[71.5,73.3]];
-    pierced(podium,M.jet,G,0,G.L,0,6.9,[[0,1.5,.35,5.75,.3,pane2],...doors.map(([a,b])=>[w(a),w(b),.02,5.75,.3,pane2]),[w(74),w(74.68),.35,5.75,.3,pane2]]);
-    for(const [a,b] of doors){leaves(G,w(a),w(b),2.5,-.2);tracery(G,w(a),w(b),2.56,5.75,4,-.2);}
+    pierced(podium,M.jet,G,0,G.L,0,6.9,[[0,1.5,.35,5.75,.3,pane2],...doors.map(([a,b])=>[w(a),w(b),.02,5.75,.3,!far&&a>68.5&&a<71?null:pane2]),[w(74),w(74.68),.35,5.75,.3,pane2]]);
+    if(!far)rect(podium,M.clear,G,w(68.95),w(70.75),2.5,5.75,-.3); // the middle door stands open near by: its two leaves are in close/
+    for(const [a,b] of doors){if(far||a<68.5||a>71)leaves(G,w(a),w(b),2.5,-.2);tracery(G,w(a),w(b),2.56,5.75,4,-.2);}
     for(const u of [.06,1.44,w(74.05),w(74.63)])box(gilt,M.gold,G,u-.05,u+.05,.35,5.75,-.25,-.16);for(const y of [.4,1.6,2.7,3.8,4.8,5.7])for(const [a,b] of [[0,1.5],[w(74),w(74.68)]])box(gilt,M.gold,G,a,b,y-.045,y+.045,-.25,-.16);
     const J=between([BLOCK,-3.84],[BLOCK,DOOR]);pierced(podium,M.jet,J,0,J.L,0,6.9,[[J.L-1,J.L,.35,5.75,.3,pane2]]);box(gilt,M.gold,J,J.L-.1,J.L,.35,5.75,-.2,0);for(const y of [.4,1.6,2.7,3.8,4.8,5.7])box(gilt,M.gold,J,J.L-1,J.L,y-.045,y+.045,-.2,-.05);
     const roof_=[[BLOCK,DOOR],[U1,DOOR],[U1,-4.45],...RING.slice(5).reverse(),RING[5],[BLOCK,-3.84]].filter((p,i,A)=>i===0||Math.hypot(p[0]-A[i-1][0],p[1]-A[i-1][1])>.05);flat(podium,M.slab,plan(roof_),6.92);
@@ -332,7 +333,7 @@ window.buildConcordiaPlaza=detail=>{
 
   root.userData.detailViews={
     street:{target:[2,34,24],theta:-.55,phi:1.72,distance:74,fieldOfView:66},
-    entrance:{target:[18,7,46],theta:-.55,phi:1.6,distance:34,fieldOfView:62},
+    entrance:{target:[23,6.5,47],theta:-.55,phi:1.6,distance:34,fieldOfView:62},
     corner:{target:[-30,38,-10],theta:-2.35,phi:1.66,distance:95,fieldOfView:60},
     east:{target:[6,45,0],theta:1.75,phi:1.5,distance:190,fieldOfView:40},
     night:{target:[4,40,24],theta:-.5,phi:1.86,distance:98,fieldOfView:72},

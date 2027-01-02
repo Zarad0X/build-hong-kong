@@ -541,3 +541,9 @@ test("leaf cards blown up to fill a crown are found, whatever places or scales t
   assert(!said(rule(1).problems)&&!said(rule(1).warnings));
   assert(said(rule(4).problems));
 });
+
+test("steel takes its tint as a colour or as numbers and refuses anything else",async()=>{
+  const ctx=await atlasContext();await ctx.HK_LOADER.loadProps(["street"],"close");
+  const T=ctx.THREE,street=ctx.HK_PROPS.street({hk:ctx.makeHKFinishes(new T.Group(),undefined)}),tint=t=>{const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"},m=street.steel(new T.MeshStandardMaterial(),{tint:t})??null;m.onBeforeCompile(s);return s.uniforms.hsTint.value.toArray();};
+  assert.ok(Math.abs(tint("#808080")[1]-.2159)<.001);assert.equal(tint([.5,.4,.3]).join(),"0.5,0.4,0.3");assert.throws(()=>tint([.5,.4]),/`tint` is a colour/);
+});

@@ -466,6 +466,9 @@ test("cladding asks for its colours, keeps its programs apart and works on the m
     for(const m of [sunk,english]){const s=both(m),near=tier==="close";assert.equal(s.uniforms.cDeep.value.x,.0035);assert.equal(s.fragmentShader.includes("cFlat=normal"),near);assert.equal(s.fragmentShader.includes("{normal=cFlat;"),near);}
     const arch=both(clad.tile(std(),{...brick,relief:3.5,uv:true})).fragmentShader;
     assert.match(arch,/dFdx\(vUv\)/,"a pattern laid by the UV finds which way it runs");assert.doesNotMatch(both(clad.tile(std(),{...brick,relief:3.5})).fragmentShader,/vUv/);
+    const slab={color:"#4b4643",grout:"#2a2729",size:[600,900],gloss:.6,tilt:.2},polished=both(clad.tile(std(),{...slab,sky:c.sky,town:c.town}));
+    assert.match(polished.fragmentShader,/slab is flat/);assert.doesNotMatch(polished.fragmentShader,/squeezed into teeth/);assert.ok(Math.abs(polished.uniforms.cLean.value.x-.2*Math.PI/180)<1e-9);assert.ok(polished.uniforms.cUp.value.z<polished.uniforms.cSky.value.z,"overhead it mirrors the deeper sky");
+    assert.throws(()=>clad.tile(std(),slab),/give `sky`/);assert.throws(()=>clad.tile(std(),{...slab,tilt:null,sky:c.sky}),/`tilt` too/);
     assert.throws(()=>clad.tile(std(),{...brick,relief:-1}),/`relief`/);assert.throws(()=>clad.tile(std(),{...brick,joint:0,relief:3}),/needs a `joint`/);assert.throws(()=>clad.tile(std(),{...brick,bond:"english"}),/`relief` too/);
     assert.throws(()=>clad.glass(std(),{sky:"#b9ccd6"}),/give `town`/);assert.throws(()=>clad.metal(std(),{...c,pitch:3}),/no option "pitch"/);assert.throws(()=>clad.metal(std(),{...c,ribs:{pitch:30,width:34,depth:9}}),/less than the pitch/);
     assert.throws(()=>clad.tile(std(),{color:"#b9b2a4"}),/give `grout`/);assert.throws(()=>clad.glass(all[0],c),/clad already/);

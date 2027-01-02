@@ -440,6 +440,8 @@ test("weathering lies over another surface, keeps its program apart and stays of
   assert.equal(keys.size,4,"one program for each surface underneath, whatever the kind");
   assert.throws(()=>aged(new T.MeshStandardMaterial(),"marble"),/plaster, concrete/);
   assert.throws(()=>aged(new T.MeshStandardMaterial(),"plaster",{peel:.3}),/`under`/);
+  assert.throws(()=>aged(new T.MeshStandardMaterial(),"stone",{stain:[.4,.4]}),/`stain` is a colour/);
+  const dyed=new T.MeshStandardMaterial();aged(dyed,"stone",{stain:"#808080"});assert(Math.abs(compile(dyed).uniforms.wStain.value.y-.2159)<.001,"a colour is read as light, not letter by letter");
   const m=new T.MeshStandardMaterial();aged(m,"plaster",{mould:.4,peel:.3,under:"#b6b1a4"});const u=compile(m).uniforms;
   assert.equal(u.wMore.value.w,.4);assert.equal(u.wPeel.value.w,.3);assert.equal(keys.size,4,"mould and peeling need no program of their own");
   const map=await atlasContext();await map.HK_LOADER.loadProps(["weather"],"map");
@@ -538,4 +540,10 @@ test("leaf cards blown up to fill a crown are found, whatever places or scales t
   const said=lines=>lines.some(line=>line.includes("bigger than real ones"));
   assert(!said(rule(1).problems)&&!said(rule(1).warnings));
   assert(said(rule(4).problems));
+});
+
+test("steel takes its tint as a colour or as numbers and refuses anything else",async()=>{
+  const ctx=await atlasContext();await ctx.HK_LOADER.loadProps(["street"],"close");
+  const T=ctx.THREE,street=ctx.HK_PROPS.street({hk:ctx.makeHKFinishes(new T.Group(),undefined)}),tint=t=>{const s={uniforms:{},vertexShader:"#include <project_vertex>",fragmentShader:"#include <opaque_fragment>"},m=street.steel(new T.MeshStandardMaterial(),{tint:t})??null;m.onBeforeCompile(s);return s.uniforms.hsTint.value.toArray();};
+  assert.ok(Math.abs(tint("#808080")[1]-.2159)<.001);assert.equal(tint([.5,.4,.3]).join(),"0.5,0.4,0.3");assert.throws(()=>tint([.5,.4]),/`tint` is a colour/);
 });

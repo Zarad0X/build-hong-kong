@@ -47,10 +47,15 @@ window.done=(async()=>{
     const parts=[buildStreetGround(s.id,{box:s.box}),buildStreetBlocks(s.id),...(window.HK_WALKWAYS?.[s.id]?[buildWalkways(s.id,{box:s.box})]:[]),...(planting.length?[buildStreetTrees(s.id)]:[])];
     for(const o of parts){o.userData.show?.(1);if(o.userData.eye)eyes.push([o.userData.eye,x,z]);if(o.userData.update)grown.push([o,x,z]);o.position.set(x,0,z);scene.add(o);}dirty=9;
   }
-  // Beyond the areas: the harbour on the water's side of the shore, which has the land on its left, and bare ground on the other.
-  const coast=HK_GROUND_DATA[street.id].coast??[],shore=coast.flat(),far=3000,seaSouth=coast.reduce((t,l)=>t+l[l.length-1][0]-l[0][0],0)>0;
-  const beyond=(color,y,z,order)=>{const o=new T.Mesh(new T.PlaneGeometry(2*far,far),new T.MeshStandardMaterial({color,roughness:color==="#3d5f66"?.35:1}));o.rotation.x=-Math.PI/2;o.position.set(0,y,z);o.renderOrder=order;o.material.depthWrite=false;scene.add(o);};
-  if(shore.length){const z=Math.max(...shore.map(p=>p[1]))/10;beyond("#3d5f66",-1.6,seaSouth?z+far/2-60:z-far/2,-99);if(seaSouth)beyond("#a5a49d",-1.5,z-far/2-60,-98);}
+  // Beyond the areas: harbour, and bare ground on the land's side of the shore, which has the land on its left. The pieces of the
+  // shore are joined end to start; the longest line goes on straight out of the area at both ends.
+  const lines=(HK_GROUND_DATA[street.id].coast??[]).map(l=>[...l]),same=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<20,far=3000;
+  for(let i=0;i<lines.length;i++)for(let j=0;j<lines.length;j++)if(i!==j&&lines[i].length>1&&lines[j].length>1&&same(lines[i].at(-1),lines[j][0])){lines[i].push(...lines[j].slice(1));lines[j]=[];j=-1;}
+  const reach=l=>l.length?Math.hypot(l.at(-1)[0]-l[0][0],l.at(-1)[1]-l[0][1]):0,shore=lines.sort((p,q)=>reach(q)-reach(p))[0]?.map(([x,z])=>[x/10,z/10])??[];
+  const beyond=(color,y,geometry,order)=>{const o=new T.Mesh(geometry,new T.MeshStandardMaterial({color,roughness:order===-99?.35:1,side:T.DoubleSide}));o.rotation.x=-Math.PI/2;o.position.y=y;o.renderOrder=order;o.material.depthWrite=false;scene.add(o);};
+  if(shore.length>1){const [x,z]=shore[0],[u,v]=shore.at(-1),out=u>x?1:-1;
+    beyond("#35584f",-1.6,new T.PlaneGeometry(2*far,2*far),-99);
+    beyond("#a5a49d",-1.5,new T.ShapeGeometry(new T.Shape([[-out*far,z],...shore,[out*far,v],[out*far,-out*far],[-out*far,-out*far]].map(([x,z])=>new T.Vector2(x,-z)))),-98);}
   // Landmarks a camera stands near come in their close form, the rest of the area in the distant one.
   const stood=[],spots=names.map(n=>SPEC.views[n]).flatMap(v=>[v.eye,v.to]),[west,north,east,south]=street.box;
   // What their glass mirrors is worked out in their own axes, as on the map (src/app.js, toLocal).
@@ -60,7 +65,7 @@ window.done=(async()=>{
     const near=spots.some(p=>Math.hypot(p[0]-x,p[2]-z)<(l.breadth??40)/2+70);
     try{
       await HK_LOADER.load(l.id,near?"close":"map");const m=buildHongKongLandmark(l.id,near?"mapExterior":"map");
-      m.position.set(x,.38+(m.userData.mapDatum??l.mapDatum??0),z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);stood.push(m);m.updateMatrixWorld(true);m.userData.facade?.view?.toLocal.copy(m.matrixWorld).invert();m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
+      m.position.set(x,.38+(m.userData.mapDatum??l.mapDatum??0),z);m.rotation.y=-(l.heading??0)*Math.PI/180;scene.add(m);stood.push(m);m.updateMatrixWorld(true);const view=m.userData.facade?.view;if(view){view.toLocal.copy(m.matrixWorld).invert();if(view.onMap){view.onMap.value=true;eyes.push([view.eye]);}}m.traverse(o=>{if(o.userData?.eye?.isVector3)eyes.push([o.userData.eye]);});
     }catch(error){failed.push(l.id+": "+error.message);}
     dirty=2;
   }

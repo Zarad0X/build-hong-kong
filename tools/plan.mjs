@@ -20,7 +20,7 @@ export const grounds=["量度","照片","推斷"];
 export const least={landmark:{rows:8,own:3,measured:3,photos:3},district:{rows:6,own:2,measured:3,photos:3}};
 
 const blank=c=>!c||/待填|^(?:-|todo|tbd|\.\.\.)$/i.test(c);
-const dated=/\[(\d{4}(?:-\d\d){0,2})[^\]]*\]\((https?:\/\/[^\s)]+(?:\([^\s)]*\)[^\s)]*)?)\)/g;
+const dated=/\[(\d{4}(?:-\d\d){0,2})[^\]]*\]\((https?:\/\/[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)/g;
 const size=/\d(?:[\d.,]*)\s*(?:米|厘米|毫米|公分|m\b|cm\b|mm\b|度|°|層|級|座|扇|間|格|條|根|排|塊|個|道|%)/;
 const vague=/^(?:按照片|照照片|與照片(?:相符|一致)|如照片|大致相符|參考照片|見照片)。?$/;
 

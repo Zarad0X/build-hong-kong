@@ -1,0 +1,70 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "路政署昂船洲大橋單張",
+      "url": "https://www.hyd.gov.hk/tc/information_corner/hyd_factsheets/doc/C_Stonecutters_Bridge.pdf",
+      "kind": "page"
+    },
+    {
+      "label": "路政署英文技術單張",
+      "url": "https://www.hyd.gov.hk/en/information_corner/hyd_factsheets/doc/e_Stonecutters_Bridge.pdf",
+      "kind": "page"
+    },
+    {
+      "label": "奧雅納工程項目資料",
+      "url": "https://www.arup.com/projects/stonecutters-bridge/",
+      "kind": "page"
+    },
+    {
+      "label": "地圖橋線與塔位",
+      "url": "https://www.openstreetmap.org/way/151705898",
+      "kind": "map"
+    },
+    {
+      "label": "葵涌海上交通控制站輪廓",
+      "url": "https://www.openstreetmap.org/way/448895716",
+      "kind": "map"
+    },
+    {
+      "label": "海峽全橋實景照片",
+      "url": "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_and_Kwai_Tsing_Container_Terminals_Hong_Kong_2024_dllu.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "東邊跨橋面與橋塔材質實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Stonecutters%27_Bridge_23-10-2023.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "橋底雙箱與橫樑實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Peeks_through_the_Stonecutters_Bridge_in_June_2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "橋塔與橋面近景",
+      "url": "https://commons.wikimedia.org/wiki/File:Stonecutter_Bridge_Tower-2.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "大橋夜間燈光實景",
+      "url": "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_night_view-3.jpg",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Sunset_with_Stonecutters_Bridge_17-03-2026(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%98%82%E8%88%B9%E6%B4%B2_Stonecutters_Island_%E8%B2%A8%E6%AB%83%E7%A2%BC%E9%A0%AD%E8%B7%AF%E5%8D%97_Container_Port_Road_South_%E6%98%82%E8%88%B9%E6%B4%B2%E5%A4%A7%E6%A9%8B_Stonecutters_Bridge_%E9%9D%92%E6%B2%99%E5%85%AC%E8%B7%AF_Tsing_Sha_Highway_flyover_June_2024_R12S_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SSP_%E6%98%82%E8%88%B9%E6%B4%B2_Stonecutters_Island_%E8%B2%A8%E6%AB%83%E7%A2%BC%E9%A0%AD%E8%B7%AF%E5%8D%97_Container_Port_Road_South_%E6%98%82%E8%88%B9%E6%B4%B2%E5%A4%A7%E6%A9%8B_Stonecutters_Bridge_%E9%9D%92%E6%B2%99%E5%85%AC%E8%B7%AF_Tsing_Sha_Highway_flyover_June_2024_R12S_14.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kwai_Tsing_Container_Terminals_03-06-2024(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Sun_in_Ngong_Shuen_Chau_Bridge_27-07-2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:High_Angle_Rescue_Training_at_Stonecutters_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_201707.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kwai_Tsing_Container_Terminals_aerial_view_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge%2C_Hong_Kong_-_18150868184.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_(7278414304).jpg",
+    "https://commons.wikimedia.org/wiki/File:Stonecutter_Bridge_Tower.jpg",
+    "https://en.wikipedia.org/wiki/Stonecutters_Bridge"
+  ]
+}

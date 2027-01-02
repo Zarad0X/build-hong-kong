@@ -1,0 +1,145 @@
+{
+  "id": "concordia-plaza",
+  "name": "康宏廣場",
+  "english": "Concordia Plaza",
+  "district": "尖沙咀東",
+  "year": null,
+  "builder": "buildConcordiaPlaza",
+  "order": 1111,
+  "coordinates": [
+    114.17847,
+    22.30198
+  ],
+  "heading": 15.8,
+  "height": 98.4,
+  "breadth": 107,
+  "shape": "半座粉紅、半座藍的鏡面玻璃高樓，交界是一格格粉紅藍相間的橫紋；下面是黑石平台，配金色管飾和金色大字。",
+  "credit": "年代和建築師待核",
+  "builtBy": "Zarad0X",
+  "sources": [
+    [
+      "地政總署三維模型（Open3Dhk）",
+      "https://3d.map.gov.hk/"
+    ],
+    [
+      "地政總署樓宇記錄",
+      "https://portal.csdi.gov.hk/"
+    ],
+    [
+      "科學館道正面，晴天（2022）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Concordia_Plaza_Road_May_2022_Px3_02.jpg"
+    ],
+    [
+      "正門與金色大字（2022）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_May_2022_Px3_03.jpg"
+    ],
+    [
+      "圖書館轉角（2022）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg"
+    ],
+    [
+      "正門黃昏（2022）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_TST_East_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_1_Science_Museum_Road_%E5%BA%B7%E5%AE%8F%E5%BB%A3%E5%A0%B4_Concordia_Plaza_November_2022_Px3.jpg"
+    ],
+    [
+      "巴士總站出口（2022）",
+      "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_TST_East_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_1_Science_Museum_Road_%E5%BA%B7%E5%AE%8F%E5%BB%A3%E5%A0%B4_Concordia_Plaza_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Tsim_Sha_Tsui_East_Bus_Terminus_November_2022_Px3_02.jpg"
+    ],
+    [
+      "暢運道一面（2021）",
+      "https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%B2%99%E5%92%80_Tsim_Sha_Tsui_%E6%9A%A2%E9%81%8B%E9%81%93_Cheong_Wan_Road_Concordia_Plaza_December_2021_SS2_01.jpg"
+    ],
+    [
+      "東面（2020）",
+      "https://commons.wikimedia.org/wiki/File:New_East_Ocean_Centre_202007.jpg"
+    ],
+    [
+      "暢運道天橋望東面，陰天（2021）",
+      "https://commons.wikimedia.org/wiki/File:Cheong_Wan_Road_Flyover.jpg"
+    ],
+    [
+      "康達徑（2026）",
+      "https://commons.wikimedia.org/wiki/File:Hong_Tat_Path_2026.jpg"
+    ],
+    [
+      "巴士總站裏面（2020）",
+      "https://commons.wikimedia.org/wiki/File:Tsim_Sha_Tsui_East_Bus_Terminus.jpg"
+    ],
+    [
+      "北面車路與樓腳（2023）",
+      "https://commons.wikimedia.org/wiki/File:AVBWU603_KMB_26_03-01-2023.jpg"
+    ],
+    [
+      "北面巴士總站與金色桁架（2007）",
+      "https://commons.wikimedia.org/wiki/File:HK_TsimShaTsuiEast_BusTerminal.JPG"
+    ],
+    [
+      "暢運道轉角的金色格柵（2013）",
+      "https://commons.wikimedia.org/wiki/File:Science_Museum_Road_near_Cheong_Wan_Road_(Hong_Kong).jpg"
+    ]
+  ],
+  "views": [
+    [
+      "orbit",
+      "整幢"
+    ],
+    [
+      "street",
+      "科學館道"
+    ],
+    [
+      "entrance",
+      "正門"
+    ],
+    [
+      "hall",
+      "大堂"
+    ],
+    [
+      "station",
+      "巴士總站"
+    ],
+    [
+      "library",
+      "圖書館轉角"
+    ],
+    [
+      "corner",
+      "暢運道轉角"
+    ],
+    [
+      "east",
+      "東面"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ],
+    [
+      "night",
+      "夜景"
+    ]
+  ],
+  "scenery": [
+    "studio_only_road_extension",
+    "concordia-plaza_ground"
+  ],
+  "props": [
+    "cladding",
+    "street",
+    "lettering",
+    "railing",
+    "weather",
+    "roadside",
+    "bus"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": -0.6,
+  "focusZoom": 18,
+  "pinBearing": 20
+}

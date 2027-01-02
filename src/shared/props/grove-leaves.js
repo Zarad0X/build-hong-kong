@@ -95,13 +95,15 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
   const limb = (into, pts, r0, r1, sides, col) => tube(into, pts, t => mix(r0, r1, Math.pow(t, .8)), sides, typeof col === "function" ? col : () => col, { uRepeat: Math.max(1, Math.round(r0 * 9)), vScale: 1.8 });
   const jit = r => V(r() - .5, r() - .5, r() - .5);
 
-  function tree(x, y, z, height, { kind = "camphor", spread, lean = .04, thin = 0, tint, seed: s = 0 } = {}) {
+  function tree(x, y, z, height, { kind = "camphor", spread, lean = .04, thin = 0, leaf = 1, tint, seed: s = 0 } = {}) {
+    // leaf: the size of the leaves, 1 = 6 to 11 cm. A closed crown gets more cards to match; an open one stays as airy as it is.
+    if (!(leaf >= .4 && leaf <= 1)) throw new Error(`HK_PROPS.grove.tree: leaf is .4 to 1, not ${leaf}.`);
     const K = tinted(pick(TREES, kind, "tree"), tint), r = near("tree" + kind + s), R = (spread ?? height * K.wide * (.88 + .24 * r())) / 2, depth = height * K.crown, y0 = y + height - depth, la = r() * TAU;
     const hue = [.92 + .16 * r(), .94 + .12 * r(), .86 + .24 * r()], at = t => V(x + Math.cos(la) * lean * height * t * t, y + height * t, z + Math.sin(la) * lean * height * t * t), g = height * .017 + .03;
     const bark = p => { const k = (.72 + .4 * noise3(p.x * 4, p.y * 3, p.z * 4, 3)) * (.7 + .3 * smooth(y, y + .6, p.y)); return K.bark.map(v => v * k); };
     const mid = at(1 - K.crown * .5), leafAt = (p, out, k, cell = K.leaf, flat = 0, scale = 1) => {
       // Light from above and outside; leaves deep in the crown stay dark, which gives the lobes their edges.
-      const high = (p.y - y0) / depth, lit = (.44 + .5 * smooth(-.7, .9, out.y) + .22 * clamp(high)) * mix(.55, 1.06, k) * (.86 + .28 * r()), size = CELL[cell].metres * scale * (.72 + .28 * r());
+      const high = (p.y - y0) / depth, lit = (.44 + .5 * smooth(-.7, .9, out.y) + .22 * clamp(high)) * mix(.55, 1.06, k) * (.86 + .28 * r()), size = CELL[cell].metres * scale * leaf * (.72 + .28 * r());
       const hang = kind === "paperbark", face = flat ? V((r() - .5) * .5, 1, (r() - .5) * .5).normalize() : out.clone().addScaledVector(jit(r), 1.5).add(V(0, .35, 0)).normalize(), up = hang ? V((r() - .5) * .5, -1, (r() - .5) * .5) : jit(r).cross(face).normalize(); if (hang) up.addScaledVector(face, -up.dot(face)).normalize();
       card(p, face, up, cell, size, out.clone().multiplyScalar(.8).add(V(0, .55, 0)).normalize(), K.tone.map((v, i) => v * hue[i] * lit), r);
     };
@@ -131,7 +133,7 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
           const q = arm[f === O.forks ? 6 : 3 + f % 4], last = f === O.forks, b = a + (last ? r() - .5 : (f % 2 ? 1 : -1) * (.35 + 1.1 * r())), l = R * (last ? .2 : .3 + .26 * r()), tip = q.clone().add(V(Math.cos(b) * l, l * O.rise * (last ? 1.3 : .35 + .6 * r()), Math.sin(b) * l)); tip.y = Math.min(tip.y, y + height * (.9 + .06 * r()));
           const twig = bezier(q, q.clone().lerp(tip, .5).add(V(Math.cos(b) * l * .14, -l * .08, Math.sin(b) * l * .14)), tip, 3); limb(wood, twig, g * .27, .014, 3, bark);
           for (const [c, size] of [[tip, 1], [twig[2].clone().addScaledVector(jit(r), R * .16), .8]]) {
-            const cr = R * O.clump * size * (.8 + .4 * r()), n = Math.max(3, Math.round((5 + cr * cr * 6.4) * (1 - thin))), o = V((c.x - mid.x) / R, (c.y - mid.y) / (depth * .5), (c.z - mid.z) / R);
+            const cr = R * O.clump * size * (.8 + .4 * r()), n = Math.max(leaf < 1 ? 1 : 3, Math.round((5 + cr * cr * 6.4) * (1 - thin))), o = V((c.x - mid.x) / R, (c.y - mid.y) / (depth * .5), (c.z - mid.z) / R);
             if (size < 1) limb(wood, [q.clone().lerp(c, .6), c.clone().add(V(0, cr * .3, 0))], .022, .008, 3, bark);
             for (let k = 0; k < n; k++) { const d = jit(r).multiplyScalar(1.35); d.y *= .7; leafAt(c.clone().addScaledVector(d, cr), d.normalize().multiplyScalar(.5).addScaledVector(o, .6).normalize(), .62 + .4 * clamp(o.length()), K.leaf, 0, slim ? .72 : .54); }
           }
@@ -154,7 +156,7 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
       for (let k = 0; k < 3; k++) { const q = arm[2 + k % 2], o = jit(r).normalize(); o.y = Math.abs(o.y) * .5 + .1; limb(wood, [q, q.clone().add(V(o.x * L.r * .8, o.y * L.v * .9, o.z * L.r * .8))], g * .2, .008, 3, bark); }
     }
     for (const [i, L] of lobes.entries()) {
-      const area = 4 * Math.PI * Math.pow((Math.pow(L.r * L.r, 1.6) + 2 * Math.pow(L.r * L.v, 1.6)) / 3, 1 / 1.6), count = Math.max(8, Math.round(area * (K.leaf === "broad" ? 1.25 : 1.05) * (1 - thin)));
+      const area = 4 * Math.PI * Math.pow((Math.pow(L.r * L.r, 1.6) + 2 * Math.pow(L.r * L.v, 1.6)) / 3, 1 / 1.6), count = Math.max(8, Math.round(area * (K.leaf === "broad" ? 1.25 : 1.05) * (1 - thin) / (leaf * leaf)));
       for (let j = 0; j < count; j++) {
         const Y = 1 - 2 * (j + .5) / count, a = j * 2.399963 + i, q = Math.sqrt(1 - Y * Y), d = V(Math.cos(a) * q, Y, Math.sin(a) * q), k = .56 + .5 * noise3(d.x * 1.9 + s, d.y * 1.9 + i, d.z * 1.9, 17) + .1 * r(), p = L.c.clone().add(V(d.x * L.r * k, d.y * L.v * k, d.z * L.r * k));
         // Not inside another lobe, and little hangs under the crown.

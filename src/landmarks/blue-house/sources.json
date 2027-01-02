@@ -1,0 +1,71 @@
+{
+ "status": "draft",
+ "sources": [
+  {
+   "label": "藍屋地圖輪廓（OSM）",
+   "url": "https://www.openstreetmap.org/way/405793051",
+   "kind": "map"
+  },
+  {
+   "label": "黃屋與橙屋地圖輪廓（OSM）",
+   "url": "https://www.openstreetmap.org/way/742102542",
+   "kind": "map"
+  },
+  {
+   "label": "維基百科：藍屋",
+   "url": "https://zh.wikipedia.org/wiki/%E8%97%8D%E5%B1%8B",
+   "kind": "page"
+  },
+  {
+   "label": "藍屋正立面與景星街轉角（2023）",
+   "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Blue_House.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "藍屋石水渠街近景（2025）",
+   "url": "https://commons.wikimedia.org/wiki/File:Blue_House_in_February_2025.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "石水渠街與藍屋街景（2025）",
+   "url": "https://commons.wikimedia.org/wiki/File:Stone_Nullah_Lane_in_June_2025.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "華陀醫院門樓與林鎮顯醫館（2021）",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9F%B3%E6%B0%B4%E6%B8%A0%E8%A1%97_Stone_Nullah_Street_%E8%8F%AF%E9%99%80%E9%86%AB%E9%99%A2_blue_house_clinic_January_2021_SS2_18.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "黃屋慶雲街立面（2021）",
+   "url": "https://commons.wikimedia.org/wiki/File:%E7%81%A3%E4%BB%94_Wan_Chai_%E6%85%B6%E9%9B%B2%E8%A1%97_Hing_Wan_Street_%E9%BB%83%E5%B1%8B_Yellow_House,_2021.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "慶雲街路牌與74A側牆（2026）",
+   "url": "https://commons.wikimedia.org/wiki/File:Hing_Wan_Street_2026.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "橙屋與景星街庭院殘牆（2021）",
+   "url": "https://commons.wikimedia.org/wiki/File:%E7%81%A3%E4%BB%94_Wan_Chai_%E6%99%AF%E6%98%9F%E8%A1%97_King_Sing_Street_%E6%A9%99%E5%B1%8B_Orange_House,_2021.jpg",
+   "kind": "photo_or_gallery"
+  },
+  {
+   "label": "後院開放空間與聯通橋（2019）",
+   "url": "https://commons.wikimedia.org/wiki/File:Blue_House_new_courtyard_201904.jpg",
+   "kind": "photo_or_gallery"
+  }
+ ],
+ "tile_recipes": [],
+ "reference_urls": [
+  "https://commons.wikimedia.org/wiki/File:Blue_House,_Hong_Kong.jpg",
+  "https://commons.wikimedia.org/wiki/File:Blue_House_in_2020.jpg",
+  "https://commons.wikimedia.org/wiki/File:Blue_House_No_74A_GF_2019.jpg",
+  "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9F%B3%E6%B0%B4%E6%B8%A0%E8%A1%97_Stone_Nullah_Street_blue_House_shop_January_2021_SS2_20.jpg",
+  "https://commons.wikimedia.org/wiki/File:King_Sing_Street,_Wan_Chai_in_August_2022.jpg",
+  "https://commons.wikimedia.org/wiki/File:T-shaped_street_signs_at_King_Sing_Street,_Wan_Chai_in_February_2025.jpg",
+  "https://commons.wikimedia.org/wiki/File:T-shaped_street_signs_at_King_Sing_Street,_Wan_Chai_in_October_2025.jpg",
+  "https://commons.wikimedia.org/wiki/File:A_clinic_run_by_a_kung_fu_master_%E6%9E%97%E9%8E%AE%E9%A1%AF_-_Blue_House_in_February_2025_(cropped).jpg"
+ ]
+}

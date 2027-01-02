@@ -6,14 +6,14 @@ window.ConcordiaPlazaClose=k=>{
   const inner=group("halls"),night=group("night"),detail="viewer",rnd=hk.rng(1994),both={side:T.DoubleSide},lights=[];
   const glow=(color,day,dark,more={})=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day,...both,...more});lights.push([m,day,dark]);return m;};
   const C={
-    clear:clad.glass(std("#2a2f2e",.06,.1,{transparent:true,opacity:.2,depthWrite:false}),{sky:"#8f9ea3",up:"#66757a",town:"#2c2e2d",pane:[.9,1.1],tilt:.15,bow:.15,mirror:.3,joint:0,across:30,roofs:22,uv:true}),
+    slot:std("#8d9294",.6),frame:std("#a4a8a9",.5,.1),
     marble:clad.tile(std("#d9cdb6",.25,0,both),{color:"#d9cdb6",grout:"#b5a88f",size:[900,900],joint:3,vary:.06,gloss:.5}),
-    cream:glow("#d8c28e",.22,.5),ceil:glow("#eadfbf",.25,.55),cove:glow("#ffe2a0",.9,1.7),mural:glow("#c9a03e",.3,.6),
-    skirt:glow("#c9c3ae",.15,.35),step:std("#7d8a80",.6,.1),tread:std("#4c4c4b",.5,.5),rail:std("#23211f",.5),steel:std("#b9bbb8",.3,.8),balus:std("#b8c9c2",.1,0,{transparent:true,opacity:.28,depthWrite:false,...both}),
+    cream:glow("#d8c28e",.22,.5),ceil:glow("#eadfbf",.25,.55),cove:glow("#ffe2a0",.9,1.7),mural:glow("#d2b978",.24,.5),
+    skirt:glow("#c9c3ae",.15,.35),step:std("#7d8a80",.6,.1),tread:std("#4c4c4b",.5,.5),rail:std("#23211f",.5),steel:std("#b9bbb8",.35,.25),balus:std("#b8c9c2",.1,0,{transparent:true,opacity:.28,depthWrite:false,...both}),
     vase:std("#cfc7b0",.35,.1),leaf:std("#41603a",.8),bloom:std("#b56a86",.8),
-    tile:clad.tile(std("#c2a468",.5,0,both),{color:"#c2a468",grout:"#8f7a50",size:[45,145],joint:5,vary:.12,gloss:.3}),dado:std("#1f1e20",.3,.05,both),
-    yellow:std("#c8961f",.55,.1,{emissive:"#4f3606",emissiveIntensity:.35}),seam:std("#9c7212",.55,.1,{emissive:"#332203",emissiveIntensity:.3}),grille:std("#b9b6ab",.6,.2),
-    concrete:std("#56524b",.95,0,both),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
+    tile:clad.tile(std("#c2a468",.5,0,{...both,emissive:"#5c4826",emissiveIntensity:.22}),{color:"#c2a468",grout:"#8f7a50",size:[45,145],joint:5,vary:.12,gloss:.3}),dado:std("#1f1e20",.3,.05,both),
+    yellow:glow("#c29024",.13,.2),seam:glow("#8c6716",.1,.15),grille:std("#b9b6ab",.6,.2),
+    concrete:std("#5e5a52",.95,0,{...both,emissive:"#2c281f",emissiveIntensity:.5}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
     granite:clad.tile(std("#b9b5aa",.8),{color:"#b9b5aa",grout:"#8d897f",size:[900,450],joint:4,vary:.1,gloss:.05}),tactile:std("#d1a83c",.85),
     paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
   const own=(name,geo,m,list,g=inner)=>{const I=new T.InstancedMesh(geo,m,list.length),o=new T.Object3D();I.name=name;list.forEach(([x,y,z,ry=0,sx=1,sy=sx,sz=sx],i)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(sx,sy,sz);o.updateMatrix();I.setMatrixAt(i,o.matrix);});I.castShadow=true;g.add(I);return I;};
@@ -30,7 +30,7 @@ window.ConcordiaPlazaClose=k=>{
   const LAD=[-35.45,-31.95,-28.35,-21.3,-17.8,-14.2,-6.9,-2,2.65].map(s);
   for(let u=56.3-2.24*25;u<S.L-1;u+=2.24)for(const c of [10.5,12,13.5,15]){const a=c+.38,b=c+1.5;
     if(u<.6||(c>14&&u<TALL+.5)||(u>s(3.1)&&u<s(4.5))||(c<11&&LAD.some(v=>Math.abs(v-u)<.55)))continue;
-    rect(podium,M.dark,S,u-.04,u+.04,a+.02,b-.02,.012);for(const e of [-.06,.04])box(podium,C.steel,S,u+e,u+e+.022,a,b,0,.03);for(const y of [a,b-.02])box(podium,C.steel,S,u-.06,u+.062,y,y+.02,0,.03);}
+    rect(podium,C.slot,S,u-.05,u+.03,a+.02,b-.05,.008);rect(podium,M.dark,S,u-.05,u+.055,b-.05,b,.009);for(const e of [-.07,.035])box(podium,C.frame,S,u+e,u+e+.022,a,b,0,.03);box(podium,C.frame,S,u-.07,u+.057,a,a+.02,0,.03);}
   // white runs down the stone: under the name, the slots, the beam and the belts (May 2022)
   {const art=hk.canvas(256,256,c=>{c.clearRect(0,0,256,256);for(let i=0;i<46;i++){const x=rnd()*256,y=rnd()*60,h=40+rnd()*150,w=1+rnd()*5,g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,`rgba(205,210,212,${.1+rnd()*.3})`);g.addColorStop(1,"rgba(205,210,212,0)");c.fillStyle=g;c.fillRect(x,y,w,h);}}),run=new T.MeshStandardMaterial({map:art,transparent:true,opacity:.5,roughness:.7,depthWrite:false});
     for(const [F,u0,u1,y0,y1] of [[S,56,65,12.3,13.9],[S,67,74,12.2,13.9],[S,44.5,54,12.4,14.5],[S,3,30,11.6,14.4],[S,30,43,11.6,14.4],[S,37,74.5,15.6,16.9],[W,1,21,11.8,14],[W,1,21,15.5,19.6],[N,1,22,11.8,14],[N,1,22,15.5,19.6],[W,3,21,4.9,6.05],[S,44,48.6,2.3,6]])for(let u=u0;u<u1;u+=3.2){const b=Math.min(u1,u+3.2),t=rnd();face(podium,run,[F.at(u,y0,.018),F.at(b,y0,.018),F.at(b,y1,.018),F.at(u,y1,.018)],[[t,0],[t+(b-u)/3.2,0],[t+(b-u)/3.2,1],[t,1]],[F.n[0],0,F.n[1]]);}}
@@ -47,6 +47,9 @@ window.ConcordiaPlazaClose=k=>{
     const room=plan([...RING.slice(0,5),[BLOCK,-3.84],[BLOCK,DOOR],[U1,DOOR],R_,E]);flat(inner,C.marble,room,.1);flat(inner,C.ceil,plan(body),9.62,-1);
     flat(inner,C.ceil,plan([[BLOCK+.1,DOOR-.3],[U1,DOOR-.3],[U1,-4.6],[68.6,-4.6],...RING.slice(4,6).reverse(),[BLOCK+.1,-3.9]]),6.3,-1);
     for(const [p,q,y0] of [[RING[0],E,0],[E,R_,0],[R_,[U1,DOOR],0]])rect(inner,p===E?C.mural:C.cream,between(p,q),0,Math.hypot(p[0]-q[0],p[1]-q[1]),y0,9.62,-.12);
+    // the gilt wall behind the doors: photographs show its colour and unrest, not its picture, so this is a plain beaten surface
+    {const art=hk.canvas(512,512,c=>{c.fillStyle="#b8892c";c.fillRect(0,0,512,512);for(let i=0;i<420;i++){const x=rnd()*512,y=rnd()*512,a=18+rnd()*60,g=c.createRadialGradient(x,y,0,x,y,a),v=rnd();g.addColorStop(0,v>.5?"rgba(246,214,120,.34)":"rgba(104,68,16,.3)");g.addColorStop(1,"rgba(160,110,30,0)");c.fillStyle=g;c.fillRect(x-a,y-a,2*a,2*a);}}),m=std("#fff",.4,.15,{map:art,emissive:"#fff",emissiveMap:art,emissiveIntensity:.3,...both});lights.push([m,.3,.75]);
+      const F=between([69.4,-15.6],[U1,-15.6]);face(inner,m,[F.at(0,UP+.1,-4),F.at(F.L,UP+.1,-4),F.at(F.L,9.5,-4),F.at(0,9.5,-4)],[[0,0],[1,0],[1,1],[0,1]]);const G=between([58.2,-17.5],[69.3,-17.5]);face(inner,m,[G.at(0,.1,0),G.at(G.L,.1,0),G.at(G.L,UP-.4,0),G.at(0,UP-.4,0)],[[0,0],[1,0],[1,.6],[0,.6]]);}
     // linings of the piers, seen from inside
     RING.slice(1).forEach((q,i)=>{const n=p=>{const d=[p[0]-65,p[1]+14],l=Math.hypot(...d);return [65+d[0]/l*9.82,-14+d[1]/l*9.82];},F=between(n(RING[i]),n(q)),L=F.L,low=i<4;pierced(inner,C.cream,F,0,L,low?.1:6.3,9.62,[...(low?[[.48,L-.48,.1,2.5,0,null]]:[]),[.48,L-.48,low?3.05:7.35,9.1,0,null]]);});
     for(const r of [3.1,5.4]){const g=new T.RingGeometry(r,r+.35,48);g.rotateX(Math.PI/2);const m=new T.Mesh(g,C.cove);m.position.set(...S.at(64,9.58,-13.2));inner.add(m);}
@@ -77,11 +80,11 @@ window.ConcordiaPlazaClose=k=>{
   {const wallIn=(a,b)=>{const F=frameOf(a,b);rect(inner,C.tile,F,0,F.L,1,6.05);rect(inner,C.dado,F,0,F.L,.06,1,.01);box(inner,C.red,F,0,F.L,1,1.05,0,.05);};
     for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
     const back=between([54.9,-20.15],[U1,-20.15]);rect(inner,C.tile,back,0,back.L,.06,6.05,-.02);const side=between([54.9,-12.3],[54.9,-20.15]);rect(inner,C.tile,side,0,side.L,.06,6.05,.02);
-    for(const [x,z] of [[-20,12],[-20,-3],[-7,12],[7,12],[7,-4],[19,-4],[19,12],[7,24]])crate(podium,M.stone,x-.5,x+.5,.06,6.05,z-.5,z+.5);
+    for(const [x,z] of [[-20,12],[-20,-3],[-7,12],[7,12],[7,-4],[19,-4],[19,12],[7,24]])crate(podium,M.jet,x-.5,x+.5,.06,6.05,z-.5,z+.5);
     const duct=(x0,x1,z0,z1,y0,y1)=>{crate(inner,C.yellow,x0,x1,y0,y1,z0,z1);const along=x1-x0>z1-z0,e=.035;for(let t=(along?x0:z0)+.6;t<(along?x1:z1)-.1;t+=1.2)along?crate(inner,C.seam,t,t+.05,y0-e,y1,z0-e,z1+e):crate(inner,C.seam,x0-e,x1+e,y0-e,y1,t,t+.05);};
-    duct(-5.1,-2.9,-8,29,4.75,5.85);duct(-25,-5.1,20.6,22,4.9,5.8);duct(-25,-5.1,8,9.3,5,5.8);duct(-2.9,30,8,9.6,4.9,5.8);duct(2.6,4.2,-11,8,5,5.8);duct(-2.9,13,20.5,22.3,4.8,5.8);duct(14,15.2,-11,8,5.1,5.8);duct(23,24.6,-11,8,4.95,5.8);
+    duct(-5.1,-2.9,-8,29,4.75,5.85);duct(-13.5,-5.1,22.4,24,4.75,5.85);duct(-25,-5.1,14.8,16.1,4.9,5.8);duct(-25,-5.1,6.4,7.7,5,5.8);duct(-2.9,30,8,9.6,4.9,5.8);duct(2.6,4.2,-11,8,5,5.8);duct(-2.9,13,20.5,22.3,4.8,5.8);duct(14,15.2,-11,8,5.1,5.8);duct(23,24.6,-11,8,4.95,5.8);
     crate(inner,C.yellow,-5,-3,2,4.8,25,27);for(const y of [2.6,3.2,3.8,4.4])crate(inner,C.seam,-5.03,-2.97,y,y+.04,24.97,27.03);crate(inner,C.grille,-5,-3,.5,2,25,27);for(let y=.6;y<1.95;y+=.12)crate(inner,C.concrete,-5.02,-2.98,y,y+.035,24.98,27.02);
-    for(let z=-9;z<28;z+=5.2)crate(inner,C.concrete,-26,31,5.86,6.04,z,z+.5);
+    for(let z=-9;z<28;z+=5.2)crate(inner,C.concrete,Math.max(-26,(z-11.2)/.6354-36.4),z>21?12:31,5.86,6.04,z,z+.5);
     // islands between the lanes, with red rails and stop posts; the plates on the posts are left blank
     for(const x of [-16.5,13,22])for(const [z0,z1] of x<0?[[-8,16]]:x>20?[[-10,20]]:[[-10,22]]){crate(inner,C.kerb,x-.9,x+.9,.06,.2,z0,z1);for(const y of [.72,1.15])crate(inner,C.red,x+.6,x+.65,y,y+.05,z0+1,z1-1);for(let z=z0+1;z<=z1-1;z+=2)crate(inner,C.red,x+.6,x+.65,.2,1.18,z,z+.05);
       for(const z of [z0+2,(z0+z1)/2]){crate(inner,C.red,x-.5,x-.44,.2,2.6,z,z+.06);const m=new T.Mesh(new T.CylinderGeometry(.27,.27,.04,20),C.red);m.rotation.z=Math.PI/2;m.position.set(x-.47,2.75,z+.03);inner.add(m);const q=new T.Mesh(new T.PlaneGeometry(.34,.24),C.paper);q.position.set(x-.445,2.76,z+.03);q.rotation.y=Math.PI/2;inner.add(q);}}
@@ -117,7 +120,7 @@ window.ConcordiaPlazaClose=k=>{
   return ()=>{
     // the polished stone keeps its polish (its white runs are drawn above); belts, decks, slabs and the station age
     const aged=window.HK_PROPS.weather({hk,seed:7});aged(M.band,"stone",{runs:.45,foot:0,broad:.14});for(const m of [M.deck,M.slab,M.roof])aged(m,"concrete",{broad:.35,runs:.15});
-    aged(C.concrete,"concrete",{broad:.3});aged(M.floor,"concrete",{broad:.4,patch:.15});for(const m of [C.tile,C.yellow,M.soffit,M.inside])aged(m,"shade");aged.finish(root);
-    root.userData.setPreviewView=v=>{const dark=v==="night";night.visible=dark;hk.strength.value=dark?.13:1;for(const [m,a,b] of lights)m.emissiveIntensity=dark?b:a;M.letter.emissiveIntensity=dark?.9:.35;};root.userData.setPreviewView("orbit");
+    aged(C.concrete,"concrete",{broad:.3});aged(M.floor,"concrete",{broad:.4,patch:.15});aged(M.soffit,"shade");aged.finish(root);
+    root.userData.setPreviewView=v=>{const dark=v==="night";night.visible=dark;hk.strength.value=dark?.13:1;for(const [m,a,b] of lights)m.emissiveIntensity=dark?b:a;M.letter.emissiveIntensity=dark?.9:.35;M.clear.opacity=dark?.1:.5;};root.userData.setPreviewView("orbit");
   };
 };

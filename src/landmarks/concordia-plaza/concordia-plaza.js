@@ -22,20 +22,22 @@ window.buildConcordiaPlaza=detail=>{
   const NEAR={across:42,roofs:60}; // New East Ocean Centre stands this close on the east side
   // Black granite, polished. Above the grey belt tall courses of 0.56 m slabs (two high, pale sealant upright) alternate with
   // thin ones set off by half a slab, 1.5 m from course to course; below it slabs of 0.86 by 0.67 m with pale ledges (2022-05).
-  function stones(){const black="#4b4643",t=(color,o)=>clad.tile(std(color,.38,.05,{side:T.DoubleSide}),{color,grout:"#2a2729",joint:far?14:7,bond:0,vary:.10,gloss:.5,tilt:.09,sky:"#b4c0c9",up:"#8fa3b4",town:"#57504b",uv:true,across:60,roofs:22,...o});
-    return {stone:t(black,{size:[560,560],grout:"#6f6d6c",at:[.3,0]}),thin:t(black,{size:[560,380],grout:"#5d5b5a",at:[.02,0]}),low:t("#433c38",{size:[860,667],at:[.1,.133]}),trim:std("#8d9092",.5)};}
+  function stones(){const black="#565355",t=(color,o)=>clad.tile(std(color,.38,.05,{side:T.DoubleSide}),{color,grout:"#2a2729",joint:far?14:7,bond:0,vary:.10,gloss:.58,tilt:.09,sky:"#c3ccd3",up:"#9fb0be",town:"#57504b",uv:true,across:60,roofs:22,...o});
+    return {stone:t(black,{size:[560,560],grout:"#85868a",joint:far?16:11,at:[.3,0]}),thin:t(black,{size:[560,380],grout:"#77777a",at:[.02,0]}),low:t("#564c47",{size:[860,667],at:[.1,.133]}),trim:std("#8d9092",.5,0,{side:T.DoubleSide}),jet:t("#2b292b",{size:[900,900],grout:"#4a484a",at:[.45,0]})};}
   const COURSE=15-1.5*6,LEDGE=[.77,2.1,3.48,4.73]; // foot of a thin course; feet of the pale ledges
   const M={
     pink:glass(PINK),pinkE:glass(PINK,NEAR),blue:glass(BLUE),blueE:glass(BLUE,NEAR),
     recess:glass({sky:"#2f4a6a",up:"#22395a",town:"#182838"}), // two walls of the corner mirror each other: 2021-12
     ...stones(),
-    band:clad.tile(std("#74777a",.5),{color:"#74777a",grout:"#4a4b4d",size:[860,900],joint:6,vary:.05,gloss:.25,uv:true}),
+    band:clad.tile(std("#84878a",.5),{color:"#84878a",grout:"#4a4b4d",size:[860,900],joint:6,vary:.05,gloss:.25,uv:true}),
     gold:std("#cda868",.42,.3,{emissive:"#6a5026",emissiveIntensity:.42}),letter:std("#dcb869",.34,.45,{emissive:"#5c441c",emissiveIntensity:.35}),edge:std("#a87e3c",.4,.45,{emissive:"#3a2a10",emissiveIntensity:.3}),mullion:std("#8f7150",.45,.4),
     window:clad.glass(std("#1c2a33",.15,.1),{sky:"#7fa9c4",up:"#4f7d9c",town:"#22313b",pane:[1.5,.85],tilt:.2,bow:.3,mirror:.8,uv:true}),
-    louvre:std("#2f2619",.8,0),grey:clad.glass(std("#a89fa3",.6,0),{sky:"#bdb3ba",up:"#c4bcc2",town:"#8d8590",pane,tilt:.25,bow:.3,mirror:.8,joint:0,uv:true}),dark:std("#15151a",.9,0,{side:T.DoubleSide}),post:clad.tile(std("#2b2a2e",.3,.05),{color:"#2b2a2e",grout:"#55545a",size:[1885,900],joint:10,vary:.05,gloss:.6,tilt:.1,sky:"#a9b4bd",town:"#3d3a3a",across:30,roofs:22}),soffit:std("#232228",.7),inside:std("#3b3128",.9,0,{side:T.DoubleSide}),
+    step:std("#4b4947",.6),louvre:std("#2f2619",.8,0),grey:clad.glass(std("#a89fa3",.6,0),{sky:"#bdb3ba",up:"#c4bcc2",town:"#8d8590",pane,tilt:.25,bow:.3,mirror:.8,joint:0,uv:true}),dark:std("#15151a",.9,0,{side:T.DoubleSide}),post:clad.tile(std("#2b2a2e",.3,.05),{color:"#2b2a2e",grout:"#55545a",size:[1885,900],joint:10,vary:.05,gloss:.6,tilt:.1,sky:"#a9b4bd",town:"#3d3a3a",across:30,roofs:22}),soffit:std("#232228",.7),inside:std("#4d4942",.9,0,{side:T.DoubleSide,emissive:"#2a251c",emissiveIntensity:.35}),
     duct:std("#a87a28",.8,0,{emissive:"#4a310e",emissiveIntensity:.3}),gallery:std("#b9ab94",.85,0,{emissive:"#6a5636",emissiveIntensity:.3}),hall:clad.glass(std("#2b2620",.3,0,{emissive:"#4a3820",emissiveIntensity:.15}),{sky:"#7d8a90",up:"#4a5255",town:"#2a2723",pane:[.9,1.15],tilt:.2,bow:.2,mirror:.45,uv:true}),
     deck:std("#b8a89f",.95),roof:std("#94866f",.95),plant:std("#8b7f6e",.95),slab:std("#9a9086",.9),back:std("#8d8579",.9),chiller:std("#a59c90",.7),fan:std("#7a3f28",.8),
     floor:std("#6a6762",.95),pave:std("#a5665a",.95)};
+
+  if(!far)M.clear=clad.glass(std("#1d201f",.06,.1,{transparent:true,opacity:.5,depthWrite:false}),{sky:"#8f9ea3",up:"#66757a",town:"#2c2e2d",pane:[.9,1.1],tilt:.15,bow:.15,mirror:.3,joint:0,across:30,roofs:22,uv:true}); // the hall is built behind it
 
   // ---- polygons are gathered by material and built at the end; uv in metres. `out` is the way a face must look.
   const sheets=new Map(),key=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3();
@@ -182,8 +184,9 @@ window.buildConcordiaPlaza=detail=>{
   const flight=(F,P,deep)=>{for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],q=[F.at(a[0],0,deep),F.at(b[0],0,deep),F.at(b[0],b[1],deep),F.at(a[0],a[1],deep)];face(podium,M.low,q,[[a[0],0],[b[0],0],[b[0],b[1]],[a[0],a[1]]],[F.n[0],0,F.n[1]]);
       face(podium,M.low,[F.at(a[0],0,deep-.3),F.at(b[0],0,deep-.3),F.at(b[0],b[1],deep-.3),F.at(a[0],a[1],deep-.3)],[[a[0],0],[b[0],0],[b[0],b[1]],[a[0],a[1]]],[-F.n[0],0,-F.n[1]]);
       face(podium,M.band,[F.at(a[0],a[1],deep),F.at(b[0],b[1],deep),F.at(b[0],b[1],deep-.3),F.at(a[0],a[1],deep-.3)],null,[0,1,0]);beam(gilt,M.gold,F.at(a[0],a[1]-.25,deep+.06),F.at(b[0],b[1]-.25,deep+.06),.1,.14);
+      if(Math.abs(b[1]-a[1])<.01&&b[1]<3){const w=Math.sign(b[0]-a[0]),top=b[1]-1.05,m=Math.max(2,Math.round(top/.17));for(let k=0;k<m;k++){const e=b[0]+w*(.95-.29*k);box(podium,M.step,F,Math.min(a[0],e),Math.max(a[0],e),k?top*k/m:0,top*(k+1)/m,.02,deep-.3);}continue;}
       const n=Math.max(1,Math.round(Math.abs(b[1]-a[1])/.165)),lo=v=>Math.max(.05,v-1.05);
-      for(let k=0;k<n;k++){const u0=a[0]+(b[0]-a[0])*k/n,u1=a[0]+(b[0]-a[0])*(k+1)/n,y=Math.max(lo(a[1]+(b[1]-a[1])*k/n),lo(a[1]+(b[1]-a[1])*(k+1)/n));box(podium,M.band,F,Math.min(u0,u1),Math.max(u0,u1),Math.max(0,y-.5),y,.02,deep-.3);}}
+      for(let k=0;k<n;k++){const u0=a[0]+(b[0]-a[0])*k/n,u1=a[0]+(b[0]-a[0])*(k+1)/n,y=Math.max(lo(a[1]+(b[1]-a[1])*k/n),lo(a[1]+(b[1]-a[1])*(k+1)/n));box(podium,M.step,F,Math.min(u0,u1),Math.max(u0,u1),Math.max(0,y-.5),y,.02,deep-.3);}}
     for(const u of [P[0][0]]){const f=F.at;face(podium,M.low,[f(u,0,0),f(u,0,deep),f(u,P[0][1],deep),f(u,P[0][1],0)],[[0,0],[deep,0],[deep,P[0][1]],[0,P[0][1]]],[-F.d[0]*Math.sign(P[1][0]-P[0][0]),0,-F.d[1]*Math.sign(P[1][0]-P[0][0])]);}};
   flight(W,[[wz(-13.7),7.6],[wz(-7.4),7.6],[wz(2),2.05],[wz(5.2),2.05]],1.65);
   flight(N,[[nx(-24.6),7.75],[nx(-17.6),7.75],[nx(-8.7),2.5],[nx(-6.6),2.5]],2.6);
@@ -220,7 +223,7 @@ window.buildConcordiaPlaza=detail=>{
   // cameras (2022-05, 2022-11), which agree to half a metre. The hall is part of a circle: four bays with doors left of the
   // black column, two more above the canopy; then a glazed corner and three pairs of doors.
   const U0=s(6.75),U1=s(24.75),RING=Array.from({length:7},(_,i)=>{const a=(-80.2+16.8*i)*Math.PI/180;return [65+10.2*Math.sin(a),-14+10.2*Math.cos(a)];}),DOOR=-1.9,BLOCK=64;
-  const at2=(u,o)=>{const p=S.at(u,0,o);return [p[0],p[2]];},plan=P=>P.map(p=>at2(...p)),between=(p,q)=>frameOf(at2(...p),at2(...q),-1),pane2=far?M.hall:null;
+  const at2=(u,o)=>{const p=S.at(u,0,o);return [p[0],p[2]];},plan=P=>P.map(p=>at2(...p)),between=(p,q)=>frameOf(at2(...p),at2(...q),-1),pane2=far?M.hall:M.clear;
   // gilt tracery: a frame, a bar to each side at every row, three uprights in the middle tied by pairs of short bars
   const tracery=(F,a,b,y0,y1,n,o)=>{const c=(a+b)/2,h=(y1-y0)/n,w=.035,bx=(u0,u1,v0,v1)=>box(gilt,M.gold,F,u0,u1,v0,v1,o-.05,o+.04);
     for(const u of [a+.05,b-.05])bx(u-.06,u+.06,y0,y1);for(const y of [y0+.05,y1-.05])bx(a,b,y-.06,y+.06);for(const k of [-.19,0,.19])bx(c+k-w*.8,c+k+w*.8,y0,y1);
@@ -228,18 +231,18 @@ window.buildConcordiaPlaza=detail=>{
     if(!far)for(let i=0;i<=n;i+=Math.max(2,Math.round(n/3)))for(const k of [.12,.34]){const y=Math.min(y1-.2,y0+h*i+k*(i===n?-1:1));bx(c-.19,c+.19,y-.025,y+.025);}};
   const leaves=(F,a,b,y1,o)=>{const c=(a+b)/2;for(const u of [a+.05,c-.045,c+.045,b-.05])box(gilt,M.gold,F,u-.045,u+.045,.02,y1,o-.05,o+.04);for(const y of [.07,y1-.05])box(gilt,M.gold,F,a,b,y-.06,y+.06,o-.05,o+.04);};
   RING.slice(1).forEach((q,i)=>{const F=between(RING[i],q),L=F.L,a=.5,b=L-.5,low=i<4;
-    pierced(podium,M.stone,F,0,L,low?0:6.9,9.95,[...(low?[[a,b,.02,2.5,.3,pane2]]:[]),[a,b,low?3.05:7.35,9.1,.3,pane2]]);if(low)leaves(F,a,b,2.5,-.2);tracery(F,a,b,low?3.05:7.35,9.1,low?7:2,-.2);});
+    pierced(podium,M.jet,F,0,L,low?0:6.9,9.95,[...(low?[[a,b,.02,2.5,.3,pane2]]:[]),[a,b,low?3.05:7.35,9.1,.3,pane2]]);if(low)leaves(F,a,b,2.5,-.2);tracery(F,a,b,low?3.05:7.35,9.1,low?7:2,-.2);});
   {const G=between([BLOCK,DOOR],[U1,DOOR]),w=v=>v-BLOCK,doors=[[66.25,68.15],[68.95,70.75],[71.5,73.3]];
-    pierced(podium,M.stone,G,0,G.L,0,6.9,[[0,1.5,.35,5.75,.3,pane2],...doors.map(([a,b])=>[w(a),w(b),.02,5.75,.3,pane2]),[w(74),w(74.68),.35,5.75,.3,pane2]]);
+    pierced(podium,M.jet,G,0,G.L,0,6.9,[[0,1.5,.35,5.75,.3,pane2],...doors.map(([a,b])=>[w(a),w(b),.02,5.75,.3,pane2]),[w(74),w(74.68),.35,5.75,.3,pane2]]);
     for(const [a,b] of doors){leaves(G,w(a),w(b),2.5,-.2);tracery(G,w(a),w(b),2.56,5.75,4,-.2);}
     for(const u of [.06,1.44,w(74.05),w(74.63)])box(gilt,M.gold,G,u-.05,u+.05,.35,5.75,-.25,-.16);for(const y of [.4,1.6,2.7,3.8,4.8,5.7])for(const [a,b] of [[0,1.5],[w(74),w(74.68)]])box(gilt,M.gold,G,a,b,y-.045,y+.045,-.25,-.16);
-    const J=between([BLOCK,-3.84],[BLOCK,DOOR]);pierced(podium,M.stone,J,0,J.L,0,6.9,[[J.L-1,J.L,.35,5.75,.3,pane2]]);box(gilt,M.gold,J,J.L-.1,J.L,.35,5.75,-.2,0);for(const y of [.4,1.6,2.7,3.8,4.8,5.7])box(gilt,M.gold,J,J.L-1,J.L,y-.045,y+.045,-.2,-.05);
+    const J=between([BLOCK,-3.84],[BLOCK,DOOR]);pierced(podium,M.jet,J,0,J.L,0,6.9,[[J.L-1,J.L,.35,5.75,.3,pane2]]);box(gilt,M.gold,J,J.L-.1,J.L,.35,5.75,-.2,0);for(const y of [.4,1.6,2.7,3.8,4.8,5.7])box(gilt,M.gold,J,J.L-1,J.L,y-.045,y+.045,-.2,-.05);
     const roof_=[[BLOCK,DOOR],[U1,DOOR],[U1,-4.45],...RING.slice(5).reverse(),RING[5],[BLOCK,-3.84]].filter((p,i,A)=>i===0||Math.hypot(p[0]-A[i-1][0],p[1]-A[i-1][1])>.05);flat(podium,M.slab,plan(roof_),6.92);
-    const e=between([68.59,-4.45],[U1,-4.45]);rect(podium,M.stone,e,0,e.L,6.9,9.95);
+    const e=between([68.59,-4.45],[U1,-4.45]);rect(podium,M.jet,e,0,e.L,6.9,9.95);
     // canopy: a pointed slab of black stone that starts at the column, with a polished brass fillet under its edge
-    const P=[[63.1,-3.4],[66.7,1.1],[U1,1.1],[U1,DOOR+.02],[BLOCK,DOOR+.02]],Q=plan(P);flat(podium,M.stone,Q,7.25);flat(podium,M.soffit,Q,6.7,-1);
-    for(const i of [0,1]){const c=between(P[i],P[i+1]);rect(podium,M.stone,c,0,c.L,6.78,7.25);box(gilt,M.gold,c,0,c.L,6.7,6.78,-.3,-.02);}
-    {const c=between([U1-.01,1.1],[U1-.01,0]);rect(podium,M.stone,c,0,c.L,6.7,7.25);}
+    const P=[[63.1,-3.4],[66.7,1.1],[U1,1.1],[U1,DOOR+.02],[BLOCK,DOOR+.02]],Q=plan(P);flat(podium,M.jet,Q,7.25);flat(podium,M.soffit,Q,6.7,-1);
+    for(const i of [0,1]){const c=between(P[i],P[i+1]);rect(podium,M.jet,c,0,c.L,6.78,7.25);box(gilt,M.gold,c,0,c.L,6.7,6.78,-.3,-.02);}
+    {const c=between([U1-.01,1.1],[U1-.01,0]);rect(podium,M.jet,c,0,c.L,6.7,7.25);}
     const col=new T.Mesh(new T.CylinderGeometry(.6,.6,9.95,far?10:28,1),M.post);col.position.set(...S.at(62.6,4.97,-2.45));col.name="column";podium.add(col);
     // sides of the great opening
     for(const [u,o1,k] of [[U0,-12.3,1],[U1+.02,-10,-1]]){rect(podium,M.stone,frameOf(at2(u,0),at2(u,o1),k),0,-o1,u===U0?6.05:0,9.95);}
@@ -323,10 +326,10 @@ window.buildConcordiaPlaza=detail=>{
     entrance:{target:[14,6,42],theta:-.55,phi:1.6,distance:34,fieldOfView:62},
     corner:{target:[-30,38,-10],theta:-2.35,phi:1.66,distance:95,fieldOfView:60},
     east:{target:[6,45,0],theta:1.75,phi:1.5,distance:190,fieldOfView:40},
-    night:{target:[6,26,24],theta:-.5,phi:1.68,distance:92,fieldOfView:62},
+    night:{target:[4,40,24],theta:-.5,phi:1.86,distance:98,fieldOfView:72},
     hall:{target:[21,3.6,38],theta:-.42,phi:1.53,distance:17,fieldOfView:66},
     library:{target:[-38,3.4,8],theta:-1.0,phi:1.56,distance:21,fieldOfView:62},
-    station:{target:[-2,3.6,14],theta:-.5,phi:1.56,distance:19,fieldOfView:70},
+    station:{target:[-4.5,3.4,20],theta:.16,phi:1.6,distance:17,fieldOfView:72},
     roof:{target:[-10,94,0],theta:.6,phi:.75,span:80,frameWidth:90}};
   finish?.();hk.finish();
   return root;

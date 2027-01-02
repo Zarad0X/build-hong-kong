@@ -27,25 +27,25 @@ window.buildConcordiaPlaza=detail=>{
   const spark=far?null:hk.canvas(512,512,c=>{const rnd=hk.rng(77);c.fillStyle="#000";c.fillRect(0,0,512,512);for(let i=0;i<1500;i++){const v=70+rnd()*170|0;c.fillStyle=`rgb(${v},${v},${v*1.03|0})`;const d=rnd()<.12?2:1;c.fillRect(rnd()*512,rnd()*512,d,d);}}),shiny=[];
   if(spark){spark.wrapS=spark.wrapT=T.RepeatWrapping;spark.repeat.set(1.3,1.3);}
   function stones(side,across,tone){const lay=window.HK_PROPS.cladding({hk,across,roofs:0,seed:"concordia-"+side}),
-      t=(color,o)=>{const m=std(color,.34,.05,{side:T.DoubleSide,...(far?{}:{emissive:"#ffffff",emissiveMap:spark,emissiveIntensity:.3})});shiny.push(m);return lay.tile(m,{color,uv:true,vary:.16,tilt:.07,...o});},
-      high={gloss:.8,sky:tone,up:"#8c9cab",town:"#565b61"};
-    return {stone:t("#313134",{size:[560,far?1500:1120],joint:far?16:11,grout:"#8b8d90",at:[.3,far?COURSE:0],...high}),thin:t("#2c2c2f",{size:[560,380],joint:7,grout:"#67686b",at:[.02,0],...high}),
-      low:t("#242223",{size:[860,667],joint:far?12:7,grout:"#4c4845",at:[.1,.133],gloss:.5,sky:"#7f878d",up:"#4e575e",town:"#35322f",roofs:70})};}
-  const STONE={S:stones("S",45,"#c3ccd4"),W:stones("W",70,"#bcc8d1"),N:stones("N",38,"#aab5bd"),E:stones("E",30,"#a8b2b8")};
+      t=(color,o)=>{const m=std(color,.34,.05,{side:T.DoubleSide,...(far?{}:{emissive:"#ffffff",emissiveMap:spark,emissiveIntensity:.3})});shiny.push(m);return lay.tile(m,{color,uv:true,vary:.24,tilt:.11,...o});},
+      high={gloss:{S:.57,W:.53,N:.3,E:.36}[side],sky:tone,up:"#8c9cab",town:"#565b61"};
+    return {stone:t("#313134",{size:[560,far?1500:1120],joint:far?16:11,grout:"#a2a4a5",at:[.3,far?COURSE:0],...high}),thin:t("#2c2c2f",{size:[560,380],joint:7,grout:"#67686b",at:[.02,0],...high}),
+      low:t("#2a2827",{size:[860,667],joint:far?12:8,grout:"#67625d",at:[.1,.133],gloss:.62,sky:"#8d9498",up:"#5b6369",town:"#45413d",roofs:70})};}
+  const STONE={S:stones("S",45,"#c5cacd"),W:stones("W",70,"#bfc6ca"),N:stones("N",38,"#a9b0b4"),E:stones("E",30,"#a4abae")};
   // black louvres: a picture of slats, 0.15 m apart
   const slatted=hk.canvas(8,64,c=>{const g=c.createLinearGradient(0,0,0,64);g.addColorStop(0,"#3a3a3c");g.addColorStop(.3,"#222224");g.addColorStop(.55,"#09090a");g.addColorStop(1,"#09090a");c.fillStyle=g;c.fillRect(0,0,8,64);});slatted.wrapS=slatted.wrapT=T.RepeatWrapping;slatted.repeat.set(1,1/.15);
   const M={
     pink:glass(PINK),pinkE:glass(PINK,NEAR),blue:glass(BLUE),blueE:glass(BLUE,NEAR),
     recess:glass({sky:"#2f4a6a",up:"#22395a",town:"#182838"}), // two walls of the corner mirror each other: 2021-12
-    ...STONE.S,trim:std("#4d4e50",.55,0,{side:T.DoubleSide}),seam:std("#141416",.9),party:clad.tile(std("#39393b",.7),{color:"#39393b",grout:"#232325",size:[1120,1120],joint:10,vary:.12,gloss:.12,uv:true}),
+    ...STONE.S,trim:std("#4d4e50",.55,0,{side:T.DoubleSide}),seam:std("#1f1f21",.9),party:clad.tile(std("#39393b",.7),{color:"#39393b",grout:"#232325",size:[1120,1120],joint:10,vary:.12,gloss:.12,uv:true}),
     jet:clad.tile(std("#242326",.3,.05,{side:T.DoubleSide}),{color:"#242326",grout:"#47464a",size:[900,900],joint:far?14:7,at:[.45,0],vary:.1,gloss:.6,tilt:.07,sky:"#8d979e",up:"#566068",town:"#3a3836",uv:true,roofs:70}),
-    sheetY:std("#c29024",.5,.1,{emissive:"#c29024",emissiveIntensity:.08}),pale:clad.tile(std("#9a9fa3",.45),{color:"#9a9fa3",grout:"#5b5e61",size:[860,800],joint:8,vary:.07,gloss:.3,uv:true}),canopy:clad.tile(std("#6d6f71",.42),{color:"#6d6f71",grout:"#45474a",size:[1100,2000],joint:8,vary:.08,gloss:.3,uv:true}),
+    sheetY:std("#c29024",.5,.1,{emissive:"#c29024",emissiveIntensity:.08}),pale:clad.tile(std("#acb0b2",.45),{color:"#acb0b2",grout:"#5b5e61",size:[860,800],joint:8,vary:.07,gloss:.3,uv:true}),canopy:clad.tile(std("#5d5f61",.42),{color:"#5d5f61",grout:"#45474a",size:[1100,2000],joint:8,vary:.08,gloss:.3,uv:true}),
     balus:std("#a9bcb9",.08,0,{transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false}),slats:std("#ffffff",.7,0,{map:slatted}),
     band:clad.tile(std("#84878a",.5),{color:"#84878a",grout:"#4a4b4d",size:[860,900],joint:6,vary:.05,gloss:.25,uv:true}),
     gold:clad.metal(std("#e6c484",.36,.25),{sky:"#f0d49a",up:"#c9a05a",town:"#8f6c38",finish:"satin",panel:[2.4,2.4],tilt:.5,bow:.6,vary:.06,matte:.75,roofs:12}),letter:std("#e2c07c",.34,.35,{emissive:"#5c441c",emissiveIntensity:.3}),edge:std("#a87e3c",.4,.45,{emissive:"#3a2a10",emissiveIntensity:.3}),mullion:std("#8f7150",.45,.4),
     window:clad.glass(std("#1c2a33",.15,.1),{sky:"#7fa9c4",up:"#4f7d9c",town:"#22313b",pane:[1.5,.85],tilt:.2,bow:.3,mirror:.8,uv:true}),
     step:std("#4b4947",.6),louvre:std("#2f2619",.8,0),grey:clad.glass(std("#a89fa3",.6,0),{sky:"#bdb3ba",up:"#c4bcc2",town:"#8d8590",pane,tilt:.25,bow:.3,mirror:.8,joint:0,uv:true}),dark:std("#15151a",.9,0,{side:T.DoubleSide}),post:clad.tile(std("#2b2a2e",.3,.05),{color:"#2b2a2e",grout:"#55545a",size:[1885,900],joint:10,vary:.05,gloss:.6,tilt:.1,sky:"#a9b4bd",town:"#3d3a3a",across:30,roofs:22}),soffit:clad.tile(std("#2c2a2e",.45),{color:"#2c2a2e",grout:"#5b5a5f",size:[600,600],joint:10,vary:.1,gloss:.35}),inside:std("#4d4942",.9,0,{side:T.DoubleSide,emissive:"#2a251c",emissiveIntensity:.35}),
-    duct:std("#a87a28",.8,0,{emissive:"#4a310e",emissiveIntensity:.3}),gallery:std("#b9ab94",.85,0,{emissive:"#6a5636",emissiveIntensity:.3}),hall:clad.glass(std("#2b2620",.3,0,{emissive:"#4a3820",emissiveIntensity:.15}),{sky:"#7d8a90",up:"#4a5255",town:"#2a2723",pane:[.9,1.15],tilt:.2,bow:.2,mirror:.45,uv:true}),
+    duct:std("#a87a28",.8,0,{emissive:"#4a310e",emissiveIntensity:.3}),gallery:std("#85796a",.85,0,{emissive:"#6a5636",emissiveIntensity:.3}),hall:clad.glass(std("#2b2620",.3,0,{emissive:"#4a3820",emissiveIntensity:.15}),{sky:"#7d8a90",up:"#4a5255",town:"#2a2723",pane:[.9,1.15],tilt:.2,bow:.2,mirror:.45,uv:true}),
     deck:std("#b59c92",.95),roof:std("#83735b",.95),felt:std("#6f7170",.9),sky:std("#a9bccb",.2,.3),sheet:std("#cbc6bb",.8),plant:std("#8b7f6e",.95),slab:std("#9a9086",.9),back:std("#8d8579",.9),chiller:std("#a59c90",.7),fan:std("#7a3f28",.8),
     floor:std("#6a6762",.95),pave:std("#a5665a",.95)};
 
@@ -130,7 +130,7 @@ window.buildConcordiaPlaza=detail=>{
     const cut=(lo,hi,i)=>[...new Set([lo,hi,...holes.flatMap(h=>[h[i],h[i+1]])])].filter(v=>v>=lo&&v<=hi).sort((a,b)=>a-b),U=cut(u0,u1,0),Y=cut(y0,y1,2);
     for(let j=0;j<Y.length-1;j++){let from=null;for(let i=0;i<U.length;i++){const c=i<U.length-1&&!holes.some(h=>h[0]<U[i+1]-.001&&h[1]>U[i]+.001&&h[2]<Y[j+1]-.001&&h[3]>Y[j]+.001);if(c&&from===null)from=U[i];if(!c&&from!==null){rect(g,m,F,from,U[i],Y[j],Y[j+1]);from=null;}}}
     for(const [a,b,c,d,deep,back] of holes){const f=F.at,uv=[[0,0],[deep,0],[deep,1],[0,1]];
-      for(const [u,s] of [[a,1],[b,-1]])face(g,m,[f(u,c,0),f(u,c,-deep),f(u,d,-deep),f(u,d,0)],[[0,c],[deep,c],[deep,d],[0,d]],[F.d[0]*s,0,F.d[1]*s]);
+      for(const [u,s] of [[a,1],[b,-1]])face(g,m===M.stone&&d<6.2?M.low:m,[f(u,c,0),f(u,c,-deep),f(u,d,-deep),f(u,d,0)],[[0,c],[deep,c],[deep,d],[0,d]],[F.d[0]*s,0,F.d[1]*s]);
       for(const [y,s] of [[c,1],[d,-1]])if(y>.05)face(g,m,[f(a,y,0),f(b,y,0),f(b,y,-deep),f(a,y,-deep)],[[a,0],[b,0],[b,deep],[a,deep]],[0,s,0]);
       if(back)rect(g,back,F,a,b,c,d,-deep);}
   }
@@ -190,19 +190,24 @@ window.buildConcordiaPlaza=detail=>{
     else{rect(podium,M.stone,F,0,F.L,0,FOOT);if(i===2||i===6)ladder(F,F.L-1.1,11.7,18.3,false,.6);}belt(F,0,F.L,[[14,14.95]]);});
   const CURVE=[[-39.7,-15.2],[-38.2,-17.8],[-36.7,-20.3],[-35.8,-21.7],[-34.6,-23],[-33,-24.2],[-30.2,-25.9],[-27.1,-27.6]];
   wall(podium,M.stone,[-40.15,-14.3],CURVE[0],0,7.5);
-  // plain stone with a grey band, a balustrade of glass between ladder posts, and five gilt screens of crossing house shapes over
-  // black louvres; the one nearest the stairs is short and has the recessed doorway under it (2008-07, 2013-10, official texture)
-  CURVE.slice(1).forEach((q,i)=>{const F=frameOf(CURVE[i],q),L=F.L;pierced(podium,M.stone,F,0,L,0,7.5,i===6?[[.1,L-.3,0,3.25,1.9,M.jet]]:[]);belt(F,0,L,[[6.25,7.5]]);rect(podium,M.balus,F,0,L,7.5,8.36);
-    for(const [a,b,w] of [[8.44,8.54,.07],[8.3,8.36,.05]])box(gilt,M.gold,F,0,L,a,b,-w,w);if(i===6){box(podium,M.louvre,F,.9,L-1,.05,2.5,-1.88,-1.8);for(const u of [.9,(L-.1)/2,L-1.06])box(gilt,M.gold,F,u,u+.06,.05,2.5,-1.8,-1.74);}});
+  // plain black stone, a balustrade of glass between ladder posts, and five gilt screens of crossing house shapes over black
+  // louvres; the two at the ends are short and have a recessed doorway under them (west: 2008-07, 2013-10; north: official texture)
+  CURVE.slice(1).forEach((q,i)=>{const F=frameOf(CURVE[i],q),L=F.L;pierced(podium,M.stone,F,0,L,0,7.5,i===6||!i?[[.35,L-.3,0,3.25,1.9,M.jet]]:[]);rect(podium,M.balus,F,0,L,7.5,8.36);
+    for(const [a,b,w] of [[8.44,8.54,.07],[8.3,8.36,.05]])box(gilt,M.gold,F,0,L,a,b,-w,w);if(i===6||!i){box(podium,M.louvre,F,.8,L-.8,.05,2.5,-1.88,-1.8);for(const u of [.8,L/2-.03,L-.86])box(gilt,M.gold,F,u,u+.06,.05,2.5,-1.8,-1.74);}});
   {const D_=[0];for(let i=1;i<CURVE.length;i++)D_.push(D_[i-1]+Math.hypot(CURVE[i][0]-CURVE[i-1][0],CURVE[i][1]-CURVE[i-1][1]));
-    const along=u=>{let i=1;while(i<CURVE.length-1&&D_[i]<u)i++;return [frameOf(CURVE[i-1],CURVE[i]),u-D_[i-1]];},pt=(u,y,o)=>{const [F,v]=along(u);return F.at(v,y,o);},ofX=x=>{let i=1;while(i<CURVE.length-1&&CURVE[i][0]<x)i++;return D_[i-1]+(D_[i]-D_[i-1])*(x-CURVE[i-1][0])/(CURVE[i][0]-CURVE[i-1][0]);};
+    const along=u=>{let i=1;while(i<CURVE.length-1&&D_[i]<u)i++;return [frameOf(CURVE[i-1],CURVE[i]),u-D_[i-1]];},pt=(u,y,o)=>{const [F,v]=along(u);return F.at(v,y,o);};
+;
     for(let u=.3;u<D_.at(-1);u+=1.54){const [F,v]=along(u);for(const e of [-.09,.05])box(gilt,M.gold,F,v+e,v+e+.04,7.5,8.44,-.03,.03);if(!far)for(let y=7.62;y<8.3;y+=.14)box(gilt,M.gold,F,v-.06,v+.06,y,y+.03,-.02,.02);}
-    for(const [xa,xb,y0] of [[-39.35,-38,.5],[-37.75,-36.3,.5],[-36.05,-34.05,.5],[-33.75,-31.3,.5],[-30.95,-27.5,4]]){const a=ofX(xa),b=ofX(xb),k=(b-a)/7,top=6.2,ys=5.25,at=j=>a+k*j,o=.1,
-        up=(j,y,z)=>{const [F,v]=along(at(j));box(gilt,M.gold,F,v-.04,v+.04,y,z,.04,.14);},line=(i,y,j,z)=>beam(gilt,M.gold,pt(at(i),y,o),pt(at(j),z,o),.07,.08);
-      for(let j=0;j<7;j++){const p=pt(at(j),0,.03),q=pt(at(j+1),0,.03),F=frameOf([p[0],p[2]],[q[0],q[2]]);rect(podium,M.slats,F,0,F.L,y0,top);for(const y of [top-.04,y0+.04,ys-.33])line(j,y,j+1,y);}
-      for(const j of [0,7])up(j,y0,top);for(const j of [1,3,4,6])up(j,y0,ys);for(const j of [2,5]){up(j,y0,ys-.33);up(j,ys+.5,top);}line(0,ys,1,ys);line(6,ys,7,ys);
-      for(const [c,h] of [[2,ys+.5],[5,ys+.5]])for(const e of [-1,1])line(c+e,ys,c,h);for(const e of [-1,1]){line(3.5+e*1.5,ys+.5-.25,3.5,top-.08);line(3.5+e*.5,ys+.25,3.5,ys+.02);line(3.5+e*.5,ys+.25,3.5,ys+.5);}
-      if(!far)for(let y=ys-.9;y>y0+.3;y-=.58)for(const j of [2,4])line(j,y,j+1,y);}}
+    // v: uprights from module to module; a house peaks over every pair, a wide roof over the middle, and a second roof crosses inside it
+    for(const [a,b,y0,n,at0] of [[.47,4.42,4,7,1],[4.83,7.4,.5,5,0],[7.7,10.1,.5,6,0],[10.4,13.34,.5,5,0],[13.75,17.7,4,7,1]]){const k=(b-a)/n,top=6.2,ys=top-1.5*k*.9-.12,at=j=>a+k*(j+at0),yy=v=>ys+v*k*.9,o=.1,bar=ys-.45,
+        up=(j,y,z)=>{const [F,v]=along(at(j));box(gilt,M.gold,F,v-.04,v+.04,y,z,.04,.14);},line=(i,y,j,z)=>beam(gilt,M.gold,pt(at(i),y,o),pt(at(j),z,o),.075,.08),roof=(...q)=>{for(const [i,v,j,w] of q)line(i,yy(v),j,yy(w));};
+      for(let j=-at0;j<n-at0;j++){const p=pt(at(j),0,.03),q=pt(at(j+1),0,.03),F=frameOf([p[0],p[2]],[q[0],q[2]]);rect(podium,M.slats,F,0,F.L,y0,top);for(const y of [top-.04,y0+.04,bar,...(n<7?[bar-1.5,bar-3]:[])])line(j,y,j+1,y);}
+      for(const j of [-at0,n-at0])up(j,y0,top);
+      if(n===6){for(const j of [1,2,4,5])up(j,y0,ys);roof([0,0,1.5,1.5],[1.5,1.5,3,0],[3,0,4.5,1.5],[4.5,1.5,6,0],[1,0,2,1],[2,0,1,1],[4,0,5,1],[5,0,4,1],[2.3,1.6,3,.9],[3,.9,3.7,1.6]);
+        for(const y of [yy(0)-.25,bar-1.5,bar-3])for(const e of [-1,1]){line(3+e*.55,y,3,y+.25);line(3+e*.55,y,3,y-.25);}for(const [p,q] of [[bar-1.25,yy(0)-.5],[bar-2.75,bar-1.75],[y0,bar-3.25]])up(3,p,q);
+        if(!far)for(let y=bar-.5;y>y0+.3;y-=.5)for(const j of [1,4])line(j,y,j+1,y);}
+      else{for(const j of [1,2,3,4,...(at0?[0,5]:[])])up(j,y0,ys);for(const j of [1,4])up(j,yy(1),top);roof([0,0,1,1],[1,1,2,0],[3,0,4,1],[4,1,5,0],[1,0,2.5,1.5],[2.5,1.5,4,0],[2,0,3,1],[3,0,2,1],[1,0,.5,.5],[4,0,4.5,.5]);if(at0){line(-1,ys,0,ys);line(5,ys,6,ys);}
+        if(!far)for(let y=bar-.45;y>y0+.3;y-=.45)line(2,y,3,y);}}}
   flat(podium,M.slab,[...CURVE,[-26.6,-21.6],[-29.7,-21.8],[-33.6,-17.8],[-33.5,-16.6],[-37.1,-13.3],[-39.4,-15]],7.5);
   // stairs along both street sides up to the terrace: parapets with a golden rail
   const flight=(F,P,deep)=>{for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],q=[F.at(a[0],0,deep),F.at(b[0],0,deep),F.at(b[0],b[1],deep),F.at(a[0],a[1],deep)];face(podium,M.low,q,[[a[0],0],[b[0],0],[b[0],b[1]],[a[0],a[1]]],[F.n[0],0,F.n[1]]);
@@ -234,7 +239,7 @@ window.buildConcordiaPlaza=detail=>{
   pierced(podium,M.stone,S,0,s(3.2),0,15.3,[...bays.map(([a,b,y])=>y<6?[s(a),s(b),y,10.46,1.05,null]:[s(a),s(b),y,10.45,.4,M.window]),[s(-25.75),s(-19.8),0,5.9,1,null],[s(-18.3),s(-13.9),0,3.4,2.4,far?M.inside:null],[s(-7.9),s(3.2)-.001,0,5.85,1,null],[s(-35.72),s(-31.2),.02,3.55,2.2,null]]);
   pierced(podium,M.stone,S,0,TALL,15.3,19.6,niches);rect(podium,M.stone,S,TALL,S.L,15.3,17.6);rect(podium,M.stone,S,s(3.2),s(4.35),0,6.2);
   // the upright recess between the two parts of the front is lined with the same stone and closed at the top
-  rect(podium,M.stone,S,s(3.2),s(4.35),6.2,15.3,-1.5);for(const [u,k] of [[s(3.2),1],[s(4.35),-1]]){const a=S.at(u,0,0),b=S.at(u,0,-1.5),F=k>0?frameOf([b[0],b[2]],[a[0],a[2]],-1):frameOf([a[0],a[2]],[b[0],b[2]],-1);rect(podium,M.stone,F,0,1.5,6.2,15.3);}
+  rect(podium,M.jet,S,s(3.2),s(4.35),6.2,15.3,-1.5);for(const [u,k] of [[s(3.2),1],[s(4.35),-1]]){const a=S.at(u,0,0),b=S.at(u,0,-1.5),F=k>0?frameOf([b[0],b[2]],[a[0],a[2]],-1):frameOf([a[0],a[2]],[b[0],b[2]],-1);rect(podium,M.jet,F,0,1.5,6.2,15.3);}
   for(const [y,k] of [[15.3,-1],[6.2,1]])flat(podium,M.jet,[S.at(s(3.2),0,0),S.at(s(4.35),0,0),S.at(s(4.35),0,-1.5),S.at(s(3.2),0,-1.5)].map(p=>[p[0],p[2]]),y,k);
   pierced(podium,M.stone,S,s(4.35),S.L,0,15.3,[[s(6.75),s(24.75),0,9.95,1,null]]);
   // each niche is a funnel: its back slopes out to the face, with a small upright block standing on the slope

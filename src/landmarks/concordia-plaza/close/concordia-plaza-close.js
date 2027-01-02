@@ -15,7 +15,7 @@ window.ConcordiaPlazaClose=k=>{
     yellow:glow("#c29024",.13,.5),seam:glow("#8c6716",.1,.15),grille:std("#b9b6ab",.6,.2),
     concrete:std("#77726a",.95,0,{...both,emissive:"#4a3c24",emissiveIntensity:.12}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
     granite:clad.tile(std("#b9b5aa",.8),{color:"#b9b5aa",grout:"#8d897f",size:[900,450],joint:4,vary:.1,gloss:.05}),tactile:std("#d1a83c",.85),
-    paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.4,.1),blue2:std("#2a5d96",.35,.15),sign:std("#c9cf2c",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
+    paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.4,.1),blue2:std("#2a5d96",.35,.15,both),sign:std("#c9cf2c",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
   const own=(name,geo,m,list,g=inner)=>{const I=new T.InstancedMesh(geo,m,list.length),o=new T.Object3D();I.name=name;list.forEach(([x,y,z,ry=0,sx=1,sy=sx,sz=sx],i)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(sx,sy,sz);o.updateMatrix();I.setMatrixAt(i,o.matrix);});I.castShadow=true;g.add(I);return I;};
 
   // ---- tower: panes that were replaced by plain grey glass, and top-hung windows standing open, each where the photograph of
@@ -81,7 +81,7 @@ window.ConcordiaPlazaClose=k=>{
   // ---- bus station (photographs of 2007, 2020 and January 2023): yellow air ducts with raised seams under a dark slab, one column boxed in
   // yellow sheet over a grille, walls of small upright yellowish tiles on a black foot, bell lamps, red rails on islands
   // at dusk the lamps fill the whole station with yellow light (2022-11)
-  M.floor.emissive.set("#8a7448");M.floor.emissiveIntensity=0;lights.push([C.tile,.02,.42],[C.concrete,.12,.8],[M.floor,0,.16],[M.inside,.1,.5],[M.sheetY,.08,.3]);for(const m of shiny)lights.push([m,.3,.05]);
+  M.floor.emissive.set("#8a7448");M.floor.emissiveIntensity=0;lights.push([C.tile,.05,.95],[C.concrete,.16,1.3],[M.floor,0,.3],[M.inside,.35,2.6],[M.sheetY,.08,.5]);for(const m of shiny)lights.push([m,.3,.05]);
   {const wallIn=(a,b)=>{const F=frameOf(a,b);rect(inner,C.tile,F,0,F.L,1,6.05);rect(inner,C.dado,F,0,F.L,.06,1,.01);box(inner,C.red,F,0,F.L,1,1.05,0,.05);};
     for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[-19.7,22.1],[-19.7,8]],[[-19.3,8],[-19.3,22.2]],[[-19.7,8],[-19.3,8]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[1,6.1],[20,6.1]],[[20,5.8],[1,5.8]],[[20,6.1],[20,5.8]],[[13,-1.9],[31,-1.9]],[[31,-2.2],[13,-2.2]],[[13,-2.2],[13,-1.9]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
     const back=between([54.9,-20.15],[U1,-20.15]);rect(inner,C.tile,back,0,back.L,.06,6.05,-.02);const side=between([54.9,-12.3],[54.9,-20.15]);rect(inner,C.tile,side,0,side.L,.06,6.05,.02);
@@ -100,12 +100,12 @@ window.ConcordiaPlazaClose=k=>{
     {const m=new T.Mesh(new T.CylinderGeometry(4.6,4.6,3,36,1,true,Math.PI,Math.PI),C.tile);m.position.set(30.9,4.5,-7.4);m.name="ramp drum";inner.add(m);const q=new T.Mesh(new T.CircleGeometry(4.6,36),C.tile);q.rotation.x=Math.PI/2;q.position.set(30.9,3,-7.4);inner.add(q);}
     // each lamp throws a pool of warm light on the floor after dark
     {const art=hk.canvas(128,128,c=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,206,128,.95)");g.addColorStop(.35,"rgba(240,170,84,.5)");g.addColorStop(1,"rgba(200,120,40,0)");c.fillStyle=g;c.fillRect(0,0,128,128);}),geo=new T.PlaneGeometry(8.4,8.4);geo.rotateX(-Math.PI/2);
-      const m=new T.MeshBasicMaterial({map:art,transparent:true,opacity:.62,blending:T.AdditiveBlending,depthWrite:false}),I=own("pools",geo,m,L.map(([x,,z])=>[x,.11,z]),night);I.castShadow=false;const J=own("ceiling pools",geo,m,L.map(([x,,z])=>[x,5.84,z,0,.5,-1,.5]),night);J.castShadow=false;}
+      const m=new T.MeshBasicMaterial({map:art,transparent:true,opacity:1,blending:T.AdditiveBlending,depthWrite:false}),I=own("pools",geo,m,L.map(([x,,z])=>[x,.11,z]),night);I.castShadow=false;const J=own("ceiling pools",geo,m,L.map(([x,,z])=>[x,5.84,z,0,.5,-1,.5]),night);J.castShadow=false;}
     own("bells",new T.CylinderGeometry(.09,.24,.24,14,1,true),C.shell,L);own("bulbs",new T.SphereGeometry(.2,12,6,0,6.283,1.57,1.57),C.lamp,L.map(([x,y,z])=>[x,y-.1,z,0,1,.6,1]));own("stems",new T.BoxGeometry(.04,1.3,.04),C.shell,L.map(([x,y,z])=>[x,y+.77,z]));
     for(const [a,b] of [[s(-25.75),s(-19.8)],[s(-7.9),s(3.2)]])box(podium,C.kerb,S,a,b,0,.1,-1,0);}
 
   // the door beside the bus exit (2022-11): a bright little lobby up three steps, steel frame, rails on both sides; its notices are left blank
-  {const a=s(-18.3),b=s(-13.9),d=-2.4,lit=glow("#e6ece8",.3,.8);rect(inner,lit,S,a,b,.5,3.4,d);rect(inner,C.tile,frameOf([S.at(a+.06,0,d)[0],S.at(a+.06,0,d)[2]],[S.at(a+.06,0,-1)[0],S.at(a+.06,0,-1)[2]]),0,1.4,0,3.4,0);rect(inner,C.tile,frameOf([S.at(b-.06,0,-1)[0],S.at(b-.06,0,-1)[2]],[S.at(b-.06,0,d)[0],S.at(b-.06,0,d)[2]]),0,1.4,0,3.4,0);
+  {const a=s(-18.3),b=s(-13.9),d=-2.4,lit=glow("#c9d0cb",.12,.5);rect(inner,lit,S,a,b,.5,3.4,d);rect(inner,C.tile,frameOf([S.at(a+.06,0,d)[0],S.at(a+.06,0,d)[2]],[S.at(a+.06,0,-1)[0],S.at(a+.06,0,-1)[2]]),0,1.4,0,3.4,0);rect(inner,C.tile,frameOf([S.at(b-.06,0,-1)[0],S.at(b-.06,0,-1)[2]],[S.at(b-.06,0,d)[0],S.at(b-.06,0,d)[2]]),0,1.4,0,3.4,0);
     for(let i=0;i<3;i++)box(inner,C.step,S,a,b,0,.17*(i+1),d,-.5-.32*i);const y=.51,m=(a+b)/2;for(const u of [m-1.1,m-.03,m+1.04])box(inner,C.steel,S,u,u+.06,y,2.75,d+.01,d+.09);for(const h of [2.7,y])box(inner,C.steel,S,m-1.1,m+1.1,h,h+.06,d+.01,d+.09);rect(inner,M.clear,S,m-1.04,m+1.04,y+.06,2.7,d+.04);
     box(inner,C.lamp,S,m-.6,m+.6,3.2,3.28,-1.6,-1.45);for(const u of [m-1.75,m+1.35])rect(inner,C.paper,S,u,u+.3,1.5,1.95,d+.02);for(const u of [m-1.3,m+1.3]){box(inner,C.steel,S,u,u+.045,.9,.95,-.5,.5);for(const o of [-.5,.45])box(inner,C.steel,S,u,u+.045,0,.95,o,o+.045);}}
   // at night the curtains of the first floor show greenish above a dark strip (2022-11)
@@ -137,9 +137,9 @@ window.ConcordiaPlazaClose=k=>{
   // ---- Tsim Sha Tsui Public Library (October 2020, May 2022): on Science Museum Road the whole bay is recessed up to the sill, its
   // name stands on a stone lintel set back inside, under it a ramp leads to the door at the far left
   const letters=window.HK_PROPS.lettering({hk,seed:"concordia"},detail),face2=F=>Math.atan2(F.n[0],F.n[1]);
-  for(const [F,c,e1,h1,w1,e2,h2,w2,o] of [[S,(s(-34.57)+s(-32.04))/2+.15,2.68,.17,3.05,2.98,.28,3,-.745],[W,18.15,4.05,.21,3.95,4.4,.34,3.9,.005]]){const q={colour:"#dcb872",side:"#8a6a34",depth:.03,off:.02,turn:face2(F)};
-    letters({...q,text:"TSIM SHA TSUI PUBLIC LIBRARY",font:serif,weight:700,at:F.at(c,e1,o),height:h1,spacing:.04});
-    [..."尖沙咀公共圖書館"].forEach((t,i)=>letters({...q,text:t,font:song,weight:700,at:F.at(c+(i-3.5)*w2/7.3,e2,o),height:h2}));poster(podium,"mark",F,c-w1/2-h2*1.75,c-w1/2-h2*.45,e1-h1*.55,e2+h2*.75,o+.03);}
+  for(const [F,c,e1,h1,w1,e2,h2,w2,o] of [[S,(s(-34.57)+s(-32.04))/2+.15,2.68,.148,3.4,2.96,.28,3.25,-.745],[W,18.15,4.07,.17,4.05,4.4,.34,3.87,.005]]){const q={colour:"#dcb872",side:"#8a6a34",depth:.03,off:.02,turn:face2(F)};
+    letters({...q,text:"TSIM SHA TSUI PUBLIC LIBRARY",font:serif,weight:700,at:F.at(c,e1,o),height:h1,spacing:F===S?.002:.008});
+    [..."尖沙咀公共圖書館"].forEach((t,i)=>letters({...q,text:t,font:song,weight:700,at:F.at(c+(i-3.5)*w2/7.3,e2,o),height:h2}));poster(podium,"mark",F,c-w1/2-h2*1.62,c-w1/2-h2*.38,e1-h1*.65,e1-h1*.65+h2*1.58,o+.03);}
   letters.finish(podium);
   box(podium,C.white,W,14.7,21.1,4.62,4.72,.02,.42);for(let u=15.3;u<21;u+=1)box(podium,C.rail,W,u,u+.08,4.5,4.64,.2,.34);
   {const a=s(-35.72),b=s(-31.2),f=S.at;rect(podium,M.low,S,a,b,.02,2.41,-2.15);box(podium,M.low,S,a,b,2.41,3.55,-2.19,-.75);box(podium,M.trim,S,a-.05,b+.05,3.5,3.64,-.3,.08);
@@ -193,7 +193,7 @@ window.ConcordiaPlazaClose=k=>{
   return ()=>{
     // the polished stone keeps its polish (its white runs are drawn above); belts, decks, slabs and the station age
     const aged=window.HK_PROPS.weather({hk,seed:7});for(const m of [M.chiller,M.plant,M.sheet])aged(m,"concrete",{runs:.25,broad:.25});aged(M.band,"stone",{runs:.45,foot:0,broad:.14});for(const m of [M.deck,M.slab,M.roof])aged(m,"concrete",{broad:.35,runs:.15});
-    aged(C.concrete,"concrete",{broad:.3});aged(C.tile,"plaster",{broad:.5,runs:.55,foot:.5});aged(M.floor,"concrete",{broad:.4,patch:.15});aged(M.soffit,"shade");aged.finish(root);
+    aged(C.concrete,"concrete",{broad:.3});aged(C.tile,"plaster",{broad:.15,runs:.4,foot:.5});aged(M.floor,"concrete",{broad:.4,patch:.15});aged(M.soffit,"shade");aged.finish(root);
     root.userData.setPreviewView=v=>{const dark=v==="night";night.visible=dark;hk.strength.value=dark?.16:1;for(const [v,o] of violet)v.copy(o).multiply(dusk.set(...(dark?[.8,1.15,2.3]:[1,1,1])));for(const [m,a,b] of lights)m.emissiveIntensity=dark?b:a;M.letter.emissiveIntensity=dark?.9:.35;M.clear.opacity=dark?.1:.5;};root.userData.setPreviewView("orbit");
   };
 };

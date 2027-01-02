@@ -10,8 +10,8 @@ window.HistoryMuseumClose=k=>{
   const glow=(color,day,night)=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day});GLOW.push([m,day,night]);return m;};
   const lit=(color,day=.16,night=.55,rough=.8)=>{const m=std(color,rough,0,{emissive:color,emissiveIntensity:day});GLOW.push([m,day,night]);return m;};
   const warm=glow("#ffdca6",1.1,1.9),cool=glow("#eef4f5",.9,1.5),black=std("#1d1f20",.6,.2),lens=glow("#8f9698",.04,1.8),alu=std("#cfccc5",.5,.15),bright=std("#c4c8ca",.28,.75);
-  const inner={wall:seam(clad.tile(lit("#b9a590",.05,.5),{color:"#b9a590",grout:"#8b7a69",size:[900,450],joint:5,bond:.5,vary:.05,uv:true}),[1e4,1e4],{}),plain:lit("#c9c5bb",.06,.55),ceiling:lit("#d6d2c8",.07,.6),wood:lit("#8a6a48",.05,.35,.6),
-    floor:clad.tile(lit("#a9a297",.03,.25,.5),{color:"#a9a297",grout:"#7f786d",size:[900,900],joint:4,vary:.04,tilt:.12,sky:"#c9ccc8",town:"#5d5a54",gloss:.3}),dark:std("#3b3f42",.9)};
+  const inner={wall:seam(clad.tile(lit("#b9a590",.05,.5),{color:"#b9a590",grout:"#8b7a69",size:[900,450],joint:5,bond:.5,vary:.05,uv:true}),[1e4,1e4],{}),plain:seam(lit("#d2c6b2",.05,.55),[1.2,2.4],{joint:8,dark:.3,runs:.05}),ceiling:seam(lit("#d9cbb4",.10,.6),[.6,.6],{joint:10,dark:.28}),wood:seam(lit("#8a6a48",.05,.35,.6),[.9,.6],{joint:6,dark:.5,runs:.2}),
+    floor:clad.tile(lit("#8f8370",.04,.25,.5),{color:"#8f8370",grout:"#5d554a",size:[900,900],joint:6,vary:.09,tilt:.12,sky:"#8d8a82",town:"#55514a",gloss:.12}),dark:std("#3b3f42",.9)};
   const put=(geometry,m,x,y,z,g=fit)=>{const o=new T.Mesh(geometry.translate(x,y,z),m);o.castShadow=o.receiveShadow=true;g.add(o);return o;};
   const lampAt=(x,y,z,r=.09)=>disc(lobby,warm,x,z,0,r,y,DOWN,0,2*pi,10);
   // A floodlight of the kind on the terrace: a black box on a short arm, the glass towards (dx,dz).
@@ -41,7 +41,7 @@ window.HistoryMuseumClose=k=>{
     const L=[-2.6,10.4,61.7,68.66],top=4.55,walls=[wall([L[0],L[2]],[L[1],L[2]]),wall([L[0],L[3]],[L[0],L[2]]),wall([L[1],L[2]],[L[1],L[3]])];
     walls[0].cut(lobby,inner.wall,0,13,.02,top,[{a:4.9,b:7.9,y0:.02,y1:2.9,d:2.4,m:inner.plain,side:inner.plain},{a:10.3,b:11.5,y0:.02,y1:2.3,d:.12,m:bright}]);walls[1].pane(lobby,inner.wall,0,7,.02,top);walls[2].pane(lobby,inner.wall,0,7,.02,top);
     wall([L[1],L[3]],[5.8,L[3]]).pane(lobby,inner.wall,0,4.6,.02,top);wall([1.6,L[3]],[L[0],L[3]]).pane(lobby,inner.wall,0,4.2,.02,top);
-    flat(lobby,inner.floor,rect(...L),.05);flat(lobby,inner.floor,rect(2.3,5.3,59.3,61.7),.05);flat(lobby,inner.ceiling,rect(...L),top,DOWN);flat(lobby,inner.ceiling,rect(2.3,5.3,59.3,61.7),2.9,DOWN);
+    flat(lobby,inner.floor,rect(...L),.05);flat(lobby,inner.floor,rect(2.3,5.3,59.3,61.7),.05);flat(lobby,inner.ceiling,rect(...L),top,DOWN);flat(lobby,inner.ceiling,rect(2.3,5.3,59.3,61.7),2.87,DOWN);
     // a raised coffer with a warm edge (seen through the upper panes, 2022-02)
     for(const r of [rect(.2,7.6,63,63.25),rect(.2,7.6,66.9,67.15),rect(.2,.45,63.25,66.9),rect(7.35,7.6,63.25,66.9)])prism(lobby,inner.ceiling,r,top-.28,top,null);for(const z of [63.3,66.8])rod(lobby,warm,[.5,top-.06,z],[7.3,top-.06,z],.07);
     for(const x of [-1.4,1.9,3.9,5.9,9])for(const z of [62.4,65.1,67.8])lampAt(x,top-.012,z);
@@ -100,7 +100,7 @@ window.HistoryMuseumClose=k=>{
     // the notice board: name on its head, two sheets of our own
     const w=wall([5.35,77.25],[4.55,80.05]),mid=w.at(w.L/2,2.25,.08),turn=Math.atan2(w.n[0],w.n[1]),side=t=>w.at(t,2.25,.08);
     letters({text:"香港歷史博物館",font:"'Kaiti TC','BiauKai','DFKai-SB','Noto Serif HK',serif",weight:700,at:side(.75),turn,height:.13,width:.98,depth:.012,colour:"#f2f4f5"});letters({text:"Hong Kong Museum of History",font:"Arial,Helvetica,sans-serif",weight:700,at:side(2.02),turn,height:.085,width:1.3,depth:.01,colour:"#f2f4f5"});
-    picture(w,.3,1.38,1.08,1.97,.076,384,hills(["#e9dcc0","#d8a877"],["#8f9b92","#5f7a78","#37545a"],"#c8553d",7),.5);picture(w,1.52,2.6,1.08,1.97,.076,384,roofs(21),.5);
+    picture(w,.3,1.38,1.08,1.97,.12,384,hills(["#e9dcc0","#d8a877"],["#8f9b92","#5f7a78","#37545a"],"#c8553d",7),.5);picture(w,1.52,2.6,1.08,1.97,.12,384,roofs(21),.5);
     // small teal plate on a post beside it, nothing legible on it
     rod(fit,bright,[5.9,.06,76.1],[5.9,1.15,76.1],.045);{const s=wall([5.72,76.38],[5.98,75.9]);s.bar(fit,M.teal,0,s.L,1.1,1.42,-.01,.02);}
   }
@@ -127,12 +127,12 @@ window.HistoryMuseumClose=k=>{
 
   // ---- screen, canopy and pavilions on the terrace
   {
-    const Q=wall([21,43.5],[21,33.7]);picture(Q,7.36,9.64,DECK+.3,12.15,.085,512,titled(hills(["#f0e2bf","#dca66c"],["#9fa694","#6c8479","#3d5d5c","#27413f"],"#d1603f",11),"#efe6d0",.06),.35);
+    const Q=wall([21,43.5],[21,33.7]);picture(Q,7.36,9.64,DECK+.3,12.15,.12,512,titled(hills(["#f0e2bf","#dca66c"],["#9fa694","#6c8479","#3d5d5c","#27413f"],"#d1603f",11),"#efe6d0",.06),.35);
     for(const [a,b] of [[0,2.5],[7.2,9.8]])for(const t of [a+.05,(a*2+b)/3,(a+2*b)/3,b-.05])Q.bar(terrace,M.steel,t-.02,t+.02,DECK+.22,14.9,-.06,-.02);for(const t of [3.67,4.85,6.03])Q.bar(terrace,M.steel,t-.02,t+.02,12.3,14.9,-.06,-.02);
     for(const [a,b] of [[0,2.5],[7.2,9.8]])for(let y=DECK+1.5;y<12.4;y+=1.3)Q.bar(terrace,M.steel,a,b,y-.02,y+.02,-.06,-.02);
     for(const t of [1.9,7.8]){const p=Q.at(t,12.35,2.3);flood(p[0],p[1]-.05,p[2],-1,0,.36);}for(const t of [4.1,5.6]){const p=Q.at(t,10.66,-.35);flood(p[0],p[1],p[2],1,0,.3);rod(fit,black,[p[0],10.9,p[2]],[p[0],11.05,p[2]],.05);}
     for(let i=1;i<6;i++){const t=2.15+5.4*i/6,u=(t-2.15)/5.4,y=12.35+.75*Math.sin(pi*u)-.012;rod(terrace,M.deep,Q.at(t,y,.15),Q.at(t,y,2.36),.02);}   // seams of the canopy's underside
-    for(const [z,paint] of [[49.25,titled(roofs(77,"#e6cf9a"))],[26.65,titled(hills(["#dbe8ea","#9fc1c6"],["#8aa7a5","#557b80","#2f5258"],"#f2ead2",5))]]){picture(wall([21.33,z+1.85],[21.33,z-1.85]),0,3.7,DECK+.55,12.05,.012,640,paint,.4);for(const q of [-.95,.95])flood(21.05,12.55,z+q,1,0,.36);}
+    for(const [z,paint] of [[49.25,titled(roofs(77,"#e6cf9a"))],[26.65,titled(hills(["#dbe8ea","#9fc1c6"],["#8aa7a5","#557b80","#2f5258"],"#f2ead2",5))]]){picture(wall([21.33,z+1.85],[21.33,z-1.85]),0,3.7,DECK+.55,12.05,.05,640,paint,.4);for(const q of [-.95,.95])flood(21.05,12.55,z+q,1,0,.36);}
     for(const z of [72.4,49.9,27.3]){box(terrace,cool,17.9,18.9,12.0,12.045,z-.5,z+.5,null);}
     for(const [x,z] of [[16.4,46.2],[16.4,31]]){put(new T.CylinderGeometry(.19,.17,.8,18),bright,x,DECK+.43,z);put(new T.CylinderGeometry(.15,.15,.03,18),black,x,DECK+.84,z);}   // bins
   }
@@ -142,7 +142,7 @@ window.HistoryMuseumClose=k=>{
     for(const [x,y] of [[18.2,21],[18.9,18.7]]){rod(wing,M.frameGrey,[x,y+.2,3],[x,y+.2,4.5],.06);flood(x,y-.16,4.5,.2,1,.42);}
     // nine louvred openings: slats, three leaves to each
     const S=wall([15.8,3],[57,3]);for(let i=0;i<9;i++){const a=.95+4.49*i,b=a+3.9;for(let y=18.42;y<22.1;y+=.14){const q=[S.at(a,y,-.05),S.at(b,y,-.05),S.at(b,y+.115,-.13),S.at(a,y+.115,-.13)];face(wing,M.slat,q,[0,1,1]);}for(let j=0;j<=3;j++)S.bar(wing,M.slat,Math.max(a,a+1.3*j-.04),Math.min(b,a+1.3*j+.04),18.35,22.2,-.18,-.02);}
-    S.bar(wing,black,11.95,29.85,16.1,22.85,.03,.09);picture(S,12.05,29.75,16.2,22.75,.10,1024,(c,w,h)=>{hills(["#eee3c6","#d7b586"],["#aeb09c","#7f9488","#4f706c","#2f4f50"],"#cf5b3c",3)(c,w,h);c.fillStyle="#f4f1e8";c.fillRect(0,h*.9,w,h*.1);title(c,w*.80,h*.952,h*.045);});
+    S.bar(wing,black,11.95,29.85,16.1,22.85,.03,.09);picture(S,12.05,29.75,16.2,22.75,.13,1024,(c,w,h)=>{hills(["#eee3c6","#d7b586"],["#aeb09c","#7f9488","#4f706c","#2f4f50"],"#cf5b3c",3)(c,w,h);c.fillStyle="#f4f1e8";c.fillRect(0,h*.9,w,h*.1);title(c,w*.80,h*.952,h*.045);});
     const fan=(g,x,y,z,r)=>{disc(g,M.deep,x,z,0,r*.92,y+.16,UP,0,2*pi,14);drum(g,M.steel,x,z,r,y,y+.22,0,2*pi,14);drum(g,M.deep,x,z,r*.92,y+.02,y+.22,0,2*pi,14,true);for(let i=0;i<4;i++){const a=i*pi/4,p=R(x,z,r*.95,a),q=R(x,z,r*.95,a+pi);rod(g,M.steel,[p[0],y+.2,p[1]],[q[0],y+.2,q[1]],.03);}disc(g,M.steel,x,z,0,r*.2,y+.215,UP,0,2*pi,8);};
     for(const [a,b,c,d,h] of [[45,48.3,-9,1,3.6],[51.5,55,-9,1,3.6],[44,47.5,-28,-17,3],[51.5,55,-28,-17,3.4]]){const n=Math.round((d-c)/2.1);for(let i=0;i<n;i++)for(const x of [a+(b-a)*.27,a+(b-a)*.73])fan(wing,x,18.1+h,c+(d-c)*(i+.5)/n,.62);for(const w of [wall([b,d],[b,c]),wall([a,c],[a,d])])for(let i=0;i<n;i++){const l=w.L/n;w.pane(wing,M.louvre,i*l+.1,(i+1)*l-.1,18.5,18.1+h-.5,.02);}}
     for(const [p,q] of [[[30,20.3,-9],[44,20.3,-9]],[[38,19.4,-2],[45,19.4,-2]],[[47.5,20.6,-22],[51.5,20.6,-22]],[[30,19.2,-10],[30,19.2,-24]]])rod(wing,M.steel,p,q,.55);
@@ -157,7 +157,7 @@ window.HistoryMuseumClose=k=>{
     for(let y=base+.06;y<Math.max(...t);y+=Q_){let q0=0,q1=w.L;if(t[0]<y&&t[1]<y)continue;if(t[0]<y)q0=(y-t[0])/(t[1]-t[0])*w.L;if(t[1]<y)q1=(y-t[0])/(t[1]-t[0])*w.L;w.bar(halls,M.white,q0,q1,y-.05,y+.05,.03,.355);}}
   {
     for(const [x,a,b,top] of [[-60.8,-42.9,-37.6,23.3],[-52.1,-19.6,-15.1,20.2],[-42.8,2.9,7.5,17.3],[-33.7,25.5,29.9,14.9],[-25.1,48,52.4,11.6]]){const w=wall([x,a],[x,b]),p=.75,q=w.L-.75,n=3;
-      w.bar(halls,M.panel,p,q,.05,2.4,-.1,.03);for(let i=0;i<=n;i++){const t=p+(q-p)*i/n;w.bar(halls,M.grille,Math.max(p,t-.04),Math.min(q,t+.04),.05,2.4,.03,.05);}for(const y of [.1,1.98,2.36])w.bar(halls,M.grille,p,q,y-.04,y+.04,.03,.048);for(const t of [p+(q-p)*.62,p+(q-p)*.70])w.bar(halls,bright,t,t+.03,1,1.2,.05,.1);
+      w.bar(halls,M.panel,p,q,.09,2.4,-.1,.03);for(let i=0;i<=n;i++){const t=p+(q-p)*i/n;w.bar(halls,M.grille,Math.max(p,t-.04),Math.min(q,t+.04),.05,2.4,.03,.05);}for(const y of [.1,1.98,2.36])w.bar(halls,M.grille,p,q,y-.04,y+.04,.03,.048);for(const t of [p+(q-p)*.62,p+(q-p)*.70])w.bar(halls,bright,t,t+.03,1,1.2,.05,.1);
       for(const y of [top+.55,top+1.05])rod(halls,M.white,[x+.15,y,a+.15],[x+.15,y,b-.15],.045);for(let t=a+.15;t<b;t+=.52)rod(halls,M.white,[x+.15,top,t],[x+.15,top+1.05,t],.035);}
     // square vents 2.3 m up in the stone, caged ground lamps before it, a steel bin (2019-06)
     for(const [p,q,t] of [[[-55,-56.5],[-56.5,-52.9],.5],[[-56.5,-52.9],[-57.5,-49.2],.7],[[-57.5,-49.2],[-58.2,-44.2],.6],[[-58.1,-34.4],[-57.6,-30.9],.5],[[-57.6,-30.9],[-56.5,-26.8],.5]]){const w=wall(p,q);w.bar(halls,M.deep,w.L*t-.2,w.L*t+.2,2.1,2.5,0,.015);w.pane(halls,M.louvre,w.L*t-.17,w.L*t+.17,2.13,2.47,.02);}
@@ -175,7 +175,7 @@ window.HistoryMuseumClose=k=>{
     const bed=[[1.6,-63.2],[-3.2,-66.4],[-9.4,-69.6],[-22,-74.4],[-23,-72.6],[-10,-67.8],[-4,-64.8],[1,-61.8]];prism(ground,M.kerb,bed,0,.55,M.kerb);grow.shrubs([[.6,.5,-62.9],[-3.6,.5,-65.6],[-9.7,.5,-68.7],[-22,.5,-73.4]],{height:.6,width:1,seed:9});
     const w=wall([-2.2,-67.4],[-4.6,-68.9]),turn=Math.atan2(w.n[0],w.n[1]);for(const t of [.1,w.L-.22])w.bar(ground,M.steel,t,t+.12,.06,2.35,-.06,.06);w.bar(ground,M.steel,-.15,w.L+.15,2.35,2.43,-.3,.3);w.bar(ground,M.navy,.08,w.L-.08,2,2.33,-.08,.08);w.bar(ground,M.steel,.08,w.L-.08,.95,2,-.07,.07);
     letters({text:"香港歷史博物館",font:"'Kaiti TC','BiauKai','DFKai-SB','Noto Serif HK',serif",weight:700,at:w.at(.72,2.165,.08),turn,height:.13,width:.95,depth:.012,colour:"#f2f4f5"});letters({text:"Hong Kong Museum of History",font:"Arial,Helvetica,sans-serif",weight:700,at:w.at(1.95,2.165,.08),turn,height:.082,width:1.24,depth:.01,colour:"#f2f4f5"});
-    picture(w,.25,1.35,1.03,1.92,.076,320,roofs(44),.4);picture(w,1.47,2.57,1.03,1.92,.076,320,hills(["#e8e0cc","#c9a07a"],["#94a097","#5e7877","#35525a"],"#c8553d",17),.4);
+    picture(w,.25,1.35,1.03,1.92,.12,320,roofs(44),.4);picture(w,1.47,2.57,1.03,1.92,.12,320,hills(["#e8e0cc","#c9a07a"],["#94a097","#5e7877","#35525a"],"#c8553d",17),.4);
     // tank room on the roof: a caged ladder and a rail
     for(const s of [0,.45])rod(north,M.steel,[-5.95,23.5,-58.4+s],[-5.95,27.1,-58.4+s],.04);for(let y=23.8;y<27;y+=.3)rod(north,M.steel,[-5.95,y,-58.4],[-5.95,y,-57.95],.025);for(let y=24.6;y<27.2;y+=.6)for(let i=0;i<6;i++){const a=i*pi/6,b=a+pi/6;rod(north,M.steel,[-5.95+.62*Math.sin(a),y,-58.17-.34*Math.cos(a)],[-5.95+.62*Math.sin(b),y,-58.17-.34*Math.cos(b)],.03);}
     const rail=[[-11,-60.5],[-6.2,-60.5],[-6.2,-55.7],[-11,-55.7]];rail.forEach(([x,z],i)=>{const [u,v]=rail[(i+1)%4];for(const y of [26.6,27.1])rod(north,M.steel,[x,y,z],[u,y,v],.035);for(const s of [0,.33,.66])rod(north,M.steel,[x+(u-x)*s,26.1,z+(v-z)*s],[x+(u-x)*s,27.1,z+(v-z)*s],.035);});
@@ -184,11 +184,11 @@ window.HistoryMuseumClose=k=>{
     for(let z=-36.4;z<-15.9;z+=1.3)rod(north,M.white,[3.25,10.48,z],[7.15,10.48,z],.07);for(const x of [3.25,5.2,7.15])rod(north,M.white,[x,10.48,-37],[x,10.48,-15.8],.07);
     for(const [x,z,r] of [[3.9,-46.8,.7],[8.4,-42.8,.8],[10,-42.3,.8],[12.9,-38.6,.7]]){drum(north,M.steel,x,z,r,20.6,20.85,0,2*pi,14);disc(north,M.deep,x,z,0,r*.9,20.8,UP,0,2*pi,14);}rod(north,M.steel,[5,19,-47],[15,19,-36.5],.5);
   }
-  for(const b of k.BEDS)grow.cover(b,{y:.3,height:.34,kind:"light",density:.55,tint:[1.15,1.15,.9],seed:b[0][0]|0});
+  for(const b of k.BEDS)grow.cover(b,{y:.15,height:.5,kind:"light",density:.55,tint:[1.15,1.15,.9],seed:b[0][0]|0});
   grow.plant("history-museum-close");
 
   // ---- the rim of the plot melts into the map
-  roads.fade([[-.6,108.6],[-10.9,98.4],[-43.3,44.4],[-68.3,-.2],[-76,-14],[-79.8,-39.9],[-74.7,-55.1],[-62.7,-66.9],[-14.1,-88.8],[9.2,-52.6],[22.1,-41.1],[62,-41.1],[62,3]],{surface:"bricks",width:6,out:5,y:.05,side:-1,ends:5,from:[.30,.29,.27],to:[.36,.35,.33],size:[.3,.3],patch:0});
+  roads.fade([[-.6,108.6],[-10.9,98.4],[-43.3,44.4],[-68.3,-.2],[-76,-14],[-79.8,-39.9],[-74.7,-55.1],[-62.7,-66.9],[-14.1,-88.8],[9.2,-52.6],[22.1,-41.1],[62,-41.1],[62,3]].map(([x,z])=>{const l=Math.hypot(x+5,z-10)/.35;return [x-(x+5)/l,z-(z-10)/l];}),{surface:"bricks",width:6,out:5,y:.05,side:-1,ends:5,from:[.30,.29,.27],to:[.36,.35,.33],size:[.3,.3],patch:0});
   roads.finish("history-museum_roadside");letters.finish(fit);
 
   // ---- old marks, and what stands behind the glass

@@ -183,7 +183,7 @@ window.buildHistoryMuseum=detail=>{
     const r=11,n=far?12:24,side=[[pi/2-BAY,pi/2+BAY]];side.push([-pi/2-Math.acos((C[0]-X0)/r),-pi/2+Math.acos((C[0]-X0)/r)]);
     for(const [a0,a1] of side){for(const [m,y0,y1] of [[M.spandrel,17.85,19.1],[M.round,19.1,21.1],[M.spandrel,21.1,22.2],[M.concrete,22.2,ROOF]])drum(bar,m,...C,r,y0,y1,a0,a1,n);
       disc(bar,M.edge,...C,8,r,17.85,DOWN,a0,a1,n);disc(bar,M.concrete,...C,8,r,ROOF,UP,a0,a1,n);}
-    const m=far?28:56;drum(bar,M.deep,...C,9.6,ROOF-.3,25,0,2*pi,m);ring(bar,M.spandrel,...C,r-.4,r,25,26.8,0,2*pi,m);disc(bar,M.deep,...C,7,r,25,DOWN,0,2*pi,m);drum(bar,M.plant,...C,r-.4,25.8,26.8,0,2*pi,m,true);
+    const m=far?28:56;drum(bar,M.deep,...C,9.6,ROOF-.3,25,0,2*pi,m);ring(bar,M.spandrel,...C,r-.4,r,25,26.8,0,2*pi,m);disc(bar,M.deep,...C,7,r,25.05,DOWN,0,2*pi,m);drum(bar,M.plant,...C,r-.4,25.8,26.8,0,2*pi,m,true);
     for(let i=0;i<10;i++){const p=R(...C,10.5,i*pi/5+.3);box(bar,M.concrete,p[0]-.35,p[0]+.35,ROOF-.3,25,p[1]-.35,p[1]+.35);}
     disc(bar,M.cream,...C,6.8,r-.4,25.8,UP,0,2*pi,m);drum(bar,M.edge,...C,6.9,25.8,27.8,0,2*pi,m);disc(bar,M.dark,...C,3.4,6.9,27.8,UP,0,2*pi,m,28.3);disc(bar,M.cream,...C,0,3.4,28.3,UP,0,2*pi,m,28.6);for(let i=0;i<32;i++){const a=i*pi/16,p=R(...C,6.9,a),q=R(...C,3.4,a);rod(bar,M.cream,[p[0],27.85,p[1]],[q[0],28.35,q[1]],.14);}
   }
@@ -208,12 +208,12 @@ window.buildHistoryMuseum=detail=>{
     const [A,B,C3,D,E]=ROOFS,bands=(x,z0,z1,ys)=>{const w=wall([x,z0],[x,z1]);for(const [y0,y1] of ys)w.bar(halls,M.pilaster,0,w.L,y0,y1,0,.06);},belts=[[5.1,6.9],[11.2,12.8]];
     for(const [x0,z0,z1,top,m,H,a,b] of [[-52,-60.7,-42.9,21,M.tile,A,-60.7,-42.9],[-52,-37.5,-19.5,21,M.tile,B,-37.5,-19.5]]){box(halls,m,x0,-28.6,0,top,z0,z1,M.roof);bands(x0,z0,z1,belts);under(H,a,b,[x0,x0],top,-1);under(H,a,b,[-28.6,-28.6],top,1);}
     for(const [z,k,H] of [[-60.7,-1,A],[-19.5,1,B]]){const t=lerp(H.y,z)-H.th;if(!far)LATTICE.push({a:[-52,z],b:[-28.6,z],base:21,top:[t,t],k:[0,0,k]});face(halls,M.lattice,[[-52,21,z],[-28.6,21,z],[-28.6,t,z],[-52,t,z]],[0,0,k],[[0,21],[23.4,21],[23.4,t],[0,t]]);}
-    box(halls,M.concrete,-52,-28.6,0,25.3,-42.9,-37.5,M.roof);
+    box(halls,M.concrete,-51.95,-28.65,0,25.3,-43,-37.4,M.roof);
     // grey piers at the corners of the two large halls (2019-06)
     for(const z of [-60.7,-43.5,-37.5,-20.1])wall([-52,z],[-52,z+.6]).bar(halls,M.pilaster,0,.6,0,21,0,.10);
     {const w=wall([-28.6,-60.7],[-52,-60.7]);for(const a of [0,11.4,22.8])w.bar(halls,M.pilaster,a,a+.6,0,21,0,.10);for(const [y0,y1] of belts)w.bar(halls,M.pilaster,0,w.L,y0,y1,0,.06);w.pane(halls,M.entry,20.2,21.9,.07,4.6,.03);}
     box(halls,M.tile,-42.7,-15,0,16.2,-15.1,3,M.roof);box(halls,M.tile,-33.7,-15,0,16.2,3,7.5,M.roof);bands(-42.7,-15.1,3,belts);under(C3,-15.1,3,[-42.7,-42.7],16.2,-1);under(C3,-15.1,3,[-15.2,-15.2],16.2,1);
-    box(halls,M.tile,-33.7,-14.8,0,15.2,7.5,25.5,M.roof);bands(-33.7,7.5,25.5,belts);under(D,7.5,25.5,[-33.7,-33.7],15.2,-1);under(D,7.5,25.5,[-15,-15],15.2,1);
+    box(halls,M.tile,-33.7,-14.8,0,15.2,7.4,25.5,M.roof);bands(-33.7,7.5,25.5,belts);under(D,7.5,25.5,[-33.7,-33.7],15.2,-1);under(D,7.5,25.5,[-15,-15],15.2,1);
     prism(halls,M.tile,[[-28.8,28.3],[-25.1,48],[-14.9,48],[-14.9,28.3]],0,14,M.roof);under(E,28.7,48,[-28.7,-25.1],14,-1);under(E,28.7,48,[-15,-15],14,1);
     for(const [z,k,H,x0,x1,base] of [[-15.1,-1,C3,-42.7,-15.2,16.2],[3,1,C3,-42.7,-15.2,16.2],[7.5,-1,D,-33.7,-15,15.2],[25.5,1,D,-33.7,-15,15.2],[28.8,-1,E,-28.7,-15,14],[48,1,E,-25.1,-15,14]]){const t=lerp(H.y,z)-H.th;face(halls,M.tile,[[x0,base,z],[x1,base,z],[x1,t,z],[x0,t,z]],[0,0,k]);}
     // free-standing stone walls
@@ -223,8 +223,8 @@ window.buildHistoryMuseum=detail=>{
     for(const [x,x1,a,b,top] of [[-60.8,-52,-42.9,-37.6,23.3],[-52.1,-24,-19.6,-15.1,20.2],[-42.8,-33.7,2.9,7.5,17.3],[-33.7,-28.8,25.5,29.9,14.9],[-25.1,-15,48,52.4,11.6]]){const w=wall([x,a],[x,b]);w.cut(halls,M.pilaster,0,w.L,0,top,[{a:.75,b:w.L-.75,y0:2.4,y1:top-1.8,d:.5,m:M.slot}]);
       wall([x1,a],[x,a]).pane(halls,M.pilaster,0,x1-x,0,top);wall([x,b],[x1,b]).pane(halls,M.pilaster,0,x1-x,0,top);flat(halls,M.concrete,rect(x,x1,a,b),top);}
     // the lower strip between the galleries and the long block, with its plant
-    box(halls,M.concrete,-15,X0,0,18,Z0,25.5,M.roof);box(halls,M.concrete,-15,X0,0,12.4,25.5,52,M.roof);box(halls,M.steel,-10.1,-8.4,12.4,12.7,29.9,47.1,null);flat(halls,M.blue,rect(-10,-8.5,30,47),12.72);box(halls,M.concrete,-11.3,X0,0,ROOF,51.9,57,M.roof);
-    for(const [a,b,h] of [[-14,-9,2.3],[-6,-2,2.6],[1,5,2.2],[9,14,2.6],[17,21,1.9]])box(halls,M.plant,-14,-12,18,18+h,a,b);
+    box(halls,M.concrete,-15.1,X0+.1,0,18,Z0,25.5,M.roof);box(halls,M.concrete,-15.1,X0+.1,0,12.4,25.4,52,M.roof);box(halls,M.steel,-10.1,-8.4,12.4,12.7,29.9,47.1,null);flat(halls,M.blue,rect(-10,-8.5,30,47),12.72);box(halls,M.concrete,-11.3,X0+.1,0,ROOF,51.9,56.9,M.roof);
+    for(const [a,b,h] of [[-14,-9,2.3],[-6,-2,2.6],[1,5,2.2],[9,14,2.6],[17,21,1.9]])box(halls,M.plant,-14,-12,17.9,18+h,a,b);
   }
 
   // ---- north: the half-round stair, the lifts, the wall with the name on Science Museum Road, the courtyard
@@ -235,16 +235,16 @@ window.buildHistoryMuseum=detail=>{
     const back=wall([.7,-60.7],[-10.6,-60.7]);back.cut(north,M.concrete,0,back.L,0,23.5,[...[[.3,4.6],[13.1,17],[18.6,22.3]].flatMap(([y0,y1])=>[[1.3,7.4]].map(([a,b])=>({a,b,y0,y1,d:.3,m:M.tile}))),...[[.3,4.4],[6.8,10.8]].map(([y0,y1])=>({a:1.3,b:7.4,y0:y0===.3?4.9:y0+1,y1:y0===.3?6.6:y1+1,d:.3,m:M.tile})),...[.4,5.6,11.6,17.6].map(y=>({a:8.1,b:9.1,y0:y,y1:y+4.6,d:.4,m:M.stairs}))].filter((h,i,l)=>!l.some((o,j)=>j<i&&o.a<h.b&&h.a<o.b&&o.y0<h.y1&&h.y0<o.y1)));
     const slot=wall([.7,-55.9],[.7,-60.7]);slot.cut(north,M.concrete,0,slot.L,0,23.5,[.4,6.4,12.4,18.4].map(y=>({a:1.1,b:3.7,y0:y,y1:y+4.2,d:.4,m:M.stairs})));
     prism(north,M.pale,[[-10.6,-60.7],[.7,-60.7],[.7,-50.8],[-10.6,-50.8]],0,23.5,M.roof,(p,q)=>p[1]===-60.7&&q[1]===-60.7||p[0]===.7&&q[0]===.7);
-    box(north,M.tile,-11.1,-6.1,23.5,26.1,-60.6,-55.6,M.roof);
+    box(north,M.tile,-11.1,-6.1,23.4,26.1,-60.6,-55.6,M.roof);
     // the lens: straight tiled wall outside, curved wall to the courtyard, its roof sunk 6 m with plant between beams
     const S=wall([21.5,-38.3],[3,-56.8]),L=S.L,slit=(y,a,n)=>Array.from({length:n},(_,i)=>({a:a+i*1.27,b:a+i*1.27+1.27,y0:y,y1:y+.85,d:.12,m:i%2?M.louvre:M.edge}));
     S.cut(north,M.tile,0,L,0,23.8,[...slit(4,6.9,10),...slit(9.9,8.2,7),...slit(15.8,8.2,7),{a:2,b:3.1,y0:.06,y1:2.5,d:.15,m:M.door},{a:3.3,b:4.4,y0:.06,y1:2.5,d:.15,m:M.door},{a:20.2,b:21.4,y0:.3,y1:3.3,d:.15,m:M.door},{a:21.9,b:24.1,y0:.3,y1:3.3,d:.15,m:M.door}]);
     brand(north,M.ink,S,6.4,18.2,19.3,1.04,.06,.10);{const q=S.at(12.3,18.05,0);ENGLISH.push({at:q,turn:Math.atan2(S.n[0],S.n[1]),height:.86,width:11.7,colour:"#23272b",off:.06,depth:.09});}
     wall([3,-56.8],[2.1,-55.9]).pane(north,M.tile,0,1.28,0,23.8);wall([2.1,-55.9],[.7,-55.9]).pane(north,M.tile,0,1.4,0,23.8);
     const lens=[[.7,-55.9],[2.1,-55.9],[3,-56.8],[21.5,-38.3],[20.5,-37.3],[20.2,-32.7],...arc.slice(0,-1).reverse(),[.7,-50.8]];
-    for(let i=1;i<arc.length;i++){const w=wall(arc[i-1],arc[i]);w.pane(north,M.pale,0,w.L,0,23.8);w.bar(north,M.concrete,0,w.L,22.9,23.8,-.5,.05);}S.bar(north,M.tile,0,L,17.7,23.8,-.5,-.01);
+    for(let i=1;i<arc.length;i++){const w=wall(arc[i-1],arc[i]);w.pane(north,M.pale,0,w.L,0,23.8);w.bar(north,M.concrete,0,w.L,22.9,23.8,-.5,.05);}S.bar(north,M.tile,0,L,17.6,23.8,-.5,-.01);
     flat(north,M.roof,lens,17.7);for(const [a,b] of [[[4.6,-53.9],[.9,-41.9]],[[9.4,-49.1],[5,-38.6]],[[14,-44.5],[10.6,-35.6]],[[17.8,-40.9],[15.6,-34.1]]])rod(north,M.concrete,[a[0],23.3,a[1]],[b[0],23.3,b[1]],.8);
-    for(const [x,z,w,d] of [[2.5,-48,3,2.4],[7,-44,4,2.6],[11.5,-40,3,3],[15.5,-38,2.4,3.4]])box(north,M.plant,x,x+w,17.7,20.6,z,z+d);
+    for(const [x,z,w,d] of [[2.5,-48,3,2.4],[7,-44,4,2.6],[11.5,-40,3,3],[15.5,-38,2.4,3.4]])box(north,M.plant,x,x+w,17.6,20.6,z,z+d);
     // glazed corner stair between the lens and the wing
     for(const w of [wall([25.4,-36],[20.6,-36]),wall([25.4,-29.3],[25.4,-36])]){w.cut(north,M.concrete,0,w.L,0,23.5,[{a:.6,b:w.L-.6,y0:.4,y1:22.3,d:.3,m:M.stairs}]);}
     flat(north,M.roof,rect(20.2,25.4,-36,-29.3),23.4);wall([20.6,-36],[20.5,-37.3]).pane(north,M.concrete,0,1.3,0,23.5);
@@ -257,7 +257,7 @@ window.buildHistoryMuseum=detail=>{
   {
     const Xa=15.8,Xe=57,Zs=3,Zn=-29.3,S=wall([Xa,Zs],[Xe,Zs]),x=v=>v-Xa;
     S.cut(wing,M.pale,0,S.L,13.7,ROOF,[{a:x(16.6),b:x(20.4),y0:13.7,y1:16.6,d:2.6},{a:x(52.3),b:x(56.4),y0:13.7,y1:16.6,d:4.6},{a:x(20.4),b:x(52.3),y0:13.7,y1:16.6,d:.02,m:M.tile},...Array.from({length:9},(_,i)=>({a:x(16.75+4.49*i),b:x(20.65+4.49*i),y0:18.35,y1:22.2,d:.25,m:far?M.louvre:M.entry}))]);
-    flat(wing,M.deep,rect(Xa,20.4,Zs-2.6,Zs),13.72);
+    flat(wing,M.deep,rect(Xa,20.4,Zs-2.6,Zs),13.78);
     // eave: a round metal lip on a thin slab
     const lip=(g,m,a,b,z,y,r,k=6)=>{for(let i=0;i<k;i++){const t=pi/2-pi*i/k,u=pi/2-pi*(i+1)/k,P=[[z+r*Math.cos(t),y+r*Math.sin(t)],[z+r*Math.cos(u),y+r*Math.sin(u)]];face(g,m,[[a,P[0][1],P[0][0]],[b,P[0][1],P[0][0]],[b,P[1][1],P[1][0]],[a,P[1][1],P[1][0]]],[0,Math.sin((t+u)/2),Math.cos((t+u)/2)]);}};
     box(wing,M.panel,15.2,57.6,23.7,24.5,1.9,3.35);lip(wing,M.panel,15.2,57.6,3.35,24.1,.4);
@@ -271,8 +271,8 @@ window.buildHistoryMuseum=detail=>{
     const E=wall([Xe,7.5],[Xe,Zn]),z=v=>7.5-v,bay=[[2.4,-1.8],[-2.4,-6.4],[-7,-11],[-11.6,-15.3]],top=[[-16.3,25.3],[-13.6,26],[-9,26.5],[-5,26.6],[0,25.9],[3.5,24.4]];
     E.cut(wing,M.concrete,z(3),z(Zn),5.2,18.5,[...bay.flatMap(([a,b],i)=>[[7,11],[12.8,16.6]].map(([y0,y1],k)=>i===0&&k?{a:z(a),b:z(b),y0,y1,d:4.7}:{a:z(a),b:z(b),y0,y1,d:.2,m:M.tile})),{a:z(-15.9),b:z(-19.7),y0:12.8,y1:16.6,d:.2,m:M.tile},{a:z(-20.3),b:z(-28.8),y0:12.8,y1:16.6,d:.2,m:M.tile},{a:z(-15.9),b:z(-28.8),y0:7,y1:11,d:2,m:M.tile}]);
     E.cut(wing,M.concrete,z(-15.3),z(Zn),18.5,ROOF,[[-15.9,-19.9],[-20.5,-24.4],[-25,-28.8]].map(([a,b])=>({a:z(a),b:z(b),y0:18.7,y1:22.3,d:.3,m:M.grey})));
-    vaultEdge=q=>lerp(top,q);const zs=[3,...bay.flat()],hi=q=>lerp(top,q)-.15;for(let i=1;i<zs.length;i++){const [a,b]=[zs[i-1],zs[i]],open=i%2===0;if(open){for(let k=0;k<3;k++){const p=a+(b-a)*k/3,q=a+(b-a)*(k+1)/3;face(wing,M.grey,[[Xe-.3,18.5,p],[Xe-.3,18.5,q],[Xe-.3,hi(q)-.9,q],[Xe-.3,hi(p)-.9,p]],[1,0,0],[[-p,18.5],[-q,18.5],[-q,hi(q)-.9],[-p,hi(p)-.9]]);face(wing,M.concrete,[[Xe,hi(p)-.95,p],[Xe,hi(q)-.95,q],[Xe,hi(q),q],[Xe,hi(p),p]],[1,0,0]);}}else box(wing,M.concrete,Xe-.5,Xe,18.5,Math.min(hi(a),hi(b)),b,a);}
-    flat(wing,M.pale,rect(52.3,Xe,-1.8,Zs),12.8);face(wing,M.dark,[[52.3,12.8,-1.8],[52.3,12.8,3],[52.3,16.6,3],[52.3,16.6,-1.8]],[1,0,0]);
+    vaultEdge=q=>lerp(top,q);const zs=[3,...bay.flat()],hi=q=>lerp(top,q)-.15;for(let i=1;i<zs.length;i++){const [a,b]=[zs[i-1],zs[i]],open=i%2===0;if(open){for(let k=0;k<3;k++){const p=a+(b-a)*k/3,q=a+(b-a)*(k+1)/3;face(wing,M.grey,[[Xe-.3,18.5,p],[Xe-.3,18.5,q],[Xe-.3,hi(q)-.9,q],[Xe-.3,hi(p)-.9,p]],[1,0,0],[[-p,18.5],[-q,18.5],[-q,hi(q)-.9],[-p,hi(p)-.9]]);face(wing,M.concrete,[[Xe,hi(p)-.95,p],[Xe,hi(q)-.95,q],[Xe,hi(q),q],[Xe,hi(p),p]],[1,0,0]);}}else box(wing,M.concrete,Xe-.5,Xe,18.5,Math.min(hi(a),hi(b)),b,Math.min(a,2.96));}
+    flat(wing,M.pale,rect(52.35,Xe,-1.8,Zs),12.84);face(wing,M.dark,[[52.36,12.8,-1.8],[52.36,12.8,3],[52.36,16.6,3],[52.36,16.6,-1.8]],[1,0,0]);
     // the recess: back wall, columns, soffit
     const B=wall([52.3,Zs],[52.3,Zn]);B.cut(wing,M.pale,0,B.L,0,5.2,[{a:17,b:31,y0:.3,y1:4.6,d:.3,m:M.dark}]);flat(wing,M.pale,rect(52.3,Xe,Zn,Zs),5.2,DOWN);for(const q of [-16,-20.4,-29])box(wing,M.pale,Xe-.6,Xe,0,5.2,q,q+.6);box(wing,M.pale,Xe-1.7,Xe,0,3.1,-5.8,-1.8);
     wall([52.3,7.5],[Xe,7.5]).pane(wing,M.concrete,0,4.7,0,DECK);
@@ -280,7 +280,7 @@ window.buildHistoryMuseum=detail=>{
     const N=wall([Xe,Zn],[25.4,Zn]);N.cut(wing,M.concrete,0,N.L,.3,ROOF,[0,1,2].flatMap(i=>[[.7,5],[7,10.9],[12.8,16.6],[18.7,22.3]].map(([y0,y1],k)=>({a:4.9+i*9.1,b:12.8+i*9.1,y0,y1,d:.25,m:k===3?M.dark:M.tile}))).filter(h=>h.b<N.L-.3));
     flat(wing,M.roof,rect(20.2,Xe-.5,Zn+.8,Zs-.5),18.1);for(const q of [rect(Xe-.5,Xe,Zn,-15.5),rect(25.4,Xe,Zn,Zn+.5),rect(20.2,Xe,Zs-.5,Zs)])flat(wing,M.concrete,q,ROOF);
     wall([20.2,Zs-.5],[Xe,Zs-.5]);face(wing,M.pale,[[Xa,18.1,Zs-.5],[Xe,18.1,Zs-.5],[Xe,ROOF,Zs-.5],[Xa,ROOF,Zs-.5]],[0,0,-1]);
-    for(const [a,b,c,d,h] of [[45,48.3,-9,1,3.6],[51.5,55,-9,1,3.6],[44,47.5,-28,-17,3],[51.5,55,-28,-17,3.4],[24.8,30,-12,-7,3],[35,38,-4,1,1.8]])box(wing,M.plant,a,b,18.1,18.1+h,c,d);
+    for(const [a,b,c,d,h] of [[45,48.3,-9,1,3.6],[51.5,55,-9,1,3.6],[44,47.5,-28,-17,3],[51.5,55,-28,-17,3.4],[24.8,30,-12,-7,3],[35,38,-4,1,1.8]])box(wing,M.plant,a,b,18,18.1+h,c,d);
     // vaults over the plant: the large one is an open lattice (official model; light comes through it in 2022-02)
     const main=[[-29.7,27.6],[-25.9,28.7],[-21.1,29.2],[-16,28.6],[-12,27.4],[-9.5,26.3]],RIBS=[24.8,29.4,34,38.6,43.2,47.9],vault=(t,a,b,ribs,step,solid=[])=>{
       for(const q of ribs)for(let i=1;i<t.length;i++)rod(wing,M.lip,[q,t[i-1][1],t[i-1][0]],[q,t[i][1],t[i][0]],q===ribs[0]||q===ribs.at(-1)?.75:.35);
@@ -315,7 +315,7 @@ window.buildHistoryMuseum=detail=>{
     flat(terrace,M.screen,rect(X1,19.8,35.4,42),11.85);for(const q of [35.4,38.7,42]){rod(terrace,M.steel,[X1,11.7,q],[19.8,11.7,q],.16);rod(terrace,M.steel,[X1,11,q],[19.8,11,q],.1);for(let i=0;i<6;i++)rod(terrace,M.steel,[X1+i*1.3,i%2?11:11.7,q],[X1+(i+1)*1.3,i%2?11.7:11,q],.07);}
     for(const z of [72.4,49.9,27.3]){const [a,b,c,d]=[15.9,20.85,z-2.45,z+2.45];box(terrace,M.pale,a,b,12.05,12.5,c,d,M.edge);for(const x of [a,b-.3])for(const s of [c,d-.3])box(terrace,M.pale,x,x+.3,DECK,12.05,s,s+.3);
       for(const s of [c,d-.15])box(terrace,M.pale,a,b,9.1,9.7,s,s+.15);const q=[[a+1.5,c+1.5],[b-1.5,c+1.5],[b-1.5,d-1.5],[a+1.5,d-1.5]],t=[(a+b)/2,13.35,z];for(let i=0;i<4;i++){const u=q[i],v=q[(i+1)%4];face(terrace,M.screen,[[u[0],12.5,u[1]],[v[0],12.5,v[1]],t],UP);rod(terrace,M.steel,[u[0],12.5,u[1]],t,.07);}}
-    for(const z of [49.25,26.65]){box(terrace,M.steel,20.9,21.3,DECK+.3,12.3,z-2.05,z+2.05);wall([21.32,z+1.9],[21.32,z-1.9]).pane(terrace,M.poster,0,3.8,DECK+.5,12.1);}
+    for(const z of [49.25,26.65]){box(terrace,M.steel,20.9,21.3,DECK+.3,12.3,z-2.05,z+2.05);wall([21.34,z+1.9],[21.34,z-1.9]).pane(terrace,M.poster,0,3.8,DECK+.5,12.1);}
     // the red wall beside the forecourt and the covered walk on it
     const Q=wall([X1,91],[X1,Z1]);Q.pane(terrace,M.red,0,Q.L,0,7.55);box(terrace,M.red,X1,X1+.3,DECK,7.55,Z1,91);face(terrace,M.red,[[17.2,0,Z1],[17.2,0,91],[17.2,DECK,91],[17.2,DECK,Z1]],[1,0,0]);face(terrace,M.red,[[X1,0,91],[17.2,0,91],[17.2,DECK,91],[X1,DECK,91]],[0,0,1]);
     wall([X1,Z1],[24,Z1]).pane(terrace,M.red,5.2,12,0,DECK);
@@ -324,10 +324,10 @@ window.buildHistoryMuseum=detail=>{
   // ---- forecourt and planting
   {
     const plot=[[-.6,108.6],[X1,100],[X1,87],[X1,-15],[-80,-15],[-79.8,-39.9],[-74.7,-55.1],[-62.7,-66.9],[-14.1,-88.8],[9.2,-52.6],[22.1,-41.1],[62,-41.1],[62,3],[X1,3],[X1,-14],[-76,-14],[-68.3,-.2],[-43.3,44.4],[-10.9,98.4]];
-    flat(ground,M.light,[[-.6,108.6],[X1,100],[X1,57],[-35.6,57],[-10.9,98.4]],.06);
-    flat(ground,M.walk,[[-35.6,57],[-9,57],[-9,0],[-68,0],[-43.3,44.4]],.07);flat(ground,M.walk,[[-68,0],[-9,0],[-9,-62],[-69,-61],[-74.7,-55.1],[-79.8,-39.9],[-76.8,-19.1]],.07);
+    flat(ground,M.light,[[-.6,108.6],[X1,100],[X1,70.45],[-6.65,70.45],[-6.65,57],[-35.6,57],[-10.9,98.4]],.06);flat(ground,M.light,rect(1.6,5.8,68.7,70.45),.06);
+    flat(ground,M.walk,[[-35.6,57],[-9,57],[-9,0],[-68,0],[-43.3,44.4]],.07);flat(ground,M.walk,[[-68,0],[-9,0],[-9,-62],[-69,-61],[-74.7,-55.1],[-79.8,-39.9],[-76.8,-19.1],[-76,-14]],.07);
     const PLOTS=[[[-65.5,-58.5],[-72.6,-53.2],[-76.8,-40.5],[-75.2,-26],[-69.8,-26],[-67.4,-40],[-64.6,-51]],[[-73.6,-20.5],[-73,-12],[-66.4,-1],[-58.2,-1],[-60.5,-12],[-65.4,-20.5]],[[-63.4,3.5],[-50.6,24],[-44.2,24],[-46,14],[-52,3.5]],[[-47.8,28.5],[-36.5,48],[-30.8,48],[-36,34],[-40.2,28.5]]];
-    BEDS.push(...PLOTS);for(const b of BEDS)prism(ground,M.hedge,b,.07,far?.62:.3,far?M.hedge:M.lawn);
+    BEDS.push(...PLOTS);for(const b of BEDS)prism(ground,far?M.hedge:M.lawn,b,0,far?.62:.14,far?M.hedge:M.lawn);
     flat(ground,M.walk,[[-69,-61],[3,-61],[-14.1,-88.8],[-62.7,-66.9]],.07);
     flat(ground,M.paving,[[.7,-61],[3,-61],[3,-56.8],[2.1,-55.9],[.7,-55.9]],.05);
     flat(ground,M.paving,[[3,-61],[22,-42],[62,-42],[62,3],[3,3]],.05);
@@ -338,7 +338,7 @@ window.buildHistoryMuseum=detail=>{
     // beds with a low tiled kerb
     for(const b of [[[-20,57.5],[-18.2,70],[-12.2,78.4],[-9.3,79.9],[-5.6,79.6],[-2.6,77.4],[-.3,74.4],[.9,70.5],[-7,70.5],[-9.2,64.2],[-18.2,62]],[[6.6,70.5],[6.1,73.5],[5.6,76.6],[4.5,80.2],[2.9,83.2],[1.4,85.7],[.9,88],[1.6,90],[4.4,91],[11.9,91],[11.9,70.5]]]){b.splice(0,b.length,...curve(b));prism(ground,M.kerb,b,0,.38,M.kerb);const c=b.reduce((s,p)=>[s[0]+p[0]/b.length,s[1]+p[1]/b.length],[0,0]),i=b.map(p=>[p[0]+(c[0]-p[0])*.05,p[1]+(c[1]-p[1])*.05]);flat(ground,M.lawn,i,.42);}
     // notice board at the kerb: two posts, a blue head, a cased board below a small roof (2022-02, 2026-07)
-    {const w=wall([5.35,77.25],[4.55,80.05]);for(const t of [.08,w.L-.2])w.bar(ground,M.steel,t,t+.12,.06,2.45,-.06,.06);w.bar(ground,M.steel,-.2,w.L+.2,2.45,2.53,-.35,.35);w.bar(ground,M.navy,.08,w.L-.08,2.08,2.42,-.08,.08);w.bar(ground,M.steel,.08,w.L-.08,.95,2.08,-.07,.07);w.pane(ground,M.poster,.2,w.L-.2,1.05,2,.072);}
+    {const w=wall([5.35,77.25],[4.55,80.05]);for(const t of [.08,w.L-.2])w.bar(ground,M.steel,t,t+.12,.06,2.45,-.06,.06);w.bar(ground,M.steel,-.2,w.L+.2,2.45,2.53,-.35,.35);w.bar(ground,M.navy,.08,w.L-.08,2.08,2.42,-.08,.08);w.bar(ground,M.steel,.08,w.L-.08,.95,2.08,-.07,.07);w.pane(ground,M.poster,.2,w.L-.2,1.05,2,.085);}
     const g=window.HK_PROPS.grove({group:plants,seed:"history-museum"},detail);
     // oil palms: three before the tower, ten along the red wall; feet and crowns by two cameras (2022-02, 2026-07)
     [[-7.7,73.5,10.8,6],[-5.35,75,5.6,4],[-1.7,72,6.2,3.4]].forEach(([x,z,h,reach],i)=>g.palm(x,.4,z,h,{kind:"oil",reach,seed:i+1}));

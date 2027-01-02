@@ -24,7 +24,7 @@ window.buildHungHomHall=K=>{
   clad.tile(M.maroon,{color:"#6d1b25",grout:"#3f1016",size:[1600,1180],joint:10,gloss:.25});
   // Light that the hall keeps to itself: paint shared with the outside brightens only within the glass; what stands only
   // inside glows a little in its own colour. By day the photographs show the hall nearly as bright as the street.
-  const indoor={value:.45},within=[["rib",M.rib,"vec3(.66,.68,.69)"],["post",M.post,"vec3(.66,.68,.69)"],["bar",M.bar,"vec3(.07,.075,.075)"],["dark",M.dark,"vec3(.02)"],["slab",M.slab,"vec3(.2,.2,.19)"],["edge",M.edge,"vec3(.5,.48,.44)"]];
+  const indoor={value:.45},within=[["rib",M.rib,"vec3(.38,.395,.4)"],["post",M.post,"vec3(.38,.395,.4)"],["bar",M.bar,"vec3(.07,.075,.075)"],["dark",M.dark,"vec3(.02)"],["slab",M.slab,"vec3(.2,.2,.19)"],["edge",M.edge,"vec3(.5,.48,.44)"]];
   for(const [name,m,tone] of within)hk.shader(m,"hung-hom-in-"+name,`if(hkPos.z<24.&&hkPos.x>${S.toFixed(1)}&&hkPos.x<${N.toFixed(1)}&&hkPos.y<14.)${/rib|post/.test(name)?`{vec3 n=inverseTransformDirection(normal,viewMatrix);outgoingLight=mix(outgoingLight,${tone}*hhIndoor*(.84-.16*n.y+.12*n.z),.72);}`:`outgoingLight+=${tone}*hhIndoor;`}`,{hhIndoor:indoor},"uniform float hhIndoor;");
   // White ceiling boards 0.55 m wide, their joints open and dark.
   hk.shader(M.ceiling,"hung-hom-boards",`float q=hkPos.x/.55,w=fwidth(q);float d=abs(fract(q)-.5);outgoingLight*=1.-.34*(1.-smoothstep(.012,.02+w,d))*min(1.,.05/(w+.02))-.05*(hkNoise(vec2(floor(q+.5),floor(hkPos.z/3.06)))-.5);`);
@@ -63,8 +63,8 @@ window.buildHungHomHall=K=>{
     const rings=[],hearts=[];for(let x=-73;x<63;x+=1.3){rings.push([x,3.06,rim(x)-.13]);hearts.push([x,3.055,rim(x)-.115]);}
     const tilt=r=>new T.CylinderGeometry(r,r,.05,18).rotateX(Math.PI/2+.42);many(tilt(.13),steel,rings);many(tilt(.085),black,hearts);
     // Ceiling under it: metal strips with dark joints and long lamps.
-    const slots=[],tubes=[];for(let z=-22;z<-.5;z+=2.1){slots.push([-5.5,2.945,z,0,136,.01,.1]);}for(let x=-72;x<62;x+=4.1)for(const z of [-2.2,-6.4,-10.6,-14.8])if(((x-OVAL.x)/(OVAL.a+2.2))**2+((z-OVAL.z)/(OVAL.b+1.6))**2>1)tubes.push([x,2.93,z,0,1.5,.03,.16]);
-    const cube=new T.BoxGeometry(1,1,1);many(cube,black,slots.flatMap(([x,y,z])=>z<-3.5&&z>-15.6?[[-41,y,z,0,64,.01,.1],[36,y,z,0,54,.01,.1]]:[[x,y,z,0,136,.01,.1]]));many(cube,white,tubes);
+    const slots=[],tubes=[];for(let z=-22;z<-.5;z+=2.1){slots.push([-5.5,2.91,z,0,136,.02,.1]);}for(let x=-72;x<62;x+=4.1)for(const z of [-2.2,-6.4,-10.6,-14.8])if(((x-OVAL.x)/(OVAL.a+2.2))**2+((z-OVAL.z)/(OVAL.b+1.6))**2>1)tubes.push([x,2.9,z,0,1.5,.05,.16]);
+    const cube=new T.BoxGeometry(1,1,1);many(cube,black,slots.flatMap(([x,y,z])=>z<-3.5&&z>-15.6?[[-41,y,z,0,64,.02,.1],[36,y,z,0,54,.02,.1]]:[[x,y,z,0,136,.02,.1]]));many(cube,white,tubes);
     // Food counters along the west: a white front, a dark band above, warm lamps between.
     for(const [a,b] of [[-70,-11],[11,61]]){box(hall,M.inside??clad_,a,b,DECK,7.3,BACK+.2,-20.6);box(hall,black,a,b,6.35,7.4,-20.6,-19.6);box(hall,warm,a+.3,b-.3,6.24,6.34,-20.4,-19.8);box(hall,clad_,a,b,DECK,DECK+1.05,-19.9,-19.3);box(hall,wood,a,b,DECK+1.05,DECK+1.1,-20,-19.2);
       for(let x=a+.4,i=0;x<b-2.5;x+=3.1,i++){box(hall,menu,x,x+2.3,5.5,6.2,-20.58,-20.52);box(hall,black,x+2.6,x+2.75,DECK+1.1,6.3,-20.5,-20.3);}}
@@ -91,11 +91,11 @@ window.buildHungHomHall=K=>{
     for(const [a,b] of rows){const count=Math.round((b-a)/7.8),w=(b-a)/count;
       for(let i=0;i<count;i++,n++){const x=a+w*(i+.5),open=n%4!==3;
         shop({at:[x,.05,Z],turn:0,width:w-.9,head:2.3,bays:open?["glass",["open",2.2],"glass"]:["shutter"],sells:open?sells[n%6]:"nothing",tones:tone,depth:3.6,frame:"#c9c8c3",lit:false,fascia:{height:.55,out:.08,colour:"#b4b9b9",under:"none"}});}
-      for(let i=0;i<=count;i++)box(hall,clad_,a+w*i-.45,a+w*i+.45,0,2.95,Z-.25,Z+.02);
-      box(hall,clad_,a,b,2.84,2.95,Z-.2,Z);box(hall,clad_,a,b,0,2.95,Z-4.2,Z-4);}
+      for(let i=0;i<=count;i++)box(hall,clad_,a+w*i-.45,a+w*i+.45,0,2.91,Z-.25,Z+.02);
+      box(hall,clad_,a,b,2.84,2.91,Z-.2,Z);box(hall,clad_,a,b,0,2.91,Z-4.2,Z-4);}
     shop.finish(hall);
     // End of the passages: white panels, a green planted field beside the way through (2022-11).
-    box(hall,clad_,-74,-60,0,2.95,-9.2,-9);box(hall,clad_,60,S*-1-1,0,2.95,-9.2,-9);box(hall,clad_,-13,13,0,2.95,-17.3,-17.1);box(hall,M.board,-12,-8.5,.3,2.5,-17.1,-17.05);box(hall,M.board,8.5,12,.3,2.5,-17.1,-17.05);}
+    box(hall,clad_,-74,-60,0,2.91,-9.2,-9);box(hall,clad_,60,S*-1-1,0,2.91,-9.2,-9);box(hall,clad_,-13,13,0,2.91,-17.3,-17.1);box(hall,M.board,-12,-8.5,.3,2.5,-17.1,-17.05);box(hall,M.board,8.5,12,.3,2.5,-17.1,-17.05);}
 
   // ---- Floor: bands of dark studded tiles (P), the wells of stairs and escalators (P, depth not verified) ----------------
   const band=(x0,x1,z0,z1)=>box(hall,studs,x0,x1,.05,.056,z0,z1);
@@ -166,7 +166,7 @@ window.buildHungHomHall=K=>{
           c.fillStyle="#f6f6f2";c.font=`700 ${rowH*.42}px 'Noto Serif TC','Songti TC',serif`;c.fillText(zh,X,Y-rowH*.12);c.font=`500 ${rowH*.2}px 'Noto Sans TC',sans-serif`;c.fillText(en,X,Y+rowH*.25);X+=wide+rowH*.35;}
         if(i){c.fillStyle="#5b6272";c.fillRect(0,rowH*i-1,W,2);}});};
       const t=hk.canvas(768,Math.round(768*h/w),paint),m=mat("#ffffff",.5,0,{map:t,emissive:"#ffffff",emissiveMap:t,emissiveIntensity:.45}),g=new T.Group();
-      for(const s of [0,Math.PI]){const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(Math.sin(s)*.061,0,Math.cos(s)*.061);o.rotation.y=s;g.add(o);}
+      for(const s of [0,Math.PI]){const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(Math.sin(s)*.09,0,Math.cos(s)*.09);o.rotation.y=s;g.add(o);}
       const body=new T.Mesh(new T.BoxGeometry(w+.04,h+.04,.12),navy);g.add(body);g.position.set(x,y,z);g.rotation.y=ry;hall.add(g);};
     const tml=["屯馬綫","Tuen Ma Line","#9c3a2e"],erl=["東鐵綫","East Rail Line","#4c9fcf"],toilets=["洗手間","Toilets"],csc=["客務中心","Customer Service Centre"];
     const pole=(x,z)=>box(hall,steel,x-.1,x+.1,0,3.4,z-.1,z+.1),Q=Math.PI/2;
@@ -196,9 +196,9 @@ window.buildHungHomHall=K=>{
     // direction board on the last pane but one (2026-07). The posts' exact places are inferred.
     const face_=(x0,x1,y0,y1,z,paint,light=.12)=>{const t=hk.canvas(512,Math.round(512*(y1-y0)/(x1-x0)),paint),o=new T.Mesh(new T.PlaneGeometry(x1-x0,y1-y0),mat("#ffffff",.5,0,{map:t,emissive:"#ffffff",emissiveMap:t,emissiveIntensity:light}));o.position.set((x0+x1)/2,(y0+y1)/2,z);fronts.add(o);};
     const serif="'Noto Serif TC','Songti TC',serif",sans="'Noto Sans TC',sans-serif";
-    for(const [x,no] of [[70.6,"C1"],[K.DOOR[1]+3.1,"C2"]]){box(fronts,steel,x-.3,x+.3,.05,2.25,WALL+.5,WALL+.66);
-      face_(x-.25,x+.25,1.3,2.2,WALL+.665,(c,w,h)=>{c.fillStyle="#edeeec";c.fillRect(0,0,w,h);c.fillStyle="#26303c";c.fillRect(0,0,w,h*.24);c.fillStyle="#f4f4f0";c.textAlign="center";c.font=`700 ${h*.11}px ${serif}`;c.fillText("紅磡站",w/2,h*.13);c.font=`500 ${h*.055}px ${sans}`;c.fillText("Hung Hom Station",w/2,h*.2);c.fillStyle="#7fa6c9";c.fillRect(w*.18,h*.34,w*.64,h*.44);c.fillStyle="#ffffff";c.font=`600 ${h*.3}px ${sans}`;c.fillText(no,w/2,h*.67);});
-      face_(x-.25,x+.25,.35,1.25,WALL+.665,(c,w,h)=>{c.fillStyle="#26303c";c.fillRect(0,0,w,h);c.fillStyle="#f4f4f0";c.textAlign="center";c.font=`700 ${h*.09}px ${serif}`;c.fillText("服務時間",w/2,h*.12);c.font=`500 ${h*.045}px ${sans}`;c.fillText("Service hours",w/2,h*.18);c.fillRect(w*.08,h*.24,w*.84,h*.66);c.fillStyle="#9aa3ad";for(let k=0;k<11;k++)c.fillRect(w*.14,h*(.3+k*.053),w*(k%4?.72:.4),h*.018);});}
+    for(const [x,no] of [[70.2,"C1"],[K.DOOR[1]+3.1,"C2"]]){box(fronts,steel,x-.3,x+.3,.05,2.25,WALL+.5,WALL+.66);
+      face_(x-.25,x+.25,1.3,2.2,WALL+.69,(c,w,h)=>{c.fillStyle="#edeeec";c.fillRect(0,0,w,h);c.fillStyle="#26303c";c.fillRect(0,0,w,h*.24);c.fillStyle="#f4f4f0";c.textAlign="center";c.font=`700 ${h*.11}px ${serif}`;c.fillText("紅磡站",w/2,h*.13);c.font=`500 ${h*.055}px ${sans}`;c.fillText("Hung Hom Station",w/2,h*.2);c.fillStyle="#7fa6c9";c.fillRect(w*.18,h*.34,w*.64,h*.44);c.fillStyle="#ffffff";c.font=`600 ${h*.3}px ${sans}`;c.fillText(no,w/2,h*.67);});
+      face_(x-.25,x+.25,.35,1.25,WALL+.69,(c,w,h)=>{c.fillStyle="#26303c";c.fillRect(0,0,w,h);c.fillStyle="#f4f4f0";c.textAlign="center";c.font=`700 ${h*.09}px ${serif}`;c.fillText("服務時間",w/2,h*.12);c.font=`500 ${h*.045}px ${sans}`;c.fillText("Service hours",w/2,h*.18);c.fillRect(w*.08,h*.24,w*.84,h*.66);c.fillStyle="#9aa3ad";for(let k=0;k<11;k++)c.fillRect(w*.14,h*(.3+k*.053),w*(k%4?.72:.4),h*.018);});}
     const bx=K.DOOR[0];face_(bx+1.78,bx+3.2,1.4,2.45,WALL+.1,(c,w,h)=>{c.fillStyle="#f4f3ee";c.fillRect(0,0,w,h);const q=hk.rng(31);for(let row=0;row<4;row++)for(let k=0;k<7;k++){c.fillStyle=["#b9c0c4","#c7a99a","#a8b9a4","#d0c49a"][Math.floor(q()*4)];c.fillRect(w*(.2+k*.105),h*(.22+row*.15),w*.075,h*.055);}
       c.strokeStyle="#b5272d";c.lineWidth=w*.014;for(const [x,y,up] of [[.11,.27,1],[.11,.55,0]]){c.beginPath();if(up){c.moveTo(w*x,h*(y+.06));c.lineTo(w*x,h*(y-.05));c.moveTo(w*(x-.03),h*(y-.01));c.lineTo(w*x,h*(y-.05));c.lineTo(w*(x+.03),h*(y-.01));}else{c.moveTo(w*(x+.04),h*y);c.lineTo(w*(x-.04),h*y);c.moveTo(w*(x-.01),h*(y-.05));c.lineTo(w*(x-.04),h*y);c.lineTo(w*(x-.01),h*(y+.05));}c.stroke();}
       c.strokeStyle="#9dbd3a";for(const [x,rr] of [[.2,.16],[.93,.13]]){c.beginPath();c.arc(w*x,h*1.02,w*rr,Math.PI,0);c.stroke();}c.strokeStyle="#c33a4a";c.beginPath();c.arc(w*.04,h*1.02,w*.14,Math.PI*1.1,0);c.stroke();});
@@ -206,7 +206,7 @@ window.buildHungHomHall=K=>{
 
   // ---- Age: water marks under the white edge, black spots under the sheet of the overhang, dust on paint ------------------
   const aged=P.weather({hk});
-  aged(M.edge,"paint",{runs:.55,foot:0,broad:.08,top:.35});aged(M.lining,"paint",{runs:.05,foot:0,broad:.14,mould:.38});aged(M.rib,"paint",{runs:.14,foot:0,broad:.08});aged(M.post,"paint",{runs:.2,foot:.25,broad:.06});
+  aged(M.edge,"paint",{runs:.55,foot:0,broad:.08,top:.35});aged(M.lining,"paint",{runs:.05,foot:0,broad:.14,mould:.38});                       // not the steel: the shared part darkens everything under cover, and the hall is lit
   aged(M.louvre,"paint",{runs:.35,foot:.2});aged(M.panel,"paint",{runs:.28,foot:.35});aged(M.board,"paint",{runs:.12,foot:.2});
   // The west wall is known from the official model only: plain render above the older station, with our own faint joints and rain marks.
   hk.masonry(M.inside,3.29,2.7);aged(M.inside,"plaster",{runs:.45,foot:.1,broad:.16});

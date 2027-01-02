@@ -33,7 +33,7 @@ window.buildHungHomStation=detail=>{
   // ---- Materials: colours read off 2022 to 2026 photographs --------------------------------------------------
   const mat=(color,roughness=.7,metalness=0,more={})=>new T.MeshStandardMaterial({color,roughness,metalness,...more});
   const sheet=mat("#d6d7d1",.62,.05,{side:T.DoubleSide}),lining=mat("#b9bbb5",.8,0,{side:T.DoubleSide}),edge=mat("#dcdedb",.5,.1,{side:T.DoubleSide}),ceiling=mat("#dedbd2",.75,0,{side:T.DoubleSide});
-  const rib=mat("#6f6b67",.65,0,{side:T.DoubleSide}),post=mat("#8f8f8d",.55,0,{side:T.DoubleSide}),bar=mat("#3a3b39",.6),cap=mat("#c4c2bb",.5);
+  const rib=mat("#6f6b67",.65,0,{side:T.DoubleSide}),post=mat("#868684",.55,0,{side:T.DoubleSide}),bar=mat("#3a3b39",.6),cap=mat("#c4c2bb",.5);
   const thin=(color,opacity)=>mat(color,.12,0,{transparent:true,opacity,side:T.DoubleSide,depthWrite:false}),green=thin(far?"#2b463f":"#37705f",far?.5:.3),clear=thin(far?"#3f4b48":"#8fa39b",far?.3:.14),skylight=mat("#2c4a4c",.15,.1),daylight=mat("#dfeaea",.4,0,{emissive:"#cfe2e4",emissiveIntensity:.55});
   // White sheet laid up the slope: a seam every 1.49 m with a finer one between, a grey cap along the crest, brown dirt
   // where the water stands in the valley, a few sheets renewed, and a row of outlets in the last valley, which has no glass.
@@ -86,7 +86,7 @@ window.buildHungHomStation=detail=>{
       for(let i=0;i<=30;i++){o.position.set(t+14,skyTop(14)+.03,z0+(z1-z0)*i/30);o.rotation.set(0,0,slope);o.scale.set(2.1/Math.cos(slope),.06,.05);o.updateMatrix();bars.setMatrixAt(i,o.matrix);}roof.add(bars);}
   }
   // Soffit: profiled sheet, its folds across the hall at about 0.3 m. Folded for real where one comes close.
-  const fold=(a,b)=>{if(far)return steps(a,b,fine).map(x=>[x,soffit(x)+.05]);const out=[];for(let x=a,i=0;x<b;i++){for(const [d,h] of [[0,0],[.1,0],[.15,.09],[.25,.09]])if(x+d<b)out.push([x+d,soffit(x+d)+h]);x+=.3;}out.push([b,soffit(b)]);return out;};
+  const fold=(a,b)=>{if(far)return steps(a,b,fine).map(x=>[x,soffit(x)+.05]);const out=[];for(let x=a,i=0;x<b;i++){for(const [d,h] of [[0,0],[.1,0],[.17,.09],[.26,.09]])if(x+d<b)out.push([x+d,soffit(x+d)+h]);x+=.3;}out.push([b,soffit(b)]);return out;};
   const under_=(a,b,z1,z0)=>{const p=fold(a,b);ruled(roof,lining,p.map(([x,y])=>[x,y,z0]),p.map(([x,y])=>[x,y,z1]));};
   // Folded sheet outside the glass; inside, white boards with open joints across the hall.
   under_(X0,X1,Z1-.05,WALL);under_(X0,S,WALL,Z0+.05);under_(N,X1,WALL,Z0+.05);

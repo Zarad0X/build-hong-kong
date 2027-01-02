@@ -205,7 +205,7 @@ window.buildHungHomStation=detail=>{
   for(const [a,b] of BOX){box(hall,maroon,a,b,0,3.95,17.6,WALL-.7);box(hall,slab,a-.1,b+.1,3.95,4.05,17.5,WALL-.65);}
   // Paving under the roof, only in the viewer: on the map the podium belongs to the area around it.
   if(!detail){const g=group("x");g.name="studio_only_road_extension";const paving=mat("#8b5f56",.95),ring=new T.Shape([[-83,-27],[89,-27],[89,35],[-83,35]].map(([x,z])=>new T.Vector2(x,-z))),inner=new T.Path([[S,BACK],[S,WALL],[N,WALL],[N,BACK]].map(([x,z])=>new T.Vector2(x,-z)));ring.holes.push(inner);
-    const o=new T.Mesh(new T.ShapeGeometry(ring).rotateX(-Math.PI/2),paving);hk.masonry(paving,.2,.1,1);o.position.y=-.02;o.receiveShadow=true;g.add(o);}
+    const o=new T.Mesh(new T.ShapeGeometry(ring).rotateX(-Math.PI/2),paving);hk.masonry(paving,.2,.1,1);o.position.y=-.02;for(const [a,b,c,d] of [[S,N,WALL-.2,WALL-.02],[S,N,BACK-.04,BACK+.1],[N-.24,N-.01,BACK,WALL],[S+.01,S+.24,BACK,WALL]])box(g,dark,a,b,-.1,.045,c,d);o.receiveShadow=true;g.add(o);}
   if(far)box(hall,lamp,S+7,62,2.9,2.94,-4,-3.6);
   else window.buildHungHomHall({T,hk,clad,root,far,detail,hall,roof,walls,fronts,mat,box,mesh,ruled,steps,troughs,L,S,N,WALL,BACK,DECK,BOX,DOOR,OVAL,INNER,RIBS,PANE,skyTop,soffit,rim,
     FILM,SHOPS,red_,rimLight,boxFace,boxDisc,shade,M:{floor,post,bar,cap,band,dark,lamp,green,steelDoor,whiteBand,fascia,maroon,slab,ceiling,lining,edge,rib,sheet,louvre,panel,board,skylight,daylight,clear,inside}});

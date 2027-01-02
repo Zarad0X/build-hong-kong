@@ -21,6 +21,8 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
     foxtail: { height: [5, 10], fronds: 10, reach: 2.75, girth: .017, bark: [.27, .245, .215], tone: [.54, .44, .66] },
     fan: { height: [4, 9], fronds: 34, reach: 1.7, girth: .02, bark: [.3, .26, .21], tone: [.66, .66, .56] },
     date: { height: [5, 10], fronds: 34, reach: 3.1, girth: .036, bark: [.27, .23, .18], tone: [.72, .82, .66] },
+    // African oil palm by two photographs in Chatham Road South, 2022-02 and 2026-07: a thick trunk black with the stumps of old fronds, a full dark crown, leaflets that hang.
+    oil: { height: [5, 13], fronds: 38, reach: 4, girth: .03, stumps: true, bark: [.085, .07, .055], tone: [.40, .35, .60] },
   };
   const SHRUBS = { green: [.8, .9, .66], light: [1.1, 1.14, .62], dark: [.5, .62, .5], purple: [1, 1, 1], striped: [1, 1, 1] };
   const pick = (kinds, kind, what) => { if (!kinds[kind]) throw new Error(`HK_PROPS.grove: no ${what} "${kind}". Known: ${Object.keys(kinds).join(", ")}.`); return kinds[kind]; };
@@ -56,10 +58,10 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
         for (let i = 0; i < n; i++) { const a = a0 + i / n * TAU, d = R * .32; lump(x + Math.cos(a) * d, y0 + depth * (.52 + .1 * (r() - .5)), z + Math.sin(a) * d, R * .68, depth * .49, R * .68, K.tone, s * 3 + i); }
       },
       palm(x, y, z, height, { kind = "royal", reach, tint, seed: s = 0 } = {}) {
-        const K = tinted(pick(PALMS, kind, "palm"), tint), r = r0("palm" + s), L = reach ?? K.reach, a0 = r() * TAU, n = 9;
-        post(x, y, y + height, z, height * K.girth * .5 + .05, K.bark.map(v => v * .6));
+        const K = tinted(pick(PALMS, kind, "palm"), tint), r = r0("palm" + s), L = reach ?? K.reach, a0 = r() * TAU, n = K.stumps ? 12 : 9;
+        post(x, y, y + height, z, K.stumps ? .27 : height * K.girth * .5 + .05, K.bark.map(v => v * .6));
         for (let i = 0; i < n; i++) {
-          const a = a0 + i / n * TAU, c = Math.cos(a), q = Math.sin(a), lift = i % 2 ? .34 : .08, drop = i % 2 ? .1 : -.42, w = kind === "fan" ? .5 : .26, col = paint(K.tone, .8 + .5 * r());
+          const a = a0 + i / n * TAU, c = Math.cos(a), q = Math.sin(a), lift = K.stumps ? [.42, .22, .04][i % 3] : i % 2 ? .34 : .08, drop = K.stumps ? [.12, -.2, -.5][i % 3] : i % 2 ? .1 : -.42, w = kind === "fan" ? .5 : .26, col = paint(K.tone, .8 + .5 * r());
           const m = [x + c * L * .52, y + height + L * lift, z + q * L * .52], at = [[x, y + height, z], [m[0] - q * L * w, m[1] - .1, m[2] + c * L * w], [m[0] + q * L * w, m[1] - .1, m[2] - c * L * w], [x + c * L * .96, y + height + L * drop, z + q * L * .96]];
           // Both faces carry an upward normal: seen from below a frond is lit through, not black.
           for (const under of [0, 1]) { const v = at.map(t => b.vert(...t, under ? col.map(k => k * .72) : col, 0, 0, [0, 1, 0])), [i1, i2] = under ? [2, 1] : [1, 2]; b.tri(v[0], v[i1], v[i2]); b.tri(v[3], v[i2], v[i1]); }

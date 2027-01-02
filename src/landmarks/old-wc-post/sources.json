@@ -1,0 +1,76 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "古物古蹟辦事處法定古蹟檔案（舊灣仔郵政局）",
+      "url": "https://www.amo.gov.hk/tc/historic-buildings/monuments/hong-kong-island/monuments_40/index.html",
+      "kind": "page"
+    },
+    {
+      "label": "古物古蹟辦事處法定古蹟圖則（HKM 17）",
+      "url": "https://www.amo.gov.hk/filemanager/amo/common/form/plan/plan_40.pdf",
+      "kind": "plan"
+    },
+    {
+      "label": "皇后大道東正立面與識「碳」館（2025 年 6 月）",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_in_June_2025.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "皇后大道東正立面與西翼全貌（2025 年 2 月）",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_in_February_2025.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "皇后大道東街景與護土牆（2022 年 8 月）",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_part_3_in_August_2022.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "灣仔峽道斜坡連鎖磚路面（2022 年 5 月）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_May_2022_Px3_05_Wan_Chai_Gap_Road_Shui_Cheung_Building.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "西山牆與高層老榕樹冠（2022 年 1 月）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_old_post_office_Wan_Chai_Gap_Road_Shui_Cheung_Building_January_2022_Px3.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "後院玻璃廊道、青磚園牆與花床（2019）",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_Courtyard_2019.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "後院台階、卵石水池與花床（2020）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_old_Wan_Chai_Post_Office_garden_EPD_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_January_2020_SS2_03.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "室內 105 格歷史紅郵箱（2020）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_old_Wan_Chai_Post_Office_red_mail_boxes_EPD_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_January_2020_SS2_05.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "OSM 舊灣仔郵政局輪廓（way/184798462）",
+      "url": "https://www.openstreetmap.org/way/184798462",
+      "kind": "map"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_part_1_in_August_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Old_Wan_Chai_Post_Office_part_2_in_August_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_May_2022_Px3_03_old_Post_Office.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94_Wan_Chai_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_old_Post_Office_Wan_Chai_Gap_Road_January_2022_Px3_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WCD_%E7%81%A3%E4%BB%94_Wan_Chai_%E9%BA%A5%E5%8A%A0%E5%8A%9B%E6%AD%8C%E8%A1%97_McGregor_Street_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_East_old_Post_Office_January_2022_Px3_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_Wan_Chai_Gap_Road_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_223_Queen%27s_Road_East_Shui_Cheung_Building_red_March_2021_SS2_Old_Post_Office.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_WC_%E7%81%A3%E4%BB%94_old_Wan_Chai_Post_Office_EPD_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E6%9D%B1_Queen%27s_Road_January_2020_SS2_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_%E8%88%8A%E7%81%A3%E4%BB%94%E9%83%B5%E6%94%BF%E5%B1%80_Old_Wan_Chai_Post_Office_garden_stone_n_water_pipe_October_2017_IX1.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_%E8%88%8A%E7%81%A3%E4%BB%94%E9%83%B5%E6%94%BF%E5%B1%80_Old_Wan_Chai_Post_Office_plant_tree_trunk_October_2017_IX1_house.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E8%88%8A%E7%81%A3%E4%BB%94%E9%83%B5%E6%94%BF%E5%B1%80_OLD_WANCHAI_POST_OFFICE.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Queen%27s_Road_East_Old_Post_Office_back_garden_June-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Queen%27s_Road_East_Old_Wan_Chai_Post_Office_sign_June-2013.JPG",
+    "https://commons.wikimedia.org/wiki/File:Wan_Chai_Gap_Road_near_Old_Post_Office.JPG"
+  ]
+}

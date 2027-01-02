@@ -513,7 +513,7 @@ test("rooms find each window, join its leaves and leave the panes light",async()
 test("grove plants are seeded, stay light, and their leaves are of a natural size",async()=>{
   const ctx=await propsContext(),{T}=ctx.HK_PROPS.lib,P=ctx.HK_PROPS;
   const grow=(visit,detail,seed="t")=>{const g=new T.Group(),k=P.grove({group:g,seed},detail);visit(k);k.plant("t");return g;};
-  const plants=[...Object.keys(P.grove.TREES).map(kind=>[(k,s)=>k.tree(0,0,0,11,{kind,seed:s}),P.grove.TREES[kind].open?4600:2400,260]),...Object.keys(P.grove.PALMS).map(kind=>[(k,s)=>k.palm(0,0,0,9,{kind,seed:s}),P.grove.PALMS[kind].stumps?3000:1500,60]),
+  const plants=[...Object.keys(P.grove.TREES).map(kind=>[(k,s)=>k.tree(0,0,0,11,{kind,seed:s}),P.grove.TREES[kind].grown?6500:P.grove.TREES[kind].open?4600:2400,260]),...Object.keys(P.grove.PALMS).map(kind=>[(k,s)=>k.palm(0,0,0,9,{kind,seed:s}),P.grove.PALMS[kind].stumps?3000:1500,60]),
     ...Object.keys(P.grove.SHRUBS).map(kind=>[(k,s)=>k.shrubs([[0,0],[6,1]],{kind,seed:s}),700,100])];
   for(const [visit,close,far] of plants) for(const [detail,limit] of [[undefined,close],["map",far]]){
     const a=grow(k=>visit(k,1),detail),b=grow(k=>visit(k,1),detail),c=grow(k=>visit(k,2),detail);
@@ -522,6 +522,12 @@ test("grove plants are seeded, stay light, and their leaves are of a natural siz
     a.traverse(o=>{if(o.isMesh)for(const v of o.geometry.attributes.position.array)assert(Number.isFinite(v));});
     if(!detail)assert.equal(leafCards(ctx,a).share,0);
   }
+  // A grown tree forks where it is told to, and its peeling bark and hanging leaves are sheets of their own.
+  const part=(o,name)=>o.getObjectByName("t_grove_"+name),grown=(kind,o={})=>grow(k=>k.tree(0,0,0,14,{kind,spread:7,seed:3,...o}));
+  assert(part(grown("melaleuca"),"bark")&&part(grown("melaleuca"),"hanging")&&!part(grown("melaleuca"),"leaves"));assert(part(grown("roadside"),"wood")&&!part(grown("roadside"),"bark"));
+  assert(P.triangles(grown("roadside",{thin:.6}))<P.triangles(grown("roadside"))*.85);
+  const box=new T.Box3().setFromObject(grown("roadside"));assert(box.max.y>11.5&&box.max.y<15.6&&box.max.x-box.min.x<11,`grown to ${box.max.y.toFixed(1)} m`);
+  assert.notEqual(fingerprint(grown("roadside",{fork:.02})),fingerprint(grown("roadside",{fork:.4})));assert.throws(()=>grown("camphor",{fork:.3}),/fork/);assert.throws(()=>grown("roadside",{fork:.9}),/fork/);
   assert.throws(()=>grow(k=>k.palm(0,0,0,9,{kind:"plastic"})),/no palm "plastic"/);
   // A tint changes the colour of a plant in both tiers and nothing else.
   const read=(root,name)=>{const all=[];root.traverse(o=>{if(o.isMesh)all.push(...o.geometry.attributes[name].array);});return all.join();};

@@ -162,6 +162,7 @@ g.plant("heritage");
 |---|---|---|---|
 | `tree(x,y,z,高,{kind,spread,lean,thin,leaf,tint,seed})` | `camphor` 濃密圓冠、`acacia` 疏葉圓冠、`flame` 鳳凰木傘冠、`terminalia` 小葉欖仁分層、`paperbark` 白千層窄冠；`leaf` .4–1 是葉的大小（1＝6–11 厘米），小葉或矮樹用小的 | 約 800–2,200 | 約 170–250 |
 | 同上，疏冠 | `veteran` 主枝外露的老樹、`slender` 多幹高瘦樹；看得到枝條和天空 | 約 2,500–4,500 | 約 250 |
+| 同上，照實長成 | `roadside` 路邊樹：彎幹、低處分叉、葉束下垂，種得比冠幅密就連成一片；`melaleuca` 老白千層：剝落的樹皮、窄葉。`fork` 0–.7 是分叉高度佔樹高多少（近 0 是多幹），`thin` 大是半禿 | 約 3,000–6,000 | 約 250 |
 | `palm(x,y,z,高,{kind,reach,lean,tint,seed})` | `royal` 王棕、`foxtail` 狐尾椰子（彌敦道花槽）、`fan` 蒲葵一類扇葉、`date` 海棗一類密羽葉、`oil` 油棕（黑粗樹幹滿是舊葉柄、葉片下垂） | 約 600–1,200，油棕約 2,700 | 約 40 |
 | `shrubs(線,{height,width,kind,tint,seed})` | 一排灌木；`kind`：`green`、`light`、`dark`、`purple`、`striped`（花葉條狀） | 每米約 100 | 每米約 15 |
 | `cover(輪廓,{y,height,kind,density,tint,seed})` | 花槽裏的地被，`kind` 同上 | 每平方米約 27 | 只有一塊面 |

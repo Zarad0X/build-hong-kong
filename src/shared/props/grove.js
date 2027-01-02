@@ -14,6 +14,10 @@ window.HK_PROPS.grove = window.HK_PROPS.grove || (() => {
     // Open crowns: the limbs show, the leaves sit in clumps at their ends and the sky comes through.
     veteran: { height: [8, 14], wide: 1.15, crown: .86, flat: .8, open: { limbs: 7, forks: 5, rise: .72, clump: .22 }, leaf: "broad", tone: [.62, .72, .56], bark: [.22, .2, .18] },
     slender: { height: [8, 14], wide: .62, crown: .7, flat: 1, open: { limbs: 5, forks: 5, rise: 1.5, clump: .3 }, leaf: "feather", tone: [.74, .8, .6], bark: [.3, .27, .23] },
+    // Trees as they grew: bent trunks that fork low, separate clumps of hanging sprays. girth, bend: shares of the height; fork: where the trunk divides; cover: cards a square metre of crown.
+    // roadside by a photograph in Science Museum Road, 2022-07; melaleuca, the paperbark of full age with its peeling bark, by two in Chatham Road South, 2019-06.
+    roadside: { height: [8, 18], wide: .66, crown: .66, grown: { girth: .0115, bend: .024, fork: [.24, .38], limbs: [2, 4], reach: .5, out: .5, clump: 1.15, loose: .5, cover: 3.9 }, leaf: "hang", tone: [.82, .84, .66], bark: [.23, .205, .18] },
+    melaleuca: { height: [9, 17], wide: .46, crown: .76, grown: { girth: .016, bend: .014, fork: [.2, .34], limbs: [2, 3], reach: .36, out: .22, clump: .92, loose: .72, cover: 5.4, peel: true }, leaf: "narrow", tone: [.74, .8, .68], bark: [.56, .5, .42] },
   };
   const PALMS = {
     // Leaves and trunk of the royal palm by two photographs in Gloucester Road, 2024-04 and 2024-07: a dark greyish green, the trunk grey-brown.

@@ -130,7 +130,7 @@ window.buildHungHomStation=detail=>{
   const back=[-73.45,73.72];
   {const xs=steps(...back,far?.8:.4);for(const z of [WALL,BACK])ruled(walls,clear,xs.map(x=>[x,z===WALL?HEAD:9,z]),xs.map(x=>[x,soffit(x),z]));}
   // A dark joint between two thin aluminium strips outside, a deep dark post inside; below the third row every bay is halved.
-  const trim=far?[]:[-.045,.045];
+  const trim=far?[]:[-.05,.05];
   for(const x of mullions){box(walls,bar,x-.035,x+.035,SILL,HEAD,WALL,WALL+.06);for(const d of trim)box(walls,cap,x+d-.014,x+d+.014,SILL,HEAD,WALL,WALL+.085);box(walls,bar,x-.07,x+.07,.05,HEAD,WALL-.62,WALL-.1);}
   if(!far)for(const x0 of mullions){const x=x0-BAY/2;if(x<S+.2||!clearOf(x)||BOX.some(([a,b])=>x>a&&x<b))continue;box(walls,bar,x-.03,x+.03,SILL,LINTEL,WALL,WALL+.06);for(const d of trim)box(walls,cap,x+d-.014,x+d+.014,SILL,LINTEL,WALL,WALL+.085);}
   for(const y of rows)for(const [a,b] of y<LINTEL-.1?solid:[[S,N]]){if(far){box(walls,cap,a,b,y-.03,y+.03,WALL,WALL+.07);continue;}box(walls,bar,a,b,y-.03,y+.03,WALL,WALL+.055);for(const d of trim)box(walls,cap,a,b,y+d-.014,y+d+.014,WALL,WALL+.08);}
@@ -144,7 +144,7 @@ window.buildHungHomStation=detail=>{
     const xs=x+side*.02,[i0,i1]=side>0?[x-.62,x-.1]:[x+.1,x+.62],[o0,o1]=side>0?[x,x+.09]:[x-.09,x];
     for(const z of [...[1,2,3,4].map(k=>b+3.04*k),...[1,2,3,4,5,6,7].map(k=>a-3.04*k)]){if(z>WALL-.3||z<BACK+.3)continue;box(walls,bar,o0,o1,SILL,HEAD,z-.035,z+.035);box(walls,bar,i0,i1,.05,HEAD,z-.11,z+.11);}
     if(far)for(const y of rows)for(const [z0,z1] of [[b,WALL],[BACK,a]])box(walls,cap,o0,o1,y-.03,y+.03,z0,z1);
-    else{const out=(material,y0,y1,z0,z1,d)=>box(walls,material,Math.min(x,x+side*d),Math.max(x,x+side*d),y0,y1,z0,z1),step=3.04/2;
+    else{const out=(material,y0,y1,z0,z1,d)=>{const near=x+side*(material===cap?.04:0);box(walls,material,Math.min(near,x+side*d),Math.max(near,x+side*d),y0,y1,z0,z1);},step=3.04/2;
       for(const y of rows)for(const [z0,z1] of [[b,WALL],[BACK,a]]){out(bar,y-.03,y+.03,z0,z1,.07);for(const d of trim)out(cap,y+d-.014,y+d+.014,z0,z1,.118);}
       for(let i=1;b+step*i<WALL-.3||a-step*i>BACK+.3;i++)for(const z of [b+step*i,a-step*i]){if(z>WALL-.3||z<BACK+.3)continue;const high=i%2?LINTEL:HEAD;if(i%2)out(bar,SILL,high,z-.03,z+.03,.07);for(const d of trim)out(cap,SILL,high,z+d-.014,z+d+.014,.124);}}
     box(walls,dark,Math.min(xs,x-side*.25),Math.max(xs,x-side*.25),0,HEAD,a,b);

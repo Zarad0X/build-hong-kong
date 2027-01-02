@@ -167,7 +167,7 @@ const pages={
     const {canvas,renderer,scene,key}=stage(1900,1000);scene.background=new T.Color("#c3d2d8");
     const floor=new T.Mesh(new T.PlaneGeometry(160,120).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x8d8a82,roughness:.95}));floor.receiveShadow=true;scene.add(floor);
     const g=new T.Group(),k=P.grove({group:g,seed:"gallery"},${JSON.stringify(detail)});scene.add(g);
-    [["camphor",11],["acacia",8.5],["flame",8],["terminalia",11],["paperbark",12],["veteran",11],["slender",12]].forEach(([kind,h],i)=>k.tree(-34+i*11.5,0,-9,h,{kind,seed:i}));
+    [["camphor",11],["acacia",8.5],["flame",8],["terminalia",11],["paperbark",12],["veteran",11],["slender",12],["roadside",14],["melaleuca",14]].forEach(([kind,h],i)=>k.tree(-34+i*11.5,0,-9,h,{kind,seed:i}));
     [["royal",10],["royal",11.5],["fan",6],["fan",4.5],["date",7]].forEach(([kind,h],i)=>k.palm(-19+i*8.5,0,-1,h,{kind,seed:i}));
     k.shrubs([[-22,0,5],[-13,0,5.4]],{height:1.1,seed:1});k.shrubs([[-11,0,5],[-5,0,5.2]],{kind:"purple",height:.8,seed:2});k.shrubs([[-3,0,5],[4,0,5]],{kind:"light",height:1.5,width:1.8,seed:3});k.shrubs([[6,0,5],[12,0,5.3]],{kind:"striped",height:.7,seed:4});
     k.cover([[-4,7],[6,7],[8,9.4],[-3,9.6]],{seed:5});k.cover([[9,7],[15,7],[15,9],[9,9.4]],{kind:"dark",seed:6});
@@ -455,7 +455,7 @@ async function gallery(){
       ["topiary-photo-left",pages.topiaryPlaza("-1.6,1.6,10","-4.6,3.3,0",56,{w:700,h:1400})],
       ["topiary-tiers",pages.topiaryTiers],
       ["garden-all",pages.garden("0,5.5,25","0,4.6,-4",52)],["garden-low",pages.garden("1,1.6,6.4","1,.7,0",70)],
-      ["grove-all",pages.grove("0,4,33","0,5,-4",52)],["grove-map",pages.grove("0,4,33","0,5,-4",52,"map")],["grove-tree",pages.grove("29,1.65,5","29,6.2,-9",66)],["grove-low",pages.grove("1,1.6,10.8","1.6,.6,4",66)],["grove-near",pages.grove("-29,1.65,-5.2","-33.5,7.6,-9",46)],["grove-crown",pages.grove("-14.5,6.5,6","-19,10.4,-1",42)],["grove-above",pages.grove("4,46,34","0,0,-2",42)],["grove-above-map",pages.grove("4,46,34","0,0,-2",42,"map")],["grove-palms",pages.grove("-15,1.65,8","-14,7,-1",66)],
+      ["grove-all",pages.grove("0,4,33","0,5,-4",52)],["grove-map",pages.grove("0,4,33","0,5,-4",52,"map")],["grove-grown",pages.grove("52,1.7,10","52,6.6,-9",74)],["grove-peel",pages.grove("54.2,1.7,-5.6","58,2.9,-9",58)],["grove-tree",pages.grove("29,1.65,5","29,6.2,-9",66)],["grove-low",pages.grove("1,1.6,10.8","1.6,.6,4",66)],["grove-near",pages.grove("-29,1.65,-5.2","-33.5,7.6,-9",46)],["grove-crown",pages.grove("-14.5,6.5,6","-19,10.4,-1",42)],["grove-above",pages.grove("4,46,34","0,0,-2",42)],["grove-above-map",pages.grove("4,46,34","0,0,-2",42,"map")],["grove-palms",pages.grove("-15,1.65,8","-14,7,-1",66)],
       ["street-all",pages.materials("2,2.2,5.5","2,1.4,-5",68)],["street-near",pages.materials("-3.4,1.6,.8","-2.6,1.2,-5",64)],["street-setts",pages.materials("9.4,1.7,3","11,0,-3",60)],
       ["taxi-front",pages.taxi([[{seed:3,livery:"red",plate:"VV 9455"},0,0]],"5.0,1.45,3.5","0,.72,0")],["taxi-side",pages.taxi([[{seed:5,livery:"green",plate:"DA 6086"},0,0]],"1.5,1.5,-6.2","0,.72,0",42)],
       ["taxi-rear",pages.taxi([[{seed:4,livery:"red",plate:"KX 3816",seats:5},0,0]],"-4.4,1.7,-3.3","-.1,.72,0")],["taxi-rank",pages.taxi([[{seed:1,livery:"red"},0,0],[{seed:2,livery:"green"},0,3.2],[{seed:6,livery:"blue"},0,6.4]],"9,3.4,14","0,.6,3",32)],

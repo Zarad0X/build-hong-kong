@@ -513,7 +513,7 @@ test("rooms find each window, join its leaves and leave the panes light",async()
 test("grove plants are seeded, stay light, and their leaves are of a natural size",async()=>{
   const ctx=await propsContext(),{T}=ctx.HK_PROPS.lib,P=ctx.HK_PROPS;
   const grow=(visit,detail,seed="t")=>{const g=new T.Group(),k=P.grove({group:g,seed},detail);visit(k);k.plant("t");return g;};
-  const plants=[...Object.keys(P.grove.TREES).map(kind=>[(k,s)=>k.tree(0,0,0,11,{kind,seed:s}),P.grove.TREES[kind].open?4600:2400,260]),...Object.keys(P.grove.PALMS).map(kind=>[(k,s)=>k.palm(0,0,0,9,{kind,seed:s}),1500,60]),
+  const plants=[...Object.keys(P.grove.TREES).map(kind=>[(k,s)=>k.tree(0,0,0,11,{kind,seed:s}),P.grove.TREES[kind].open?4600:2400,260]),...Object.keys(P.grove.PALMS).map(kind=>[(k,s)=>k.palm(0,0,0,9,{kind,seed:s}),P.grove.PALMS[kind].stumps?3000:1500,60]),
     ...Object.keys(P.grove.SHRUBS).map(kind=>[(k,s)=>k.shrubs([[0,0],[6,1]],{kind,seed:s}),700,100])];
   for(const [visit,close,far] of plants) for(const [detail,limit] of [[undefined,close],["map",far]]){
     const a=grow(k=>visit(k,1),detail),b=grow(k=>visit(k,1),detail),c=grow(k=>visit(k,2),detail);

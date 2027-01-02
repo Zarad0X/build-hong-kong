@@ -38,6 +38,13 @@ test("a terrace too low and a wall too far in are found, and what is right is no
   const found=walls(official,ours,{datum}),east=found.find(w=>Math.round(w.facing)===90&&w.y1>40),north=found.find(w=>Math.round(w.facing)===0),west=found.find(w=>Math.round(w.facing)===270);
   assert.ok(Math.abs(north.off)<.01&&Math.abs(west.off)<.01);assert.ok(Math.abs(east.off+1.5)<.01,`${east.off}`);
 });
+test("official walls inside another solid are not asked for, walls of a court are",()=>{
+  const ring=[...box(-20,20,10,20,0,25),...box(-20,20,-20,-10,0,25),...box(-20,-10,-10,10,0,25),...box(10,20,-10,10,0,25)],at=(list,facing,x)=>list.some(w=>Math.round(w.facing)===facing&&Math.abs(w.x-x)<.1);
+  const court=walls(ring,ring,{datum:0});
+  assert.ok(at(court,90,-10)&&at(court,270,10)&&at(court,90,20)&&at(court,270,-20));
+  const tower=walls([...box(-30,30,-30,30,0,15),...box(-9,9,-9,9,0,15),...box(-9,9,-9,9,15,60)],box(-30,30,-30,30,0,15),{datum:0});
+  assert.ok(tower.some(w=>w.y1>59)&&!tower.some(w=>w.y1<16&&Math.abs(w.x)<10&&Math.abs(w.z)<10));
+});
 test("the ground is told from the feet of the walls, not from walls that start on a roof",()=>{
   assert.deepEqual(feet([{facing:2,y0:-3.4},{facing:91,y0:-3.6},{facing:359,y0:-3.5},{facing:180,y0:34}]),{low:-3.6,high:-3.5});
 });

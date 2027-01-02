@@ -21,6 +21,8 @@ test("a sheet with sizes, dated photographs and features of its own passes",()=>
   assert.deepEqual(sheetProblems(sheet(),{done:true}),[]);
   assert.deepEqual(needsBlender(sheet()),["大門"]);
   assert.equal(readSheet(sheet()).filter(r=>r.own).length,3);
+  const link="https://example.org/File:East_(2015)_(cropped).jpg";
+  assert.match(JSON.stringify(readSheet(sheet(good.map((r,i)=>i?r:r.with(2,`[2015-11](${link})`))))[0].photos),/cropped\).jpg"/);
 });
 
 test("what cannot be checked, or is only assumed, stops the work before it starts",()=>{

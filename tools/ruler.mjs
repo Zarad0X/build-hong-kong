@@ -105,16 +105,30 @@ function faces(tris,both){
     let nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0];const l=Math.hypot(nx,ny,nz);if(l<.02||Math.abs(ny)>l*.05)continue;
     // Both kinds are given as x east, y up, z north, which turns the hand of the triangle.
     const s=Math.hypot(nx,nz);nx/=-s;nz/=-s;const along=p=>-p[0]*nz+p[2]*nx,P=[[ax,ay,az],[bx,by,bz],[cx,cy,cz]],t=P.map(along),y=P.map(p=>p[1]);
-    for(const k of both?[1,-1]:[1])out.push({nx:nx*k,nz:nz*k,d:(ax*nx+az*nz)*k,t0:Math.min(...t.map(w=>w*k)),t1:Math.max(...t.map(w=>w*k)),y0:Math.min(...y),y1:Math.max(...y),area:l/2});
+    for(const k of both?[1,-1]:[1])out.push({nx:nx*k,nz:nz*k,d:(ax*nx+az*nz)*k,t0:Math.min(...t.map(w=>w*k)),t1:Math.max(...t.map(w=>w*k)),y0:Math.min(...y),y1:Math.max(...y),area:l/2,c:P[0].map((_,j)=>(P[0][j]+P[1][j]+P[2][j])/3)});
   }
   return out;
+}
+// Whether the outer side of a piece of wall lies inside the solids themselves: going out from it, more walls are left behind than
+// are entered. The record has walls inside its towers, towers that run down through a podium, and bodies that share a wall.
+function buried(tris,f){
+  const o=[f.c[0]-.003,f.c[1]+.002,f.c[2]+.004];let n=0;
+  for(let i=0;i<tris.length;i+=9){
+    if(tris[i+1]>o[1]&&tris[i+4]>o[1]&&tris[i+7]>o[1]||tris[i+1]<o[1]&&tris[i+4]<o[1]&&tris[i+7]<o[1])continue;
+    // The triangle as the level ray along the wall's normal sees it: across, height, distance.
+    const q=[0,3,6].map(k=>[-(tris[i+k]-o[0])*f.nz+(tris[i+k+2]-o[2])*f.nx,tris[i+k+1]-o[1],(tris[i+k]-o[0])*f.nx+(tris[i+k+2]-o[2])*f.nz]);
+    const e=q.map((a,k)=>{const b=q[(k+1)%3],c=q[(k+2)%3];return b[0]*c[1]-c[0]*b[1];}),sum=e[0]+e[1]+e[2];
+    if(Math.abs(sum)>1e-9&&e.every(v=>v*sum>=0)&&(e[0]*q[0][2]+e[1]*q[1][2]+e[2]*q[2][2])/sum>.05)n+=Math.sign(sum);
+  }
+  return n>0;
 }
 // Long official walls, and the plane within 3 m of each on which most of the model's wall there lies.
 export function walls(official,ours,{datum,least=60,reach=3}){
   const A=faces(official),B=faces(ours,true),planes=[];
   for(const f of A.sort((a,b)=>b.area-a.area)){const p=planes.find(p=>p.nx*f.nx+p.nz*f.nz>.9994&&Math.abs(p.d-f.d)<.25);
     if(p){p.area+=f.area;p.parts.push(f);}else planes.push({...f,parts:[f]});}
-  return planes.filter(p=>p.area>=least).map(p=>{
+  const open=planes.filter(p=>p.area>=least).flatMap(p=>{const parts=p.parts.filter(f=>!buried(official,f)),area=parts.reduce((a,f)=>a+f.area,0);return area>=least?[{...p,parts,area}]:[];});
+  return open.map(p=>{
     const q={area:p.area,facing:(Math.atan2(p.nx,p.nz)*180/Math.PI+360)%360,t0:Math.min(...p.parts.map(f=>f.t0)),t1:Math.max(...p.parts.map(f=>f.t1)),y0:Math.min(...p.parts.map(f=>f.y0))-datum,y1:Math.max(...p.parts.map(f=>f.y1))-datum};
     const near=B.filter(f=>f.nx*p.nx+f.nz*p.nz>.998&&Math.abs(f.d-p.d)<reach&&f.t1>q.t0+.3&&f.t0<q.t1-.3&&f.y1>q.y0+.3&&f.y0<q.y1-.3).map(f=>[f.d-p.d,f.area*Math.max(0,Math.min(f.t1,q.t1)-Math.max(f.t0,q.t0))/Math.max(.01,f.t1-f.t0)*Math.max(0,Math.min(f.y1,q.y1)-Math.max(f.y0,q.y0))/Math.max(.01,f.y1-f.y0)]).sort((a,b)=>a[0]-b[0]);
     let best=null,all=0,run=0;for(const [,s] of near)all+=s;for(let i=0,j=0;i<near.length;i++){run+=near[i][1];while(near[i][0]-near[j][0]>.3)run-=near[j++][1];if(!best||run>best.s)best={s:run,off:near[(i+j)>>1][0]};}

@@ -30,3 +30,9 @@ test("a site that keeps answering 429 is not asked for ever",async()=>{
   const {get,calls}=site(()=>[429]);
   assert.equal((await get("https://a.org/1")).status,429);assert.equal(calls.length,3);
 });
+
+test("a host that does not answer is asked once and then left alone",async()=>{
+  let asked=0;const get=politeFetch({silence:.02,gap:0,fetch:(url,{signal})=>{asked++;return new Promise((_,no)=>signal.addEventListener("abort",()=>no(signal.reason)));}});
+  const hold=setTimeout(()=>{},5000);
+  await assert.rejects(get("https://quiet.example/1"),{name:"TimeoutError"});await assert.rejects(get("https://quiet.example/2"),/left alone/);assert.equal(asked,1);clearTimeout(hold);
+});

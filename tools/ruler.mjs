@@ -179,9 +179,13 @@ async function main(args){
   const place=JSON.parse(await readFile(path.join(root,"src","landmarks",id,"landmark.json"),"utf8")),middle_=grid(place.coordinates),note={bytes:0};
   const mine=await ours(id);let half=20;for(let i=0;i<mine.length;i+=3)if(mine[i+1]>3)half=Math.max(half,Math.abs(mine[i]),Math.abs(mine[i+2]));half=Math.min(260,Math.ceil(half)+6);
   const frame={half,cell:half>120?1:.5},M=heights(mine,frame),pieces=[],begun=M.h.some(v=>v>2.5);
-  // Before anything is built, the pieces that stand on the point itself.
-  if(!begun)for(let q=0;q<M.n*M.n;q++)if(Math.hypot(q%M.n-M.n/2,Math.floor(q/M.n)-M.n/2)*frame.cell<4)M.h[q]=3;
-  for(const p of await piecesNear(middle_,place.heading,half+30,note)){const h=heights(p.tris,frame);let all=0,on=0;h.h.forEach((v,i)=>{if(!Number.isNaN(v)){all++;if(M.h[i]>2.5)on++;}});if(all*frame.cell**2>10&&(begun?on/all>.5:on>0))pieces.push(p);}
+  // Before anything is built, the pieces that stand on the point itself, or nearest to it if it lies in a court.
+  const near=(await piecesNear(middle_,place.heading,half+30,note)).map(p=>({p,h:heights(p.tris,frame)}));
+  if(!begun)for(const reach of [4,10,20]){
+    for(let q=0;q<M.n*M.n;q++)if(Math.hypot(q%M.n-M.n/2,Math.floor(q/M.n)-M.n/2)*frame.cell<reach)M.h[q]=3;
+    if(near.some(({h})=>h.h.some((v,i)=>!Number.isNaN(v)&&M.h[i]>2.5)))break;
+  }
+  for(const {p,h} of near){let all=0,on=0;h.h.forEach((v,i)=>{if(!Number.isNaN(v)){all++;if(M.h[i]>2.5)on++;}});if(all*frame.cell**2>10&&(begun?on/all>.5:on>0))pieces.push(p);}
   if(!pieces.length){console.log("The official model has no building under this landmark.");return 1;}
   const theirs=pieces.flatMap(p=>p.tris),O=heights(theirs,frame),datum=at>=0?given:begun?agree(O,M):Math.min(...theirs.filter((_,i)=>i%3===1)),m=(v,k=1)=>Number.isNaN(v)?"nothing":v.toFixed(k),plus=v=>(v>=0?"+":"")+v.toFixed(1);
   console.log(`${id}: ${pieces.length} official pieces (${pieces.map(p=>p.name).join(", ")}), ${(note.bytes/1e6).toFixed(1)} MB read.`);

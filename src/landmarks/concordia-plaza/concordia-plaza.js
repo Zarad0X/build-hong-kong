@@ -17,7 +17,7 @@ window.buildConcordiaPlaza=detail=>{
 
   // ---- materials. Mirror glass: what it shows of the sky, of the zenith and of the houses opposite, read off the photographs.
   const pane=[BAY,ROW],frame={pane,joint:far?70:45,line:"#8a6c5c",tilt:.28,bow:.45,mirror:.95,uv:true};
-  const PINK={sky:"#c795bb",up:"#ecbccd",town:"#9a7387"},BLUE={sky:"#6fa4c9",up:"#4a8cba",town:"#3d6384"};
+  const PINK={sky:"#c795bb",up:"#ecbccd",town:"#a57d92"},BLUE={sky:"#6fa4c9",up:"#4a8cba",town:"#3d6384"};
   const glass=(c,o={})=>clad.glass(std(c.town,.6,0),{...frame,...c,...o});
   const NEAR={across:42,roofs:60}; // New East Ocean Centre stands this close on the east side
   // Black granite, polished. Above the grey belt tall courses of 0.56 m slabs (two high, pale sealant upright) alternate with
@@ -32,7 +32,7 @@ window.buildConcordiaPlaza=detail=>{
     band:clad.tile(std("#84878a",.5),{color:"#84878a",grout:"#4a4b4d",size:[860,900],joint:6,vary:.05,gloss:.25,uv:true}),
     gold:std("#cda868",.42,.3,{emissive:"#6a5026",emissiveIntensity:.42}),letter:std("#dcb869",.34,.45,{emissive:"#5c441c",emissiveIntensity:.35}),edge:std("#a87e3c",.4,.45,{emissive:"#3a2a10",emissiveIntensity:.3}),mullion:std("#8f7150",.45,.4),
     window:clad.glass(std("#1c2a33",.15,.1),{sky:"#7fa9c4",up:"#4f7d9c",town:"#22313b",pane:[1.5,.85],tilt:.2,bow:.3,mirror:.8,uv:true}),
-    step:std("#4b4947",.6),louvre:std("#2f2619",.8,0),grey:clad.glass(std("#a89fa3",.6,0),{sky:"#bdb3ba",up:"#c4bcc2",town:"#8d8590",pane,tilt:.25,bow:.3,mirror:.8,joint:0,uv:true}),dark:std("#15151a",.9,0,{side:T.DoubleSide}),post:clad.tile(std("#2b2a2e",.3,.05),{color:"#2b2a2e",grout:"#55545a",size:[1885,900],joint:10,vary:.05,gloss:.6,tilt:.1,sky:"#a9b4bd",town:"#3d3a3a",across:30,roofs:22}),soffit:std("#232228",.7),inside:std("#4d4942",.9,0,{side:T.DoubleSide,emissive:"#2a251c",emissiveIntensity:.35}),
+    step:std("#4b4947",.6),louvre:std("#2f2619",.8,0),grey:clad.glass(std("#a89fa3",.6,0),{sky:"#bdb3ba",up:"#c4bcc2",town:"#8d8590",pane,tilt:.25,bow:.3,mirror:.8,joint:0,uv:true}),dark:std("#15151a",.9,0,{side:T.DoubleSide}),post:clad.tile(std("#2b2a2e",.3,.05),{color:"#2b2a2e",grout:"#55545a",size:[1885,900],joint:10,vary:.05,gloss:.6,tilt:.1,sky:"#a9b4bd",town:"#3d3a3a",across:30,roofs:22}),soffit:clad.tile(std("#2c2a2e",.45),{color:"#2c2a2e",grout:"#5b5a5f",size:[600,600],joint:10,vary:.1,gloss:.35}),inside:std("#4d4942",.9,0,{side:T.DoubleSide,emissive:"#2a251c",emissiveIntensity:.35}),
     duct:std("#a87a28",.8,0,{emissive:"#4a310e",emissiveIntensity:.3}),gallery:std("#b9ab94",.85,0,{emissive:"#6a5636",emissiveIntensity:.3}),hall:clad.glass(std("#2b2620",.3,0,{emissive:"#4a3820",emissiveIntensity:.15}),{sky:"#7d8a90",up:"#4a5255",town:"#2a2723",pane:[.9,1.15],tilt:.2,bow:.2,mirror:.45,uv:true}),
     deck:std("#b59c92",.95),roof:std("#83735b",.95),sky:std("#a9bccb",.2,.3),sheet:std("#cbc6bb",.8),plant:std("#8b7f6e",.95),slab:std("#9a9086",.9),back:std("#8d8579",.9),chiller:std("#a59c90",.7),fan:std("#7a3f28",.8),
     floor:std("#6a6762",.95),pave:std("#a5665a",.95)};
@@ -206,7 +206,7 @@ window.buildConcordiaPlaza=detail=>{
   const S=frameOf([-38.4,11.2],[26.6,52.5],-1),s=x=>(x+38.4)*S.L/65,TALL=s(-7.7);
   const niches=Array.from({length:7},(_,i)=>{const x=-35.95+i*2.535;return [s(x),s(x+1.95),16.1,18.4,.9,null];});
   const bays=[[-34.9,-32.3,4.92],[-31.4,-28.9,4.92],[-27.8,-21.9,6.8],[-20.8,-18.3,6.8],[-17.2,-14.8,6.8]];
-  pierced(podium,M.stone,S,0,s(3.2),0,15.3,[...bays.map(([a,b,y])=>y<6?[s(a),s(b),y,10.46,1.05,null]:[s(a),s(b),y,10.45,.4,M.window]),[s(-25.75),s(-19.8),0,5.9,1,null],[s(-18.3),s(-13.9),0,3.4,2.4,M.inside],[s(-7.9),s(3.2)-.001,0,5.85,1,null],[s(-35.72),s(-31.2),.02,2.41,2.2,null]]);
+  pierced(podium,M.stone,S,0,s(3.2),0,15.3,[...bays.map(([a,b,y])=>y<6?[s(a),s(b),y,10.46,1.05,null]:[s(a),s(b),y,10.45,.4,M.window]),[s(-25.75),s(-19.8),0,5.9,1,null],[s(-18.3),s(-13.9),0,3.4,2.4,far?M.inside:null],[s(-7.9),s(3.2)-.001,0,5.85,1,null],[s(-35.72),s(-31.2),.02,2.41,2.2,null]]);
   pierced(podium,M.stone,S,0,TALL,15.3,19.6,niches);rect(podium,M.stone,S,TALL,S.L,15.3,17.6);rect(podium,M.stone,S,s(3.2),s(4.35),0,6.2);
   rect(podium,M.dark,S,s(3.2),s(4.35),6.2,15.3,-1.5);for(const u of [s(3.2),s(4.35)])face(podium,M.dark,[S.at(u,6.2,0),S.at(u,6.2,-1.5),S.at(u,15.3,-1.5),S.at(u,15.3,0)],null);
   pierced(podium,M.stone,S,s(4.35),S.L,0,15.3,[[s(6.75),s(24.75),0,9.95,1,null]]);
@@ -259,10 +259,10 @@ window.buildConcordiaPlaza=detail=>{
   wall(podium,M.stone,[66.4,-10.5],[66.5,-10.1],0,16.65);wall(podium,M.stone,[66.5,-10.1],[26.6,52.5],0,16.65,16.65);
   // -- bus hall: open to the north under the tower, its windows above, the golden truss in front
   const H=frameOf([5.2,-12],[29.8,-12]),hx=x=>x-5.2;
-  pierced(podium,M.stone,H,0,24.6,0,19.6,[[hx(16.6),hx(27.1),0,6.1,.8,null],[hx(16.6),hx(27.1),6.95,10.2,3.2,M.gallery],[hx(8.2),hx(15.9),0,6.1,.8,null],[hx(8.2),hx(15.9),6.95,10.2,3.2,M.gallery]]);
+  pierced(podium,M.stone,H,0,24.6,0,19.6,[[hx(16.6),hx(27.1),0,6.04,.8,null],[hx(16.6),hx(27.1),6.95,10.2,3.2,M.gallery],[hx(8.2),hx(15.9),0,6.04,.8,null],[hx(8.2),hx(15.9),6.95,10.2,3.2,M.gallery]]);
   // the gallery over the bays is open: a balustrade of glass and gold, a pale wall behind it
   for(const [a,b] of [[16.6,27.1],[8.2,15.9]]){rect(podium,M.window,H,hx(a),hx(b),7,8,-.12);box(gilt,M.gold,H,hx(a),hx(b),8,8.07,-.17,-.07);for(let x=a+1.2;x<b-.4;x+=1.9)for(const k of [0,.3])box(gilt,M.gold,H,hx(x+k),hx(x+k)+.06,6.95,8,-.17,-.07);}
-  wall(podium,M.stone,[-2.1,-27.6],[-1.8,-12.2],0,10.6);wall(podium,M.stone,[-1.8,-12.2],[5.2,-12],6.1,10.6);
+  wall(podium,M.stone,[-2.1,-27.6],[-1.8,-12.2],0,10.6);wall(podium,M.stone,[-1.8,-12.2],[5.2,-12],6.04,10.6);
   for(const [a,b] of [[[-2.9,-28.2],[-1.1,-27]],[[-1.1,-27],[1.7,-27]],[[1.7,-27],[5.1,-23.6]]])wall(podium,M.stone,a,b,10.6,FOOT);
   {const F=frameOf([5.1,-23.6],[5.1,-12]);pierced(podium,M.stone,F,0,F.L,10.6,FOOT,[[1,2.8,18.3,19.5,.15,M.louvre],[1,2.8,15.9,17.1,.15,M.louvre],[1,2.8,12.7,14,.15,M.louvre]]);}
   flat(podium,M.soffit,[[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.2,-12],[-1.8,-12.2]],10.6,-1);
@@ -317,7 +317,7 @@ window.buildConcordiaPlaza=detail=>{
       for(const q of [P,...H])q.forEach((a,i)=>{const b=q[(i+1)%q.length],k=Math.sign(size(q))*(q===P?1:1),dx=b[0]-a[0],dy=b[1]-a[1];face(gilt,M.edge,[put(a,off),put(b,off),put(b,out),put(a,out)],null,[S.d[0]*dy*k,-dx*k,S.d[1]*dy*k]);});}}
 
   // ---- near only: close/
-  const finish=far?null:window.ConcordiaPlazaClose({T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,A:corner.A,B:corner.B,D:corner.D,beam,s,at2,plan,between,RING,skins,inward,TOPRING,HOUSE,DECK,roof,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR});
+  const finish=far?null:window.ConcordiaPlazaClose({T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,A:corner.A,B:corner.B,D:corner.D,beam,s,at2,plan,between,RING,skins,bays,inward,TOPRING,HOUSE,DECK,roof,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR});
 
   // ---- build
   for(const {g,m,p,uv} of sheets.values()){const b=new T.BufferGeometry();b.setAttribute("position",new T.Float32BufferAttribute(p,3));b.setAttribute("uv",new T.Float32BufferAttribute(uv,2));b.computeVertexNormals();const mesh=new T.Mesh(b,m);mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);}
@@ -326,13 +326,13 @@ window.buildConcordiaPlaza=detail=>{
   // Alone in the viewer it stands on a strip of red brick paving (2022-05) that fades out, concrete in the north court;
   // on the map the streets are the district's. The edge runs clockwise; the party wall with New East Ocean Centre is last.
   if(!detail&&window.HK_PROPS.roadside){const g=group("edge");g.name="studio_only_road_extension";const r=window.HK_PROPS.roadside({hk,group:g,seed:"concordia-plaza"}),red={surface:"bricks",from:[.27,.15,.125],to:[.36,.215,.18],size:[.2,.1]},grey={surface:"concrete",from:[.2,.2,.195],to:[.27,.265,.255]};
-    const lay=(P,o)=>r.fade(P,{width:5,out:3,ends:1,y:0,side:-1,...o});
+    const lay=(P,o)=>r.fade(P,{width:5,out:3,ends:1,y:.055,side:-1,...o});
     lay([[26.6,52.5],[-38.4,11.2],[-40.2,7.3],[-40.1,-14.3],[-33.5,-16.6],[-26.1,-21.6],[-26.1,-28.2],[-2.9,-28.2]],red);
     lay([[-2.9,-28.2],[5.1,-23.6],[5.2,-12],[29.8,-12],[36.2,-18.4],[66.5,-10.1]],grey);lay([[66.5,-10.1],[26.6,52.5]],{...grey,width:1.5,out:1.5});r.finish("paving");}
 
   root.userData.detailViews={
     street:{target:[2,34,24],theta:-.55,phi:1.72,distance:74,fieldOfView:66},
-    entrance:{target:[14,6,42],theta:-.55,phi:1.6,distance:34,fieldOfView:62},
+    entrance:{target:[18,7,46],theta:-.55,phi:1.6,distance:34,fieldOfView:62},
     corner:{target:[-30,38,-10],theta:-2.35,phi:1.66,distance:95,fieldOfView:60},
     east:{target:[6,45,0],theta:1.75,phi:1.5,distance:190,fieldOfView:40},
     night:{target:[4,40,24],theta:-.5,phi:1.86,distance:98,fieldOfView:72},

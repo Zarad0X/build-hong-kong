@@ -2,7 +2,7 @@
 // under the podium, the library's two doors, lamps, and the night. What each part follows is said where it is built;
 // plans of the two halls behind their fronts are inferred from what photographs show through the openings.
 window.ConcordiaPlazaClose=k=>{
-  const {T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,s,at2,plan,between,RING,skins,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR}=k;
+  const {T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,s,at2,plan,between,RING,skins,bays,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR}=k;
   const inner=group("halls"),night=group("night"),detail="viewer",rnd=hk.rng(1994),both={side:T.DoubleSide},lights=[];
   const glow=(color,day,dark,more={})=>{const m=std(color,.6,0,{emissive:color,emissiveIntensity:day,...both,...more});lights.push([m,day,dark]);return m;};
   const C={
@@ -13,7 +13,7 @@ window.ConcordiaPlazaClose=k=>{
     vase:std("#cfc7b0",.35,.1),leaf:std("#41603a",.8),bloom:std("#b56a86",.8),
     tile:clad.tile(std("#c2a468",.5,0,{...both,emissive:"#5c4826",emissiveIntensity:.22}),{color:"#c2a468",grout:"#8f7a50",size:[45,145],joint:5,vary:.12,gloss:.3}),dado:std("#1f1e20",.3,.05,both),
     yellow:glow("#c29024",.13,.2),seam:glow("#8c6716",.1,.15),grille:std("#b9b6ab",.6,.2),
-    concrete:std("#5e5a52",.95,0,{...both,emissive:"#2c281f",emissiveIntensity:.5}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
+    concrete:std("#77726a",.95,0,{...both,emissive:"#2c281f",emissiveIntensity:.5}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
     granite:clad.tile(std("#b9b5aa",.8),{color:"#b9b5aa",grout:"#8d897f",size:[900,450],joint:4,vary:.1,gloss:.05}),tactile:std("#d1a83c",.85),
     paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
   const own=(name,geo,m,list,g=inner)=>{const I=new T.InstancedMesh(geo,m,list.length),o=new T.Object3D();I.name=name;list.forEach(([x,y,z,ry=0,sx=1,sy=sx,sz=sx],i)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(sx,sy,sz);o.updateMatrix();I.setMatrixAt(i,o.matrix);});I.castShadow=true;g.add(I);return I;};
@@ -78,20 +78,28 @@ window.ConcordiaPlazaClose=k=>{
   // ---- bus station (photographs of 2007, 2020 and January 2023): yellow air ducts with raised seams under a dark slab, one column boxed in
   // yellow sheet over a grille, walls of small upright yellowish tiles on a black foot, bell lamps, red rails on islands
   {const wallIn=(a,b)=>{const F=frameOf(a,b);rect(inner,C.tile,F,0,F.L,1,6.05);rect(inner,C.dado,F,0,F.L,.06,1,.01);box(inner,C.red,F,0,F.L,1,1.05,0,.05);};
-    for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
+    for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[-19.7,22.1],[-19.7,8]],[[-19.3,8],[-19.3,22.2]],[[-19.7,8],[-19.3,8]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
     const back=between([54.9,-20.15],[U1,-20.15]);rect(inner,C.tile,back,0,back.L,.06,6.05,-.02);const side=between([54.9,-12.3],[54.9,-20.15]);rect(inner,C.tile,side,0,side.L,.06,6.05,.02);
-    for(const [x,z] of [[-20,12],[-20,-3],[-7,12],[7,12],[7,-4],[19,-4],[19,12],[7,24]])crate(podium,M.jet,x-.5,x+.5,0,6.12,z-.5,z+.5);
+    for(const [x,z] of [[-19.5,7.4],[-19.5,-3],[-7,12],[7,12],[7,-4],[19,-4],[19,12],[7,24]])crate(podium,M.jet,x-.5,x+.5,0,6.12,z-.5,z+.5);
     const duct=(x0,x1,z0,z1,y0,y1)=>{crate(inner,C.yellow,x0,x1,y0,y1,z0,z1);const along=x1-x0>z1-z0,e=.035;for(let t=(along?x0:z0)+.6;t<(along?x1:z1)-.1;t+=1.2)along?crate(inner,C.seam,t,t+.05,y0-e,y1,z0-e,z1+e):crate(inner,C.seam,x0-e,x1+e,y0-e,y1,t,t+.05);};
-    duct(-5.1,-2.9,-8,29,4.75,5.85);duct(-13.5,-5.1,22.4,24,4.75,5.85);duct(-25,-5.1,14.8,16.1,4.9,5.8);duct(-25,-5.1,6.4,7.7,5,5.8);duct(-2.9,30,8,9.6,4.9,5.8);duct(2.6,4.2,-11,8,5,5.8);duct(-2.9,13,20.5,22.3,4.8,5.8);duct(14,15.2,-11,8,5.1,5.8);duct(23,24.6,-11,8,4.95,5.8);
+    duct(-5.1,-2.9,-8,29,4.75,5.85);duct(-13.5,-5.1,22.4,24,4.75,5.85);duct(-25,-5.1,14.8,16.1,4.9,5.8);duct(-25,-5.1,6.4,7.7,5,5.8);duct(-2.9,30,8,9.6,4.9,5.8);duct(2.6,4.2,-11,8,5,5.8);duct(-2.9,13,20.5,22.3,4.8,5.8);duct(14,15.2,-11,8,5.1,5.8);duct(23,24.6,-11,8,4.95,5.8);duct(-1.6,1.2,9.7,26,5.15,5.84);duct(-8.2,-6.4,8,14.6,5.1,5.83);duct(-12.2,-10.6,8,14.6,5.25,5.83);duct(-17,-15.4,8,14.6,5.1,5.83);duct(6,8.4,9.8,20.3,5.1,5.83);
     crate(inner,C.yellow,-5,-3,1.97,4.8,25,27);for(const y of [2.6,3.2,3.8,4.4])crate(inner,C.seam,-5.03,-2.97,y,y+.04,24.97,27.03);crate(inner,C.grille,-4.98,-3.02,.5,2.01,25.02,26.98);for(let y=.6;y<1.95;y+=.12)crate(inner,C.concrete,-5.02,-2.98,y,y+.035,24.98,27.02);
     for(let z=-9;z<28;z+=5.2)crate(inner,C.concrete,Math.max(-26,(z-11.2)/.6354-36.4),z>21?12:31,5.86,6.04,z,z+.5);
     // islands between the lanes, with red rails and stop posts; the plates on the posts are left blank
     for(const x of [-16.5,13,22])for(const [z0,z1] of x<0?[[-8,16]]:x>20?[[-10,20]]:[[-10,22]]){crate(inner,C.kerb,x-.9,x+.9,.06,.2,z0,z1);for(const y of [.72,1.15])crate(inner,C.red,x+.6,x+.65,y,y+.05,z0+1,z1-1);for(let z=z0+1;z<=z1-1;z+=2)crate(inner,C.red,x+.6,x+.65,.2,1.18,z,z+.05);
       for(const z of [z0+2,(z0+z1)/2]){crate(inner,C.red,x-.5,x-.44,.2,2.6,z,z+.06);const m=new T.Mesh(new T.CylinderGeometry(.27,.27,.04,20),C.red);m.rotation.z=Math.PI/2;m.position.set(x-.47,2.75,z+.03);inner.add(m);const q=new T.Mesh(new T.PlaneGeometry(.34,.24),C.paper);q.position.set(x-.445,2.76,z+.03);q.rotation.y=Math.PI/2;inner.add(q);}}
     for(const x of [-21,-10.5,9.5,17.5,26])for(let z=-8;z<18;z+=3)crate(inner,C.lane,x,x+.1,.065,.07,z,z+1.5);
-    const L=[];for(const x of [-22,-15,-9,4.9,10,17,27])for(const z of [-9.8,1.5,14.5,25])if(!(x>-14&&x<1&&z<6)&&z<11.2+(x+38.4)*.6354-2&&!(x>12&&z>22))L.push([x,4.55,z]);
+    const L=[];for(const x of [-22,-15,-9,4.9,10,17,27])for(const z of [-9.8,1.5,14.5,25])if(x>-22&&!(x>-14&&x<1&&z<6)&&z<11.2+(x+38.4)*.6354-2&&!(x>12&&z>22))L.push([x,4.55,z]);
+    for(let z=-8;z<20;z+=3.5)L.push([-22.8,4.55,z]);
     own("bells",new T.CylinderGeometry(.09,.24,.24,14,1,true),C.shell,L);own("bulbs",new T.SphereGeometry(.2,12,6,0,6.283,1.57,1.57),C.lamp,L.map(([x,y,z])=>[x,y-.1,z,0,1,.6,1]));own("stems",new T.BoxGeometry(.04,1.3,.04),C.shell,L.map(([x,y,z])=>[x,y+.77,z]));
     for(const [a,b] of [[s(-25.75),s(-19.8)],[s(-7.9),s(3.2)]])box(podium,C.kerb,S,a,b,0,.1,-1,0);}
+
+  // the door beside the bus exit (2022-11): a bright little lobby up three steps, steel frame, rails on both sides; its notices are left blank
+  {const a=s(-18.3),b=s(-13.9),d=-2.4,lit=glow("#e6ece8",.3,.8);rect(inner,lit,S,a,b,.5,3.4,d);rect(inner,C.tile,frameOf([S.at(a+.02,0,d)[0],S.at(a+.02,0,d)[2]],[S.at(a+.02,0,-1)[0],S.at(a+.02,0,-1)[2]]),0,1.4,0,3.4,0);rect(inner,C.tile,frameOf([S.at(b-.02,0,-1)[0],S.at(b-.02,0,-1)[2]],[S.at(b-.02,0,d)[0],S.at(b-.02,0,d)[2]]),0,1.4,0,3.4,0);
+    for(let i=0;i<3;i++)box(inner,C.step,S,a,b,0,.17*(i+1),d,-.5-.32*i);const y=.51,m=(a+b)/2;for(const u of [m-1.1,m-.03,m+1.04])box(inner,C.steel,S,u,u+.06,y,2.75,d+.01,d+.09);for(const h of [2.7,y])box(inner,C.steel,S,m-1.1,m+1.1,h,h+.06,d+.01,d+.09);rect(inner,M.clear,S,m-1.04,m+1.04,y+.06,2.7,d+.04);
+    box(inner,C.lamp,S,m-.6,m+.6,3.2,3.28,-1.6,-1.45);for(const u of [m-1.75,m+1.35])rect(inner,C.paper,S,u,u+.3,1.5,1.95,d+.02);for(const u of [m-1.3,m+1.3]){box(inner,C.steel,S,u,u+.045,.9,.95,-.5,.5);for(const o of [-.5,.45])box(inner,C.steel,S,u,u+.045,0,.95,o,o+.045);}}
+  // at night the curtains of the first floor show greenish above a dark strip (2022-11)
+  {const art=hk.canvas(256,64,c=>{for(let x=0;x<256;x+=4){const v=.75+rnd()*.25;c.fillStyle=`rgb(${150*v|0},${172*v|0},${128*v|0})`;c.fillRect(x,0,4,64);}}),m=new T.MeshBasicMaterial({map:art,color:"#a9a99c"});for(const [a,b,y] of bays)if(y>=6)face(night,m,[S.at(s(a),7.4,-.37),S.at(s(b),7.4,-.37),S.at(s(b),10.4,-.37),S.at(s(a),10.4,-.37)],[[0,0],[(b-a)/4,0],[(b-a)/4,1],[0,1]]);}
 
   // ---- Tsim Sha Tsui Public Library: the words on both streets, the ramp, notice boards, door (October 2020, May 2022). Its emblem is not drawn.
   const letters=window.HK_PROPS.lettering({hk,seed:"concordia"},detail),face2=F=>Math.atan2(F.n[0],F.n[1]),serif='"Times New Roman",Tinos,serif',song='"Songti TC","Noto Serif TC","Source Han Serif TC",serif';

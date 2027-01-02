@@ -23,7 +23,7 @@ window.buildConcordiaPlaza=detail=>{
   const M={
     pink:glass(PINK),pinkE:glass(PINK,NEAR),blue:glass(BLUE),blueE:glass(BLUE,NEAR),
     recess:glass({sky:"#2f4a6a",up:"#22395a",town:"#182838"}), // two walls of the corner mirror each other: 2021-12
-    stone:clad.tile(std("#4b4643",.38,.05,{side:T.DoubleSide}),{color:"#4b4643",grout:"#2a2729",size:[600,900],joint:far?14:7,bond:.5,vary:.10,gloss:.15,uv:true,across:60,roofs:2}),
+    stone:clad.tile(std("#4b4643",.38,.05,{side:T.DoubleSide}),{color:"#4b4643",grout:"#2a2729",size:[600,900],joint:far?14:7,bond:.5,vary:.10,gloss:.55,tilt:.2,sky:"#b4c0c9",up:"#8fa3b4",town:"#57504b",uv:true,across:60,roofs:22}),
     band:clad.tile(std("#85878a",.5),{color:"#85878a",grout:"#4a4b4d",size:[900,900],joint:6,vary:.05,gloss:.25,uv:true}),
     gold:std("#cda35a",.42,.35,{emissive:"#4a3514",emissiveIntensity:.3}),mullion:std("#8f7150",.45,.4),
     window:clad.glass(std("#1c2a33",.15,.1),{sky:"#7fa9c4",up:"#4f7d9c",town:"#22313b",pane:[1.5,.85],tilt:.2,bow:.3,mirror:.8,uv:true}),

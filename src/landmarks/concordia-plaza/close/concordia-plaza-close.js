@@ -122,7 +122,7 @@ window.ConcordiaPlazaClose=k=>{
     for(const [u,o] of P){const p=S.at(u,2.35,o),q=new T.Mesh(new T.CircleGeometry(.3,28),m),b=new T.Mesh(new T.CylinderGeometry(.3,.3,.025,28),C.rail),t=new T.Mesh(new T.CylinderGeometry(.035,.035,2.6,8),C.frame);q.position.set(p[0]+S.n[0]*.055,2.35,p[2]+S.n[1]*.055);q.rotation.y=r;b.rotation.set(Math.PI/2,0,-r,"YXZ");b.rotation.set(Math.PI/2,r,0,"YXZ");b.position.set(p[0]+S.n[0]*.04,2.35,p[2]+S.n[1]*.04);t.position.set(p[0],1.3,p[2]);inner.add(q,b,t);}}
 
   // the inner face of the wall shared with New East Ocean Centre closes the car park; no photograph shows it
-  {const F=frameOf([28.6,48.5],[66,-10],1);rect(inner,C.deep,F,0,F.L,.06,6.05,0);}
+  {const F=frameOf([28.6,48.5],[66,-10],1);rect(inner,C.deep,F,0,F.L,.06,15,0);}
   // the door beside the bus exit (2022-11): an opening in the black stone under a pale box with tubes; behind it a wall of cream
   // tiles over black stone, a glazed door with cold light behind it and a black leaf beside it, up three steps with rails
   {const a=s(-18.3),b=s(-13.9),d=-2.4,m=(a+b)/2-.1,y=.51,room=hk.canvas(128,256,c=>{const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,"#dfe9e6");g.addColorStop(.5,"#b9c8c4");g.addColorStop(1,"#6f7c79");c.fillStyle=g;c.fillRect(0,0,128,256);c.fillStyle="#fbfffd";c.fillRect(20,22,40,9);c.fillRect(74,34,34,8);c.fillStyle="rgba(70,82,80,.5)";c.fillRect(0,150,128,4);c.fillRect(84,70,40,120);c.fillStyle="rgba(240,246,244,.5)";c.fillRect(12,64,46,70);}),lit=std("#ffffff",.25,0,{map:room,emissive:"#fff",emissiveMap:room,emissiveIntensity:.12}),head=glow("#a9b6ba",.03,.3);lights.push([lit,.12,.85]);

@@ -52,7 +52,7 @@
 | 主要牆面：材料、顏色、舊痕 | 拋光黑花崗石，映天時灰藍（約 #8b9397），低處近黑、微帶啡；直身石板 0.56 乘 1.12 米，和一道 0.38 米的窄層相間，錯開半塊，直縫填淺色膠；兩條灰色橫帶在 14 至 15 米和約 6 至 6.9 米；凹龕和壓頂下有淺灰水痕 | [2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg)、[2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_May_2022_Px3_03.jpg)、[2022-11](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_TST_East_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_1_Science_Museum_Road_%E5%BA%B7%E5%AE%8F%E5%BB%A3%E5%A0%B4_Concordia_Plaza_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Tsim_Sha_Tsui_East_Bus_Terminus_November_2022_Px3_02.jpg) | 照片 | `cladding.tile`，四個朝向各一套 | 符合：同一張圖對 06、08、09、12；映出來的是淨天空，沒有對面真樓的影；近看有晶點，水痕在縫和簷下 |
 | 科學館道上段七個凹龕 | 高 16.1 至 18.4 米，闊約 1.95 米，相距 2.535 米，第一個由 x -35.95 開始；三維模型只見六個，照片清楚是七個 | [2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg)、[2022-11](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_TST_East_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_1_Science_Museum_Road_%E5%BA%B7%E5%AE%8F%E5%BB%A3%E5%A0%B4_Concordia_Plaza_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Tsim_Sha_Tsui_East_Bus_Terminus_November_2022_Px3_02.jpg) | 量度 | 由照片機位反算 | 符合：七個 |
 | 玻璃與金屬 | 舊幕牆的倒影有波浪；十多塊灰色的替換玻璃和幾扇打開的窗；夜間有零散亮燈 | [2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Concordia_Plaza_Road_May_2022_Px3_02.jpg)、[2022-11](https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1_TST_East_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_1_Science_Museum_Road_%E5%BA%B7%E5%AE%8F%E5%BB%A3%E5%A0%B4_Concordia_Plaza_%E5%B0%96%E6%B2%99%E5%92%80%E6%9D%B1%E5%B7%B4%E5%A3%AB%E7%B8%BD%E7%AB%99_Tsim_Sha_Tsui_East_Bus_Terminus_November_2022_Px3_02.jpg) | 照片 | `tilt`、`bow`；替換玻璃和開窗留到細部 | 符合：11 塊灰玻璃、7 扇開窗、夜間零散亮燈；哪一格亮是隨意排 |
-| 入口與地面層 | 地面是巴士總站，科學館道有兩個車口（闊約 6 米和 11 米，高約 5.9 米），黃色風管和磚柱；西北街角是尖沙咀公共圖書館入口，三角形簷底；兩條外樓梯上二樓平台；東北段兩個停車場入口 | [2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_May_2022_Px3_03.jpg)、[2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg)、[2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_01.jpg)、[2026-08](https://commons.wikimedia.org/wiki/File:Hong_Tat_Path_2026.jpg) | 照片 | `PLOT`、`flight()`、`E`；柱和風管的位置是推斷 | 近似：西車口的磚牆、燈列、旁邊小門按 2022-11；柱位、風管走向和擋着視線的兩道牆是推斷；車輛由負責人另外安排，這裏不放 |
+| 入口與地面層 | 地面是巴士總站，科學館道有兩個車口（闊約 6 米和 11 米，高約 5.9 米），黃色風管和磚柱；西北街角是尖沙咀公共圖書館入口，三角形簷底；兩條外樓梯上二樓平台；東北段兩個停車場入口 | [2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_May_2022_Px3_03.jpg)、[2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg)、[2022-05](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_01.jpg)、[2026-08](https://commons.wikimedia.org/wiki/File:Hong_Tat_Path_2026.jpg) | 照片 | `PLOT`、`flight()`、`E`；柱和風管的位置是推斷 | 近似：西車口的磚牆、燈列、旁邊小門按 2022-11；柱位、風管走向和站內後牆是推斷；停五架共用巴士 |
 | 屋頂 | 塔頂中間一座機房到 97.2 米，六組冷卻機每組 8 乘 2 把橙紅風扇；平台是紅白格磚停車場，兩級 15.1 和 17.2 米 | [地政總署三維模型（Open3Dhk）](https://3d.map.gov.hk/) | 量度 | `HOUSE`、六組冷卻機、`UP`；三維模型的貼圖沒有日期 | 近似：冷卻機、管、吊船、紅白格磚按官方貼圖（無日期）；沒有放車 |
 | 周邊：街道、樹、鄰樓 | 東南一面整幅貼着新東海商業中心；科學館道、康達徑和暢運道、樹和行人路由街區 east-tst 做；沒有天橋接入這座樓 | [OpenStreetMap](https://www.openstreetmap.org/relation/16118767)、[2026-08](https://commons.wikimedia.org/wiki/File:Hong_Tat_Path_2026.jpg) | 照片 | 只做自己的地面、樓梯和車口 | 符合：單體檢視另鋪一圈淡出的紅磚；地圖上由街區負責 |
 
@@ -65,18 +65,27 @@
 
 ## 現況
 
-獨立複核第一輪的差異已一次改齊，等新舊盲比。遠景 2.1 萬個三角面、33 次繪製、57 KB；近看約 6.6 萬個。
+兩輪獨立複核的差異已改，等新舊盲比和巴士站一項的確認。遠景 2.1 萬個三角面、35 次繪製、59 KB；近看約 20 萬個，其中五架巴士約 13.5 萬個。
+
+第二輪複核後改了甚麼：
+
+- 巴士總站：停五架共用巴士，全部車頭向南。北面見到 41A 和 98D 的車尾（2007-11；41A 在 2022-11 仍在同一條線），南面車口是 26X、26 往順天、35A 往安蔭（2022-11）。26X 照片是白底橙腳的舊塗裝，共用件沒有，用香檳金代替；看不清的目的地留空，不畫營辦商標誌，車牌留空。站內深處由兩截後牆、柱、站台和燈遮住，後牆的位置是推斷。
+- 金色構件調回淺黃銅，日夜和招牌字同一種金屬；黑石縫線收細收暗，上截淡淡映出對面樓羣，下截不再有剪影；夜間石面近黑。
+- 石板行距沒有改：2022-05 原圖看到每行等高，只是窄層錯開半塊。
+- 車道塊改成同一種石，只有兩道很淡的啞面帶；百葉改淺色。
+- 桁架兩端收在牆上，牆面加它的倒影；西端門口改成整格凹位，北端門口沒有照片，已拿走。
+- 百葉下的側門改黑石框、玻璃門和冷白燈；南面兩個車口共四支「禁止駛入」牌；停車場「P」重畫，加限高牌（數字看不清，留空；是不是限高是推斷）。
+- 夜間粉紅玻璃改深玫瑰色。
 
 複核後改了甚麼：
 
 - 黑石：底色壓到近黑，石板改直身、錯縫，四個朝向各映自己的天空和街；下截橫帶調暗，貼着新東海那面沒有照片，只留淨石板。
-- 北面：桁架改成兩層的空間桁架；走廊改玻璃欄板和斜天花；塔腳一格的黃鐵皮圓角門框；車道塊一深一淺的石帶和黑頂。2007 年照片和官方輪廓都見折角，不是圓筒，所以照折角做；圓的是裏面的車道筒。
-- 西北弧形立面：五格屋形相交的金花和菱形，後面黑百葉；兩端較短，下面是凹入的門口；平台改玻璃欄板。西端按 2008-07 和 2013-10，北端按官方貼圖；中間一格兩邊對稱是推斷。
+- 北面：桁架改成兩層的空間桁架；走廊改玻璃欄板和斜天花；塔腳一格的黃鐵皮圓角門框；車道塊的石帶和黑頂。2007 年照片和官方輪廓都見折角，不是圓筒，所以照折角做；圓的是裏面的車道筒。
+- 西北弧形立面：五格屋形相交的金花和菱形，後面黑百葉；兩端較短；平台改玻璃欄板。中間一格兩邊對稱是推斷。
 - 圖書館：斜道整格凹入，館名在石樑上，館徽、輪椅牌、告示、還書箱按 2020-10 和 2022-05；看不清的小字只畫灰線。
 - 正面：金簷接到 C 字；字旁的直槽用黑石封好；簷篷改厚灰石。
 - 東北：停車場「P」燈箱、黃綠直牌、藍箭嘴按 2026-08，小字留空。
-- 平台三支白色天線、樓頂機房灰色防水面；夜間亮窗有天花燈條，粉紅玻璃轉紫。
-- 巴士總站：加兩道牆令視線不會穿過去見到天空；白天牆面較暗，夜間暖光。
+- 平台三支白色天線、樓頂機房灰色防水面；夜間亮窗有天花燈條。
 
 細部階段改了甚麼：
 
@@ -92,8 +101,8 @@
 還有差異：
 
 - 粉紅玻璃下段太乾淨，照片有雲影；藍玻璃的細格較平滑。
-- 石面上截只映天空，照片裏對面樓羣的影沒有做；玻璃的樓影是通用輪廓。
-- 車輛、行人路上的欄杆、花槽、棕櫚、路燈和隔鄰由街區負責。
+- 石面和玻璃映出的樓影是通用輪廓，不是對面真樓。
+- 街上的車輛、行人路上的欄杆、花槽、棕櫚、路燈和隔鄰由街區負責。
 - 巴士總站天花較暗，風管比照片疏。
 - 康達徑一面的店面較簡單；路邊的圓形交通牌屬街道，沒有放。
 - 一塊刻着「康宏廣場 CONCORDIA PLAZA NO.1 Science Museum Road」的金字石面（[2008-07](https://commons.wikimedia.org/wiki/File:HK_Hung_Hom_Concordia_Plaza_TST_East_No_1_Science_Museum_Road.JPG)）沒有做：照片看不出在哪一面，也不知今日是否仍在。
@@ -102,4 +111,4 @@
 
 未核實：落成年份和建築師（沒有打得開的來源，目錄年份留空）；北面桁架今日是否仍在（搜尋過，沒有 2007 年以後的正面照，也取不到航拍）；屋頂設備的年代。
 
-時間（2027-01-02）：草模 13:57 至 14:27，約 30 分鐘；細部 14:53 至約 15:45，約 50 分鐘，中間有等排隊用瀏覽器；複核後修改約至 16:03。
+時間（2027-01-02）：草模 13:57 至 14:27，約 30 分鐘；細部 14:53 至約 15:45，約 50 分鐘，中間有等排隊用瀏覽器；第一輪複核後修改約至 16:03；第二輪後 16:10 至約 16:29。

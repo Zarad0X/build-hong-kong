@@ -36,3 +36,22 @@
 | 單體 8 機位與 `rotate` 運轉動畫 | `harbour`、`rotate`、`cabin`、`deck`、`park`、`carousel`、`piers`、`night` 全部 0 錯 |
 | 前後對照與縮圖 | [wheel-before-after.png](https://github.com/Zarad0X/build-hong-kong/raw/81c7cdbded870eaa73c522de2a8e48de0a2610ba/studio/evidence/wheel-before-after.png)、`src/thumbs/wheel.png` |
 | 待驗項目 | 低階實體手機長時間瀏覽與滑動幀率（本機僅以 Chrome `390×844` 觸控模擬驗證） |
+
+## 2027-01-02 遠看不見了的碼頭
+
+中環九、十號碼頭和旁邊的碼頭面原先只畫在近景和單體，地圖拉遠就只剩底圖的灰影。現在遠景也有：弧形拱頂、柱、碼頭面和海堤，省去欄杆、防撞木、燈和號牌。單體和近景沒有改動，也沒有重新做實景對照。
+
+## 專屬構件與工法
+
+這一輪只給遠景補上碼頭，沒有新做構件。下表按現有模型補記。旋轉木馬的馬是雕塑，按製作手冊應在 Blender 造，這裏只用幾段圓棒拼成，未符合這一條，日後可改做。
+
+| 構件 | 形態 | 工法 | 公開參考 | 選擇理由 | 重建腳本 | 實作檔（相對 src） | 工廠 | 視角 | 對照及限制 |
+|---|---|---|---|---|---|---|---|---|---|
+| 九、十號碼頭弧形拱頂 | measured | parametric | https://commons.wikimedia.org/wiki/File:Hong_Kong_Public_Pier_10,_Central_2025.jpg | 同一個弧形截面沿碼頭重複，直柱等距 | - | landmarks/wheel/observation-wheel.js | - | piers | 遠景由近景同一段程式生成，位置和高度相同；這次沒有再和照片比對 |
+| 雙輪緣與輻條 | measured | parametric | https://www.dutchwheels.com/en/portfolio/hong-kong-observation-wheel | 迴轉體，21 組輻條等角重複 | - | landmarks/wheel/observation-wheel.js | - | harbour | 2026-12-14 精修時的做法，這次沒有改動，也沒有再比對 |
+
+## 空間抽查
+
+| 判據 | 起點 x,y,z | 方向 x,y,z | 最短米 | 最長米 |
+|---|---|---|---|---|
+| 十號碼頭棚下由海邊走到岸上沒有封死，看得到後面的售票亭 | 33,1.9,-160 | 0,0,1 | 134 | 137 |

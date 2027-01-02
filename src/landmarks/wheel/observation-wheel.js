@@ -748,22 +748,22 @@ window.buildObservationWheel=function buildObservationWheel(detail) {
     }
   }
 
-  // ── 6. CENTRAL PIERS 9 & 10 (VISIBLE IN BOTH ATLAS MAP CLOSE-UP & SINGLE VIEWER!) ──
-  if(!far){
+  // ── 6. CENTRAL PIERS 9 & 10: in every version; from afar without rails, fenders and lamps ──
+  {
     const seaTop=-.91;
     flat(quay,brickPaving,[[-65,-74.43],[58.18,-73.20],[65.06,-40.03],[53.31,-24.20],[41.83,-25.92],
       [-42.52,-27.19],[-51.0,-21.75],[-59.96,-30.63]],-.035,4.42);
-    flat(quay,creamPaving,[[-65,-74.43],[58.18,-73.20],[58.41,-67.89],[-65,-69.21]],.010,4.12);
+    if(!far)flat(quay,creamPaving,[[-65,-74.43],[58.18,-73.20],[58.41,-67.89],[-65,-69.21]],.010,4.12);
     quad(quay,seaWall,v(-65,-.048,-74.43),v(58.18,-.048,-73.2),v(58.18,-1.74,-73.2),v(-65,-1.74,-74.43),4.6);
     for(const [x0,x1] of [[-65,-58.8],[-43.06,24.04],[42.19,58.18]]){
       const start=v(x0,.014,-73.86-(.006*-x0)),end=v(x1,.014,-73.86-(.006*-x1));
       beam(quay,edgeConcrete,start,end,.315,.39,cube);
-      handrail(quay,start,end,{material:darkBlue,spacing:2.2,h:1.089});
+      if(!far)handrail(quay,start,end,{material:darkBlue,spacing:2.2,h:1.089});
     }
     const roofSheet=std("#dce3e2",.44,{side:T.DoubleSide,metalness:.22});
     const roofTranslucent=std("#b8d0d6",.34,{side:T.DoubleSide,transparent:true,opacity:.68,depthWrite:false});
     hk.satin(roofSheet,.28);
-    const concreteWall=seaWall.clone();concreteWall.side=T.DoubleSide;
+    const concreteWall=far?seaWall:seaWall.clone();concreteWall.side=T.DoubleSide;
     function pier(number,outline){
       const [lo,pierRoot]=outline[0],hi=outline.at(-1)[0],cx=(lo+hi)*.5;
       const zTip=Math.min(...outline.map(([,z])=>z)),front=pierRoot+3.6,tail=zTip+7.67;
@@ -772,10 +772,10 @@ window.buildObservationWheel=function buildObservationWheel(detail) {
       for(let i=0;i<outline.length-1;i++){
         const a=outline[i],b=outline[i+1],l=v(a[0],-.011,a[1]),r=v(b[0],-.011,b[1]);
         quad(p,concreteWall,l,r,r.clone().add(v(0,-.86,0)),l.clone().add(v(0,-.86,0)),4.31);
-        if(i>0&&i<outline.length-2)handrail(p,l,r,{material:aluminium,spacing:1.8,h:.94});
+        if(!far&&i>0&&i<outline.length-2)handrail(p,l,r,{material:aluminium,spacing:1.8,h:.94});
       }
       const stairs=[pierRoot-21.2,pierRoot-41.75,pierRoot-62.4],rampW=3.49;
-      for(const [s,x] of [[-1,lo+.68],[1,hi-.68]]){
+      for(const [s,x] of far?[]:[[-1,lo+.68],[1,hi-.68]]){
         for(let z=pierRoot-2.8;z>zTip+4.26;z-=atlas?2.2:1.2){
           if(stairs.some(a=>Math.abs(z-a)<rampW*.51))continue;
           box(p,rubber,x,-.734,z,.35,1.614,.211);
@@ -795,7 +795,7 @@ window.buildObservationWheel=function buildObservationWheel(detail) {
           }
         }
       }
-      const eave=3.68,crown=number===9?1.30:.99,half=(hi-lo)*.376,bays=Math.ceil((front-tail)/(atlas?6.8:4.72));
+      const eave=3.68,crown=number===9?1.30:.99,half=(hi-lo)*.376,bays=Math.ceil((front-tail)/(staticMap?6.8:4.72));
       const section=(angle,z,y=0)=>v(cx+Math.cos(angle)*half,eave+Math.sin(angle)*crown+y,z);
       for(let i=0;i<=bays;i++){
         const z=lerp(front,tail,i/bays),bayside=section(0,z).x-cx;
@@ -803,20 +803,21 @@ window.buildObservationWheel=function buildObservationWheel(detail) {
           const x=cx+s*(bayside-.33);
           box(p,white,x,eave*.5,z,.22,eave,.25);
           box(p,seaWall,x,.188,z,.325,.38,.344);
-          beam(p,white,v(x,2.91,z),v(x-s*.76,3.84,z),.07,.09,cube);
+          if(!far)beam(p,white,v(x,2.91,z),v(x-s*.76,3.84,z),.07,.09,cube);
         }
-        const segs=atlas?8:12;
+        const segs=far?6:atlas?8:12;
         for(let j=0;j<segs;j++){
           const a=j*PI/segs,b=(j+1)*PI/segs,l=section(a,z),r=section(b,z);
-          beam(p,steel,l,r,.060,.077,cube);
+          if(!far)beam(p,steel,l,r,.060,.077,cube);
           if(i===bays)continue;
           const z1=lerp(front,tail,(i+1)/bays);
-          quad(p,i<2?roofTranslucent:roofSheet,l.clone().add(v(0,.026,0)),
+          quad(p,i<2&&!far?roofTranslucent:roofSheet,l.clone().add(v(0,.026,0)),
             r.clone().add(v(0,.026,0)),section(b,z1,.026),section(a,z1,.026),2.2);
-          if(j%2===0)beam(p,aluminium,l,section(a,z1),.035,.051,cube);
+          if(!far&&j%2===0)beam(p,aluminium,l,section(a,z1),.035,.051,cube);
         }
-        if(i%2===1)box(p,warmLED,cx,3.83,z,.22,.05,1.25);
+        if(!far&&i%2===1)box(p,warmLED,cx,3.83,z,.22,.05,1.25);
       }
+      if(far){for(const s of [-1,1])beam(p,white,v(cx+s*half,eave,front),v(cx+s*half,eave,tail),.088,.115,cube);return;}
       const d=new T.Mesh(new T.CircleGeometry(.582,24),new T.MeshStandardMaterial({color:"#f0eee6"}));
       d.position.set(cx,eave+.45,front+.096);p.add(d);
       sign(p,String(number),cx,eave+.47,front+.102,.94,.726,0,"#263438");
@@ -828,7 +829,7 @@ window.buildObservationWheel=function buildObservationWheel(detail) {
       [-40.66,-146.66],[-39.91,-142.9],[-40.36,-109.13],[-40.84,-74.58]]);
     pier(10,[[24.02,-73.67],[25.28,-142.47],[26.44,-146.49],[29.76,-150.0],
       [32.12,-150.81],[34.39,-150.8],[38.99,-149.32],[41.71,-146.67],[42.4,-143.43],[42.15,-73.41]]);
-    for(const [x,z] of [[-62.12,-69.73],[-41.08,-69.36],[-15.5,-69.12],[12.8,-68.93],[47.7,-68.61]]){
+    for(const [x,z] of far?[]:[[-62.12,-69.73],[-41.08,-69.36],[-15.5,-69.12],[12.8,-68.93],[47.7,-68.61]]){
       beam(quay,iron,v(x,0,z),v(x,3.8,z),.049);
       box(quay,aluminium,x,3.76,z,.219,.156,.339);
       box(quay,warmLED,x,3.674,z,.164,.025,.256);
@@ -916,7 +917,7 @@ window.buildObservationWheel=function buildObservationWheel(detail) {
   };
   root.userData.setPreviewView=view=>{
     const dark=view==="night";
-    landscape.visible=atlas||(!far&&["piers","harbour","night"].includes(view));
+    landscape.visible=staticMap||["piers","harbour","night"].includes(view);
     sea.visible=!staticMap;
     night.visible=!staticMap&&dark;
     rotorLighting.visible=!staticMap&&dark;

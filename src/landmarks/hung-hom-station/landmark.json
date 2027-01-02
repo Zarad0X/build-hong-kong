@@ -1,0 +1,151 @@
+{
+  "id": "hung-hom-station",
+  "name": "紅磡站大堂",
+  "english": "Hung Hom Station Concourse",
+  "district": "紅磡",
+  "year": 1998,
+  "builder": "buildHungHomStation",
+  "order": 1109,
+  "coordinates": [
+    114.1821431,
+    22.3028134
+  ],
+  "mapDatum": 9.5,
+  "heading": -84.46,
+  "height": 13.8,
+  "breadth": 161,
+  "color": "#d3d5cf",
+  "shape": "九個白色波浪連成一幅屋頂，北端揚起伸出路面；下面是一整列綠色玻璃牆，可以走進亮着燈的大堂。",
+  "builtBy": "Zarad0X",
+  "credit": "Foster and Partners · 1998 年擴建",
+  "sources": [
+    [
+      "擴建年份和建築師",
+      "https://en.wikipedia.org/wiki/Hung_Hom_station"
+    ],
+    [
+      "屋頂、外牆和柱位：地政總署三維模型（Open3Dhk）",
+      "https://3d.map.gov.hk/"
+    ],
+    [
+      "北端簷底 2022-10",
+      "https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_car_park_2022_10_part1.jpg"
+    ],
+    [
+      "東北面 2022-05",
+      "https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_exterior_2022_05_part1.jpg"
+    ],
+    [
+      "東面波浪 2021-02",
+      "https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_exterior_20210223_182834.jpg"
+    ],
+    [
+      "入口 2023-11",
+      "https://commons.wikimedia.org/wiki/File:HK_紅磡站_Hung_Hom_Station_C_exit_and_entrance_Cheong_Wan_Road_November_2023_R12S_01.jpg"
+    ],
+    [
+      "C1 入口 2026-07",
+      "https://commons.wikimedia.org/wiki/File:HK_Hung_Hom_MTR_Station_0950am_July_2026_N13P_808.jpg"
+    ],
+    [
+      "大堂望南 2022-05",
+      "https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_concourse_2022_05_part3.jpg"
+    ],
+    [
+      "大堂望北 2026-03",
+      "https://commons.wikimedia.org/wiki/File:紅磡站大堂.jpg"
+    ],
+    [
+      "大堂由 C1 望南 2023-11",
+      "https://commons.wikimedia.org/wiki/File:HK_紅磡_Hung_Hom_暢運道_Cheong_Wan_Road_紅磡站_Hung_Hom_Station_大堂_concourse_November_2023_R12S_02.jpg"
+    ],
+    [
+      "車站平面圖 2026-02",
+      "https://www.mtr.com.hk/archive/en/services/layouts/huh.pdf"
+    ],
+    [
+      "夜景 2022-05",
+      "https://commons.wikimedia.org/wiki/File:2022年5月-紅磡站夜景.jpg"
+    ],
+    [
+      "北面玻璃 2026-10",
+      "https://commons.wikimedia.org/wiki/File:HK_YTM_KTD_紅磡_Hung_Hom_MTR_Station_暢運道_Cheong_Wan_Road_October_2026_N13P_02.jpg"
+    ],
+    [
+      "地圖輪廓",
+      "https://www.openstreetmap.org/way/33613722"
+    ]
+  ],
+  "views": [
+    [
+      "corner",
+      "東北角"
+    ],
+    [
+      "along",
+      "九個波浪"
+    ],
+    [
+      "end",
+      "北端"
+    ],
+    [
+      "soffit",
+      "簷底鋼肋"
+    ],
+    [
+      "door",
+      "入口"
+    ],
+    [
+      "hall",
+      "大堂"
+    ],
+    [
+      "upper",
+      "上層望大堂"
+    ],
+    [
+      "south",
+      "南端"
+    ],
+    [
+      "west",
+      "西面"
+    ],
+    [
+      "roof",
+      "屋頂"
+    ],
+    [
+      "night",
+      "夜間"
+    ]
+  ],
+  "scenery": [
+    "studio_only_road_extension"
+  ],
+  "props": [
+    "cladding",
+    "street",
+    "railing",
+    "escalator",
+    "shopfront",
+    "lettering",
+    "weather",
+    "roadside"
+  ],
+  "shadows": true,
+  "closeUp": [
+    60,
+    30,
+    78
+  ],
+  "azimuth": 0.75,
+  "focusZoom": 17.6,
+  "pinBearing": 235,
+  "viewerLight": {
+    "study": true
+  },
+  "occlusion": true
+}

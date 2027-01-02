@@ -8,6 +8,7 @@
   "builder": "buildHongKongColiseum",
   "order": 140,
   "coordinates": [114.182050775,22.3014132],
+  "mapDatum": 9.5,
   "heading": 5.43,
   "height": 29.1,
   "breadth": 175,

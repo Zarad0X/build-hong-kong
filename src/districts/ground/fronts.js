@@ -442,10 +442,12 @@ window.buildStreetFronts=function(id,eye,shown){
   const pictures=[],lettering=[...pieces].sort((a,b)=>a[0]-b[0]).map(([key,quads])=>{
     const rects=new Map();
     for(const i of quads){const u=[0,1,2,3].map(j=>signs.uv[(i+j)*2]),v=[0,1,2,3].map(j=>-signs.uv[(i+j)*2+1]),r=[Math.min(...u),Math.min(...v),Math.max(...u),Math.max(...v)];rects.set(r.join(),r);}
-    const list=[...rects.values()].sort((a,b)=>(b[3]-b[1])-(a[3]-a[1])),area=list.reduce((n,r)=>n+(r[2]-r[0]+6)*(r[3]-r[1]+6),0),widest=Math.max(...list.map(r=>r[2]-r[0]))+8;
-    const wide=[256,512,1024,2048].find(w=>w>=widest&&w*w*1.1>=area)??2048;let x=4,y=4,high=0;
-    for(const r of list){const w=r[2]-r[0],h=r[3]-r[1];if(x+w+4>wide){x=4;y+=high+6;high=0;}r.at=[x,y];x+=w+6;high=Math.max(high,h);}
-    const canvas=document.createElement("canvas");canvas.width=wide;canvas.height=Math.ceil((y+high+4)/64)*64;const c=canvas.getContext("2d");
+    const list=[...rects.values()].sort((a,b)=>(b[3]-b[1])-(a[3]-a[1])),widest=Math.max(...list.map(r=>r[2]-r[0]))+8;
+    // In rows, each on the first with room for it. Of all widths the one that leaves least empty: what is empty fills the card as well.
+    const lay=wide=>{const rows=[];let y=4;const at=list.map(r=>{const w=r[2]-r[0]+6;let row=rows.find(q=>q.x+w<=wide);if(!row){rows.push(row={x:4,y});y+=r[3]-r[1]+6;}const spot=[row.x,row.y];row.x+=w;return spot;});const tall=Math.ceil(y/16)*16;return {wide,tall,at,cost:wide*tall*(tall>4096?99:1)};};
+    let best;for(let wide=Math.ceil(widest/64)*64;wide<=2048;wide+=64){const one=lay(wide);if(!best||one.cost<best.cost)best=one;}
+    const {wide,tall,at}=best;list.forEach((r,i)=>{r.at=at[i];});
+    const canvas=document.createElement("canvas");canvas.width=wide;canvas.height=tall;const c=canvas.getContext("2d");
     for(const r of list){const page=Math.floor(r[1]/TALL),w=r[2]-r[0]+4,h=r[3]-r[1]+4;c.drawImage(sheets[page],r[0]-2,r[1]-page*TALL-2,w,h,r.at[0]-2,r.at[1]-2,w,h);}
     pictures.push(canvas);
     const g=new T.BufferGeometry(),take=(from,size)=>quads.flatMap(i=>from.slice(i*size,(i+4)*size)),uv=take(signs.uv,2);

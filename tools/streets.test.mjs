@@ -67,6 +67,10 @@ test("the ordinary buildings and street trees of each surface build, and leave t
       // Every sign lies on the picture of its piece of street, which makes room for more of them at the same sharpness.
       const signs=o=>o.children.filter(m=>m.name==="street-signs"),within=o=>signs(o).every(m=>m.geometry.attributes.uv.array.every(v=>v>=0&&v<=1)),dots=o=>{const [m]=signs(o),uv=m.geometry.attributes.uv.array;return Math.round((uv[2]-uv[0])*m.material.map.image.width);};
       assert(within(fronts));
+      // What is empty on those pictures fills the graphics card as well.
+      const room={worn:0,all:0};for(const m of signs(fronts)){const {width,height}=m.material.map.image,uv=m.geometry.attributes.uv.array,seen=new Set();room.all+=width*height;
+        for(let i=0;i<uv.length;i+=8){const u=[0,2,4,6].map(j=>uv[i+j]),v=[1,3,5,7].map(j=>uv[i+j]),r=[Math.min(...u),Math.min(...v),Math.max(...u),Math.max(...v)];if(!seen.has(r.join())){seen.add(r.join());room.worn+=(r[2]-r[0])*(r[3]-r[1])*width*height;}}}
+      assert(!room.all||room.worn>.68*room.all,`${id}: signs take ${Math.round(100*room.worn/room.all)}% of their pictures`);
       const make=own.make,read=ctx.HK_STREET_SIGNS;let first;ctx.HK_STREET_SIGNS={};own.make=({front})=>{const f=front(0,0,20,0);for(let i=0;i<700;i++)f.sign(0,2.4,i,i+.9,{ground:"112233"});};
       const many=ctx.buildStreetFronts(id,new T.Vector3(),{value:1});own.make=({front})=>front(0,0,20,0).sign(0,2.4,0,.9,{ground:"112233"});first=ctx.buildStreetFronts(id,new T.Vector3(),{value:1});own.make=make;ctx.HK_STREET_SIGNS=read;
       assert(within(many)&&many.userData.pictures[0].height>first.userData.pictures[0].height);assert.equal(dots(many),dots(first));

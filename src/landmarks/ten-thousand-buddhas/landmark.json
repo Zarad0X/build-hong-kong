@@ -1,0 +1,53 @@
+{
+  "id": "ten-thousand-buddhas",
+  "name": "萬佛寺",
+  "short": "萬佛寺",
+  "english": "Ten Thousand Buddhas Monastery",
+  "district": "沙田",
+  "year": 1957,
+  "builder": "buildTenThousandBuddhas",
+  "order": 1030,
+  "coordinates": [114.184862, 22.387345],
+  "heading": -21.71,
+  "height": 40.5,
+  "breadth": 112,
+  "color": "#a82428",
+  "shape": "沙田排頭村萬佛山依山而建的佛教寺院群，拾級攀登五百金羅漢山徑，中庭依次矗立九層橙紅收分六角萬佛塔、六角韋馱觀音亭、綠瓦頂大香爐與全金雙龍萬佛殿。",
+  "credit": "月溪法師創辦 · 1949動工 · 1957落成 · 香港三級歷史建築",
+  "builtBy": "bclz19",
+  "sources": [
+    ["萬佛殿平面輪廓（OSM）", "https://www.openstreetmap.org/way/329019991"],
+    ["萬佛塔平面輪廓（OSM）", "https://www.openstreetmap.org/way/1187508634"],
+    ["萬佛塔三級歷史建築實景（H0991）", "https://commons.wikimedia.org/wiki/File:H0991_Man_Fat_Tsz_Pagoda_01.JPG"],
+    ["萬佛殿雙龍立面與牌匾（H0990）", "https://commons.wikimedia.org/wiki/File:H0990_Man_Fat_Tsz_Main_Temple_Building_01.JPG"],
+    ["中庭香爐、韋馱亭與萬佛塔全景", "https://commons.wikimedia.org/wiki/File:Panoramica_della_piazza.jpg"],
+    ["五百金羅漢登山石階實景", "https://commons.wikimedia.org/wiki/File:10_Thousand_Buddhas_Monastery_%E8%90%AC%E4%BD%9B%E5%AF%BA_01.jpg"],
+    ["地政總署數碼正射影像（屋頂格局）", "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI"]
+  ],
+  "views": [
+    ["overview", "全寺山勢"],
+    ["pagoda", "九層萬佛塔"],
+    ["hall", "萬佛殿與香爐"],
+    ["courtyard", "韋馱觀音亭"],
+    ["stairs", "羅漢天梯"],
+    ["pavilions", "普賢文殊亭"],
+    ["east", "彌勒東牆與齋堂"],
+    ["roofs", "鳥瞰佈局"],
+    ["night", "夜間點燈"]
+  ],
+  "props": ["tree", "topiary", "garden"],
+  "scenery": ["ttb_terrain", "ttb_planting", "ttb_night"],
+  "shadows": true,
+  "viewerLight": {
+    "study": true,
+    "bias": 0.045,
+    "reach": {"*": 88, "overview": 128, "roofs": 135, "stairs": 75},
+    "follow": "xz"
+  },
+  "closeUp": [52, 30, 78],
+  "azimuth": 0.58,
+  "focusZoom": 16.65,
+  "pinBearing": -26,
+  "pinCoordinates": [114.18522, 22.38666],
+  "mapShot": [12, 16, -28, 54, 17.4]
+}

@@ -127,7 +127,7 @@ window.HistoryMuseumClose=k=>{
 
   // ---- screen, canopy and pavilions on the terrace
   {
-    const Q=wall([21,43.5],[21,33.7]);picture(Q,7.36,9.64,DECK+.3,12.15,.12,512,titled(hills(["#f0e2bf","#dca66c"],["#9fa694","#6c8479","#3d5d5c","#27413f"],"#d1603f",11),"#efe6d0",.06),.35);
+    const Q=wall([21,43.5],[21,33.7]);picture(Q,.16,2.34,DECK+.3,12.15,.12,512,titled(roofs(53,"#d9cba6"),"#efe6d0",.06),.35);picture(Q,7.36,9.64,DECK+.3,12.15,.12,512,titled(hills(["#f0e2bf","#dca66c"],["#9fa694","#6c8479","#3d5d5c","#27413f"],"#d1603f",11),"#efe6d0",.06),.35);
     for(const [a,b] of [[0,2.5],[7.2,9.8]])for(const t of [a+.05,(a*2+b)/3,(a+2*b)/3,b-.05])Q.bar(terrace,M.steel,t-.02,t+.02,DECK+.22,14.9,-.06,-.02);for(const t of [3.67,4.85,6.03])Q.bar(terrace,M.steel,t-.02,t+.02,12.3,14.9,-.06,-.02);
     for(const [a,b] of [[0,2.5],[7.2,9.8]])for(let y=DECK+1.5;y<12.4;y+=1.3)Q.bar(terrace,M.steel,a,b,y-.02,y+.02,-.06,-.02);
     for(const t of [1.9,7.8]){const p=Q.at(t,12.35,2.3);flood(p[0],p[1]-.05,p[2],-1,0,.36);}for(const t of [4.1,5.6]){const p=Q.at(t,10.66,-.35);flood(p[0],p[1],p[2],1,0,.3);rod(fit,black,[p[0],10.9,p[2]],[p[0],11.05,p[2]],.05);}

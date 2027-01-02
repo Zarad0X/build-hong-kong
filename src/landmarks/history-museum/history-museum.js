@@ -102,7 +102,7 @@ window.buildHistoryMuseum=detail=>{
     strip:barred([1.32,.95],{line:"#d2cdc8",joint:70},"hall",{lit:.08,depth:4,cell:[5.3,3.8],...DIM},white,.08,.06),
     grey:barred([1.25,1.2],{sky:"#9ba9b4",town:"#6d7273",line:"#5c6266",joint:60,mirror:.35},"office",{hang:[0,0,.85,0],slats:.9,lit:.05,cell:[2.1,4],cloth:[[.46,.46,.45],[.40,.40,.40],[.5,.5,.48],[.42,.42,.42]],glass:[.6,.64,.64]},frameGrey,.07,.05),
     blue:barred([2.1,3.8],{sky:"#6f8bb4",town:"#27355a",line:"#39466a"},"hall",{lit:.06,depth:6,...DIM},frameGrey,.10,.06),
-    screen:clad.glass(std("#6d6a64",.1,.1,{transparent:true,opacity:.5,depthWrite:false}),{sky:"#d5d7d4",town:"#6a6460",up:"#b6bfc4",pane:[1.2,1.3],joint:30,line:"#5b6063",mirror:.6,tilt:.3,bow:.9,uv:true}),
+    screen:clad.glass(std("#6d6a64",.1,.1,{transparent:true,opacity:.5,depthWrite:false}),{sky:"#d5d7d4",town:"#85807b",up:"#b6bfc4",pane:[1.2,1.3],joint:30,line:"#5b6063",mirror:.6,tilt:.3,bow:.9,uv:true}),
     clear:clad.glass(std("#343c3c",.08,.1,{transparent:true,opacity:.38,depthWrite:false}),{sky:"#a9b8c2",town:"#2b3230",pane:[2,3],mirror:.3,tilt:.2,bow:.2,uv:true}),
     rim:seam(std("#bdbfba",.7,.05),[1.2,9],{joint:9,dark:.3,runs:.1}),lip:std("#b9b8b2",.65,.1),steel:std("#cbc0b3",.5,.05),deep:std("#5f6467",.9),roof:seam(std("#8d8375",.95),[.3,.3],{joint:10,dark:.25,runs:.1}),cream:seam(std("#d5d2c6",.9),[3,3],{joint:10,dark:.2,runs:.12}),plant:std("#8c8f8e",.9),
     paving:std("#8b8884",.9),light:std("#a5a19b",.9),band:std("#57544f",.9),brick:std("#a97c6a",.92),grey2:std("#989288",.92),granite:std("#3f3d3b",.8),walk:std("#7f746a",.92),hedge:std("#8aa33c",1),kerb:std("#c08a78",.8),lawn:std("#5b6440",1),poster:std("#dcdcd6",.8),spandrel:metal("#d6d7dc","#e9eaee","#b4b6bd",{panel:[1.35,3],joint:far?0:16,matte:.62,vary:.05}),panel:metal("#d2d3d2","#e2e3e2","#b2b5b5",{panel:[.94,3],joint:far?0:10,matte:.75,vary:.03},0),letters:std("#8d999d",.5,.35),ink:std("#23272b",.6,.1),door:seam(std("#6a5746",.65,.05),[.6,2.6],{joint:10,dark:.5,runs:.2}),entry:std("#2b2d2e",.5),shutter:seam(std("#54483f",.7),[.16,9],{joint:26,dark:.45,runs:.1}),slat:std("#b5afa5",.65,.1),navy:std("#1f4a78",.5,.1),teal:std("#4d7f86",.5,.2)
@@ -306,7 +306,7 @@ window.buildHistoryMuseum=detail=>{
       for(let q=a+.5;q<b;q+=(b-a-.9)/Math.round((b-a)/4.4))box(terrace,M.pale,14.5,14.85,DECK,9.1,q-.18,q+.18);}
     // glass screen on a steel frame, 9.8 m wide, an opening under the name
     const P=wall([21,43.5],[21,33.7]),[o0,o1]=[2.5,7.2];for(const [a,b,y0,y1] of [[0,o0,DECK,14.9],[o1,9.8,DECK,14.9],[o0,o1,12.3,14.9]])P.pane(terrace,M.screen,a,b,y0,y1);
-    P.bar(terrace,M.panel,o0,o1,11,12.3,-.06,.05);P.bar(terrace,M.poster,o1+.1,9.7,DECK+.25,12.2,.03,.08);   // the exhibition board of 2026-10
+    P.bar(terrace,M.panel,o0,o1,11,12.3,-.06,.05);for(const [a,b] of [[.1,o0-.1],[o1+.1,9.7]])P.bar(terrace,M.poster,a,b,DECK+.25,12.2,.03,.08);   // the exhibition board of 2026-10
     brand(terrace,M.letters,P,2.7,7,11.58,.43,.07,.06);ENGLISH.push({at:P.at(4.85,11.3,.05),turn:pi/2,height:.36,width:3.98,colour:"#7e878a",off:.02,depth:.05});
     for(const t of [0,o0,o1,9.8]){for(const d of [-.15,-1.3])rod(terrace,M.steel,P.at(t,DECK,d),P.at(t,d<-1?13.8:14.9,d),.13);for(let y=DECK;y<13;y+=1.6)rod(terrace,M.steel,P.at(t,y,y%3.2<1?-.15:-1.3),P.at(t,y+1.6,y%3.2<1?-1.3:-.15),.08);}
     for(const y of [12.3,13.7,14.9])rod(terrace,M.steel,P.at(0,y,-.15),P.at(9.8,y,-.15),.1);

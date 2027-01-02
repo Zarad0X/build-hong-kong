@@ -12,7 +12,7 @@ window.ConcordiaPlazaClose=k=>{
     skirt:glow("#c9c3ae",.15,.35),step:std("#7d8a80",.6,.1),tread:std("#4c4c4b",.5,.5),rail:std("#23211f",.5),steel:std("#b9bbb8",.35,.25),balus:std("#b8c9c2",.1,0,{transparent:true,opacity:.28,depthWrite:false,...both}),
     vase:std("#cfc7b0",.35,.1),leaf:std("#41603a",.8),bloom:std("#b56a86",.8),
     tile:clad.tile(std("#c2a468",.5,0,{...both,emissive:"#5c4826",emissiveIntensity:.22}),{color:"#c2a468",grout:"#8f7a50",size:[45,145],joint:5,vary:.12,gloss:.3}),dado:std("#1f1e20",.3,.05,both),
-    yellow:glow("#c29024",.13,.2),seam:glow("#8c6716",.1,.15),grille:std("#b9b6ab",.6,.2),
+    yellow:glow("#c29024",.13,.5),seam:glow("#8c6716",.1,.15),grille:std("#b9b6ab",.6,.2),
     concrete:std("#77726a",.95,0,{...both,emissive:"#2c281f",emissiveIntensity:.5}),lane:std("#c9c4ae",.9),kerb:std("#807b72",.95),red:std("#7c2f2a",.5,.2),lamp:glow("#fff1d0",1,1.9),shell:std("#8a8a84",.5,.3),
     granite:clad.tile(std("#b9b5aa",.8),{color:"#b9b5aa",grout:"#8d897f",size:[900,450],joint:4,vary:.1,gloss:.05}),tactile:std("#d1a83c",.85),
     paper:std("#e6e4dc",.9),board:std("#9a9a95",.4,.4),blue:std("#1f62a6",.5),pinkish:std("#dcb4c4",.8),white:std("#dedfdb",.5)};
@@ -79,6 +79,8 @@ window.ConcordiaPlazaClose=k=>{
 
   // ---- bus station (photographs of 2007, 2020 and January 2023): yellow air ducts with raised seams under a dark slab, one column boxed in
   // yellow sheet over a grille, walls of small upright yellowish tiles on a black foot, bell lamps, red rails on islands
+  // at dusk the lamps fill the whole station with yellow light (2022-11)
+  M.floor.emissive.set("#8a7448");M.floor.emissiveIntensity=0;lights.push([C.tile,.22,1.1],[C.concrete,.5,1.8],[M.floor,0,.8]);
   {const wallIn=(a,b)=>{const F=frameOf(a,b);rect(inner,C.tile,F,0,F.L,1,6.05);rect(inner,C.dado,F,0,F.L,.06,1,.01);box(inner,C.red,F,0,F.L,1,1.05,0,.05);};
     for(const [a,b] of [[[-26.05,-12],[-26.05,19]],[[-19.7,22.1],[-19.7,8]],[[-19.3,8],[-19.3,22.2]],[[-19.7,8],[-19.3,8]],[[8,-11.9],[-26,-11.9]],[[31,31.4],[31,-12]],[[-14,5],[1,5]],[[1,5],[1,-9]],[[1,-9],[-14,-9]],[[-14,-9],[-14,5]]])wallIn(a,b);
     const back=between([54.9,-20.15],[U1,-20.15]);rect(inner,C.tile,back,0,back.L,.06,6.05,-.02);const side=between([54.9,-12.3],[54.9,-20.15]);rect(inner,C.tile,side,0,side.L,.06,6.05,.02);
@@ -101,7 +103,7 @@ window.ConcordiaPlazaClose=k=>{
     for(let i=0;i<3;i++)box(inner,C.step,S,a,b,0,.17*(i+1),d,-.5-.32*i);const y=.51,m=(a+b)/2;for(const u of [m-1.1,m-.03,m+1.04])box(inner,C.steel,S,u,u+.06,y,2.75,d+.01,d+.09);for(const h of [2.7,y])box(inner,C.steel,S,m-1.1,m+1.1,h,h+.06,d+.01,d+.09);rect(inner,M.clear,S,m-1.04,m+1.04,y+.06,2.7,d+.04);
     box(inner,C.lamp,S,m-.6,m+.6,3.2,3.28,-1.6,-1.45);for(const u of [m-1.75,m+1.35])rect(inner,C.paper,S,u,u+.3,1.5,1.95,d+.02);for(const u of [m-1.3,m+1.3]){box(inner,C.steel,S,u,u+.045,.9,.95,-.5,.5);for(const o of [-.5,.45])box(inner,C.steel,S,u,u+.045,0,.95,o,o+.045);}}
   // at night the curtains of the first floor show greenish above a dark strip (2022-11)
-  {const art=hk.canvas(256,64,c=>{for(let x=0;x<256;x+=4){const v=.75+rnd()*.25;c.fillStyle=`rgb(${150*v|0},${172*v|0},${128*v|0})`;c.fillRect(x,0,4,64);}}),m=new T.MeshBasicMaterial({map:art,color:"#a9a99c"});for(const [a,b,y] of bays)if(y>=6)face(night,m,[S.at(s(a),7.4,-.37),S.at(s(b),7.4,-.37),S.at(s(b),10.4,-.37),S.at(s(a),10.4,-.37)],[[0,0],[(b-a)/4,0],[(b-a)/4,1],[0,1]]);}
+  {const art=hk.canvas(256,64,c=>{for(let x=0;x<256;x+=4){const v=.75+rnd()*.25;c.fillStyle=`rgb(${166*v|0},${176*v|0},${148*v|0})`;c.fillRect(x,0,4,64);}}),m=new T.MeshBasicMaterial({map:art,color:"#8f9488"});for(const [a,b,y] of bays)if(y>=6)face(night,m,[S.at(s(a),7.4,-.37),S.at(s(b),7.4,-.37),S.at(s(b),10.4,-.37),S.at(s(a),10.4,-.37)],[[0,0],[(b-a)/4,0],[(b-a)/4,1],[0,1]]);}
 
   // ---- Tsim Sha Tsui Public Library: the words on both streets, the ramp, notice boards, door (October 2020, May 2022). Its emblem is not drawn.
   const letters=window.HK_PROPS.lettering({hk,seed:"concordia"},detail),face2=F=>Math.atan2(F.n[0],F.n[1]),serif='"Times New Roman",Tinos,serif',song='"Songti TC","Noto Serif TC","Source Han Serif TC",serif';

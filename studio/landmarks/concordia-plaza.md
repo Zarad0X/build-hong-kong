@@ -147,10 +147,10 @@
 
 | 材料 | 照片 | 照片顏色 | 模型顏色 | 差別 | 說明 |
 |---|---|---|---|---|---|
-| 黑石（上截） | 待填 | #828890 | #484a4d | 大：太暗：亮度 31，照片 56（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 1.7，照片 4.3，缺污漬、水痕或修補的色差 | 照片這面受陽光直射並映着晴天；同一種石在 283.jpg 只有亮度 24。模型取兩者之間，偏暗 |
-| 黑石（下截） | 待填 | #5e5650 | #20201f | 大：太暗：亮度 12，照片 37（先確認兩邊同是受光面或同是陰影）；太平滑：細紋理 1.8，照片 10.5 | 照片這面受陽光直射；同一處在 12.jpg 背光時只有亮度 10。模型取兩者之間，偏暗 |
-| 藍玻璃 | 待填 | #5a8fbe | #578cb2 | 接近 | — |
-| 粉紅玻璃 | 待填 | #e8c6e0 | #ca99b3 | 太暗：亮度 68，照片 83（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 4.1，照片 11.1，缺污漬、水痕或修補的色差 | — |
+| 黑石（上截） | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg) | #828890 | #484a4d | 大：太暗：亮度 31，照片 56（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 1.7，照片 4.3，缺污漬、水痕或修補的色差 | 照片這面受陽光直射並映着晴天；同一種石在 2021-12 陰天黃昏的照片只有亮度 24。模型取兩者之間，偏暗 |
+| 黑石（下截） | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg) | #5e5650 | #20201f | 大：太暗：亮度 12，照片 37（先確認兩邊同是受光面或同是陰影）；太平滑：細紋理 1.8，照片 10.5 | 照片這面受陽光直射；同一處在另一張背光的照片只有亮度 10。模型取兩者之間，偏暗 |
+| 藍玻璃 | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg) | #5a8fbe | #578cb2 | 接近 | — |
+| 粉紅玻璃 | [2022-05-04](https://commons.wikimedia.org/wiki/File:HK_TST_%E5%B0%96%E6%9D%B1_East_Tsim_Sha_Tsui_%E7%A7%91%E5%AD%B8%E9%A4%A8%E9%81%93_Science_Museum_Road_Concordia_Plaza_Public_Library_May_2022_Px3_03.jpg) | #e8c6e0 | #ca99b3 | 太暗：亮度 68，照片 83（先確認兩邊同是受光面或同是陰影）；太乾淨：大片深淺起伏 4.1，照片 11.1，缺污漬、水痕或修補的色差 | — |
 
 ## 空間抽查
 

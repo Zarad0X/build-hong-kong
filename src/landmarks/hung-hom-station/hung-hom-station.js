@@ -200,7 +200,7 @@ window.buildHungHomStation=detail=>{
     south:{target:[-74,6,10],theta:-.75,phi:1.42,distance:58,fieldOfView:50},
     west:{target:[0,11,-23],theta:3.3,phi:1.2,distance:120,fieldOfView:50},
     roof:{target:[3,11,3],theta:.5,phi:.5,span:70,frameWidth:185},
-    night:{target:[64,6.5,16],theta:.85,phi:1.5,distance:52,fieldOfView:55,exposure:1.4,lightScale:[.12,.1,.14]}
+    night:{target:[62,5.8,18],theta:.78,phi:1.52,distance:40,fieldOfView:55,exposure:1.75,lightScale:[.12,.1,.14]}
   };
   hk.finish();
   return root;

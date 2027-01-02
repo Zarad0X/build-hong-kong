@@ -62,7 +62,7 @@
 | 閘機、座椅、梯井和升降機 | 南閘機 x −58.3 米六部，北閘機 x 33 米四部；黑色座椅；紅色細磚梯井連扶手電梯；綠玻璃升降機 | [2022-05](https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_concourse_2022_05_part3.jpg)、[2026-03](https://commons.wikimedia.org/wiki/File:紅磡站大堂.jpg)、[平面圖](https://www.mtr.com.hk/archive/en/services/layouts/huh.pdf) | 照片 | `escalator`、`railing`；中間的閘機按平面圖 | 近似：南北兩組相符，中間一組和梯井深度是推斷 |
 | 樓板下的店舖 | 後退約 4.7 米的一列亮燈店面，之間是白牆 | [2023-11](https://commons.wikimedia.org/wiki/File:HK_紅磡_Hung_Hom_暢運道_Cheong_Wan_Road_紅磡站_Hung_Hom_Station_大堂_concourse_November_2023_R12S_02.jpg) | 照片 | `shopfront`，不寫店名 | 近似：店舖數目和貨物是推斷 |
 | 大堂的字 | 深藍吊牌「車票」「客務中心」「洗手間」「屯馬綫」「東鐵綫」和出口字母；上層欄邊「遇見小麵 XIAO NOODLES」 | [2025-07](https://commons.wikimedia.org/wiki/File:HK_紅磡站_Hung_Hom_Station_concourse_n_sign_n_visitors_July_2025_N13P_01.jpg)、[2026-07](https://commons.wikimedia.org/wiki/File:HK_Hung_Hom_MTR_Station_concourse_0950am_July_2026_N13P_502.jpg) | 照片 | 照片讀得到的字，不放鐵路公司標誌 | 近似：字相符，部分牌的位置是推斷 |
-| 屋面舊痕 | 每 1.49 米一道縫，波峰灰色蓋板，波谷啡黑污漬，偶有換過的板；南端波谷一排去水口 | 地政總署三維模型、[衛星圖](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) | 照片 | 屋面著色器，遠景也有 | 近似：形式相符，污漬的位置由種子決定 |
+| 屋面舊痕 | 每 1.49 米一道縫，波峰灰色蓋板，波谷啡黑污漬，偶有換過的板；南端波谷一排去水口 | [2021-02](https://commons.wikimedia.org/wiki/File:Hung_Hom_Station_exterior_20210223_182834.jpg)、地政總署三維模型、[衛星圖](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) | 照片 | 屋面著色器，遠景也有 | 近似：形式相符，污漬的位置由種子決定 |
 | 夜景 | 大堂就是燈：高窗發白光，玻璃牆透出綠白色 | [2022-05](https://commons.wikimedia.org/wiki/File:2022年5月-紅磡站夜景.jpg)、[2022-11](https://commons.wikimedia.org/wiki/File:HK_MTR_紅磡站_Hung_Hom_Station_concourse_November_2022_Px3_01.jpg) | 照片 | 室內材質在 `night` 視角發光 | 近似：比照片暗一點，沒有街燈 |
 
 ## 空間抽查
@@ -84,4 +84,4 @@
 - 單體檢視的紅磚地四邊淡出；地圖上不出現，由街區 `east-tst` 接上。它取代街區的簡化樓 33613722。
 - 鐵路公司和商店的標誌不做。
 - 像不像（自評，5 分滿）：東北面 2022-05 4、東面 2021-02 4、北面 2022-10 4、東北角夜景 2022-05 3.5、入口夜景 2022-11 3.5、南端夜景 2022-11 3.5、大堂望南 2022-05 4、大堂望北 2026-03 3.5、大堂由 C1 望南 2023-11 4、C1 入口 2026-10 4。最大的差距是大堂沒有人、沒有廣告，地面反光弱，玻璃沒有對面樓宇的倒影。
-- 用時：草模約 30 分鐘，細節階段約 MINUTES 分鐘；token 數沒有量度。
+- 用時：草模約 30 分鐘，細節階段約 50 分鐘（由合併主線起計）；token 數沒有量度。

@@ -95,7 +95,7 @@ window.buildHungHomHall=K=>{
       box(hall,clad_,a,b,2.84,2.91,Z-.2,Z);box(hall,clad_,a,b,0,2.91,Z-4.2,Z-4);}
     shop.finish(hall);
     // End of the passages: white panels, a green planted field beside the way through (2022-11).
-    box(hall,clad_,-74,-60,0,2.91,-9.2,-9);box(hall,clad_,60,S*-1-1,0,2.91,-9.2,-9);box(hall,clad_,-13,13,0,2.91,-17.3,-17.1);box(hall,M.board,-12,-8.5,.3,2.5,-17.1,-17.05);box(hall,M.board,8.5,12,.3,2.5,-17.1,-17.05);}
+    box(hall,clad_,-74,-59.4,0,2.91,-8.72,-8.52);box(hall,clad_,59.4,S*-1-1,0,2.91,-8.72,-8.52);box(hall,clad_,-13,13,0,2.91,-17.3,-17.1);box(hall,M.board,-12,-8.5,.3,2.5,-17.1,-17.05);box(hall,M.board,8.5,12,.3,2.5,-17.1,-17.05);}
 
   // ---- Floor: bands of dark studded tiles (P), the wells of stairs and escalators (P, depth not verified) ----------------
   const band=(x0,x1,z0,z1)=>box(hall,studs,x0,x1,.05,.056,z0,z1);

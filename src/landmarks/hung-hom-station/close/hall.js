@@ -26,7 +26,7 @@ window.buildHungHomHall=K=>{
   // through the road side and the glass strips, and it gets dim and warm under the upper floor. Tones are given as they look on the
   // screen, read off three photographs (2022-05, 2023-11, 2026-03).
   const DAY={value:1},tone=hex=>({value:clad.light(hex)}),RIM={value:Array.from({length:18},(_,i)=>rim(-74.5+8.12*i))},{eye,onMap}=hk.view;
-  const ROOM={hhDay:DAY,hhRim:RIM,hhEye:{value:eye},hhAtlas:onMap,hhSkyC:tone("#eef4f3"),hhTown:tone("#b4cccd"),hhCeil:tone("#b5b0a4"),hhRibC:tone("#6d7377"),hhRed:tone("#6e1c26"),hhPale:tone("#d6d9d8"),hhWarm:tone("#dbb183"),hhLow:tone("#8d8474"),hhBlack:tone("#25272a"),hhNight:tone("#2b3338")};
+  const ROOM={hhDay:DAY,hhRim:RIM,hhEye:{value:eye},hhAtlas:onMap,hhSkyC:tone("#eef4f3"),hhTown:tone("#b4cccd"),hhCeil:tone("#bbb3a3"),hhRibC:tone("#6d7377"),hhRed:tone("#6e1c26"),hhPale:tone("#d6d9d8"),hhWarm:tone("#dbb183"),hhLow:tone("#8d8474"),hhBlack:tone("#25272a"),hhNight:tone("#2b3338")};
   const ROOM_=`float hkNoise(vec2);uniform float hhDay;uniform float hhRim[18];uniform vec3 hhEye,hhSkyC,hhTown,hhCeil,hhRibC,hhRed,hhPale,hhWarm,hhLow,hhBlack,hhNight;uniform bool hhAtlas;
     float hhEdge(float x){float q=clamp((x+74.5)/8.12,0.,16.99);int i=int(q);return mix(hhRim[i],hhRim[i+1],fract(q));}
     float hhUnder(vec3 p){return p.y<3.9?smoothstep(1.2,-3.6,p.z-hhEdge(p.x)):0.;}
@@ -42,8 +42,8 @@ window.buildHungHomHall=K=>{
       return mix(hhNight,mix(wall,hhSkyC,smoothstep(h-.12,h+.12,v)),hhDay);}
     // What a ray r from p meets in the hall: roof with its strips of glass and lamps, road side, red boxes, columns, shops, upper floor.
     vec3 hhSee(vec3 p,vec3 r,float rough){
-      r.y=max(r.y,.015);float night=mix(.62,1.,hhDay),t=(11.9-p.y)/r.y,best=t,w=rough*t+.08;vec3 q=p+r*t;float s=mod(q.x-74.2,16.456);
-      vec3 sky=mix(hhNight,hhSkyC,hhDay),c=mix(hhCeil*mix(.78,1.1,s/12.),sky*1.15,hhIn(s,13.,15.05,w));
+      r.y=max(r.y,.015);float night=mix(1.1,1.,hhDay),t=(11.9-p.y)/r.y,best=t,w=rough*t*1.5+.15;vec3 q=p+r*t;float s=mod(q.x-74.2,16.456);
+      vec3 sky=mix(hhNight,hhSkyC,hhDay),c=mix(hhCeil*mix(.78,1.1,s/12.),sky*.95,hhIn(s,13.,15.05,w)*min(1.,2./(.6+w)));
       c=mix(c,hhRibC,.8*hhLine(q.z-28.65,3.06,.11,w));c+=hhWarm*1.6*hhIn(s,15.15,15.5,w)*hhLine(q.z-27.1,3.06,.2,w);c*=night;
       t=(2.93-p.y)/r.y;q=p+r*t;
       if(p.y<2.9&&t<best&&q.z<hhEdge(q.x)){best=t;w=rough*t+.04;c=hhLow*(.55+.25*smoothstep(-6.,1.,q.z));
@@ -74,32 +74,32 @@ window.buildHungHomHall=K=>{
       stone*=1.-.2*max(hhLine(p.x,.9,.004,w*.7),hhLine(p.z,.9,.004,w*.7))-.5*max(hhLine(p.x-2.,8.228,.012,w*.7),hhLine(p.z-1.1,5.4,.012,w*.7));
       // Shade at the feet of the columns and along the red boxes.
       float foot=1.;for(int i=0;i<3;i++){float z=i==0?11.9:i==1?.3:-3.3,P=i==1?8.228:16.456;vec2 q=vec2((fract((p.x-74.23)/P+.5)-.5)*P,p.z-z);foot*=mix(.5,1.,smoothstep(.3,1.15,length(q)));}
-      if(upper<.5)stone*=foot;stone*=mix(.5,1.,hhDay);stone+=hhSkyC*.16*sun;
+      if(upper<.5)stone*=foot;stone*=mix(1.05,1.,hhDay);stone+=hhSkyC*.16*sun;
       vec3 r=vec3(v.x,-v.y,v.z);r.xz+=.006*(vec2(hkNoise(tile+3.),hkNoise(tile+9.))-.5);r=normalize(r);
       float k=.06+.56*pow(1.-face,2.8);if(upper>.5)k*=.5;
-      vec3 back=.6*hhSee(p,r,.035)+.4*hhSee(p,normalize(r+vec3(0.,.07,0.)),.10);
+      vec3 back=.55*hhSee(p,r,.05)+.45*hhSee(p,normalize(r+vec3(0.,.08,0.)),.16);
       outgoingLight=mix(stone,back*mix(1.,foot,.6),k);}`,ROOM,ROOM_);
   // Paint shared with the outside takes the light of the hall only within the glass.
-  const within=(m,key,hex,body="",strength=.8)=>over(m,"hung-hom-in-"+key,`if(hkPos.z<24.&&hkPos.x>${S.toFixed(1)}&&hkPos.x<${N.toFixed(1)}&&hkPos.y<14.){vec3 n=hhFace();float u=hhUnder(hkPos);vec3 c=hhTone*(.86+.2*n.z-.1*n.y)*mix(1.,.55,u)*mix(.55,1.,hhDay);${body}outgoingLight=mix(outgoingLight,c,${strength.toFixed(2)});}`,{...ROOM,hhTone:tone(hex)},ROOM_+"uniform vec3 hhTone;");
-  within(M.rib,"rib","#767c80","c*=mix(.8,1.1,smoothstep(9.,13.,hkPos.y));");within(M.post,"post","#8b9195");within(M.bar,"bar","#3d4143");within(M.dark,"dark","#202224");within(M.slab,"slab","#8c8c87");within(M.edge,"edge","#cfcabd");
+  const within=(m,key,hex,body="",strength=.8)=>over(m,"hung-hom-in-"+key,`if(hkPos.z<24.&&hkPos.x>${S.toFixed(1)}&&hkPos.x<${N.toFixed(1)}&&hkPos.y<14.&&(hkPos.y<9.||(hkPos.x>-73.4&&hkPos.x<73.66))){vec3 n=hhFace();float u=hhUnder(hkPos);vec3 c=hhTone*(.86+.2*n.z-.1*n.y)*mix(1.,.55,u)*mix(1.15,1.,hhDay);${body}outgoingLight=mix(outgoingLight,c,${strength.toFixed(2)});}`,{...ROOM,hhTone:tone(hex)},ROOM_+"uniform vec3 hhTone;");
+  within(M.rib,"rib","#707474","c*=mix(.8,1.1,smoothstep(9.,13.,hkPos.y));");within(M.post,"post","#888c8d");within(M.bar,"bar","#3d4143");within(M.dark,"dark","#202224");within(M.slab,"slab","#8c8c87");within(M.edge,"edge","#cfcabd");
   const PANEL_=`float w=fwidth(hkPos.x)+fwidth(hkPos.y)+fwidth(hkPos.z),flat_=step(.995,max(abs(n.x),abs(n.z)))*step(.06,abs(hkPos.z-.3)+step(3.,abs(hkPos.x)));c*=(1.-.5*hhLine(hkPos.y-.05,.605,.005,w*.4))*(1.-.5*flat_*hhLine(abs(n.x)>.5?hkPos.z:hkPos.x,1.06,.005,w*.4));`;
   within(clad_,"clad","#d3d6d6",PANEL_+"c=mix(c,c*vec3(1.1,.96,.78),u);",.9);
-  within(M.fascia,"fascia","#c9cccc","if(hkPos.y<3.6&&n.y<-.1)c*=mix(1.,.62,smoothstep(-.2,-.9,n.y));if(n.y<-.9){c=mix(hhLow*.62,c,smoothstep(1.4,.2,hhEdge(hkPos.x)-hkPos.z));c*=mix(.6,1.,hhDay);}",.9);
+  within(M.fascia,"fascia","#c9cccc","if(hkPos.y<3.6&&n.y<-.1)c*=mix(1.,.62,smoothstep(-.2,-.9,n.y));if(n.y<-.9){c=mix(hhLow*.62,c,smoothstep(1.4,.2,hhEdge(hkPos.x)-hkPos.z));}",.9);
   within(studs,"studs","#4b4843","c*=mix(1.,.5,hhLine(hkPos.x,.06,.012,fwidth(hkPos.x)+fwidth(hkPos.z))*.5);");within(mosaic,"kerb","#642b31");within(pit,"pit","#6a6d6d","c*=mix(.12,1.,smoothstep(-3.4,.1,hkPos.y));",1);
   // White ceiling boards 0.55 m wide, their joints open and dark; darker where the slope turns away from the glass, and beside each rib.
   over(M.ceiling,"hung-hom-boards",`{float q=hkPos.x/.55,w=fwidth(q),d=abs(fract(q)-.5),s=mod(hkPos.x-74.2,16.456),z=abs(fract((hkPos.z-28.65)/3.06+.5)-.5)*3.06;
       vec3 c=hhCeil*mix(.84,1.14,smoothstep(0.,11.,s))*mix(1.,.8,smoothstep(12.3,15.9,s))*(.9+.14*smoothstep(-10.,22.,hkPos.z))*mix(.72,1.,smoothstep(.1,.8,z));
-      c*=1.-.42*(1.-smoothstep(.012,.02+w,d))*min(1.,.05/(w+.02))-.06*(hkNoise(vec2(floor(q+.5),floor(hkPos.z/3.06)))-.5);c*=mix(.66,1.,hhDay);outgoingLight=mix(outgoingLight,c,.92);}`,ROOM,ROOM_);
+      c*=1.-.42*(1.-smoothstep(.012,.02+w,d))*min(1.,.05/(w+.02))-.06*(hkNoise(vec2(floor(q+.5),floor(hkPos.z/3.06)))-.5);if(hkPos.x>73.66||hkPos.x<-73.4)c*=mix(.8,.3,hhDay);else c*=mix(1.15,1.,hhDay);outgoingLight=mix(outgoingLight,c,.92);}`,ROOM,ROOM_);
   // From outside, the panes high up mirror the folded sheet and the ribs of the overhang before they mirror any sky.
   const EAVE=`else if(hhDay>.5){bool ends=!side;float out_=ends?7.3:6.9,run=max(.05,abs(ends?r.x:r.z)),up=r.y/run,y=hkPos.y+up*out_,room=10.9+(ends?.9:0.),t=(room-hkPos.y)/max(up,.02);vec3 q=hkPos+vec3(ends?sign(hkPos.x)*t:r.x/run*t,0.,ends?r.z/run*t:t);
       float w=fwidth(hkPos.x)+fwidth(hkPos.y)+fwidth(hkPos.z)+.02,cover=smoothstep(room-.15-w,room+.15+w,y)*smoothstep(0.,.05,up),fade=1.-smoothstep(4.,8.,length(vec2(w*40.,0.)));
       vec3 soft=hhCeil*.34*mix(1.,.72+.4*step(.45,fract(q.x/.3)),(1.-smoothstep(.02,.09,w)));soft=mix(soft,hhRibC*.34,hhLine(q.z-28.65,3.06,.12,w*2.));
-      float edge=pow(1.-run,4.);outgoingLight=mix(outgoingLight,soft,cover*(.55+.4*edge));}`;
+      float edge=pow(1.-run,4.);outgoingLight=mix(outgoingLight,soft,cover*(.55+.4*edge));}else{float edge=pow(1.-abs(side?r.z:r.x),4.);outgoingLight=mix(vec3(.10,.19,.17),hhNight*.3,edge*.6);diffuseColor.a=mix(.2,.75,edge);}`;
   // Brushed steel leaves: uprights of light and dark drawn out by the brushing, warm in the middle.
   over(M.panel,"hung-hom-leaves",`{float u=abs(hkPos.x)>75.?hkPos.z:hkPos.x,leaf=floor((u+1.66)/1.5225),a=hkNoise(vec2(leaf,5.)),v=hkPos.y/2.7,g=0.;for(int i=0;i<3;i++){float f=i==0?1.7:i==1?5.3:17.,x=u*f+a*9.,c=floor(x),k=x-c;k=k*k*(3.-2.*k);g+=mix(hkNoise(vec2(c,f)),hkNoise(vec2(c+1.,f)),k)*(i==0?.5:i==1?.32:.18);}
       outgoingLight*=(.62+.75*g+.12*(a-.5))*mix(vec3(.82,.79,.78),vec3(1.16,1.09,1.03),smoothstep(0.,.35,v)*(1.-.6*smoothstep(.55,1.,v)));}`,ROOM,ROOM_);
   // Seen from inside, the glass lets the day in: bright, hardly green.
-  for(const [m,key,a] of [[M.green,"in-green",.9],[M.clear,"in-clear",.85],[shade,"in-shade",.9]])over(m,"hung-hom-"+key,`{vec3 r=hhRay();bool side=hkPos.z>23.99||abs(hkPos.x)<73.4;if(side?r.z*hkPos.z>0.:r.x*hkPos.x>0.){outgoingLight=hhOut(r)*${key==="in-shade"?".8":"vec3(.93,1.,.985)"};diffuseColor.a=mix(.25,hhAtlas?.5:${a},hhDay);}${key==="in-green"?EAVE:""}}`,ROOM,ROOM_);
+  for(const [m,key,a] of [[M.green,"in-green",.9],[M.clear,"in-clear",.85],[shade,"in-shade",.9]])over(m,"hung-hom-"+key,`{vec3 r=hhRay();bool side=hkPos.z>23.99||abs(hkPos.x)<73.4;if(side?r.z*hkPos.z>0.:r.x*hkPos.x>0.){outgoingLight=hhOut(r)*(1.-.8*hhLine(hkPos.y-.27,1.243,.03,fwidth(hkPos.y))*step(hkPos.y,9.1))*${key==="in-shade"?".8":"vec3(.93,1.,.985)"};diffuseColor.a=mix(.25,hhAtlas?.5:${a},hhDay);}${key==="in-green"?EAVE:""}}`,ROOM,ROOM_);
 
   // Sky behind the glass strips, with the pale bars between the panes.
   hk.shader(M.daylight,"hung-hom-daylight",`float q=hkPos.z/1.03,w=fwidth(q)+.01,b=1.-smoothstep(.03,.03+w,abs(fract(q)-.5));outgoingLight=mix(mix(vec3(.16,.46,.74),vec3(.42,.68,.84),hkNoise(vec2(floor(q+.5),floor(hkPos.x/8.)))*.5+.2),vec3(.62,.58,.44),b)*hhSky;`,{hhSky:SKYLIGHT},"uniform float hhSky;");
@@ -125,7 +125,7 @@ window.buildHungHomHall=K=>{
 
   // ---- Upper floor: edge, glass, opening, tables, counters ------------------------------------------------------------
   const railing=P.railing({hk,seed:"hung-hom-station"},detail),xs=steps(-74.3,63.3,1.6);
-  {const rail=(path,o={})=>railing({path,height:1.12,infill:"glass",posts:0,fixings:"channel",panel:"#4f9a80",colour:"#a9aaa6",top:.055,topFinish:"steel",pane:1.6,...o});
+  {const rail=(path,o={})=>railing({path,height:1.12,infill:"glass",posts:0,fixings:"channel",panel:"#34705d",colour:"#a9aaa6",top:.055,topFinish:"steel",pane:1.6,...o});
     rail(xs.map(x=>[x,DECK,rim(x)-.06]));
     ruled(hall,veil,xs.map(x=>[x,DECK+.06,rim(x)-.06]),xs.map(x=>[x,DECK+1.07,rim(x)-.06]));
     const ring=Array.from({length:44},(_,i)=>{const a=i/44*Math.PI*2;return [OVAL.x+Math.cos(a)*(OVAL.a+.06),DECK,OVAL.z+Math.sin(a)*(OVAL.b+.06)];});rail(ring,{closed:true});
@@ -142,7 +142,7 @@ window.buildHungHomHall=K=>{
       for(let x=a+.4,i=0;x<b-2.5;x+=3.1,i++){box(hall,menu,x,x+2.3,5.5,6.2,-20.58,-20.52);box(hall,black,x+2.6,x+2.75,DECK+1.1,6.3,-20.5,-20.3);}}
     // P: the coffee bar at the north end: a dark hood over a long counter, lit boards and shelves behind it.
     {const [a,b,c,d]=[38,57.2,-12.2,-5.6];box(hall,black,a,b,6.25,7.15,c,d);box(hall,warm,a+.3,b-.3,6.2,6.26,d-.35,d-.15);box(hall,wood,a,b,DECK,6.25,c,c+.25);box(hall,wood,a,a+.2,DECK,6.25,c,d-2);
-      box(hall,wood,a+1.5,b-1.2,DECK,DECK+1,d-.75,d);box(hall,black,a+1.5,b-1.2,DECK+1,DECK+1.06,d-.8,d+.05);for(let i=0;i<5;i++)box(hall,menu,a+2.4+i*3.1,a+4.9+i*3.1,5.3,6.1,d-2.05,d-2);box(hall,black,a+1.5,b-1.2,5.22,6.2,d-2.15,d-2.06);
+      box(hall,table,a+1.5,b-1.2,DECK,DECK+1,d-.75,d);box(hall,black,a+1.5,b-1.2,DECK+1,DECK+1.06,d-.8,d+.05);for(let i=0;i<5;i++)box(hall,menu,a+2.4+i*3.1,a+4.9+i*3.1,5.3,6.1,d-2.05,d-2);box(hall,black,a+1.5,b-1.2,5.22,6.2,d-2.15,d-2.06);
       for(let i=0;i<5;i++){const x=a+2.2+i*3.2;box(hall,frost,x,x+1.9,DECK+1.06,DECK+1.5,d-.6,d-.1);box(hall,steel,x+2.1,x+2.9,DECK+1.06,DECK+1.55,d-.65,d-.2);}for(const x of [a+.1,b-.1])box(hall,black,x-.1,x+.1,DECK,6.25,d-.3,d-.1);}
     // White lining over the counters and on the inner face of the two end fields.
     box(hall,clad_,S+.5,N-.5,7.3,9.1,BACK+.12,BACK+.24);for(const [e,b] of [[S+.28,13.3],[N-.36,10.5]])box(hall,clad_,e,e+.08,.05,8.9,-1.6,b);
@@ -293,8 +293,8 @@ window.buildHungHomHall=K=>{
     for(const x of [24,-36])sign(x,2.62,-1.2,0,1.9,.42,[["left",csc]],false);for(const x of [27,-33])sign(x,2.62,-1.2,0,1.75,.42,[["left","man","woman","chair",toilets]],false);for(const x of [24,-36,27,-33])box(hall,M.bar,x-.03,x+.03,2.8,2.96,-1.23,-1.17);
     // Large brush letters over the edge of the upper floor, warm white and lit from within, and the shop's pictures on the glass (2026-07).
     const letters=P.lettering({hk,seed:"hung-hom-station"},detail),z=rim(46)+.05,brush="'Kaiti TC','BiauKai','DFKai-SB','STKaiti','KaiTi','Noto Serif TC',serif";
-    letters({text:"遇見小麵",font:brush,weight:900,round:.1,at:[46,DECK+1.82,z],height:.92,depth:.1,off:.04,colour:"#fff0e0",side:"#f1dcc4",light:"face",lightColour:"#ffe9d2"});
-    letters({text:"XIAO NOODLES",font:"'Gill Sans','Noto Sans TC',Arial,sans-serif",weight:700,round:.02,at:[46,DECK+1.02,z],height:.3,depth:.06,off:.04,colour:"#fff0e0",side:"#f1dcc4",light:"face",lightColour:"#ffe9d2"});letters.finish(hall);
+    letters({text:"遇見小麵",font:brush,weight:900,round:.1,at:[46,DECK+1.98,z],height:1.15,depth:.1,off:.04,colour:"#fff0e0",side:"#f1dcc4",light:"face",lightColour:"#ffe9d2"});
+    letters({text:"XIAO NOODLES",font:"'Gill Sans','Noto Sans TC',Arial,sans-serif",weight:700,round:.02,at:[46,DECK+1.1,z],height:.34,depth:.06,off:.04,colour:"#fff0e0",side:"#f1dcc4",light:"face",lightColour:"#ffe9d2"});letters.finish(hall);
     const film=(x0,x1,w,paint,glowing=.35)=>{const n=Math.ceil((x1-x0)/.8),t=hk.canvas(w,128,paint),g=new T.BufferGeometry(),p=[],uv=[],ix=[];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;for(const k of [0,1]){p.push(x,DECK+(k?1.05:.08),rim(x)-.02);uv.push(i/n,k);}if(i<n)ix.push(2*i,2*i+2,2*i+1,2*i+2,2*i+3,2*i+1);}
       g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();hall.add(new T.Mesh(g,mat("#ffffff",.3,0,{map:t,side:T.DoubleSide,emissive:"#ffffff",emissiveMap:t,emissiveIntensity:glowing})));};
     film(29.5,42.6,1600,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,0);for(const [k,q] of [[0,"#9bcfc0"],[.3,"#bfe0cf"],[.55,"#8ecabb"],[.8,"#e3d8ae"],[1,"#9ad0c4"]])g.addColorStop(k,q);c.fillStyle=g;c.fillRect(0,0,w,h);const q=hk.rng(41);
@@ -312,7 +312,7 @@ window.buildHungHomHall=K=>{
       const X=w*.915,Y=h*.38;c.lineWidth=4;c.beginPath();c.moveTo(end-12,mid(end));c.quadraticCurveTo(X-40,h*.7,X,Y+78);c.moveTo(X,Y+20);c.lineTo(X+4,h*.97);c.stroke();for(let i=0;i<46;i++){const a=i*.1366,R=84+8*Math.sin(i*2.1);c.beginPath();c.arc(X+R*Math.cos(a),Y+R*Math.sin(a),7,0,7);c.fill();}c.lineWidth=3;for(let i=0;i<7;i++){c.beginPath();c.moveTo(X,Y+26);c.lineTo(X+56*Math.cos(3.5+i*.43),Y+56*Math.sin(3.5+i*.43));c.stroke();}});
     const m=mat("#ffffff",.6,0,{map:t,transparent:true,depthWrite:false});for(const [a,b] of FILM){const w=(b-a)*.68;if(b-a<5)continue;const o=new T.Mesh(new T.PlaneGeometry(w,w/6.4),m);o.position.set(a+(b-a)*.55,1.85,WALL+.445);fronts.add(o);}
     // Lit shop windows between the boards (2021-02, 2021-03, 2022-11).
-    for(const [a,b] of SHOPS){const w=b-a,k=w/13.4;shop({at:[(a+b)/2,.05,WALL+.5],turn:0,width:w,head:3.25,setback:.05,depth:.5,bays:[["glass",3.1*k],["glass",2.9*k],["door",1.5],["glass",w-9.1*k-1.5],["glass",3.1*k]],sells:"food",tones:["#c98d4a","#7c4a2c","#e6c48a","#a5432e"],frame:"#35332f",wall:"#9a7448",back:"#7d5634",light:"warm",lamps:"spots",stock:.8,
+    for(const [a,b] of SHOPS){const w=b-a,k=w/13.4;shop({at:[(a+b)/2,.05,WALL+.5],turn:0,width:w,head:3.25,setback:.05,depth:.5,bays:[["glass",3.1*k],["glass",2.9*k],["door",1.5],["glass",w-9.1*k-1.5],["glass",3.1*k]],sells:"drinks",tones:["#c98d4a","#7c4a2c","#e6c48a","#a5432e"],fittings:"#5b3d27",frame:"#35332f",wall:"#9a7448",back:"#7d5634",light:"warm",lamps:"spots",stock:.8,
         own:[{what:"panel",on:"glass",at:[-5.2*k,1.6],size:[.34,2.3],colour:"#efb35a",lit:true},{what:"panel",on:"glass",at:[-5.9*k,1.6],size:[.7,2.5],colour:"#5d3522"},{what:"panel",on:"glass",at:[3.4*k,2.1],size:[1.5,.5],colour:"#f0b058",lit:true},{what:"panel",on:"glass",at:[-1.6*k,2.7],size:[1.6,.34],colour:"#f3e7cc",lit:true}]});}
     shop.finish(hall);
     // Round sign lamps on the band, one at each pier (2016-04, 2022-11); their faces stay blank.
@@ -353,9 +353,9 @@ window.buildHungHomHall=K=>{
   // ---- Night: the hall is the lamp ------------------------------------------------------------------------------------
   // [material, its light, by day, by night]
   const lit=[[M.maroon,"#6d1b25",.25,.9],[sheetWhite,"#d8d3cb",.25,.7],[pink,"#b9596c",.2,.6],[steel,"#8f8d88",.06,.25],[table,"#d8d2c6",.2,.5],[wood,"#6b4f38",.1,.6],[menu,"#ffffff",.5,1.1],[veil,"#3f9379",.05,.25],[M.louvre,"#8f8982",0,.10],[M.panel,"#b8aaa0",0,.10],[unit,"#c7ccc8",.15,.4],[frost,"#8dbba9",.1,.3],
-    [M.board,"#7c9c22",0,.16],[M.band,"#8c8880",0,.14],[M.lining,"#8f8a80",.04,.2],[M.whiteBand,"#efe8da",0,.4],[red_,"#e01822",.42,1.5],[rimLight,"#fff6e8",.5,1.6],[boxFace,"#ffeec2",.06,1.2],[boxDisc,"#e8452a",.06,1.3],[white,"#fff8ea",.9,2.2],[warm,"#ffd9a0",.8,2],[strip,"#f4f1ff",.9,2.2],[screen,"#3f6f9a",.5,1],[M.green,"#a9dccb",0,.34],[M.clear,"#fff0d6",0,.5],[shade,"#fff0d6",0,.45]].map(([m,c,d,n])=>{m.emissive.set(c);m.emissiveIntensity=d;return [m,d,n];});
+    [M.board,"#7c9c22",0,.16],[M.band,"#8c8880",0,.14],[M.lining,"#8f8a80",.04,.2],[M.whiteBand,"#efe8da",0,.4],[red_,"#e01822",.42,.75],[rimLight,"#fff6e8",.5,1.6],[boxFace,"#ffeec2",.06,1.2],[boxDisc,"#e8452a",.06,1.3],[white,"#fff8ea",.9,2.2],[warm,"#ffd9a0",.8,2],[strip,"#f4f1ff",.9,2.2],[screen,"#3f6f9a",.5,1],[M.green,"#a9dccb",0,.34],[M.clear,"#fff0d6",0,.5],[shade,"#fff0d6",0,.45]].map(([m,c,d,n])=>{m.emissive.set(c);m.emissiveIntensity=d;return [m,d,n];});
   const panes=[M.green,M.clear,shade].map(m=>[m,m.opacity]);
-  root.userData.setPreviewView=view=>{const dark=view==="night";hk.strength.value=dark?.1:1;DAY.value=dark?0:1;SKYLIGHT.value=dark?.06:1;for(const [m,d,n] of lit)m.emissiveIntensity=dark?n:d;panes.forEach(([m,o],i)=>{m.opacity=dark?[.28,.42,.4][i]:o;});};
+  root.userData.setPreviewView=view=>{const dark=view==="night";hk.strength.value=dark?.1:1;DAY.value=dark?0:1;SKYLIGHT.value=dark?.06:1;for(const [m,d,n] of lit)m.emissiveIntensity=dark?n:d;panes.forEach(([m,o],i)=>{m.opacity=dark?[.14,.3,.25][i]:o;});};
   // In the viewer the red brick in front of the hall runs out softly instead of ending at a cut edge.
   const apron=root.getObjectByName("studio_only_road_extension");
   if(apron){const road=P.roadside({hk,group:apron,seed:"hung-hom-station"}),brick={patch:0,from:[.105,.066,.060],to:[.168,.108,.098],size:[.3,.15],joint:{color:[.07,.06,.055],width:.012}};apron.children[0].material=road.bricks(brick);

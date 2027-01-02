@@ -34,7 +34,7 @@ window.buildHungHomStation=detail=>{
   const mat=(color,roughness=.7,metalness=0,more={})=>new T.MeshStandardMaterial({color,roughness,metalness,...more});
   const sheet=mat("#cdcfca",.62,.05,{side:T.DoubleSide}),lining=mat("#b9bbb5",.8,0,{side:T.DoubleSide}),edge=mat("#dcdedb",.5,.1,{side:T.DoubleSide}),ceiling=mat("#dedbd2",.75,0,{side:T.DoubleSide});
   const rib=mat("#6f6b67",.65,0,{side:T.DoubleSide}),post=mat("#868684",.55,0,{side:T.DoubleSide}),bar=mat("#3a3b39",.6),cap=mat("#c4c2bb",.5);
-  const thin=(color,opacity)=>mat(color,.12,0,{transparent:true,opacity,side:T.DoubleSide,depthWrite:false}),green=thin(far?"#1d3a33":"#1f4a3f",far?.62:.58),shade=thin("#16211f",far?.85:.8),clear=thin(far?"#3f4b48":"#8fa39b",far?.3:.14),skylight=mat("#2c4a4c",.15,.1),daylight=mat("#dfeaea",.4,0,{emissive:"#cfe2e4",emissiveIntensity:.55});
+  const thin=(color,opacity)=>mat(color,.12,0,{transparent:true,opacity,side:T.DoubleSide,depthWrite:false}),green=thin(far?"#1d3a33":"#1f4a3f",far?.7:.66),shade=thin("#16211f",far?.85:.8),clear=thin(far?"#3f4b48":"#8fa39b",far?.3:.14),skylight=mat("#2c4a4c",.15,.1),daylight=mat("#dfeaea",.4,0,{emissive:"#cfe2e4",emissiveIntensity:.55});
   // White sheet laid up the slope: a seam every 1.49 m with a finer one between, a grey cap along the crest, brown dirt
   // where the water stands in the valley, a few sheets renewed, and a row of outlets in the last valley, which has no glass.
   // All read off the roof of the official model, whose colours come from an aerial photograph.
@@ -42,11 +42,11 @@ window.buildHungHomStation=detail=>{
     float s=mod(hkPos.x-hhPlan.x,hhPlan.y),z=hkPos.z,w=fwidth(z)+.012;vec2 c=vec2(floor(z/2.),floor((hkPos.x-hhPlan.x)/hhPlan.y));
     float seam=(1.-smoothstep(0.,w,abs(fract(z/1.49+.5)-.5)*1.49))*min(1.,.03/w)*.5+(1.-smoothstep(0.,w,abs(fract(z/1.49)-.5)*1.49))*min(1.,.02/w)*.26;
     float crest=smoothstep(10.7,10.95,s)*(1.-smoothstep(12.5,12.7,s));
-    float gutter=smoothstep(15.5,15.8,s)+(1.-smoothstep(.55+.5*hhValue(vec2(z*.8,3.+c.y)),1.5,s));
+    float gutter=smoothstep(15.5,15.8,s)+(1.-smoothstep(.75+.35*hhValue(vec2(z*.8,3.+c.y)),1.9,s));
     float cloud=hhValue(vec2(z*.55,c.y*7.+s*.12)),fine=hhValue(vec2(z*3.1,s*.22+c.y*3.)),streak=smoothstep(.55,1.,fine)*(1.-smoothstep(1.,8.,s));
-    vec3 k=mix(vec3(.80,.785,.745),vec3(.895,.90,.885),smoothstep(1.,6.,s))-.17*crest*vec3(1.,.98,.94)-.07*step(.9,hkNoise(c+31.))*vec3(1.1,.9,.5);
+    vec3 k=mix(vec3(.60,.585,.545),vec3(.73,.745,.735),smoothstep(1.,7.,s))-.17*crest*vec3(1.,.98,.94)-.07*step(.9,hkNoise(c+31.))*vec3(1.1,.9,.5);
     k*=1.-seam-.24*streak*smoothstep(.2,.9,cloud+.25)-.12*(cloud-.5);
-    k*=mix(vec3(1.),mix(vec3(.56,.50,.41),vec3(.36,.31,.24),smoothstep(.25,.8,cloud)),clamp(gutter,0.,1.)*(.78+.22*hhValue(vec2(z*1.3,9.+c.y))));
+    k*=mix(vec3(1.),mix(vec3(.36,.31,.24),vec3(.22,.185,.14),smoothstep(.25,.8,cloud)),clamp(gutter,0.,1.)*(.86+.14*hhValue(vec2(z*1.3,9.+c.y))));
     vec2 d=vec2(hkPos.x-hhPlan.x+9.*hhPlan.y,(fract(z/1.49)-.5)*1.49);k*=mix(vec3(.34,.31,.27),vec3(1.),smoothstep(.16,.36,abs(d.x)+abs(d.y)));
     outgoingLight*=k;
   `,{hhPlan:{value:new T.Vector2(TROUGH,L)}},`uniform vec2 hhPlan;float hkNoise(vec2);
@@ -54,7 +54,7 @@ window.buildHungHomStation=detail=>{
   const louvre=mat("#8b7f74",.7),panel=mat("#b8aea4",.4,.1),board=mat("#7c9c22",.6),band=mat("#c9c6bf",.35,.15),dark=mat("#191c1d",.8);
   const floor=mat(far?"#85857f":"#c9c7c0",.3),inside=mat("#8b8b86",.8),slab=mat("#7c7d7a",.8),lamp=mat("#ffffff",.5,0,{emissive:"#fff6e2",emissiveIntensity:.8});
   const clad=window.HK_PROPS.cladding({hk,across:95,roofs:45,seed:"hung-hom-station"});
-  clad.glass(green,{sky:"#9db0bb",town:"#2c4a46",pane:[BAY/2,ROW],at:[M0,SILL],mirror:.5,tilt:.7,bow:.7,across:60,roofs:15});
+  clad.glass(green,{sky:"#9db0bb",town:"#1f3834",pane:[BAY/2,ROW],at:[M0,SILL],mirror:.5,tilt:.7,bow:.7,across:60,roofs:15});
   clad.glass(shade,{sky:"#5f6d70",town:"#26312f",pane:[BAY,1.5],at:[M0,HEAD],mirror:.2,tilt:.3});
   clad.glass(clear,{sky:"#9aa5a6",town:"#4a5350",pane:[BAY/2,4.6],at:[M0,HEAD],mirror:.15,tilt:.25});
   // Brushed steel leaves of the plant rooms: each mirrors a little differently (2021-05, 2026-10).
@@ -182,7 +182,7 @@ window.buildHungHomStation=detail=>{
     for(const s of [-2.29,-.85,.85,2.29]){const px=x+Math.sin(s)*(R-.02),pz=z+Math.cos(s)*(R-.02);box(fronts,steelDoor,px-.05,px+.05,0,3.05,pz-.05,pz+.05);}
     for(const s of [-1,1])box(fronts,bar,x+s*(GAP+.02)-.05,x+s*(GAP+.02)+.05,0,LINTEL,WALL-.1,WALL+.06);
     box(fronts,bar,x-GAP,x+GAP,3.8,LINTEL,WALL-.05,WALL+.03);
-    for(const [text,w,h,dx,font] of [["紅磡站",3.65,.38,-.66,"'Noto Serif TC','Songti TC'"],["Hung Hom Station",2.26,.235,.44,"'Helvetica Neue',Arial,'Noto Sans TC'"]])hk.lettering(fronts,text,w,h,x+dx,4.42,WALL+.1,0,"#eef1ee",font);}
+    for(const [text,w,h,dx,font] of [["紅磡站",3.65,.38,-.66,"'Noto Serif TC','Songti TC'"],["Hung Hom Station",2.26,.235,.5,"'Helvetica Neue',Arial,'Noto Sans TC'"]])hk.lettering(fronts,text,w,h,x+dx,4.6,WALL+.1,0,"#eef1ee",font).renderOrder=2;}
   // Round red sign on the road face by the north corner, wider than high (last seen 2022-05-20), and a square lamp box standing off
   // the north face (2022-05, 2026-10). Both are bodies with their light; the railway's own mark is left off.
   const red_=mat("#c4161f",.45,0,{emissive:"#e01822",emissiveIntensity:.42}),rimLight=mat("#f3efe6",.5,0,{emissive:"#fff6e8",emissiveIntensity:.5}),boxFace=mat("#b5b08e",.5,0,{emissive:"#ffeec2",emissiveIntensity:.06}),boxDisc=mat("#b3502c",.5,0,{emissive:"#e8452a",emissiveIntensity:.06});

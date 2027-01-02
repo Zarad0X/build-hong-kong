@@ -63,7 +63,7 @@ async function main(){
   if(!place)throw new Error("Usage: npm run aerial -- <id> [--at x,z] [--span metres]");
   const at=(option("at")??"0,0").split(",").map(Number),span=Number(option("span")??Math.max(40,(place.breadth??60)*1.35));
   if(at.length!==2||[...at,span].some(v=>!Number.isFinite(v))||span<=0)throw new Error("--at takes x,z and --span a length, both in metres.");
-  const size=1200,folder=path.join(root,"shots",id),cache=path.join(folder,"aerial-tiles"),get=politeFetch({gap:40});
+  const size=1200,folder=path.join(root,"shots",id),cache=path.join(folder,"aerial-tiles"),get=politeFetch({gap:40,silence:15});
   await mkdir(cache,{recursive:true});
   const tiles=placement(place,at,span,size);
   if(tiles.length>220)throw new Error(`${Math.round(span)} m needs ${tiles.length} map tiles; ask for a smaller --span.`);

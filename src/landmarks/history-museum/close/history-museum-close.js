@@ -115,15 +115,6 @@ window.HistoryMuseumClose=k=>{
 
   { // blue-green board in a steel frame, left of the door (2022-02); its small lettering is left out
     const S=wall([.77,70.64],[1.28,70.64]);S.bar(fit,bright,0,S.L,.06,1.97,-.05,.05);picture(S,.025,S.L-.025,.12,1.94,.054,96,(c,w,h)=>{const g=c.createLinearGradient(0,0,w*.4,h);g.addColorStop(0,"#2b93a6");g.addColorStop(.52,"#54b3b8");g.addColorStop(.56,"#e9efec");g.addColorStop(1,"#f3f4f0");c.fillStyle=g;c.fillRect(0,0,w,h);});}
-  { // Paperbarks: thick, twisted, ribbed trunks that fork at four metres; cream bark in hanging strips with dark clefts (2019-06)
-    const r=hk.rng(1906),map=hk.canvas(512,1024,(c,w,h)=>{c.fillStyle="#c9bba4";c.fillRect(0,0,w,h);for(let i=0;i<1500;i++){const x=r()*w,y=r()*h,l=h*(.02+.14*r()*r()),q=2+r()*r()*16,k=r();c.fillStyle=k<.42?`rgba(236,228,212,${.25+.5*r()})`:k<.74?`rgba(168,146,116,${.2+.45*r()})`:k<.88?`rgba(196,152,104,${.2+.3*r()})`:`rgba(58,44,33,${.5+.5*r()})`;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+q*(r()-.2),y+l*.5,x+q*.3*(r()-.5),y+l);c.lineTo(x+q*(k<.88?1:.3),y+l*(.8+.3*r()));c.quadraticCurveTo(x+q*(1.1+.3*r())*(k<.88?1:.4),y+l*.4,x+q*(k<.88?.9:.3),y);c.fill();}});
-    map.wrapS=map.wrapT=T.RepeatWrapping;const bark=std("#d6cdc1",.95,0,{map,bumpMap:map,bumpScale:2.2});
-    const stem=(pts,r0,r1,seed)=>{const C=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),N=12,K=18,p=[],uv=[],ix=[];for(let i=0;i<=N;i++){const t=i/N,c=C.getPoint(t),w=r0+(r1-r0)*t+(i===0?.10:i===1?.03:0);for(let j=0;j<=K;j++){const a=j/K*2*pi,f=1+.13*Math.sin(3*a+seed+t*3.2)+.07*Math.sin(7*a+seed*2-t*5)+.05*Math.sin(t*23+a*2+seed);p.push(c.x+Math.cos(a)*w*f,c.y,c.z+Math.sin(a)*w*f);uv.push(j/K*(r0>.25?2:1),c.y*.42);}}
-      for(let i=0;i<N;i++)for(let j=0;j<K;j++){const a=i*(K+1)+j,b=a+K+1;ix.push(a,b,a+1,b,b+1,a+1);}const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(p,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return put(g,bark,0,0,0,plants);};
-    for(const [x,y,z,h] of k.BARKS){const q=r()*7,a=r()*7,f=h*.34,c=Math.cos(a),e=Math.sin(a),b=.16;stem([[x,y-.15,z],[x+b*Math.cos(q),y+f*.35,z+b*Math.sin(q)],[x-b*.6*Math.cos(q),y+f*.7,z-b*.6*Math.sin(q)],[x,y+f,z]],.40,.30,q);
-      stem([[x,y+f*.82,z],[x+c*.30,y+f*1.12,z+e*.30],[x+c*.62,y+f*1.5,z+e*.62],[x+c*.8,y+f*1.95,z+e*.8]],.22,.09,q+1);stem([[x,y+f*.86,z],[x-c*.24,y+f*1.15,z-e*.24],[x-c*.42,y+f*1.6,z-e*.42],[x-c*.7,y+f*2,z-e*.7]],.20,.08,q+2);}
-  }
-
   // ---- the long block towards the terrace: steel grids standing before the stair glass, rail, poles on the covered walk
   {
     const E=wall([X1,ZB],[X1,-15.8]),z=v=>ZB-v;
@@ -154,7 +145,7 @@ window.HistoryMuseumClose=k=>{
     for(const t of [.97,1.94,2.53,3.5])Q.bar(terrace,M.joint,2.6+t-.005,2.6+t+.005,11.03,12.95,.05,.0515);
     { // long marks of water from the top of the glass down, thick in a few places (2026-10)
       const r=hk.rng(2026),t=hk.canvas(1960,580,(c,w,h)=>{c.clearRect(0,0,w,h);for(let i=0;i<260;i++){const near=[.36,.40,.12,.63,.80][i%5],x=w*(i%3?near+(r()-.5)*.09:r()),l=h*(.12+.85*r()*r()),q=1+r()*r()*9,a=.18+.42*r(),g=c.createLinearGradient(0,0,0,l);g.addColorStop(0,`rgba(66,62,54,${a})`);g.addColorStop(.6,`rgba(78,73,64,${a*.6})`);g.addColorStop(1,"rgba(90,84,72,0)");c.fillStyle=g;c.fillRect(x,0,q,l);}
-        for(let i=0;i<60;i++){const x=w*r(),y=h*r(),l=h*(.1+.3*r());c.fillStyle=`rgba(238,232,218,${.05+.10*r()})`;c.fillRect(x,y,2+10*r(),l);}}),m=std("#ffffff",.9,0,{map:t,transparent:true,depthWrite:false}),o=new T.Mesh(new T.PlaneGeometry(9.8,2.9),m);o.position.set(...Q.at(4.9,13.42,.03));o.rotation.y=pi/2;pictures.add(o);}
+        for(let i=0;i<60;i++){const x=w*r(),y=h*r(),l=h*(.1+.3*r());c.fillStyle=`rgba(238,232,218,${.05+.10*r()})`;c.fillRect(x,y,2+10*r(),l);}}),m=std("#ffffff",.9,0,{map:t,transparent:true,depthWrite:false}),o=new T.Mesh(new T.PlaneGeometry(9.8,2.9),m);o.position.set(...Q.at(4.9,13.42,.03));o.rotation.y=pi/2;o.renderOrder=2;pictures.add(o);}
     // the two floodlights hang from the front tube of the canopy, half a metre from its corners; six small lamps on the trusses behind the door
     for(const t of [3.05,6.72]){const p=Q.at(t,12.05+.3+.6*Math.sin(pi*(t-2.5)/4.8)-.1,2.12),[x,y,z]=p;rod(terrace,M.frameGrey,[x+.1,y+.1,z],[x,y-.16,z],.04);box(fit,M.edge,x-.13,x+.13,y-.34,y-.14,z-.2,z+.2,M.edge);tube(fit,black,[x,y-.5,z-.2],[x,y-.5,z+.2],.145);tube(fit,lens,[x-.06,y-.56,z-.17],[x-.06,y-.56,z+.17],.10);for(const e of [-.21,.21])rod(fit,black,[x,y-.28,z+e],[x,y-.5,z+e],.03);}
     for(const [x,y] of [[20.25,11.55],[16.4,11],[13,10.95]])for(const z of [40.6,36.6]){rod(fit,black,[x,y,z],[x,y-.12,z],.03);put(new T.CylinderGeometry(.085,.085,.3,16),black,x,y-.27,z);put(new T.CylinderGeometry(.07,.07,.01,16),lens,x,y-.425,z);}
@@ -181,7 +172,9 @@ window.HistoryMuseumClose=k=>{
   for(const {a,b,base,top,k:[kx,,kz]} of LATTICE){let w=wall(a,b),t=top;if(w.n[0]*kx+w.n[1]*kz<0){w=wall(b,a);t=[top[1],top[0]];}
     const along=Math.abs(b[0]-a[0])>Math.abs(b[1]-a[1])?0:1,s0=w.at(0,0)[along*2],s1=w.at(w.L,0)[along*2],h=q=>t[0]+(t[1]-t[0])*q/w.L,lo=Math.min(s0,s1),P_=1.12,Q_=.76;
     for(let n=Math.ceil(lo/P_);n*P_<Math.max(s0,s1);n++){const q=Math.abs(n*P_-s0)/Math.abs(s1-s0)*w.L;if(h(q)-base>.1)w.bar(halls,M.white,Math.max(0,q-.05),Math.min(w.L,q+.05),base,h(q)+.05,.03,.36);}
-    for(let y=base+.06;y<Math.max(...t);y+=Q_){let q0=0,q1=w.L;if(t[0]<y&&t[1]<y)continue;if(t[0]<y)q0=(y-t[0])/(t[1]-t[0])*w.L;if(t[1]<y)q1=(y-t[0])/(t[1]-t[0])*w.L;w.bar(halls,M.white,q0,q1,y-.05,y+.05,.03,.355);}}
+    for(let y=base+.06;y<Math.max(...t);y+=Q_){let q0=0,q1=w.L;if(t[0]<y&&t[1]<y)continue;if(t[0]<y)q0=(y-t[0])/(t[1]-t[0])*w.L;if(t[1]<y)q1=(y-t[0])/(t[1]-t[0])*w.L;w.bar(halls,M.white,q0,q1,y-.05,y+.05,.03,.355);}
+    // one member follows the curve right under the soffit and closes the grid (2019-06)
+    const rim=(y0,y1,d0,d1,n)=>face(halls,M.white,[w.at(0,t[0]+y0,d0),w.at(w.L,t[1]+y0,d0),w.at(w.L,t[1]+y1,d1),w.at(0,t[0]+y1,d1)],n);rim(-.16,.03,.38,.38,[w.n[0],0,w.n[1]]);rim(-.16,-.16,.03,.38,DOWN);}
   {
     for(const [x,a,b,top] of [[-60.8,-42.9,-37.6,23.3],[-52.1,-19.6,-15.1,20.2],[-42.8,2.9,7.5,17.3],[-33.7,25.5,29.9,14.9],[-25.1,48,52.4,11.6]]){const w=wall([x,a],[x,b]),p=.75,q=w.L-.75,n=3;
       w.bar(halls,M.panel,p,q,.09,2.4,-.1,.03);for(let i=0;i<=n;i++){const t=p+(q-p)*i/n;w.bar(halls,M.grille,Math.max(p,t-.04),Math.min(q,t+.04),.05,2.4,.03,.05);}for(const y of [.1,1.98,2.36])w.bar(halls,M.grille,p,q,y-.04,y+.04,.03,.048);for(const t of [p+(q-p)*.62,p+(q-p)*.70])w.bar(halls,bright,t,t+.03,1,1.2,.05,.1);

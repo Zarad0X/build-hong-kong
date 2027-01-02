@@ -9,7 +9,8 @@
 // `asphalt` and `brick` do the same for its roads and its red pavements (surface.js);
 // `leaves` darkens or shifts the leaves of its street trees, [red, green, blue], after a photograph.
 // `doorsteps` names the parts of an area's fronts that belong before the door of a landmark: `of` by landmark, `from` the
-// global in which the files <id>-<part>.js leave them, `kit` what they draw with. The viewer of that landmark alone builds them.
+// global in which the files <id>-<part>.js leave them, `kit` what they draw with, `bodies` by landmark the ordinary buildings under it
+// (a podium), by OpenStreetMap number. The viewer of that landmark alone builds them.
 window.HK_STREETS=[
   {id:"central-west",coordinates:[114.1575,22.2864],box:[-540,-420,640,500],blocks:[-463,-300,640,434],props:["grove"],
     scripts:["districts/ground/surface.js","districts/ground/central-west.js",

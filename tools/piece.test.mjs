@@ -2,6 +2,8 @@
 // landmark.json) and the landmarks it is joined to ("beside").
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
+import {readFileSync} from "node:fs";
 import {atlasContext} from "./sandbox.mjs";
 import {siteProblems,siteReport} from "./site.mjs";
 import {countTriangles} from "./budget.mjs";
@@ -113,5 +115,13 @@ test("before a door that an area names, its plaza is built too: for the viewer, 
     for(let i=0;i<list.length;i+=3){const x=[0,1,2].map(k=>at.getX(list[i+k])),z=[0,1,2].map(k=>at.getZ(list[i+k]));assert(Math.max(...x)>x0-wide&&Math.min(...x)<x1+wide&&Math.max(...z)>z0-wide&&Math.min(...z)<z1+wide);}
     box.expandByObject(o);}
   assert(triangles>2000&&triangles<60000&&box.max.y>7,`${triangles} triangles up to ${box.max.y} m`);
+  // A building of the area that the landmark stands on comes with its walls; the area keeps all of its own.
+  const on=await context("east-tst"),place=on.ctx.HK_STREETS.find(s=>s.id==="east-tst"),east={};vm.runInNewContext(readFileSync(new URL("../src/districts/ground/east-tst-blocks.js",import.meta.url),"utf8"),{window:east});
+  const middle=([,,h,,,,,,[ring]])=>[(Math.min(...ring.filter((_,i)=>i%2<1))+Math.max(...ring.filter((_,i)=>i%2<1)))/20,(Math.min(...ring.filter((_,i)=>i%2))+Math.max(...ring.filter((_,i)=>i%2)))/20,h];
+  const body=east.HK_BLOCK_DATA["east-tst"].find(b=>b[1]===0&&b[2]>20&&b[2]<60),[bx,bz,high]=middle(body);on.place.coordinates=[place.coordinates[0]+bx/102879,place.coordinates[1]-bz/111195];
+  place.doorsteps.of[id]=["museum"];place.doorsteps.bodies={[id]:[body[0]]};await on.loader.load(id,"viewer");const all=on.ctx.HK_BLOCK_DATA,stood=laid(on.ctx.buildHongKongLandmark(id))[0].children.filter(o=>o.geometry.attributes.pane);
+  assert.equal(stood.length,1);assert.equal(on.ctx.HK_BLOCK_DATA,all);stood[0].geometry.computeBoundingBox();assert(stood[0].userData.aside&&stood[0].geometry.boundingBox.max.y>=high);
+  for(const s of ctx.HK_STREETS.filter(s=>s.doorsteps?.bodies)){const at={};vm.runInNewContext(readFileSync(new URL(`../src/districts/ground/${s.id}-blocks.js`,import.meta.url),"utf8"),{window:at});
+    for(const [who,keys] of Object.entries(s.doorsteps.bodies))for(const key of keys)assert(s.doorsteps.of[who]&&at.HK_BLOCK_DATA[s.id].some(b=>b[0]===key),`${who}: no building ${key} in ${s.id}`);}
   for(const s of ctx.HK_STREETS.filter(s=>s.doorsteps))for(const [who,names] of Object.entries(s.doorsteps.of))for(const name of names)assert(s.scripts.some(url=>url.endsWith(`/${s.id}-${name}.js`)),`${who}: ${s.id}-${name}.js`);
 });

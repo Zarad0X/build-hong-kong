@@ -23,7 +23,7 @@ window.buildConcordiaPlaza=detail=>{
   const M={
     pink:glass(PINK),pinkE:glass(PINK,NEAR),blue:glass(BLUE),blueE:glass(BLUE,NEAR),
     recess:glass({sky:"#2f4a6a",up:"#22395a",town:"#182838"}), // two walls of the corner mirror each other: 2021-12
-    stone:clad.tile(std("#4b4643",.38,.05,{side:T.DoubleSide}),{color:"#4b4643",grout:"#2a2729",size:[600,900],joint:far?14:7,bond:.5,vary:.10,gloss:.32,uv:true,across:60,roofs:2}),
+    stone:clad.tile(std("#4b4643",.38,.05,{side:T.DoubleSide}),{color:"#4b4643",grout:"#2a2729",size:[600,900],joint:far?14:7,bond:.5,vary:.10,gloss:.15,uv:true,across:60,roofs:2}),
     band:clad.tile(std("#85878a",.5),{color:"#85878a",grout:"#4a4b4d",size:[900,900],joint:6,vary:.05,gloss:.25,uv:true}),
     gold:std("#cda35a",.42,.35,{emissive:"#4a3514",emissiveIntensity:.3}),mullion:std("#8f7150",.45,.4),
     window:clad.glass(std("#1c2a33",.15,.1),{sky:"#7fa9c4",up:"#4f7d9c",town:"#22313b",pane:[1.5,.85],tilt:.2,bow:.3,mirror:.8,uv:true}),
@@ -157,6 +157,7 @@ window.buildConcordiaPlaza=detail=>{
   BASE.slice(1,9).forEach((p,i)=>{const q=BASE[i+2],F=frameOf(p,q);if(i===4){pierced(podium,M.stone,F,0,F.L,0,FOOT,[[.7,F.L-.7,8.3,17.8,.5,M.window]]);for(const u of [.95,F.L-.95])ladder(F,u,8.4,17.9,false,.5);rows(F,.9,F.L-.9,[9.6,10.5,11.4,12.3,13.2,14.1,15,15.9,16.8],.05);}
     else{rect(podium,M.stone,F,0,F.L,0,FOOT);if(i===2||i===6)ladder(F,F.L-1.1,11.7,18.3,false,.6);}belt(F,0,F.L,[[14,14.95]]);});
   const CURVE=[[-39.7,-15.2],[-38.2,-17.8],[-36.7,-20.3],[-35.8,-21.7],[-34.6,-23],[-33,-24.2],[-30.2,-25.9],[-27.1,-27.6]];
+  wall(podium,M.stone,CURVE[0],BASE[1],0,7.5);
   CURVE.slice(1).forEach((q,i)=>{const F=frameOf(CURVE[i],q),L=F.L;pierced(podium,M.stone,F,0,L,0,7.5,[[.25,L-.25,1,6.2,.35,M.window]]);belt(F,0,L,[[6.35,7.5]]);
     for(const u of [.25,L/2,L-.25])box(gilt,M.gold,F,u-.05,u+.05,1,6.2,-.25,.04);rows(F,.25,L-.25,[1,2.2,3.4,6.2],.02);
     // the screens are three house shapes that cross one another, posts down to the sill (photographs 2008 and 2013)
@@ -201,9 +202,9 @@ window.buildConcordiaPlaza=detail=>{
   // The entrance: a round glazed hall, its black column and the canopy over the doors. Plan picked from two photographs with solved cameras, good to about half a metre.
   const U0=s(6.75),U1=s(24.75),HALL=[[16.6,27],[15,29.4],[14.2,32],[14.2,34.9],[14.75,37.8],[15.55,40.4],[16.6,42.9]];
   HALL.slice(1).forEach((q,i)=>{const F=frameOf(HALL[i],q,-1),L=F.L,a=.5,b=L-.5,c=L/2;pierced(podium,M.stone,F,0,L,0,9.95,[[a,b,0,2.8,.3,M.hall],[a,b,3.3,9.1,.3,M.hall]]);
-    for(const u of [a,c-.3,c-.1,c+.1,c+.3,b])box(gilt,M.gold,F,u-.035,u+.035,u===a||u===b?0:3.3,9.1,-.25,.03);box(gilt,M.gold,F,c-.05,c+.05,0,2.8,-.25,.03);rows(F,a,b,[2.8,3.3,4.13,4.96,5.79,6.62,7.45,8.28,9.1],.02);});
+    for(const u of [a,c-.3,c-.1,c+.1,c+.3,b])box(gilt,M.gold,F,u-.035,u+.035,u===a||u===b?0:3.3,9.1,-.07,.02);box(gilt,M.gold,F,c-.05,c+.05,0,2.8,-.07,.02);rows(F,a,b,[2.8,3.3,4.13,4.96,5.79,6.62,7.45,8.28,9.1],.02);});
   {const o=-1.9,a=U0+11.4;pierced(podium,M.stone,frameOf([S.at(a,0,o)[0],S.at(a,0,o)[2]],[S.at(U1,0,o)[0],S.at(U1,0,o)[2]],-1),0,U1-a,0,6.9,[0,1,2].map(i=>[1+i*2.2,2.75+i*2.2,0,5.75,.3,M.hall]).concat([[7.9,8.9,0,5.75,.3,M.hall]]));
-    for(let i=0;i<3;i++){const u=a+1+i*2.2;for(const k of [0,.58,.78,.98,1.18,1.75])box(gilt,M.gold,S,u+k-.035,u+k+.035,k>.1&&k<1.7?2.5:0,5.75,o-.25,o+.03);box(gilt,M.gold,S,u+.84,u+.92,0,2.5,o-.25,o+.03);for(const y of [2.5,3.3,4.1,4.9,5.75])box(gilt,M.gold,S,u,u+1.75,y-.04,y+.04,o-.25,o+.03);}
+    for(let i=0;i<3;i++){const u=a+1+i*2.2;for(const k of [0,.58,.78,.98,1.18,1.75])box(gilt,M.gold,S,u+k-.035,u+k+.035,k>.1&&k<1.7?2.5:0,5.75,o-.07,o+.02);box(gilt,M.gold,S,u+.84,u+.92,0,2.5,o-.07,o+.02);for(const y of [2.5,3.3,4.1,4.9,5.75])box(gilt,M.gold,S,u,u+1.75,y-.04,y+.04,o-.07,o+.02);}
     // canopy: pointed towards the street, its outline picked on a photograph and on the official roof plan
     {const P=[[15.9,42.8],[15.4,48.2],[21.9,52.2],[24.6,51.2],[24.6,49]];flat(podium,M.stone,P,6.95);flat(podium,M.soffit,P,6.45,-1);P.forEach((p,i)=>{const q=P[(i+1)%P.length];wall(podium,M.stone,q,p,6.45,6.95);});}flat(podium,M.stone,[S.at(a,6.95,o),S.at(U1,6.95,o),S.at(U1,6.95,-9.6),S.at(a,6.95,-9.6)].map(p=>[p[0],p[2]]),6.95);
     const col=new T.Mesh(new T.CylinderGeometry(.6,.6,9.95,far?10:24),M.soffit);col.position.set(15.4,4.97,42.9);col.name="column";podium.add(col);
@@ -226,12 +227,14 @@ window.buildConcordiaPlaza=detail=>{
   for(const [a,b] of [[[-2.9,-28.2],[-1.1,-27]],[[-1.1,-27],[1.7,-27]],[[1.7,-27],[5.1,-23.6]]])wall(podium,M.stone,a,b,10.6,FOOT);
   {const F=frameOf([5.1,-23.6],[5.1,-12]);pierced(podium,M.stone,F,0,F.L,10.6,FOOT,[[1,2.8,18.3,19.5,.15,M.louvre],[1,2.8,15.9,17.1,.15,M.louvre],[1,2.8,12.7,14,.15,M.louvre]]);}
   flat(podium,M.soffit,[[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.2,-12],[-1.8,-12.2]],10.6,-1);
-  for(const [x,z] of [[4.4,-23],[4.4,-13]])crate(podium,M.stone,x-.6,x+.6,0,10.6,z-.6,z+.6);
+  for(const [x,z] of [[4.4,-23],[4.6,-12.6]])crate(podium,M.stone,x-.6,x+.6,0,10.6,z-.6,z+.6);
   {const P=[[29.8,-12],[30.5,-12.7],[36.2,-18.4]];for(let i=0;i<2;i++)wall(podium,M.stone,P[i],P[i+1],0,i?16.65:19.6);}
   {const Q=[[30.5,-12.7],[27.3,-15.9],[30.8,-19.3],[33.9,-16.2]];for(let i=0;i<3;i++)wall(podium,M.band,Q[i],Q[i+1],0,9.8);flat(podium,M.slab,Q,9.8);}
-  {const z0=-12.15,z1=-14,xa=5.4,xb=29,n=12,k=(xb-xa)/n,t=far?.16:.12,g=(a,b)=>beam(gilt,M.gold,a,b,t,t);
-    for(const [y,z] of [[13.3,z1],[16.8,z0],[14.8,z1]])g([xa,y,z],[xb,y,z]);
-    for(let i=0;i<n;i++){const x=xa+i*k;g([x,13.3,z1],[x+k/2,16.8,z0]);g([x+k/2,16.8,z0],[x+k,13.3,z1]);g([x,14.8,z1],[x+k,13.3,z1]);}}
+  // a space frame, two chords above and one below, pyramids between. Node spacing and the 1.6 m it stands
+  // out were read from its own reflection in the stone (photograph 2007); how far the front chord goes is inferred
+  {const xa=5.4,xb=29.4,n=8,k=(xb-xa)/n,t=far?.14:.1,lo=[12.1,-13.6],up=[[16.6,-12.15],[16.6,-15.1]],g=(a,b)=>beam(gilt,M.gold,a,b,t,t);
+    g([xa+k/2,...lo],[xb-k/2,...lo]);for(const u of up)g([xa,...u],[xb,...u]);
+    for(let i=0;i<=n;i++){const x=xa+i*k;g([x,...up[0]],[x,...up[1]]);for(const u of up){if(i<n)g([x,...u],[x+k/2,...lo]);if(i)g([x,...u],[x-k/2,...lo]);}}}
   // inside: floor, ceiling, yellow ducts and columns of the same black stone
   const PLOT=[[-40.2,7.3],[-40.1,-14.3],[-33.5,-16.6],[-26.1,-21.6],[-26.1,-28.2],[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.2,-12],[29.8,-12],[36.2,-18.4],[66.5,-10.1],[26.6,52.5],[-38.4,11.2],[-38.4,8.4]];
   flat(ground,M.floor,PLOT,.06);

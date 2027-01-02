@@ -98,6 +98,10 @@
     [
       "roof",
       "屋頂"
+    ],
+    [
+      "night",
+      "夜景"
     ]
   ],
   "scenery": [
@@ -106,7 +110,12 @@
   ],
   "props": [
     "cladding",
-    "grove"
+    "grove",
+    "lettering",
+    "rooms",
+    "roadside",
+    "street",
+    "weather"
   ],
   "shadows": true,
   "closeUp": [

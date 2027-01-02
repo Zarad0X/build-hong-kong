@@ -51,7 +51,7 @@ window.buildHungHomStation=detail=>{
     outgoingLight*=k;
   `,{hhPlan:{value:new T.Vector2(TROUGH,L)}},`uniform vec2 hhPlan;float hkNoise(vec2);
     float hhValue(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hkNoise(i),hkNoise(i+vec2(1.,0.)),f.x),mix(hkNoise(i+vec2(0.,1.)),hkNoise(i+vec2(1.,1.)),f.x),f.y);}`);
-  const louvre=mat("#8f8982",.7),panel=mat("#b8aaa0",.45,.1),board=mat("#7c9c22",.6),band=mat("#c9c6bf",.35,.15),dark=mat("#191c1d",.8);
+  const louvre=mat("#aa9d90",.7),panel=mat("#c8b7a8",.45,.1),board=mat("#7c9c22",.6),band=mat("#c9c6bf",.35,.15),dark=mat("#191c1d",.8);
   const floor=mat(far?"#85857f":"#c9c7c0",.3),inside=mat("#8b8b86",.8),slab=mat("#7c7d7a",.8),lamp=mat("#ffffff",.5,0,{emissive:"#fff6e2",emissiveIntensity:.8});
   const clad=window.HK_PROPS.cladding({hk,across:95,roofs:45,seed:"hung-hom-station"});
   clad.glass(green,{sky:"#8d9da3",town:"#3a4f49",pane:[BAY,ROW],at:[M0,SILL],mirror:.24,tilt:.25});
@@ -143,9 +143,12 @@ window.buildHungHomStation=detail=>{
     for(const [z0,z1] of [[b,WALL],[BACK,a]])pane(x,z0,x,z1,SILL,HEAD);
     const xs=x+side*.02,[i0,i1]=side>0?[x-.62,x-.1]:[x+.1,x+.62],[o0,o1]=side>0?[x,x+.09]:[x-.09,x];
     for(const z of [...[1,2,3,4].map(k=>b+3.04*k),...[1,2,3,4,5,6,7].map(k=>a-3.04*k)]){if(z>WALL-.3||z<BACK+.3)continue;box(walls,bar,o0,o1,SILL,HEAD,z-.035,z+.035);box(walls,bar,i0,i1,.05,HEAD,z-.11,z+.11);}
-    for(const y of rows)for(const [z0,z1] of [[b,WALL],[BACK,a]])box(walls,cap,o0,o1,y-.03,y+.03,z0,z1);
+    if(far)for(const y of rows)for(const [z0,z1] of [[b,WALL],[BACK,a]])box(walls,cap,o0,o1,y-.03,y+.03,z0,z1);
+    else{const out=(material,y0,y1,z0,z1,d)=>box(walls,material,Math.min(x,x+side*d),Math.max(x,x+side*d),y0,y1,z0,z1),step=3.04/2;
+      for(const y of rows)for(const [z0,z1] of [[b,WALL],[BACK,a]]){out(bar,y-.03,y+.03,z0,z1,.07);for(const d of trim)out(cap,y+d-.014,y+d+.014,z0,z1,.118);}
+      for(let i=1;b+step*i<WALL-.3||a-step*i>BACK+.3;i++)for(const z of [b+step*i,a-step*i]){if(z>WALL-.3||z<BACK+.3)continue;const high=i%2?LINTEL:HEAD;if(i%2)out(bar,SILL,high,z-.03,z+.03,.07);for(const d of trim)out(cap,SILL,high,z+d-.014,z+d+.014,.124);}}
     box(walls,dark,Math.min(xs,x-side*.25),Math.max(xs,x-side*.25),0,HEAD,a,b);
-    for(let y=side>0?2.78:.3;y<HEAD-.1;y+=far?.36:.12)for(const [p,q] of y<2.7?[[a,c],[d,b]]:[[a,b]])box(walls,louvre,Math.min(x,x+side*.1),Math.max(x,x+side*.1),y,y+(far?.26:.075),p,q);
+    for(let y=side>0?2.78:.3;y<HEAD-.1;y+=far?.36:.12)for(const [p,q] of y<2.7?[[a,c],[d,b]]:[[a,b]])box(walls,louvre,Math.min(x,x+side*.1),Math.max(x,x+side*.1),y,y+(far?.28:.088),p,q);
     for(let i=0,n=Math.round((d-c)/1.52);i<n;i++){const w=(d-c)/n;box(walls,panel,Math.min(x,x+side*.08),Math.max(x,x+side*.08),.1,2.7,c+w*i+.015,c+w*(i+1)-.015);}
     for(let z=a;z<=b+.01;z+=(b-a)/Math.round((b-a)/3.045))box(walls,bar,side>0?o0:o0-.08,side>0?o1+.08:o1,SILL,HEAD,z-.04,z+.04);
     box(walls,bar,o0-.3,o1+.05,HEAD-.02,HEAD+.24,BACK,WALL);

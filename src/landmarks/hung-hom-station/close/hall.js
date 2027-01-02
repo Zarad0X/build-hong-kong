@@ -193,21 +193,24 @@ window.buildHungHomHall=K=>{
       box(fronts,black,x-.75,x+.75,2.35,2.72,z-.05,z+.05);box(fronts,unit,x-.45,x+.45,2.42,2.65,z+.05,z+.055);for(const s of [-.7,.7])box(fronts,steel,x+s-.03,x+s+.03,2.3,3.05,z-.04,z+.04);
       for(const y of [1.2,1.28,1.36])for(const [p,q] of [[1,1.5],[1.65,2.15]])for(const s of [1,-1]){const o=new T.Mesh(new T.CylinderGeometry(1.445,1.445,.03,8,1,true,s>0?p:-q,q-p),red);o.position.set(x,y,z);fronts.add(o);}}
     // Posts with the exit number, a list of shops beside door C1 (2026-07, 2026-10; drawn without any names) and the
-    // direction board on the last pane but one (2026-07). The posts' exact places are inferred.
+    // direction board between the post and the door (2023-11, 2026-07).
     const face_=(x0,x1,y0,y1,z,paint,light=.12)=>{const t=hk.canvas(512,Math.round(512*(y1-y0)/(x1-x0)),paint),o=new T.Mesh(new T.PlaneGeometry(x1-x0,y1-y0),mat("#ffffff",.5,0,{map:t,emissive:"#ffffff",emissiveMap:t,emissiveIntensity:light}));o.position.set((x0+x1)/2,(y0+y1)/2,z);fronts.add(o);};
     const serif="'Noto Serif TC','Songti TC',serif",sans="'Noto Sans TC',sans-serif";
-    for(const [x,no] of [[70.2,"C1"],[K.DOOR[1]+3.1,"C2"]]){box(fronts,steel,x-.3,x+.3,.05,2.25,WALL+.5,WALL+.66);
+    for(const [x,no] of [[56.5,"C1"],[K.DOOR[1]+3.1,"C2"]]){box(fronts,steel,x-.3,x+.3,.05,2.25,WALL+.5,WALL+.66);
       face_(x-.25,x+.25,1.3,2.2,WALL+.69,(c,w,h)=>{c.fillStyle="#edeeec";c.fillRect(0,0,w,h);c.fillStyle="#26303c";c.fillRect(0,0,w,h*.24);c.fillStyle="#f4f4f0";c.textAlign="center";c.font=`700 ${h*.11}px ${serif}`;c.fillText("紅磡站",w/2,h*.13);c.font=`500 ${h*.055}px ${sans}`;c.fillText("Hung Hom Station",w/2,h*.2);c.fillStyle="#7fa6c9";c.fillRect(w*.18,h*.34,w*.64,h*.44);c.fillStyle="#ffffff";c.font=`600 ${h*.3}px ${sans}`;c.fillText(no,w/2,h*.67);});
       face_(x-.25,x+.25,.35,1.25,WALL+.69,(c,w,h)=>{c.fillStyle="#26303c";c.fillRect(0,0,w,h);c.fillStyle="#f4f4f0";c.textAlign="center";c.font=`700 ${h*.09}px ${serif}`;c.fillText("服務時間",w/2,h*.12);c.font=`500 ${h*.045}px ${sans}`;c.fillText("Service hours",w/2,h*.18);c.fillRect(w*.08,h*.24,w*.84,h*.66);c.fillStyle="#9aa3ad";for(let k=0;k<11;k++)c.fillRect(w*.14,h*(.3+k*.053),w*(k%4?.72:.4),h*.018);});}
     const bx=K.DOOR[0];face_(bx+1.78,bx+3.2,1.4,2.45,WALL+.1,(c,w,h)=>{c.fillStyle="#f4f3ee";c.fillRect(0,0,w,h);const q=hk.rng(31);for(let row=0;row<4;row++)for(let k=0;k<7;k++){c.fillStyle=["#b9c0c4","#c7a99a","#a8b9a4","#d0c49a"][Math.floor(q()*4)];c.fillRect(w*(.2+k*.105),h*(.22+row*.15),w*.075,h*.055);}
       c.strokeStyle="#b5272d";c.lineWidth=w*.014;for(const [x,y,up] of [[.11,.27,1],[.11,.55,0]]){c.beginPath();if(up){c.moveTo(w*x,h*(y+.06));c.lineTo(w*x,h*(y-.05));c.moveTo(w*(x-.03),h*(y-.01));c.lineTo(w*x,h*(y-.05));c.lineTo(w*(x+.03),h*(y-.01));}else{c.moveTo(w*(x+.04),h*y);c.lineTo(w*(x-.04),h*y);c.moveTo(w*(x-.01),h*(y-.05));c.lineTo(w*(x-.04),h*y);c.lineTo(w*(x-.01),h*(y+.05));}c.stroke();}
       c.strokeStyle="#9dbd3a";for(const [x,rr] of [[.2,.16],[.93,.13]]){c.beginPath();c.arc(w*x,h*1.02,w*rr,Math.PI,0);c.stroke();}c.strokeStyle="#c33a4a";c.beginPath();c.arc(w*.04,h*1.02,w*.14,Math.PI*1.1,0);c.stroke();});
-    face_(71.9,73.9,2.42,2.82,WALL+.1,(c,w,h)=>{c.fillStyle="#1e2536";c.fillRect(0,0,w,h);c.textBaseline="middle";c.textAlign="center";c.fillStyle="#f4f4f0";c.font=`600 ${h*.7}px ${sans}`;c.fillText("←",w*.09,h*.5);for(const [x,zh,en,tint] of [[.5,"屯馬綫","Tuen Ma Line","#9c3a2e"],[.8,"東鐵綫","East Rail Line","#6ba9d4"]]){c.fillStyle=tint;c.fillRect(w*(x-.13),h*.12,w*.26,h*.76);c.fillStyle="#ffffff";c.font=`700 ${h*.36}px ${serif}`;c.fillText(zh,w*x,h*.38);c.font=`500 ${h*.17}px ${sans}`;c.fillText(en,w*x,h*.72);}});}
+    const lines=arrow=>(c,w,h)=>{c.fillStyle="#1e2536";c.fillRect(0,0,w,h);c.textBaseline="middle";c.textAlign="center";c.fillStyle="#f4f4f0";c.font=`600 ${h*.7}px ${sans}`;c.fillText(arrow,w*.09,h*.5);for(const [x,zh,en,tint] of [[.5,"屯馬綫","Tuen Ma Line","#9c3a2e"],[.8,"東鐵綫","East Rail Line","#6ba9d4"]]){c.fillStyle=tint;c.fillRect(w*(x-.13),h*.12,w*.26,h*.76);c.fillStyle="#ffffff";c.font=`700 ${h*.36}px ${serif}`;c.fillText(zh,w*x,h*.38);c.font=`500 ${h*.17}px ${sans}`;c.fillText(en,w*x,h*.72);}};
+    face_(57.85,59.85,2.42,2.82,WALL+.1,lines("←"));
+    // The same board on the north face, in the first bay from the corner (2026-10).
+    face_(0,2,2.42,2.82,0,lines("↑"));{const o=fronts.children.at(-1);o.rotation.y=Math.PI/2;o.position.x=N+.11;o.position.z=WALL-1.35;}}
 
   // ---- Age: water marks under the white edge, black spots under the sheet of the overhang, dust on paint ------------------
   const aged=P.weather({hk});
   aged(M.edge,"paint",{runs:.55,foot:0,broad:.08,top:.35});aged(M.lining,"paint",{runs:.05,foot:0,broad:.14,mould:.38});                       // not the steel: the shared part darkens everything under cover, and the hall is lit
-  aged(M.louvre,"paint",{runs:.35,foot:.2});aged(M.panel,"paint",{runs:.28,foot:.35});aged(M.board,"paint",{runs:.12,foot:.2});
+  aged(M.board,"paint",{runs:.12,foot:.2});
   // The west wall is known from the official model only: plain render above the older station, with our own faint joints and rain marks.
   hk.masonry(M.inside,3.29,2.7);aged(M.inside,"plaster",{runs:.45,foot:.1,broad:.16});
   aged.finish(root);

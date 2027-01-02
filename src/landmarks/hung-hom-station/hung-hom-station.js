@@ -127,17 +127,16 @@ window.buildHungHomStation=detail=>{
   // Three ways in, each in the middle of a bay; C3 is drawn from the station plan and the rhythm of the other two.
   const DOOR=[62.655,-3.145,-68.945],GAP=BAY/2-.04,LINTEL=SILL+ROW*3,clearOf=x=>!DOOR.some(d=>Math.abs(x-d)<GAP),solid=[];
   {let from=S;for(const d of [...DOOR].reverse()){solid.push([from,d-GAP]);from=d+GAP;}solid.push([from,N]);}
-  const SHOPS=[[22.8,36.2],[-33.9,-19],[-55.1,-41.9]],glazed=far?solid:solid.flatMap(([a,b])=>{const out=[];for(const [c,d] of SHOPS.filter(([c,d])=>c>a&&d<b).sort((p,q)=>p[0]-q[0])){out.push([a,c]);a=d;}out.push([a,b]);return out;}),base=x=>!far&&SHOPS.some(([a,b])=>x>a&&x<b)?3.3:SILL;
-  for(const [a,b] of glazed)pane(a,WALL,b,WALL,SILL,LINTEL);pane(S,WALL,N,WALL,LINTEL,HEAD);
+  for(const [a,b] of solid)pane(a,WALL,b,WALL,SILL,LINTEL);pane(S,WALL,N,WALL,LINTEL,HEAD);
   // Clerestory: from the head of the wall to the wave.
   // At both ends it stands back under the tube of the last valley, so that tube and rib feet are out in the open.
   const back=[-73.45,73.72];
   {const xs=steps(...back,far?.8:.4);for(const z of [WALL,BACK]){const low=xs.map(x=>[x,z===WALL?HEAD:9,z]),up=xs.map(x=>[x,soffit(x),z]);ruled(walls,clear,...(z===WALL?[up,low]:[low,up]));}}
   // A dark joint between two thin aluminium strips outside, a deep dark post inside; below the third row every bay is halved.
   const trim=far?[]:[-.05,.05];
-  for(const x of mullions){box(walls,bar,x-.035,x+.035,base(x),HEAD,WALL,WALL+.06);for(const d of trim)box(walls,cap,x+d-.014,x+d+.014,base(x),HEAD,WALL,WALL+.085);box(walls,bar,x-.07,x+.07,.05,HEAD,WALL-.62,WALL-.1);}
+  for(const x of mullions){box(walls,bar,x-.035,x+.035,SILL,HEAD,WALL,WALL+.06);for(const d of trim)box(walls,cap,x+d-.014,x+d+.014,SILL,HEAD,WALL,WALL+.085);box(walls,bar,x-.07,x+.07,.05,HEAD,WALL-.62,WALL-.1);}
   if(!far)for(const x0 of mullions){const x=x0-BAY/2;if(x<S+.2||!clearOf(x)||BOX.some(([a,b])=>x>a&&x<b))continue;box(walls,bar,x-.03,x+.03,SILL,LINTEL,WALL,WALL+.06);for(const d of trim)box(walls,cap,x+d-.014,x+d+.014,SILL,LINTEL,WALL,WALL+.085);}
-  for(const y of rows)for(const [a,b] of y<LINTEL-.1?glazed:[[S,N]]){if(far){box(walls,cap,a,b,y-.03,y+.03,WALL,WALL+.07);continue;}box(walls,bar,a,b,y-.03,y+.03,WALL,WALL+.055);for(const d of trim)box(walls,cap,a,b,y+d-.014,y+d+.014,WALL,WALL+.08);}
+  for(const y of rows)for(const [a,b] of y<LINTEL-.1?solid:[[S,N]]){if(far){box(walls,cap,a,b,y-.03,y+.03,WALL,WALL+.07);continue;}box(walls,bar,a,b,y-.03,y+.03,WALL,WALL+.055);for(const d of trim)box(walls,cap,a,b,y+d-.014,y+d+.014,WALL,WALL+.08);}
   for(let i=1;i<90;i++){const x=M0-BAY/2*i;box(walls,bar,x-.05,x+.05,HEAD,soffit(x)+.05,WALL-.12,WALL+.04);if(i%2===0)box(walls,bar,x-.07,x+.07,9,soffit(x)+.05,BACK-.1,BACK+.1);}
   box(walls,bar,S-.1,N+.1,HEAD-.02,HEAD+.24,WALL-.3,WALL+.14);box(walls,cap,S-.1,N+.1,HEAD-.16,HEAD-.02,WALL-.2,WALL+.1);for(const [a,b] of solid)box(walls,dark,a,b,0,SILL,WALL-.2,WALL+.06);
   // White shelf inside at the head of the wall (2025-07).
@@ -164,15 +163,13 @@ window.buildHungHomStation=detail=>{
   box(walls,inside,S,N,0,8.1,BACK-.05,BACK+.1);box(walls,cap,S,N,8.1,9,BACK-.1,BACK+.1);
 
   // ---- Shop boxes, doors and what stands in the hall ----------------------------------------------------------
-  // Stainless band over green boards and lit shop windows, in the lengths read off 2021-02, 2022-05 and 2022-11. South of door C2
-  // only the first board and the pane beside it are photographed; the rest there repeats the measured lengths.
-  const FILM=[[11.7,20.3],[20.75,22.5],[38.8,54.25],[-18.6,-14.95],[-41.6,-34.2],[-61.05,-55.4]];
+  // Stainless band over green boards: in the two newest photographs of them (2022-05, 2022-11) the boards run on without a gap, where
+  // in 2021-02 a shop window was still open. Three lengths in the north part, read off both; in the south part only the first is seen.
+  const FILM=[[11.75,20.75],[21.25,39.6],[40.05,54.25],[-32.6,-14.95],[-46.6,-33.05],[-61.05,-47.05]];
   for(const [a,b] of BOX)box(fronts,band,a,b,3.3,3.95,WALL,WALL+.5);
   for(const [a,b] of FILM){box(fronts,board,a+.06,b-.06,.12,3.26,WALL+.3,WALL+.42);box(fronts,dark,a,b,0,.1,WALL+.2,WALL+.44);for(const x of [a,b])box(fronts,band,x-.06,x+.06,0,3.3,WALL+.1,WALL+.47);
     // Two dark pull bars at the leaves that open.
-    if(!far&&b-a>3)for(const x of b-a>8?[a+1.05,b-1.05]:[a+1.35])for(const d of [-.13,.13])box(fronts,dark,x+d-.045,x+d+.045,.45,2.95,WALL+.425,WALL+.5);}
-  box(fronts,dark,36.26,38.74,0,3.3,WALL+.1,WALL+.34);
-  if(far)for(const [a,b] of SHOPS){box(fronts,slab,a,b,.1,3.3,WALL+.1,WALL+.2);box(fronts,lamp,a+.3,b-.3,2.5,2.62,WALL+.2,WALL+.24);for(let x=a;x<=b+.01;x+=(b-a)/5)box(fronts,bar,x-.06,x+.06,0,3.3,WALL+.2,WALL+.3);}
+    if(!far&&b-a>3)for(const x of [a+1.1,b-(b-a>12?.8:99)].filter(x=>x>a))for(const d of [-.13,.13])box(fronts,dark,x+d-.045,x+d+.045,.45,2.95,WALL+.425,WALL+.5);}
   const steelDoor=mat("#cfccc6",.3,.2,{side:T.DoubleSide}),whiteBand=mat("#e9e7e0",.5,0,{side:T.DoubleSide});
   for(const x of DOOR){const R=1.47,z=WALL-.35,seg=far?14:36;
     const ring=(y0,y1,r,material,from=0,to=Math.PI*2)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,y1-y0,far?seg:Math.ceil(seg*(to-from)/6.28),1,true,from,to-from),material);o.position.set(x,(y0+y1)/2,z);fronts.add(o);};
@@ -208,7 +205,7 @@ window.buildHungHomStation=detail=>{
     const o=new T.Mesh(new T.ShapeGeometry(ring).rotateX(-Math.PI/2),paving);hk.masonry(paving,.2,.1,1);o.position.y=-.02;for(const [a,b,c,d] of [[S,N,WALL-.2,WALL-.02],[S,N,BACK-.04,BACK+.1],[N-.24,N-.01,BACK,WALL],[S+.01,S+.24,BACK,WALL]])box(g,dark,a,b,-.1,.045,c,d);o.receiveShadow=true;g.add(o);}
   if(far)box(hall,lamp,S+7,62,2.9,2.94,-4,-3.6);
   else window.buildHungHomHall({T,hk,clad,root,far,detail,hall,roof,walls,fronts,mat,box,mesh,ruled,steps,troughs,L,S,N,WALL,BACK,DECK,BOX,DOOR,OVAL,INNER,RIBS,PANE,skyTop,soffit,rim,
-    FILM,SHOPS,red_,rimLight,boxFace,boxDisc,shade,M:{floor,post,bar,cap,band,dark,lamp,green,steelDoor,whiteBand,fascia,maroon,slab,ceiling,lining,edge,rib,sheet,louvre,panel,board,skylight,daylight,clear,inside}});
+    FILM,red_,rimLight,boxFace,boxDisc,shade,M:{floor,post,bar,cap,band,dark,lamp,green,steelDoor,whiteBand,fascia,maroon,slab,ceiling,lining,edge,rib,sheet,louvre,panel,board,skylight,daylight,clear,inside}});
   flush();
 
   root.userData.detailViews={

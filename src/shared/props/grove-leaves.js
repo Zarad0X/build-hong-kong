@@ -66,39 +66,81 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
     cell("royal", (W, H) => frond(W, H, 58, .5, [78, 108, 52])); cell("date", (W, H) => frond(W, H, 74, .16, [84, 106, 64]));
     cell("fan", S => { const n = 36, o = [S / 2, S * .74]; for (const pass of [0, 1]) for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i / (n - 1) - .5) * 4.5 + (r() - .5) * .04, l = S * (.44 + .3 * Math.cos((a + Math.PI / 2) * .5)) * (.9 + .12 * r()); leaf(o[0], o[1], a, l, 22, vary([92, 122, 58], 10), (pass ? 1 : .66) * (.82 + .3 * r())); } });
   }
-  const map = painted("grove-leaves", SIZE, SIZE, draw, { repeat: false });
-  const leafMat = once("grove-leaf-material", () => {
-    const m = foliage(new T.MeshStandardMaterial({ map, alphaTest: .5, side: T.DoubleSide, roughness: .74, metalness: 0, vertexColors: true }), SIZE, SIZE), before = m.onBeforeCompile;
-    m.name = "grove_leaves"; m.customProgramCacheKey = () => "hk-prop-grove-v1";
+  // A second sheet, painted only where a tree needs it: sprays that hang. Units of 512 pixels.
+  // hang: shoots that end in an umbrella of drooping leaves 12 to 15 cm long (Science Museum Road, 2022-07); narrow: twigs of a paperbark with leaves of 6 to 8 cm by 1 (2019-06).
+  const HANG = { hang: { at: [0, 0, 1, 1], metres: 1.3 }, hang2: { at: [1, 0, 1, 1], metres: 1.3 }, narrow: { at: [0, 1, 1, 1], metres: 1.1 }, narrow2: { at: [1, 1, 1, 1], metres: 1.1 } };
+  function drawHang(c) {
+    const r = rng("grove-hanging"), S = 512; c.clearRect(0, 0, 2 * S, 2 * S); c.lineCap = "round";
+    const css = (col, k) => `rgb(${col.map(v => clamp(v * k, 0, 255) | 0)})`;
+    const leaf = (x, y, a, len, wid, col, k) => { c.save(); c.translate(x, y); c.rotate(a); for (const q of [-1, 1]) { c.fillStyle = css(col, k * (q < 0 ? 1.14 : .86)); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(len * .3, q * wid * .68, len * .7, q * wid * .55, len, 0); c.closePath(); c.fill(); } c.restore(); };
+    const twig = (x0, y0, x1, y1, w, k) => { c.strokeStyle = css([92, 80, 60], k); c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2, Math.min(y0, y1) - 10, x1, y1); c.stroke(); };
+    const inside = (name, paint) => { const [x, y] = HANG[name].at; c.save(); c.beginPath(); c.rect(x * S + 2, y * S + 2, S - 4, S - 4); c.clip(); c.translate(x * S, y * S); paint(); c.restore(); };
+    for (const name of ["hang", "hang2"]) inside(name, () => {
+      // The lower shoots first: every umbrella hangs over the one below it.
+      const tips = Array.from({ length: 17 }, (_, i) => { const a = i * 2.399963 + r(), d = S * .39 * Math.sqrt((i + .5) / 17) * (.7 + .4 * r()); return [S / 2 + Math.cos(a) * d, S * .44 + Math.sin(a) * d * .92]; }).sort((a, b) => b[1] - a[1]);
+      for (const [x, y] of tips) twig(S / 2, S * .6, x, y, 2.6, .6);
+      tips.forEach(([x, y], i) => { const k = .58 + .46 * i / 17, n = 9 + Math.floor(r() * 4), turn = (r() - .5) * .5; for (let j = 0; j < n; j++) { const t = (j * 7 % n + .5) / n, a = Math.PI / 2 + (t - .5) * 2.9 + turn * .5 + (r() - .5) * .25, side = Math.abs(t - .5) * 2, young = r() < .22; leaf(x + (r() - .5) * 5, y + (r() - .5) * 5, a, 46 + 14 * r() - 8 * side, 16 + 4 * r(), young ? [142, 160, 82] : [88, 116, 56], k * (.78 + .3 * side + .24 * r())); } });
+    });
+    for (const name of ["narrow", "narrow2"]) inside(name, () => {
+      // Short twigs all over the card, each hanging to its own side; no common centre, so that cards do not read as rosettes.
+      for (let i = 0; i < 36; i++) {
+        const k = .5 + .56 * i / 36, a = i * 2.399963 + r(), d = S * .36 * Math.sqrt((i * 13 % 36 + .5) / 36) * (.7 + .4 * r()), x0 = S / 2 + Math.cos(a) * d, y0 = S * .42 + Math.sin(a) * d * .88, b = Math.PI / 2 + (x0 / S - .5) * 1.9 + (r() - .5) * 1.5, l = 52 + 52 * r(), x1 = x0 + Math.cos(b) * l, y1 = y0 + Math.sin(b) * l, n = 9 + Math.floor(l / 14);
+        twig(x0, y0, x1, y1, 1.5, k);
+        for (let j = 0; j < n; j++) { const t = .06 + .94 * j / (n - 1); leaf(mix(x0, x1, t), mix(y0, y1, t) - 8 * t * (1 - t), b + (j % 2 ? 1 : -1) * (.3 + .5 * r()), 28 + 12 * r(), 5.6 + 1.2 * r(), r() < .14 ? [132, 150, 92] : [86, 110, 66], k * (.78 + .36 * r())); }
+      }
+    });
+  }
+  const sheetMat = (key, name, size, paint, cells, unit) => once(key, () => {
+    const map = painted(name, size, size, paint, { repeat: false }), m = foliage(new T.MeshStandardMaterial({ map, alphaTest: .5, side: T.DoubleSide, roughness: .74, metalness: 0, vertexColors: true }), size, size), before = m.onBeforeCompile;
+    m.name = "grove_leaves"; m.customProgramCacheKey = () => "hk-prop-grove-v1-" + size;
     m.onBeforeCompile = s => { before(s); s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb/=clamp(diffuseColor.a,.2,1.);").replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\nmaterial.specularColor*=.1;material.specularF90*=.1;"); };
     // For tools/leaves.mjs: what one card of each cell may measure.
-    m.userData.leafCards = { width: SIZE, height: SIZE, cells: Object.entries(CELL).map(([name, { at, metres }]) => ({ name, x: at[0] * U, y: at[1] * U, w: at[2] * U, h: at[3] * U, metres })) };
+    m.userData.leafCards = { width: size, height: size, cells: Object.entries(cells).map(([name, { at, metres }]) => ({ name, x: at[0] * unit, y: at[1] * unit, w: at[2] * unit, h: at[3] * unit, metres })) };
     return m;
   });
-  const depthMat = once("grove-leaf-depth", () => new T.MeshDepthMaterial({ map, alphaTest: .5, depthPacking: T.RGBADepthPacking, side: T.DoubleSide }));
+  const shade = (key, m) => once(key, () => new T.MeshDepthMaterial({ map: m.map, alphaTest: .5, depthPacking: T.RGBADepthPacking, side: T.DoubleSide }));
+  const leafMat = sheetMat("grove-leaf-material", "grove-leaves", SIZE, draw, CELL, U), depthMat = shade("grove-leaf-depth", leafMat);
+  const hangMat = () => sheetMat("grove-hang-material", "grove-hanging", 1024, drawHang, HANG, 512);
+  // Bark of an old paperbark: cream plates lying over each other, loose along one edge, dark clefts between them, rust where a piece has just come off (2019-06).
+  const peelMat = () => once("grove-peel", () => {
+    const map = painted("grove-peeling-bark", 512, 1024, (c, W, H) => {
+      const r = rng("grove-peel"); c.fillStyle = "#8d7a63"; c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 620; i++) {
+        const x = r() * W, y = r() * H, w = 14 + 62 * r() * r(), h = 60 + 260 * r() * r(), q = r(), col = i < 90 ? [96, 78, 62] : q < .5 ? [222, 211, 190] : q < .82 ? [203, 188, 163] : q < .965 ? [184, 165, 138] : [178, 134, 98], k = .86 + .2 * r(), slant = (r() - .5) * 26, edge = Array.from({ length: 7 }, () => (r() - .5) * 9);
+        for (const ox of [0, -W]) for (const oy of [0, -H]) {
+          if (x + ox + w + 30 < 0 || y + oy + h < 0) continue;
+          const path = (dx, grow) => { c.beginPath(); for (let j = 0; j < 7; j++) c.lineTo(x + ox + dx + edge[j] * .6 + slant * j / 6, y + oy + h * j / 6); for (let j = 6; j >= 0; j--) c.lineTo(x + ox + dx + w * (.55 + .45 * Math.sin(Math.PI * (.1 + .8 * j / 6))) + grow + edge[6 - j] + slant * j / 6, y + oy + h * j / 6); c.closePath(); c.fill(); };
+          c.fillStyle = "rgba(66,50,38,.5)"; path(2, 3); c.fillStyle = `rgb(${col.map(v => Math.min(255, v * k) | 0)})`; path(0, 0);
+        }
+        c.fillStyle = `rgba(92,74,56,${.25 + .3 * r()})`; c.fillRect(x + w * .3, y + h * .1, 1.2, h * .6);
+      }
+    });
+    const m = new T.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 2.6, roughness: .95, side: T.DoubleSide, vertexColors: true }); m.name = "grove_peeling_bark"; return m;
+  });
   const barkMap = painted("grove-bark", 128, 512, (c, w, h) => { const r = rng("grove-bark"); c.fillStyle = "#b9b2a6"; c.fillRect(0, 0, w, h); for (let k = 0; k < 1500; k++) { const v = 110 + r() * 120; c.fillStyle = `rgba(${v},${v * .96},${v * .9},.34)`; c.fillRect(r() * w, r() * h, 1 + r() * 3, 6 + r() * 34); } });
   const ringMap = painted("grove-palm-bark", 128, 512, (c, w, h) => { const r = rng("grove-rings"); c.fillStyle = "#c4beb2"; c.fillRect(0, 0, w, h); for (let k = 0; k < 700; k++) { const v = 130 + r() * 110; c.fillStyle = `rgba(${v},${v * .97},${v * .9},.25)`; c.fillRect(r() * w, r() * h, 3 + r() * 9, 2 + r() * 12); } for (let y = 6; y < h; y += 20 + r() * 9) { c.fillStyle = "rgba(60,54,44,.42)"; c.fillRect(0, y, w, 2.4); c.fillStyle = "rgba(240,236,224,.3)"; c.fillRect(0, y + 3, w, 2); } });
   // Bark and the dark inside of a bush do not mirror the sky, however flat the view across them.
   const woodMat = once("grove-wood", () => { const m = new T.MeshStandardMaterial({ map: barkMap, bumpMap: barkMap, bumpScale: 1.4, roughness: .94, vertexColors: true }); m.customProgramCacheKey = () => "hk-prop-grove-wood"; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\nmaterial.specularColor*=.1;material.specularF90*=.1;"); }; return m; });
   const palmMat = once("grove-palm-wood", () => new T.MeshStandardMaterial({ map: ringMap, bumpMap: ringMap, bumpScale: 1.4, roughness: .9, vertexColors: true }));
 
-  const leaves = builder(), wood = builder(), stem = builder(), near = key => rng(seed + "/" + key);
-  const uv = name => { const [x, y, w, h] = CELL[name].at; return [x * U / SIZE, 1 - (y + h) * U / SIZE, w * U / SIZE, h * U / SIZE]; };
+  const leaves = builder(), hung = builder(), wood = builder(), stem = builder(), peel = builder(), near = key => rng(seed + "/" + key);
+  const uv = name => { const [x, y, w, h] = (CELL[name] ?? HANG[name]).at, k = CELL[name] ? U / SIZE : .5; return [x * k, 1 - (y + h) * k, w * k, h * k]; };
   function card(centre, face, up, name, size, normal, tint, r) {
-    const right = V(0, 0, 0).crossVectors(up, face).normalize(), [u0, v0, du, dv] = uv(name), flip = r() < .5, ids = [], [, , w, h] = CELL[name].at, high = size * h / w;
+    const right = V(0, 0, 0).crossVectors(up, face).normalize(), [u0, v0, du, dv] = uv(name), flip = r() < .5, ids = [], [, , w, h] = (CELL[name] ?? HANG[name]).at, into = CELL[name] ? leaves : hung, high = size * h / w;
     for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
       const p = centre.clone().addScaledVector(right, (x - .5) * size).addScaledVector(up, (y - .5) * high);
-      ids.push(leaves.vert(p.x, p.y, p.z, tint, u0 + du * (flip ? 1 - x : x), v0 + dv * y, [normal.x, normal.y, normal.z])); leaves.attr("card", [face.x, face.y, face.z]);
+      ids.push(into.vert(p.x, p.y, p.z, tint, u0 + du * (flip ? 1 - x : x), v0 + dv * y, [normal.x, normal.y, normal.z])); into.attr("card", [face.x, face.y, face.z]);
     }
-    leaves.tri(ids[0], ids[1], ids[2]); leaves.tri(ids[0], ids[2], ids[3]);
+    into.tri(ids[0], ids[1], ids[2]); into.tri(ids[0], ids[2], ids[3]);
   }
   const limb = (into, pts, r0, r1, sides, col) => tube(into, pts, t => mix(r0, r1, Math.pow(t, .8)), sides, typeof col === "function" ? col : () => col, { uRepeat: Math.max(1, Math.round(r0 * 9)), vScale: 1.8 });
   const jit = r => V(r() - .5, r() - .5, r() - .5);
 
-  function tree(x, y, z, height, { kind = "camphor", spread, lean = .04, thin = 0, leaf = 1, tint, seed: s = 0 } = {}) {
+  function tree(x, y, z, height, { kind = "camphor", spread, lean = .04, thin = 0, leaf = 1, fork, tint, seed: s = 0 } = {}) {
     // leaf: the size of the leaves, 1 = 6 to 11 cm. A closed crown gets more cards to match; an open one stays as airy as it is.
     if (!(leaf >= .4 && leaf <= 1)) throw new Error(`HK_PROPS.grove.tree: leaf is .4 to 1, not ${leaf}.`);
     const K = tinted(pick(TREES, kind, "tree"), tint), r = near("tree" + kind + s), R = (spread ?? height * K.wide * (.88 + .24 * r())) / 2, depth = height * K.crown, y0 = y + height - depth, la = r() * TAU;
+    if (fork !== undefined && !(K.grown && fork >= 0 && fork <= .7)) throw new Error("HK_PROPS.grove.tree: fork is the height of the first fork, 0 to .7 of the tree, for the kinds roadside and melaleuca.");
     const hue = [.92 + .16 * r(), .94 + .12 * r(), .86 + .24 * r()], at = t => V(x + Math.cos(la) * lean * height * t * t, y + height * t, z + Math.sin(la) * lean * height * t * t), g = height * .017 + .03;
     const bark = p => { const k = (.72 + .4 * noise3(p.x * 4, p.y * 3, p.z * 4, 3)) * (.7 + .3 * smooth(y, y + .6, p.y)); return K.bark.map(v => v * k); };
     const mid = at(1 - K.crown * .5), leafAt = (p, out, k, cell = K.leaf, flat = 0, scale = 1) => {
@@ -141,8 +183,9 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
       }
       return;
     }
-    const fork = 1 - K.crown * .92, foot = at(0).add(V(0, -.2, 0)), split = at(fork);
-    limb(wood, [foot, at(fork * .35), at(fork * .7).add(V((r() - .5) * g * 2, 0, (r() - .5) * g * 2)), split], g * 1.15, g * .82, 8, bark);
+    if (K.grown) return grown({ x, y, z, height, K, R, depth, y0, la, hue, r, s, lean, thin, leaf, fork, bark });
+    const low = 1 - K.crown * .92, foot = at(0).add(V(0, -.2, 0)), split = at(low);
+    limb(wood, [foot, at(low * .35), at(low * .7).add(V((r() - .5) * g * 2, 0, (r() - .5) * g * 2)), split], g * 1.15, g * .82, 8, bark);
     // Lobes: one on top, the rest around it on a flattened dome.
     const n = K.lobes, lobes = [];
     for (let i = 0; i < n; i++) {
@@ -151,7 +194,7 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
       lobes.push({ c: V(mid.x + Math.cos(a) * d, y0 + depth * h, mid.z + Math.sin(a) * d), r: size, v: column ? depth * (.09 + .05 * r()) : Math.min(size * K.flat * 1.05, depth * .5) });
     }
     for (const L of lobes) {
-      const end = L.c.clone().add(V(0, L.v * .2, 0)), from = kind === "paperbark" ? at(clamp((L.c.y - y) / height - .12, fork, .9)) : split, arm = bezier(from, V(mix(from.x, end.x, .45), mix(from.y, end.y, .66), mix(from.z, end.z, .45)), end, 4);
+      const end = L.c.clone().add(V(0, L.v * .2, 0)), from = kind === "paperbark" ? at(clamp((L.c.y - y) / height - .12, low, .9)) : split, arm = bezier(from, V(mix(from.x, end.x, .45), mix(from.y, end.y, .66), mix(from.z, end.z, .45)), end, 4);
       limb(wood, arm, g * .56, .016, 5, bark);
       for (let k = 0; k < 3; k++) { const q = arm[2 + k % 2], o = jit(r).normalize(); o.y = Math.abs(o.y) * .5 + .1; limb(wood, [q, q.clone().add(V(o.x * L.r * .8, o.y * L.v * .9, o.z * L.r * .8))], g * .2, .008, 3, bark); }
     }
@@ -162,6 +205,51 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
         // Not inside another lobe, and little hangs under the crown.
         if (lobes.some((M, m) => m !== i && Math.hypot((p.x - M.c.x) / M.r, (p.y - M.c.y) / M.v, (p.z - M.c.z) / M.r) < .56) || d.y < -.5 && r() < .55) continue;
         const o = V((p.x - mid.x) / R, (p.y - mid.y) / (depth * .5), (p.z - mid.z) / R); leafAt(p, d.clone().multiplyScalar(.65).addScaledVector(o, .55).normalize(), clamp(o.length()));
+      }
+    }
+  }
+
+  // A tree as it grew beside a road: a bent trunk that forks low into a few limbs, twigs that carry separate clumps of
+  // hanging sprays, and an outline with gaps and tufts. Neighbours planted closer than their spread run into one another.
+  function grown({ x, y, z, height, K, R, depth, y0, la, hue, r, s, lean, thin, leaf, fork, bark }) {
+    const G = K.grown, V3 = (a, d, h) => V(Math.cos(a) * d, h, Math.sin(a) * d), at = mix(...G.fork, r()), high = Math.max(.25, height * (fork ?? at)), thick = height * G.girth + .05, bend = height * G.bend * (.7 + .6 * r()), b1 = la + 1.2 + r() * 2, b2 = r() * TAU;
+    const way = t => V(x, y, z).add(V3(la, lean * height * t * t * high / height, t * high)).add(V3(b1, bend * Math.sin(t * 3.3) * Math.min(1, high / height * 3), 0)).add(V3(b2, bend * .4 * Math.sin(t * 6.1), 0));
+    // Ribbed wood of a paperbark, round wood of the others; thick parts of a peeling tree also carry loose plates.
+    const arm = (pts, r0, r1, sides, flare = 0) => {
+      const thickAt = t => mix(r0, r1, Math.pow(t, .8)) + flare * Math.pow(1 - t, 6), rough = (t, a) => G.peel ? 1 + .12 * Math.sin(3 * a + s + t * 3) + .06 * Math.sin(7 * a - t * 5 + s * 2) : 1 + .05 * Math.sin(2 * a + t * 4), peels = G.peel && r0 > .07, closed = flare ? 1 - .9 / (pts.length - 1) : 2;
+      tube(peels ? peel : wood, pts, (t, a) => thickAt(t) * rough(t, a) * (t > closed ? .3 : 1), sides, peels ? p => { const k = (.74 + .3 * noise3(p.x * 2, p.y * 1.3, p.z * 2, 3)) * (.72 + .28 * smooth(y, y + .5, p.y)); return [k, k * .98, k * .94]; } : bark, peels ? { uRepeat: Math.max(1, Math.round(r0 * 5)), vScale: 2.1 } : { uRepeat: Math.max(1, Math.round(r0 * 9)), vScale: 1.8 });
+      if (!peels) return;
+      const long = pts.reduce((v, p, i) => i ? v + p.distanceTo(pts[i - 1]) : 0, 0);
+      for (let i = 0, n = Math.round(long * r0 * 26); i < n; i++) {
+        const t = r() * .86, f = t * (pts.length - 1), k = Math.floor(f), c = pts[k].clone().lerp(pts[k + 1], f - k), a = r() * TAU, rad = thickAt(t) * rough(t, a) + .006, w = (.05 + .1 * r()) / rad * (r() < .5 ? 1 : -1), l = .12 + .34 * r() * r() + .08, lift = .012 + .03 * r(), tone = .74 + .34 * r(), u = r(), ids = [];
+        const along = pts[k + 1].clone().sub(pts[k]).normalize();
+        for (let j = 0; j < 3; j++) for (const [q, e] of [[0, 0], [.6, .35], [1, 1]]) { const b = a + w * q * (.7 + .3 * Math.sin(j * 1.57)), out = V(Math.cos(b), 0, -Math.sin(b)), p = c.clone().addScaledVector(along, -l * j / 2).addScaledVector(out, rad + lift * e * (.35 + .5 * j)); ids.push(peel.vert(p.x, p.y, p.z, [tone, tone * .97, tone * .92], u + q * .05, t * long / 2.1 - l * j / 4.2)); }
+        for (let j = 0; j < 2; j++) for (let q = 0; q < 2; q++) { const v = j * 3 + q; peel.tri(ids[v], ids[v + 1], ids[v + 3]); peel.tri(ids[v + 1], ids[v + 4], ids[v + 3]); }
+      }
+    };
+    const trunk = Array.from({ length: 8 }, (_, i) => way(i / 7)); trunk[0].y -= .2; trunk.push(trunk[7].clone().add(V(0, thick * .8, 0)));
+    const many = (fork ?? at) < .08, limbs = many ? 3 : G.limbs[0] + Math.floor(r() * (G.limbs[1] - G.limbs[0] + 1)), top = trunk[7], mid = V(x, y0 + depth * .5, z).add(V3(la, lean * height * .7, 0)), ends = [];
+    arm(trunk, thick, thick * (many ? 1 : .8), G.peel ? 14 : 9, thick * .35);
+    for (let i = 0; i < limbs; i++) {
+      // Out first, then up; one goes to the top of the crown.
+      const a = la + .6 + (i + .5 * r()) / limbs * TAU, lead = i === 0, end = mid.clone().add(V3(a, R * (lead ? .18 : G.reach * (.8 + .4 * r())), depth * (lead ? .26 : -.06 + .24 * r()))), span = end.distanceTo(top);
+      const path = bezier(top, top.clone().add(V3(a, span * G.out * (lead ? .5 : 1), span * .42)), end, 7).map((p, k) => k && k < 7 ? p.addScaledVector(jit(r), span * .055) : p);
+      arm(path, thick * (many ? .62 : .66 - .05 * limbs + .12 * r()), .035, G.peel ? 10 : 7); ends.push(...path.slice(4));
+      for (let k = 0, n = 2 + Math.floor(r() * 2); k < n; k++) {
+        const q = path[3 + k], b = a + (k % 2 ? 1 : -1) * (.5 + .9 * r()), l = R * (.3 + .3 * r()), tip = q.clone().add(V3(b, l, l * (.35 + .5 * r()))), side = bezier(q, q.clone().add(V3(b, l * .55, l * .05)), tip, 4).map((p, j) => j && j < 4 ? p.addScaledVector(jit(r), l * .1) : p);
+        arm(side, thick * .26, .018, 5); ends.push(...side.slice(1));
+      }
+    }
+    // Clumps over an uneven shell, a few inside; cards enough to cover it once and a half, fewer when the tree is thin.
+    const clump = (.30 + .15 * R) * G.clump, v = depth * .5, area = 4 * Math.PI * Math.pow((Math.pow(R * R, 1.6) + 2 * Math.pow(R * v, 1.6)) / 3, 1 / 1.6), N = Math.max(8, Math.round(area / (Math.PI * clump * clump) * 1.5 * (1 - thin * .8))), cell = HANG[K.leaf], cards = Math.max(4, Math.round(area * G.cover * (1 - thin * .55) / (leaf * leaf) / N));
+    for (let i = 0; i < N; i++) {
+      const Y = 1 - 1.72 * (i + .5) / N, a = i * 2.399963 + la, q = Math.sqrt(Math.max(0, 1 - Y * Y)), loose = 1.04 - G.loose + G.loose * noise3(Math.cos(a) * q * 1.6 + s, Y * 1.6, Math.sin(a) * q * 1.6, 23) + .1 * r(), k = i % 5 === 4 ? loose * .55 : loose, c = V(mid.x + Math.cos(a) * q * R * k, mid.y + Y * v * Math.min(1, k * 1.08), mid.z + Math.sin(a) * q * R * k), cr = clump * (.75 + .5 * r());
+      let near = ends[0], best = Infinity; for (const e of ends) { const d = e.distanceTo(c) * (.7 + .6 * r()); if (d < best) { best = d; near = e; } } const gap = near.distanceTo(c);
+      limb(wood, bezier(near, near.clone().lerp(c, .5).add(V(0, gap * .16, 0)), c, 2), .022 + .006 * gap, .008, 3, bark);
+      for (let j = 0; j < cards; j++) {
+        const d = jit(r).multiplyScalar(2); if (d.length() > 1) d.normalize(); d.y = d.y * .62 + .08; const p = c.clone().addScaledVector(d, cr), o = V((p.x - mid.x) / R, (p.y - mid.y) / v, (p.z - mid.z) / R), out = d.clone().multiplyScalar(.5).addScaledVector(o, .7).normalize();
+        const light = (.36 + .36 * smooth(-.5, .6, d.y) + .24 * smooth(-.8, .9, o.y) + .1 * clamp(o.y)) * mix(.5, 1.06, clamp(o.length())) * (.84 + .32 * r()), face = V(out.x, out.y * .5 + .18, out.z).addScaledVector(jit(r), 1.1).normalize(), up = V((r() - .5) * .5, 1, (r() - .5) * .5); up.addScaledVector(face, -up.dot(face)).normalize();
+        card(p, face, up, r() < .5 ? K.leaf : K.leaf + "2", cell.metres * leaf * (.74 + .26 * r()), out.clone().multiplyScalar(.8).add(V(0, .55, 0)).normalize(), K.tone.map((t, n) => t * hue[n] * light), r);
       }
     }
   }
@@ -247,9 +335,9 @@ window.HK_PROPS.grove.close = function({ group, seed = "grove" }) {
   }
   function plant(name = "grove") {
     const out = [];
-    for (const [b, m, part] of [[leaves, leafMat, "leaves"], [wood, woodMat, "wood"], [stem, palmMat, "stems"]]) {
+    for (const [b, mat, part] of [[leaves, leafMat, "leaves"], [hung, hangMat, "hanging"], [wood, woodMat, "wood"], [peel, peelMat, "bark"], [stem, palmMat, "stems"]]) {
       if (!b.size) continue;
-      const o = new T.Mesh(b.geometry(), m); o.name = `${name}_grove_${part}`; o.castShadow = o.receiveShadow = true; if (m === leafMat) o.customDepthMaterial = depthMat; group.add(o); out.push(o);
+      const m = typeof mat === "function" ? mat() : mat, o = new T.Mesh(b.geometry(), m); o.name = `${name}_grove_${part}`; o.castShadow = o.receiveShadow = true; if (b === leaves) o.customDepthMaterial = depthMat; if (b === hung) o.customDepthMaterial = shade("grove-hang-depth", m); group.add(o); out.push(o);
     }
     return out;
   }

@@ -440,6 +440,8 @@ test("weathering lies over another surface, keeps its program apart and stays of
   assert.equal(keys.size,4,"one program for each surface underneath, whatever the kind");
   assert.throws(()=>aged(new T.MeshStandardMaterial(),"marble"),/plaster, concrete/);
   assert.throws(()=>aged(new T.MeshStandardMaterial(),"plaster",{peel:.3}),/`under`/);
+  assert.throws(()=>aged(new T.MeshStandardMaterial(),"stone",{stain:[.4,.4]}),/`stain` is a colour/);
+  const dyed=new T.MeshStandardMaterial();aged(dyed,"stone",{stain:"#808080"});assert(Math.abs(compile(dyed).uniforms.wStain.value.y-.2159)<.001,"a colour is read as light, not letter by letter");
   const m=new T.MeshStandardMaterial();aged(m,"plaster",{mould:.4,peel:.3,under:"#b6b1a4"});const u=compile(m).uniforms;
   assert.equal(u.wMore.value.w,.4);assert.equal(u.wPeel.value.w,.3);assert.equal(keys.size,4,"mould and peeling need no program of their own");
   const map=await atlasContext();await map.HK_LOADER.loadProps(["weather"],"map");

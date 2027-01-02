@@ -1,0 +1,260 @@
+// 康宏廣場 · Concordia Plaza · 1 Science Museum Road, Tsim Sha Tsui East
+//
+// Metres. +X runs along the south front of the tower (bearing 105.8°), +Y up, +Z to its south side (bearing 195.8°).
+// Origin on the ground at 114.17847, 22.30198; Y 0 is the kerb of Science Museum Road, 4.7 m above Principal Datum.
+// The street front of the podium (the one with the golden name) runs slantwise, from (-38.4, 11.2) to (26.6, 52.5).
+// Plan, heights and openings were measured on the Lands Department record and 3D model; the lowest metres and all
+// colours come from dated photographs: studio/landmarks/concordia-plaza.md.
+window.buildConcordiaPlaza=detail=>{
+  const T=window.THREE,far=detail==="map",root=new T.Group(),hk=window.makeHKFinishes(root,detail);
+  const group=name=>{const g=new T.Group();g.name="concordia-plaza_"+name;root.add(g);return g;};
+  const tower=group("tower"),podium=group("podium"),gilt=group("gold"),roof=group("roof"),ground=group("ground");
+  const std=(color,roughness=.8,metalness=0,more={})=>new T.MeshStandardMaterial({color,roughness,metalness,...more});
+  const clad=window.HK_PROPS.cladding({hk,across:60,roofs:22,seed:"concordia"});
+
+  // ---- measured figures
+  const FOOT=20.5,ROW=(90-20.5)/41,BAY=1.21,TOPB=96.9,TOPP=96.15,LOW=93.5,DECK=92.95,LOBE=89.7; // 41 bands between 20.5 and 90 m
+
+  // ---- materials. Mirror glass: what it shows of the sky, of the zenith and of the houses opposite, read off the photographs.
+  const pane=[BAY,ROW],frame={pane,joint:far?70:45,line:"#8a6c5c",tilt:.28,bow:.45,mirror:.95,uv:true};
+  const PINK={sky:"#e0b0c4",up:"#b98bb2",town:"#5b4450"},BLUE={sky:"#6a9fc6",up:"#3f82b4",town:"#27445f"};
+  const glass=(c,o={})=>clad.glass(std(c.town,.12,.2),{...frame,...c,...o});
+  const NEAR={across:42,roofs:60}; // New East Ocean Centre stands this close on the east side
+  const M={
+    pink:glass(PINK),pinkE:glass(PINK,NEAR),blue:glass(BLUE),blueE:glass(BLUE,NEAR),
+    recess:glass({sky:"#2f4a6a",up:"#22395a",town:"#182838"}), // two walls of the corner mirror each other: 2021-12
+    stone:clad.tile(std("#35343a",.35,.05,{side:T.DoubleSide}),{color:"#35343a",grout:"#1b1b1e",size:[600,900],joint:far?14:7,bond:.5,vary:.10,gloss:.42,uv:true}),
+    band:clad.tile(std("#6d7073",.5),{color:"#6d7073",grout:"#3a3b3d",size:[900,900],joint:6,vary:.05,gloss:.25,uv:true}),
+    gold:std("#b08a4c",.38,.45,{emissive:"#3a2a10",emissiveIntensity:.25}),mullion:std("#8f7150",.45,.4),
+    window:clad.glass(std("#1c2a33",.15,.1),{sky:"#7fa9c4",up:"#4f7d9c",town:"#22313b",pane:[1.5,.85],tilt:.2,bow:.3,mirror:.8,uv:true}),
+    louvre:std("#57432a",.6,.3),dark:std("#15151a",.9,0,{side:T.DoubleSide}),soffit:std("#232228",.7),inside:std("#3b3128",.9,0,{side:T.DoubleSide}),
+    duct:std("#b9862f",.7,0,{emissive:"#5a3c10",emissiveIntensity:.25}),warm:std("#d6b877",.6,0,{emissive:"#c79a4e",emissiveIntensity:.35}),
+    deck:std("#b8a89f",.95),roof:std("#94866f",.95),plant:std("#8b7f6e",.95),slab:std("#9a9086",.9),back:std("#8d8579",.9),chiller:std("#a59c90",.7),fan:std("#7a3f28",.8),
+    floor:std("#6a6762",.95),pave:std("#a5665a",.95)};
+
+  // ---- polygons are gathered by material and built at the end; uv in metres. `out` is the way a face must look.
+  const sheets=new Map(),key=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3();
+  function face(g,m,P,uv,out){
+    const k=g.name+m.uuid;if(!sheets.has(k))sheets.set(k,{g,m,p:[],uv:[]});const s=sheets.get(k);
+    e1.set(P[1][0]-P[0][0],P[1][1]-P[0][1],P[1][2]-P[0][2]);e2.set(P[2][0]-P[0][0],P[2][1]-P[0][1],P[2][2]-P[0][2]);key.crossVectors(e1,e2);
+    const turn=out&&key.x*out[0]+key.y*out[1]+key.z*out[2]<0;
+    for(let i=1;i<P.length-1;i++)for(const n of turn?[0,i+1,i]:[0,i,i+1]){s.p.push(...P[n]);s.uv.push(...(uv?uv[n]:[P[n][0],P[n][2]]));}
+  }
+  // A level polygon [[x,z],…], looking up or down.
+  function flat(g,m,P,y,up=1){
+    const tri=T.ShapeUtils.triangulateShape(P.map(p=>new T.Vector2(...p)),[]);
+    for(const t of tri)face(g,m,t.map(i=>[P[i][0],y,P[i][1]]),null,[0,up,0]);
+  }
+  // An upright wall seen from outside, a to b with the building on the right hand of that way (clockwise on the map).
+  // Panes are fitted to the length, so that a bar stands on every corner.
+  function wall(g,m,a,b,y0,y1,y2=y1,{fit=0,base=0}={}){
+    const d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(...d),u=fit?Math.max(1,Math.round(L/fit))*fit:L;
+    face(g,m,[[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y2,b[1]],[a[0],y1,a[1]]],[[0,y0-base],[u,y0-base],[u,y2-base],[0,y1-base]],[d[1],0,-d[0]]);
+  }
+  const bars=[];
+  const skin=(m,a,b,y0,y1,y2=y1)=>{wall(tower,m,a,b,y0,y1,y2,{fit:BAY,base:FOOT});
+    if(far)return;const d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(...d),n=Math.max(1,Math.round(L/BAY));
+    for(let i=0;i<n;i++){const t=i/n;bars.push([a[0]+d[0]*t,y0,a[1]+d[1]*t,y1+(y2-y1)*t-y0,Math.atan2(d[0],d[1])]);}};
+  const path=(m,P,y0,tops)=>P.slice(1).forEach((b,i)=>skin(m,P[i],b,y0,Array.isArray(tops)?tops[i]:tops,Array.isArray(tops)?tops[i+1]:tops));
+
+  // ======== tower
+  // The high ring: [x, z, top, foot of the wall that begins here, its glass]. Steps at the corners stand on lower roofs.
+  const R=[[-40.1,-8.6,TOPB,DECK,"blue"],[-35.8,-12.8,TOPB,DECK,"blue"],[-32.5,-12.8,96.2,DECK,"blue"],[-32.5,-18.4,97.7,81.3,"recess"],[-32.5,-20.7,98.4,81.3,"recess"],[-30.1,-20.7,97.7,DECK,"blue"],[-24.6,-20.7,96.2,DECK,"blue"],[-24.6,-23.9,TOPB,DECK,"blue"],
+    [-20.3,-28.2,97,FOOT,"blue"],[-2.9,-28.2,97,FOOT,"blueE"],[-1.1,-27,97,FOOT,"blueE"],[1.7,-27,97,FOOT,"blueE"],[5.1,-23.6,97,FOOT,"blueE"],[5.1,-18.1,97,DECK,"blueE"],[0,-13.1,95.2,DECK,"blueE"],[0,-11,95.2,DECK,"pinkE"],[5.6,-5.3,95.2,DECK,"pinkE"],[5.6,-9.7,96.2,LOBE,"pinkE"],[7.2,-8.1,95.3,LOBE,"pinkE"],
+    [9.3,-10.2,TOPP,FOOT,"pinkE"],[15.4,-10.2,TOPP,FOOT,"pinkE"],[16.9,-8.7,TOPP,FOOT,"pinkE"],[16.9,6.7,TOPP,90.1,"pinkE"],[16.2,7.5,92.2,90.1,"pinkE"],[16.2,8.8,92.2,90.1,"pinkE"],[16.9,9.5,TOPP,90.1,"pinkE"],[16.9,13.6,96,90.1,"pinkE"],[14.2,16.3,94.5,90.1,"pinkE"],
+    [14.1,22.3,96,90.1,"pink"],[8.1,22.2,94.4,90.1,"pink"],[7.6,22.8,94.7,90.1,"pink"],[5.4,24.9,TOPP,90.1,"pink"],[1.4,24.9,TOPP,90.1,"pink"],[0,23.6,TOPP,90.1,"pink"],[-1.3,24.9,TOPP,FOOT,"pink"],[-17,24.9,TOPP,FOOT,"pink"],[-18.9,23.7,TOPP,FOOT,"pink"],[-18.9,20.5,TOPP,DECK,"pink"],
+    [-16.1,17.7,95.4,DECK,"pink"],[-16.1,15.8,95.4,DECK,"pink"],[-20.9,11,95.3,DECK,"pink"],[-22.5,11,95.3,DECK,"blue"],[-26.3,14.8,TOPB,FOOT,"blue"],[-32.8,14.8,TOPB,FOOT,"blue"],[-38.4,11.2,TOPB,FOOT,"blue"],[-38.4,8.4,TOPB,FOOT,"blue"],[-40.2,7.3,TOPB,FOOT,"blue"]];
+  const inward=(P,d)=>P.map((p,i)=>{const n=P.length,dir=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l];},a=dir(P[(i+n-1)%n],p),b=dir(p,P[(i+1)%n]),m=[-(a[1]+b[1]),a[0]+b[0]],k=Math.min(1.6,2/Math.max(.2,m[0]**2+m[1]**2))*d;return [p[0]+m[0]*k,p[1]+m[1]*k,p[2]];});
+  const RI=inward(R,.5);
+  R.forEach((a,i)=>{const j=(i+1)%R.length,b=R[j],c=RI[i],d=RI[j];skin(M[a[4]],a,b,a[3],a[2],b[2]);
+    face(tower,M.mullion,[[a[0],a[2],a[1]],[b[0],b[2],b[1]],[d[0],b[2],d[1]],[c[0],a[2],c[1]]],null,[0,1,0]);
+    wall(roof,M.back,d,c,DECK-.2,b[2],a[2]);});
+  // Faces that stop lower: the two bevelled lobes of the north-west corner, the edges of the two courts, the south-east steps.
+  skin(M.blue,[-40.1,-14.3],[-36,-18.4],FOOT,LOW);path(M.recess,[[-36,-18.4],[-30.1,-18.4],[-30.1,-24.3]],FOOT,LOW);path(M.blue,[[-30.1,-24.3],[-26.1,-28.2],[-20.3,-28.2]],FOOT,LOW);
+  skin(M.blue,[-40.1,-8.6],[-40.1,-14.3],FOOT,LOW);
+  skin(M.blueE,[5.1,-18.1],[5.1,-16.6],FOOT,LOW);skin(M.blueE,[5.1,-16.6],[5.1,-10.2],LOBE,LOW);
+  skin(M.pink,[-18.9,20.5],[-18.9,14.9],LOBE,LOW);skin(M.blue,[-18.9,14.9],[-22.5,14.9],LOBE,LOW);skin(M.blue,[-22.5,14.9],[-26.3,14.8],FOOT,LOW);
+  skin(M.pinkE,[16.9,6.7],[16.9,17.4],FOOT,90.1);path(M.pinkE,[[16.9,17.4],[14.2,20.1],[14.1,22.3]],83.2,90.1);path(M.pink,[[14.1,22.3],[12,22.3],[11.5,22.8],[9.3,24.9]],83.2,90.1);skin(M.pink,[9.3,24.9],[-1.3,24.9],FOOT,90.1);
+  path(M.pinkE,[[16.9,17.4],[16.9,23.4],[15.3,25]],FOOT,83.2);skin(M.pink,[15.3,25],[9.3,24.9],FOOT,83.2);
+  // Striped bays where the two colours meet: 21 pink and 20 blue bands, pink first and last.
+  const stripe=(P,p,b)=>P.slice(1).forEach((q,i)=>{for(let k=0;k<41;k++)wall(tower,k%2?b:p,P[i],q,FOOT+k*ROW,FOOT+(k+1)*ROW,undefined,{fit:BAY,base:FOOT});
+    if(!far)for(let k=0;k<42;k++)beam(tower,M.mullion,[P[i][0],FOOT+k*ROW,P[i][1]],[q[0],FOOT+k*ROW,q[1]],.09,.10);});
+  // Pointed fins on four faces; those over the street corner come down in front of the stone.
+  const fin=(m,a,t,b,foot,point)=>{skin(m,a,t,foot,95,93.6);skin(m,t,b,foot,93.6,95);if(point)0;flat(tower,M.dark,[a,t,b],foot,-1);
+    face(tower,m,[[a[0],95,a[1]],[t[0],93.6,t[1]],[b[0],95,b[1]]],null,[0,1,0]);};
+
+  // ======== parts in a frame: a wall from a (u 0) towards b, `out` metres in front of it
+  const frameOf=(a,b,side=1)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/L,(b[1]-a[1])/L],n=[d[1]*side,-d[0]*side];return {L,d,n,at:(u,y,o=0)=>[a[0]+d[0]*u+n[0]*o,y,a[1]+d[1]*u+n[1]*o]};};
+  const rect=(g,m,F,u0,u1,y0,y1,o=0)=>face(g,m,[F.at(u0,y0,o),F.at(u1,y0,o),F.at(u1,y1,o),F.at(u0,y1,o)],[[u0,y0],[u1,y0],[u1,y1],[u0,y1]],[F.n[0],0,F.n[1]]);
+  function box(g,m,F,u0,u1,y0,y1,o0,o1){
+    rect(g,m,F,u0,u1,y0,y1,o1);const q=(P,n)=>face(g,m,P,null,n),f=F.at;
+    q([f(u0,y1,o0),f(u1,y1,o0),f(u1,y1,o1),f(u0,y1,o1)],[0,1,0]);q([f(u0,y0,o0),f(u1,y0,o0),f(u1,y0,o1),f(u0,y0,o1)],[0,-1,0]);
+    for(const [u,s] of [[u0,-1],[u1,1]])face(g,m,[f(u,y0,o0),f(u,y0,o1),f(u,y1,o1),f(u,y1,o0)],[[o0,y0],[o1,y0],[o1,y1],[o0,y1]],[F.d[0]*s,0,F.d[1]*s]);
+  }
+  function beam(g,m,a,b,w,h){const F=frameOf([a[0],a[2]],[b[0],b[2]]);if(Math.abs(a[1]-b[1])<.01)box(g,m,F,0,F.L,a[1]-h/2,a[1]+h/2,-w/2,w/2);
+    else{const f=(t,dy,o)=>{const p=F.at(t*F.L,0,o);return [p[0],a[1]+(b[1]-a[1])*t+dy,p[2]];};for(const o of [-w/2,w/2])face(g,m,[f(0,-h/2,o),f(1,-h/2,o),f(1,h/2,o),f(0,h/2,o)],null,[F.n[0]*Math.sign(o),0,F.n[1]*Math.sign(o)]);for(const s of [-1,1])face(g,m,[f(0,s*h/2,-w/2),f(1,s*h/2,-w/2),f(1,s*h/2,w/2),f(0,s*h/2,w/2)],null,[0,s,0]);}}
+  // A wall with holes [u0,u1,y0,y1,depth,back]: its stone is cut round them, each gets its sides and, if given, a back.
+  function pierced(g,m,F,u0,u1,y0,y1,holes=[]){
+    const cut=(lo,hi,i)=>[...new Set([lo,hi,...holes.flatMap(h=>[h[i],h[i+1]])])].filter(v=>v>=lo&&v<=hi).sort((a,b)=>a-b),U=cut(u0,u1,0),Y=cut(y0,y1,2);
+    for(let j=0;j<Y.length-1;j++){let from=null;for(let i=0;i<U.length;i++){const c=i<U.length-1&&!holes.some(h=>h[0]<U[i+1]-.001&&h[1]>U[i]+.001&&h[2]<Y[j+1]-.001&&h[3]>Y[j]+.001);if(c&&from===null)from=U[i];if(!c&&from!==null){rect(g,m,F,from,U[i],Y[j],Y[j+1]);from=null;}}}
+    for(const [a,b,c,d,deep,back] of holes){const f=F.at,uv=[[0,0],[deep,0],[deep,1],[0,1]];
+      for(const [u,s] of [[a,1],[b,-1]])face(g,m,[f(u,c,0),f(u,c,-deep),f(u,d,-deep),f(u,d,0)],[[0,c],[deep,c],[deep,d],[0,d]],[F.d[0]*s,0,F.d[1]*s]);
+      for(const [y,s] of [[c,1],[d,-1]])if(y>.05)face(g,m,[f(a,y,0),f(b,y,0),f(b,y,-deep),f(a,y,-deep)],[[a,0],[b,0],[b,deep],[a,deep]],[0,s,0]);
+      if(back)rect(g,back,F,a,b,c,d,-deep);}
+  }
+  // The golden tube ladder with an hourglass head that stands beside every window of the podium.
+  function ladder(F,u,y0,y1,head=true,w=.56){
+    for(const s of [-1,1])box(gilt,M.gold,F,u+s*w/2-.05,u+s*w/2+.05,y0,y1-.75,.04,.24);
+    for(let y=y0+.25;y<y1-.8;y+=.45)box(gilt,M.gold,F,u-w/2,u+w/2,y-.035,y+.035,.08,.18);
+    const f=F.at,N=[F.n[0],0,F.n[1]];
+    for(const o of [.24]){for(const s of [-1,1])face(gilt,M.gold,[f(u+s*w/2-.05,y1-.75,o),f(u+s*w/2+.05,y1-.75,o),f(u+.05*s+.04,y1-.34,o),f(u+.05*s-.04,y1-.34,o)],null,N);
+      if(head)face(gilt,M.gold,[f(u-.06,y1-.36,o),f(u+.06,y1-.36,o),f(u+.42,y1,o),f(u-.42,y1,o)],null,N);}
+    if(head)face(gilt,M.gold,[f(u-.42,y1,.24),f(u+.42,y1,.24),f(u+.42,y1,.04),f(u-.42,y1,.04)],null,[0,1,0]);
+  }
+  const rows=(F,u0,u1,Y,o=.1)=>{for(const y of Y)box(gilt,M.gold,F,u0,u1,y-.05,y+.05,-.05,o);};
+  const louvre=(F,u0,u1,y0,y1,o=-.02)=>{rect(podium,M.louvre,F,u0,u1,y0,y1,o);for(let y=y0+.08;y<y1;y+=.2)box(gilt,M.gold,F,u0,u1,y-.03,y+.03,o,o+.10);};
+
+  stripe([[5.1,-16.6],[7.8,-16.6],[9.4,-15.1],[9.3,-10.2]],M.pinkE,M.blueE);stripe([[-18.9,20.5],[-20.7,20.5],[-22.5,19.3],[-22.5,14.9]],M.pink,M.blue);
+  fin(M.blue,[-20.3,-28.2],[-18.8,-29.6],[-17.4,-28.2],14.4);fin(M.blue,[-40.1,-5.6],[-41.7,-7.1],[-40.1,-8.5],14.4);
+  fin(M.pink,[-1.4,24.9],[-2.8,26.3],[-4.3,24.9],20.8);fin(M.pinkE,[16.9,3.9],[18.4,5.4],[16.9,6.8],20.6);
+  flat(tower,M.dark,[[-32.5,-20.7],[-30.1,-20.7],[-30.1,-18.4],[-32.5,-18.4]],81.3,-1);
+
+  // ---- roofs of the tower
+  const TOPRING=[[-40.1,-14.3],[-36,-18.4],[-30.1,-18.4],[-30.1,-24.3],[-26.1,-28.2],[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.1,-10.2],[7.2,-8.1],[9.3,-10.2],[15.4,-10.2],[16.9,-8.7],[16.9,6.7],[16.2,7.5],[16.2,8.8],[16.9,9.5],[16.9,13.6],[14.2,16.3],[14.1,22.3],[8.1,22.2],[7.6,22.8],[5.4,24.9],[1.4,24.9],[0,23.6],[-1.3,24.9],[-17,24.9],[-18.9,23.7],[-18.9,14.9],[-32.8,14.8],[-38.4,11.2],[-38.4,8.4],[-40.2,7.3]];
+  flat(roof,M.roof,TOPRING,DECK);
+  flat(roof,M.roof,[[5.1,-16.6],[7.8,-16.6],[9.4,-15.1],[9.3,-10.2],[7.2,-8.1],[5.1,-10.2]],LOBE);flat(roof,M.roof,[[-18.9,20.5],[-20.7,20.5],[-22.5,19.3],[-22.5,14.9],[-18.9,14.9]],LOBE);
+  flat(roof,M.slab,[[16.9,13.6],[16.9,17.4],[14.2,20.1],[14.2,16.3]],90.1);flat(roof,M.slab,[[12,22.3],[11.5,22.8],[9.3,24.9],[5.4,24.9],[7.6,22.8],[8.1,22.2]],90.1);flat(roof,M.slab,[[1.4,24.9],[-1.3,24.9],[0,23.6]],90.1);flat(roof,M.slab,[[16.9,6.7],[16.9,9.5],[16.2,8.8],[16.2,7.5]],90.1);
+  flat(roof,M.slab,[[16.9,17.4],[16.9,23.4],[15.3,25],[9.3,24.9],[11.5,22.8],[12,22.3],[14.1,22.3],[14.2,20.1]],83.2);
+  const HOUSE=[[2,10.8],[-16.2,10.8],[-26.2,.8],[-26.1,-10.4],[-29.2,-10.4],[-29.2,-16.2],[-27.9,-17.4],[-9.5,-17.3],[-9.5,-14.2],[2.1,-2.5]];
+  HOUSE.forEach((p,i)=>wall(roof,M.plant,p,HOUSE[(i+1)%HOUSE.length],DECK,97.2));flat(roof,M.roof,HOUSE,97.2);
+  const X=frameOf([0,0],[1,0],-1); // u = x, out = z
+  const crate=(g,m,x0,x1,y0,y1,z0,z1)=>box(g,m,X,x0,x1,y0,y1,z0,z1);
+  crate(roof,M.slab,-16.7,-6.5,97.2,97.55,-7.2,4.5);
+  for(const [x0,x1,z0,z1] of [[-36.7,-34.3,-5.6,5.4],[-30.9,-28.5,-5.2,5.7],[4.4,6.8,-1.1,9.8],[10.4,12.8,-5.6,5.5],[-8.7,2.2,15.7,18.1],[-15.5,-4.6,-23.8,-21.3]]){
+    crate(roof,M.chiller,x0,x1,DECK,95.4,z0,z1);const long=x1-x0>z1-z0;
+    for(let i=0;i<8;i++)for(const s of [.27,.73]){const t=(i+.5)/8,x=long?x0+(x1-x0)*t:x0+(x1-x0)*s,z=long?z0+(z1-z0)*s:z0+(z1-z0)*t;crate(roof,M.fan,x-.45,x+.45,95.4,95.46,z-.45,z+.45);}}
+
+  // ======== podium
+  // -- the black base under the tower at the north-west corner, standing back below the bevels
+  const BASE=[[-40.2,7.3],[-40.1,-14.3],[-39.4,-15],[-37.1,-13.3],[-33.5,-16.6],[-33.6,-17.8],[-29.7,-21.8],[-26.6,-21.6],[-26.1,-27.4],[-26.1,-28.2],[-2.9,-28.2]];
+  const TOW=[[-40.1,-14.3],[-36,-18.4],[-30.1,-18.4],[-30.1,-24.3],[-26.1,-28.2],[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.1,-16.6],[7.8,-16.6],[9.4,-15.1],[9.3,-10.2],[15.4,-10.2],[16.9,-8.7],[16.9,23.4],[15.3,25],[-17,24.9],[-18.9,23.7],[-18.9,20.5],[-20.7,20.5],[-22.5,19.3],[-22.5,14.9],[-32.8,14.8],[-38.4,11.2],[-38.4,8.4],[-40.2,7.3]];
+  flat(podium,M.soffit,TOW,FOOT,-1);
+  const belt=(F,u0,u1,Y=[[14,14.95],[5.95,6.85]])=>{for(const [a,b] of Y)box(podium,M.band,F,u0,u1,a,b,-.05,.03);};
+  // west face, along z: u = z + 14.3
+  const W=frameOf([-40.15,-14.3],[-40.15,7.3],-1),wz=z=>z+14.3;
+  pierced(podium,M.stone,W,0,21.6,0,FOOT,[[wz(-3.7),wz(5.85),5.1,11.1,.45,M.dark],[wz(-8.4),wz(-7.2),7.6,11.6,.35,M.dark],[wz(-13.2),wz(-11.2),7.65,10.2,1.2,M.dark],[wz(-13.3),wz(-8.6),19.75,20.35,.8,M.dark],[wz(-4.4),wz(5.85),19.75,20.35,.8,M.dark]]);
+  for(const [a,b] of [[-2.5,.5],[1.65,4.6]]){rect(podium,M.window,W,wz(a),wz(b),6.9,10.9,-.3);rows(W,wz(a)-.15,wz(b)+.15,[6.9,7.75,8.65,9.55,10.5],.12);louvre(W,wz(a),wz(b),5.15,6.55,-.2);}
+  for(const z of [-3.2,1,5.2])ladder(W,wz(z),5.1,11.6);ladder(W,wz(-7.8),7.6,11.6);
+  belt(W,0,21.6,[[14,14.95]]);belt(W,wz(-3.5),21.6,[[2.95,3.1]]);
+  // north face, along x: u = x + 26.1
+  const N=frameOf([-26.1,-28.2],[-2.9,-28.2]),nx=x=>x+26.1;
+  pierced(podium,M.stone,N,0,23.2,0,FOOT,[[nx(-14.1),nx(-4.5),4.85,11.1,.45,M.dark],[nx(-19),nx(-17.8),7.75,11.6,.35,M.dark],[nx(-25),nx(-21.5),7.75,10.2,1.2,M.dark],[nx(-8.3),nx(-4.7),.9,4.5,1.2,null]]);
+  for(const [a,b] of [[-8.7,-5.7],[-13,-10]]){rect(podium,M.window,N,nx(a),nx(b),6.75,10.4,-.3);rows(N,nx(a)-.15,nx(b)+.15,[6.75,7.65,8.55,9.5,10.4],.12);louvre(N,nx(a),nx(b),4.95,6.55,-.2);}
+  for(const x of [-5.1,-9.3,-13.6])ladder(N,nx(x),4.9,11.6);ladder(N,nx(-18.4),7.75,11.6);belt(N,0,23.2,[[14,14.95]]);
+  // recessed corner with the tall window, and the curved two-storey front below it
+  BASE.slice(1,9).forEach((p,i)=>{const q=BASE[i+2],F=frameOf(p,q);if(i===4){pierced(podium,M.stone,F,0,F.L,0,FOOT,[[.7,F.L-.7,8.3,17.8,.5,M.window]]);for(const u of [.95,F.L-.95])ladder(F,u,8.4,17.9,false,.5);rows(F,.9,F.L-.9,[9.6,10.5,11.4,12.3,13.2,14.1,15,15.9,16.8],.05);}
+    else{rect(podium,M.stone,F,0,F.L,0,FOOT);if(i===2||i===6)ladder(F,F.L-1.1,11.7,18.3,false,.6);}belt(F,0,F.L,[[14,14.95]]);});
+  const CURVE=[[-39.7,-15.2],[-38.2,-17.8],[-36.7,-20.3],[-35.8,-21.7],[-34.6,-23],[-33,-24.2],[-30.2,-25.9],[-27.1,-27.6]];
+  CURVE.slice(1).forEach((q,i)=>{const F=frameOf(CURVE[i],q),L=F.L;pierced(podium,M.stone,F,0,L,0,7.5,[[.25,L-.25,1,6.2,.35,M.window]]);belt(F,0,L,[[6.35,7.5]]);
+    for(const u of [.25,L/2,L-.25])box(gilt,M.gold,F,u-.05,u+.05,1,6.2,-.25,.04);rows(F,.25,L-.25,[1,2.2,3.4,4.6,6.2],.02);
+    for(const [u0,u1] of [[.3,L/2],[L/2,L-.3]]){const c=(u0+u1)/2;for(const s of [-1,1])beam(gilt,M.gold,F.at(c+s*(u1-u0)/2,4.6),F.at(c,5.75),.08,.08);}
+    box(gilt,M.gold,F,0,L,8.5,8.62,-.06,.06);box(gilt,M.gold,F,0,L,7.6,7.68,-.04,.04);for(let u=0;u<L;u+=1.1)box(gilt,M.gold,F,u,u+.07,7.5,8.55,-.04,.04);});
+  flat(podium,M.slab,[...CURVE,[-26.6,-21.6],[-29.7,-21.8],[-33.6,-17.8],[-33.5,-16.6],[-37.1,-13.3],[-39.4,-15]],7.5);
+  // stairs along both street sides up to the terrace: parapets with a golden rail
+  const flight=(F,P,deep)=>{for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],q=[F.at(a[0],0,deep),F.at(b[0],0,deep),F.at(b[0],b[1],deep),F.at(a[0],a[1],deep)];face(podium,M.stone,q,[[a[0],0],[b[0],0],[b[0],b[1]],[a[0],a[1]]],[F.n[0],0,F.n[1]]);
+      face(podium,M.stone,[F.at(a[0],0,deep-.3),F.at(b[0],0,deep-.3),F.at(b[0],b[1],deep-.3),F.at(a[0],a[1],deep-.3)],[[a[0],0],[b[0],0],[b[0],b[1]],[a[0],a[1]]],[-F.n[0],0,-F.n[1]]);
+      face(podium,M.band,[F.at(a[0],a[1],deep),F.at(b[0],b[1],deep),F.at(b[0],b[1],deep-.3),F.at(a[0],a[1],deep-.3)],null,[0,1,0]);beam(gilt,M.gold,F.at(a[0],a[1]-.25,deep+.06),F.at(b[0],b[1]-.25,deep+.06),.1,.14);
+      const n=Math.max(1,Math.round(Math.abs(b[1]-a[1])/.165)),lo=v=>Math.max(.05,v-1.05);
+      for(let k=0;k<n;k++){const u0=a[0]+(b[0]-a[0])*k/n,u1=a[0]+(b[0]-a[0])*(k+1)/n,y=Math.max(lo(a[1]+(b[1]-a[1])*k/n),lo(a[1]+(b[1]-a[1])*(k+1)/n));box(podium,M.band,F,Math.min(u0,u1),Math.max(u0,u1),Math.max(0,y-.5),y,.02,deep-.3);}}
+    for(const u of [P[0][0]]){const f=F.at;face(podium,M.stone,[f(u,0,0),f(u,0,deep),f(u,P[0][1],deep),f(u,P[0][1],0)],[[0,0],[deep,0],[deep,P[0][1]],[0,P[0][1]]],[-F.d[0]*Math.sign(P[1][0]-P[0][0]),0,-F.d[1]*Math.sign(P[1][0]-P[0][0])]);}};
+  flight(W,[[wz(-13.7),7.6],[wz(-7.4),7.6],[wz(2),2.05],[wz(5.2),2.05]],1.65);
+  flight(N,[[nx(-24.6),7.75],[nx(-17.6),7.75],[nx(-8.7),2.5],[nx(-6.6),2.5]],2.6);
+  // corner of Science Museum Road with the door of the library under a three-sided soffit
+  {const A=frameOf([-40.2,7.3],[-38.4,8.4],-1),B=frameOf([-38.4,8.4],[-38.4,11.2],-1);
+    rect(podium,M.stone,A,0,A.L,0,FOOT);pierced(podium,M.stone,B,0,B.L,5.85,FOOT,[[.5,2.3,16.1,17.3,.15,M.louvre],[.5,2.3,12.9,14.05,.15,M.louvre]]);for(const F of [A,B])belt(F,0,F.L);
+    const V=[-36.4,10.2],C=frameOf([-38.4,8.4],V,-1),D=frameOf(V,[-38.4,11.2],-1);rect(podium,M.stone,D,0,D.L,0,5.85);pierced(podium,M.stone,C,0,C.L,0,5.85,[[.6,2.2,.25,4.3,.25,M.window]]);for(const u of [.6,1.5,2.2])box(gilt,M.gold,C,u-.06,u+.06,.25,4.3,-.2,.04);rows(C,.6,2.2,[3.1,4.3],.03);
+    flat(podium,M.dark,[[-38.4,8.4],[-38.4,11.2],V],5.85,-1);flat(podium,M.slab,[[-38.4,8.4],[-38.4,11.2],V],.25);face(podium,M.slab,[[-38.4,0,8.4],[-38.4,0,11.2],[-38.4,.25,11.2],[-38.4,.25,8.4]],null,[-1,0,0]);}
+
+  // -- street front with the golden name, along u from the library corner; `s` turns an x of the survey into u
+  const S=frameOf([-38.4,11.2],[26.6,52.5],-1),s=x=>(x+38.4)*S.L/65,TALL=s(-7.7);
+  const niches=Array.from({length:7},(_,i)=>{const x=-33.45+i*2.535;return [s(x),s(x+1.95),16.1,18.4,.7,M.stone];});
+  const bays=[[-34.9,-32.3,5],[-31.4,-28.9,5],[-27.8,-21.9,6.8],[-20.8,-18.3,6.8],[-17.2,-14.8,6.8]];
+  pierced(podium,M.stone,S,0,s(3.2),0,15.3,[...bays.map(([a,b,y])=>[s(a),s(b),y,10.45,.4,M.window]),[s(-25.75),s(-19.8),0,5.9,1,null],[s(-18.3),s(-13.9),0,3.4,2.4,M.inside],[s(-7.9),s(3.2)-.001,0,5.85,1,null],[s(-35.6),s(-31.2),.9,3.3,1.3,M.dark]]);
+  pierced(podium,M.stone,S,0,TALL,15.3,19.6,niches);rect(podium,M.stone,S,TALL,S.L,15.3,17.6);rect(podium,M.stone,S,s(4.35),s(6.2),0,15.3);rect(podium,M.stone,S,s(3.2),s(4.35),0,6.2);
+  rect(podium,M.dark,S,s(3.2),s(4.35),6.2,15.3,-1.5);for(const u of [s(3.2),s(4.35)])face(podium,M.dark,[S.at(u,6.2,0),S.at(u,6.2,-1.5),S.at(u,15.3,-1.5),S.at(u,15.3,0)],null);
+  pierced(podium,M.stone,S,s(6.2),S.L,0,15.3,[[s(6.75),s(24.75),0,9.95,1,null]]);
+  for(const [x] of niches)box(podium,M.stone,S,x+.55,x+1.75,16.1,17.2,-.7,-.15);
+  box(podium,M.stone,S,TALL,S.L+.1,17,17.65,-.4,.28);box(podium,M.stone,S,s(-7.9),s(6.2),5.95,6.3,-.1,.22);
+  box(gilt,M.gold,S,s(-35.8),s(6.2),14.6,15.95,-.05,1.15);belt(S,0,s(-35.8));
+  for(const [a,b,y] of bays){rows(S,s(a)-.1,s(b)+.1,y<6?[5,6.1,7.2,8.3,9.4,10.45]:[6.8,7.7,8.65,9.55,10.45],y<6?.35:.14);if(y<6)louvre(S,s(a),s(b),3.65,4.85,.02);}
+  louvre(S,s(-27.8),s(-25.8),3.65,4.85,.02);louvre(S,s(-19.7),s(-13.9),3.5,6.1,.02);
+  for(const x of [-35.45,-31.95,-28.35])ladder(S,s(x),3.7,11.6);ladder(S,s(-21.3),6.4,11.4,false);for(const x of [-17.8,-14.2])ladder(S,s(x),6.4,11.6);for(const x of [-6.9,-2,2.65])ladder(S,s(x),6.3,11.3);
+  for(const x of [-5.8,-1.2]){louvre(S,s(x),s(x+3.1),9,10.2,.02);louvre(S,s(x+1.3),s(x+3.1),6.7,9,.02);}
+  // The entrance: a round glazed hall, its black column and the canopy over the doors. Plan read off photographs.
+  const ring=(cu,co,r,a0,a1,n)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n,p=S.at(cu+r*Math.sin(a),0,co+r*Math.cos(a));return [p[0],p[2]];});
+  const U0=s(6.75),U1=s(24.75),HALL=ring(U0+15.2,-9.6,8.2,-1.9,.35,8);
+  HALL.slice(1).forEach((q,i)=>{const F=frameOf(HALL[i],q,-1),L=F.L;pierced(podium,M.stone,F,0,L,0,9.95,[[.4,L-.4,0,2.9,.3,M.warm],[.4,L-.4,3.3,9,.3,M.warm]]);
+    for(const u of [.4,L*.38,L/2,L*.62,L-.4])box(gilt,M.gold,F,u-.04,u+.04,0,9,-.25,.02);rows(F,.4,L-.4,[2.85,3.35,4.5,5.6,6.7,7.8,9],.02);});
+  {const o=-1.9,a=U0+11.4;pierced(podium,M.stone,frameOf([S.at(a,0,o)[0],S.at(a,0,o)[2]],[S.at(U1,0,o)[0],S.at(U1,0,o)[2]],-1),0,U1-a,0,6.9,[0,1,2].map(i=>[1+i*3,3.3+i*3,0,5.35,.3,M.warm]));
+    for(let i=0;i<3;i++){const u=a+1+i*3;for(const k of [0,.8,1.15,1.5,2.3])box(gilt,M.gold,S,u+k-.05,u+k+.05,0,5.35,o-.25,o+.03);for(const y of [2.4,3.3,4.3,5.35])box(gilt,M.gold,S,u,u+2.3,y-.05,y+.05,o-.25,o+.03);}
+    box(podium,M.stone,S,a-.6,U1,6.45,6.95,o,1.1);flat(podium,M.stone,[S.at(a,6.95,o),S.at(U1,6.95,o),S.at(U1,6.95,-9.6),S.at(a,6.95,-9.6)].map(p=>[p[0],p[2]]),6.95);
+    const col=new T.Mesh(new T.CylinderGeometry(.6,.6,9.95,far?10:24),M.soffit);col.position.set(...S.at(a-.9,4.97,-1.6));col.name="column";podium.add(col);
+    const end=S.at(a,0,o);wall(podium,M.stone,[end[0],end[2]],[S.at(a,0,-9)[0],S.at(a,0,-9)[2]],0,6.9);
+    face(podium,M.stone,[S.at(U1+.02,0,0),S.at(U1+.02,0,-10),S.at(U1+.02,9.95,-10),S.at(U1+.02,9.95,0)],[[0,0],[10,0],[10,9.95],[0,9.95]]);}
+  // -- east block along the slip road: car park entrances, grilles and ladders; u = 0 at (36.2, -18.4)
+  const E=frameOf([36.2,-18.4],[66.4,-10.5]),ex=x=>(x-36.2)*E.L/30.2;
+  pierced(podium,M.stone,E,0,E.L,0,16.65,[[ex(39.2),ex(47.2),0,4.7,1,null],[ex(49.5),ex(57.6),0,4.7,1,null],[ex(40.1),ex(45.9),6.1,10.9,.3,M.dark],[ex(50.4),ex(56.2),6.1,10.9,.3,M.dark]]);
+  belt(E,0,E.L,[[14,14.8],[5.8,6.1]]);box(podium,M.stone,E,0,E.L,16,16.7,-.3,.35);
+  for(const [a,b] of [[40.1,45.9],[50.4,56.2]]){rows(E,ex(a),ex(b),[6.3,7.7,9.2,10.5],.08);for(let i=0;i<=10;i++){const u=ex(a+(b-a)*i/10);box(gilt,M.gold,E,u-.03,u+.03,6.1,10.9,-.1,0);}louvre(E,ex(a)-1,ex(b)+1,4.9,5.7,.02);}
+  for(const x of [39.6,46.5,49.9,56.9,63.7])ladder(E,ex(x),5.9,11.5);louvre(E,ex(62.5),ex(65),2.7,5.7,.02);
+  // party wall with New East Ocean Centre
+  wall(podium,M.stone,[66.4,-10.5],[66.5,-10.1],0,16.65);wall(podium,M.stone,[66.5,-10.1],[26.6,52.5],0,16.65,16.65);
+  // -- bus hall: open to the north under the tower, its windows above, the golden truss in front
+  const H=frameOf([5.2,-12],[29.8,-12]),hx=x=>x-5.2;
+  pierced(podium,M.stone,H,0,24.6,0,19.6,[[hx(16.6),hx(27.1),0,6.1,.8,null],[hx(16.6),hx(27.1),6.6,10.2,.4,M.window],[hx(8.2),hx(15.9),0,6.1,.8,null],[hx(8.2),hx(15.9),6.6,10.2,.4,M.window]]);
+  wall(podium,M.stone,[-2.1,-27.6],[-1.8,-12.2],0,10.6);wall(podium,M.stone,[-1.8,-12.2],[5.2,-12],6.1,10.6);
+  for(const [a,b] of [[[-2.9,-28.2],[-1.1,-27]],[[-1.1,-27],[1.7,-27]],[[1.7,-27],[5.1,-23.6]]])wall(podium,M.stone,a,b,10.6,FOOT);
+  {const F=frameOf([5.1,-23.6],[5.1,-12]);pierced(podium,M.stone,F,0,F.L,10.6,FOOT,[[1,2.8,18.3,19.5,.15,M.louvre],[1,2.8,15.9,17.1,.15,M.louvre],[1,2.8,12.7,14,.15,M.louvre]]);}
+  flat(podium,M.soffit,[[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.2,-12],[-1.8,-12.2]],10.6,-1);
+  for(const [x,z] of [[4.4,-23],[4.4,-13]])crate(podium,M.stone,x-.6,x+.6,0,10.6,z-.6,z+.6);
+  {const P=[[29.8,-12],[30.5,-12.7],[36.2,-18.4]];for(let i=0;i<2;i++)wall(podium,M.stone,P[i],P[i+1],0,i?16.65:19.6);}
+  {const Q=[[30.5,-12.7],[27.3,-15.9],[30.8,-19.3],[33.9,-16.2]];for(let i=0;i<3;i++)wall(podium,M.band,Q[i],Q[i+1],0,9.8);flat(podium,M.slab,Q,9.8);}
+  {const z0=-12.15,z1=-14,xa=5.4,xb=29,n=12,k=(xb-xa)/n,t=far?.16:.12,g=(a,b)=>beam(gilt,M.gold,a,b,t,t);
+    for(const [y,z] of [[13.3,z1],[16.8,z0],[14.8,z1]])g([xa,y,z],[xb,y,z]);
+    for(let i=0;i<n;i++){const x=xa+i*k;g([x,13.3,z1],[x+k/2,16.8,z0]);g([x+k/2,16.8,z0],[x+k,13.3,z1]);g([x,14.8,z1],[x+k,13.3,z1]);}}
+  // inside: floor, ceiling, yellow ducts and tiled columns
+  const PLOT=[[-40.2,7.3],[-40.1,-14.3],[-33.5,-16.6],[-26.1,-21.6],[-26.1,-28.2],[-2.9,-28.2],[-1.1,-27],[1.7,-27],[5.1,-23.6],[5.2,-12],[29.8,-12],[36.2,-18.4],[66.5,-10.1],[26.6,52.5],[-38.4,11.2],[-38.4,8.4]];
+  flat(ground,M.floor,PLOT,.06);
+  flat(podium,M.inside,[[-39.8,7],[-39.8,-13.9],[-26.3,-21],[-26,-27.8],[-2.3,-27.8],[-2,-12.1],[29.7,-11.8],[36.2,-17.9],[65.8,-10],[S.at(U1,0,-1)[0],S.at(U1,0,-1)[2]-1],[S.at(U1,0,-10)[0],S.at(U1,0,-10)[2]],[S.at(U0,0,-10)[0],S.at(U0,0,-10)[2]],[S.at(U0,0,-.9)[0],S.at(U0,0,-.9)[2]],[-38,10.8]],6.05,-1);
+  flat(podium,M.soffit,[S.at(U0-.1,0,-.9),S.at(U1+.1,0,-.9),S.at(U1+.1,0,-14),S.at(U0-.1,0,-14)].map(p=>[p[0],p[2]]),9.95,-1);
+  {const F=frameOf([S.at(U0,0,-10)[0],S.at(U0,0,-10)[2]],[S.at(U1,0,-10)[0],S.at(U1,0,-10)[2]],-1);rect(podium,M.inside,F,0,F.L,6.05,9.95);const a=S.at(U0,0,0),b=S.at(U0,0,-10);wall(podium,M.stone,[b[0],b[2]],[a[0],a[2]],6.05,9.95);}
+  for(const [x,z] of [[-28,-2],[-18,-6],[-18,8],[-6,-6],[-6,8],[6,0],[6,14],[18,0],[18,14],[18,26],[30,4],[30,18],[30,32],[42,4],[42,18]])crate(podium,M.duct,x-.55,x+.55,0,6.05,z-.55,z+.55);
+  for(const [x0,x1,z0,z1] of [[-24,4,1,2.6],[-3,-1.4,-12,22],[8,26,20,21.6]])crate(podium,M.duct,x0,x1,4.7,5.7,z0,z1);
+  // -- decks on the podium: cars park at 15.1 m and, inside a parapet, at 17.2 m; a stone neck carries the tower
+  const NECK=[[-38.2,11],[-33.7,13.6],[-18.9,13.6],[-18.9,23],[16.9,22.9],[16.9,-8.5],[5.2,-8.5],[5.2,-12]];
+  for(let i=0;i<NECK.length-1;i++)wall(podium,M.stone,NECK[i+1],NECK[i],15.1,FOOT);
+  flat(podium,M.deck,[[-38.4,11.2],[-33.7,13.6],[-18.9,13.6],[-18.9,23],[16.9,22.9],[16.9,-8.5],[5.2,-8.5],[5.2,-12],[29.8,-12],[36.2,-18.4],[66.5,-10.1],[26.6,52.5]],15.1);
+  const UP=[[16.9,-11.2],[38.8,-11.2],[44.5,-5.7],[44.5,19.5],[41.4,24.5],[16.9,24.5]];flat(podium,M.deck,UP,17.2);
+  for(let i=0;i<5;i++){wall(podium,M.stone,UP[i],UP[i+1],15.1,i===0?19.6:19.6);const J=inward(UP.map(p=>[...p,0]),.4);wall(podium,M.stone,J[i+1],J[i],17.2,19.6);face(podium,M.band,[[UP[i][0],19.6,UP[i][1]],[UP[i+1][0],19.6,UP[i+1][1]],[J[i+1][0],19.6,J[i+1][1]],[J[i][0],19.6,J[i][1]]],null,[0,1,0]);}
+  const coping=(F,u0,u1,y)=>{rect(podium,M.stone,frameOf([F.at(u1,0,-.45)[0],F.at(u1,0,-.45)[2]],[F.at(u0,0,-.45)[0],F.at(u0,0,-.45)[2]],F===S?-1:1),0,u1-u0,15.1,y);face(podium,M.band,[F.at(u0,y,0),F.at(u1,y,0),F.at(u1,y,-.45),F.at(u0,y,-.45)],null,[0,1,0]);};
+  coping(S,0,TALL,19.6);coping(S,TALL,S.L,17.6);coping(E,0,E.L,16.65);coping(H,0,24.6,19.6);
+  {const F=frameOf([66.5,-10.1],[26.6,52.5]);coping(F,0,F.L,16.65);}
+  crate(podium,M.stone,26.2,31.7,17.2,23.7,19.1,24.4);crate(podium,M.stone,31.7,34.4,17.2,20.7,19.2,24.1);crate(podium,M.stone,37.5,44.3,17.2,20.8,19.2,22);
+
+  // ======== the golden name. Rough stage: a slanted letter stands in for the hand-drawn one, size and place as measured.
+  {const mid=S.at((s(6.2)+s(23.6))/2,14.7,.3),w=s(23.6)-s(6.2),h=4,tex=new T.CanvasTexture(hk.canvas(1024,200,c=>{c.clearRect(0,0,1024,200);c.fillStyle="#d8b766";c.font="italic 700 150px 'Lucida Calligraphy','Apple Chancery','URW Chancery L',Georgia,serif";c.textAlign="center";c.textBaseline="middle";c.fillText("Concordia Plaza",512,104,1000);}));
+    tex.colorSpace=T.SRGBColorSpace;const sign=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:tex,alphaTest:.4,roughness:.5,metalness:.2,emissive:"#5a4420",emissiveIntensity:.3}));sign.name="name";sign.position.set(...mid);sign.rotation.y=Math.atan2(S.n[0],S.n[1]);podium.add(sign);}
+
+  // ---- build
+  for(const {g,m,p,uv} of sheets.values()){const b=new T.BufferGeometry();b.setAttribute("position",new T.Float32BufferAttribute(p,3));b.setAttribute("uv",new T.Float32BufferAttribute(uv,2));b.computeVertexNormals();const mesh=new T.Mesh(b,m);mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);}
+  if(bars.length){const geo=new T.BoxGeometry(.07,1,.14);geo.translate(0,.5,0);const I=new T.InstancedMesh(geo,M.mullion,bars.length),o=new T.Object3D();I.name="mullions";
+    bars.forEach(([x,y,z,h,a],i)=>{o.position.set(x,y,z);o.rotation.set(0,a+Math.PI/2,0);o.scale.set(1,h,1);o.updateMatrix();I.setMatrixAt(i,o.matrix);});tower.add(I);}
+  root.userData.detailViews={
+    street:{target:[2,34,24],theta:-.55,phi:1.72,distance:74,fieldOfView:66},
+    entrance:{target:[14,6,42],theta:-.55,phi:1.6,distance:34,fieldOfView:62},
+    corner:{target:[-30,38,-10],theta:-2.35,phi:1.66,distance:95,fieldOfView:60},
+    east:{target:[6,45,0],theta:1.75,phi:1.5,distance:190,fieldOfView:40},
+    roof:{target:[-10,94,0],theta:.6,phi:.75,span:80,frameWidth:90}};
+  hk.finish();
+  return root;
+};

@@ -218,8 +218,8 @@ window.buildHungHomHall=K=>{
     for(const [x,z0,z1] of [[33.9,10.9,14.8],[-57.5,11.8,17.4]]){for(const z of [z0,z1])box(hall,steel,x-.09,x+.09,0,3.3,z-.09,z+.09);box(hall,steel,x-.09,x+.09,3.15,3.35,z0,z1);for(const z of [z0+.9,z1-.9]){box(hall,black,x-.08,x+.08,2.65,3.12,z-.65,z+.65);for(const s of [-.082,.082])box(hall,strip,x+s-.002,x+s+.002,2.8,2.98,z-.1,z+.1);}}
     const fence=path=>{ruled(hall,veil,path.map(([x,,z])=>[x,.18,z]),path.map(([x,,z])=>[x,1.06,z]));railing({path,height:1.1,infill:"glass",posts:1.6,fixings:"plates",gap:.1,panel:"#86b8a5",colour:"#b9b8b3",finish:"steel",topFinish:"steel"});};
     fence([[33.2,.05,11.2],[33.2,.05,8.8]]);fence([[-58.3,.05,12],[-58.3,.05,8.4],[-50,.05,8.4]]);fence([[-50,.05,3.9],[-12.5,.05,3.9],[-9.2,.05,1.6]]);fence([[9.2,.05,1.6],[12,.05,3.9],[33,.05,3.9]]);fence([[-10.9,.05,19.6],[-10.9,.05,17.2]]);fence([[-6,.05,19.6],[-6,.05,15],[11,.05,15]]);
-    // Black seats in rows of five, back to back, on a steel beam with bent legs and steel arms (2026-07).
-    const bench=[],arms=[],beams=[];for(const [x0,n] of [[-58.4,4],[38.2,2]])for(let r=0;r<n;r++){const x=x0+r*1.25,back=r%2?Math.PI:0,z0=3.7+(x0>0?1:0);for(let i=0;i<5;i++)bench.push([x,.05,z0+i*.62,back]);
+    // Black seats in rows of five, all facing one way, on a steel beam with bent legs and steel arms (2026-07).
+    const bench=[],arms=[],beams=[];for(const [x0,n] of [[-58.4,4],[38.2,2]])for(let r=0;r<n;r++){const x=x0+r*1.25,back=0,z0=3.7+(x0>0?1:0);for(let i=0;i<5;i++)bench.push([x,.05,z0+i*.62,back]);
       for(let i=0;i<=5;i++)arms.push([x,.05,z0+(i-.5)*.62,back]);beams.push([x,.36,z0+1.24,back]);shaded(x,z0+1.24,1.1,3.7);}
     const swept=(pts,w,t)=>{const o=new T.Shape();pts.forEach(([a,b],i)=>i?o.lineTo(a,b):o.moveTo(a,b));for(const [a,b,c,d] of [...pts].reverse())o.lineTo(a+(c??0),b-(d??t));o.closePath();const g=new T.ExtrudeGeometry(o,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);return g;};
     const sg=swept([[-.27,.43],[-.2,.455],[.12,.415],[.19,.45],[.23,.56],[.3,.94]].map(([a,b],i)=>i>3?[a,b,-.05,0]:[a,b,0,.05]),.56,.05);

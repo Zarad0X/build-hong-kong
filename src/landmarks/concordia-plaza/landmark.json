@@ -141,5 +141,6 @@
   ],
   "azimuth": -0.6,
   "focusZoom": 18,
-  "pinBearing": 20
+  "pinBearing": 20,
+  "streets": "east-tst"
 }

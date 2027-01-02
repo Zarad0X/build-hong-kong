@@ -1,0 +1,75 @@
+{
+  "status": "draft",
+  "sources": [
+    {
+      "label": "昂坪 360 官方網站",
+      "url": "https://www.np360.com.hk/",
+      "kind": "page"
+    },
+    {
+      "label": "OSM 昂坪纜車站輪廓",
+      "url": "https://www.openstreetmap.org/way/103947139",
+      "kind": "map"
+    },
+    {
+      "label": "OSM 昂坪市集與雙纜索道",
+      "url": "https://www.openstreetmap.org/way/45605614",
+      "kind": "map"
+    },
+    {
+      "label": "地政總署航空正射影像",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI",
+      "kind": "map"
+    },
+    {
+      "label": "昂坪纜車站正門與祈福鼓實景（2017）",
+      "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_329.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "昂坪纜車站發車口實景（2023）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_360_view_April_2023_Px3_095.jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "昂坪市集入口廣場與中式商鋪實景（2024）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(2).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "菩提許願樹、祈福鼓與纜車探知館實景（2024）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(6).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "360動感影院與市集木構商鋪實景（2024）",
+      "url": "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(10).jpg",
+      "kind": "photo_or_gallery"
+    },
+    {
+      "label": "昂坪市集牌坊實景（2023）",
+      "url": "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_gate_April_2023_Px3.jpg",
+      "kind": "photo_or_gallery"
+    }
+  ],
+  "tile_recipes": [],
+  "reference_urls": [
+    "https://commons.wikimedia.org/wiki/File:NgongPing360_Ngong_Ping_Station.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_183.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_185.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hong_Kong_(2017)_-_334.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E7%AB%99_Ngong_Ping_360_Terminal_April_2023_Px3_12.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_footbridge_April_2023_Px3.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E5%A4%A7%E8%8C%85%E8%93%AC_Tai_Mao_Pun_%E6%98%82%E5%9D%AA%E5%B8%82%E9%9B%86_Ngong_Ping_Village_map_sign_April_2023_Px3_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF_%E9%9B%A2%E5%B3%B6_Islands_District_%E5%A4%A7%E5%B6%BC%E5%B1%B1_Lantau_Island_%E6%98%82%E5%9D%AA_Ngong_Ping_360_view_April_2023_Px3_086.jpg",
+    "https://commons.wikimedia.org/wiki/File:NGONG_PING_VILLAGE.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(8).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(12).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(14).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ngong_Ping_Village_22-06-2024(18).jpg"
+  ]
+}

@@ -3,7 +3,7 @@
   "name": "康宏廣場",
   "english": "Concordia Plaza",
   "district": "尖沙咀東",
-  "year": 1994,
+  "year": null,
   "builder": "buildConcordiaPlaza",
   "order": 1111,
   "coordinates": [
@@ -62,6 +62,14 @@
       "https://commons.wikimedia.org/wiki/File:Hong_Tat_Path_2026.jpg"
     ],
     [
+      "巴士總站裏面（2020）",
+      "https://commons.wikimedia.org/wiki/File:Tsim_Sha_Tsui_East_Bus_Terminus.jpg"
+    ],
+    [
+      "北面車路與樓腳（2023）",
+      "https://commons.wikimedia.org/wiki/File:AVBWU603_KMB_26_03-01-2023.jpg"
+    ],
+    [
       "北面巴士總站與金色桁架（2007）",
       "https://commons.wikimedia.org/wiki/File:HK_TsimShaTsuiEast_BusTerminal.JPG"
     ],
@@ -113,6 +121,7 @@
     ]
   ],
   "scenery": [
+    "studio_only_road_extension",
     "concordia-plaza_ground"
   ],
   "props": [
@@ -120,7 +129,8 @@
     "street",
     "lettering",
     "railing",
-    "weather"
+    "weather",
+    "roadside"
   ],
   "shadows": true,
   "closeUp": [

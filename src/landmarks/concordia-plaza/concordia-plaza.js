@@ -34,9 +34,10 @@ window.buildConcordiaPlaza=detail=>{
     window:clad.glass(std("#1c2a33",.15,.1),{sky:"#7fa9c4",up:"#4f7d9c",town:"#22313b",pane:[1.5,.85],tilt:.2,bow:.3,mirror:.8,uv:true}),
     step:std("#4b4947",.6),louvre:std("#2f2619",.8,0),grey:clad.glass(std("#a89fa3",.6,0),{sky:"#bdb3ba",up:"#c4bcc2",town:"#8d8590",pane,tilt:.25,bow:.3,mirror:.8,joint:0,uv:true}),dark:std("#15151a",.9,0,{side:T.DoubleSide}),post:clad.tile(std("#2b2a2e",.3,.05),{color:"#2b2a2e",grout:"#55545a",size:[1885,900],joint:10,vary:.05,gloss:.6,tilt:.1,sky:"#a9b4bd",town:"#3d3a3a",across:30,roofs:22}),soffit:std("#232228",.7),inside:std("#4d4942",.9,0,{side:T.DoubleSide,emissive:"#2a251c",emissiveIntensity:.35}),
     duct:std("#a87a28",.8,0,{emissive:"#4a310e",emissiveIntensity:.3}),gallery:std("#b9ab94",.85,0,{emissive:"#6a5636",emissiveIntensity:.3}),hall:clad.glass(std("#2b2620",.3,0,{emissive:"#4a3820",emissiveIntensity:.15}),{sky:"#7d8a90",up:"#4a5255",town:"#2a2723",pane:[.9,1.15],tilt:.2,bow:.2,mirror:.45,uv:true}),
-    deck:std("#b8a89f",.95),roof:std("#94866f",.95),plant:std("#8b7f6e",.95),slab:std("#9a9086",.9),back:std("#8d8579",.9),chiller:std("#a59c90",.7),fan:std("#7a3f28",.8),
+    deck:std("#b59c92",.95),roof:std("#83735b",.95),sky:std("#a9bccb",.2,.3),sheet:std("#cbc6bb",.8),plant:std("#8b7f6e",.95),slab:std("#9a9086",.9),back:std("#8d8579",.9),chiller:std("#a59c90",.7),fan:std("#7a3f28",.8),
     floor:std("#6a6762",.95),pave:std("#a5665a",.95)};
 
+  if(!far){const t=hk.canvas(64,64,c=>{for(const [x,y,f] of [[0,0,"#a5766a"],[32,0,"#c9c0b6"],[0,32,"#c9c0b6"],[32,32,"#a5766a"]]){c.fillStyle=f;c.fillRect(x,y,32,32);c.strokeStyle="rgba(70,62,58,.45)";c.strokeRect(x+.5,y+.5,31,31);}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(.77,.77);M.deck.map=t;M.deck.color.set("#ffffff");}
   if(!far)M.clear=clad.glass(std("#1d201f",.06,.1,{transparent:true,opacity:.5,depthWrite:false}),{sky:"#8f9ea3",up:"#66757a",town:"#2c2e2d",pane:[.9,1.1],tilt:.15,bow:.15,mirror:.3,joint:0,across:30,roofs:22,uv:true}); // the hall is built behind it
 
   // ---- polygons are gathered by material and built at the end; uv in metres. `out` is the way a face must look.
@@ -147,7 +148,9 @@ window.buildConcordiaPlaza=detail=>{
   HOUSE.forEach((p,i)=>wall(roof,M.plant,p,HOUSE[(i+1)%HOUSE.length],DECK,97.2));flat(roof,M.roof,HOUSE,97.2);
   const X=frameOf([0,0],[1,0],-1); // u = x, out = z
   const crate=(g,m,x0,x1,y0,y1,z0,z1)=>box(g,m,X,x0,x1,y0,y1,z0,z1);
-  crate(roof,M.slab,-16.7,-6.5,97.2,97.55,-7.2,4.5);
+  crate(roof,M.sheet,-16.7,-6.5,97.2,97.55,-7.2,4.5);
+  // the notches between the two halves and the bevelled lobes of the corner are roofed in glass (its lattice shows from the street, 2022-05)
+  for(const P of [[[-40.1,-14.3],[-36,-18.4],[-32.5,-18.4],[-32.5,-12.8],[-35.8,-12.8],[-40.1,-8.6]],[[-30.1,-24.3],[-26.1,-28.2],[-20.3,-28.2],[-24.6,-23.9],[-24.6,-20.7],[-30.1,-20.7]],[[0,-13.1],[5.1,-18.1],[5.1,-10.2],[5.6,-9.7],[5.6,-5.3],[0,-11]],[[-18.9,20.5],[-16.1,17.7],[-16.1,15.8],[-20.9,11],[-22.5,11],[-26.3,14.8],[-18.9,14.9]]])flat(roof,M.sky,P,DECK+.12);
   for(const [x0,x1,z0,z1] of [[-36.7,-34.3,-5.6,5.4],[-30.9,-28.5,-5.2,5.7],[4.4,6.8,-1.1,9.8],[10.4,12.8,-5.6,5.5],[-8.7,2.2,15.7,18.1],[-15.5,-4.6,-23.8,-21.3]]){
     const top=x0===4.4?96.2:95.4;crate(roof,M.chiller,x0,x1,DECK,top,z0,z1);const long=x1-x0>z1-z0;
     for(let i=0;i<8;i++)for(const s of [.27,.73]){const t=(i+.5)/8,x=long?x0+(x1-x0)*t:x0+(x1-x0)*s,z=long?z0+(z1-z0)*s:z0+(z1-z0)*t;crate(roof,M.fan,x-.45,x+.45,top,top+.06,z-.45,z+.45);}}
@@ -215,10 +218,10 @@ window.buildConcordiaPlaza=detail=>{
   for(const [a,b,y] of bays){if(y>6){rows(S,s(a)-.1,s(b)+.1,[6.8,7.7,8.65,9.55,10.45],.14);continue;}
     const f=S.at,p=s(a),q=s(b);face(podium,M.window,[f(p,y,-.05),f(q,y,-1),f(q,10.46,-1),f(p,10.46,-.05)],[[0,y],[q-p,y],[q-p,10.46],[0,10.46]],[S.n[0],0,S.n[1]]);
     for(const h of [y,6.05,6.95,7.8,8.7,9.6,10.42]){const e=.05;for(const d of [-e,e])face(gilt,M.gold,[f(p-.1,h+d,.16),f(q+.1,h+d,.16),f(q+.1,h+d,-1),f(p-.1,h+d,-.08)],null,[0,d,0]);rect(gilt,M.gold,S,p-.1,q+.1,h-e,h+e,.16);}
-    louvre(S,p,q,3.65,4.85,.02);}
-  louvre(S,s(-27.8),s(-25.8),3.65,4.85,.02);louvre(S,s(-19.7),s(-13.9),3.5,6.1,.02);
+    louvre(S,p,q,3.65,4.85,.05);}
+  louvre(S,s(-27.8),s(-25.8),3.65,4.85,.05);louvre(S,s(-19.7),s(-13.9),3.5,6.1,.05);
   for(const x of [-35.45,-31.95,-28.35])ladder(S,s(x),3.7,11.6);ladder(S,s(-21.3),6.4,11.4,false);for(const x of [-17.8,-14.2])ladder(S,s(x),6.4,11.6);for(const x of [-6.9,-2,2.65])ladder(S,s(x),6.3,11.3);
-  for(const x of [-5.8,-1.2]){louvre(S,s(x),s(x+3.1),9,10.2,.02);louvre(S,s(x+1.3),s(x+3.1),6.7,9,.02);}
+  for(const x of [-5.8,-1.2]){louvre(S,s(x),s(x+3.1),9,10.2,.05);louvre(S,s(x+1.3),s(x+3.1),6.7,9,.05);}
   // The entrance, in metres along the front (u) and behind it (o below 0), its corners found on two photographs with solved
   // cameras (2022-05, 2022-11), which agree to half a metre. The hall is part of a circle: four bays with doors left of the
   // black column, two more above the canopy; then a glazed corner and three pairs of doors.
@@ -239,20 +242,19 @@ window.buildConcordiaPlaza=detail=>{
     const J=between([BLOCK,-3.84],[BLOCK,DOOR]);pierced(podium,M.jet,J,0,J.L,0,6.9,[[J.L-1,J.L,.35,5.75,.3,pane2]]);box(gilt,M.gold,J,J.L-.1,J.L,.35,5.75,-.2,0);for(const y of [.4,1.6,2.7,3.8,4.8,5.7])box(gilt,M.gold,J,J.L-1,J.L,y-.045,y+.045,-.2,-.05);
     const roof_=[[BLOCK,DOOR],[U1,DOOR],[U1,-4.45],...RING.slice(5).reverse(),RING[5],[BLOCK,-3.84]].filter((p,i,A)=>i===0||Math.hypot(p[0]-A[i-1][0],p[1]-A[i-1][1])>.05);flat(podium,M.slab,plan(roof_),6.92);
     const e=between([68.59,-4.45],[U1,-4.45]);rect(podium,M.jet,e,0,e.L,6.9,9.95);
-    // canopy: a pointed slab of black stone that starts at the column, with a polished brass fillet under its edge
-    const P=[[63.1,-3.4],[66.7,1.1],[U1,1.1],[U1,DOOR+.02],[BLOCK,DOOR+.02]],Q=plan(P);flat(podium,M.jet,Q,7.25);flat(podium,M.soffit,Q,6.7,-1);
-    for(const i of [0,1]){const c=between(P[i],P[i+1]);rect(podium,M.jet,c,0,c.L,6.78,7.25);box(gilt,M.gold,c,0,c.L,6.7,6.78,-.3,-.02);}
-    {const c=between([U1-.01,1.1],[U1-.01,0]);rect(podium,M.jet,c,0,c.L,6.7,7.25);}
+    // canopy: a pointed slab of black stone that starts at the column and stands 2.2 m over the pavement (official roof plan), with a polished brass fillet under its edge
+    const P=[[63.1,-3.4],[65.6,2.2],[73.1,2],[75.1,.4],[75.1,.01],[U1,.01],[U1,DOOR+.02],[BLOCK,DOOR+.02]],Q=plan(P);flat(podium,M.jet,Q,7.25);flat(podium,M.soffit,Q,6.7,-1);
+    for(const i of [0,1,2,3]){const c=between(P[i],P[i+1]);rect(podium,M.jet,c,0,c.L,6.78,7.25);box(gilt,M.gold,c,0,c.L,6.7,6.78,-.3,-.02);}
     const col=new T.Mesh(new T.CylinderGeometry(.6,.6,9.95,far?10:28,1),M.post);col.position.set(...S.at(62.6,4.97,-2.45));col.name="column";podium.add(col);
     // sides of the great opening
-    for(const [u,o1,k] of [[U0,-12.3,1],[U1+.02,-10,-1]]){rect(podium,M.stone,frameOf(at2(u,0),at2(u,o1),k),0,-o1,u===U0?6.05:0,9.95);}
+    for(const [u,o1,k] of [[U0,-12.3,1],[U1+.02,-10,-1]]){rect(podium,M.stone,frameOf(at2(u,-1),at2(u,o1),k),0,-o1-1,u===U0?6.05:0,9.95);}
     const back=between([U0,-12.3],RING[0]);rect(podium,M.stone,back,0,back.L,6.05,9.95);}
   // -- east block along the slip road: car park entrances, grilles and ladders; u = 0 at (36.2, -18.4)
   const E=frameOf([36.2,-18.4],[66.4,-10.5]),ex=x=>(x-36.2)*E.L/30.2;
   pierced(podium,M.stone,E,0,E.L,0,16.65,[[ex(39.2),ex(47.2),0,4.7,1,null],[ex(49.5),ex(57.6),0,4.7,1,null],[ex(40.1),ex(45.9),6.1,10.9,.3,M.dark],[ex(50.4),ex(56.2),6.1,10.9,.3,M.dark]]);
   belt(E,0,E.L,[[14,14.8],[5.8,6.1]]);box(podium,M.stone,E,0,E.L,16,16.7,-.3,.35);
-  for(const [a,b] of [[40.1,45.9],[50.4,56.2]]){rows(E,ex(a),ex(b),[6.3,7.7,9.2,10.5],.08);for(let i=0;i<=10;i++){const u=ex(a+(b-a)*i/10);box(gilt,M.gold,E,u-.03,u+.03,6.1,10.9,-.1,0);}louvre(E,ex(a)-1,ex(b)+1,4.9,5.7,.02);}
-  for(const x of [39.6,46.5,49.9,56.9,63.7])ladder(E,ex(x),5.9,11.5);louvre(E,ex(62.5),ex(65),2.7,5.7,.02);
+  for(const [a,b] of [[40.1,45.9],[50.4,56.2]]){rows(E,ex(a),ex(b),[6.3,7.7,9.2,10.5],.08);for(let i=0;i<=10;i++){const u=ex(a+(b-a)*i/10);box(gilt,M.gold,E,u-.03,u+.03,6.1,10.9,-.1,0);}louvre(E,ex(a)-1,ex(b)+1,4.9,5.7,.05);}
+  for(const x of [39.6,46.5,49.9,56.9,63.7])ladder(E,ex(x),5.9,11.5);louvre(E,ex(62.5),ex(65),2.7,5.7,.05);
   // party wall with New East Ocean Centre
   wall(podium,M.stone,[66.4,-10.5],[66.5,-10.1],0,16.65);wall(podium,M.stone,[66.5,-10.1],[26.6,52.5],0,16.65,16.65);
   // -- bus hall: open to the north under the tower, its windows above, the golden truss in front
@@ -288,7 +290,7 @@ window.buildConcordiaPlaza=detail=>{
   const coping=(F,u0,u1,y)=>{rect(podium,M.stone,frameOf([F.at(u1,0,-.45)[0],F.at(u1,0,-.45)[2]],[F.at(u0,0,-.45)[0],F.at(u0,0,-.45)[2]],F===S?-1:1),0,u1-u0,15.1,y);face(podium,M.band,[F.at(u0,y,0),F.at(u1,y,0),F.at(u1,y,-.45),F.at(u0,y,-.45)],null,[0,1,0]);};
   coping(S,0,TALL,19.6);coping(S,TALL,S.L,17.6);coping(E,0,E.L,16.65);coping(H,0,24.6,19.6);
   {const F=frameOf([66.5,-10.1],[26.6,52.5]);coping(F,0,F.L,16.65);}
-  crate(podium,M.stone,26.2,31.7,17.2,23.7,19.1,24.4);crate(podium,M.stone,31.7,34.4,17.2,20.7,19.2,24.1);crate(podium,M.stone,37.5,44.3,17.2,20.8,19.2,22);
+  crate(podium,M.stone,26.2,31.7,17,23.7,19.1,24.4);crate(podium,M.stone,31.7,34.4,17,20.7,19.2,24.1);crate(podium,M.stone,37.5,44.3,17,20.8,19.2,22);
 
   // ======== the golden name, a script of its own: outlines traced on two photographs laid flat on the wall (2022-05, 2022-11),
   // in centimetres from u 54, y 12.8; a figure inside another is a hole. Each letter is a box of gilt metal on pins.
@@ -315,12 +317,19 @@ window.buildConcordiaPlaza=detail=>{
       for(const q of [P,...H])q.forEach((a,i)=>{const b=q[(i+1)%q.length],k=Math.sign(size(q))*(q===P?1:1),dx=b[0]-a[0],dy=b[1]-a[1];face(gilt,M.edge,[put(a,off),put(b,off),put(b,out),put(a,out)],null,[S.d[0]*dy*k,-dx*k,S.d[1]*dy*k]);});}}
 
   // ---- near only: close/
-  const finish=far?null:window.ConcordiaPlazaClose({T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,A:corner.A,B:corner.B,D:corner.D,beam,s,at2,plan,between,RING,skins,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR});
+  const finish=far?null:window.ConcordiaPlazaClose({T,hk,root,M,std,clad,face,flat,rect,box,crate,frameOf,pierced,group,S,W,N,A:corner.A,B:corner.B,D:corner.D,beam,s,at2,plan,between,RING,skins,inward,TOPRING,HOUSE,DECK,roof,ROW,FOOT,TALL,U1,podium,tower,gilt,BLOCK,DOOR});
 
   // ---- build
   for(const {g,m,p,uv} of sheets.values()){const b=new T.BufferGeometry();b.setAttribute("position",new T.Float32BufferAttribute(p,3));b.setAttribute("uv",new T.Float32BufferAttribute(uv,2));b.computeVertexNormals();const mesh=new T.Mesh(b,m);mesh.castShadow=mesh.receiveShadow=true;g.add(mesh);}
   if(bars.length){const geo=new T.BoxGeometry(.05,1,.11);geo.translate(0,.5,0);const I=new T.InstancedMesh(geo,M.mullion,bars.length),o=new T.Object3D();I.name="mullions";
     bars.forEach(([x,y,z,h,a],i)=>{o.position.set(x,y,z);o.rotation.set(0,a+Math.PI/2,0);o.scale.set(1,h,1);o.updateMatrix();I.setMatrixAt(i,o.matrix);});tower.add(I);}
+  // Alone in the viewer it stands on a strip of red brick paving (2022-05) that fades out, concrete in the north court;
+  // on the map the streets are the district's. The edge runs clockwise; the party wall with New East Ocean Centre is last.
+  if(!detail&&window.HK_PROPS.roadside){const g=group("edge");g.name="studio_only_road_extension";const r=window.HK_PROPS.roadside({hk,group:g,seed:"concordia-plaza"}),red={surface:"bricks",from:[.27,.15,.125],to:[.36,.215,.18],size:[.2,.1]},grey={surface:"concrete",from:[.2,.2,.195],to:[.27,.265,.255]};
+    const lay=(P,o)=>r.fade(P,{width:5,out:3,ends:1,y:0,side:-1,...o});
+    lay([[26.6,52.5],[-38.4,11.2],[-40.2,7.3],[-40.1,-14.3],[-33.5,-16.6],[-26.1,-21.6],[-26.1,-28.2],[-2.9,-28.2]],red);
+    lay([[-2.9,-28.2],[5.1,-23.6],[5.2,-12],[29.8,-12],[36.2,-18.4],[66.5,-10.1]],grey);lay([[66.5,-10.1],[26.6,52.5]],{...grey,width:1.5,out:1.5});r.finish("paving");}
+
   root.userData.detailViews={
     street:{target:[2,34,24],theta:-.55,phi:1.72,distance:74,fieldOfView:66},
     entrance:{target:[14,6,42],theta:-.55,phi:1.6,distance:34,fieldOfView:62},

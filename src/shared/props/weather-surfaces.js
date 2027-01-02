@@ -114,11 +114,14 @@ window.HK_PROPS.weather = function({ hk, ground = 0, seed = 1 }) {
   function aged(material, kind = "plaster", over = {}) {
     if (!KINDS[kind]) throw new Error(`HK_PROPS.weather: no kind "${kind}". There are: ${Object.keys(KINDS).join(", ")}.`);
     if (over.peel > 0 && !over.under) throw new Error("HK_PROPS.weather: `peel` needs `under`, the colour below the paint, read off a dated photograph.");
+    // `stain` is what is left of the light where it is dirtiest: three numbers, or a colour that says the same.
+    const stain = typeof over.stain === "string" ? new T.Color(over.stain).toArray() : over.stain ?? KINDS[kind].stain;
+    if (stain.length !== 3 || !stain.every(Number.isFinite)) throw new Error('HK_PROPS.weather: `stain` is a colour, "#rrggbb" or three numbers from 0 to 1.');
     const k = { ...KINDS[kind], ...over }, under = new T.Color(k.under ?? "#000000"), before = Object.hasOwn(material, "onBeforeCompile") ? material.onBeforeCompile : null;
     const key = Object.hasOwn(material, "customProgramCacheKey") ? material.customProgramCacheKey() : before ? before.toString() : "";
     const own = {
       wTone: { value: new T.Vector4(k.broad, k.patch, k.grain, 0) }, wDirt: { value: new T.Vector4(k.runs, k.foot, k.top, k.salt) },
-      wMore: { value: new T.Vector4(k.bleach, k.ground ?? ground, k.hold ?? .8, k.mould ?? 0) }, wPeel: { value: new T.Vector4(under.r, under.g, under.b, k.peel ?? 0) }, wStain: { value: new T.Vector3(...k.stain) },
+      wMore: { value: new T.Vector4(k.bleach, k.ground ?? ground, k.hold ?? .8, k.mould ?? 0) }, wPeel: { value: new T.Vector4(under.r, under.g, under.b, k.peel ?? 0) }, wStain: { value: new T.Vector3(...stain) },
       wRuns: chart.runs, wDepth: chart.depth, wUp: chart.up, wCover: chart.cover, wPlan: chart.plan, wReach: chart.reach, wRows: chart.rows, wFace: chart.face, wDeep: chart.deep,
     };
     // Laid over the material's own surface: hk.masonry, hk.tiles, a painted map or a shader of its own.

@@ -72,6 +72,8 @@ window.HK_PROPS.street = function({ hk, detail, ground = "" }) {
   // Stainless sheet. tint: reflectance. blur: under .04 a mirror, .1 satin, .2 dull. wave: how far the sheet
   // is out of true. grain: strength of the brushing. body adds GLSL that may change `mir` (joints, stains).
   function steel(material, { tint = [0.6, 0.6, 0.59], blur = 0.1, wave = 0.05, grain = 0.5, key = "", body = "" } = {}) {
+    const lit = typeof tint === "string" ? new T.Color(tint) : new T.Color(...tint);
+    if (!lit.toArray().every(Number.isFinite)) throw new Error('HK_PROPS.street.steel: `tint` is a colour, "#rrggbb" or three numbers from 0 to 1.');
     const mirror = blur < 0.04;
     hk.shader(material, "hk-steel-v1-" + (mirror ? "mirror-" : "") + key + ground, `
       vec3 mn=hsAxis(inverseTransformDirection(normal,viewMatrix)),ray=hsRay();
@@ -85,7 +87,7 @@ window.HK_PROPS.street = function({ hk, detail, ground = "" }) {
       ${body}
       float fres=pow(1.-abs(dot(mn,ray)),5.);
       outgoingLight=mir*mix(hsTint,vec3(.9),fres*.8)*hkStrength+outgoingLight*.12;
-    `, { ...uniforms(), hsTint: { value: new T.Color(...tint) }, hsBlur: { value: blur }, hsWave: { value: wave }, hsGrain: { value: grain } },
+    `, { ...uniforms(), hsTint: { value: lit }, hsBlur: { value: blur }, hsWave: { value: wave }, hsGrain: { value: grain } },
     STREET + SOFT + JOINT + "uniform vec3 hsTint;uniform float hsBlur,hsWave,hsGrain;");
     return material;
   }
